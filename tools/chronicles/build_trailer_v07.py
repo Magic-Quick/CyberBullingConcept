@@ -62,8 +62,8 @@ def main() -> None:
     _, chron_proj, _ = load(CHRONICLES)
     tts = json.loads(TTS_CACHE.read_text(encoding='utf-8'))
     p = copy.deepcopy(project)
-    p['id'] = 'playbox-chronicles-14-trailer-v23'
-    p['title'] = 'Хроники Плейбокса · Трейлер V23'
+    p['id'] = 'playbox-chronicles-14-trailer-v24'
+    p['title'] = 'Хроники Плейбокса · Трейлер V24'
 
     scene = next(s for s in p['scenes'] if s['id'] == SCENE)
     if 'opening' in scene:
@@ -85,9 +85,9 @@ def main() -> None:
             {'time': 6.8, 'sourceTime': 17.5},
             {'time': 7.4, 'sourceTime': 18.0},
             {'time': 10.0, 'sourceTime': 21.0},
-            {'time': 169.49, 'sourceTime': 21.0},
-            {'time': 169.5, 'sourceTime': 188.0},
-            {'time': 176.5, 'sourceTime': 195.0},
+            {'time': 162.89, 'sourceTime': 21.0},
+            {'time': 162.9, 'sourceTime': 188.0},
+            {'time': 169.9, 'sourceTime': 195.0},
         ]
 
     norm_dir = 'media/interactive/chronicles-trailer/music/'
@@ -169,17 +169,13 @@ def main() -> None:
         }
 
     SHIFT = 6.5
-    CUT_GORIN = 8.0
-    CUT_BROTH = 18.5
+    CUT_GORIN_TOTAL = 25.1
 
     def sh(t: float) -> float:
         return round(t + SHIFT, 4)
 
-    def sh2(t: float) -> float:
-        return round(t + SHIFT - CUT_GORIN, 4)
-
     def sh3(t: float) -> float:
-        return round(t + SHIFT - CUT_BROTH, 4)
+        return round(t + SHIFT - CUT_GORIN_TOTAL, 4)
 
     voice_plan = [
         (16.65, 'TRAILER.V12.OPEN_B', 0.0, 1.65, 'ИИ-Лорд: Это полная хуйня.'),
@@ -294,9 +290,6 @@ def main() -> None:
         (sh(100.7), sh(107.1), 'image:retro_horror_film_egor_mickey_vat_v14', 'Егор Ткачёв · стреляет лазером и уничтожает города', None, 0.0, 0.0),
         (sh(107.1), sh(109.6), 'image:retro_film_space_cyber_cow_lasers_gemini_v1', 'Кибер-корова · сначала картинка', None, 0.0, 0.0),
         (sh(109.6), sh(114.6), 'video:cow_destroys', 'Видео · Корова уничтожает (потом видео со звуком)', None, 0.0, 0.0),
-        (sh(114.6), sh(116.6), 'image:retro_film_ai_lord_throne_room_grand_eyes_v6', 'Лорд · старт трека «заварил бы в консерву» (без шторки)', None, 0.0, 0.0),
-        (sh2(124.6), sh2(126.9), 'image:ai_lord_concert_arena_wide', 'Концерт · «в металл заварил бы» (часть 1)', None, 0.0, 0.0),
-        (sh2(126.9), sh2(129.2), 'image:01_calm_wing_profile', 'Концерт · «в металл заварил бы» (часть 2)', None, 0.0, 0.0),
         (sh3(139.7), sh3(142.0), 'image:02_calm_audience_pov', 'Концерт · 2 строки песни (часть 1)', None, 0.0, 0.0),
         (sh3(142.0), sh3(144.3), 'image:ai_lord_calm_singing', 'Концерт · 2 строки песни (часть 2)', None, 0.0, 0.40),
         (sh3(144.3), sh3(146.5), 'image:trailer-impact-black', 'Чёрный · Квартальный отчёт', None, 0.0, 0.0),
@@ -386,13 +379,12 @@ def main() -> None:
         for i, (a, b, txt, fo) in enumerate(raw_screens, 1)
     ]
 
-    # Music: unified duck balance (0.74), continuous 1st-half track across Lord+"заварил бы" (54.0..71.3), finale plays out on black before Disney!
+    # Music: unified duck balance (0.74), Death Star Riff cuts straight into concert finale after cow!
     music_plan = [
         (0.0, 'audio:desolate_cry', 10.0, 21.4, 1.0, 0.4, 2.0, 0.74, 'desolate_cry (0..11.4с, наползает на следующий трек)'),
         (10.0, 'audio:trailer-morlock-intro', 0.0, 6.0, 1.0, 0.0, 0.03, 0.74, 'Morlock Intro (10..16с, без изменений)'),
         (16.77, 'audio:braam_seismic_tectonic_rumble', 0.0, 6.03, 0.9, 0.05, 0.3, 0.74, 'Сейсмический грохот до рока (16.77..22.8с)'),
         (22.8, 'audio:trailer-death-star-riff', 45.0, sh(137.3), 1.0, 0.15, 0.7, 0.74, 'Death Star Riff (мягкий кроссфейд)'),
-        (sh(114.4), 'audio:trailer-original-song', 54.0, 60.8, 1.0, 0.7, 0.3, 0.74, 'Лорд + «в металл заварил бы» без толпы (54.0..60.8)'),
         (sh3(139.7), 'audio:trailer-original-song', 173.2, 237.0, 1.0, 0.25, 0.4, 0.74, 'Финал до конца на чёрном фоне, лого на максимальном рёве толпы'),
     ]
     music_clips = []
@@ -445,7 +437,7 @@ def main() -> None:
         })
 
     p['clips'] = frame_clips + slack_clips + badge_clips + screen_clips + sub_clips + voice_clips + music_clips + sfx_clips
-    intro = '# Хроники Плейбокса · Трейлер V23\n\n' + '\n\n'.join(speech_blocks) + '\n\n'
+    intro = '# Хроники Плейбокса · Трейлер V24\n\n' + '\n\n'.join(speech_blocks) + '\n\n'
     TARGET.write_text(intro + '```chronicles-config\n' + json.dumps(p, ensure_ascii=False, indent=2) + '\n```' + tail, encoding='utf-8')
     print('written', TARGET.relative_to(ROOT))
 

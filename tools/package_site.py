@@ -11,7 +11,7 @@ from pathlib import Path
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-ENTRIES = ('index.html', 'game.html', 'game-previous.html')
+ENTRIES = ('index.html', 'game.html', 'game-previous.html', 'teaser.html')
 
 def build_package(output: Path) -> dict:
     output = output.resolve()

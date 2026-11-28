@@ -208,7 +208,7 @@ export class ChroniclesApp {
     const portrait=r.height>r.width,scale=Math.max(.35,Math.min(1.25,portrait?Math.min(r.width/414,r.height/736):Math.min(r.width/1280,r.height/720))),font=Math.round((portrait?17:21)*scale);
     this.stage.style.setProperty('--scene-font',font+'px');this.stage.style.setProperty('--scene-scale',String(scale));this.stage.classList.toggle('chronicles-portrait',portrait);
     const badge=portrait?{avatar:52,pad:10,gap:12,name:15,role:11}:{avatar:62,pad:12,gap:16,name:17,role:13};
-    for(const [name,value]of Object.entries(badge))this.stage.style.setProperty('--badge-'+name,Math.round(value*scale)+'px');
+    for(const [name,value]of Object.entries(badge))this.stage.style.setProperty('--badge-'+name,Math.round(value*scale*1.5)+'px');
     const values:Record<string,number>={font:font*2,line:Math.round(font*1.35)*2,px:Math.round((portrait?20:26)*scale),py:Math.round((portrait?10:14)*scale),max:Math.min(r.width*.9,(portrait?520:960)*scale)+2*Math.round((portrait?20:26)*scale),minWidth:Math.round(200*scale),minHeight:Math.round(38*scale)};
     this.captions.style.setProperty('--caption-clearance',(portrait?36:24)+'px');this.captions.style.setProperty('--caption-gap',Math.round(20*scale)+'px');
     for(const [name,value]of Object.entries(values))this.captions.style.setProperty('--caption-'+name,value+'px');

@@ -2018,8 +2018,11 @@
         </p>
 
         <div class="hero-actions" style="justify-content: center;">
-          <button class="plbx-cta-btn" style="padding: 13px 32px; font-size: 15px;" onclick="goToPlayerAndLaunch()">
-            Смотреть
+          <button class="plbx-cta-btn" style="padding: 13px 32px; font-size: 15px;" onclick="goToPlayerAndLaunch('updated')">
+            Смотреть серию
+          </button>
+          <button class="plbx-cta-btn" style="padding: 13px 32px; font-size: 15px; background: rgba(0, 245, 212, 0.12); color: var(--accent-cyan); border: 1px solid var(--accent-cyan);" onclick="goToPlayerAndLaunch('teaser')">
+            Смотреть тизер
           </button>
           <button class="btn-secondary" onclick="document.getElementById('crew').scrollIntoView({behavior: 'smooth'})">
             Личный состав
@@ -2329,6 +2332,7 @@
     <div class="movie-version-switcher" role="group" aria-label="Версия интерактивного фильма">
       <button class="movie-version-button" type="button" data-movie-version="updated" aria-label="Текущая версия v2.0" aria-pressed="true" aria-controls="gameIframe" onclick="selectMovieVersion('updated')">v2.0</button>
       <button class="movie-version-button" type="button" data-movie-version="previous" aria-label="Предыдущая версия v1.0" aria-pressed="false" aria-controls="gameIframe" onclick="selectMovieVersion('previous')">v1.0</button>
+      <button class="movie-version-button" type="button" data-movie-version="teaser" aria-label="Тизер" aria-pressed="false" aria-controls="gameIframe" onclick="selectMovieVersion('teaser')">Тизер</button>
     </div>
     <p class="movie-version-note">При смене версии просмотр начинается сначала.</p>
 
@@ -2379,10 +2383,11 @@
     const MOVIE_VERSIONS = {
       updated: { src: 'game.html?v=chronicles_20261122_vika_original_lips', title: 'Интерактивный фильм — v2.0' },
       previous: { src: 'game-previous.html?v=before_interactive_655ba3e', title: 'Интерактивный фильм — v1.0' },
+      teaser: { src: 'teaser.html?v=trailer_v24_20261129', title: 'Тизер — Четырнадцатый цикл (V24)' },
     };
 
     function selectMovieVersion(version, updateUrl = true) {
-      if ((version !== 'updated' && version !== 'previous') || version === selectedMovieVersion) return;
+      if (!MOVIE_VERSIONS[version] || version === selectedMovieVersion) return;
       const currentFrame = document.getElementById('gameIframe');
       if (!currentFrame) return;
       const wasLaunched = isGameLaunched;
@@ -2400,12 +2405,18 @@
       document.querySelectorAll('[data-movie-version]').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.movieVersion === version));
       });
+      const startBtn = document.getElementById('startMovieBtn');
+      if (startBtn) {
+        startBtn.textContent = version === 'teaser'
+          ? '[ ▶ ЗАПУСТИТЬ ТИЗЕР ]'
+          : '[ ▶ ЗАПУСТИТЬ ИНТЕРАКТИВНЫЙ ФИЛЬМ ]';
+      }
       const directLink = document.getElementById('directMovieLink');
       if (directLink) directLink.setAttribute('href', movie.src);
 
       if (updateUrl) {
         const url = new URL(window.location.href);
-        if (version === 'previous') url.searchParams.set('film', 'previous');
+        if (version === 'previous' || version === 'teaser') url.searchParams.set('film', version);
         else url.searchParams.delete('film');
         try { window.history.replaceState(null, '', url); } catch { /* Local file URLs may restrict history. */ }
       }
@@ -2432,7 +2443,10 @@
       }
     }
 
-    function goToPlayerAndLaunch() {
+    function goToPlayerAndLaunch(version = 'updated') {
+      if (version && version !== selectedMovieVersion) {
+        selectMovieVersion(version);
+      }
       const playerEl = document.getElementById('playable-area');
       if (playerEl) {
         playerEl.scrollIntoView({ behavior: 'smooth' });
@@ -2440,8 +2454,9 @@
       launchGame();
     }
 
-    if (new URLSearchParams(window.location.search).get('film') === 'previous') {
-      selectMovieVersion('previous', false);
+    const initialFilmParam = new URLSearchParams(window.location.search).get('film');
+    if (initialFilmParam === 'previous' || initialFilmParam === 'teaser') {
+      selectMovieVersion(initialFilmParam, false);
     }
 
     // Crew Members Canonical Data
@@ -3071,20 +3086,45 @@
       let isPaused = false;
       let animFrameId = null;
 
+      let renderSeq = 0;
+
       function renderSlide(index) {
         const person = CREW_DATA[index];
         if (!person) return;
 
+        const seq = ++renderSeq;
         const targetImg = activeSlot === 'A' ? imgB : imgA;
         const currentImg = activeSlot === 'A' ? imgA : imgB;
 
-        targetImg.src = person.photoLore;
-        targetImg.alt = person.name;
+        const reveal = () => {
+          if (seq !== renderSeq) return;
+          targetImg.classList.add('active');
+          currentImg.classList.remove('active');
+          activeSlot = targetImg === imgA ? 'A' : 'B';
+        };
 
-        targetImg.classList.add('active');
-        currentImg.classList.remove('active');
+        // Hide stale bitmap immediately so a previous person's photo never shows under a new title while loading.
+        targetImg.classList.remove('active');
+        targetImg.onload = reveal;
+        targetImg.onerror = () => { if (seq === renderSeq) currentImg.classList.remove('active'); };
 
-        activeSlot = activeSlot === 'A' ? 'B' : 'A';
+        if (targetImg.getAttribute('src') === person.photoLore && targetImg.complete && targetImg.naturalWidth > 0) {
+          reveal();
+        } else {
+          currentImg.classList.remove('active');
+          targetImg.src = person.photoLore;
+          targetImg.alt = person.name;
+          if (targetImg.complete && targetImg.naturalWidth > 0) {
+            reveal();
+          }
+        }
+
+        // Preload next portrait in background
+        const nextPerson = CREW_DATA[(index + 1) % CREW_DATA.length];
+        if (nextPerson && nextPerson.photoLore) {
+          const preload = new Image();
+          preload.src = nextPerson.photoLore;
+        }
 
         if (badge) {
           // Universe title/rank in brackets only
