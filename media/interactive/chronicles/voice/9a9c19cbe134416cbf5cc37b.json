@@ -1,0 +1,23 @@
+{
+  "id": "TRAILER.V12.NAME_CHRISTIAN",
+  "text": "Кристиан.",
+  "text_sha256": "9a9c19cbe134416cbf5cc37b3c9c43bf8357518e798523a2cdfccce73813c13f",
+  "file": "media/interactive/chronicles/voice/9a9c19cbe134416cbf5cc37b.mp3",
+  "duration": 1.0681,
+  "words": [
+    {
+      "text": "Кристиан.",
+      "start": 0.0,
+      "end": 1.068
+    }
+  ],
+  "audio_sha256": "3482a6cf3196daed1ae1f1045f8fc72a283225f54391bc889da01f6ccf738b7e",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

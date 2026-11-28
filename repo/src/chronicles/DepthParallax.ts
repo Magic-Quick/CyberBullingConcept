@@ -1,5 +1,5 @@
 import type { DepthProfile } from './parallaxAssets';
-import { depthControlBlend, depthViewport, depthFramingZoom, depthEase, depthMotion, depthPointer, type DepthMotion } from './depthGeometry';
+import { depthControlBlend, depthViewport, depthFramingZoom, depthEase, depthMotion, depthPointer, shipFlightMotion, type DepthMotion } from './depthGeometry';
 
 const vertex=`#version 300 es
 in vec2 aPosition;
@@ -11,7 +11,7 @@ in vec2 vUv;out vec4 finalColor;
 uniform sampler2D uColor;uniform sampler2D uDepth;
 uniform vec2 uCamera;uniform vec2 uCover;uniform float uStrength;uniform float uAspect;
 uniform vec2 uSpan;uniform vec2 uCenter;
-uniform bool uContain;
+uniform bool uContain;uniform bool uForeground;
 float heightAt(vec2 uv){return texture(uDepth,clamp(uv,vec2(.001),vec2(.999))).r;}
 vec2 projectDepth(vec2 base,vec2 ray){
   vec2 uv=base+ray*.5,previous=uv;
@@ -28,6 +28,12 @@ void main(){
   vec2 base=(vUv-.5)*uSpan+uCenter;
   vec2 ray=uCamera*uStrength*vec2(1.0,uAspect)*uCover;
   vec2 uv=dot(ray,ray)<.00000001?base:projectDepth(base,ray);
+  if(uForeground){
+    if(any(lessThan(uv,vec2(0.0)))||any(greaterThan(uv,vec2(1.0))))discard;
+    vec4 color=texture(uColor,uv);
+    if(color.a<.01)discard;
+    finalColor=color;return;
+  }
   if(uContain&&(any(lessThan(uv,vec2(0.0)))||any(greaterThan(uv,vec2(1.0))))){finalColor=vec4(.018,.020,.025,1.0);return;}
   finalColor=texture(uColor,clamp(uv,vec2(.001),vec2(.999)));
 }`;
@@ -45,6 +51,7 @@ export class DepthParallax {
   private contextEpoch=0;
   private loading=false;
   private pair?:Pair;
+  private fgPair?:Pair;
   private source='';
   private profile?:DepthProfile;
   private generation=0;
@@ -53,6 +60,7 @@ export class DepthParallax {
   private dirty=true;
   private x=0;private y=0;private tx=0;private ty=0;
   private zoom=1.025;private panX=0;private panY=0;
+  private fgX=0;private fgY=0;private fgZoom=1.01;private fgPanX=0;private fgPanY=0;
   private lastPointer=-Infinity;private manualMix=0;private motionSeed='';
   private last=performance.now();
   private host?:HTMLElement;
@@ -98,7 +106,7 @@ export class DepthParallax {
       this.gl=gl;this.program=program;this.buffer=gl.createBuffer()!;gl.bindBuffer(gl.ARRAY_BUFFER,this.buffer);
       gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
       gl.useProgram(program);const pos=gl.getAttribLocation(program,'aPosition');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
-      for(const name of ['uColor','uDepth','uCamera','uCover','uStrength','uAspect','uSpan','uCenter','uContain'])this.locations.set(name,gl.getUniformLocation(program,name));
+      for(const name of ['uColor','uDepth','uCamera','uCover','uStrength','uAspect','uSpan','uCenter','uContain','uForeground'])this.locations.set(name,gl.getUniformLocation(program,name));
       gl.uniform1i(this.locations.get('uColor')!,0);gl.uniform1i(this.locations.get('uDepth')!,1);
       const debug=gl.getExtension('WEBGL_debug_renderer_info');this.canvas.dataset.gpu=String(debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));
       return true;
@@ -107,27 +115,37 @@ export class DepthParallax {
   setSource(url:string|undefined,profile:DepthProfile|undefined):void{
     this.bindHost();
     const source=url??'';
-    if(source===this.source&&profile?.depthUrl===this.profile?.depthUrl){if(profile?.strength!==this.profile?.strength)this.dirty=true;this.profile=profile;return;}
+    if(source===this.source&&profile?.depthUrl===this.profile?.depthUrl&&profile?.foreground?.colorUrl===this.profile?.foreground?.colorUrl){if(profile?.strength!==this.profile?.strength)this.dirty=true;this.profile=profile;return;}
     const generation=++this.generation;this.source=source;this.profile=profile;this.dirty=true;
-    this.x=0;this.y=0;this.last=performance.now();
-    if(!source||!profile||this.reduced.matches||!this.init()){this.loading=false;this.pair=undefined;this.hide();return;}
-    const key=this.cacheKey(source,profile),cached=this.cache.get(key);
-    if(cached){this.cache.delete(key);this.cache.set(key,cached);this.pair=cached;this.loading=false;return;}
+    this.x=0;this.y=0;this.fgX=0;this.fgY=0;this.last=performance.now();
+    if(!source||!profile||this.reduced.matches||!this.init()){this.loading=false;this.pair=undefined;this.fgPair=undefined;this.hide();return;}
+    const bgColor=profile.background?.colorUrl??source,bgDepth=profile.background?.depthUrl??profile.depthUrl;
+    const fgColor=profile.foreground?.colorUrl,fgDepth=profile.foreground?.depthUrl;
+    const cachedBg=this.cache.get(this.pairKey(bgColor,bgDepth));
+    const cachedFg=fgColor&&fgDepth?this.cache.get(this.pairKey(fgColor,fgDepth)):undefined;
+    if(cachedBg&&(!fgColor||cachedFg)){
+      this.touchCache(this.pairKey(bgColor,bgDepth),cachedBg);
+      if(fgColor&&fgDepth&&cachedFg)this.touchCache(this.pairKey(fgColor,fgDepth),cachedFg);
+      this.pair=cachedBg;this.fgPair=cachedFg;this.loading=false;return;
+    }
     // Keep the last GPU frame until the next pair is ready, then cut once.
     // Never expose a flat new image followed by its differently framed GPU copy.
     this.loading=true;this.image.dataset.depthActive='true';
     this.canvas.dataset.depthState='loading';
-    void this.loadPair(source,profile).then(pair=>{
+    const bgTask=this.loadPair(bgColor,bgDepth);
+    const fgTask=fgColor&&fgDepth?this.loadPair(fgColor,fgDepth):Promise.resolve(undefined);
+    void Promise.all([bgTask,fgTask]).then(([pair,fgPair])=>{
       if(this.destroyed||generation!==this.generation)return;
-      this.pair=pair;this.loading=false;this.dirty=true;this.prune();
-    }).catch(error=>{if(generation===this.generation){this.loading=false;this.pair=undefined;this.canvas.dataset.depthState='fallback';this.hide();console.warn('[Depth] Keeping original picture',error);}});
+      this.pair=pair;this.fgPair=fgPair;this.loading=false;this.dirty=true;this.prune();
+    }).catch(error=>{if(generation===this.generation){this.loading=false;this.pair=undefined;this.fgPair=undefined;this.canvas.dataset.depthState='fallback';this.hide();console.warn('[Depth] Keeping original picture',error);}});
   }
-  private cacheKey(source:string,profile:DepthProfile):string{return source+'|'+profile.depthUrl;}
-  private loadPair(source:string,profile:DepthProfile):Promise<Pair>{
-    const key=this.cacheKey(source,profile),cached=this.cache.get(key);if(cached)return Promise.resolve(cached);
+  private pairKey(colorUrl:string,depthUrl:string):string{return colorUrl+'|'+depthUrl;}
+  private touchCache(key:string,pair:Pair):void{this.cache.delete(key);this.cache.set(key,pair);}
+  private loadPair(colorUrl:string,depthUrl:string):Promise<Pair>{
+    const key=this.pairKey(colorUrl,depthUrl),cached=this.cache.get(key);if(cached)return Promise.resolve(cached);
     const pending=this.pending.get(key);if(pending)return pending;
     const gl=this.gl!,epoch=this.contextEpoch;
-    const color=new Image(),map=new Image();color.decoding='async';map.decoding='async';color.src=source;map.src=profile.depthUrl;
+    const color=new Image(),map=new Image();color.decoding='async';map.decoding='async';color.src=colorUrl;map.src=depthUrl;
     const task=Promise.all([color.decode(),map.decode()]).then(()=>{
       if(this.destroyed||epoch!==this.contextEpoch||this.failed||gl!==this.gl)throw new Error('Obsolete GPU request');
       const upload=(image:HTMLImageElement)=>{
@@ -142,16 +160,33 @@ export class DepthParallax {
   }
   private prune():void{
     if(!this.gl)return;
-    const requested=this.profile?this.cacheKey(this.source,this.profile):'';
-    while(this.cache.size>3){
-      const entry=[...this.cache].find(([key,pair])=>key!==requested&&pair!==this.pair);if(!entry)break;
+    const bgKey=this.profile?this.pairKey(this.profile.background?.colorUrl??this.source,this.profile.background?.depthUrl??this.profile.depthUrl):'';
+    const fgKey=this.profile?.foreground?this.pairKey(this.profile.foreground.colorUrl,this.profile.foreground.depthUrl):'';
+    const maxPairs=this.fgPair?4:3;
+    while(this.cache.size>maxPairs){
+      const entry=[...this.cache].find(([key,pair])=>key!==bgKey&&key!==fgKey&&pair!==this.pair&&pair!==this.fgPair);if(!entry)break;
       const [key,pair]=entry;this.cache.delete(key);this.gl.deleteTexture(pair.color);this.gl.deleteTexture(pair.depth);
     }
     this.canvas.dataset.texturePairs=String(this.cache.size);
   }
   prefetch(sources:{url:string;profile:DepthProfile}[]):void{
     if(this.reduced.matches||!this.init())return;
-    for(const item of sources.slice(0,2))void this.loadPair(item.url,item.profile).catch(()=>{});
+    for(const item of sources.slice(0,2)){
+      const p=item.profile;
+      void this.loadPair(p.background?.colorUrl??item.url,p.background?.depthUrl??p.depthUrl).catch(()=>{});
+      if(p.foreground)void this.loadPair(p.foreground.colorUrl,p.foreground.depthUrl).catch(()=>{});
+    }
+  }
+  private drawLayer(pair:Pair,camX:number,camY:number,cover:[number,number],strength:number,viewAspect:number,span:number[],center:number[],contain:boolean,foreground:boolean):void{
+    const gl=this.gl!;
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,pair.color);
+    gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,pair.depth);
+    gl.uniform2f(this.locations.get('uCamera')!,camX,camY);gl.uniform2f(this.locations.get('uCover')!,cover[0],cover[1]);
+    gl.uniform1f(this.locations.get('uStrength')!,strength);gl.uniform1f(this.locations.get('uAspect')!,viewAspect);
+    gl.uniform2f(this.locations.get('uSpan')!,span[0],span[1]);gl.uniform2f(this.locations.get('uCenter')!,center[0],center[1]);
+    gl.uniform1i(this.locations.get('uContain')!,contain?1:0);
+    gl.uniform1i(this.locations.get('uForeground')!,foreground?1:0);
+    gl.drawArrays(gl.TRIANGLES,0,6);
   }
   render(disabled=false,seek=false,motion?:DepthMotion):void{
     const now=performance.now(),dt=(now-this.last)/1000;this.last=now;
@@ -164,27 +199,44 @@ export class DepthParallax {
     if(this.loading){this.image.dataset.depthActive='true';return;}
     if(!this.pair||!this.profile||!this.gl){this.hide();return;}
     const r=this.image.getBoundingClientRect();if(r.width<=0||r.height<=0){this.hide();return;}
-    // Narrow screens keep the complete illustration instead of magnifying a portrait crop.
-    const framing=contain?undefined:this.profile;
-    const restingZoom=framing?.motion==='drift'?(framing.zoom??1)*1.02:framing?.zoom??1.025;
-    const motionFraming=framing?.motion==='drift'?{...framing,maxZoom:depthFramingZoom(this.profile.width/this.profile.height,viewAspect,this.profile.strength,Infinity,framing.safeY)}:framing;
-    const auto=motion?depthMotion(motion,motionFraming):{x:0,y:0,zoom:restingZoom,panX:0,panY:0,panRangeX:0};
-    const portrait=framing?.portrait;
-    const composition=portrait&&motion?.portraitAnchorX!==undefined?{...portrait,anchor:[motion.portraitAnchorX,portrait.anchor[1]]}:portrait;
     const manual=now-this.lastPointer<1300;
     this.manualMix=depthControlBlend(this.manualMix,manual,dt);
     const mix=this.manualMix;
-    const tx=auto.x*(1-mix)+this.tx*mix,ty=auto.y*(1-mix)+this.ty*mix;
-    // Pointer control changes only depth orientation. The authored 2D move keeps
-    // its own film clock, scale and position throughout takeover and release.
-    const targetZoom=depthFramingZoom(this.profile.width/this.profile.height,viewAspect,this.profile.strength,auto.zoom,framing?.safeY);
-    const targetPanX=auto.panX,targetPanY=auto.panY;
+    const isShipFlight=this.profile.flight==='ship'&&Boolean(this.fgPair&&this.profile.background&&this.profile.foreground);
+    const framing=contain?undefined:this.profile;
     const newShot=Boolean(motion&&motion.seed!==this.motionSeed);
-    if(seek||newShot){this.x=tx;this.y=ty;this.zoom=targetZoom;this.panX=targetPanX;this.panY=targetPanY;this.motionSeed=motion?.seed??'';this.dirty=true;}
-    const x=depthEase(this.x,tx,dt),y=depthEase(this.y,ty,dt);
-    const zoom=depthFramingZoom(this.profile.width/this.profile.height,viewAspect,this.profile.strength,depthEase(this.zoom,targetZoom,dt),framing?.safeY),panX=depthEase(this.panX,targetPanX,dt),panY=depthEase(this.panY,targetPanY,dt);
-    this.dirty ||= x!==this.x||y!==this.y||zoom!==this.zoom||panX!==this.panX||panY!==this.panY;
-    this.x=x;this.y=y;this.zoom=zoom;this.panX=panX;this.panY=panY;
+    let autoPanRangeX=0;
+    let composition=framing?.portrait;
+    if(isShipFlight){
+      const flight=shipFlightMotion(motion??{time:0,duration:8});
+      const txBg=flight.bg.x*(1-mix)+this.tx*.6*mix,tyBg=flight.bg.y*(1-mix)+this.ty*.6*mix;
+      const txFg=flight.fg.x*(1-mix)+this.tx*mix,tyFg=flight.fg.y*(1-mix)+this.ty*mix;
+      if(seek||newShot){
+        this.x=txBg;this.y=tyBg;this.zoom=flight.bg.zoom;this.panX=flight.bg.panX;this.panY=flight.bg.panY;
+        this.fgX=txFg;this.fgY=tyFg;this.fgZoom=flight.fg.zoom;this.fgPanX=flight.fg.panX;this.fgPanY=flight.fg.panY;
+        this.motionSeed=motion?.seed??'';this.dirty=true;
+      }
+      const x=depthEase(this.x,txBg,dt),y=depthEase(this.y,tyBg,dt),zoom=depthEase(this.zoom,flight.bg.zoom,dt),panX=depthEase(this.panX,flight.bg.panX,dt),panY=depthEase(this.panY,flight.bg.panY,dt);
+      const fgX=depthEase(this.fgX,txFg,dt),fgY=depthEase(this.fgY,tyFg,dt),fgZoom=depthEase(this.fgZoom,flight.fg.zoom,dt),fgPanX=depthEase(this.fgPanX,flight.fg.panX,dt),fgPanY=depthEase(this.fgPanY,flight.fg.panY,dt);
+      this.dirty ||= x!==this.x||y!==this.y||zoom!==this.zoom||panX!==this.panX||panY!==this.panY||fgX!==this.fgX||fgY!==this.fgY||fgZoom!==this.fgZoom||fgPanX!==this.fgPanX||fgPanY!==this.fgPanY;
+      this.x=x;this.y=y;this.zoom=zoom;this.panX=panX;this.panY=panY;
+      this.fgX=fgX;this.fgY=fgY;this.fgZoom=fgZoom;this.fgPanX=fgPanX;this.fgPanY=fgPanY;
+    }else{
+      const restingZoom=framing?.motion==='drift'?(framing.zoom??1)*1.02:framing?.zoom??1.025;
+      const motionFraming=framing?.motion==='drift'?{...framing,maxZoom:depthFramingZoom(this.profile.width/this.profile.height,viewAspect,this.profile.strength,Infinity,framing.safeY)}:framing;
+      const auto=motion?depthMotion(motion,motionFraming):{x:0,y:0,zoom:restingZoom,panX:0,panY:0,panRangeX:0};
+      autoPanRangeX=auto.panRangeX??0;
+      const portrait=framing?.portrait;
+      composition=portrait&&motion?.portraitAnchorX!==undefined?{...portrait,anchor:[motion.portraitAnchorX,portrait.anchor[1]]}:portrait;
+      const tx=auto.x*(1-mix)+this.tx*mix,ty=auto.y*(1-mix)+this.ty*mix;
+      const targetZoom=depthFramingZoom(this.profile.width/this.profile.height,viewAspect,this.profile.strength,auto.zoom,framing?.safeY);
+      const targetPanX=auto.panX,targetPanY=auto.panY;
+      if(seek||newShot){this.x=tx;this.y=ty;this.zoom=targetZoom;this.panX=targetPanX;this.panY=targetPanY;this.motionSeed=motion?.seed??'';this.dirty=true;}
+      const x=depthEase(this.x,tx,dt),y=depthEase(this.y,ty,dt);
+      const zoom=depthFramingZoom(this.profile.width/this.profile.height,viewAspect,this.profile.strength,depthEase(this.zoom,targetZoom,dt),framing?.safeY),panX=depthEase(this.panX,targetPanX,dt),panY=depthEase(this.panY,targetPanY,dt);
+      this.dirty ||= x!==this.x||y!==this.y||zoom!==this.zoom||panX!==this.panX||panY!==this.panY;
+      this.x=x;this.y=y;this.zoom=zoom;this.panX=panX;this.panY=panY;
+    }
     const css=this.image.style.cssText;
     if(this.canvas.style.cssText!==css){this.canvas.style.cssText=css;this.dirty=true;}
     const w=this.image.offsetWidth,h=this.image.offsetHeight;
@@ -193,15 +245,23 @@ export class DepthParallax {
     if(this.canvas.width!==width||this.canvas.height!==height){this.canvas.width=width;this.canvas.height=height;this.dirty=true;}
     const gl=this.gl;
     if(this.dirty||this.canvas.hidden){
-      const {cover,span,center}=depthViewport(this.profile.width/this.profile.height,w/Math.max(1,h),this.profile.strength,this.zoom,this.panX,this.panY,position,contain,framing?.safeY,composition,auto.panRangeX);
+      const aspect=w/Math.max(1,h);
       gl.viewport(0,0,width,height);gl.useProgram(this.program!);
-      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.pair.color);
-      gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,this.pair.depth);
-      gl.uniform2f(this.locations.get('uCamera')!,this.x,this.y);gl.uniform2f(this.locations.get('uCover')!,cover[0],cover[1]);
-      gl.uniform1f(this.locations.get('uStrength')!,this.profile.strength);gl.uniform1f(this.locations.get('uAspect')!,w/Math.max(1,h));
-      gl.uniform2f(this.locations.get('uSpan')!,span[0],span[1]);gl.uniform2f(this.locations.get('uCenter')!,center[0],center[1]);
-      gl.uniform1i(this.locations.get('uContain')!,contain?1:0);
-      gl.drawArrays(gl.TRIANGLES,0,6);this.dirty=false;
+      if(isShipFlight&&this.fgPair&&this.profile.background&&this.profile.foreground){
+        const bg=this.profile.background,fg=this.profile.foreground;
+        const fgView=depthViewport(fg.width/fg.height,aspect,fg.strength,this.fgZoom,this.fgPanX,this.fgPanY,position,contain);
+        const bgView=contain?{cover:fgView.cover,span:[fgView.span[0]*(fg.width/fg.height)/(bg.width/bg.height),fgView.span[1]],center:[.5+this.panX,.5+this.panY]}:depthViewport(bg.width/bg.height,aspect,bg.strength,this.zoom,this.panX,this.panY,position,false);
+        gl.disable(gl.BLEND);
+        this.drawLayer(this.pair,this.x,this.y,bgView.cover,bg.strength,aspect,bgView.span,bgView.center,contain,false);
+        gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+        this.drawLayer(this.fgPair,this.fgX,this.fgY,fgView.cover,fg.strength,aspect,fgView.span,fgView.center,contain,true);
+        gl.disable(gl.BLEND);
+      }else{
+        const {cover,span,center}=depthViewport(this.profile.width/this.profile.height,aspect,this.profile.strength,this.zoom,this.panX,this.panY,position,contain,framing?.safeY,composition,autoPanRangeX);
+        gl.disable(gl.BLEND);
+        this.drawLayer(this.pair,this.x,this.y,cover,this.profile.strength,aspect,span,center,contain,false);
+      }
+      this.dirty=false;
     }
     this.canvas.hidden=false;this.image.dataset.depthActive='true';this.canvas.dataset.depthState='ready';this.canvas.dataset.depthSource=this.source;
     this.canvas.dataset.camera=`${this.x.toFixed(3)},${this.y.toFixed(3)}`;

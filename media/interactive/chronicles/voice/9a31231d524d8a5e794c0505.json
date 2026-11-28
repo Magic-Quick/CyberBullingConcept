@@ -1,0 +1,28 @@
+{
+  "id": "TRAILER.V12.NAME_EDIK",
+  "text": "Эдуард Левин.",
+  "text_sha256": "9a31231d524d8a5e794c0505171d828ef8b3bb98ad5c119823e71a2cd831cebd",
+  "file": "media/interactive/chronicles/voice/9a31231d524d8a5e794c0505.mp3",
+  "duration": 1.5325,
+  "words": [
+    {
+      "text": "Эдуард",
+      "start": 0.0,
+      "end": 0.639
+    },
+    {
+      "text": "Левин.",
+      "start": 0.731,
+      "end": 1.533
+    }
+  ],
+  "audio_sha256": "55e7784bdcd1d166dd20955f212efe762cd7c3e7abc145d4564cd07040e0384b",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

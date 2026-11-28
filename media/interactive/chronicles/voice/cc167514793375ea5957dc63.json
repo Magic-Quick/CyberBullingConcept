@@ -1,0 +1,43 @@
+{
+  "id": "TRAILER.V12.NAME_ARTEM_EGOR",
+  "text": "Артём Хухро и Егор Ткачёв.",
+  "text_sha256": "cc167514793375ea5957dc63512a70dce2b28d369cf1e4d74e2e1c6fd647c77b",
+  "file": "media/interactive/chronicles/voice/cc167514793375ea5957dc63.mp3",
+  "duration": 2.2756,
+  "words": [
+    {
+      "text": "Артём",
+      "start": 0.0,
+      "end": 0.441
+    },
+    {
+      "text": "Хухро",
+      "start": 0.511,
+      "end": 0.882
+    },
+    {
+      "text": "и",
+      "start": 0.964,
+      "end": 1.057
+    },
+    {
+      "text": "Егор",
+      "start": 1.08,
+      "end": 1.335
+    },
+    {
+      "text": "Ткачёв.",
+      "start": 1.382,
+      "end": 2.276
+    }
+  ],
+  "audio_sha256": "fa1781d6d8dbe4bf7bdbad4d78f95205c9f12680bf863c2ae2eb1b1f36de80f6",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

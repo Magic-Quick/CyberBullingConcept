@@ -102,3 +102,14 @@ export function depthMotion({time,duration,seed,pace}:DepthMotion,framing:DepthF
   const zoom=framing.zoom??(1.012+.035*Math.min(1,Math.max(.12,duration/14))*((hash&8)?1-progress:progress));
   return {x,y,zoom,panX:x*.007,panY:y*.007};
 }
+export interface ShipFlightPose { x:number; y:number; zoom:number; panX:number; panY:number; }
+/** Multi-plane flight: stars/space drift backward (right) while the Ark flies forward (left + push-in). */
+export function shipFlightMotion({time,duration}:Pick<DepthMotion,'time'|'duration'>):{bg:ShipFlightPose;fg:ShipFlightPose}{
+  const p=duration>=20?(Math.max(0,time)%DEPTH_ORBIT_SECONDS)/DEPTH_ORBIT_SECONDS:Math.max(0,Math.min(1,time/Math.max(.001,duration)));
+  const travel=duration>=20?1:Math.min(1,Math.max(.45,duration/7));
+  const drift=Math.sin(p*Math.PI*2);
+  return {
+    bg:{x:.35*drift,y:.18*Math.cos(p*Math.PI),zoom:1.02,panX:.025-.11*travel*p,panY:-.002*(p-.5)},
+    fg:{x:.55*drift-.35*(p-.5),y:.25*Math.cos(p*Math.PI),zoom:1.01+.065*travel*p,panX:-.02+.075*travel*p,panY:-.005*(p-.5)},
+  };
+}

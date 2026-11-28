@@ -1,0 +1,28 @@
+{
+  "id": "TRAILER.V12.NAME_MAMUSIN",
+  "text": "Максим Мамусин.",
+  "text_sha256": "81910477da3357b5c7cdea8e6ff74a4bbf4ada2a76759d42f3d2a3ff59430006",
+  "file": "media/interactive/chronicles/voice/81910477da3357b5c7cdea8e.mp3",
+  "duration": 1.4861,
+  "words": [
+    {
+      "text": "Максим",
+      "start": 0.0,
+      "end": 0.546
+    },
+    {
+      "text": "Мамусин.",
+      "start": 0.627,
+      "end": 1.486
+    }
+  ],
+  "audio_sha256": "a91671565aa8e296de2493f5ba65ac8cc95c59e3c446528df726c7362fde0cf2",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

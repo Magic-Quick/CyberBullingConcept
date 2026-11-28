@@ -145,6 +145,7 @@ export class ChroniclesApp {
     const doc=parseProject(markdown);this.project=doc.project;this.markdown=doc.markdown;
     this.rememberBaseline();
     this.audio=new AudioMixer(id=>assetUrl(this.project,id));
+    if(this.project.id.includes('trailer')){this.audio.musicVolume=1;this.audio.effectsVolume=1;}
     this.audio.onAudioError=id=>{this.message('Не загрузилась запись. Доступен текст реплики.');this.showMissing(this.segmentId??this.project.clips.find(c=>c.id===id)?.utteranceId,()=>this.endSegment());};
     this.build();
     this.panel=new DirectorPanel({
@@ -541,6 +542,9 @@ export class ChroniclesApp {
       if(contextClip&&contextClip.enabled!==false&&!this.project.tracks.find(t=>t.id===contextClip.trackId)?.hidden&&!clips.some(c=>c.id===contextClip.id))clips=[...clips,contextClip];
     }
     const frames=clips.filter(c=>c.kind==='frame');let frame=frames[frames.length-1];
+    const starfieldOpening=Boolean(this.opening&&frame?.assetId==='image:trailer-existing-starfield');
+    if(this.opening&&!inOpening){this.opening.element.hidden=!starfieldOpening;if(starfieldOpening)this.opening.render(this.time,this.playing,seek);}
+    this.picture.element.hidden=starfieldOpening;
     if(!frame&&this.stop&&['game_intro','game_wait','reaction','game_done'].includes(this.phase)&&!this.project.tracks.find(t=>t.id==='V1')?.hidden){
       const introEnd=Math.max(0,...utteranceRanges(this.project,this.stop.gameSceneId).filter(r=>this.stop!.game.introIds.includes(r.id)).map(r=>r.end));
       const allowed=this.project.clips.filter(c=>c.sceneId===this.stop!.gameSceneId&&c.kind==='frame'&&c.enabled!==false&&(!c.event||this.stop!.game.introIds.includes(c.event))&&(resolveTime(this.project,c.sceneId,c.start)??Infinity)<=(this.phase==='game_intro'?Math.min(this.time,introEnd):introEnd));
@@ -549,7 +553,7 @@ export class ChroniclesApp {
     if(frame){const url=frame.assetId?frameAssetUrl(this.project,frame.assetId):undefined;this.picture.setSource(url,scene,this.time,seek,this.preview,depthProfile(this.project.assets.find(a=>a.id===frame.assetId)));this.prefetchPictures(frame,scene,url);if(this.draggingPreviewId!==frame.id)this.transform(this.frame,frame);this.frame.dataset.clipId=frame.id;}
     else{this.picture.setSource(undefined,scene,this.time,seek,this.preview);delete this.frame.dataset.clipId;}
     const motionRange=frame?clipRange(this.project,frame):undefined;
-    this.picture.renderDepth(this.panel.isVisible,seek,frame&&motionRange?{time:Math.max(0,this.time-motionRange.start),duration:motionRange.end-motionRange.start,seed:frame.id,portraitAnchorX:scene.kind==='song'?.4:undefined,pace:scene.kind==='song'?'song':'narration'}:undefined);
+    this.picture.renderDepth(this.panel.isVisible,seek,frame&&motionRange?{time:Math.max(0,this.time-motionRange.start),duration:motionRange.end-motionRange.start,seed:frame.id,portraitAnchorX:scene.kind==='song'?.4:undefined,pace:scene.kind==='song'||this.project.id.includes('trailer')?'song':'narration'}:undefined);
     const frameStart=frame?resolveTime(this.project,frame.sceneId,frame.start):null;
     const cleanPicture=frameStart!==null&&frame?.sceneId===this.sceneId&&this.time-frameStart<(frame?.cleanExposure??0);
     const characterVisible=clips.some(c=>c.kind==='nameplate');

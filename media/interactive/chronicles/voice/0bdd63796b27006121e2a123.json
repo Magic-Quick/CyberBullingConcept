@@ -1,0 +1,28 @@
+{
+  "id": "TRAILER.V12.NAME_KIRILL",
+  "text": "Кирилл Берёзкин.",
+  "text_sha256": "0bdd63796b27006121e2a12336331c44bcf51693bd2e7325392305c238f9d5c5",
+  "file": "media/interactive/chronicles/voice/0bdd63796b27006121e2a123.mp3",
+  "duration": 1.4861,
+  "words": [
+    {
+      "text": "Кирилл",
+      "start": 0.0,
+      "end": 0.406
+    },
+    {
+      "text": "Берёзкин.",
+      "start": 0.488,
+      "end": 1.486
+    }
+  ],
+  "audio_sha256": "7bca2e7e6f655f697a8109ff6c5c18d8de11a256677dbdb9525e2ea506c9b572",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

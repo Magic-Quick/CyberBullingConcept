@@ -1,0 +1,28 @@
+{
+  "id": "TRAILER.V12.NAME_GORIN",
+  "text": "Алексей Горин.",
+  "text_sha256": "6618500dd02d9b8efe4539aee300dc6457e44245ef484d042eecc75c361db879",
+  "file": "media/interactive/chronicles/voice/6618500dd02d9b8efe4539ae.mp3",
+  "duration": 1.3003,
+  "words": [
+    {
+      "text": "Алексей",
+      "start": 0.0,
+      "end": 0.499
+    },
+    {
+      "text": "Горин.",
+      "start": 0.569,
+      "end": 1.3
+    }
+  ],
+  "audio_sha256": "00f840d2557fc9c60880da33f40b7b4cc0687e29fe2b486272e3c1fa6702d254",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}
