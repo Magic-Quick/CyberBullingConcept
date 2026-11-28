@@ -1,0 +1,103 @@
+{
+  "id": "TRAILER.V12.AIRLOCKS",
+  "text": "Персонал это ценит. Правда, шлюзы заварили — эти неблагодарные суки выпрыгивают в открытый космос прямо с дейлика.",
+  "text_sha256": "4b4087d66a405feb534565f7836fddecccb5338608487adfa493701f3b4c3529",
+  "file": "media/interactive/chronicles/voice/4b4087d66a405feb534565f7.mp3",
+  "duration": 8.3127,
+  "words": [
+    {
+      "text": "Персонал",
+      "start": 0.0,
+      "end": 0.65
+    },
+    {
+      "text": "это",
+      "start": 0.731,
+      "end": 0.824
+    },
+    {
+      "text": "ценит.",
+      "start": 0.917,
+      "end": 1.521
+    },
+    {
+      "text": "Правда,",
+      "start": 1.73,
+      "end": 2.136
+    },
+    {
+      "text": "шлюзы",
+      "start": 2.159,
+      "end": 2.531
+    },
+    {
+      "text": "заварили",
+      "start": 2.589,
+      "end": 3.135
+    },
+    {
+      "text": "—",
+      "start": 3.251,
+      "end": 3.425
+    },
+    {
+      "text": "эти",
+      "start": 3.599,
+      "end": 3.796
+    },
+    {
+      "text": "неблагодарные",
+      "start": 3.866,
+      "end": 4.656
+    },
+    {
+      "text": "суки",
+      "start": 4.714,
+      "end": 4.992
+    },
+    {
+      "text": "выпрыгивают",
+      "start": 5.05,
+      "end": 5.677
+    },
+    {
+      "text": "в",
+      "start": 5.735,
+      "end": 5.759
+    },
+    {
+      "text": "открытый",
+      "start": 5.817,
+      "end": 6.211
+    },
+    {
+      "text": "космос",
+      "start": 6.269,
+      "end": 6.722
+    },
+    {
+      "text": "прямо",
+      "start": 6.838,
+      "end": 7.175
+    },
+    {
+      "text": "с",
+      "start": 7.221,
+      "end": 7.256
+    },
+    {
+      "text": "дейлика.",
+      "start": 7.372,
+      "end": 8.313
+    }
+  ],
+  "audio_sha256": "aaf171fa52d2972b41adc1483e4047fea7707044e3e57cc4f39c4761a43432b3",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

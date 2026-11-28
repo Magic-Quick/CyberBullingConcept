@@ -1,10 +1,14 @@
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
+import { watchExternalMedia } from './tools/watch_external_media.mjs';
+import { releaseMedia } from './tools/release_media.mjs';
 
 export default defineConfig({
   base: './',
   cacheDir: '../scratch/movie-vite-cache',
   plugins: [
+    watchExternalMedia(),
+    releaseMedia(),
     viteSingleFile({ useRecommendedBuildConfig: false }),
   ],
   server: {

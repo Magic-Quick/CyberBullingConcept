@@ -1,0 +1,47 @@
+{
+  "text": "Заказчики-Клиентархи открыли огонь. Тридцать семь правок.",
+  "text_sha256": "3b52b671537cedfccf35bb7ad2dd2d0e503ed65c8037ca03a1a5ef506232ad70",
+  "file": "media/interactive/chronicles-trailer/voice/3b52b671537cedfccf35bb7a.mp3",
+  "duration": 4.5976,
+  "words": [
+    {
+      "text": "Заказчики-Клиентархи",
+      "start": 0.0,
+      "end": 1.463
+    },
+    {
+      "text": "открыли",
+      "start": 1.521,
+      "end": 1.939
+    },
+    {
+      "text": "огонь.",
+      "start": 1.997,
+      "end": 2.508
+    },
+    {
+      "text": "Тридцать",
+      "start": 2.833,
+      "end": 3.402
+    },
+    {
+      "text": "семь",
+      "start": 3.448,
+      "end": 3.704
+    },
+    {
+      "text": "правок.",
+      "start": 3.738,
+      "end": 4.598
+    }
+  ],
+  "audio_sha256": "0995f230fba98f8a677bf65ce6f8a976bd8f05e0616c53327b9964d4284eb00a",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

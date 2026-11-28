@@ -7,6 +7,8 @@
     "dev": "vite --configLoader native",
     "build": "python ../tools/chronicles/validate_project.py && vite build --configLoader native && node tools/patch_html.js",
     "build:candidate": "python ../tools/chronicles/validate_project.py --draft && vite build --configLoader native && node tools/patch_html.js --candidate",
+    "build:trailer": "python ../tools/chronicles/validate_project.py --project src/chronicles/trailer-project.md --manifest src/chronicles/trailer-build-manifest.json && vite build --config vite.trailer.config.ts --configLoader native && node tools/patch_html.js --candidate --dist=dist-trailer",
+    "build:trailer-animatic": "python ../tools/chronicles/validate_project.py --project src/chronicles/trailer-animatic-project.md --manifest src/chronicles/trailer-animatic-build-manifest.json && vite build --config vite.trailer-animatic.config.ts --configLoader native && node tools/patch_html.js --candidate --dist=dist-trailer-animatic",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"
   },

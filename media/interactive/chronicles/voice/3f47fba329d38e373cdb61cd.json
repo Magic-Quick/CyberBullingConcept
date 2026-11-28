@@ -1,0 +1,78 @@
+{
+  "text": "Мучения изувеченного плейбака никого не волновали — заказчику нужен был послушный обрубок.",
+  "text_sha256": "3f47fba329d38e373cdb61cda80bca888e13503cfd3155000fc5be72e84a869e",
+  "file": "media/interactive/chronicles/voice/3f47fba329d38e373cdb61cd.mp3",
+  "duration": 7.2446,
+  "words": [
+    {
+      "text": "Мучения",
+      "start": 0.0,
+      "end": 0.72
+    },
+    {
+      "text": "изувеченного",
+      "start": 0.813,
+      "end": 1.591
+    },
+    {
+      "text": "плейбака",
+      "start": 1.637,
+      "end": 2.183
+    },
+    {
+      "text": "никого",
+      "start": 2.229,
+      "end": 2.635
+    },
+    {
+      "text": "не",
+      "start": 2.682,
+      "end": 2.752
+    },
+    {
+      "text": "волновали",
+      "start": 2.786,
+      "end": 3.46
+    },
+    {
+      "text": "—",
+      "start": 3.587,
+      "end": 3.634
+    },
+    {
+      "text": "заказчику",
+      "start": 3.959,
+      "end": 4.934
+    },
+    {
+      "text": "нужен",
+      "start": 5.027,
+      "end": 5.329
+    },
+    {
+      "text": "был",
+      "start": 5.375,
+      "end": 5.503
+    },
+    {
+      "text": "послушный",
+      "start": 5.561,
+      "end": 6.235
+    },
+    {
+      "text": "обрубок.",
+      "start": 6.316,
+      "end": 7.245
+    }
+  ],
+  "audio_sha256": "064eb342f6641d43718f9a54961ef748743b3c3f8b1ed6012c141ffbe7517d6a",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "6FdiiCNjPS1Qv7KHgKIx"
+}

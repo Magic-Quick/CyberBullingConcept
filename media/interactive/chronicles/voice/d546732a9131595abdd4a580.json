@@ -1,0 +1,123 @@
+{
+  "text": "Тем временем аварийная радиограмма от Клиентархов из Сверхъячейки пять суток пролежала в слепой зоне — в обесточенном буфере уведомлений Ока Фокала.",
+  "text_sha256": "d546732a9131595abdd4a5804c5e2ba6016b8f89f246763ceceea0ffec18a59b",
+  "file": "media/interactive/chronicles/voice/d546732a9131595abdd4a580.mp3",
+  "duration": 10.6812,
+  "words": [
+    {
+      "text": "Тем",
+      "start": 0.0,
+      "end": 0.244
+    },
+    {
+      "text": "временем",
+      "start": 0.302,
+      "end": 0.731
+    },
+    {
+      "text": "аварийная",
+      "start": 0.824,
+      "end": 1.393
+    },
+    {
+      "text": "радиограмма",
+      "start": 1.451,
+      "end": 2.206
+    },
+    {
+      "text": "от",
+      "start": 2.264,
+      "end": 2.392
+    },
+    {
+      "text": "Клиентархов",
+      "start": 2.45,
+      "end": 3.111
+    },
+    {
+      "text": "из",
+      "start": 3.228,
+      "end": 3.355
+    },
+    {
+      "text": "Сверхъячейки",
+      "start": 3.402,
+      "end": 4.389
+    },
+    {
+      "text": "пять",
+      "start": 4.435,
+      "end": 4.656
+    },
+    {
+      "text": "суток",
+      "start": 4.69,
+      "end": 5.027
+    },
+    {
+      "text": "пролежала",
+      "start": 5.085,
+      "end": 5.573
+    },
+    {
+      "text": "в",
+      "start": 5.596,
+      "end": 5.619
+    },
+    {
+      "text": "слепой",
+      "start": 5.654,
+      "end": 5.991
+    },
+    {
+      "text": "зоне",
+      "start": 6.06,
+      "end": 6.49
+    },
+    {
+      "text": "—",
+      "start": 6.618,
+      "end": 6.769
+    },
+    {
+      "text": "в",
+      "start": 6.943,
+      "end": 6.978
+    },
+    {
+      "text": "обесточенном",
+      "start": 7.059,
+      "end": 7.779
+    },
+    {
+      "text": "буфере",
+      "start": 7.825,
+      "end": 8.173
+    },
+    {
+      "text": "уведомлений",
+      "start": 8.231,
+      "end": 8.858
+    },
+    {
+      "text": "Ока",
+      "start": 8.975,
+      "end": 9.242
+    },
+    {
+      "text": "Фокала.",
+      "start": 9.288,
+      "end": 10.681
+    }
+  ],
+  "audio_sha256": "44933b16b7cf28db7d2958d8ecf825e2216fe217bc81a04975db6780079325af",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "a1DGwXUuOdNPKS3NXNWC"
+}

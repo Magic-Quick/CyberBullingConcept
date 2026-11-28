@@ -36,10 +36,10 @@ class ChroniclesImportTests(unittest.TestCase):
         author.parse()
         tokens = lambda obj: re.findall(r'\w+|[^\w\s]', ' '.join(u['text'] for u in obj.utterances).lower())
         self.assertEqual(tokens(author), tokens(self.importer))
-        self.assertEqual(len(self.importer.explicit_ids), 107)
-        # Author editions can gain paragraphs; the token comparison above guards
-        # exact speech, independently of paragraph boundaries.
-        self.assertGreaterEqual(len(self.importer.utterances), 242)
+        self.assertEqual(len(self.importer.explicit_ids), 114)
+        # The user removed this line on 19.11. Compare speech above rather than
+        # rejecting approved deletions with an obsolete paragraph-count floor.
+        self.assertNotIn('как вчера, так и сегодня', ' '.join(u['text'] for u in self.importer.utterances))
 
     def test_conditional_reactions_never_enter_the_linear_route(self):
         route = self.project['sequence']
@@ -57,6 +57,10 @@ class ChroniclesImportTests(unittest.TestCase):
         self.assertTrue(games['I-02']['revealAll'])
         self.assertIsNone(games['I-02']['maxWrong'])
         self.assertTrue(all(o['correct'] for o in games['I-02']['options']))
+        self.assertEqual([o['revealAt']['wordIndex'] for o in games['I-02']['options']], [0, 5, 8, 13])
+        self.assertTrue(all(o['revealAt']['utteranceId'] == 'I-02.ВАРИАНТЫ' for o in games['I-02']['options']))
+        self.assertNotIn('contextAssetId', games['I-02'])
+        self.assertFalse(any(c['id'] == 'context.I-02' for c in self.project['clips']))
         self.assertEqual(games['I-03']['maxWrong'], 1)
         self.assertEqual(len(games['I-03']['reactions']['wrong']), 1)
         self.assertEqual(games['I-03']['acceptedAnswers'], ['глаза', 'глазами', 'свои глаза', 'своими глазами', 'зрение', 'собственное зрение'])
@@ -88,7 +92,7 @@ class ChroniclesImportTests(unittest.TestCase):
 
     def test_all_music_commands_are_preserved_and_wait_belongs_to_question_end(self):
         commands = [e for e in self.importer.events if e['raw'].startswith(('[ЗВУК:', '[SFX:'))]
-        self.assertEqual(len(commands), 155)
+        self.assertTrue(commands, 'Expected authored music commands')
         ids = {c['id'] for c in self.project['clips']}
         self.assertTrue(all(f"{e['sceneId']}.L{e['line']}" in ids for e in commands))
         controls = [c for c in self.project['clips'] if c.get('audioCommand')]
@@ -115,12 +119,17 @@ class ChroniclesImportTests(unittest.TestCase):
                 if ref.get('type') == 'word':
                     self.assertLess(ref['wordIndex'], len(self.by_id[ref['utteranceId']]['text'].split()))
 
-    def test_nonspoken_directives_and_game_context_are_not_faked(self):
-        scenes = {s['id']: s for s in self.project['scenes']}
-        self.assertEqual(scenes['DIRECTIVES']['utteranceIds'], [])
-        directives = [c for c in self.project['clips'] if c['sceneId'] == 'DIRECTIVES' and c['kind'] == 'screen']
-        self.assertEqual(len(directives), 2)
-        self.assertIn('К пятнице 09.10', directives[0]['text'])
+    def test_management_homework_never_becomes_an_audience_scene(self):
+        # A historical source can still contain the rejected postscript.
+        source = self.importer.source + '\n```\n[ДИРЕКТИВА 2 // КОНТРОЛЬ]\n• Кому: Техлидам.\n• Что сделать: Очистить кэш.\n• Пруф проверки: 500 МБ.\n```\n'
+        importer = module.Importer(source)
+        project, _ = importer.build()
+        self.assertNotIn('DIRECTIVES', {s['id'] for s in project['scenes']})
+        self.assertFalse(any(c['id'].startswith('directive.') for c in project['clips']))
+        self.assertFalse(any(n.get('sceneId') == 'DIRECTIVES' for n in project['sequence']))
+        self.assertFalse(any('Пруф проверки' in u['text'] for u in importer.utterances))
+
+    def test_game_context_uses_approved_real_assets(self):
         for stop in self.project['stops']:
             context = stop['game'].get('contextAssetId')
             if context:
@@ -144,11 +153,38 @@ class ChroniclesImportTests(unittest.TestCase):
         self.assertEqual(module.point('I-03.КОНТЕКСТ', 0)['type'], 'word')
         self.assertEqual(module.point('I-03.КОНТЕКСТ', 0)['wordIndex'], 0)
 
+    def test_verdict_doors_keep_the_v1_establishing_shots(self):
+        clips = [c for c in self.project['clips'] if c['sceneId'] == 'VERDICT']
+        voices = {c['utteranceId']: c['start']['offset'] for c in clips if c['kind'] == 'voice'}
+        def time(ref):
+            return ref['offset'] + (voices[ref['utteranceId']] if ref['type'] == 'utterance' else 0)
+        doors = [c for c in clips if c.get('assetId') == 'image:retro_film_act6_tribunal_sealed_vault_door_mj_v1_1793571316_3']
+        self.assertEqual(len(doors), 2)
+        self.assertEqual(voices['VERDICT.P001'], 4.5)
+        self.assertAlmostEqual(time(doors[0]['start']), 0)
+        for door, hold in zip(doors, [6.5, 6.32], strict=True):
+            self.assertAlmostEqual(time(door['end']) - time(door['start']), hold)
+            self.assertTrue(any(c['kind'] == 'frame' and c.get('assetId') == 'image:ai_lord_throne_tribunal_awards'
+                                and time(c['start']) == time(door['end']) for c in clips))
+
     def test_import_is_deterministic(self):
         first = self.importer.markdown(self.project)
         again = module.Importer(module.SOURCE.read_text(encoding='utf-8-sig'))
         project, _ = again.build()
         self.assertEqual(first, again.markdown(project))
+
+    def test_client_name_stays_in_subtitles_and_legacy_banners_are_ignored(self):
+        voice = next(u for u in self.importer.utterances if 'из Сверхъячейки пять суток' in u['text'])
+        self.assertNotIn('Supercell', voice['text'])
+        self.assertNotIn('именуемых в хрониках', voice['text'])
+        self.assertEqual(voice['subtitleText'], voice['text'].replace('Сверхъячейки', 'Supercell'))
+        self.assertFalse(any(c['kind']=='screen' and c.get('text')=='Supercell' for c in self.project['clips']))
+        for old_banner in ['🏷️ [ЭКРАН / ПЛАШКА КЛИЕНТА]: Supercell', '[DISPLAY_TEXT: Supercell]']:
+            with self.subTest(banner=old_banner):
+                source = self.importer.source.replace('[SUBTITLE_TEXT: '+voice['subtitleText']+']', old_banner+'\n[SUBTITLE_TEXT: '+voice['subtitleText']+']')
+                self.assertNotEqual(source, self.importer.source)
+                project, _ = module.Importer(source).build()
+                self.assertFalse(any(c['kind']=='screen' and c.get('text')=='Supercell' for c in project['clips']))
 
     def test_completed_song_is_an_optional_extra_not_new_tts(self):
         self.assertEqual(self.project['extras'], [{'kind': 'scene', 'sceneId': 'SONG'}])

@@ -1,0 +1,103 @@
+{
+  "text": "Минуточку, господа знатоки. Тут человек собирается работать без нейросети. Такую фантастику без проверки в эфир не пущу.",
+  "text_sha256": "97ee554c46f50e60d05be274fd14e391d2be6c084547ca78a76f42460f864451",
+  "file": "media/interactive/chronicles/voice/97ee554c46f50e60d05be274.mp3",
+  "duration": 8.4985,
+  "words": [
+    {
+      "text": "Минуточку,",
+      "start": 0.0,
+      "end": 0.755
+    },
+    {
+      "text": "господа",
+      "start": 0.789,
+      "end": 1.184
+    },
+    {
+      "text": "знатоки.",
+      "start": 1.242,
+      "end": 1.916
+    },
+    {
+      "text": "Тут",
+      "start": 2.125,
+      "end": 2.322
+    },
+    {
+      "text": "человек",
+      "start": 2.368,
+      "end": 2.763
+    },
+    {
+      "text": "собирается",
+      "start": 2.81,
+      "end": 3.32
+    },
+    {
+      "text": "работать",
+      "start": 3.355,
+      "end": 3.831
+    },
+    {
+      "text": "без",
+      "start": 3.913,
+      "end": 4.145
+    },
+    {
+      "text": "нейросети.",
+      "start": 4.226,
+      "end": 5.062
+    },
+    {
+      "text": "Такую",
+      "start": 5.12,
+      "end": 5.433
+    },
+    {
+      "text": "фантастику",
+      "start": 5.503,
+      "end": 6.281
+    },
+    {
+      "text": "без",
+      "start": 6.362,
+      "end": 6.56
+    },
+    {
+      "text": "проверки",
+      "start": 6.618,
+      "end": 7.117
+    },
+    {
+      "text": "в",
+      "start": 7.163,
+      "end": 7.198
+    },
+    {
+      "text": "эфир",
+      "start": 7.233,
+      "end": 7.5
+    },
+    {
+      "text": "не",
+      "start": 7.57,
+      "end": 7.639
+    },
+    {
+      "text": "пущу.",
+      "start": 7.674,
+      "end": 8.499
+    }
+  ],
+  "audio_sha256": "b8df5dd0c099c0c945170c142d43e7bd990fc3cfab2542885f4dd89afd298e7d",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "3jZkw9J77S2k79yvvx9B"
+}

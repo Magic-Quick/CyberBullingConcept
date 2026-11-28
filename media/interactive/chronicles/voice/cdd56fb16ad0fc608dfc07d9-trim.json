@@ -1,0 +1,56 @@
+{
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "text": "Толя, покажи жёлтые билды и очередь арта.",
+  "text_sha256": "cdd56fb16ad0fc608dfc07d96386588625ab4914c275d9d0e9548a699e8ee9f5",
+  "file": "media/interactive/chronicles/voice/cdd56fb16ad0fc608dfc07d9-trim.mp3",
+  "duration": 4.35,
+  "audio_sha256": "40abe03035c4a8ce9ff296c5deb38e1f44183c324f9eee309c47fcf02491975e",
+  "words": [
+    {
+      "text": "Толя,",
+      "start": 0.0,
+      "end": 0.604
+    },
+    {
+      "text": "покажи",
+      "start": 0.755,
+      "end": 1.207
+    },
+    {
+      "text": "жёлтые",
+      "start": 1.277,
+      "end": 1.707
+    },
+    {
+      "text": "билды",
+      "start": 1.753,
+      "end": 2.218
+    },
+    {
+      "text": "и",
+      "start": 2.426,
+      "end": 2.554
+    },
+    {
+      "text": "очередь",
+      "start": 2.647,
+      "end": 3.146
+    },
+    {
+      "text": "арта.",
+      "start": 3.262,
+      "end": 3.913
+    }
+  ],
+  "source_generation": "local_trim_of_approved_recording_no_api",
+  "trimSource": "media/interactive/chronicles/voice/33e1281618b16d0b6016245a-take2.mp3",
+  "trimSourceSha256": "6466c5d6c10aca7f8eeba426a1396d41c6284f0e3ea683b8b83d5475805dc8f9",
+  "trimEnd": 4.35
+}

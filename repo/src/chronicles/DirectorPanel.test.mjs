@@ -7,9 +7,11 @@ const transpile = source => ts.transpileModule(source, { compilerOptions: { targ
 const moduleUrl = source => `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`;
 const timing = moduleUrl(transpile(await readFile(new URL('./timeline.ts', import.meta.url), 'utf8')));
 const editing = moduleUrl(transpile(await readFile(new URL('./directorEditing.ts', import.meta.url), 'utf8')));
+const assets = moduleUrl(transpile(await readFile(new URL('./directorAssets.ts', import.meta.url), 'utf8')));
 const source = transpile(await readFile(new URL('./DirectorPanel.ts', import.meta.url), 'utf8'))
   .replace(/from ['"]\.\/timeline['"]/g, `from '${timing}'`)
   .replace(/from ['"]\.\/directorEditing['"]/g, `from '${editing}'`)
+  .replace(/from ['"]\.\/directorAssets['"]/g, `from '${assets}'`)
   .replace(/import css from ['"]\.\/directorPanel\.css\?inline['"];?/, "const css = '';");
 const { DirectorPanel } = await import(moduleUrl(source));
 
@@ -78,4 +80,51 @@ test('asset-less audio commands are persisted as one reversible value', () => {
   assert.equal(before.clips[0].audioCommand, undefined);
   f.panel.undo(); assert.equal(f.project.clips[0].audioCommand, undefined);
   f.panel.redo(); assert.equal(f.project.clips[0].audioCommand.gain, .05);
+});
+
+test('every restored sound heard in an ordinary scene is visible in its linear timeline', async () => {
+  const {activeClips,clipRange}=await import(timing);
+  const markdown=await readFile(new URL('./default-project.md',import.meta.url),'utf8');
+  const p=JSON.parse(markdown.replaceAll('\r\n','\n').split('```chronicles-config\n')[1].split('\n```')[0]);
+  const panel=Object.create(DirectorPanel.prototype);
+  Object.assign(panel,{options:{getProject:()=>p},selectedEvent:''});
+  const cues=p.clips.filter(c=>c.event?.startsWith('V1:'));
+  assert.ok(cues.length>=30);
+  for(const cue of cues){
+    panel.sceneId=cue.sceneId;
+    const range=clipRange(p,cue),at=range.start+Math.min(.1,(range.end-range.start)/2);
+    assert.ok(activeClips(p,cue.sceneId,at).some(c=>c.id===cue.id),cue.id+': expected in playback');
+    assert.ok(panel.visibleClips().some(c=>c.id===cue.id),cue.id+': hidden in linear timeline');
+  }
+});
+
+test('game timelines still isolate the chosen answer branch', () => {
+  const f=fixture(),p=f.project;
+  p.scenes[0].kind='game';
+  p.clips.push({...p.clips[0],id:'correct',event:'CORRECT'},{...p.clips[0],id:'wrong',event:'WRONG'});
+  Object.assign(f.panel,{sceneId:'scene',selectedEvent:''});
+  assert.deepEqual(f.panel.visibleClips().map(c=>c.id),['frame']);
+  f.panel.selectedEvent='CORRECT';assert.deepEqual(f.panel.visibleClips().map(c=>c.id),['frame','correct']);
+  f.panel.selectedEvent='__all';assert.deepEqual(f.panel.visibleClips().map(c=>c.id),['frame','correct','wrong']);
+});
+
+test('Copy writes selected clips to the system clipboard and preserves the internal clip buffer',async()=>{
+  const f=fixture();let text='';
+  f.panel.selected.add('frame');f.panel.writeClipboardText=async value=>{text=value;return true;};
+  const before=JSON.stringify(f.project);await f.panel.copy();
+  assert.deepEqual(JSON.parse(text),{type:'chronicles-clips',version:1,clips:[f.project.clips[0]]});
+  assert.deepEqual(f.panel.clipboard,[f.project.clips[0]]);
+  assert.notEqual(f.panel.clipboard[0],f.project.clips[0]);
+  assert.equal(JSON.stringify(f.project),before);assert.equal(f.changes,0);
+});
+
+test('Copy with no selection leaves the system clipboard untouched',async()=>{
+  const f=fixture();let writes=0;f.panel.writeClipboardText=async()=>{writes++;return true;};
+  await f.panel.copy();assert.equal(writes,0);assert.deepEqual(f.panel.clipboard,[]);
+});
+
+test('internal duplication capture never overwrites the system clipboard',async()=>{
+  const f=fixture();let writes=0;f.panel.selected.add('frame');
+  f.panel.writeClipboardText=async()=>{writes++;return true;};await f.panel.copy(false);
+  assert.equal(writes,0);assert.equal(f.panel.clipboard[0].id,'frame');
 });

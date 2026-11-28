@@ -1,4 +1,20 @@
 /** The authoring model is shared by playback, the director and Markdown storage. */
+export interface Clip {
+  /** Resume speech at this second of the jingle; its tail continues underneath. */
+  speechResumeAfter?: number;
+  /** Screenshots with the same group occupy stable, separate cells. */
+  imageGroup?: string;
+}
+export interface OpeningTiming {
+  /** A shorter opening can share a scene with the rest of a linear trailer. */
+  activeUntil?: number;
+  /** Reuse the original animation, trimming its pauses rather than its artwork. */
+  timeMap?: { time: number; sourceTime: number }[];
+}
+export interface Scene {
+  /** In speech-free gaps, follow this music track's sample clock for beat cuts. */
+  clockTrackId?: string;
+}
 export type TrackKind = 'frame' | 'image' | 'nameplate' | 'screen' | 'subtitle' | 'voice' | 'audio' | 'sfx' | 'interactive';
 export interface Track { id: string; label: string; kind: TrackKind; order: number; channel?: string; muted?: boolean; locked?: boolean; hidden?: boolean; }
 export interface Asset { id: string; kind: 'image' | 'audio' | 'video'; key?: string; path?: string; label?: string; duration?: number; sha256?: string; }
@@ -7,11 +23,13 @@ export interface Utterance { id: string; text: string; subtitleText?: string | n
 export interface TimeRef { type: 'scene' | 'utterance' | 'word'; offset: number; utteranceId?: string; wordIndex?: number; edge?: 'start' | 'end'; }
 export interface Transform { x?: number; y?: number; width?: number; height?: number; scale?: number; rotation?: number; opacity?: number; crop?: { x: number; y: number; width: number; height: number }; }
 export interface EnvelopePoint { time: number; value: number; }
-export interface Clip { id: string; sceneId: string; trackId: string; kind: TrackKind; label?: string; assetId?: string; utteranceId?: string; start: TimeRef; end?: TimeRef; duration?: number; sourceIn?: number; sourceOut?: number; gain?: number; duckBaseTo?: number; audioCommand?: { action: 'silence' | 'duck'; channel: string; gain?: number }; cleanExposure?: number; layout?: 'character' | 'screenshot' | 'manual'; avatarAssetId?: string; typewriter?: boolean; loop?: boolean; fadeIn?: number; fadeOut?: number; transform?: Transform; text?: string; title?: string; color?: string; event?: string; enabled?: boolean; envelope?: EnvelopePoint[]; }
-export interface OpeningConfig { trackKey:'desolate_cry'|'titan_forge';logoDisperseTime:number;logoFadeOutTime:number;titleDropTime:number;titleFadeOutTime:number;cycleStartTime:number;cycleFadeOutTime:number;introEndTime:number;disclaimerStart:number;disclaimerTypeEnd:number;disclaimerHoldEnd:number;disclaimerFadeEnd:number;disclaimerText:string;skullLogoKey:string;studioLogoKey:string;seriesLogoKey:string;studiosText:string;presentsText:string;seriesSubtitle:string;cycleText:string; }
+export interface Clip { id: string; sceneId: string; trackId: string; kind: TrackKind; label?: string; assetId?: string; utteranceId?: string; start: TimeRef; end?: TimeRef; duration?: number; sourceIn?: number; sourceOut?: number; gain?: number; voiceDuck?: number; duckBaseTo?: number; audioCommand?: { action: 'silence' | 'duck'; channel: string; gain?: number }; cleanExposure?: number; layout?: 'character' | 'location' | 'screenshot' | 'manual'; screenStyle?: 'location' | 'title' | 'trailer' | 'trailer-line'; avatarAssetId?: string; typewriter?: boolean; loop?: boolean; playToEnd?: boolean; pauseSpeech?: boolean; fadeIn?: number; fadeOut?: number; transform?: Transform; text?: string; title?: string; color?: string; event?: string; enabled?: boolean; envelope?: EnvelopePoint[]; }
+export interface OpeningConfig extends OpeningTiming { trackKey:'desolate_cry'|'titan_forge';logoDisperseTime:number;logoFadeOutTime:number;titleDropTime:number;titleFadeOutTime:number;cycleStartTime:number;cycleFadeOutTime:number;introEndTime:number;disclaimerStart:number;disclaimerTypeEnd:number;disclaimerHoldEnd:number;disclaimerFadeEnd:number;disclaimerText:string;skullLogoKey:string;studioLogoKey:string;seriesLogoKey:string;studiosText:string;presentsText:string;seriesSubtitle:string;cycleText:string; }
 export interface Scene { id: string; title: string; kind: 'intro' | 'room' | 'shared' | 'handoff' | 'game' | 'verdict' | 'epilogue' | 'song'; utteranceIds: string[]; duration: number; opening?:OpeningConfig; transition?:{type:'cut'|'line_lr'|'line_rl'|'line_tb'|'circle_iris'|'circle_iris_corner';duration:number;randomSound?:boolean}; }
-export interface GameOption { id: string; text: string; correct?: boolean; }
-export interface Game { id: string; kind: 'choice' | 'word' | 'free'; question: string; answer?: string; acceptedAnswers?: string[]; options?: GameOption[]; maxWrong?: number | null; revealAll?: boolean; introIds: string[]; reactions: Record<string, string[]>; contextAssetId?: string; thinkingAssetId?: string; correctAssetId?: string; wrongAssetId?: string; winAssetId?: string; }
+export interface GameOption { id: string; text: string; correct?: boolean; revealAt?: TimeRef; }
+export type GameShow = 'millionaire' | 'pole_chudes' | 'chgk';
+export type GameGraphic = 'question' | 'answer' | 'selected' | 'correct' | 'wrong' | 'tile' | 'ring';
+export interface Game { id: string; kind: 'choice' | 'word' | 'free'; show?: GameShow; graphics?: Partial<Record<GameGraphic,string>>; question: string; answer?: string; acceptedAnswers?: string[]; options?: GameOption[]; maxWrong?: number | null; revealAll?: boolean; introIds: string[]; reactions: Record<string, string[]>; contextAssetId?: string; thinkingAssetId?: string; correctAssetId?: string; wrongAssetId?: string; winAssetId?: string; }
 export interface Stop { id: string; label: string; theme: string; handoffSceneId: string; gameSceneId: string; roomSceneId: string; game: Game; }
 export type RouteNode = { kind: 'scene'; sceneId: string } | { kind: 'stop'; stopId: string };
 export interface NavigationCue {id:string;sceneId:string;title:string;sticker:'logo'|'speech'|'punishment'|'reward';at:TimeRef;}

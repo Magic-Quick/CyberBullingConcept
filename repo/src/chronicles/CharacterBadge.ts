@@ -14,9 +14,9 @@ export function createCharacterBadge(clip:Clip,avatar:string|undefined):HTMLElem
   }
   badge.append(words);return badge;
 }
-export function updateCharacterBadge(badge:HTMLElement,clip:Clip,elapsed:number,playTick:boolean,tick:()=>void,avatar?:string):void{
+export function updateCharacterBadge(badge:HTMLElement,clip:Clip,elapsed:number,playTick:boolean,tick:()=>void,avatar?:string,visibleSeconds=Infinity):void{
   if(badge.dataset.avatar!==avatar){let image=badge.querySelector<HTMLImageElement>('.chronicles-badge-avatar');if(!avatar)image?.remove();else{if(!image){image=document.createElement('img');image.className='chronicles-badge-avatar';image.alt='';badge.prepend(image);}image.src=avatar;}badge.dataset.avatar=avatar??'';}
-  const text=typedBadge(clip.text??'',clip.title??'',elapsed,clip.typewriter!==false);
+  const text=typedBadge(clip.text??'',clip.title??'',elapsed,clip.typewriter!==false,visibleSeconds);
   const signature=clip.text+'|'+clip.title;
   const previous=badge.dataset.signature===signature?Number(badge.dataset.typedCount??-1):-1;
   if(previous===text.count)return;

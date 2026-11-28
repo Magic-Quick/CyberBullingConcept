@@ -2,10 +2,13 @@
 node_modules/
 dist/
 repo/dist/
+repo/dist-trailer/
+repo/dist-trailer-animatic/
 .vite/
 *.crdownload
 tmp/
 scratch/
+/_site/
 .system_generated/
 *.tmp
 *.exe

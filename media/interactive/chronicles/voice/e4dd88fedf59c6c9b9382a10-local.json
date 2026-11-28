@@ -1,0 +1,112 @@
+{
+  "text": "Толя, покажи жёлтые билды и очередь арта. Хухро пока не трогайте. Пусть хоть на созвоне поспит.",
+  "text_sha256": "e4dd88fedf59c6c9b9382a105083a55d20643cedadd7f81f9cb4e87c3bf94387",
+  "file": "media/interactive/chronicles/voice/e4dd88fedf59c6c9b9382a10-local.mp3",
+  "duration": 8.3051,
+  "words": [
+    {
+      "text": "Толя,",
+      "start": 0.0,
+      "end": 0.604
+    },
+    {
+      "text": "покажи",
+      "start": 0.755,
+      "end": 1.207
+    },
+    {
+      "text": "жёлтые",
+      "start": 1.277,
+      "end": 1.707
+    },
+    {
+      "text": "билды",
+      "start": 1.753,
+      "end": 2.218
+    },
+    {
+      "text": "и",
+      "start": 2.426,
+      "end": 2.554
+    },
+    {
+      "text": "очередь",
+      "start": 2.647,
+      "end": 3.146
+    },
+    {
+      "text": "арта.",
+      "start": 3.262,
+      "end": 3.913
+    },
+    {
+      "text": "Хухро",
+      "start": 4.451,
+      "end": 4.903
+    },
+    {
+      "text": "пока",
+      "start": 4.95,
+      "end": 5.182
+    },
+    {
+      "text": "не",
+      "start": 5.24,
+      "end": 5.321
+    },
+    {
+      "text": "трогайте.",
+      "start": 5.368,
+      "end": 6.099
+    },
+    {
+      "text": "Пусть",
+      "start": 6.308,
+      "end": 6.61
+    },
+    {
+      "text": "хоть",
+      "start": 6.657,
+      "end": 6.842
+    },
+    {
+      "text": "на",
+      "start": 6.889,
+      "end": 6.97
+    },
+    {
+      "text": "созвоне",
+      "start": 7.016,
+      "end": 7.458
+    },
+    {
+      "text": "поспит.",
+      "start": 7.504,
+      "end": 8.305
+    }
+  ],
+  "audio_sha256": "c953c3949ff37c907315619effbb9642a1379e4499c2e03df0eb0763ff7326de",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "source_generation": "local_edit_of_approved_recordings_no_api",
+  "segments": [
+    {
+      "file": "media/interactive/chronicles/voice/cdd56fb16ad0fc608dfc07d9-trim.mp3",
+      "sha256": "40abe03035c4a8ce9ff296c5deb38e1f44183c324f9eee309c47fcf02491975e",
+      "start": 0,
+      "end": 4.35
+    },
+    {
+      "file": "media/interactive/chronicles/voice/26b94e8fe5a997038be51d21.mp3",
+      "sha256": "91f45e76974ec1c670a953704ea7c098c31794b844341d574cca782c414b4325",
+      "start": 2.5,
+      "end": 6.4551
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "TRAILER.V12.OPEN_B",
+  "text": "Это полная хуйня. Услышат. И попросят заткнуться.",
+  "text_sha256": "3173da195a9b346eaa7381273ab4f73d0354ca2cbc1b5ce87db28b7fbc6c9116",
+  "file": "media/interactive/chronicles/voice/3173da195a9b346eaa738127.mp3",
+  "duration": 4.6904,
+  "words": [
+    {
+      "text": "Это",
+      "start": 0.0,
+      "end": 0.313
+    },
+    {
+      "text": "полная",
+      "start": 0.372,
+      "end": 0.789
+    },
+    {
+      "text": "хуйня.",
+      "start": 0.848,
+      "end": 1.533
+    },
+    {
+      "text": "Услышат.",
+      "start": 1.776,
+      "end": 2.601
+    },
+    {
+      "text": "И",
+      "start": 2.984,
+      "end": 3.065
+    },
+    {
+      "text": "попросят",
+      "start": 3.146,
+      "end": 3.611
+    },
+    {
+      "text": "заткнуться.",
+      "start": 3.657,
+      "end": 4.69
+    }
+  ],
+  "audio_sha256": "1aeac2a29aff71facef76a4432d627942b45bb91b7480b23e8817ec0a44a9fef",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

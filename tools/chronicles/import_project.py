@@ -71,7 +71,6 @@ class Importer:
         self.explicit_ids: list[str] = []
         self.ordinals: Counter = Counter()
         self.options: dict[str, list] = defaultdict(list)
-        self.directives: list[str] = []
         self.audio_files = {p.stem.lower(): p for p in (ROOT / 'repo/src/assets/audio').glob('*.mp3')}
         # Import the already calibrated levels once. Runtime values then live in
         # the Markdown config and remain editable without this legacy module.
@@ -94,7 +93,6 @@ class Importer:
             add('ROOM-' + roman, f'Зал {roman} · {TITLES[index - 1]}', 'room')
         add('VERDICT', 'Вердикт и награды', 'verdict')
         add('EPILOGUE', 'Закрытие смены', 'epilogue')
-        add('DIRECTIVES', 'Директивы Лорда', 'epilogue')
         add('GAME-COMMON', 'Общий банк реакций', 'game')
 
     @staticmethod
@@ -136,7 +134,6 @@ class Importer:
         voice_lines: list[str] = []
         voice_events: list[dict] = []
         in_code = False
-        directive: list[str] | None = None
         active = False
 
         def flush():
@@ -151,17 +148,9 @@ class Importer:
             if stripped.startswith('```'):
                 flush()
                 in_code = not in_code
-                if not in_code and directive:
-                    self.directives.append('\n'.join(directive).strip())
-                    directive = None
                 continue
             if in_code:
-                if stripped.startswith('[ДИРЕКТИВА'):
-                    if directive:
-                        self.directives.append('\n'.join(directive).strip())
-                    directive = [stripped]
-                elif directive is not None and stripped and not all(c in '═╔╗╚╝║ ' for c in stripped):
-                    directive.append(stripped)
+                # Fenced planning notes never create audience cards or speech.
                 continue
             if stripped.startswith('### Служебный банк'):
                 flush(); current = 'GAME-COMMON'; active = False
@@ -222,7 +211,8 @@ class Importer:
             # Decorative HUD descriptors are not voice. Preserve actual screen content.
             if stripped.startswith('🏷'):
                 flush()
-                if '/ ДАШБОРД]' in stripped or '/ ПЛАШКА КЛИЕНТА]' in stripped:
+                # Client translations belong in SUBTITLE_TEXT, never a separate banner.
+                if '/ ДАШБОРД]' in stripped:
                     label, value = stripped.split(']:', 1)
                     self.events.append({'raw': '[DISPLAY_TEXT: ' + value.strip() + ']', 'sceneId': current, 'line': line_no})
                 continue
@@ -247,8 +237,9 @@ class Importer:
         flush()
         if explicit:
             raise ValueError('Unclosed voice block: ' + explicit[0])
-        if len(self.explicit_ids) != 107:
-            raise ValueError(f'Expected 107 source blocks; found {len(self.explicit_ids)}')
+        declared = re.findall(r'^\[ГОЛОС ЛОРДА ([^\]\r\n]+)\][ \t]*$', self.source, re.M)
+        if self.explicit_ids != declared:
+            raise ValueError('Explicit speech blocks were skipped or reordered during import')
         self.check_source_blocks()
 
     def check_source_blocks(self):
@@ -332,7 +323,14 @@ class Importer:
                 common = {'id': f'{scene_id}.L{line}', 'sceneId': scene_id, 'start': at}
                 if scene['kind'] == 'game' and at.get('utteranceId'):
                     common['event'] = at['utteranceId']
-                if raw.startswith('[КАДР:'):
+                if raw.startswith('[SUBTITLE_TEXT:'):
+                    # Explicit screen wording belongs to the utterance, never a banner or TTS.
+                    value = body.split(':', 1)[1].strip()
+                    utterance = next((u for u in self.utterances if u['id'] == at.get('utteranceId')), None)
+                    if not value or utterance is None:
+                        raise ValueError(f'SUBTITLE_TEXT requires text and a following utterance at line {line}')
+                    utterance['subtitleText'] = value
+                elif raw.startswith('[КАДР:'):
                     fields = body[5:].split('|', 1)
                     key = fields[0].strip()
                     if key == 'None':
@@ -363,6 +361,8 @@ class Importer:
                                        'duration': 6, 'transform': {'x': .08, 'y': .72, 'width': .55, 'opacity': 1}})
                 elif raw.startswith('[DISPLAY_TEXT:'):
                     value = body.split(':', 1)[1].strip()
+                    if value.split(' // ', 1)[0].strip().casefold() in {'supercell', 'royal ark', 'роял арк'}:
+                        continue
                     # Header metrics can reveal a later punchline. Keep them for the
                     # director, disabled until an exact reveal anchor is assigned.
                     parts = value.split(' // ')
@@ -441,6 +441,21 @@ class Importer:
                 incoming = [c for c in by_scene[scene['id']] if c['start'].get('utteranceId') == uid and c['start'].get('wordIndex', 0) == 0 and c['start'].get('edge') != 'end']
                 cards = [c for c in incoming if c['kind'] == 'nameplate']
                 frames = [c for c in incoming if c['kind'] == 'frame']
+                if scene['id'] == 'VERDICT':
+                    # These consecutive directions share a speech anchor, but
+                    # V1 gives the doors their own shot before revealing Lord.
+                    for index, frame in enumerate(frames[:-1]):
+                        if frame.get('assetId') != 'image:retro_film_act6_tribunal_sealed_vault_door_mj_v1_1793571316_3':
+                            continue
+                        lord = frames[index + 1]
+                        if lord.get('assetId') != 'image:ai_lord_throne_tribunal_awards':
+                            continue
+                        lead = 4.5 if uid == scene['utteranceIds'][0] else 0
+                        hold = 6.5 if lead else 6.32
+                        frame['start'] = {**point(uid), 'offset': -lead}
+                        lord['start'] = {**point(uid), 'offset': hold - lead}
+                        frame['end'] = dict(lord['start'])
+                        cursor += lead
                 if cards:
                     # Identity reveal is the only pre-speech picture exception.
                     for card in cards:
@@ -457,8 +472,10 @@ class Importer:
                         if frame_key != last_portrait or last_portrait is None:
                             if frame:
                                 frame['start'] = scene_point(cursor)
-                            card['start'] = scene_point(cursor + 3)
-                            cursor += 6
+                            card['start'] = scene_point(cursor)
+                            if frame:
+                                frame['cleanExposure'] = 0
+                            cursor += 1.25
                             last_portrait = frame_key
                         else:
                             card['start'] = scene_point(cursor)
@@ -506,14 +523,6 @@ class Importer:
                     elif clip.get('audioCommand'):
                         following = [c for c in following if c.get('assetId') or c.get('audioCommand',{}).get('channel') == clip['audioCommand']['channel']]
                     clip['end'] = following[0]['start'] if following else scene_point(cursor)
-        # Directed screen-only cards have a finite, editable reading interval.
-        scene = self.scenes['DIRECTIVES']
-        scene['duration'] = 30
-        for i, content in enumerate(self.directives):
-            self.clips.append({'id': f'directive.{i + 1}', 'sceneId': 'DIRECTIVES', 'trackId': 'V4', 'kind': 'screen',
-                               'text': content, 'start': scene_point(i * 15), 'duration': 15,
-                               'transform': {'x': .5, 'y': .45, 'width': .84, 'opacity': 1}})
-
     def games(self):
         utterances = {u['id']: u for u in self.utterances}
         context_manifest = ROOT / 'media/interactive/chronicles/context-assets.json'
@@ -551,6 +560,21 @@ class Importer:
                     'reactions': dict(reactions)}
             if gid in self.options:
                 game['options'] = [{**o, 'correct': gid == 'I-02' or o['id'] == 'C'} for o in self.options[gid]]
+                listing_id = gid + '.ВАРИАНТЫ'
+                if listing_id in utterances:
+                    normalize = lambda text: re.findall(r'\w+', text.casefold())
+                    listing = utterances[listing_id]['text'].split()
+                    cursor = 0
+                    for option in game['options']:
+                        for word_index in range(cursor, len(listing)):
+                            words = normalize(' '.join(listing[word_index:]))
+                            wanted = normalize(option['text'])
+                            if words[:len(wanted)] == wanted:
+                                option['revealAt'] = point(listing_id, word_index)
+                                cursor = word_index + len(option['text'].split())
+                                break
+                        else:
+                            raise ValueError(f'Вариант {gid}.{option["id"]} отсутствует в озвученном перечислении')
             if gid == 'I-01':
                 game.update(answer='демоблил', acceptedAnswers=['демоблил'])
             elif gid == 'I-05':
@@ -578,11 +602,10 @@ class Importer:
             for clip in self.clips:
                 if clip['sceneId'] == 'GAME-' + gid and clip['kind'] in ('frame', 'nameplate') and clip.get('event') in intro:
                     del clip['event']
-            # Read the verified context manifest: prepared Slack crops, an honest
-            # portrait fallback for Househunt and an authentic sync transcript.
+            # The context manifest also records explicit staging exclusions.
             context = contexts.get(gid, {})
             context_path = ROOT / context['path'] if context.get('path') else None
-            if context_path and context_path.is_file() and not context.get('pending'):
+            if context_path and context_path.is_file() and not context.get('pending') and context.get('displayDuringGame', True):
                 aid = self.asset(context['path'], 'image', 'Контекст игры ' + gid)
                 if context.get('sha256'):
                     self.assets[aid]['sha256'] = context['sha256']
@@ -632,9 +655,9 @@ class Importer:
             return []
         duration = song['duration']
         self.scenes['SONG'] = {'id': 'SONG', 'title': 'Музыкальный финал', 'kind': 'song', 'utteranceIds': [], 'duration': duration}
-        self.clips.append({'id': 'song.audio', 'sceneId': 'SONG', 'trackId': 'A2', 'kind': 'audio',
+        self.clips.append({'id': 'song.audio', 'sceneId': 'SONG', 'trackId': 'A1', 'kind': 'voice',
                            'assetId': self.asset('servotorization', 'audio'), 'label': 'Готовая музыкальная запись',
-                           'start': scene_point(), 'duration': duration, 'gain': .8, 'loop': False, 'fadeOut': .3})
+                           'start': scene_point(), 'duration': duration, 'gain': 1, 'loop': False, 'fadeOut': .3})
         self.clips.append({'id': 'song.frame', 'sceneId': 'SONG', 'trackId': 'V1', 'kind': 'frame',
                            'assetId': self.asset('ai_lord_calm_singing', 'image'), 'start': scene_point(), 'duration': duration,
                            'transform': {'x': .5, 'y': .5, 'width': 1, 'height': 1, 'opacity': 1}})
@@ -662,7 +685,7 @@ class Importer:
         for roman, gid in zip(ROMANS, GAME_ORDER):
             sequence.extend([{'kind': 'stop', 'stopId': 'STOP-' + roman}, {'kind': 'scene', 'sceneId': 'SHARED-' + gid},
                              {'kind': 'scene', 'sceneId': 'ROOM-' + roman}])
-        sequence.extend({'kind': 'scene', 'sceneId': sid} for sid in ('VERDICT', 'EPILOGUE', 'DIRECTIVES'))
+        sequence.extend({'kind': 'scene', 'sceneId': sid} for sid in ('VERDICT', 'EPILOGUE'))
         project = {'schemaVersion': 1, 'id': 'chronicles-14-guardians-v15', 'title': 'Хроники Продакшен-Ковчега',
                    'sourceScript': SOURCE.relative_to(ROOT).as_posix(), 'tracks': TRACKS, 'assets': list(self.assets.values()),
                    'utterances': [{k: v for k, v in u.items() if k != 'text'} for u in self.utterances],

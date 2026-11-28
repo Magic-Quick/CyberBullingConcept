@@ -1,0 +1,38 @@
+{
+  "text": "Верно. Вырезали всё перечисленное.",
+  "text_sha256": "ebd2a3b493edcd7a90b97c58e537f398da9f08799ebac2acd28d5baf02ca9971",
+  "file": "media/interactive/chronicles/voice/ebd2a3b493edcd7a90b97c58.mp3",
+  "duration": 3.0186,
+  "words": [
+    {
+      "text": "Верно.",
+      "start": 0.0,
+      "end": 0.755
+    },
+    {
+      "text": "Вырезали",
+      "start": 0.964,
+      "end": 1.498
+    },
+    {
+      "text": "всё",
+      "start": 1.533,
+      "end": 1.718
+    },
+    {
+      "text": "перечисленное.",
+      "start": 1.788,
+      "end": 3.019
+    }
+  ],
+  "audio_sha256": "7cb60d92226cab62a69fbb5f78d3b77b581de542fbecb0b57cccf77f08d7a8d5",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "j0luZloa4nkfTmFMEMMy"
+}

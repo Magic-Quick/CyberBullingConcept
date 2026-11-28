@@ -47,6 +47,8 @@ function envelope(clip: Clip | undefined, local: number): number {
 /** One owner per sound; the director and public player execute identical clip parameters. */
 export class AudioMixer {
   private sounds = new Map<string, Sound>();
+  private oneShots = new Map<string, { sound: Sound; project: Project }>();
+  private ambience: { sound: Sound; project: Project } | null = null;
   private bed: Bed | null = null;
   private paused = true;
   private playedSfx = new Set<string>();
@@ -60,6 +62,34 @@ export class AudioMixer {
   voiceVolume = 1; musicVolume = .5; effectsVolume = .5; muted = false;
   onAudioError: (id: string, kind?: Clip['kind']) => void = () => {};
   constructor(private readonly url: (id: string) => string | undefined) {}
+
+  private blocksSpeech(sound:Sound):boolean {
+    return Boolean(sound.clip.pauseSpeech && !sound.failed && !sound.audio.ended &&
+      (sound.clip.speechResumeAfter===undefined || sound.audio.currentTime<sound.clip.speechResumeAfter));
+  }
+  get speechBlocked(): boolean {
+    for(const {sound} of this.oneShots.values())if(!sound.failed&&!sound.audio.ended)return this.blocksSpeech(sound);
+    return false;
+  }
+
+  /** Transfer the running BASE sample into the live handoff, without restarting it. */
+  holdAmbience(project: Project, sceneId?:string): void {
+    const clip=sceneId?project.clips.find(c=>c.sceneId===sceneId&&c.kind==='audio'&&c.assetId&&c.loop&&c.enabled!==false&&channel(project,c)==='BASE'):undefined;
+    if(sceneId&&!clip){this.clearAmbience();return;}
+    const source=[...this.sounds.entries()].find(([,s])=>s.clip.kind==='audio'&&s.clip.loop&&channel(project,s.clip)==='BASE'&&!s.failed&&(!clip||s.clip.assetId===clip.assetId));
+    if(source){const [key,sound]=source;this.sounds.delete(key);this.clearAmbience();this.ambience={sound,project};return;}
+    if(this.ambience&&(!clip||this.ambience.sound.clip.assetId===clip.assetId))return;
+    const owner=clip??project.clips.find(c=>c.kind==='audio'&&c.assetId&&c.loop&&channel(project,c)==='BASE');
+    const url=owner?.assetId?this.url(owner.assetId):undefined;if(!owner||!url)return;
+    this.clearAmbience();const sound=this.createSound({...owner},url,candidate=>this.ambience?.sound===candidate);this.ambience={sound,project};
+  }
+  syncAmbience(playing:boolean,voiceActive=this.voiceActive):void{
+    const entry=this.ambience;if(!entry)return;const {sound,project}=entry;
+    sound.audio.loop=true;
+    sound.audio.volume=this.muted||!trackAllowed(project,sound.clip)?0:clamp((sound.clip.gain??.15)*this.musicVolume*(voiceActive?(sound.clip.voiceDuck??.25):1)*(this.oneShots.size?.2:1));
+    this.transport(sound,playing,()=>this.ambience===entry);
+  }
+  clearAmbience():void{const previous=this.ambience;this.ambience=null;if(previous)this.release(previous.sound);}
 
   get buffering(): boolean { return [...this.sounds.values()].some(s => s.clip.kind === 'voice' && s.audible && !s.failed && s.audio.readyState < 3); }
 
@@ -158,6 +188,19 @@ export class AudioMixer {
       if (cueChannel === 'GAME_THINK' && this.bed) continue;
       const key = `${epoch}:${clip.id}`;
       if (this.failedKeys.has(key)) continue;
+      if (clip.kind === 'sfx' && clip.playToEnd && !clip.loop) {
+        if (seek) { this.playedSfx.add(key); continue; }
+        const range = clipRange(project, clip), url = this.url(clip.assetId);
+        if (!playing || !url || !range || time < range.start || time >= range.end || this.playedSfx.has(key)) continue;
+        this.playedSfx.add(key);
+        if (!this.oneShots.has(key)) {
+          const sound = this.createSound(clip, url, candidate => this.oneShots.get(key)?.sound === candidate);
+          // Full jingles own their sample clock, independent of speech/branch time.
+          sound.target = 0; sound.audio.loop = false;
+          this.oneShots.set(key, { sound, project });
+        }
+        continue;
+      }
       let sound = this.sounds.get(key);
       if (clip.kind === 'sfx') {
         if (seek) { this.playedSfx.add(key); continue; }
@@ -181,7 +224,7 @@ export class AudioMixer {
       if (sound && sound.url !== url) { this.sounds.delete(key); this.release(sound); sound = undefined; }
       const initialSound=!sound;
       if (!sound) {
-        sound = this.createSound(clip, url, candidate => this.epoch === epoch && this.sounds.get(key) === candidate);
+        sound = this.createSound(clip, url, candidate => this.sounds.get(key) === candidate || this.ambience?.sound === candidate);
         this.sounds.set(key, sound); if (clip.kind === 'sfx') this.playedSfx.add(key);
       }
       keep.add(key); sound.clip = clip; sound.audible = true; sound.timelineStart=range.start;sound.timelineEnd=end;
@@ -202,12 +245,29 @@ export class AudioMixer {
       // speech ducking. Applying BASE's .2 again made every dread/peace cue disappear.
       const cinematic=['DREAD','PEACE'].includes(cueChannel??'');
       const master = clip.kind === 'voice' ? this.voiceVolume : clip.kind === 'sfx' ? this.effectsVolume : cinematic ? this.musicVolume/.85 : this.musicVolume;
-      const speechDuck=clip.kind==='audio'&&voiceActive&&commandGain===undefined?(cinematic ? .45 : .2):1;
+      const speechDuck=voiceActive&&commandGain===undefined&&clip.kind!=='voice'?(clip.voiceDuck??(clip.kind==='audio'?(cinematic ? .45 : .2):1)):1;
       audio.volume = this.muted ? 0 : clamp(gain * master * speechDuck);
-      this.transport(sound, playing, () => this.epoch === epoch && this.sounds.get(key) === sound);
+      this.transport(sound, playing&&!(clip.kind==='voice'&&this.speechBlocked), () => this.epoch === epoch && this.sounds.get(key) === sound);
     }
     for (const [key, sound] of this.sounds) if (!keep.has(key)) { this.sounds.delete(key); this.release(sound); }
+    this.syncOneShots(playing, voiceActive);
+    if(this.speechBlocked)for(const sound of this.sounds.values())if(sound.clip.kind==='voice')this.transport(sound,false,()=>true);
+    this.syncAmbience(playing,voiceActive);
     this.syncBed(playing, voiceActive);
+  }
+
+  /** Complete jingles in event order, even after the game advances to narration. */
+  syncOneShots(playing: boolean, voiceActive = this.voiceActive): void {
+    this.paused = !playing;
+    let head = true;
+    for (const [key, entry] of this.oneShots) {
+      const { sound, project } = entry;
+      if (sound.failed || sound.audio.ended) { this.oneShots.delete(key); this.release(sound); continue; }
+      const active = head; head = false;
+      const allowed = trackAllowed(project, sound.clip);
+      sound.audio.volume = this.muted || !allowed ? 0 : clamp((sound.clip.gain ?? 1) * this.effectsVolume * (voiceActive&&!this.blocksSpeech(sound) ? (sound.clip.voiceDuck??.4) : 1));
+      this.transport(sound, playing && active, () => this.oneShots.get(key) === entry);
+    }
   }
 
   /** The game state owns its bed across waiting and reactions, independently of branch time. */
@@ -249,15 +309,17 @@ export class AudioMixer {
     gain *= envelope(clip, bed.elapsed);
     if (clip?.fadeIn) gain *= Math.min(1, bed.elapsed / clip.fadeIn);
     if (clip?.fadeOut && end !== undefined) gain *= Math.min(1, Math.max(0, (end - bed.elapsed) / clip.fadeOut));
-    bed.audio.volume = this.muted || !allowed ? 0 : clamp(gain * this.musicVolume * (voiceActive && commandGain === undefined ? .25 : 1));
+    bed.audio.volume = this.muted || !allowed ? 0 : clamp(gain * this.musicVolume * (voiceActive && commandGain === undefined ? .25 : 1) * (this.oneShots.size ? .2 : 1));
     this.transport(bed, bed.active, () => this.bed === bed);
   }
   clearBed(): void { const old = this.bed; this.bed = null; if (old) this.release(old); }
-  stop(): void {
+  stop(preserveJingles = false, preserveAmbience = false): void {
     const old = [...this.sounds.values()]; this.sounds.clear(); this.activeKeys.clear();
     old.forEach(sound => this.release(sound)); this.clearBed();
     this.paused = true; this.playedSfx.clear(); this.missingVoice.clear(); this.failedKeys.clear(); this.epoch = '';
     this.controls = []; this.controlTime = 0; this.voiceActive = false;
+    if (!preserveJingles) { const tails = [...this.oneShots.values()]; this.oneShots.clear(); tails.forEach(entry => this.release(entry.sound)); }
+    if(!preserveAmbience)this.clearAmbience();
   }
   resetSfx(): void { this.playedSfx.clear(); }
 }

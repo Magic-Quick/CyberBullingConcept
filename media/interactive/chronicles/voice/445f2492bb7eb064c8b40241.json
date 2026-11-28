@@ -1,0 +1,133 @@
+{
+  "text": "Пауза. Я исчерпал лимит попыток понять клиента. Система переключила меня на бесплатный тариф «помощь зала». Внимание на экран. Мне нужен ваш окончательный ответ.",
+  "text_sha256": "445f2492bb7eb064c8b40241f14cea5ca9dcdb6aff0f5fec22b53a3d564941c7",
+  "file": "media/interactive/chronicles/voice/445f2492bb7eb064c8b40241.mp3",
+  "duration": 13.4211,
+  "words": [
+    {
+      "text": "Пауза.",
+      "start": 0.0,
+      "end": 0.882
+    },
+    {
+      "text": "Я",
+      "start": 1.161,
+      "end": 1.312
+    },
+    {
+      "text": "исчерпал",
+      "start": 1.405,
+      "end": 1.927
+    },
+    {
+      "text": "лимит",
+      "start": 2.009,
+      "end": 2.264
+    },
+    {
+      "text": "попыток",
+      "start": 2.322,
+      "end": 2.763
+    },
+    {
+      "text": "понять",
+      "start": 2.833,
+      "end": 3.181
+    },
+    {
+      "text": "клиента.",
+      "start": 3.228,
+      "end": 4.029
+    },
+    {
+      "text": "Система",
+      "start": 4.272,
+      "end": 4.807
+    },
+    {
+      "text": "переключила",
+      "start": 4.841,
+      "end": 5.445
+    },
+    {
+      "text": "меня",
+      "start": 5.48,
+      "end": 5.631
+    },
+    {
+      "text": "на",
+      "start": 5.689,
+      "end": 5.747
+    },
+    {
+      "text": "бесплатный",
+      "start": 5.782,
+      "end": 6.374
+    },
+    {
+      "text": "тариф",
+      "start": 6.432,
+      "end": 6.757
+    },
+    {
+      "text": "«помощь",
+      "start": 6.838,
+      "end": 7.674
+    },
+    {
+      "text": "зала».",
+      "start": 7.79,
+      "end": 8.417
+    },
+    {
+      "text": "Внимание",
+      "start": 8.858,
+      "end": 9.404
+    },
+    {
+      "text": "на",
+      "start": 9.485,
+      "end": 9.555
+    },
+    {
+      "text": "экран.",
+      "start": 9.601,
+      "end": 10.17
+    },
+    {
+      "text": "Мне",
+      "start": 10.612,
+      "end": 10.855
+    },
+    {
+      "text": "нужен",
+      "start": 10.902,
+      "end": 11.192
+    },
+    {
+      "text": "ваш",
+      "start": 11.262,
+      "end": 11.494
+    },
+    {
+      "text": "окончательный",
+      "start": 11.61,
+      "end": 12.492
+    },
+    {
+      "text": "ответ.",
+      "start": 12.574,
+      "end": 13.421
+    }
+  ],
+  "audio_sha256": "602dc33856e9b08f50aa884137c3bac19057f01b107aa9efd3b7282845d952ca",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "Zj2qe4wWov2rsrRQgluA"
+}

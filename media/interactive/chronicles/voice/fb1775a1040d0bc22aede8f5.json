@@ -1,0 +1,143 @@
+{
+  "text": "Итак, дорогие мои, внимание на табло! Тема игры — управленческая отчётность. В слове пять букв. «Хуйня» подходит по длине, но в отчёте это называется иначе.",
+  "text_sha256": "fb1775a1040d0bc22aede8f5fc58d545dc0afda5bd6eaccd669207b474027ae2",
+  "file": "media/interactive/chronicles/voice/fb1775a1040d0bc22aede8f5.mp3",
+  "duration": 13.0496,
+  "words": [
+    {
+      "text": "Итак,",
+      "start": 0.0,
+      "end": 0.476
+    },
+    {
+      "text": "дорогие",
+      "start": 0.499,
+      "end": 0.882
+    },
+    {
+      "text": "мои,",
+      "start": 0.952,
+      "end": 1.277
+    },
+    {
+      "text": "внимание",
+      "start": 1.393,
+      "end": 2.043
+    },
+    {
+      "text": "на",
+      "start": 2.125,
+      "end": 2.218
+    },
+    {
+      "text": "табло!",
+      "start": 2.264,
+      "end": 2.879
+    },
+    {
+      "text": "Тема",
+      "start": 3.123,
+      "end": 3.483
+    },
+    {
+      "text": "игры",
+      "start": 3.518,
+      "end": 3.796
+    },
+    {
+      "text": "—",
+      "start": 3.913,
+      "end": 4.098
+    },
+    {
+      "text": "управленческая",
+      "start": 4.214,
+      "end": 5.236
+    },
+    {
+      "text": "отчётность.",
+      "start": 5.329,
+      "end": 6.246
+    },
+    {
+      "text": "В",
+      "start": 6.42,
+      "end": 6.49
+    },
+    {
+      "text": "слове",
+      "start": 6.56,
+      "end": 6.954
+    },
+    {
+      "text": "пять",
+      "start": 7.001,
+      "end": 7.221
+    },
+    {
+      "text": "букв.",
+      "start": 7.279,
+      "end": 7.814
+    },
+    {
+      "text": "«Хуйня»",
+      "start": 7.988,
+      "end": 8.684
+    },
+    {
+      "text": "подходит",
+      "start": 8.707,
+      "end": 9.149
+    },
+    {
+      "text": "по",
+      "start": 9.195,
+      "end": 9.288
+    },
+    {
+      "text": "длине,",
+      "start": 9.311,
+      "end": 9.857
+    },
+    {
+      "text": "но",
+      "start": 9.973,
+      "end": 10.136
+    },
+    {
+      "text": "в",
+      "start": 10.217,
+      "end": 10.24
+    },
+    {
+      "text": "отчёте",
+      "start": 10.321,
+      "end": 10.855
+    },
+    {
+      "text": "это",
+      "start": 10.971,
+      "end": 11.146
+    },
+    {
+      "text": "называется",
+      "start": 11.204,
+      "end": 11.923
+    },
+    {
+      "text": "иначе.",
+      "start": 12.04,
+      "end": 13.05
+    }
+  ],
+  "audio_sha256": "d076b5da399fbc3d1437bd78b99f3848e5c87c55185e960a8efcec7c2b8423af",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "Wj87fZ6A3r8T4xlk8qtX"
+}

@@ -1,9 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 
-const distHtml = path.resolve('dist/index.html');
+const outputFolder = process.argv.find(arg => arg.startsWith('--dist='))?.slice('--dist='.length) || 'dist';
+if (outputFolder !== 'dist' && !process.argv.includes('--candidate')) throw new Error('Alternate builds must preserve the current film (--candidate).');
+const distHtml = path.resolve(outputFolder, 'index.html');
 const gameHtml = path.resolve('../game.html');
-const distAssets = path.resolve('dist/assets');
+const distAssets = path.resolve(outputFolder, 'assets');
 const rootAssets = path.resolve('../assets');
 const candidateOnly = process.argv.includes('--candidate');
 

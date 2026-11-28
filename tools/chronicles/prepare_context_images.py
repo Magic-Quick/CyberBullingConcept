@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -22,6 +23,7 @@ PINNED = {
     'eduard': ('web_assets/images/team/retro_warhammer_eduard_levin_gpt_v3.png', 'ef9e4234cb8a7f9db2953271670fbfe7e83a40486e28e2c8a912f2b8c4f97800'),
 }
 TRANSCRIPT = ROOT / 'docs/research_facts/facts_2026-09-25_meetings.md'
+PROJECT = ROOT / 'repo/src/chronicles/default-project.md'
 
 
 def digest(path: Path) -> str:
@@ -64,6 +66,17 @@ def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
     raise RuntimeError('A Cyrillic-capable Arial or DejaVu font is required')
 
 
+def option_mask_width(game_id: str, source_font: ImageFont.FreeTypeFont, padding: int = 12) -> tuple[int, dict]:
+    """Reserve space for every offered answer, without consulting correctness."""
+    project = json.loads(re.search(r'```chronicles-config\n([\s\S]*?)\n```', PROJECT.read_text(encoding='utf-8-sig'))[1])
+    game = next(stop['game'] for stop in project['stops'] if stop['game']['id'] == game_id)
+    candidates = [option['text'] for option in game['options']]
+    widths = [math.ceil(source_font.getlength(text)) for text in candidates]
+    width = max(widths) + 2 * padding
+    return width, {'policy': 'longest_option', 'fontSize': source_font.size, 'padding': padding,
+                   'optionWidths': widths, 'minimumWidth': width}
+
+
 def transcript_card() -> tuple[Image.Image, dict]:
     lines = TRANSCRIPT.read_text(encoding='utf-8-sig').splitlines()
     line_number, source = next((i + 1, line) for i, line in enumerate(lines)
@@ -96,10 +109,9 @@ def transcript_card() -> tuple[Image.Image, dict]:
     for line in wrapped:
         draw.text((start_x, y), line, font=body_font, fill='#e2e6ee')
         for word in re.finditer(r'\bпулз[а-яё]*\b', line, re.IGNORECASE):
-            left = int(start_x + draw.textlength(line[:word.start()], font=body_font)) - 5
-            right = int(start_x + draw.textlength(line[:word.end()], font=body_font)) + 6
-            # Arial glyph bounds have an ascender offset; cover the full line box.
-            masks.append((left, y - 1, right, y + 48))
+            left = start_x + int(draw.textlength(line[:word.start()], font=body_font))
+            right = start_x + int(draw.textlength(line[:word.end()], font=body_font)) + 5
+            masks.append((left - 3, y - 1, right, y + 48))
         y += line_height
     if y > 540:
         raise ValueError('Transcript excerpt no longer fits; review layout')
@@ -111,7 +123,7 @@ def transcript_card() -> tuple[Image.Image, dict]:
             'line': line_number, 'sha256': digest(TRANSCRIPT),
             'excerptSha256': hashlib.sha256(quote.encode('utf-8')).hexdigest()},
             'sourceLabel': 'Из производственного синка', 'masks': [list(box) for box in masks],
-            'maskMode': 'baked_blur_and_opaque', 'maskedOccurrences': len(masks),
+            'maskMode': 'answer_only_opaque', 'maskedOccurrences': len(masks),
             'note': 'Подлинная речь Макса; все формы ответа скрыты. Даты и Slack-интерфейс не добавлялись.'}
 
 
@@ -123,21 +135,22 @@ def main() -> None:
     image, source = source_image('demoblil')
     if image.size != (960, 178):
         raise ValueError('Unexpected Gorin screenshot dimensions')
-    masks = [(175, 117, 319, 157)]
+    masks = [(180, 117, 320, 157)]
     for box in masks:
         censor(image, box)
     games['I-01'] = save(image, 'i01-context.webp', {'kind': 'slack', 'source': source,
-        'crop': [0, 0, 960, 178], 'masks': [list(box) for box in masks], 'maskMode': 'baked_blur_and_opaque',
+        'crop': [0, 0, 960, 178], 'masks': [list(box) for box in masks], 'maskMode': 'answer_only_opaque',
         'note': 'Подлинная просьба Горина; слово-разгадка целиком закрыто, автор и допустимый контекст сохранены.'})
 
     image, source = source_image('egg')
     crop = (0, 274, 1600, 446)
     image = image.crop(crop)
-    masks = [(924, 116, 1010, 160)]
+    mask_width, sizing = option_mask_width('I-04', font(30))
+    masks = [(922, 116, 922 + max(138, mask_width), 160)]
     for box in masks:
         censor(image, box)
     games['I-04'] = save(image, 'i04-context.webp', {'kind': 'slack', 'source': source,
-        'crop': list(crop), 'masks': [list(box) for box in masks], 'maskMode': 'baked_blur_and_opaque',
+        'crop': list(crop), 'masks': [list(box) for box in masks], 'maskMode': 'longest_option_opaque', 'maskSizing': sizing,
         'note': 'Только реальное сообщение Эдика с требуемой просьбой; предыдущие сообщения с разгадкой исключены.'})
 
     image, source = source_image('claude')
@@ -148,11 +161,10 @@ def main() -> None:
         'note': 'Показан только подлинный первый блок о блокировке. Позднейший ответ Павла и соседние реплики целиком за пределами кадра.'})
 
     image, source = source_image('eduard')
-    crop = (200, 0, 1110, 700)
-    image = image.crop(crop)
+    crop = (0, 0, image.width, image.height)
     games['I-02'] = save(image, 'i02-context.webp', {'kind': 'portrait', 'source': source,
-        'crop': list(crop), 'masks': [], 'fallback': True,
-        'note': 'Предусмотренный сценарием нейтральный портрет Эдика: без домов, тента и вивисекции. Подготовленный подлинный игровой скриншот C9 пока отсутствует; переписка не выдумывается.'})
+        'crop': list(crop), 'masks': [], 'fallback': True, 'displayDuringGame': False,
+        'note': 'По поручению пользователя от 19.11.2026 в Househunt остаётся только ИИ Лорд. Портрет Эдика не показывать в игре; исходник сохранён.'})
 
     image, metadata = transcript_card()
     games['I-05'] = save(image, 'i05-context.webp', metadata)

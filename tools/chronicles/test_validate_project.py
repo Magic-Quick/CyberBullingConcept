@@ -32,7 +32,7 @@ class ProductionValidationTests(unittest.TestCase):
         info, pending = validator.validate()
         self.assertEqual(info['errors'], [])
         self.assertEqual(pending, [])
-        self.assertEqual(info['utteranceCount'], 242)
+        self.assertEqual(info['status'], 'production_ready')
 
     def test_stale_voice_and_missing_alignment_block_production(self):
         def change(config):
@@ -42,6 +42,31 @@ class ProductionValidationTests(unittest.TestCase):
         self.assertEqual(info['status'], 'draft')
         self.assertTrue(any('stale voice' in problem for problem in pending))
         self.assertTrue(any('missing word alignment' in problem for problem in pending))
+
+    def test_management_cards_block_production_on_all_audience_channels(self):
+        for kind in ('screen', 'subtitle', 'nameplate'):
+            with self.subTest(kind=kind):
+                def change(config):
+                    clip = next(c for c in config['clips'] if c['kind'] == kind and c.get('enabled') is not False)
+                    clip['text'] = '[ДИРЕКТИВА 2 // КОНТРОЛЬ]\n• Кому: Техлидам.\n• Пруф проверки: 500 МБ.'
+                info, _ = self.validate_changed(change)
+                self.assertTrue(any('Management homework in audience text' in e for e in info['errors']))
+
+    def test_management_guard_preserves_story_orders_and_handoff(self):
+        self.assertEqual(validator.audience_text_errors(self.config, {
+            'HANDOFF-01': 'Толя, покажи новые билды и прошлую домашку.',
+            'EPILOGUE.P008': 'За работу.',
+        }), [])
+        self.assertTrue(validator.audience_text_errors(self.config, {'bad': '• Что сделать: Ограничить очередь.'}))
+
+    def test_client_labels_cannot_return_as_separate_banners(self):
+        for name in ['Supercell', 'Royal Ark', 'Роял Арк']:
+            with self.subTest(name=name):
+                def change(config):
+                    config['clips'].append({'id':'client-label-regression','kind':'screen','sceneId':'ROOM-IV',
+                                            'trackId':'V4','text':name,'start':{'type':'scene','offset':0},'duration':5})
+                info, _ = self.validate_changed(change)
+                self.assertTrue(any('Client name belongs in subtitleText' in e for e in info['errors']))
 
     def test_invalid_real_word_timing_is_not_accepted_as_ready(self):
         def change(config):
@@ -59,6 +84,14 @@ class ProductionValidationTests(unittest.TestCase):
         self.assertTrue(any('Invalid clip interval' in error for error in info['errors']))
         self.assertTrue(any('Invalid duckBaseTo' in error for error in info['errors']))
 
+    def test_voice_duck_must_be_a_finite_fraction(self):
+        for value in (-.1, 1.1, 'half'):
+            with self.subTest(value=value):
+                info, _ = self.validate_changed(lambda c: c['clips'][0].update(voiceDuck=value))
+                self.assertTrue(any('Invalid voiceDuck' in error for error in info['errors']))
+        info, _ = self.validate_changed(lambda c: c['clips'][0].update(voiceDuck=.5))
+        self.assertEqual(info['errors'], [])
+
     def test_broken_transition_and_cross_scene_navigation_are_rejected(self):
         def change(config):
             config['scenes'][0]['transition']={'type':'line_lr','duration':-2}
@@ -66,6 +99,16 @@ class ProductionValidationTests(unittest.TestCase):
         info,_=self.validate_changed(change)
         self.assertTrue(any('Invalid transition' in e for e in info['errors']))
         self.assertTrue(any('Invalid navigation' in e for e in info['errors']))
+
+    def test_broken_or_reaction_owned_option_reveal_blocks_production(self):
+        for ref in ({'type': 'word', 'utteranceId': 'I-02.ВАРИАНТЫ', 'wordIndex': 9999, 'offset': 0},
+                    {'type': 'utterance', 'utteranceId': 'I-02.РАСКРЫТИЕ', 'edge': 'start', 'offset': 0}):
+            with self.subTest(ref=ref):
+                def change(config):
+                    game = next(s['game'] for s in config['stops'] if s['game']['id'] == 'I-02')
+                    game['options'][0]['revealAt'] = ref
+                info, _ = self.validate_changed(change)
+                self.assertTrue(any('Invalid option reveal' in e for e in info['errors']))
 
 
 if __name__ == '__main__':

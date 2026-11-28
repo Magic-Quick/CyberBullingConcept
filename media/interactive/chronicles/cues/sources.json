@@ -1,0 +1,19 @@
+{
+  "asset": {
+    "id": "audio:media/interactive/chronicles/cues/chgk-spinner-short.wav",
+    "kind": "audio",
+    "path": "media/interactive/chronicles/cues/chgk-spinner-short.wav",
+    "label": "ЧГК · волчок · монтажный фрагмент 8 с",
+    "duration": 8,
+    "sha256": "ee04de4500fccbc27b82dbe9d7560dda41b80cd95ff4448fd59f7cb058ad9ff6"
+  },
+  "source": "media/interactive/chgk/audio/02_spinner_volchok.mp3",
+  "sourceSha256": "33cf3dde593737c5b2e4e2a7440fa6835e66b35f5be3ee8afcf1fecb6291fe72",
+  "sourcePage": "https://zvukipro.com/teleshow/720-zvuki-i-muzyka-iz-teleperedachi-chto-gde-kogda.html",
+  "edit": {
+    "sourceIn": 0,
+    "sourceOut": 8,
+    "fadeOut": 0.2
+  },
+  "note": "Short editorial excerpt for this adaptation; the source recording is preserved."
+}

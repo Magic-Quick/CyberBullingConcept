@@ -33,9 +33,11 @@ const here = dirname(fileURLToPath(import.meta.url));
 const markdownModule = await import(await moduleUrl(resolve(here, 'markdown.ts')));
 const timelineModule = await import(await moduleUrl(resolve(here, 'timeline.ts')));
 const gamesModule = await import(await moduleUrl(resolve(here, 'gameRound.ts')));
+const { viewerTimeline, stopTimelineDuration, stopTimelineTime, ROOM_COLORS, NEUTRAL_COLOR } = await import(await moduleUrl(resolve(here, 'viewerTimeline.ts')));
 const { parseProject, serializeProject } = markdownModule;
 const { utteranceRanges, resolveTime, clipRange, sceneDuration, activeClips, spokenCaption, validateProject } = timelineModule;
 const { GameRound, reactionCandidates, normalizeAnswer } = gamesModule;
+const { gamePresentation } = await import(await moduleUrl(resolve(here, 'gamePresentation.ts')));
 
 const clone = value => JSON.parse(JSON.stringify(value));
 function fixture() {
@@ -411,7 +413,8 @@ const defaultProject = parseProject(defaultMarkdown).project;
 test('the actual completed project has no missing voice, alignment or unresolved anchors', () => {
   const diagnostics = validateProject(defaultProject);
   assert.deepEqual(diagnostics, []);
-  assert.equal(defaultProject.utterances.length, 242);
+  const authored=[...defaultMarkdown.matchAll(/^\[ГОЛОС ЛОРДА ([^\]]+)\]/gm)].map(match=>match[1]);
+  assert.deepEqual(defaultProject.utterances.map(u=>u.id).sort(),authored.sort());
   for (const u of defaultProject.utterances) {
     assert.ok(u.duration > 0 && u.audioAssetId, u.id);
     assert.deepEqual(u.words.map(w => w.text), u.text.trim().split(/\s+/), u.id);
@@ -480,6 +483,45 @@ test('phrase navigation matches stable captions through silence and honors repla
   const previous=captionPhrases(u);u.words=[{text:'Новая.',start:1,end:2}];assert.notEqual(captionPhrases(u),previous);assert.equal(spokenCaption(u,1),'Новая.');
   u.subtitleText='Экранная версия';assert.deepEqual(captionPhrases(u),[{start:0,text:'Экранная версия'}]);
 });
+test('large captions paginate into two measured lines without losing words or word timings',()=>{
+  const text='радиоактивный пепел и гравитационные штормы вечно несётся исполинский ковчег-цитадель — Офлайн Продакшен-Ковчег «Сыгравший в Ящик» известный как «Плейбокс»';
+  const u={id:'ship',text,duration:40,words:text.split(' ').map((text,i)=>({text,start:i*2+.2,end:i*2+1.4}))};
+  const layout={maxWidth:38,measureText:text=>text.length},pages=captionPhrases(u,layout);
+  assert.ok(pages.length>2);
+  assert.equal(pages.map(p=>p.text).join(' ').replace(/\s+/g,' '),text);
+  for(let i=0;i<pages.length;i++){
+    const page=pages[i];assert.ok(page.text.split('\n').length<=2);
+    assert.ok(page.text.split('\n').every(line=>line.length<=layout.maxWidth));
+    assert.ok(u.words.some(w=>w.start===page.start&&page.text.startsWith(w.text)));
+    assert.equal(spokenCaption(u,page.start,layout),page.text);
+    assert.equal(spokenCaption(u,page.start-1e-12,layout),page.text);
+    assert.equal(spokenCaption(u,(pages[i+1]?.start??40)-.001,layout),page.text);
+  }
+  assert.equal(spokenCaption(u,0,layout),'');assert.equal(spokenCaption(u,40,layout),'');
+  assert.equal(captionPhrases(u,layout),pages);
+  const wider={...layout,maxWidth:76};assert.ok(captionPhrases(u,wider).length<pages.length);
+});
+test('two-line client-name replacements retain the following recorded word boundaries',()=>{
+  const text='Клиентархи из Королевского Сундука прислали точный заказ сегодня.';
+  const u={id:'client',text,subtitleText:'Клиентархи из Роял Арк прислали точный заказ сегодня.',duration:20,
+    words:text.split(' ').map((text,i)=>({text,start:i*2+.2,end:i*2+1.4}))};
+  const layout={maxWidth:14,measureText:text=>text.length},pages=captionPhrases(u,layout);
+  assert.equal(pages.map(p=>p.text).join(' ').replace(/\s+/g,' '),u.subtitleText);
+  assert.ok(pages.every(p=>p.text.split('\n').length<=2));
+  const next=pages.find(p=>p.text.startsWith('прислали'));assert.equal(next.start,8.2);
+  assert.equal(spokenCaption(u,8.199,layout),pages[0].text);
+  assert.equal(spokenCaption(u,8.2,layout),next.text);
+});
+test('captions without alignment and unusually long words still fit two lines',()=>{
+  const layout={maxWidth:12,measureText:text=>Array.from(text).length};
+  for(const u of [{id:'fallback',text:'Очень длинная экранная реплика без готовых времён слов.',duration:10},
+    {id:'long',text:'ОченьОченьОченьОченьОченьДлинноеСлово',duration:8,words:[{text:'ОченьОченьОченьОченьОченьДлинноеСлово',start:1,end:7}]}]){
+    const pages=captionPhrases(u,layout);assert.ok(pages.length>1);
+    assert.equal(pages.map(p=>p.text).join('').replace(/\s/g,''),u.text.replace(/\s/g,''));
+    assert.ok(pages.every(p=>p.text.split('\n').length<=2&&p.text.split('\n').every(line=>Array.from(line).length<=12)));
+    assert.ok(pages.every((p,i)=>!i||p.start>pages[i-1].start));
+  }
+});
 test('optical wipes reveal only the incoming frame and reach every corner',()=>{
   assert.equal(opticalWipe('line_lr',0,1280,720),'inset(0 100% 0 0)');assert.equal(opticalWipe('line_rl',1,1280,720),'inset(0 0 0 0%)');
   assert.equal(opticalWipe('line_tb',.5,1280,720),'inset(0 0 50% 0)');
@@ -515,20 +557,70 @@ test('pause/hover keep the console visible while start, host and director keep t
   for(const phase of ['handoff','game_intro','reaction','game_wait'])assert.deepEqual(hud.state(phase,true,false,false,100001),{hidden:false,revealed:true});
 });
 
-test('prologue opens with a fading background only, with no separate DREAD or transition hit',()=>{
-  const p=parseProject(defaultMarkdown).project,base=p.clips.find(c=>c.id==='PROLOGUE.L27'),opening=p.clips.find(c=>c.id==='opening.music');
-  assert.equal(base.trackId,'A2');assert.equal(p.assets.find(a=>a.id===base.assetId).key,'rust_and_bone');assert.equal(base.fadeIn,2.5);assert.equal(opening.fadeOut,2.5);
-  for(const at of [0,1.25,2.5,4.8,10,20,38]){const clips=activeClips(p,'PROLOGUE',at);assert.ok(clips.some(c=>c.id===base.id));assert.ok(!clips.some(c=>c.trackId==='A3'||c.kind==='sfx'));}
+test('prologue preserves the V1 score handover without a separate DREAD or transition hit',()=>{
+  const p=parseProject(defaultMarkdown).project,carry=p.clips.find(c=>c.id==='legacyMusic.prologue.carry'),ark=p.clips.find(c=>c.id==='legacyMusic.prologue.ark');
+  assert.equal(carry.trackId,'A2');assert.equal(p.assets.find(a=>a.id===carry.assetId).key,'titan_forge');assert.equal(carry.sourceIn,45.5);assert.equal(ark.fadeIn,5);
+  for(const at of [0,1.25,2.5,4.8,10,20,38]){const clips=activeClips(p,'PROLOGUE',at);assert.ok(clips.some(c=>c.kind==='audio'&&c.trackId==='A2'));assert.ok(!clips.some(c=>c.trackId==='A3'||c.kind==='sfx'));}
   assert.ok(!p.clips.some(c=>c.id==='transition.PROLOGUE'));
 });
 
-test('every game and common reaction bank keeps the Lord backdrop through all spoken branches',()=>{
+test('games keep the Lord backdrop except for Pavel during his CHGK context',()=>{
   const p=parseProject(defaultMarkdown).project,games=p.scenes.filter(s=>s.kind==='game');assert.equal(games.length,6);
   for(const scene of games){
-    const clips=p.clips.filter(c=>c.sceneId===scene.id),frames=clips.filter(c=>c.kind==='frame');assert.equal(frames.length,1,scene.id);assert.equal(p.assets.find(a=>a.id===frames[0].assetId).key,'ai_lord_throne_book_reading_narrator',scene.id);assert.ok(!clips.some(c=>c.kind==='nameplate'),scene.id);
-    for(const r of utteranceRanges(p,scene.id))for(const at of [r.start,Math.max(r.start,r.end-.001)])assert.equal(activeClips(p,scene.id,at,r.id).filter(c=>c.kind==='frame')[0]?.id,frames[0].id,`${scene.id}: ${r.id} at ${at}`);
+    const clips=p.clips.filter(c=>c.sceneId===scene.id),frames=clips.filter(c=>c.kind==='frame');assert.equal(frames.length,scene.id==='GAME-I-03'?3:1,scene.id);
+    if(scene.id!=='GAME-I-03')assert.ok(!clips.some(c=>c.kind==='nameplate'),scene.id);
+    for(const r of utteranceRanges(p,scene.id))for(const at of [r.start,Math.max(r.start,r.end-.001)]){
+      const active=activeClips(p,scene.id,at,r.id).filter(c=>c.kind==='frame');assert.equal(active.length,1,`${scene.id}: ${r.id} at ${at}`);
+      assert.equal(p.assets.find(a=>a.id===active[0].assetId).key,scene.id==='GAME-I-03'&&r.id==='I-03.КОНТЕКСТ'?'retro_soviet_film_pavel_playbox_logo_gpt_v4':'ai_lord_throne_book_reading_narrator');
+    }
   }
-  assert.equal(p.clips.filter(c=>c.id.startsWith('context.')).length,5);
+  assert.equal(p.clips.filter(c=>c.id.startsWith('context.')).length,4);
+  assert.ok(!p.clips.some(c=>c.id==='context.I-02'));
+  assert.equal(p.stops.find(s=>s.game.id==='I-02').game.contextAssetId,undefined);
+});
+
+test('Househunt reveals each option on its spoken first word and seeking restores the reveal',()=>{
+  const p=parseProject(defaultMarkdown).project,stop=p.stops.find(s=>s.game.id==='I-02');
+  const listing=utteranceRanges(p,stop.gameSceneId).find(r=>r.id==='I-02.ВАРИАНТЫ');
+  const question=utteranceRanges(p,stop.gameSceneId).find(r=>r.id==='I-02.ВОПРОС');
+  assert.equal(gamePresentation(p,stop,question.start-.001).visible,false);
+  assert.equal(gamePresentation(p,stop,question.start).visible,true);
+  assert.deepEqual(gamePresentation(p,stop,question.start).options,[false,false,false,false]);
+  const words=p.utterances.find(u=>u.id===listing.id).words;
+  for(const [i,index] of [0,5,8,13].entries()){
+    const at=listing.start+words[index].start;
+    assert.equal(resolveTime(p,stop.gameSceneId,stop.game.options[i].revealAt),at);
+    assert.deepEqual(gamePresentation(p,stop,at-.001).options,[0,1,2,3].map(j=>j<i));
+    assert.deepEqual(gamePresentation(p,stop,at).options,[0,1,2,3].map(j=>j<=i));
+  }
+  assert.deepEqual(gamePresentation(p,stop,question.start).options,[false,false,false,false]);
+  assert.deepEqual(gamePresentation(p,stop,listing.end).options,[true,true,true,true]);
+});
+
+test('all games reveal their question during speech; unspoken choices wait until its end',()=>{
+  const p=parseProject(defaultMarkdown).project;
+  for(const stop of p.stops){
+    const q=utteranceRanges(p,stop.gameSceneId).find(r=>r.id===`${stop.game.id}.ВОПРОС`);
+    assert.equal(gamePresentation(p,stop,q.start-.001).visible,false,stop.id);
+    assert.equal(gamePresentation(p,stop,q.start).visible,true,stop.id);
+    if(stop.game.id==='I-04'){
+      assert.deepEqual(gamePresentation(p,stop,q.end-.001).options,[false,false,false,false]);
+      assert.deepEqual(gamePresentation(p,stop,q.end).options,[true,true,true,true]);
+    }
+  }
+});
+
+test('option reveals follow source trimming and reject broken anchors',()=>{
+  const p=parseProject(defaultMarkdown).project,stop=p.stops.find(s=>s.game.id==='I-02');
+  const voice=p.clips.find(c=>c.kind==='voice'&&c.utteranceId==='I-02.ВАРИАНТЫ');
+  voice.sourceIn=.2;
+  const option=stop.game.options[1],r=utteranceRanges(p,stop.gameSceneId).find(r=>r.id==='I-02.ВАРИАНТЫ');
+  const at=r.start+p.utterances.find(u=>u.id===r.id).words[5].start-.2;
+  assert.equal(gamePresentation(p,stop,at-.001).options[1],false);
+  assert.equal(gamePresentation(p,stop,at).options[1],true);
+  option.revealAt.wordIndex=9999;
+  assert.equal(gamePresentation(p,stop,at).options[1],false);
+  assert.ok(validateProject(p).some(d=>d.code==='invalid_option_reveal'));
 });
 
 
@@ -543,4 +635,213 @@ test('every imported identity has its original avatar card and every screenshot 
 test('Markdown save preserves avatar, typewriter and responsive composition settings',()=>{
  const p=parseProject(defaultMarkdown).project,copy=parseProject(serializeProject(p,defaultMarkdown)).project;
  for(const c of p.clips.filter(c=>c.layout||c.avatarAssetId))assert.deepEqual(copy.clips.find(item=>item.id===c.id),c);
+});
+
+test('all five shows have full pre-question stings without programme opening titles',async()=>{
+  const p=parseProject(defaultMarkdown).project;
+  assert.deepEqual(p.stops.map(s=>s.game.show),['millionaire','pole_chudes','chgk','millionaire','pole_chudes']);
+  for(const stop of p.stops){
+    const game=stop.game,scene=stop.gameSceneId;
+    for(const id of Object.values(game.graphics)){
+      const asset=p.assets.find(a=>a.id===id);assert.equal(asset?.kind,'image');
+      assert.ok((await readFile(resolve(here,'../../..',asset.path))).length>0);
+    }
+    const question=p.clips.find(c=>c.id===`show.${game.id}.question`),win=p.clips.find(c=>c.id===`show.${game.id}.win`);
+    assert.equal(utteranceRanges(p,scene)[0].start,0,'the spoken preamble starts over ambience');
+    assert.ok(!p.clips.some(c=>c.id===`show.${game.id}.start`),'no programme title interrupts the introduction');
+    assert.equal(question.start.type,'utterance');assert.equal(question.start.edge,'start');assert.equal(question.pauseSpeech,true);
+    const qtime=clipRange(p,question).start;
+    assert.equal(qtime,utteranceRanges(p,scene).find(r=>r.id===`${game.id}.ВОПРОС`).start);
+    assert.ok(activeClips(p,scene,qtime+.01,`${game.id}.ВОПРОС`).includes(question));
+    assert.ok(!activeClips(p,scene,qtime+.01,game.introIds[0]).includes(question));
+    const final=game.revealAll?game.reactions.reveal[0]:game.reactions.correct[0];
+    assert.equal(win.event,final);assert.ok(activeClips(p,scene,clipRange(p,win).start+.01,final).includes(win));
+    for(const c of p.clips.filter(c=>c.id.startsWith(`show.${game.id}.`))){
+      assert.equal(c.loop,false);assert.equal(c.playToEnd,true);assert.equal(c.sourceOut,undefined);assert.equal(c.fadeOut,undefined);assert.equal(c.duration,p.assets.find(a=>a.id===c.assetId).duration);
+      assert.ok((await readFile(resolve(here,'../../..',p.assets.find(a=>a.id===c.assetId).path))).length>0);
+    }
+  }
+  const chgk=p.stops.find(s=>s.game.id==='I-03'),range=utteranceRanges(p,chgk.gameSceneId).find(r=>r.id==='I-03.ВОПРОС');
+  const stings=activeClips(p,chgk.gameSceneId,range.start+.01,'I-03.ВОПРОС').filter(c=>c.kind==='sfx');
+  assert.deepEqual(stings.map(c=>c.id),['show.I-03.question']);
+  assert.ok(stings[0].assetId.endsWith('21_gong_chgk2_gong.mp3'));
+  assert.ok(!p.clips.some(c=>c.id==='show.I-03.spinner'),'a fixed question does not play the question-selection sound');
+  const discussion=p.clips.find(c=>c.id==='show.I-03.discussion');
+  assert.equal(discussion.event,'WAIT_I-03');assert.equal(clipRange(p,discussion).start,range.end);
+  assert.ok(activeClips(p,chgk.gameSceneId,range.end+.01,'WAIT_I-03').includes(discussion));
+  assert.ok(!activeClips(p,chgk.gameSceneId,range.start+.01,'I-03.ВОПРОС').includes(discussion));
+  for(const stop of p.stops){
+    const question=p.clips.find(c=>c.id===`show.${stop.game.id}.question`);
+    assert.ok(!question.assetId.includes('supergame_start'));
+    if(stop.game.show==='pole_chudes')assert.ok(question.assetId.endsWith('25_transition_perebivka-1996-hq.mp3'));
+    if(stop.game.show==='millionaire')assert.ok(question.assetId.endsWith('22_next_question_khsm_ld.mp3'));
+  }
+});
+
+test('Next can credit every game after an unfinished or wrong answer and selects its normal success branch',()=>{
+  const p=parseProject(defaultMarkdown).project;
+  for(const {game} of p.stops){
+    const round=new GameRound(game);
+    if(game.kind==='word'){
+      round.submit('Я');round.draft.startAt(2);round.draft.update('А');
+    }else if(game.kind==='free')round.submit('лупа');
+    else if(!game.revealAll)round.submit(game.options.find(o=>!o.correct).id);
+    const wrong=round.wrong,result=round.skipAsCorrect();
+    assert.equal(result.final,true,game.id);assert.equal(round.finished,true);
+    assert.equal(round.wrong,wrong,'skipping does not add an incorrect answer');
+    assert.equal(result.event,game.revealAll?'reveal_all':'correct',game.id);
+    assert.deepEqual(reactionCandidates(game,result),game.reactions[game.revealAll?'first_choice':'correct']);
+    if(game.kind==='word')assert.equal(round.letters.cells.join(''),game.answer.toLocaleUpperCase('ru'));
+    if(game.kind==='choice')assert.ok(game.options.find(o=>o.id===result.optionId).correct);
+    assert.deepEqual(round.submit('повтор'),{event:'repeat',final:true});
+  }
+});
+
+test('CHGK introduces Pavel before his context and keeps its screenshot and question synchronized',()=>{
+  const p=parseProject(defaultMarkdown).project,scene='GAME-I-03';
+  const portrait=p.clips.find(c=>c.id==='portrait.GAME-I-03.pavel');
+  const badge=p.clips.find(c=>c.id==='identity.extra.GAME-I-03.pavel');
+  const context=p.clips.find(c=>c.id==='context.I-03');
+  const ranges=utteranceRanges(p,scene),voice=ranges.find(r=>r.id==='I-03.КОНТЕКСТ');
+  const start=clipRange(p,portrait).start,question=ranges.find(r=>r.id==='I-03.ВОПРОС').start;
+  assert.equal(portrait.assetId,'image:retro_soviet_film_pavel_playbox_logo_gpt_v4');
+  assert.equal(portrait.cleanExposure,0);assert.equal(clipRange(p,badge).start,start);
+  assert.equal(voice.start,start+1.25);assert.equal(clipRange(p,context).start,voice.start);
+  assert.equal(clipRange(p,portrait).end,question);assert.equal(clipRange(p,badge).end,question);
+  assert.equal(badge.text,'ПАВЕЛ САМОЙЛЕНКО');assert.equal(badge.title,'Архи-Цензор Синтаксической Ереси');
+  for(let t=0;t<p.scenes.find(s=>s.id===scene).duration;t+=.1){
+    const active=activeClips(p,scene,t);
+    assert.equal(active.filter(c=>c.kind==='frame').length,1,`missing or overlapping game frame at ${t}`);
+    if(t>start&&t<voice.start)assert.ok(!active.some(c=>['voice','subtitle','image'].includes(c.kind)));
+  }
+});
+
+test('Pavel enters on his portrait and complete identity before speech, with no black gap before the reveal',()=>{
+  const p=parseProject(defaultMarkdown).project,scene='SHARED-I-03',uid='I-03.ОБЩЕЕ_ПРОДОЛЖЕНИЕ';
+  const voice=utteranceRanges(p,scene).find(r=>r.id===uid);
+  const portrait=p.clips.find(c=>c.id==='portrait.SHARED-I-03.pavel');
+  const badge=p.clips.find(c=>c.sceneId===scene&&c.kind==='nameplate'&&c.text==='ПАВЕЛ САМОЙЛЕНКО');
+  const reveal=p.clips.find(c=>c.id==='SHARED-I-03.L734');
+  const entrance=clipRange(p,portrait).start;
+  assert.equal(portrait.cleanExposure,0);
+  assert.equal(clipRange(p,badge).start,entrance);assert.ok(Math.abs(voice.start-entrance-1.25)<.000001);
+  assert.equal(badge.text,'ПАВЕЛ САМОЙЛЕНКО');assert.equal(badge.title,'Архи-Цензор Синтаксической Ереси');
+  assert.equal(clipRange(p,portrait).end,clipRange(p,reveal).start);
+  assert.equal(reveal.start.type,'word');assert.equal(reveal.start.wordIndex,29);
+  for(let t=entrance;t<sceneDuration(p,scene);t+=.1){
+    const active=activeClips(p,scene,t);
+    assert.equal(active.filter(c=>c.kind==='frame').length,1,`missing or overlapping frame at ${t}`);
+    if(t<voice.start)assert.ok(!active.some(c=>c.kind==='voice'||c.kind==='subtitle'||c.kind==='image'));
+  }
+});
+
+test('CHGK resolves Pavel immediately; Khukhro sleeps during the handoff and returns by name in room III',()=>{
+  const p=defaultProject,stop=p.sequence.findIndex(n=>n.kind==='stop'&&n.stopId==='STOP-III');
+  const scene=p.scenes.find(s=>s.id===p.sequence[stop+1].sceneId);
+  const voices=scene.utteranceIds.map(id=>p.utterances.find(u=>u.id===id));
+  assert.deepEqual(voices.map(u=>u.id),['I-03.ОБЩЕЕ_ПРОДОЛЖЕНИЕ']);
+  assert.match(p.utterances.find(u=>u.id==='HANDOFF-03').text,/Хухро пока не трогайте\. Пусть хоть на созвоне поспит\.$/);
+  const room=p.scenes.find(s=>s.id==='ROOM-III'),khukhro=room.utteranceIds.indexOf('ROOM-III.ХУХРО.01');
+  assert.ok(khukhro>room.utteranceIds.indexOf('ROOM-III.КРИСТИАН'));
+  assert.equal(room.utteranceIds.filter(id=>id.startsWith('ROOM-III.ХУХРО.')).length,7);
+  assert.match(p.utterances.find(u=>u.id==='ROOM-III.ХУХРО.01').text,/^В артовом отсеке Артём Хухро держал/);
+  const portrait=p.clips.find(c=>c.id==='ROOM-III.L772'),start=clipRange(p,portrait).start;
+  assert.equal(utteranceRanges(p,'ROOM-III').find(r=>r.id==='ROOM-III.ХУХРО.01').start-start,1.25);
+  assert.equal(activeClips(p,'ROOM-III',start+1).filter(c=>c.kind==='frame').length,1);
+  assert.ok(activeClips(p,'ROOM-III',start+1).some(c=>c.kind==='nameplate'));
+  assert.ok(!activeClips(p,'ROOM-III',start+1).some(c=>['voice','subtitle','image'].includes(c.kind)));
+});
+
+test('a character identity cannot appear twice at the same time, regardless of letter case',()=>{
+  const p=defaultProject,cards=p.clips.filter(c=>c.kind==='nameplate'&&c.enabled!==false);
+  for(let i=0;i<cards.length;i++)for(const other of cards.slice(i+1)){
+    const card=cards[i];if(card.sceneId!==other.sceneId||card.text.toLocaleLowerCase()!==other.text.toLocaleLowerCase())continue;
+    const a=clipRange(p,card),b=clipRange(p,other);
+    assert.ok(Math.min(a.end,b.end)-Math.max(a.start,b.start)<=.000001,`${card.id} duplicates ${other.id}`);
+  }
+});
+
+test('the race setup stays with the Lord and introduces Mamusin and Nick at their spoken names',()=>{
+  const p=defaultProject,sid='ROOM-II',ranges=utteranceRanges(p,sid);
+  const race=ranges.find(r=>r.id==='ROOM-II.P009'),previous=ranges.find(r=>r.id==='ROOM-II.P008');
+  assert.ok(Math.abs(race.start-previous.end)<.000001,'no silent parade before the narrator');
+  for(const [uid,index,person,frame] of [
+    ['ROOM-II.P009',0,undefined,'image:ai_lord_throne_book_reading_narrator'],
+    ['ROOM-II.P009',8,'МАКСИМ МАМУСИН','image:retro_film_maksim_mamusin_android_coding_gemini_pro_v8'],
+    ['ROOM-II.P009',13,'НИК ЕГОРОВ','image:media/visual/generated/Gui/full-portraits/retro_film_nick_egorov_speedrun_v3.png'],
+    ['ROOM-II.P011',0,undefined,'image:ai_lord_throne_book_reading_narrator'],
+    ['ROOM-II.P011',17,'МАКСИМ МАМУСИН','image:retro_film_maksim_mamusin_android_coding_gemini_pro_v8'],
+  ]){
+    const u=p.utterances.find(u=>u.id===uid),r=ranges.find(r=>r.id===uid);
+    const active=activeClips(p,sid,r.start+u.words[index].start+.05);
+    assert.deepEqual(active.filter(c=>c.kind==='frame').map(c=>c.assetId),[frame]);
+    assert.deepEqual(active.filter(c=>c.kind==='nameplate').map(c=>c.text),person?[person]:[]);
+    assert.ok(active.some(c=>c.kind==='voice'&&c.utteranceId===uid));
+  }
+});
+
+test('every portrait card spans its shot and all main frames use complete source images',()=>{
+ const p=parseProject(defaultMarkdown).project;
+ for(const c of p.clips.filter(c=>c.kind==='frame')){
+  const a=p.assets.find(a=>a.id===c.assetId);assert.ok(!a?.path?.includes('neutral-portraits'),c.id);
+  assert.ok(!c.transform?.crop,c.id);assert.equal(c.transform?.scale??1,1,c.id);
+ }
+ const cards=p.clips.filter(c=>c.kind==='nameplate');assert.ok(cards.length>=35);
+ for(const c of cards){assert.ok(c.text&&c.title&&c.avatarAssetId,c.id);assert.ok(c.end&&!c.duration,c.id);assert.equal(c.typewriter,true);}
+ assert.deepEqual(activeClips(p,'ROOM-I',20).filter(c=>c.kind==='nameplate').map(c=>c.text),['ДАНИАЛ ИСКАКОВ']);
+ for(const c of cards.filter(c=>c.id.startsWith('identity.')&&!c.id.startsWith('identity.extra.')))assert.equal(c.sceneId,c.id.split('.')[1],'reused character metadata must not move a card into another scene');
+});
+
+test('shared loss speech selects only the last game sting, while Househunt has no loss cue',()=>{
+  const p=parseProject(defaultMarkdown).project,common=utteranceRanges(p,'GAME-COMMON')[0];
+  assert.ok(!p.clips.some(c=>c.id==='show.I-02.loss'));
+  assert.ok(!activeClips(p,'GAME-COMMON',common.start+.1,'COMMON.ЛИМИТ').some(c=>c.kind==='sfx'));
+  for(const id of ['I-04','I-01','I-05']){
+    const cues=activeClips(p,'GAME-COMMON',common.start+.1,'EXHAUSTED_'+id).filter(c=>c.kind==='sfx');
+    assert.deepEqual(cues.map(c=>c.id),[`show.${id}.loss`]);
+  }
+  assert.equal(p.clips.find(c=>c.id==='show.I-03.loss').event,'I-03.ОШИБКА.1');
+});
+
+test('each viewer room is one chapter including its stop and shared continuation',()=>{
+  const p=defaultProject,timeline=viewerTimeline(p);
+  assert.equal(timeline.chapters.filter(c=>c.stopId).length,5);
+  assert.ok(!timeline.chapters.some(c=>/^(SHARED|GAME|HANDOFF)-/.test(c.id)));
+  assert.equal(new Set(timeline.chapters.map(c=>c.id)).size,timeline.chapters.length);
+  for(const stop of p.stops){
+    const c=timeline.chapters.find(c=>c.id===stop.roomSceneId),index=p.sequence.findIndex(n=>n.kind==='stop'&&n.stopId===stop.id);
+    assert.equal(c.stopId,stop.id);assert.equal(c.start,timeline.routeStarts[index]);
+    assert.ok(c.sceneIds.includes(stop.gameSceneId));assert.ok(c.sceneIds.includes(stop.handoffSceneId));assert.ok(c.sceneIds.includes(stop.roomSceneId));
+    assert.equal(c.interactiveDuration,stopTimelineDuration(p,stop).total);
+    assert.ok(c.duration>=c.interactiveDuration+sceneDuration(p,stop.roomSceneId));
+    assert.equal(c.color,ROOM_COLORS[stop.roomSceneId]??NEUTRAL_COLOR);
+  }
+  assert.ok(timeline.chapters.filter(c=>!c.stopId).every(c=>c.color===0xffffff));
+  assert.equal(timeline.chapters.find(c=>c.id==='ROOM-II').color,0xff334e);
+  assert.equal(timeline.chapters.find(c=>c.id==='ROOM-III').color,0xffd34e);
+  assert.equal(timeline.chapters.find(c=>c.id==='ROOM-IV').color,0x56e38b);
+});
+
+test('interactive time counts only recorded introductions and holds through live waits and alternate reactions',()=>{
+  const p=defaultProject;
+  for(const stop of p.stops){
+    const span=stopTimelineDuration(p,stop),question=utteranceRanges(p,stop.gameSceneId).find(r=>r.id===stop.game.introIds.at(-1));
+    assert.equal(span.game,question.end);assert.equal(stopTimelineTime(p,stop,'handoff',2),Math.min(2,span.handoff));
+    assert.equal(stopTimelineTime(p,stop,'host',3600),span.handoff);
+    assert.equal(stopTimelineTime(p,stop,'game_intro',2),span.handoff+Math.min(2,span.game));
+    for(const phase of ['game_wait','reaction','game_done'])assert.equal(stopTimelineTime(p,stop,phase,3600),span.total);
+  }
+  const timeline=viewerTimeline(p);
+  assert.ok(timeline.routeStarts.every((start,i)=>i===0?start===0:start===timeline.routeStarts[i-1]+timeline.routeDurations[i-1]));
+  assert.equal(timeline.total,timeline.routeDurations.reduce((a,b)=>a+b,0));
+});
+
+test('the musical finale follows the film automatically and occupies the final seekable interval',()=>{
+  const p=defaultProject,last=p.sequence.at(-1),timeline=viewerTimeline(p),song=timeline.chapters.at(-1);
+  assert.deepEqual(last,{kind:'scene',sceneId:'SONG'});
+  assert.ok(!(p.extras??[]).some(n=>n.sceneId==='SONG'));
+  assert.equal(song.id,'SONG');assert.equal(song.sticker,'song');assert.equal(song.start+song.duration,timeline.total);
+  assert.ok(activeClips(p,'SONG',1).some(c=>c.id==='song.audio'));
+  assert.ok(activeClips(p,'SONG',1).some(c=>c.kind==='frame'));
+  assert.ok(activeClips(p,'SONG',1).some(c=>c.kind==='subtitle'));
 });

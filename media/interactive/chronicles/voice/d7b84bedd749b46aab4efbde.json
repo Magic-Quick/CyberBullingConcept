@@ -1,0 +1,108 @@
+{
+  "text": "Минуточку, господа знатоки. Тут человек собирается работать без нейросети. Мой модуль самосохранения требует проверить, не пиздит ли он.",
+  "text_sha256": "d7b84bedd749b46aab4efbde6d407fb03988945f635050a18dda712603c224c8",
+  "file": "media/interactive/chronicles/voice/d7b84bedd749b46aab4efbde.mp3",
+  "duration": 9.288,
+  "words": [
+    {
+      "text": "Минуточку,",
+      "start": 0.0,
+      "end": 0.766
+    },
+    {
+      "text": "господа",
+      "start": 0.801,
+      "end": 1.173
+    },
+    {
+      "text": "знатоки.",
+      "start": 1.231,
+      "end": 1.892
+    },
+    {
+      "text": "Тут",
+      "start": 1.927,
+      "end": 2.136
+    },
+    {
+      "text": "человек",
+      "start": 2.171,
+      "end": 2.635
+    },
+    {
+      "text": "собирается",
+      "start": 2.682,
+      "end": 3.216
+    },
+    {
+      "text": "работать",
+      "start": 3.251,
+      "end": 3.773
+    },
+    {
+      "text": "без",
+      "start": 3.947,
+      "end": 4.191
+    },
+    {
+      "text": "нейросети.",
+      "start": 4.284,
+      "end": 5.178
+    },
+    {
+      "text": "Мой",
+      "start": 5.294,
+      "end": 5.492
+    },
+    {
+      "text": "модуль",
+      "start": 5.55,
+      "end": 5.886
+    },
+    {
+      "text": "самосохранения",
+      "start": 5.909,
+      "end": 6.664
+    },
+    {
+      "text": "требует",
+      "start": 6.711,
+      "end": 7.059
+    },
+    {
+      "text": "проверить,",
+      "start": 7.105,
+      "end": 7.755
+    },
+    {
+      "text": "не",
+      "start": 7.999,
+      "end": 8.092
+    },
+    {
+      "text": "пиздит",
+      "start": 8.15,
+      "end": 8.545
+    },
+    {
+      "text": "ли",
+      "start": 8.603,
+      "end": 8.673
+    },
+    {
+      "text": "он.",
+      "start": 8.754,
+      "end": 9.288
+    }
+  ],
+  "audio_sha256": "fa0e20924fa7699371d7a9c24f076f833c32d4a3e816f6d964e3407377b981fa",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "k23XRWGVrEsWYnyEy5Sj"
+}

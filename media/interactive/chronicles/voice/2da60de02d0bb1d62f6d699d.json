@@ -1,0 +1,128 @@
+{
+  "text": "Толя, покажи итоги месяца и ачивки за скорость первых версий. Посмотрим, что дольше: быстро сделать плейбл или доказать, что сделал его быстро.",
+  "text_sha256": "2da60de02d0bb1d62f6d699de165185c582b4838651c5bc76e6cbab49f1a0b57",
+  "file": "media/interactive/chronicles/voice/2da60de02d0bb1d62f6d699d.mp3",
+  "duration": 11.0063,
+  "words": [
+    {
+      "text": "Толя,",
+      "start": 0.0,
+      "end": 0.499
+    },
+    {
+      "text": "покажи",
+      "start": 0.569,
+      "end": 1.045
+    },
+    {
+      "text": "итоги",
+      "start": 1.08,
+      "end": 1.405
+    },
+    {
+      "text": "месяца",
+      "start": 1.474,
+      "end": 2.02
+    },
+    {
+      "text": "и",
+      "start": 2.09,
+      "end": 2.136
+    },
+    {
+      "text": "ачивки",
+      "start": 2.206,
+      "end": 2.694
+    },
+    {
+      "text": "за",
+      "start": 2.752,
+      "end": 2.856
+    },
+    {
+      "text": "скорость",
+      "start": 2.902,
+      "end": 3.39
+    },
+    {
+      "text": "первых",
+      "start": 3.46,
+      "end": 3.843
+    },
+    {
+      "text": "версий.",
+      "start": 3.889,
+      "end": 4.563
+    },
+    {
+      "text": "Посмотрим,",
+      "start": 4.888,
+      "end": 5.503
+    },
+    {
+      "text": "что",
+      "start": 5.526,
+      "end": 5.689
+    },
+    {
+      "text": "дольше:",
+      "start": 5.759,
+      "end": 6.374
+    },
+    {
+      "text": "быстро",
+      "start": 6.699,
+      "end": 7.163
+    },
+    {
+      "text": "сделать",
+      "start": 7.187,
+      "end": 7.57
+    },
+    {
+      "text": "плейбл",
+      "start": 7.616,
+      "end": 8.081
+    },
+    {
+      "text": "или",
+      "start": 8.324,
+      "end": 8.545
+    },
+    {
+      "text": "доказать,",
+      "start": 8.603,
+      "end": 9.067
+    },
+    {
+      "text": "что",
+      "start": 9.091,
+      "end": 9.288
+    },
+    {
+      "text": "сделал",
+      "start": 9.334,
+      "end": 9.706
+    },
+    {
+      "text": "его",
+      "start": 9.787,
+      "end": 10.008
+    },
+    {
+      "text": "быстро.",
+      "start": 10.066,
+      "end": 11.006
+    }
+  ],
+  "audio_sha256": "1aebf699ab72f3042e5e1196cbcde7df11718f3b76221980644e6a54f144c64f",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "V2v5c9MQKJAPnyoTi6Ql"
+}

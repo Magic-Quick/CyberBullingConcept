@@ -16,8 +16,11 @@ export function packStickers(items:{x:number;width:number}[],left:number,right:n
   for(let i=xs.length-1;i>=0;i--){const half=sorted[i].width*factor/2;xs[i]=Math.min(xs[i],cursor-half);cursor=xs[i]-half-gap*factor;}
   const result:number[]=[];sorted.forEach((item,i)=>result[item.index]=xs[i]);return result;
 }
-export function typedBadge(name:string,title:string,elapsed:number,enabled=true):{name:string;title:string;count:number}{
+export function typedBadge(name:string,title:string,elapsed:number,enabled=true,visibleSeconds=Infinity):{name:string;title:string;count:number}{
   const fullName=`[ ${name.toUpperCase().trim()} ]`,fullTitle=`[ ${title.toUpperCase().trim()} ]`;
-  const count=enabled?Math.max(0,Math.min(fullName.length+fullTitle.length,Math.floor(elapsed*32))):fullName.length+fullTitle.length;
+  const length=fullName.length+fullTitle.length;
+  // Short repeat shots still reveal both lines before the card leaves the screen.
+  const speed=Math.max(72,length/.75,length/Math.max(.1,visibleSeconds/2));
+  const count=enabled?Math.max(0,Math.min(length,Math.floor(elapsed*speed))):length;
   return {name:count<fullName.length?fullName.slice(0,count)+'▌':fullName,title:count<fullName.length?'':count<fullName.length+fullTitle.length?fullTitle.slice(0,count-fullName.length)+'▌':fullTitle,count};
 }

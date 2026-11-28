@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "projectId": "playbox-chronicles-14-trailer-animatic-v12",
+  "projectSHA256": "f566a35979ab32cdf9a112a80ed623f3007637176f23351509f50259aa0ceb43",
+  "compilerVersion": "chronicles-1",
+  "status": "production_ready",
+  "utteranceCount": 20,
+  "clipCount": 76,
+  "stopCount": 0,
+  "errors": [],
+  "pendingCount": 0
+}

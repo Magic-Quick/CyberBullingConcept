@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "trailer-animatic",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["tools/chronicles/project_server.py", "--port", "8879", "--project", "repo/src/chronicles/trailer-animatic-project.md"],
+      "port": 8879,
+      "url": "http://127.0.0.1:8879"
+    }
+  ]
+}

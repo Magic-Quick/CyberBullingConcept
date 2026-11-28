@@ -35,6 +35,101 @@ class FakeAudio {
 globalThis.Audio = FakeAudio;
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); };
 
+test('a full jingle keeps its sample clock across speech, branch and automatic scene changes',async()=>{
+ const f=fixture(audioClip({playToEnd:true,duration:17}));f.p.assets[0].duration=17;
+ f.mixer.sync(f.p,[f.clip],0,true,'game');await flush();const audio=f.audio;audio.currentTime=3.8;
+ f.mixer.sync(f.p,[],40,true,'game');assert.equal(audio.paused,false);assert.equal(audio.currentTime,3.8);
+ f.mixer.stop(true);f.mixer.sync(f.p,[],0,true,'story');assert.equal(audio.paused,false);assert.equal(audio.src,'/audio.mp3');assert.equal(audio.plays,1);
+ audio.currentTime=16.9;f.mixer.sync(f.p,[],300,true,'story');assert.equal(audio.src,'/audio.mp3');
+ audio.ended=true;f.mixer.sync(f.p,[],300.1,true,'story');assert.equal(audio.src,'');
+});
+
+test('full jingles pause, resume, mute and duck beneath voice without being rewound',async()=>{
+ const f=fixture(audioClip({playToEnd:true,gain:.8}));f.mixer.effectsVolume=.5;
+ f.mixer.sync(f.p,[f.clip],0,true,'game');await flush();const audio=f.audio;audio.currentTime=6;
+ f.mixer.syncOneShots(false);assert.equal(audio.paused,true);
+ f.mixer.syncOneShots(true,true);await flush();assert.equal(audio.paused,false);assert.equal(audio.currentTime,6);assert.equal(audio.volume,.8*.5*.4);
+ f.mixer.muted=true;f.mixer.syncOneShots(true);assert.equal(audio.volume,0);assert.equal(audio.paused,false);
+ f.mixer.stop();assert.equal(audio.src,'');f.mixer.syncOneShots(true);assert.equal(audio.src,'');
+});
+
+test('full jingles finish in order and a failed source does not block the next event',async()=>{
+ const first=audioClip({playToEnd:true}),f=fixture(first),second={...first,id:'next',start:{type:'scene',offset:1}};f.p.clips.push(second);
+ f.mixer.sync(f.p,[first],0,true,'game');await flush();const a=f.audio;
+ f.mixer.sync(f.p,[second],1,true,'game');await flush();const b=f.audio;
+ assert.equal(a.paused,false);assert.equal(b.paused,true);a.ended=true;f.mixer.syncOneShots(true);await flush();assert.equal(a.src,'');assert.equal(b.paused,false);assert.equal(b.plays,1);
+ b.emit('error');f.mixer.syncOneShots(true);assert.equal(b.src,'');
+});
+
+test('an explicit seek does not launch a full jingle from the middle',()=>{
+ const f=fixture(audioClip({playToEnd:true}));f.mixer.sync(f.p,[f.clip],3,true,'game',true);assert.equal(FakeAudio.instances.length,0);
+ f.mixer.sync(f.p,[f.clip],3.1,true,'game');assert.equal(FakeAudio.instances.length,0);
+});
+
+test('an active announcement jingle pauses speech at the same sample until its natural end',async()=>{
+ const voice=audioClip({id:'voice',kind:'voice',trackId:'A1',utteranceId:'u'}),f=fixture(voice);
+ f.p.tracks.push({id:'A6',kind:'sfx',order:2});const cue=audioClip({id:'opening',playToEnd:true,pauseSpeech:true,start:{type:'scene',offset:2}});f.p.clips.push(cue);
+ f.mixer.sync(f.p,[voice],0,true,'game');await flush();const speech=f.audio;speech.currentTime=2;
+ f.mixer.sync(f.p,[voice,cue],2,true,'game');await flush();const jingle=f.audio;
+ assert.equal(f.mixer.speechBlocked,true);assert.equal(speech.paused,true);assert.equal(speech.currentTime,2);assert.equal(jingle.paused,false);assert.equal(jingle.volume,.5);
+ f.mixer.sync(f.p,[voice,cue],2,true,'game');assert.equal(speech.paused,true);assert.equal(speech.currentTime,2);
+ jingle.ended=true;f.mixer.sync(f.p,[voice,cue],2,true,'game');await flush();assert.equal(f.mixer.speechBlocked,false);assert.equal(speech.paused,false);assert.equal(speech.currentTime,2);
+});
+
+test('each authored question starts after the sting attack while its tail continues ducked',async()=>{
+ const {activeClips,utteranceRanges}=await import(timeline);
+ const markdown=await readFile(new URL('./default-project.md',import.meta.url),'utf8');
+ const p=JSON.parse(markdown.replaceAll('\r\n','\n').split('```chronicles-config\n')[1].split('\n```')[0]);
+ for(const stop of p.stops){
+  FakeAudio.instances=[];
+  const questionId=stop.game.id+'.ВОПРОС',range=utteranceRanges(p,stop.gameSceneId).find(r=>r.id===questionId);
+  const clips=activeClips(p,stop.gameSceneId,range.start,questionId),stings=clips.filter(c=>c.kind==='sfx');
+  const voice=clips.find(c=>c.kind==='voice'),mixer=new AudioMixer(id=>'/'+id);
+  mixer.sync(p,clips,range.start,true,stop.id);await flush();
+  const speech=FakeAudio.instances.find(a=>a.src==='/'+voice.assetId);
+  assert.equal(speech.currentTime,0);assert.equal(speech.paused,true);
+  for(let i=0;i<stings.length;i++){
+   const sting=FakeAudio.instances.find(a=>a.src==='/'+stings[i].assetId);
+   assert.equal(sting.paused,false);assert.equal(speech.paused,true);
+   for(const queued of stings.slice(i+1))assert.equal(FakeAudio.instances.find(a=>a.src==='/'+queued.assetId).paused,true);
+   if(stings[i].speechResumeAfter!==undefined){
+    sting.currentTime=stings[i].speechResumeAfter-.01;mixer.sync(p,clips,range.start,true,stop.id);assert.equal(speech.paused,true);
+    sting.currentTime=stings[i].speechResumeAfter;mixer.sync(p,clips,range.start,true,stop.id);await flush();
+    assert.equal(speech.paused,false);assert.equal(sting.paused,false);assert.equal(sting.ended,false);
+    assert.equal(sting.volume,stings[i].gain*.5*stings[i].voiceDuck);
+   }
+   sting.currentTime=stings[i].duration;sting.ended=true;
+   mixer.sync(p,clips,range.start,true,stop.id);await flush();
+   assert.equal(speech.currentTime,0,'no word is skipped during the pre-question sequence');
+  }
+  assert.equal(mixer.speechBlocked,false);assert.equal(speech.paused,false);mixer.stop();
+ }
+});
+
+test('BASE ambience transfers into handoff and live host without restarting its sample',async()=>{
+ const base=audioClip({id:'base',trackId:'A2',kind:'audio',loop:true,gain:.3}),f=fixture(base,{channel:'BASE'});
+ f.mixer.sync(f.p,[base],0,true,'room');await flush();const audio=f.audio;audio.currentTime=42;
+ f.mixer.holdAmbience(f.p);f.mixer.stop(true,true);f.mixer.syncAmbience(true);await flush();
+ assert.equal(audio.currentTime,42);assert.equal(audio.paused,false);assert.equal(audio.plays,1);assert.equal(audio.volume,.3*.5);
+ f.mixer.sync(f.p,[],0,true,'handoff');assert.equal(audio.currentTime,42);
+ f.mixer.syncAmbience(true,true);assert.equal(audio.volume,.3*.5*.25);
+ f.mixer.stop(true,true);f.mixer.syncAmbience(true);assert.equal(audio.src,'/audio.mp3');assert.equal(audio.currentTime,42);
+ f.mixer.stop();assert.equal(audio.src,'');
+});
+
+test('handoff uses its own room ambience on normal entry and a direct chapter jump',async()=>{
+ const old=audioClip({id:'old',trackId:'A2',kind:'audio',loop:true,gain:.3}),f=fixture(old,{channel:'BASE'});
+ const next={...old,id:'next',sceneId:'next-room',assetId:'next-bed',gain:.32,voiceDuck:.5};
+ f.p.clips.push(next);f.p.assets.push({id:'next-bed',kind:'audio',duration:100});
+ f.mixer.sync(f.p,[old],0,true,'old-room');await flush();const previous=f.audio;
+ f.mixer.holdAmbience(f.p,'next-room');f.mixer.stop(true,true);f.mixer.syncAmbience(true,true);await flush();const held=f.audio;
+ assert.equal(previous.src,'');assert.notEqual(held,previous);assert.equal(held.paused,false);assert.equal(held.volume,.32*.5*.5);
+ held.currentTime=12;f.mixer.holdAmbience(f.p,'next-room');assert.equal(f.audio,held);assert.equal(held.currentTime,12);
+ f.mixer.stop();f.mixer.holdAmbience(f.p,'next-room');f.mixer.syncAmbience(true);await flush();
+ assert.equal(f.audio.paused,false);assert.equal(f.audio.currentTime,0);assert.equal(f.audio.volume,.32*.5);
+ f.mixer.stop();
+});
+
 test('a late animation frame never rewinds playing speech; the sample clock remains authoritative',async()=>{
   const f=fixture(audioClip({id:'voice',kind:'voice',trackId:'A1',utteranceId:'u'}));
   f.mixer.sync(f.p,[f.clip],0,true,'owner');await flush();
@@ -426,6 +521,47 @@ test('dramatic music retains original calibration beneath voice, while silence c
   }
 });
 
+test('V1 ambience and screamers retain their authored speech duck without changing game defaults',()=>{
+  for(const [kind,trackId,voiceDuck] of [['audio','A2',.5],['sfx','A6',.45]]){
+    const f=fixture(audioClip({kind,trackId,voiceDuck,gain:.4}));
+    const voice=audioClip({id:'voice',kind:'voice',trackId:'A1',assetId:'voice',utteranceId:'u'});
+    f.p.tracks.push({id:'A1',kind:'voice',order:0});f.p.assets.push({id:'voice',kind:'audio',duration:10});f.p.clips.push(voice);
+    f.mixer.sync(f.p,[f.clip,voice],1,true,'v1-duck');const cue=FakeAudio.instances[0];
+    assert.ok(Math.abs(cue.volume-.4*.5*voiceDuck)<1e-8);
+    f.mixer.sync(f.p,[f.clip],2,true,'v1-duck');assert.equal(cue.volume,.4*.5);
+  }
+});
+
+test('seeking from grace to the needle switches tracks and cancels warm music on the same frame',async()=>{
+  const {activeClips,resolveTime}=await import(timeline);
+  const text=await readFile(new URL('./default-project.md',import.meta.url),'utf8');const p=JSON.parse(text.replaceAll('\r\n','\n').split('```chronicles-config\n')[1].split('\n```')[0]);
+  FakeAudio.instances=[];const mixer=new AudioMixer(id=>'/'+p.assets.find(a=>a.id===id)?.key);
+  const time=id=>resolveTime(p,'VERDICT',{type:'utterance',utteranceId:id,offset:1});
+  mixer.sync(p,activeClips(p,'VERDICT',time('VERDICT.P012')),time('VERDICT.P012'),true,'verdict');await flush();
+  const peace=FakeAudio.instances.find(a=>a.src.includes('peace_08'));assert.ok(peace.volume>.02);assert.equal(peace.paused,false);
+  mixer.sync(p,activeClips(p,'VERDICT',time('VERDICT.P019')),time('VERDICT.P019'),true,'verdict',true);await flush();
+  const dread=FakeAudio.instances.find(a=>a.src.includes('dread_03'));assert.ok(dread.volume>.02);assert.equal(dread.paused,false);assert.equal(peace.src,'');
+  mixer.sync(p,activeClips(p,'VERDICT',time('VERDICT.P019')),time('VERDICT.P019'),false,'verdict');assert.equal(dread.paused,true);
+  mixer.sync(p,activeClips(p,'VERDICT',time('VERDICT.P012')),time('VERDICT.P012'),true,'verdict',true);await flush();assert.equal(dread.src,'');assert.ok(FakeAudio.instances.some(a=>a.src.includes('peace_08')&&!a.paused));mixer.stop();
+});
+
+
+test('the completed song follows voice volume even when background music is muted',async()=>{
+  const {activeClips}=await import(timeline);
+  const markdown=await readFile(new URL('./default-project.md',import.meta.url),'utf8');
+  const p=JSON.parse(markdown.replaceAll('\r\n','\n').split('```chronicles-config\n')[1].split('\n```')[0]);
+  FakeAudio.instances=[];const mixer=new AudioMixer(id=>'/'+id);
+  const sync=(playing=true,seek=false)=>mixer.sync(p,activeClips(p,'SONG',12),12,playing,'song',seek);
+  mixer.musicVolume=0;mixer.voiceVolume=1;sync();await flush();
+  const song=FakeAudio.instances.find(a=>a.src==='/audio:servotorization');
+  assert.ok(song);assert.equal(song.volume,1);assert.equal(song.paused,false);
+  mixer.voiceVolume=.6;sync();assert.equal(song.volume,.6);
+  mixer.musicVolume=1;sync();assert.equal(song.volume,.6);
+  mixer.voiceVolume=0;sync();assert.equal(song.volume,0);
+  mixer.voiceVolume=.6;sync(false);assert.equal(song.paused,true);
+  sync(true,true);await flush();assert.equal(song.currentTime,12);assert.equal(song.volume,.6);assert.equal(song.paused,false);
+  mixer.stop();
+});
 
 test('every authored DREAD and PEACE cue starts audibly at its speech anchor',async()=>{
   const {activeClips,clipRange}=await import(timeline);

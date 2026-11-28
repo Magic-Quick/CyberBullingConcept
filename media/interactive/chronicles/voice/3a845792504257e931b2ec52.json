@@ -1,0 +1,88 @@
+{
+  "id": "TRAILER.V12.QUOTE_GORIN",
+  "text": "Ребят сидят без плееблов и обижаются. Если они не будут кушать — они отвалятся.",
+  "text_sha256": "3a845792504257e931b2ec52646b47dfb6319eeb36cd215de4e9366393dc9f83",
+  "file": "media/interactive/chronicles/voice/3a845792504257e931b2ec52.mp3",
+  "duration": 6.2694,
+  "words": [
+    {
+      "text": "Ребят",
+      "start": 0.0,
+      "end": 0.441
+    },
+    {
+      "text": "сидят",
+      "start": 0.488,
+      "end": 0.801
+    },
+    {
+      "text": "без",
+      "start": 0.848,
+      "end": 0.998
+    },
+    {
+      "text": "плееблов",
+      "start": 1.057,
+      "end": 1.637
+    },
+    {
+      "text": "и",
+      "start": 1.73,
+      "end": 1.811
+    },
+    {
+      "text": "обижаются.",
+      "start": 1.846,
+      "end": 2.763
+    },
+    {
+      "text": "Если",
+      "start": 2.937,
+      "end": 3.274
+    },
+    {
+      "text": "они",
+      "start": 3.297,
+      "end": 3.483
+    },
+    {
+      "text": "не",
+      "start": 3.529,
+      "end": 3.622
+    },
+    {
+      "text": "будут",
+      "start": 3.68,
+      "end": 3.982
+    },
+    {
+      "text": "кушать",
+      "start": 4.04,
+      "end": 4.516
+    },
+    {
+      "text": "—",
+      "start": 4.586,
+      "end": 4.772
+    },
+    {
+      "text": "они",
+      "start": 4.853,
+      "end": 5.097
+    },
+    {
+      "text": "отвалятся.",
+      "start": 5.143,
+      "end": 6.269
+    }
+  ],
+  "audio_sha256": "b0680eea6e26a659677682c6a296af09869d4a8b163bcb8bd032c5f4f993bcf4",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

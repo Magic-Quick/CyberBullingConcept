@@ -1,0 +1,93 @@
+{
+  "id": "TRAILER.V12.OFFICE",
+  "text": "Из кают работать запрещено. Только опенспейс, двухъядерные Celeron’ы и живое присутствие. Производительность передаётся воздушно-капельным путём.",
+  "text_sha256": "7df0f19f1da84cd44045d80e2aab0158d7c8c46611f0f0fa7400c03a26de3a02",
+  "file": "media/interactive/chronicles/voice/7df0f19f1da84cd44045d80e.mp3",
+  "duration": 10.9134,
+  "words": [
+    {
+      "text": "Из",
+      "start": 0.0,
+      "end": 0.186
+    },
+    {
+      "text": "кают",
+      "start": 0.255,
+      "end": 0.615
+    },
+    {
+      "text": "работать",
+      "start": 0.662,
+      "end": 1.057
+    },
+    {
+      "text": "запрещено.",
+      "start": 1.103,
+      "end": 1.962
+    },
+    {
+      "text": "Только",
+      "start": 2.078,
+      "end": 2.496
+    },
+    {
+      "text": "опенспейс,",
+      "start": 2.577,
+      "end": 3.402
+    },
+    {
+      "text": "двухъядерные",
+      "start": 3.495,
+      "end": 4.4
+    },
+    {
+      "text": "Celeron’ы",
+      "start": 4.47,
+      "end": 5.132
+    },
+    {
+      "text": "и",
+      "start": 5.248,
+      "end": 5.364
+    },
+    {
+      "text": "живое",
+      "start": 5.445,
+      "end": 5.84
+    },
+    {
+      "text": "присутствие.",
+      "start": 5.886,
+      "end": 6.908
+    },
+    {
+      "text": "Производительность",
+      "start": 7.152,
+      "end": 8.15
+    },
+    {
+      "text": "передаётся",
+      "start": 8.22,
+      "end": 8.812
+    },
+    {
+      "text": "воздушно-капельным",
+      "start": 8.858,
+      "end": 10.008
+    },
+    {
+      "text": "путём.",
+      "start": 10.054,
+      "end": 10.913
+    }
+  ],
+  "audio_sha256": "385f52330b606546cf0cd37c7d0d3eaf2937b204f217b288e0c8394a3b0ff94d",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

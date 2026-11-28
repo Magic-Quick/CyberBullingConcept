@@ -1,0 +1,73 @@
+{
+  "text": "Эдик проводил ампутированные модули коротким некрологом: «Капец, был же нормальный плейбл)».",
+  "text_sha256": "59b5a75d155b4360c4298f75bc53c65b660b44a0dd67ce65a239b623bc1e46af",
+  "file": "media/interactive/chronicles/voice/59b5a75d155b4360c4298f75.mp3",
+  "duration": 6.3623,
+  "words": [
+    {
+      "text": "Эдик",
+      "start": 0.0,
+      "end": 0.348
+    },
+    {
+      "text": "проводил",
+      "start": 0.418,
+      "end": 0.789
+    },
+    {
+      "text": "ампутированные",
+      "start": 0.836,
+      "end": 1.533
+    },
+    {
+      "text": "модули",
+      "start": 1.579,
+      "end": 1.927
+    },
+    {
+      "text": "коротким",
+      "start": 1.985,
+      "end": 2.415
+    },
+    {
+      "text": "некрологом:",
+      "start": 2.473,
+      "end": 3.262
+    },
+    {
+      "text": "«Капец,",
+      "start": 3.437,
+      "end": 4.319
+    },
+    {
+      "text": "был",
+      "start": 4.4,
+      "end": 4.609
+    },
+    {
+      "text": "же",
+      "start": 4.69,
+      "end": 4.783
+    },
+    {
+      "text": "нормальный",
+      "start": 4.841,
+      "end": 5.375
+    },
+    {
+      "text": "плейбл)».",
+      "start": 5.422,
+      "end": 6.362
+    }
+  ],
+  "audio_sha256": "8e7085f3c6adb11c85270ca003a31a95d41da0eba793847d72cb5e4a35bb3c9d",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "C6vKFhZeTgIaWVqOQkec"
+}

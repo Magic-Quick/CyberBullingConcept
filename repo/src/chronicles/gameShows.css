@@ -1,0 +1,63 @@
+/* The existing television graphics are foreground props over the Lord's frame. */
+.chronicles-game-brand{display:flex;align-items:center;gap:12px;flex:none;width:100%;max-width:1100px;min-height:38px;color:#e8e1cc;text-shadow:0 2px 5px #000;pointer-events:none!important}
+.chronicles-game-brand strong{font-size:clamp(13px,calc(var(--scene-font,21px)*.85),23px);font-weight:400;letter-spacing:1.1px;line-height:1.15}
+.chronicles-game-mark{flex:none;display:grid;place-items:center;width:36px;height:36px;font-size:32px;color:#e9c986}
+.chronicles-game-rule{margin-left:auto;flex:none;padding:5px 10px;background:#060912e8;border:1px solid #b4b9c25c;color:#ddd9cd;font-size:max(11px,calc(var(--scene-font,21px)*.65));white-space:nowrap;letter-spacing:.4px}
+.chronicles-game[data-show] h2{filter:drop-shadow(0 3px 8px #000b)}
+
+/* Millionaire: original long question frame, four answer frames and verdicts. */
+.chronicles-game[data-show="millionaire"] h2{background:var(--show-question,linear-gradient(#22134b,#080c30));background-size:100% 100%;border:0;border-radius:0;min-height:calc(var(--scene-font,21px)*3.7);padding:18px 8%;display:grid;place-items:center}
+.chronicles-game[data-show="millionaire"] .chronicles-game-brand{color:#e4deff}
+.chronicles-game[data-show="millionaire"] .chronicles-game-mark{color:#cab6ee;text-shadow:0 0 16px #895cec}
+.chronicles-game[data-show="millionaire"] .chronicles-choices{gap:8px 14px}
+.chronicles-game[data-show="millionaire"] .chronicles-choices button{display:flex;align-items:center;gap:.65em;border:0;border-radius:0;background:var(--show-answer,#0c1236) center/100% 100% no-repeat;box-shadow:none;padding:12px 9%;min-height:calc(var(--scene-font,21px)*2.8);color:#fff;opacity:1;text-shadow:0 1px 3px #000;outline-offset:1px}
+.chronicles-option-letter{color:#f4bd69;flex:none;font-weight:bold}
+.chronicles-option-text{min-width:0;overflow-wrap:anywhere}
+.chronicles-game .chronicles-choices button.is-unrevealed{visibility:hidden;pointer-events:none}
+.chronicles-game[data-show="millionaire"] .chronicles-choices button:enabled:hover,
+.chronicles-game[data-show="millionaire"] .chronicles-choices button:focus-visible,
+.chronicles-game[data-show="millionaire"] .chronicles-choices button.chosen{background-image:var(--show-selected);color:#fff}
+.chronicles-game[data-show="millionaire"] .chronicles-choices button.is-correct,
+.chronicles-game[data-show="millionaire"] .chronicles-choices button.removed{background-image:var(--show-correct);color:#fff}
+.chronicles-game[data-show="millionaire"] .chronicles-choices button.is-wrong{background-image:var(--show-wrong);color:#eee}
+.chronicles-game[data-show="millionaire"] .chronicles-choices button:disabled:not(.chosen):not(.removed):not(.is-wrong){opacity:.7}
+.chronicles-game[data-show="millionaire"] .chronicles-choices button.is-wrong:not(.chosen){opacity:.55}
+.chronicles-game[data-show="millionaire"] .chronicles-choices .removed:after{content:'✓';color:#fff;margin-left:auto}
+.chronicles-game[data-show="millionaire"] .is-correct .chronicles-option-letter,
+.chronicles-game[data-show="millionaire"] .removed .chronicles-option-letter{color:#f4eec1}
+
+/* Pole Chudes: the actual blue/silver cutout, with letters kept as live text. */
+.chronicles-game[data-show="pole_chudes"] .chronicles-game-mark{background:var(--show-tile) center/100% 100% no-repeat;color:#fff;font:bold 25px 'Times New Roman',serif}
+.chronicles-game[data-show="pole_chudes"] .chronicles-game-brand strong{font-family:Georgia,'Times New Roman',serif;letter-spacing:1.4px;text-transform:uppercase}
+.chronicles-game[data-show="pole_chudes"] h2{background:linear-gradient(90deg,#03071be8,#061844ed,#03071be8);border-top:1px solid #8898c0;border-bottom:1px solid #8898c0;border-radius:0;padding:10px 16px}
+.chronicles-game[data-show="pole_chudes"] .chronicles-wordboard{background:linear-gradient(#070b17e8,#142044eb,#080c17ed);padding:10px 12px;border:1px solid #8b9bb5;box-shadow:0 5px 20px #000c;max-width:fit-content;gap:5px}
+.chronicles-game[data-show="pole_chudes"] .chronicles-wordboard button{flex:none;width:calc(var(--scene-font,21px)*3.2);max-width:none;height:calc(var(--scene-font,21px)*3.2);border:0;border-radius:0;background:var(--show-tile,linear-gradient(#1641d2,#0047ef,#072e97)) center/100% 100% no-repeat;box-shadow:0 2px 5px #0009;color:#fff;font:bold calc(var(--scene-font,21px)*2.2)/1 'Times New Roman',serif;text-shadow:0 2px 3px #0005;opacity:1;padding:0 0 2px;letter-spacing:0}
+.chronicles-game[data-show="pole_chudes"] .chronicles-wordboard button:enabled:hover{filter:brightness(1.2)}
+.chronicles-game[data-show="pole_chudes"] .chronicles-wordboard button.selected{outline:2px solid #00f5d4;outline-offset:1px}
+.chronicles-game[data-show="pole_chudes"][data-result="correct"] .chronicles-wordboard{border-color:#d7c285;box-shadow:0 0 22px #e6c66c55,0 5px 20px #000c}
+.chronicles-game[data-show="pole_chudes"][data-result="exhausted"] .chronicles-wordboard{border-color:#a64d54}
+
+/* CHGK uses the library's green/gold panel and ring; the ring is not a timer. */
+.chronicles-game[data-show="chgk"] .chronicles-game-brand{color:#e0c993}
+.chronicles-game[data-show="chgk"] .chronicles-game-mark{width:42px;height:42px;background:var(--show-ring) center/contain no-repeat;font:24px Georgia,serif;color:#ddc38a}
+.chronicles-game[data-show="chgk"] h2{background:var(--show-question,#071b18) center/100% 100% no-repeat;border:0;border-radius:0;padding:20px 24px;min-height:calc(var(--scene-font,21px)*4);color:#f6edd8;font-family:Georgia,'Times New Roman',serif;line-height:1.35}
+.chronicles-game[data-show="chgk"] .chronicles-answerline input{background:#04120ff2;border:1px solid #b9a26e;color:#f6edd8}
+.chronicles-game[data-show="chgk"] .chronicles-game-rule{border-color:#b9a26e75;color:#e0c993;background:#071b18eb}
+.chronicles-game[data-show="chgk"][data-result="correct"] h2{filter:drop-shadow(0 0 8px #bda26a88)}
+.chronicles-game[data-show="chgk"][data-result="wrong"] h2{filter:drop-shadow(0 0 8px #a64d5488)}
+
+.chronicles-portrait .chronicles-game-brand{gap:8px;min-height:36px;flex-wrap:wrap}
+.chronicles-portrait .chronicles-game-brand strong{flex:1;font-size:13px}
+.chronicles-portrait .chronicles-game-rule{margin-left:0;font-size:10px;padding:4px 7px}
+.chronicles-portrait .chronicles-game[data-show="millionaire"] .chronicles-choices{grid-template-columns:1fr;gap:5px}
+.chronicles-portrait .chronicles-game[data-show="millionaire"] .chronicles-choices button{min-height:39px;padding:9px 9%;font-size:14px}
+.chronicles-portrait .chronicles-game[data-show="millionaire"] h2{padding:14px 9%;font-size:17px}
+.chronicles-portrait .chronicles-game[data-show="pole_chudes"] .chronicles-wordboard{padding:8px 6px;gap:3px;max-width:100%;width:100%}
+.chronicles-portrait .chronicles-game[data-show="pole_chudes"] .chronicles-wordboard button{flex:1;min-width:0;max-width:50px;width:auto;height:auto;aspect-ratio:1;font-size:clamp(22px,7vw,34px)}
+.chronicles-portrait .chronicles-game[data-show="chgk"] h2{font-size:17px;padding:20px 18px}
+@media(max-height:500px) and (orientation:landscape){
+  .chronicles-game-brand{min-height:24px;gap:8px}.chronicles-game-brand strong{font-size:13px}.chronicles-game-mark,.chronicles-game[data-show="chgk"] .chronicles-game-mark{width:24px;height:24px;font-size:18px}
+  .chronicles-game[data-show="millionaire"] h2{min-height:46px;padding:8px 7%;font-size:14px}.chronicles-game[data-show="millionaire"] .chronicles-choices button{min-height:32px;padding:6px 9%;font-size:12px}
+  .chronicles-game[data-show="pole_chudes"] .chronicles-wordboard{padding:5px 8px}.chronicles-game[data-show="pole_chudes"] .chronicles-wordboard button{width:38px;height:38px;font-size:28px}
+  .chronicles-game[data-show="chgk"] h2{min-height:48px;padding:10px 18px;font-size:14px}
+}

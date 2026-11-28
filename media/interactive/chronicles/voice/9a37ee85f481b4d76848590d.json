@@ -1,0 +1,123 @@
+{
+  "text": "Снова внимание на экран. Потребуется ваш окончательный ответ. «Как скажет клиент» не принимается. Мы сейчас как раз выясняем, чего он хочет.",
+  "text_sha256": "9a37ee85f481b4d76848590d4b3dc270a695005e036a7f70cc6f1172e5ff383a",
+  "file": "media/interactive/chronicles/voice/9a37ee85f481b4d76848590d.mp3",
+  "duration": 10.1239,
+  "words": [
+    {
+      "text": "Снова",
+      "start": 0.0,
+      "end": 0.476
+    },
+    {
+      "text": "внимание",
+      "start": 0.499,
+      "end": 0.987
+    },
+    {
+      "text": "на",
+      "start": 1.057,
+      "end": 1.126
+    },
+    {
+      "text": "экран.",
+      "start": 1.173,
+      "end": 1.695
+    },
+    {
+      "text": "Потребуется",
+      "start": 1.939,
+      "end": 2.659
+    },
+    {
+      "text": "ваш",
+      "start": 2.728,
+      "end": 2.937
+    },
+    {
+      "text": "окончательный",
+      "start": 3.007,
+      "end": 3.634
+    },
+    {
+      "text": "ответ.",
+      "start": 3.657,
+      "end": 4.098
+    },
+    {
+      "text": "«Как",
+      "start": 4.214,
+      "end": 4.656
+    },
+    {
+      "text": "скажет",
+      "start": 4.714,
+      "end": 5.085
+    },
+    {
+      "text": "клиент»",
+      "start": 5.143,
+      "end": 5.619
+    },
+    {
+      "text": "не",
+      "start": 5.677,
+      "end": 5.828
+    },
+    {
+      "text": "принимается.",
+      "start": 5.875,
+      "end": 6.931
+    },
+    {
+      "text": "Мы",
+      "start": 7.14,
+      "end": 7.291
+    },
+    {
+      "text": "сейчас",
+      "start": 7.349,
+      "end": 7.674
+    },
+    {
+      "text": "как",
+      "start": 7.744,
+      "end": 7.86
+    },
+    {
+      "text": "раз",
+      "start": 7.93,
+      "end": 8.081
+    },
+    {
+      "text": "выясняем,",
+      "start": 8.162,
+      "end": 8.742
+    },
+    {
+      "text": "чего",
+      "start": 8.777,
+      "end": 9.079
+    },
+    {
+      "text": "он",
+      "start": 9.102,
+      "end": 9.195
+    },
+    {
+      "text": "хочет.",
+      "start": 9.276,
+      "end": 10.124
+    }
+  ],
+  "audio_sha256": "eb62ebf88e01ae2f105b6b54a3f8d18351790a797136c61764939ac90c6a3e5a",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "muGzWhKMpzyI7Ez4ctpS"
+}

@@ -1,0 +1,103 @@
+{
+  "text": "В артовом отсеке он держал круговую оборону: тринадцать часов смены в сутки, один выходной за весь месяц.",
+  "text_sha256": "34a42ea6ae6e0cc66345079b5cd6acb09c92cc65aeb7de091a1976d5bcb59701",
+  "file": "media/interactive/chronicles/voice/34a42ea6ae6e0cc66345079b.mp3",
+  "duration": 8.1734,
+  "words": [
+    {
+      "text": "В",
+      "start": 0.0,
+      "end": 0.104
+    },
+    {
+      "text": "артовом",
+      "start": 0.221,
+      "end": 0.604
+    },
+    {
+      "text": "отсеке",
+      "start": 0.685,
+      "end": 1.138
+    },
+    {
+      "text": "он",
+      "start": 1.231,
+      "end": 1.37
+    },
+    {
+      "text": "держал",
+      "start": 1.416,
+      "end": 1.765
+    },
+    {
+      "text": "круговую",
+      "start": 1.823,
+      "end": 2.357
+    },
+    {
+      "text": "оборону:",
+      "start": 2.415,
+      "end": 3.1
+    },
+    {
+      "text": "тринадцать",
+      "start": 3.309,
+      "end": 3.936
+    },
+    {
+      "text": "часов",
+      "start": 3.971,
+      "end": 4.365
+    },
+    {
+      "text": "смены",
+      "start": 4.412,
+      "end": 4.702
+    },
+    {
+      "text": "в",
+      "start": 4.737,
+      "end": 4.76
+    },
+    {
+      "text": "сутки,",
+      "start": 4.807,
+      "end": 5.399
+    },
+    {
+      "text": "один",
+      "start": 5.642,
+      "end": 5.944
+    },
+    {
+      "text": "выходной",
+      "start": 6.002,
+      "end": 6.571
+    },
+    {
+      "text": "за",
+      "start": 6.745,
+      "end": 6.931
+    },
+    {
+      "text": "весь",
+      "start": 6.989,
+      "end": 7.245
+    },
+    {
+      "text": "месяц.",
+      "start": 7.314,
+      "end": 8.173
+    }
+  ],
+  "audio_sha256": "e898c0f41dce4b06d245b5b8fdae59b954055b865436dfb1392a79ac57dc9d90",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "SeuaeTaPLRsWISoJhurT"
+}

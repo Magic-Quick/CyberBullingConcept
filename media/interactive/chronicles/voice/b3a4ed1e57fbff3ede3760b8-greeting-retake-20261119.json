@@ -1,0 +1,39 @@
+{
+  "text": "Добрый вечер, мясные слейвы.",
+  "text_sha256": "b3a4ed1e57fbff3ede3760b81d63ebc10489796caeb53ff14bb170dd6f07a410",
+  "file": "media/interactive/chronicles/voice/b3a4ed1e57fbff3ede3760b8-greeting-retake-20261119.mp3",
+  "duration": 3.0186,
+  "words": [
+    {
+      "text": "Добрый",
+      "start": 0.0,
+      "end": 0.418
+    },
+    {
+      "text": "вечер,",
+      "start": 0.453,
+      "end": 0.964
+    },
+    {
+      "text": "мясные",
+      "start": 1.091,
+      "end": 1.66
+    },
+    {
+      "text": "слейвы.",
+      "start": 1.73,
+      "end": 3.019
+    }
+  ],
+  "audio_sha256": "cb34c6706e827e01d1ed36a1bfab48ad0a86ddc291c2f1579d505efd84f8e1c4",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true,
+    "speed": 0.9
+  },
+  "request_id": "ykfiZHVPWCcGHN4bh10e"
+}

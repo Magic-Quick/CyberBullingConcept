@@ -1,0 +1,99 @@
+{
+  "text": "Толя, покажи новые билды и прошлую домашку. Надо всё-таки различать «сделали» и «да хуй с ним».",
+  "text_sha256": "fe3872acf1bbf2786e16f8f2684fa2c16e7d39071ddc3d34b1a5f07c065fe51c",
+  "file": "media/interactive/chronicles/voice/fe3872acf1bbf2786e16f8f2-take2.mp3",
+  "duration": 6.5945,
+  "words": [
+    {
+      "text": "Толя,",
+      "start": 0.0,
+      "end": 0.522
+    },
+    {
+      "text": "покажи",
+      "start": 0.639,
+      "end": 1.138
+    },
+    {
+      "text": "новые",
+      "start": 1.196,
+      "end": 1.533
+    },
+    {
+      "text": "билды",
+      "start": 1.567,
+      "end": 1.974
+    },
+    {
+      "text": "и",
+      "start": 2.055,
+      "end": 2.125
+    },
+    {
+      "text": "прошлую",
+      "start": 2.183,
+      "end": 2.647
+    },
+    {
+      "text": "домашку.",
+      "start": 2.705,
+      "end": 3.448
+    },
+    {
+      "text": "Надо",
+      "start": 3.657,
+      "end": 3.878
+    },
+    {
+      "text": "всё-таки",
+      "start": 3.901,
+      "end": 4.261
+    },
+    {
+      "text": "различать",
+      "start": 4.296,
+      "end": 4.841
+    },
+    {
+      "text": "«сделали»",
+      "start": 4.865,
+      "end": 5.283
+    },
+    {
+      "text": "и",
+      "start": 5.306,
+      "end": 5.329
+    },
+    {
+      "text": "«да",
+      "start": 5.399,
+      "end": 5.503
+    },
+    {
+      "text": "хуй",
+      "start": 5.561,
+      "end": 5.793
+    },
+    {
+      "text": "с",
+      "start": 5.851,
+      "end": 5.875
+    },
+    {
+      "text": "ним».",
+      "start": 5.968,
+      "end": 6.594
+    }
+  ],
+  "audio_sha256": "cdd37e40dd868634a48a904a2888885ae69d8d679a9d96493d92876b03d3d7e0",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "Gi0o5QZaCXnu8j083Q3t",
+  "tts_text": "Толя, покажи новые билды и прошлую домашку. Надо всё-таки различать сделали и да хуй с ним."
+}

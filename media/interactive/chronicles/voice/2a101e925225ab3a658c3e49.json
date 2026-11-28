@@ -1,0 +1,118 @@
+{
+  "id": "TRAILER.V12.OFFLINE",
+  "text": "Офлайн — вершина эффективности: на удалёнке я не вижу, кто реально потеет, а кто сдох за монитором и саботирует отчётность.",
+  "text_sha256": "2a101e925225ab3a658c3e49b9c3aaf0fb5aa65344541b313b6c423cc773f63e",
+  "file": "media/interactive/chronicles/voice/2a101e925225ab3a658c3e49.mp3",
+  "duration": 9.1951,
+  "words": [
+    {
+      "text": "Офлайн",
+      "start": 0.0,
+      "end": 0.627
+    },
+    {
+      "text": "—",
+      "start": 0.743,
+      "end": 0.789
+    },
+    {
+      "text": "вершина",
+      "start": 0.998,
+      "end": 1.591
+    },
+    {
+      "text": "эффективности:",
+      "start": 1.614,
+      "end": 2.705
+    },
+    {
+      "text": "на",
+      "start": 2.949,
+      "end": 3.042
+    },
+    {
+      "text": "удалёнке",
+      "start": 3.111,
+      "end": 3.611
+    },
+    {
+      "text": "я",
+      "start": 3.669,
+      "end": 3.715
+    },
+    {
+      "text": "не",
+      "start": 3.785,
+      "end": 3.855
+    },
+    {
+      "text": "вижу,",
+      "start": 3.901,
+      "end": 4.18
+    },
+    {
+      "text": "кто",
+      "start": 4.203,
+      "end": 4.389
+    },
+    {
+      "text": "реально",
+      "start": 4.447,
+      "end": 4.83
+    },
+    {
+      "text": "потеет,",
+      "start": 4.876,
+      "end": 5.422
+    },
+    {
+      "text": "а",
+      "start": 5.468,
+      "end": 5.561
+    },
+    {
+      "text": "кто",
+      "start": 5.584,
+      "end": 5.793
+    },
+    {
+      "text": "сдох",
+      "start": 5.863,
+      "end": 6.142
+    },
+    {
+      "text": "за",
+      "start": 6.2,
+      "end": 6.269
+    },
+    {
+      "text": "монитором",
+      "start": 6.327,
+      "end": 6.92
+    },
+    {
+      "text": "и",
+      "start": 7.036,
+      "end": 7.105
+    },
+    {
+      "text": "саботирует",
+      "start": 7.198,
+      "end": 7.953
+    },
+    {
+      "text": "отчётность.",
+      "start": 8.046,
+      "end": 9.195
+    }
+  ],
+  "audio_sha256": "4bcac814a00ab5a15548ad13dacf114dd20e3e04a1800e37dbc4931fd5aec925",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

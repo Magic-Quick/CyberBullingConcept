@@ -1,0 +1,27 @@
+/* Shared viewer controls, matching the site's cinema-play-btn and opening disclaimer.
+   The television answer frames and blue letter tiles retain their original artwork. */
+.chronicles-shell{--film-accent:#00f5d4;--film-ink:#04060a;--film-font:'Share Tech Mono','JetBrains Mono',monospace}
+.chronicles-shell button.chronicles-action{
+  background:var(--film-accent);color:var(--film-ink);font-family:var(--film-font);
+  font-size:var(--action-font,15px);font-weight:800;letter-spacing:1px;text-transform:uppercase;line-height:1.25;
+  padding:var(--action-padding,18px 42px);border:1px solid var(--film-accent);border-radius:0;
+  width:auto;height:auto;min-width:0;min-height:44px;max-width:100%;cursor:pointer;
+  box-shadow:0 0 30px #00f5d480,0 0 60px #00f5d440;
+  transition:background .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.chronicles-shell .chronicles-action:enabled:hover{background:#33ffd8;box-shadow:0 0 30px #00f5d4b3;transform:translateY(-2px)}
+.chronicles-shell .chronicles-action:active{transform:translateY(0)}
+.chronicles-shell .chronicles-action:disabled{opacity:.4;cursor:default;box-shadow:none}
+.chronicles-shell .chronicles-action:focus-visible,.chronicles-shell .chronicles-answerline input:focus-visible{outline:2px solid var(--film-accent);outline-offset:4px}
+.chronicles-game .chronicles-action{--action-font:max(12px,calc(var(--scene-font,21px)*.75));--action-padding:10px 18px}
+.chronicles-shell .chronicles-game .chronicles-answerline input{
+  font-family:var(--film-font);font-size:calc(var(--scene-font,21px)*.85);line-height:1.35;
+  background:#040b0aed;border:1px solid var(--film-accent);border-radius:0;color:var(--film-accent);
+  padding:10px 14px;min-height:44px;caret-color:var(--film-accent);box-shadow:inset 0 0 15px #00f5d40d;
+}
+.chronicles-answerline input::placeholder{color:#9bc9c3;opacity:1}
+.chronicles-portrait .chronicles-game .chronicles-action{--action-font:12px;--action-padding:10px 12px}
+@media(max-height:500px) and (orientation:landscape){
+  .chronicles-shell button.chronicles-action{--action-font:12px;--action-padding:8px 12px;min-height:36px}
+  .chronicles-shell .chronicles-game .chronicles-answerline input{min-height:36px;padding:8px 12px}
+}

@@ -1,0 +1,93 @@
+{
+  "id": "TRAILER.V12.FINE",
+  "text": "В остальном у нас всё прекрасно. Было бы, если б не было таким полным пиздецом.",
+  "text_sha256": "63f33dd03812a08a1d2202d811963e66c522f450c7bb5fe24e521dabad3173e6",
+  "file": "media/interactive/chronicles/voice/63f33dd03812a08a1d2202d8.mp3",
+  "duration": 6.2694,
+  "words": [
+    {
+      "text": "В",
+      "start": 0.0,
+      "end": 0.116
+    },
+    {
+      "text": "остальном",
+      "start": 0.197,
+      "end": 0.708
+    },
+    {
+      "text": "у",
+      "start": 0.743,
+      "end": 0.766
+    },
+    {
+      "text": "нас",
+      "start": 0.801,
+      "end": 0.952
+    },
+    {
+      "text": "всё",
+      "start": 1.01,
+      "end": 1.207
+    },
+    {
+      "text": "прекрасно.",
+      "start": 1.277,
+      "end": 2.159
+    },
+    {
+      "text": "Было",
+      "start": 2.368,
+      "end": 2.682
+    },
+    {
+      "text": "бы,",
+      "start": 2.728,
+      "end": 3.007
+    },
+    {
+      "text": "если",
+      "start": 3.251,
+      "end": 3.576
+    },
+    {
+      "text": "б",
+      "start": 3.611,
+      "end": 3.646
+    },
+    {
+      "text": "не",
+      "start": 3.727,
+      "end": 3.82
+    },
+    {
+      "text": "было",
+      "start": 3.855,
+      "end": 4.04
+    },
+    {
+      "text": "таким",
+      "start": 4.087,
+      "end": 4.354
+    },
+    {
+      "text": "полным",
+      "start": 4.47,
+      "end": 4.957
+    },
+    {
+      "text": "пиздецом.",
+      "start": 5.039,
+      "end": 6.269
+    }
+  ],
+  "audio_sha256": "446de845013f111c59266e02a37e86f6c431b50e02a7c7a8a6e220c06ad526d2",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "text": "Толя, покажи жёлтые билды и очередь арта. Только без «давайте заодно ещё вот это». Мы сейчас очередь смотрим, а не пополняем.",
+  "text_sha256": "33e1281618b16d0b6016245ac56b78d44381df651acf839953fcff31a5420f89",
+  "file": "media/interactive/chronicles/voice/33e1281618b16d0b6016245a.mp3",
+  "duration": 10.1239,
+  "words": [
+    {
+      "text": "Толя,",
+      "start": 0.0,
+      "end": 0.58
+    },
+    {
+      "text": "покажи",
+      "start": 0.65,
+      "end": 1.103
+    },
+    {
+      "text": "жёлтые",
+      "start": 1.173,
+      "end": 1.591
+    },
+    {
+      "text": "билды",
+      "start": 1.649,
+      "end": 2.032
+    },
+    {
+      "text": "и",
+      "start": 2.101,
+      "end": 2.159
+    },
+    {
+      "text": "очередь",
+      "start": 2.229,
+      "end": 2.694
+    },
+    {
+      "text": "арта.",
+      "start": 2.81,
+      "end": 3.402
+    },
+    {
+      "text": "Только",
+      "start": 3.518,
+      "end": 3.855
+    },
+    {
+      "text": "без",
+      "start": 3.901,
+      "end": 4.063
+    },
+    {
+      "text": "«давайте",
+      "start": 4.087,
+      "end": 5.468
+    },
+    {
+      "text": "заодно",
+      "start": 5.538,
+      "end": 5.851
+    },
+    {
+      "text": "ещё",
+      "start": 5.933,
+      "end": 6.211
+    },
+    {
+      "text": "вот",
+      "start": 6.281,
+      "end": 6.42
+    },
+    {
+      "text": "это».",
+      "start": 6.536,
+      "end": 6.931
+    },
+    {
+      "text": "Мы",
+      "start": 7.14,
+      "end": 7.279
+    },
+    {
+      "text": "сейчас",
+      "start": 7.338,
+      "end": 7.651
+    },
+    {
+      "text": "очередь",
+      "start": 7.744,
+      "end": 8.069
+    },
+    {
+      "text": "смотрим,",
+      "start": 8.104,
+      "end": 8.696
+    },
+    {
+      "text": "а",
+      "start": 8.905,
+      "end": 8.963
+    },
+    {
+      "text": "не",
+      "start": 9.021,
+      "end": 9.102
+    },
+    {
+      "text": "пополняем.",
+      "start": 9.137,
+      "end": 10.124
+    }
+  ],
+  "audio_sha256": "dc8f939cfe24c85d5f0992402ca889210d28137d168bad3b1a97b1a2f9ad64c5",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "FYURtFDaycBApDK0xuDh"
+}

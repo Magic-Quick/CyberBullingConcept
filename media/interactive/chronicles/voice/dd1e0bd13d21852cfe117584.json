@@ -1,0 +1,108 @@
+{
+  "text": "В соседнем секторе Клиентархи из Синдиката Зинга устроили беспощадную хирургическую вивисекцию мирному проекту Househunt, который оборонял Эдик Левин.",
+  "text_sha256": "dd1e0bd13d21852cfe117584097c03b7a01ade954935c1294d07f1629af5a942",
+  "file": "media/interactive/chronicles/voice/dd1e0bd13d21852cfe117584.mp3",
+  "duration": 11.0527,
+  "words": [
+    {
+      "text": "В",
+      "start": 0.0,
+      "end": 0.081
+    },
+    {
+      "text": "соседнем",
+      "start": 0.163,
+      "end": 0.72
+    },
+    {
+      "text": "секторе",
+      "start": 0.789,
+      "end": 1.242
+    },
+    {
+      "text": "Клиентархи",
+      "start": 1.289,
+      "end": 1.974
+    },
+    {
+      "text": "из",
+      "start": 2.043,
+      "end": 2.194
+    },
+    {
+      "text": "Синдиката",
+      "start": 2.241,
+      "end": 2.879
+    },
+    {
+      "text": "Зинга",
+      "start": 2.949,
+      "end": 3.332
+    },
+    {
+      "text": "устроили",
+      "start": 3.402,
+      "end": 3.959
+    },
+    {
+      "text": "беспощадную",
+      "start": 4.017,
+      "end": 4.969
+    },
+    {
+      "text": "хирургическую",
+      "start": 5.027,
+      "end": 5.817
+    },
+    {
+      "text": "вивисекцию",
+      "start": 5.875,
+      "end": 6.699
+    },
+    {
+      "text": "мирному",
+      "start": 6.978,
+      "end": 7.442
+    },
+    {
+      "text": "проекту",
+      "start": 7.488,
+      "end": 7.941
+    },
+    {
+      "text": "Househunt,",
+      "start": 8.022,
+      "end": 8.8
+    },
+    {
+      "text": "который",
+      "start": 8.916,
+      "end": 9.276
+    },
+    {
+      "text": "оборонял",
+      "start": 9.323,
+      "end": 9.787
+    },
+    {
+      "text": "Эдик",
+      "start": 9.903,
+      "end": 10.194
+    },
+    {
+      "text": "Левин.",
+      "start": 10.286,
+      "end": 11.053
+    }
+  ],
+  "audio_sha256": "4a670971f93cb7a005adf5d80b68b151794804a3621b1c4981156f9b4f6f3d76",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "nmJoh6EjJfWVa3OUsxdO"
+}

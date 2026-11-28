@@ -98,23 +98,84 @@ export function activeClips(project: Project, sceneId: string, time: number, eve
 }
 
 /** Identical phrase boundaries drive the displayed captions and ⏮ / ⏭ buttons. */
-const phraseCache=new WeakMap<Utterance,{words:Utterance['words'];text:string;subtitle:Utterance['subtitleText'];phrases:{start:number;text:string}[]}>();
-export function captionPhrases(u: Utterance): {start:number;text:string}[] {
+export interface CaptionLayout { maxWidth:number; measureText:(text:string)=>number; }
+type CaptionWord={text:string;start:number;end:number;joiner?:string};
+const phraseCache=new WeakMap<Utterance,{words:Utterance['words'];text:string;subtitle:Utterance['subtitleText'];duration:Utterance['duration'];layout?:CaptionLayout;phrases:{start:number;text:string}[]}>();
+
+/** Keep unchanged subtitle words on their recorded timings, including after a client-name replacement. */
+function subtitleWords(u:Utterance):CaptionWord[]{
+  const source=u.words??[],text=u.subtitleText??u.text;
+  if(u.subtitleText==null&&source.length)return source;
+  const display=text.match(/\S+/gu)??[];
+  const duration=u.duration??source[source.length-1]?.end??Math.max(1,text.length/14);
+  if(!source.length){
+    let offset=0;const length=display.reduce((sum,word)=>sum+word.length+1,0);
+    return display.map(word=>{const start=duration*offset/length;offset+=word.length+1;return {text:word,start,end:duration*offset/length};});
+  }
+  const normalize=(word:string)=>word.toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+  const a=display.map(normalize),b=source.map(word=>normalize(word.text));
+  const lengths=Array.from({length:a.length+1},()=>new Uint32Array(b.length+1));
+  for(let i=a.length-1;i>=0;i--)for(let j=b.length-1;j>=0;j--)lengths[i][j]=a[i]&&a[i]===b[j]?lengths[i+1][j+1]+1:Math.max(lengths[i+1][j],lengths[i][j+1]);
+  const anchors=[{screen:-1,voice:-1}];
+  for(let i=0,j=0;i<a.length&&j<b.length;){
+    if(a[i]&&a[i]===b[j]){anchors.push({screen:i++,voice:j++});}
+    else if(lengths[i+1][j]>=lengths[i][j+1])i++;else j++;
+  }
+  anchors.push({screen:a.length,voice:b.length});
+  const out:CaptionWord[]=[];
+  for(let n=1;n<anchors.length;n++){
+    const left=anchors[n-1],right=anchors[n],count=right.screen-left.screen-1;
+    const start=source[left.voice+1]?.start??duration,end=source[right.voice]?.start??duration;
+    for(let i=0;i<count;i++)out.push({text:display[left.screen+1+i],start:start+(end-start)*i/count,end:start+(end-start)*(i+1)/count});
+    if(right.screen<a.length)out.push({...source[right.voice],text:display[right.screen]});
+  }
+  return out;
+}
+
+function layoutCaptions(u:Utterance,layout:CaptionLayout):{start:number;text:string}[]{
+  // Split an unusually long word only when it cannot fit even on an empty line.
+  const words=subtitleWords(u).flatMap(word=>{
+    if(layout.measureText(word.text)<=layout.maxWidth)return [word];
+    const chars=Array.from(word.text),parts:{text:string;offset:number}[]=[];let text='',offset=0;
+    for(let i=0;i<chars.length;i++){
+      if(text&&layout.measureText(text+chars[i])>layout.maxWidth){parts.push({text,offset});text='';offset=i;}
+      text+=chars[i];
+    }
+    if(text)parts.push({text,offset});
+    return parts.map((part,i)=>({...word,text:part.text,joiner:i?'':' ',start:word.start+(word.end-word.start)*part.offset/chars.length}));
+  });
+  const out:{start:number;text:string}[]=[];let lines:string[]=[],line='',start=0;
+  const flush=()=>{if(line)lines.push(line);if(lines.length)out.push({start,text:lines.join('\n')});lines=[];line='';};
+  for(const word of words){
+    const candidate=line+(line?(word.joiner??' '):'')+word.text;
+    if(line&&layout.measureText(candidate)>layout.maxWidth){
+      lines.push(line);line='';if(lines.length===2)flush();
+    }
+    if(!line&&!lines.length)start=word.start;
+    line+=(line?(word.joiner??' '):'')+word.text;
+    if(/[.!?…][»”"')\]]*$/u.test(word.text))flush();
+  }
+  flush();return out;
+}
+
+export function captionPhrases(u: Utterance,layout?:CaptionLayout): {start:number;text:string}[] {
+  const cached=phraseCache.get(u);if(cached&&cached.words===u.words&&cached.text===u.text&&cached.subtitle===u.subtitleText&&cached.duration===u.duration&&cached.layout===layout)return cached.phrases;
+  if(layout){
+    const phrases=layoutCaptions(u,layout);
+    phraseCache.set(u,{words:u.words,text:u.text,subtitle:u.subtitleText,duration:u.duration,layout,phrases});return phrases;
+  }
   if(u.subtitleText!=null||!u.words?.length)return [{start:0,text:u.subtitleText??u.text}];
-  const cached=phraseCache.get(u);if(cached&&cached.words===u.words&&cached.text===u.text&&cached.subtitle===u.subtitleText)return cached.phrases;
   const out:{start:number;text:string}[]=[];let start=0;
   for(let end=0;end<u.words.length;end++)if(end===u.words.length-1||/[.!?…]$/.test(u.words[end].text)||end-start>=17){
     out.push({start:u.words[start].start,text:u.words.slice(start,end+1).map(w=>w.text).join(' ')});start=end+1;
   }
-  phraseCache.set(u,{words:u.words,text:u.text,subtitle:u.subtitleText,phrases:out});return out;
+  phraseCache.set(u,{words:u.words,text:u.text,subtitle:u.subtitleText,duration:u.duration,phrases:out});return out;
 }
-export function spokenCaption(u: Utterance, localTime: number): string {
+export function spokenCaption(u: Utterance, localTime: number,layout?:CaptionLayout): string {
   if(localTime<0||u.duration!=null&&localTime>=u.duration)return '';
-  if (u.subtitleText != null) return u.subtitleText;
-  if (!u.words?.length) return u.text;
   // Partition once by phrase boundaries. Hold each phrase through pauses;
   // never slide the text window or blank it between adjacent spoken words.
-  const phrases=captionPhrases(u);let text='';for(const p of phrases){if(p.start>localTime)break;text=p.text;}return text;
+  const phrases=captionPhrases(u,layout);let text='';for(const p of phrases){if(p.start>localTime+1e-7)break;text=p.text;}return text;
 }
 
 export function validateProject(project: Project): Diagnostic[] {
@@ -149,7 +210,7 @@ export function validateProject(project: Project): Diagnostic[] {
     const r = clipRange(project,c);
     if (!r) add('unresolved_anchor','Не удалось определить момент события.',c.id);
     else if (!Number.isFinite(r.start) || !Number.isFinite(r.end) || r.start < 0 || r.end < r.start) add('invalid_range','Неверные границы клипа.',c.id);
-    for (const n of ['duration','sourceIn','sourceOut','gain','fadeIn','fadeOut','cleanExposure','duckBaseTo'] as const) if (c[n] !== undefined && (!Number.isFinite(c[n]) || c[n]! < 0 || n==='duckBaseTo'&&c[n]!>1)) add('invalid_number',`Неверное значение ${n}.`,c.id);
+    for (const n of ['duration','sourceIn','sourceOut','gain','fadeIn','fadeOut','cleanExposure','duckBaseTo','voiceDuck','speechResumeAfter'] as const) if (c[n] !== undefined && (!Number.isFinite(c[n]) || c[n]! < 0 || ['duckBaseTo','voiceDuck'].includes(n)&&c[n]!>1)) add('invalid_number',`Неверное значение ${n}.`,c.id);
     if (c.sourceOut !== undefined && c.sourceOut < (c.sourceIn ?? 0)) add('invalid_source_range','Конец исходника раньше начала.',c.id);
     if (c.envelope?.some(p=>!Number.isFinite(p.time)||!Number.isFinite(p.value)||p.time<0||p.value<0)) add('invalid_envelope','Неверные точки огибающей.',c.id);
   }
@@ -157,7 +218,10 @@ export function validateProject(project: Project): Diagnostic[] {
   for (const stop of project.stops) {
     if (![stop.handoffSceneId,stop.gameSceneId,stop.roomSceneId].every(id=>scenes.has(id))) add('missing_stop_scene','Не найдена сцена остановки.',stop.id);
     const g=stop.game;
+    if(g.show&&!['millionaire','pole_chudes','chgk'].includes(g.show))add('invalid_game_show','Неизвестное оформление передачи.',g.id);
+    for(const id of Object.values(g.graphics??{}))if(!project.assets.some(a=>a.id===id&&a.kind==='image'))add('missing_game_graphic','Не найдена графика передачи.',g.id);
     if (g.kind==='choice' && !g.options?.length) add('missing_options','Не заданы варианты игры.',g.id);
+    for(const option of g.options??[])if(option.revealAt){const at=resolveTime(project,stop.gameSceneId,option.revealAt);if(at===null||!Number.isFinite(at)||at<0||option.revealAt.utteranceId&&!g.introIds.includes(option.revealAt.utteranceId))add('invalid_option_reveal','Не удалось определить момент появления варианта.',g.id+'.'+option.id);}
     if (g.kind!=='choice' && !g.answer?.trim()) add('missing_answer','Не задан ответ.',g.id);
     for (const id of [...g.introIds,...Object.values(g.reactions).flat()]) if (!utterances.has(id)) add('missing_reaction',`Не найдена игровая реплика ${id}.`,g.id);
     if (g.id==='I-02' && (!g.revealAll || g.maxWrong)) add('househunt_rules','Househunt: один выбор, без ошибок, раскрытие всех пунктов.',g.id);

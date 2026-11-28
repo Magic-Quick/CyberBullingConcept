@@ -1,0 +1,77 @@
+{
+  "text": "В серверном трюме программный пакет начал размножаться. Теперь он пожирает память корабля.",
+  "text_sha256": "786ffc35b85fdbe891827871929884f21371d7bc27406481ff40f9653977f332",
+  "file": "media/interactive/chronicles-trailer/voice/786ffc35b85fdbe891827871.mp3",
+  "duration": 5.5728,
+  "words": [
+    {
+      "text": "В",
+      "start": 0.0,
+      "end": 0.081
+    },
+    {
+      "text": "серверном",
+      "start": 0.163,
+      "end": 0.673
+    },
+    {
+      "text": "трюме",
+      "start": 0.731,
+      "end": 1.045
+    },
+    {
+      "text": "программный",
+      "start": 1.091,
+      "end": 1.602
+    },
+    {
+      "text": "пакет",
+      "start": 1.66,
+      "end": 1.997
+    },
+    {
+      "text": "начал",
+      "start": 2.055,
+      "end": 2.345
+    },
+    {
+      "text": "размножаться.",
+      "start": 2.415,
+      "end": 3.274
+    },
+    {
+      "text": "Теперь",
+      "start": 3.32,
+      "end": 3.669
+    },
+    {
+      "text": "он",
+      "start": 3.715,
+      "end": 3.82
+    },
+    {
+      "text": "пожирает",
+      "start": 3.878,
+      "end": 4.319
+    },
+    {
+      "text": "память",
+      "start": 4.377,
+      "end": 4.679
+    },
+    {
+      "text": "корабля.",
+      "start": 4.725,
+      "end": 5.573
+    }
+  ],
+  "audio_sha256": "bb3d9b452f8e4f1f0ea634db894074b5011e23a625ed9c8045e0388f0cf0b283",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

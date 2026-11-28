@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Живая глубина · проверка кадров</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e0c;color:#d9e6de;font:14px/1.5 system-ui,sans-serif}main{max-width:1260px;margin:auto;padding:18px}header,.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}h1{font-size:20px;font-weight:550;margin:0 12px 0 0}button,select{font:inherit;background:#152c20;color:#d9e6de;border:1px solid #52735e;border-radius:4px;padding:7px 12px}button{cursor:pointer}button[aria-pressed=true]{background:#396b4a}#stage{position:relative;width:min(100%,calc((100svh - 225px)*1.77778));margin:15px auto;aspect-ratio:16/9;overflow:hidden;background:#000}.chronicles-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.chronicles-depth-frame[hidden]{display:none}img[data-depth-active=true]{visibility:hidden}#status{color:#9dceae}.subtle{color:#92a89b}.controls{margin:12px 0}a{color:#a5d5b5}pre{white-space:pre-wrap;font-size:12px}#contact{display:block;width:100%}[hidden]{display:none!important}
+</style></head><body><main>
+<header><h1>Живая глубина · проверка кадров</h1><select id="frame" aria-label="Выбор кадра"></select><button id="previous">←</button><button id="next">→</button></header>
+<div id="stage"><img id="picture" class="chronicles-frame" alt="Иллюстрация проекта"></div>
+<div class="controls"><button id="flat" aria-pressed="false">Плоский кадр</button><button id="run">Проверить все кадры</button><a id="download" hidden download="depth-parallax-contact.png">Сохранить контактный лист</a></div>
+<div id="status" role="status">Загрузка…</div><p class="subtle">Ведите мышью по изображению. Номера в списке нейтральны; время появления кадров в фильме задаёт прежний монтаж.</p>
+<details><summary>Результат проверки</summary><pre id="result"></pre><img id="contact" hidden alt="Контактный лист отрисованных GPU-кадров"></details>
+</main><script type="module" src="/src/chronicles/parallaxReview.ts"></script></body></html>

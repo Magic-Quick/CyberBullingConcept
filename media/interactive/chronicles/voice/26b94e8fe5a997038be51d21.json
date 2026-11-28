@@ -1,0 +1,83 @@
+{
+  "text": "Господа знатоки, переходим дальше. Хухро пока не трогайте. Пусть хоть на созвоне поспит.",
+  "text_sha256": "26b94e8fe5a997038be51d21f31ae6d5c03f8530ab84691afde6b4d35a9f16c0",
+  "file": "media/interactive/chronicles/voice/26b94e8fe5a997038be51d21.mp3",
+  "duration": 6.4551,
+  "words": [
+    {
+      "text": "Господа",
+      "start": 0.0,
+      "end": 0.522
+    },
+    {
+      "text": "знатоки,",
+      "start": 0.569,
+      "end": 1.091
+    },
+    {
+      "text": "переходим",
+      "start": 1.126,
+      "end": 1.695
+    },
+    {
+      "text": "дальше.",
+      "start": 1.765,
+      "end": 2.426
+    },
+    {
+      "text": "Хухро",
+      "start": 2.601,
+      "end": 3.053
+    },
+    {
+      "text": "пока",
+      "start": 3.1,
+      "end": 3.332
+    },
+    {
+      "text": "не",
+      "start": 3.39,
+      "end": 3.471
+    },
+    {
+      "text": "трогайте.",
+      "start": 3.518,
+      "end": 4.249
+    },
+    {
+      "text": "Пусть",
+      "start": 4.458,
+      "end": 4.76
+    },
+    {
+      "text": "хоть",
+      "start": 4.807,
+      "end": 4.992
+    },
+    {
+      "text": "на",
+      "start": 5.039,
+      "end": 5.12
+    },
+    {
+      "text": "созвоне",
+      "start": 5.166,
+      "end": 5.608
+    },
+    {
+      "text": "поспит.",
+      "start": 5.654,
+      "end": 6.455
+    }
+  ],
+  "audio_sha256": "91f45e76974ec1c670a953704ea7c098c31794b844341d574cca782c414b4325",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "e9X3G0XL8FkA9zYBMKTD"
+}

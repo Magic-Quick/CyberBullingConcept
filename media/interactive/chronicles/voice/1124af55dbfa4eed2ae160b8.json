@@ -1,0 +1,83 @@
+{
+  "text": "Пулзы. Верно. С загрузкой у Макса полный порядок. Осталось, блядь, загрузить его работой.",
+  "text_sha256": "1124af55dbfa4eed2ae160b89cd027aa598f575c07f48131ca631f0f822b830e",
+  "file": "media/interactive/chronicles/voice/1124af55dbfa4eed2ae160b8.mp3",
+  "duration": 6.2694,
+  "words": [
+    {
+      "text": "Пулзы.",
+      "start": 0.0,
+      "end": 0.801
+    },
+    {
+      "text": "Верно.",
+      "start": 1.045,
+      "end": 1.741
+    },
+    {
+      "text": "С",
+      "start": 1.916,
+      "end": 1.997
+    },
+    {
+      "text": "загрузкой",
+      "start": 2.09,
+      "end": 2.601
+    },
+    {
+      "text": "у",
+      "start": 2.694,
+      "end": 2.717
+    },
+    {
+      "text": "Макса",
+      "start": 2.775,
+      "end": 3.065
+    },
+    {
+      "text": "полный",
+      "start": 3.111,
+      "end": 3.402
+    },
+    {
+      "text": "порядок.",
+      "start": 3.448,
+      "end": 3.913
+    },
+    {
+      "text": "Осталось,",
+      "start": 3.936,
+      "end": 4.342
+    },
+    {
+      "text": "блядь,",
+      "start": 4.377,
+      "end": 4.679
+    },
+    {
+      "text": "загрузить",
+      "start": 4.702,
+      "end": 5.213
+    },
+    {
+      "text": "его",
+      "start": 5.236,
+      "end": 5.375
+    },
+    {
+      "text": "работой.",
+      "start": 5.41,
+      "end": 6.269
+    }
+  ],
+  "audio_sha256": "4e5bda510d28db3a495a6d9e9c2d9c9bd5384306183f9bf0e68529594674e880",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "IAohk2PNf1dej6z5TiXZ"
+}

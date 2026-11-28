@@ -1,0 +1,70 @@
+import type { Project, Stop } from './model';
+import { sceneDuration, utteranceRanges } from './timeline';
+
+export interface ViewerChapter {
+  id: string; title: string; start: number; duration: number;
+  sceneId?: string; sceneTime?: number; sceneIds?: string[]; stopId?: string;
+  color?: number; interactiveDuration?: number;
+  sticker?: 'logo' | 'speech' | 'punishment' | 'reward' | 'song';
+}
+
+// Only the batch rooms have a signal colour; the other chapters use white lamps.
+export const ROOM_COLORS: Record<string, number> = {
+  'ROOM-II': 0xff334e, 'ROOM-III': 0xffd34e, 'ROOM-IV': 0x56e38b,
+};
+export const NEUTRAL_COLOR = 0xffffff;
+
+/** Count the recorded introduction, never alternate answers or live waiting time. */
+export function stopTimelineDuration(project: Project, stop: Stop): { handoff: number; game: number; total: number } {
+  const handoff = sceneDuration(project, stop.handoffSceneId);
+  const intro = new Set(stop.game.introIds);
+  const game = Math.max(0, ...utteranceRanges(project, stop.gameSceneId).filter(r => intro.has(r.id)).map(r => r.end));
+  return { handoff, game, total: handoff + game };
+}
+
+/** Viewer chapters group a stop, its continuation and its room without changing playback order. */
+export function viewerTimeline(project: Project) {
+  const chapters: ViewerChapter[] = [], routeStarts: number[] = [], routeDurations: number[] = [];
+  let cursor = 0, group: ViewerChapter | undefined;
+  for (const route of project.sequence) {
+    routeStarts.push(cursor);
+    if (route.kind === 'stop') {
+      const stop = project.stops.find(s => s.id === route.stopId);
+      const room = project.scenes.find(s => s.id === stop?.roomSceneId);
+      const duration = stop ? stopTimelineDuration(project, stop).total : 0;
+      routeDurations.push(duration);
+      if (stop && room) {
+        group = { id: room.id, title: room.title, start: cursor, duration,
+          sceneIds: [stop.handoffSceneId, stop.gameSceneId], stopId: stop.id,
+          color: ROOM_COLORS[room.id] ?? NEUTRAL_COLOR, interactiveDuration: duration };
+        chapters.push(group);
+      }
+      cursor += duration;
+      continue;
+    }
+    const scene = project.scenes.find(s => s.id === route.sceneId);
+    const duration = scene ? sceneDuration(project, scene.id) : 0;
+    routeDurations.push(duration);
+    if (scene) {
+      if (group && (scene.id === group.id || scene.kind === 'shared')) {
+        group.sceneIds!.push(scene.id);
+        group.duration += duration;
+        if (scene.id === group.id) group = undefined;
+      } else {
+        group = undefined;
+        chapters.push({ id: scene.id, title: scene.title, start: cursor, duration,
+          color: ROOM_COLORS[scene.id] ?? NEUTRAL_COLOR, ...(scene.kind === 'song' ? { sticker: 'song' as const } : {}) });
+      }
+    }
+    cursor += duration;
+  }
+  return { chapters, routeStarts, routeDurations, total: cursor };
+}
+
+export function stopTimelineTime(project: Project, stop: Stop, phase: string, time: number): number {
+  const span = stopTimelineDuration(project, stop);
+  if (phase === 'handoff') return Math.min(span.handoff, Math.max(0, time));
+  if (phase === 'host') return span.handoff;
+  if (phase === 'game_intro') return span.handoff + Math.min(span.game, Math.max(0, time));
+  return span.total;
+}

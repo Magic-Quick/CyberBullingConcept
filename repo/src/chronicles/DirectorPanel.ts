@@ -1,6 +1,7 @@
 import type { Asset, Clip, Diagnostic, Project, Scene, Stop, TimeRef, Track, TrackKind } from './model';
 import { clipRange, resolveTime, sceneDuration, utteranceRanges } from './timeline';
 import { editClipRange } from './directorEditing';
+import { clipAssetChoices, soundCategory, SOUND_CATEGORY_NAMES, type SoundCatalog } from './directorAssets';
 import css from './directorPanel.css?inline';
 
 export interface DirectorPanelOptions {
@@ -11,6 +12,9 @@ export interface DirectorPanelOptions {
   onImport: (text: string) => Promise<void>;
   onExport: () => void;
   assetUrl: (id: string) => string | undefined;
+  soundCatalog: SoundCatalog;
+  soundUrl: (key: string) => string | undefined;
+  onAudition: () => void;
   onClose: () => void;
   getMarkdown: () => string;
   onEditSpeech: (id: string, text: string) => void;
@@ -87,6 +91,7 @@ export class DirectorPanel {
   private dragActive = false;
   private dragCleanup?: () => void;
   private previewAudio?: HTMLAudioElement;
+  private auditionAssetId = '';
   private previewDialog?: HTMLDialogElement;
   private style: HTMLStyleElement;
   private keyHandler = (event: KeyboardEvent) => this.onKey(event);
@@ -215,13 +220,15 @@ export class DirectorPanel {
       this.sceneId = value; this.currentTime = 0; this.selectedEvent = ''; this.selected.clear(); this.selectedTrack = '';
       this.options.onSeek(value, 0); this.refresh();
     }));
-    const events = [...new Set(p.clips.filter(c => c.sceneId === this.sceneId && c.event).map(c => c.event!))];
+    const isGame = p.scenes.find(s => s.id === this.sceneId)?.kind === 'game';
+    if (!isGame) this.selectedEvent = '';
+    const events = isGame ? [...new Set(p.clips.filter(c => c.sceneId === this.sceneId && c.event).map(c => c.event!))] : [];
     const stop = p.stops.find(s => s.gameSceneId === this.sceneId);
     if (stop) for (const key of Object.keys(stop.game.reactions)) if (!events.includes(key)) events.push(key);
     const branch = select([{ value: '', label: 'Линейные события' }, ...events.map(e => ({ value: e, label: `Ветка: ${e}` })), { value: '__all', label: 'Все ветки · служебный обзор' }], this.selectedEvent, value => {
       this.selectedEvent = value; this.selected.clear(); this.options.onSeek(this.sceneId, this.currentTime, value && value !== '__all' ? value : undefined); this.refresh();
     });
-    branch.setAttribute('aria-label', 'Ветка игры'); this.toolbar.append(branch);
+    branch.setAttribute('aria-label', 'Ветка игры'); branch.disabled = !isGame; this.toolbar.append(branch);
     const undo = button('↶', () => this.undo(), 'Отменить · Ctrl+Z'); undo.disabled = !this.history.length;
     const redo = button('↷', () => this.redo(), 'Повторить · Ctrl+Shift+Z'); redo.disabled = !this.future.length;
     const zoom = element('input'); zoom.type = 'range'; zoom.min = '4'; zoom.max = '120'; zoom.value = String(this.pixelsPerSecond);
@@ -270,7 +277,9 @@ export class DirectorPanel {
   private duration(): number { return Math.max(10, sceneDuration(this.options.getProject(), this.sceneId)); }
 
   private visibleClips(): Clip[] {
-    return this.options.getProject().clips.filter(c => c.sceneId === this.sceneId && (this.selectedEvent === '__all' || !c.event || c.event === this.selectedEvent));
+    const p = this.options.getProject(), isGame = p.scenes.find(s => s.id === this.sceneId)?.kind === 'game';
+    // Match playback: event tags select branches only inside game scenes.
+    return p.clips.filter(c => c.sceneId === this.sceneId && (!isGame || this.selectedEvent === '__all' || !c.event || c.event === this.selectedEvent));
   }
 
   private renderTimeline(): void {
@@ -418,6 +427,7 @@ export class DirectorPanel {
   }
 
   private renderInspector(): void {
+    this.stopAssetPreview();
     const scroll = this.inspector.scrollTop; this.inspector.replaceChildren();
     const tabs = element('div', 'cd-tabs');
     for (const [id, title] of [['clip', 'Клип'], ['speech', 'Речь'], ['game', 'Игра'], ['music','Музыка'], ['route', 'Маршрут'], ['source', 'Текст'], ['diagnostics', 'Проверка']] as [InspectorTab, string][]) {
@@ -471,10 +481,11 @@ export class DirectorPanel {
       return;
     }
     const update = (title: string, fn: (c: Clip) => void) => this.clipChange(clip.id, title, fn);
+    if (AUDIO.has(clip.kind)) this.inspectSoundResource(body, clip);
     body.append(label('Название', this.input(clip.label, value => update('Название клипа', c => { c.label = value; }))));
     body.append(label('Дорожка', select(p.tracks.map(t => ({ value: t.id, label: `${t.id} · ${t.label}` })), clip.trackId, value => update('Дорожка клипа', c => { c.trackId = value; }))));
     body.append(label('Тип', select(KINDS.map(k => ({ value: k, label: k })), clip.kind, value => update('Тип клипа', c => { c.kind = value as TrackKind; }))));
-    body.append(label('Ресурс', select([{ value: '', label: 'Без ресурса' }, ...p.assets.map(a => ({ value: a.id, label: a.label || a.key || a.id }))], clip.assetId || '', value => update('Ресурс клипа', c => { if (value) c.assetId = value; else delete c.assetId; }))));
+    if (!AUDIO.has(clip.kind)) body.append(label('Ресурс', select([{ value: '', label: 'Без ресурса' }, ...clipAssetChoices(p, clip, this.options.soundCatalog).map(a => ({ value: a.id, label: a.label || a.key || a.id }))], clip.assetId || '', value => update('Ресурс клипа', c => { if (value) c.assetId = value; else delete c.assetId; }))));
     body.append(this.toggle('Клип включён', clip.enabled !== false, value => update('Видимость клипа', c => { c.enabled = value; })));
     this.inspectRef(body, 'Начало', clip.start, ref => update('Начало клипа', c => { c.start = ref; }));
     const r = clipRange(p, clip); body.append(element('p', 'cd-hint', r ? `${time(r.start)} → ${time(r.end)}` : 'Привязка не разрешена. Выберите существующую реплику/слово.'));
@@ -504,7 +515,11 @@ export class DirectorPanel {
       }
       if (clip.kind !== 'audio' || clip.assetId) {
       body.append(label('Громкость · 1 = 100%', this.numeric(clip.gain, value => update('Громкость клипа', c => { c.gain = value; }), 0, 3)), this.toggle('Повторять по кругу', Boolean(clip.loop), value => update('Петля звука', c => { c.loop = value; })));
+      if(clip.kind==='sfx')body.append(this.toggle('Доиграть файл целиком после перехода',Boolean(clip.playToEnd),value=>update('Полный джингл',c=>{c.playToEnd=value;if(value){c.loop=false;c.sourceIn=0;delete c.sourceOut;delete c.end;delete c.fadeOut;delete c.fadeIn;c.duration=p.assets.find(a=>a.id===c.assetId)?.duration;}else c.pauseSpeech=false;})),this.toggle('Лорд молчит во время заставки',Boolean(clip.pauseSpeech),value=>update('Пауза голоса на заставке',c=>{c.pauseSpeech=value;if(value){c.playToEnd=true;c.loop=false;}})));
+      if(clip.kind==='sfx'&&clip.pauseSpeech)body.append(label('Вход голоса · секунда джингла, пусто = до конца',this.numeric(clip.speechResumeAfter,value=>update('Момент входа Лорда',c=>{if(value===undefined)delete c.speechResumeAfter;else c.speechResumeAfter=value;}),0)));
       if (clip.kind !== 'voice') {
+        const voiceDuck=this.numeric(clip.voiceDuck,value=>update('Музыка под голосом',c=>{if(value===undefined)delete c.voiceDuck;else c.voiceDuck=value;}),0,1);
+        voiceDuck.step='.05';voiceDuck.placeholder='По настройке канала';body.append(label('Громкость под голосом · доля 0–1',voiceDuck));
         const duck = this.numeric(clip.duckBaseTo, value => update('Приглушение базовой атмосферы', c => { if (value === undefined) delete c.duckBaseTo; else c.duckBaseTo = value; }), 0, 1);
         duck.step = '.001'; duck.placeholder = 'Без дополнительного приглушения';
         body.append(label('BASE под этим cue · потолок 0–1', duck), element('p', 'cd-hint', 'Для DREAD/PEACE и SFX. 0 — тишина BASE, 0.005 — слабый фон. Пустое поле сохраняет обычный микс.'));
@@ -517,13 +532,16 @@ export class DirectorPanel {
       }
     } else {
       body.append(element('h4', '', 'Размещение на экране'));
+      if(clip.kind==='image')body.append(label('Группа скриншотов',this.input(clip.imageGroup,value=>update('Группа скриншотов',c=>{if(value.trim())c.imageGroup=value.trim();else delete c.imageGroup;}))));
       if (clip.kind === 'frame') {
         const exposure = this.numeric(clip.cleanExposure, value => update('Чистая экспозиция кадра', c => { if (value === undefined) delete c.cleanExposure; else c.cleanExposure = value; }), 0);
         exposure.placeholder = '0';
         body.append(label('Чистый кадр до появления плашек, с', exposure), element('p', 'cd-hint', 'До конца этого интервала скриншоты, имена и экранные подписи не закрывают новый кадр. Пусто — 0 секунд.'));
       }
-      if(clip.kind==='image'||clip.kind==='nameplate')body.append(label('Композиция',select([{value:'manual',label:'Вручную'},{value:clip.kind==='image'?'screenshot':'character',label:'Автоматически по экрану'}],clip.layout??'manual',value=>update('Размещение',c=>{c.layout=value as Clip['layout'];}))));
+      if(clip.kind==='screen')body.append(label('Оформление',select([{value:'',label:'Обычная подпись'},{value:'location',label:'Локация · радар'},{value:'trailer',label:'Строка трейлера'},{value:'trailer-line',label:'Реплика трейлера'}],clip.screenStyle??'',value=>update('Оформление подписи',c=>{c.screenStyle=value==='location'||value==='trailer'||value==='trailer-line'?value:undefined;if(value==='location'){c.layout='location';c.title??='СЕКТОР КОВЧЕГА';}else if(c.layout==='location')c.layout='manual';}))));
+      if(clip.kind==='image'||clip.kind==='nameplate'||clip.screenStyle==='location')body.append(label('Композиция',select([{value:'manual',label:'Вручную'},{value:clip.kind==='image'?'screenshot':clip.kind==='nameplate'?'character':'location',label:'Автоматически по экрану'}],clip.layout??'manual',value=>update('Размещение',c=>{c.layout=value as Clip['layout'];}))));
       if(clip.kind==='nameplate')body.append(label('Аватарка',select([{value:'',label:'Без аватарки'},...p.assets.filter(a=>a.kind==='image').map(a=>({value:a.id,label:a.label??a.key??a.path??a.id}))],clip.avatarAssetId??'',value=>update('Аватарка',c=>{c.avatarAssetId=value||undefined;}))),this.toggle('Эффект печати',clip.typewriter!==false,value=>update('Эффект печати',c=>{c.typewriter=value;})));
+      if(clip.screenStyle==='location')body.append(this.toggle('Эффект печати',clip.typewriter!==false,value=>update('Эффект печати',c=>{c.typewriter=value;})));
       for (const [key, title, fallback] of [['x', 'Центр X · 0–1', .5], ['y', 'Центр Y · 0–1', .5], ['width', 'Ширина · доля экрана', 1], ['height', 'Высота · доля экрана', 1], ['scale', 'Масштаб', 1], ['opacity', 'Непрозрачность · 0–1', 1], ['rotation', 'Поворот, градусы', 0]] as const) {
         const input = this.numeric(clip.transform?.[key], value => update(title, c => { c.transform = { ...c.transform, [key]: value }; if(!['opacity'].includes(key))c.layout='manual'; }), key === 'rotation' ? undefined : 0, key === 'opacity' ? 1 : undefined); input.placeholder = String(fallback); body.append(label(title, input));
       }
@@ -593,6 +611,7 @@ export class DirectorPanel {
     if (!stop) { body.append(element('p', 'cd-hint', 'Выберите игровую сцену или зал со вступлением.')); return; }
     body.append(element('h3', '', `Остановка ${stop.label}`), element('p', 'cd-hint', 'Служебный режим: ответы и условия видны только режиссёру.'));
     const change = (title: string, fn: (s: Stop) => void) => this.mutate(title, next => fn(next.stops.find(s => s.id === stop.id)!));
+    body.append(label('Оформление передачи', select([{value:'',label:'По формату игры'},{value:'millionaire',label:'Кто хочет стать миллионером?'},{value:'pole_chudes',label:'Поле чудес'},{value:'chgk',label:'Что? Где? Когда?'}], stop.game.show??'', value=>change('Оформление передачи', s=>{s.game.show=(value||undefined) as typeof s.game.show;}))));
     body.append(label('Тема Толи', this.input(stop.theme, value => change('Тема живого блока', s => { s.theme = value; }))), label('Формат', select([{ value: 'choice', label: 'Выбор ответа' }, { value: 'word', label: 'Буквы / слово' }, { value: 'free', label: 'Один содержательный ответ' }], stop.game.kind, value => change('Формат игры', s => { s.game.kind = value as typeof s.game.kind; }))), label('Вопрос', this.input(stop.game.question, value => change('Вопрос игры', s => { s.game.question = value; }), true)), label('Ответ', this.input(stop.game.answer, value => change('Ответ игры', s => { s.game.answer = value; }))), label('Принимаемые формы · по одной на строку', this.input((stop.game.acceptedAnswers || []).join('\n'), value => change('Принимаемые ответы', s => { s.game.acceptedAnswers = value.split('\n').map(v => v.trim()).filter(Boolean); }), true)), label('Лимит ошибок · пусто = нет', this.numeric(stop.game.maxWrong ?? undefined, value => change('Лимит игры', s => { s.game.maxWrong = value ?? null; }), 1)), this.toggle('Первый выбор раскрывает все пункты', Boolean(stop.game.revealAll), value => change('Раскрытие игры', s => { s.game.revealAll = value; })));
     for (const [key, title] of [['handoffSceneId', 'Передача слова'], ['gameSceneId', 'Игровая сцена'], ['roomSceneId', 'Зал продолжения']] as const) body.append(label(title, select(p.scenes.map(s => ({ value: s.id, label: s.title })), stop[key], value => change(title, s => { s[key] = value; }))));
     const json = this.input(JSON.stringify(stop.game, null, 2), () => {}, true) as HTMLTextAreaElement; json.rows = 12;
@@ -706,7 +725,29 @@ export class DirectorPanel {
     this.options.onSeek(this.sceneId, 0); this.refresh();
   }
 
-  private copy(): void { this.clipboard = clone(this.options.getProject().clips.filter(c => this.selected.has(c.id))); this.inform(`Скопировано клипов: ${this.clipboard.length}`); }
+  private async copy(toSystem = true): Promise<void> {
+    this.clipboard = clone(this.options.getProject().clips.filter(c => this.selected.has(c.id)));
+    if (!this.clipboard.length) { this.inform('Выберите клип на дорожке для копирования', true); return; }
+    if (!toSystem) return;
+    const count = this.clipboard.length;
+    const text = JSON.stringify({ type: 'chronicles-clips', version: 1, clips: this.clipboard }, null, 2);
+    const copied = await this.writeClipboardText(text);
+    this.inform(copied ? `В системный буфер скопировано клипов: ${count}` : 'Клипы скопированы внутри редактора; системный буфер недоступен', !copied);
+  }
+
+  private async writeClipboardText(text: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; }
+    } catch { /* Older or restricted iframe contexts can still allow a native copy event. */ }
+    const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const input = element('textarea'); input.value = text; input.readOnly = true; input.tabIndex = -1;
+    input.setAttribute('aria-hidden', 'true');
+    input.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+    document.body.append(input);
+    try { input.select(); return document.execCommand('copy'); }
+    catch { return false; }
+    finally { input.remove(); focused?.focus({ preventScroll: true }); }
+  }
 
   private paste(): void {
     if (!this.clipboard.length) return;
@@ -716,7 +757,7 @@ export class DirectorPanel {
     this.selected = ids; this.tab = 'clip'; this.refresh();
   }
 
-  private duplicate(): void { this.copy(); if (!this.clipboard.length) return; const p = this.options.getProject(); this.currentTime = Math.max(...this.clipboard.map(c => clipRange(p, c)?.end || 0)); this.paste(); }
+  private duplicate(): void { void this.copy(false); if (!this.clipboard.length) return; const p = this.options.getProject(); this.currentTime = Math.max(...this.clipboard.map(c => clipRange(p, c)?.end || 0)); this.paste(); }
 
   private deleteSelected(): void {
     if (!this.selected.size) return;
@@ -735,6 +776,101 @@ export class DirectorPanel {
     this.mutate('Соло звуковой дорожки', next => { for (const t of next.tracks.filter(t => AUDIO.has(t.kind))) t.muted = restore ? this.soloMuteStates.get(t.id) || false : t.id !== trackId; });
   }
 
+  private inspectSoundResource(body: HTMLElement, clip: Clip): void {
+    const p = this.options.getProject();
+    const choices = clipAssetChoices(p, clip, this.options.soundCatalog).filter(a => this.soundAssetUrl(a));
+    const current = choices.find(a => a.id === clip.assetId) ?? p.assets.find(a => a.id === clip.assetId && a.kind === 'audio');
+    const field = element('div', 'cd-sound-resource');
+    field.append(element('span', 'cd-sound-heading', 'Звук · ' + SOUND_CATEGORY_NAMES[soundCategory(p, clip)]));
+    const controls = element('div', 'cd-sound-current');
+    const toggle = button(current?.label || current?.key || 'Выбрать звук…', () => {
+      picker.hidden = !picker.hidden; toggle.setAttribute('aria-expanded', String(!picker.hidden));
+      if (picker.hidden) this.stopAssetPreview(); else search.focus({ preventScroll: true });
+    }, 'Выбрать звук');
+    toggle.className = 'cd-button cd-sound-toggle'; toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Выбрать звук');
+    const play = button('▶', () => {
+      if (this.auditionAssetId) this.stopAssetPreview(); else if (current) this.auditionAsset(current);
+    }, 'Прослушать выбранный звук');
+    play.dataset.auditionCurrent = 'true'; play.classList.add('cd-sound-play');
+    play.dataset.hasSound = String(Boolean(current && this.soundAssetUrl(current)));
+    play.disabled = !current || !this.soundAssetUrl(current);
+    play.setAttribute('aria-label', 'Прослушать выбранный звук');
+    controls.append(toggle, play); field.append(controls);
+    const picker = element('div', 'cd-sound-picker'); picker.hidden = true;
+    const search = element('input'); search.type = 'search'; search.placeholder = 'Найти звук…';
+    search.setAttribute('aria-label', 'Найти звук в категории');
+    const list = element('div', 'cd-sound-options');
+    const render = () => {
+      list.replaceChildren();
+      const query = search.value.trim().toLocaleLowerCase('ru');
+      const matches = choices.filter(a => `${a.label} ${a.key ?? ''} ${a.path ?? ''}`.toLocaleLowerCase('ru').includes(query));
+      for (const asset of matches) {
+        const row = element('div', 'cd-sound-option'); row.dataset.assetId = asset.id;
+        const preview = button('▶', () => this.auditionAsset(asset), 'Прослушать: ' + asset.label);
+        preview.classList.add('cd-sound-play'); preview.dataset.auditionId = asset.id;
+        preview.setAttribute('aria-label', 'Прослушать: ' + asset.label);
+        const choose = button(asset.label || asset.key || asset.id, () => this.assignSound(clip.id, asset));
+        choose.classList.add('cd-sound-choice'); choose.setAttribute('aria-pressed', String(asset.id === clip.assetId));
+        choose.setAttribute('aria-label', 'Выбрать: ' + (asset.label || asset.key || asset.id));
+        row.append(preview, choose); list.append(row);
+      }
+      if (!matches.length) list.append(element('p', 'cd-hint', 'Звуки не найдены.'));
+      this.updateAuditionButtons();
+    };
+    search.addEventListener('input', render);
+    picker.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        event.preventDefault(); event.stopPropagation(); picker.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false'); this.stopAssetPreview(); toggle.focus();
+      }
+    });
+    picker.append(search, list);
+    if (clip.assetId) picker.append(button('Убрать звук', () => this.assignSound(clip.id)));
+    field.append(picker); body.append(field); render();
+  }
+
+  private assignSound(clipId: string, asset?: Asset): void {
+    this.stopAssetPreview();
+    this.mutate('Ресурс клипа', p => {
+      const clip = p.clips.find(c => c.id === clipId);
+      if (!clip || p.tracks.find(t => t.id === clip.trackId)?.locked) return;
+      if (!asset) { delete clip.assetId; return; }
+      if (!p.assets.some(a => a.id === asset.id)) p.assets.push(clone(asset));
+      clip.assetId = asset.id;
+    });
+  }
+
+  private soundAssetUrl(asset: Asset): string | undefined {
+    return this.options.assetUrl(asset.id) ?? (asset.key ? this.options.soundUrl(asset.key) : undefined);
+  }
+
+  private auditionAsset(asset: Asset): void {
+    if (this.auditionAssetId === asset.id) { this.stopAssetPreview(); return; }
+    this.stopAssetPreview();
+    const url = this.soundAssetUrl(asset);
+    if (!url) { this.inform('Файл звука не найден', true); return; }
+    this.options.onAudition();
+    const audio = new Audio(url); this.previewAudio = audio; this.auditionAssetId = asset.id;
+    audio.addEventListener('ended', () => { if (this.previewAudio === audio) this.stopAssetPreview(); }, { once: true });
+    const failed = () => { if (this.previewAudio === audio) { this.stopAssetPreview(); this.inform('Не удалось прослушать звук', true); } };
+    audio.addEventListener('error', failed, { once: true });
+    this.updateAuditionButtons();
+    void audio.play().catch(failed);
+  }
+
+  private updateAuditionButtons(): void {
+    for (const b of this.inspector.querySelectorAll<HTMLButtonElement>('[data-audition-id],[data-audition-current]')) {
+      const active = Boolean(this.auditionAssetId) && (b.dataset.auditionCurrent === 'true' || b.dataset.auditionId === this.auditionAssetId);
+      b.textContent = active ? '■' : '▶'; b.setAttribute('aria-pressed', String(active));
+      if (b.dataset.auditionCurrent === 'true') {
+        b.disabled = !active && b.dataset.hasSound !== 'true';
+        b.title = active ? 'Остановить прослушивание' : 'Прослушать выбранный звук';
+        b.setAttribute('aria-label', b.title);
+      }
+    }
+  }
+
   private previewAsset(asset: Asset): void {
     this.stopAssetPreview(); const url = this.options.assetUrl(asset.id); if (!url) { this.inform('Файл ресурса не найден', true); return; }
     const dialog = element('dialog', 'cd-preview-dialog'); dialog.append(element('h3', '', asset.label || asset.id));
@@ -744,7 +880,7 @@ export class DirectorPanel {
     dialog.append(button('Закрыть предпросмотр', () => this.stopAssetPreview())); dialog.addEventListener('close', () => this.stopAssetPreview()); document.body.append(dialog); this.previewDialog = dialog; dialog.showModal();
   }
 
-  private stopAssetPreview(): void { this.previewAudio?.pause(); this.previewAudio = undefined; const dialog = this.previewDialog; this.previewDialog = undefined; if (dialog) { for (const media of dialog.querySelectorAll<HTMLMediaElement>('audio,video')) { media.pause(); media.removeAttribute('src'); } dialog.remove(); } }
+  private stopAssetPreview(): void { const audio = this.previewAudio; this.previewAudio = undefined; this.auditionAssetId = ''; if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); } const dialog = this.previewDialog; this.previewDialog = undefined; if (dialog) { for (const media of dialog.querySelectorAll<HTMLMediaElement>('audio,video')) { media.pause(); media.removeAttribute('src'); } dialog.remove(); } this.updateAuditionButtons(); }
 
   private onKey(event: KeyboardEvent): void {
     if (!this.visible) return;

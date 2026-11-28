@@ -33,7 +33,8 @@ def save(image, show, name, kind, source=None, box=None, note=None):
 
 def svg(show,name,w,h,body):
     path=BASE/show/"graphics"/name
-    path.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>',encoding="utf8")
+    stretch=' preserveAspectRatio="none"' if show=='millionaire' or name=='question_panel.svg' else ''
+    path.write_text(f'<svg{stretch} xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{body}</svg>',encoding="utf8")
     ITEMS.append(dict(path=path.relative_to(BASE).as_posix(),kind="clean_vector_reconstruction",size=[w,h],note="Векторная реконструкция, не пиксельная вырезка из эфира."))
 
 

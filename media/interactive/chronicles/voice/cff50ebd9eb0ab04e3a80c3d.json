@@ -1,0 +1,123 @@
+{
+  "id": "TRAILER.V12.ARK_INTRO",
+  "text": "Это Продакшен-Ковчег «Сыгравший в ящик». Офис-крейсер «Плейбокс». Мы не хернёй страдаем — мы варим Плейриум. Тяжёлый цифровой наркотик в обёртке мини-игр.",
+  "text_sha256": "cff50ebd9eb0ab04e3a80c3df0c4d4a34af5a680a45d01f2f6c6d62074beca28",
+  "file": "media/interactive/chronicles/voice/cff50ebd9eb0ab04e3a80c3d.mp3",
+  "duration": 11.7493,
+  "words": [
+    {
+      "text": "Это",
+      "start": 0.0,
+      "end": 0.232
+    },
+    {
+      "text": "Продакшен-Ковчег",
+      "start": 0.279,
+      "end": 1.3
+    },
+    {
+      "text": "«Сыгравший",
+      "start": 1.324,
+      "end": 1.927
+    },
+    {
+      "text": "в",
+      "start": 1.974,
+      "end": 1.997
+    },
+    {
+      "text": "ящик».",
+      "start": 2.09,
+      "end": 2.786
+    },
+    {
+      "text": "Офис-крейсер",
+      "start": 3.111,
+      "end": 3.959
+    },
+    {
+      "text": "«Плейбокс».",
+      "start": 3.994,
+      "end": 5.016
+    },
+    {
+      "text": "Мы",
+      "start": 5.341,
+      "end": 5.468
+    },
+    {
+      "text": "не",
+      "start": 5.526,
+      "end": 5.596
+    },
+    {
+      "text": "хернёй",
+      "start": 5.642,
+      "end": 5.979
+    },
+    {
+      "text": "страдаем",
+      "start": 6.026,
+      "end": 6.548
+    },
+    {
+      "text": "—",
+      "start": 6.757,
+      "end": 6.989
+    },
+    {
+      "text": "мы",
+      "start": 7.14,
+      "end": 7.291
+    },
+    {
+      "text": "варим",
+      "start": 7.361,
+      "end": 7.639
+    },
+    {
+      "text": "Плейриум.",
+      "start": 7.709,
+      "end": 8.429
+    },
+    {
+      "text": "Тяжёлый",
+      "start": 8.638,
+      "end": 9.16
+    },
+    {
+      "text": "цифровой",
+      "start": 9.23,
+      "end": 9.648
+    },
+    {
+      "text": "наркотик",
+      "start": 9.694,
+      "end": 10.147
+    },
+    {
+      "text": "в",
+      "start": 10.205,
+      "end": 10.228
+    },
+    {
+      "text": "обёртке",
+      "start": 10.275,
+      "end": 10.693
+    },
+    {
+      "text": "мини-игр.",
+      "start": 10.728,
+      "end": 11.749
+    }
+  ],
+  "audio_sha256": "b58843a3584a3462c45e7de3ea65c2592dba35f064e6658d3ebab8ee9bd397db",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

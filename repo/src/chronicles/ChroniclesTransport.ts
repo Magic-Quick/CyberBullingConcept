@@ -5,13 +5,16 @@ import { SFX } from '../SoundEffects';
 import { after, cancelTween, ease, tween, updateTweens } from '../tween';
 import './chroniclesTransport.css';
 import { packStickers } from './presentation';
+import { NEUTRAL_COLOR, type ViewerChapter } from './viewerTimeline';
 
-export interface TransportChapter { sceneId?:string;sceneTime?:number;id: string; title: string; start: number; duration: number; sticker?: 'logo' | 'speech' | 'punishment' | 'reward' | 'song'; }
+const PLASTIC_PROGRESS_COLOR = 0xb4a886;
+
+export type TransportChapter = ViewerChapter;
 export interface TransportMarker { id: string; label: string; time: number; state?: string; }
 export interface TransportState {
   playing: boolean; time: number; total: number; cc: boolean; muted: boolean;
   voiceVolume: number; musicVolume: number; sfxVolume: number;
-  currentSceneId?: string; statusLabel?: string;
+  currentSceneId?: string; currentStopId?: string; statusLabel?: string;
   chapters?: TransportChapter[]; stickers?:TransportChapter[]; markers?: TransportMarker[];
 }
 export interface TransportOptions {
@@ -19,7 +22,7 @@ export interface TransportOptions {
   onSeek: (ratio: number) => void; onCc: () => void; onFullscreen: () => void;
   onMute: () => void; onVolume: (kind: 'voice' | 'music' | 'sfx', value: number) => void;
   onDirector: () => void; onChapter: (id: string, sceneTime?:number) => void;
-  onMarker: (id: string, kind: 'host' | 'game') => void;
+  versionLabel?: string;
 }
 interface Keycap { container: Container; sprite: Sprite; setLatched: (value: boolean) => void; pressAndRelease: () => void; }
 interface ActButton { container: Container; setLatched: (value: boolean) => void; setLampActive: (value: boolean) => void; }
@@ -47,14 +50,14 @@ export class ChroniclesTransport {
   private staticHotspots = new Map<string, Hotspot>();
   private chapterButtons: { chapter: TransportChapter; button: ActButton; hotspot: Hotspot }[] = [];
   private stickers: { chapter: TransportChapter; sprite: Sprite; container: Container; hotspot: Hotspot; ratio?: number }[] = [];
-  private markerButtons: { marker: TransportMarker; kind: 'host' | 'game'; container: Container; graphic: Graphics; hotspot: Hotspot }[] = [];
-  private chapterSignature = ''; private markerSignature = '';
+  private chapterSignature = '';
   private state: TransportState = { playing: false, time: 0, total: 0, cc: true, muted: false, voiceVolume: 1, musicVolume: .5, sfxVolume: .5 };
   private width = 0; private scale = 1; private barHeight = 0; private midWidth = 0; private leftWidth = 0;
   private trackStart = 0; private trackWidth = 0; private innerStart = 0; private innerWidth = 0;
   private lcdOverrideUntil = 0; private dead = false; private dragging = false;
   private activeDrags = new Set<() => void>();
   private revealState={p:1};private revealed=true;
+  private readonly shadeHeight=64;
   private animated = new Set<object>();
   private resizeHandler = () => this.resize(window.innerWidth, window.innerHeight);
 
@@ -65,6 +68,25 @@ export class ChroniclesTransport {
       const url = getImageUrl(key); if (!url) throw new Error(`Не найдена исходная текстура консоли: ${key}`);
       textures.set(key, await Assets.load<Texture>(url));
     }));
+    // Neutralise the original coloured lenses before tinting; multiplying a red
+    // bitmap by white/green cannot produce a white/green lamp.
+    for (const key of ['gui_act_lamp_on','gui_act_lamp_off']) {
+      const lamp = new Image(); lamp.src = getImageUrl(key)!; await lamp.decode();
+      const canvas = document.createElement('canvas'); canvas.width = lamp.naturalWidth; canvas.height = lamp.naturalHeight;
+      const context = canvas.getContext('2d')!; context.drawImage(lamp, 0, 0);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < pixels.data.length; i += 4) pixels.data[i] = pixels.data[i+1] = pixels.data[i+2] = Math.max(pixels.data[i],pixels.data[i+1],pixels.data[i+2]);
+      context.putImageData(pixels, 0, 0); textures.set(key + '_neutral', Texture.from(canvas));
+    }
+    if (options.versionLabel) {
+      const chassis = new Image(); chassis.src = getImageUrl('gui_chassis_left')!; await chassis.decode();
+      const canvas = document.createElement('canvas'); canvas.width = chassis.naturalWidth; canvas.height = chassis.naturalHeight;
+      const ctx = canvas.getContext('2d')!; ctx.drawImage(chassis, 0, 0);
+      ctx.drawImage(chassis, 148, 15, 48, 15, 111, 15, 48, 15);
+      ctx.save(); ctx.scale(1.18, 1); ctx.font = "900 13px 'Arial Black', 'Share Tech Mono', sans-serif";
+      ctx.fillStyle = '#4a402f'; ctx.textBaseline = 'alphabetic'; ctx.fillText(options.versionLabel, 112 / 1.18, 27.5);
+      ctx.restore(); textures.set('gui_chassis_left', Texture.from(canvas));
+    }
     try { await document.fonts.load("14px 'DSEG7 Classic'"); await document.fonts.load("14px 'Share Tech Mono'"); } catch { /* Fonts retain the exact original fallback stack. */ }
     const app = new Application();
     await app.init({ width: window.innerWidth, height: 120, backgroundAlpha: 0, antialias: true, autoDensity: true, resolution: Math.min(window.devicePixelRatio || 1, 2) });
@@ -72,7 +94,7 @@ export class ChroniclesTransport {
   }
 
   private constructor(private readonly app: Application, private readonly textures: Map<string, Texture>, private readonly options: TransportOptions) {
-    this.element.className = 'chronicles-transport'; this.element.setAttribute('aria-label', 'Панель воспроизведения WS-96');
+    this.element.className = 'chronicles-transport'; this.element.setAttribute('aria-label', 'Панель воспроизведения WS-96');this.element.style.setProperty('--ct-shade-height',this.shadeHeight+'px');
     this.access.className = 'ct-access'; this.tooltip.className = 'ct-tooltip'; this.tooltip.hidden = true;
     this.element.append(app.canvas, this.access, this.tooltip); document.body.append(this.element);
     this.app.stage.addChild(this.console); this.console.addChild(this.left, this.middle, this.right);
@@ -114,12 +136,12 @@ export class ChroniclesTransport {
       }));
     }
     this.resize(window.innerWidth, window.innerHeight);
-    this.app.ticker.add(ticker => { updateTweens(Math.min(.1, ticker.deltaMS / 1000));this.element.style.transform=`translateY(${(this.barHeight+24)*(1-this.revealState.p)}px)`; this.drawProgress(); this.updateLcd(); });
+    this.app.ticker.add(ticker => { updateTweens(Math.min(.1, ticker.deltaMS / 1000));this.element.style.transform=`translateY(${(this.barHeight+this.shadeHeight)*(1-this.revealState.p)}px)`; this.drawProgress(); this.updateLcd(); });
     window.addEventListener('resize', this.resizeHandler);
   }
 
   get height(): number { return this.barHeight; }
-  get bottomOffset():number{return Math.max(0,(this.barHeight+24)*this.revealState.p-24);}
+  get bottomOffset():number{return Math.max(0,(this.barHeight+this.shadeHeight)*this.revealState.p-this.shadeHeight);}
   setRevealed(show:boolean):void{if(this.revealed===show)return;this.revealed=show;cancelTween(this.revealState);tween(this.revealState,{p:show?1:0},show?.45:.55,show?ease.outBack:ease.inBack);}
   private texture(key: string): Texture { return this.textures.get(key) || Texture.WHITE; }
   private click(): void { ClickTracker.exclude(); SFX.playClick(); }
@@ -137,20 +159,17 @@ export class ChroniclesTransport {
     const setRange = (name: string, value: number) => { const input = this.staticHotspots.get(name)?.element as HTMLInputElement | undefined; if (input) input.value = String(Math.round(clamp(value) * 10000)); };
     setRange('Голос', this.state.voiceVolume); setRange('Музыка', this.state.musicVolume); setRange('SFX', this.state.sfxVolume); setRange('Перейти к записанному фрагменту', this.state.total ? this.state.time / this.state.total : 0);
     const chapters = this.state.chapters || [], markers = this.state.markers || [];
-    const chapterSignature = [...chapters,...this.state.stickers??[]].map(c => `${c.id}:${c.title}:${c.start}:${c.duration}:${c.sticker || ''}`).join('|');
-    const markerSignature = markers.map(m => `${m.id}:${m.label}:${m.time}`).join('|');
+    const chapterSignature = [...chapters,...this.state.stickers??[]].map(c => `${c.id}:${c.title}:${c.start}:${c.duration}:${c.sticker || ''}:${c.color}:${c.interactiveDuration}:${c.stopId}:${c.sceneId}:${c.sceneTime}:${c.sceneIds?.join(',')}`).join('|');
     if (chapterSignature !== this.chapterSignature) { this.chapterSignature = chapterSignature; this.rebuildChapters(chapters,this.state.stickers); }
-    if (markerSignature !== this.markerSignature) { this.markerSignature = markerSignature; this.rebuildMarkers(markers); }
     if (previousTotal !== this.state.total) this.layoutChapterControls();
-    for (const item of this.chapterButtons) { const active = item.chapter.id === this.state.currentSceneId; item.button.setLatched(active); item.button.setLampActive(active); }
-    for (const item of this.stickers) item.sprite.alpha = (item.chapter.sceneId??item.chapter.id)===this.state.currentSceneId&&this.state.time>=item.chapter.start&&this.state.time<item.chapter.start+item.chapter.duration ? 1 : .88;
-    for (const item of this.markerButtons) {
-      const marker = markers.find(m => m.id === item.marker.id) || item.marker;
-      const s = item.kind === 'host' && /В игре|game/i.test(marker.state || '') ? 'Пройдено' : marker.state || '', active = item.kind === 'host' ? /Ожидан|Передач|host|waiting/i.test(s) : /Интерактив|В игре|game/i.test(s);
-      item.graphic.alpha = /Пропущ|skip/i.test(s) ? .35 : active || /Пройден|done|complete/i.test(s) ? 1 : .64;
-      item.hotspot.element.setAttribute('aria-label', `${item.kind === 'host' ? '□ Слово Толе ' : '◇ Интерактив '}${marker.label}. ${s || 'Впереди'}`);
+    for (const item of this.chapterButtons) {
+      const active = item.chapter.id === this.state.currentSceneId || Boolean(item.chapter.sceneIds?.includes(this.state.currentSceneId ?? '')) || Boolean(item.chapter.stopId && item.chapter.stopId === this.state.currentStopId);
+      item.button.setLatched(active); item.button.setLampActive(active);
+      const marker = markers.find(m => m.id === item.chapter.stopId);
       item.hotspot.element.setAttribute('aria-pressed', String(active));
+      item.hotspot.element.setAttribute('aria-label', item.chapter.title + (marker ? ` · интерактив и глава. ${marker.state || 'Впереди'}` : ''));
     }
+    for (const item of this.stickers) item.sprite.alpha = (item.chapter.sceneId??item.chapter.id)===this.state.currentSceneId&&this.state.time>=item.chapter.start&&this.state.time<item.chapter.start+item.chapter.duration ? 1 : .88;
     this.updateLcd(); this.drawProgress();
   }
 
@@ -207,7 +226,7 @@ export class ChroniclesTransport {
     const hole = new Sprite(this.texture('gui_act_btn_hole')); hole.anchor.set(.5);
     const shadow = new Sprite(this.texture('gui_act_btn_shadow')); shadow.anchor.set(.5); shadow.position.set(-3.5, 4.5); shadow.alpha = .65;
     const cap = new Sprite(this.texture('gui_act_btn')); cap.anchor.set(.5);
-    const lamp = new Sprite(this.texture('gui_act_lamp_off')); lamp.anchor.set(.5); lamp.position.set(0, -20.5);
+    const lamp = new Sprite(this.texture('gui_act_lamp_off_neutral')); lamp.anchor.set(.5); lamp.position.set(0, -20.5); lamp.tint = chapter.color ?? NEUTRAL_COLOR;
     container.addChild(hole, shadow, cap, lamp); this.animated.add(cap.scale); this.animated.add(shadow.scale); this.animated.add(shadow.position);
     let latched = false, pressed = false;
     const apply = (animate: boolean) => { const scale = pressed ? .72 : latched ? .86 : 1; cap.tint = pressed ? 0x8a8a8a : latched ? 0xc4c4c4 : 0xffffff; for (const target of [cap.scale, shadow.scale, shadow.position]) cancelTween(target); if (animate) { tween(cap.scale, { x: scale, y: scale }, .15, ease.outBack); tween(shadow.scale, { x: scale, y: scale }, .15, ease.outBack); tween(shadow.position, { x: -3.5 * scale, y: 4.5 * scale }, .15, ease.outBack); } else { cap.scale.set(scale); shadow.scale.set(scale); shadow.position.set(-3.5 * scale, 4.5 * scale); } };
@@ -216,7 +235,7 @@ export class ChroniclesTransport {
     const cancel = () => { if (pressed) { pressed = false; apply(true); } this.tooltip.hidden = true; };
     container.on('pointerupoutside', cancel); container.on('pointerout', cancel);
     container.on('pointerover', (e: FederatedPointerEvent) => this.showTooltip(chapter.title, e.global.x, e.global.y));
-    return { container, setLatched: value => { if (latched !== value) { latched = value; if (!pressed) apply(true); } }, setLampActive: value => { lamp.texture = this.texture(value ? 'gui_act_lamp_on' : 'gui_act_lamp_off'); lamp.alpha = value ? .9 + Math.sin(Date.now() * .006) * .1 : .75; } };
+    return { container, setLatched: value => { if (latched !== value) { latched = value; if (!pressed) apply(true); } }, setLampActive: value => { lamp.texture = this.texture(value ? 'gui_act_lamp_on_neutral' : 'gui_act_lamp_off_neutral'); lamp.alpha = value ? .9 + Math.sin(Date.now() * .006) * .1 : .75; } };
   }
 
   private knobSlider(textureKey: string, start: number, end: number, y: number, initial: number, onChange: (value: number) => void, label: string): Slider {
@@ -244,26 +263,10 @@ export class ChroniclesTransport {
     add(chapters.find(c => /PUNISH|VERDICT/i.test(c.id)), 'gui_sticker_punishment');
     add(chapters.find(c => /REWARD|VERDICT/i.test(c.id)), 'gui_sticker_reward');
     add(chapters.find(c => /SONG/i.test(c.id)), 'gui_sticker_song');
-    if (!stickerDefs.some(def => def.key === 'gui_sticker_song')) stickerDefs.push({ chapter: { id: 'SONG', title: 'Дополнительный трек', start: 0, duration: 0 }, key: 'gui_sticker_song', ratio: .92 });
     for (const def of stickerDefs) {
       const container = new Container(), sprite = new Sprite(this.texture(def.key)); sprite.anchor.set(.5); sprite.alpha = .9; container.addChild(sprite); this.middle.addChild(container);
       const hotspot = this.hotspot(def.chapter.title, () => { this.click(); this.options.onChapter(def.chapter.sceneId??def.chapter.id,def.chapter.sceneTime); });
       this.stickers.push({ chapter: def.chapter, sprite, container, hotspot, ratio: def.ratio });
-    }
-    this.layoutChapterControls();
-  }
-
-  private rebuildMarkers(markers: TransportMarker[]): void {
-    for (const item of this.markerButtons) { item.container.destroy({ children: true }); item.hotspot.element.remove(); }
-    this.markerButtons = [];
-    for (const marker of markers) for (const kind of ['host', 'game'] as const) {
-      const container = new Container(), graphic = new Graphics(); container.addChild(graphic); this.middle.addChild(container);
-      const color = kind === 'host' ? 0xd9a34f : 0xa691d2;
-      if (kind === 'host') graphic.rect(-4, -4, 8, 8); else graphic.poly([0,-5,5,0,0,5,-5,0]);
-      graphic.fill({ color, alpha: .45 }).stroke({ color, width: 1 });
-      const title = `${kind === 'host' ? '□ Слово Толе ' : '◇ Интерактив '}${marker.label}`;
-      const hotspot = this.hotspot(title, () => { this.click(); this.options.onMarker(marker.id, kind); });
-      this.markerButtons.push({ marker, kind, container, graphic, hotspot });
     }
     this.layoutChapterControls();
   }
@@ -282,20 +285,26 @@ export class ChroniclesTransport {
       const x=stickerXs[index];item.container.position.set(x,33*g);item.container.scale.set(stickerScale);
       item.hotspot.setRect(this.leftWidth+x-item.sprite.width*stickerScale/2,33*g-item.sprite.height*stickerScale/2,item.sprite.width*stickerScale,item.sprite.height*stickerScale);
     }
-    for (const item of this.markerButtons) {
-      const current = this.state.markers?.find(m => m.id === item.marker.id) || item.marker;
-      const x = this.innerStart + ratio(current.time) * this.innerWidth + (item.kind === 'host' ? -7 : 7) * g;
-      item.container.position.set(x, 108 * g); item.container.scale.set(g);
-      item.hotspot.setRect(this.leftWidth + x - 6 * g, 100 * g, 12 * g, 16 * g);
-    }
   }
 
   private drawProgress(): void {
     if (this.dead || !this.trackWidth) return;
     const ratio = this.state.total ? clamp(this.state.time / this.state.total) : 0;
     const x = 28 + ratio * Math.max(10, this.trackWidth - 56); this.knob.position.set(x, 18); this.progress.clear();
-    if (ratio > .001) this.progress.roundRect(14, 16.5, Math.max(0, x - 14), 3, 1.5).fill({ color: 0xff0033, alpha: .95 });
-    for (const chapter of (this.state.chapters || []).slice(1)) { const tickX = 28 + clamp(chapter.start / Math.max(1, this.state.total)) * Math.max(10, this.trackWidth - 56); this.progress.rect(tickX - 1.25, 14.5, 2.5, 7).fill({ color: 0x07080b, alpha: .8 }); this.progress.rect(tickX - .75, 14.5, 1.5, 7).fill({ color: 0xf0e9db, alpha: .95 }); }
+    const span = Math.max(10, this.trackWidth - 56), total = Math.max(1, this.state.total);
+    for (const chapter of this.state.chapters || []) {
+      const left = 28 + clamp(chapter.start / total) * span, right = 28 + clamp((chapter.start + chapter.duration) / total) * span;
+      const chapterColor = chapter.color ?? NEUTRAL_COLOR;
+      const color = chapterColor === NEUTRAL_COLOR ? PLASTIC_PROGRESS_COLOR : chapterColor, filled = Math.min(x, right);
+      if (right > left) this.progress.rect(left, 16.5, right - left, 3).fill({ color, alpha: .22 });
+      if (filled > left) this.progress.rect(left, 16.5, filled - left, 3).fill({ color, alpha: .95 });
+      const introEnd = Math.min(right, left + (chapter.interactiveDuration ?? 0) / total * span);
+      // A scanline band is part of the chapter rail, not a separate stop button.
+      for (let stripe = left + 2; stripe < introEnd; stripe += 5) {
+        this.progress.rect(stripe, 12.5, Math.min(1.5, introEnd - stripe), 11).fill({ color, alpha: stripe <= x ? .9 : .38 });
+      }
+    }
+    for (const chapter of (this.state.chapters || []).slice(1)) { const tickX = 28 + clamp(chapter.start / Math.max(1, this.state.total)) * Math.max(10, this.trackWidth - 56); this.progress.rect(tickX - 1.25, 14.5, 2.5, 7).fill({ color: 0x07080b, alpha: .8 }); this.progress.rect(tickX - .75, 14.5, 1.5, 7).fill({ color: PLASTIC_PROGRESS_COLOR, alpha: .95 }); }
   }
 
   private hotspot(title: string, action: () => void): Hotspot {
@@ -324,7 +333,7 @@ export class ChroniclesTransport {
     const clientX = rect.left + screenX / this.width * rect.width;
     this.windowDrag(clientX, (_x, e) => { const p = this.screenPoint(e); const ratio = clamp((p.x - this.trackStart) / Math.max(1, this.innerWidth)); this.options.onSeek(ratio); this.showSeekTooltip(p.x, p.y); }, () => { this.dragging = false; if (wasPlaying && !this.dead) this.options.onPlay(); });
   }
-  private showSeekTooltip(x: number, y: number): void { const at = clamp((x - this.trackStart) / Math.max(1, this.innerWidth)) * this.state.total; const chapter = [...(this.state.chapters || [])].reverse().find(c => c.start <= at); this.showTooltip(`${clock(at)}${chapter ? ' · ' + chapter.title : ''}`, x, y, true); }
+  private showSeekTooltip(x: number, y: number): void { const at = clamp((x - this.trackStart) / Math.max(1, this.innerWidth)) * this.state.total; const chapter = [...(this.state.chapters || [])].reverse().find(c => c.start <= at); this.showTooltip(`${clock(at)}${chapter ? ' · ' + chapter.title + (at < chapter.start + (chapter.interactiveDuration ?? 0) ? ' · Интерактив' : '') : ''}`, x, y, true); }
   private showTooltip(text: string, x: number, y: number, seek = false): void { this.tooltip.textContent = text; this.tooltip.classList.toggle('ct-seek-tooltip', seek); this.tooltip.hidden = false; this.tooltip.style.left = `${Math.max(100, Math.min(this.width - 100, x))}px`; this.tooltip.style.top = `${y - 11}px`; }
 
   destroy(): void { if (this.dead) return; this.dead = true; for (const finish of [...this.activeDrags]) finish(); window.removeEventListener('resize', this.resizeHandler); this.animated.forEach(cancelTween); cancelTween(this.revealState); this.element.remove(); this.app.destroy(true, { children: true, texture: false, textureSource: false }); }

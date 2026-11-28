@@ -8,7 +8,7 @@
       "path": "media/visual/generated/Gui/interactive-context/i01-context.webp",
       "width": 960,
       "height": 178,
-      "sha256": "92acea4678779f3862e28bf7e97d721e7b51d537614a8dca0342d9f4f9729e0a",
+      "sha256": "38ea2d4ef97950e6a41ae24e86531c06e103e7d335308a5779c68ca026992a38",
       "kind": "slack",
       "source": {
         "path": "repo/src/assets/slack/02_demoblil.webp",
@@ -22,13 +22,13 @@
       ],
       "masks": [
         [
-          175,
+          180,
           117,
-          319,
+          320,
           157
         ]
       ],
-      "maskMode": "baked_blur_and_opaque",
+      "maskMode": "answer_only_opaque",
       "note": "Подлинная просьба Горина; слово-разгадка целиком закрыто, автор и допустимый контекст сохранены."
     },
     "I-04": {
@@ -36,7 +36,7 @@
       "path": "media/visual/generated/Gui/interactive-context/i04-context.webp",
       "width": 1600,
       "height": 172,
-      "sha256": "f8d7719da2f0a6514ef90085876c8c9abc7dfebb41ce0b559aac5bd3e247f843",
+      "sha256": "1a87925692b9d40d48753a7cd40a3dc33696a1f6b6e53452b34af44def567d8e",
       "kind": "slack",
       "source": {
         "path": "media/slack_screenshots/backup/13_chest_egg_sound.png",
@@ -50,13 +50,25 @@
       ],
       "masks": [
         [
-          924,
+          922,
           116,
-          1010,
+          1212,
           160
         ]
       ],
-      "maskMode": "baked_blur_and_opaque",
+      "maskMode": "longest_option_opaque",
+      "maskSizing": {
+        "policy": "longest_option",
+        "fontSize": 30,
+        "padding": 12,
+        "optionWidths": [
+          110,
+          99,
+          73,
+          266
+        ],
+        "minimumWidth": 290
+      },
       "note": "Только реальное сообщение Эдика с требуемой просьбой; предыдущие сообщения с разгадкой исключены."
     },
     "I-03": {
@@ -83,30 +95,31 @@
     "I-02": {
       "pending": false,
       "path": "media/visual/generated/Gui/interactive-context/i02-context.webp",
-      "width": 910,
-      "height": 700,
-      "sha256": "4efd73c68e338d062c3104753598243a1ba8c8ce25230709ad500c514dced02e",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "8eefb774ab0db9357bee510a821d667d05b8a15c9729440d9c72527de9cf55cb",
       "kind": "portrait",
       "source": {
         "path": "web_assets/images/team/retro_warhammer_eduard_levin_gpt_v3.png",
         "sha256": "ef9e4234cb8a7f9db2953271670fbfe7e83a40486e28e2c8a912f2b8c4f97800"
       },
       "crop": [
-        200,
         0,
-        1110,
-        700
+        0,
+        1536,
+        1024
       ],
       "masks": [],
       "fallback": true,
-      "note": "Предусмотренный сценарием нейтральный портрет Эдика: без домов, тента и вивисекции. Подготовленный подлинный игровой скриншот C9 пока отсутствует; переписка не выдумывается."
+      "displayDuringGame": false,
+      "note": "По поручению пользователя от 19.11.2026 в Househunt остаётся только ИИ Лорд. Портрет Эдика не показывать в игре; исходник сохранён."
     },
     "I-05": {
       "pending": false,
       "path": "media/visual/generated/Gui/interactive-context/i05-context.webp",
       "width": 1600,
       "height": 610,
-      "sha256": "9456a1ce1dae8d03f16be4c5cdd5215fb94a9f6655c6c0bc4fa613609c22d068",
+      "sha256": "fae5ae72fbbed7955cdb4e80e30b7248b4db21c2011143272195655f2299df45",
       "kind": "transcript",
       "source": {
         "path": "docs/research_facts/facts_2026-09-25_meetings.md",
@@ -117,19 +130,19 @@
       "sourceLabel": "Из производственного синка",
       "masks": [
         [
-          175,
+          177,
           197,
-          290,
+          289,
           246
         ],
         [
-          869,
+          871,
           197,
-          999,
+          998,
           246
         ]
       ],
-      "maskMode": "baked_blur_and_opaque",
+      "maskMode": "answer_only_opaque",
       "maskedOccurrences": 2,
       "note": "Подлинная речь Макса; все формы ответа скрыты. Даты и Slack-интерфейс не добавлялись."
     }

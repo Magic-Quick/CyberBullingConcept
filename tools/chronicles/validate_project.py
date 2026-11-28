@@ -10,12 +10,36 @@ import sys
 ROOT=Path(__file__).resolve().parents[2]
 PROJECT=ROOT/'repo/src/chronicles/default-project.md'
 
+# Match the rejected management-card format, not story orders or the approved
+# handoff about last week's homework. Editorial clip labels are private.
+MANAGEMENT_CARD=re.compile(r'^\s*\[ДИРЕКТИВА\s+\d+\b|управленческ\w*\s+домашк|пруф\s+проверки\s*:|^\s*[•*-]?\s*(?:Кому|Что сделать)\s*:',re.I|re.M)
+
+def audience_text_errors(project, speech):
+    errors=[]
+    def check(owner, text):
+        if isinstance(text,str) and MANAGEMENT_CARD.search(text):
+            errors.append('Management homework in audience text: '+owner)
+    for uid, text in speech.items():check(uid,text)
+    for u in project['utterances']:check(u['id'],u.get('subtitleText'))
+    for clip in project['clips']:
+        if clip.get('enabled') is False or clip['kind'] not in ('screen','nameplate','subtitle'):continue
+        if clip['kind']=='screen' and str(clip.get('text','')).strip().casefold() in {'supercell','royal ark','роял арк'}:
+            errors.append('Client name belongs in subtitleText, not a separate banner: '+clip['id'])
+        for field in ('text','title'):check(clip['id']+'.'+field,clip.get(field))
+    for scene in project['scenes']:check(scene['id']+'.title',scene.get('title'))
+    for cue in project.get('navigation',[]):check(cue['id']+'.title',cue.get('title'))
+    for stop in project['stops']:
+        check(stop['id']+'.label',stop.get('label'))
+        game=stop['game'];check(game['id']+'.question',game.get('question'))
+        for option in game.get('options',[]):check(game['id']+'.'+option['id'],option.get('text'))
+    return errors
+
 def validate(path=PROJECT):
     markdown=path.read_text(encoding='utf-8-sig').replace('\r\n','\n')
     configs=re.findall(r'^```chronicles-config\s*\n([\s\S]*?)^```\s*$',markdown,re.M)
     if len(configs)!=1:raise ValueError('Expected exactly one chronicles-config section')
     p=json.loads(configs[0]);speech_blocks=re.findall(r'^\[ГОЛОС ЛОРДА ([^\]]+)\]\s*\n([\s\S]*?)^\[КОНЕЦ РЕПЛИКИ\]',markdown,re.M);speech=dict(speech_blocks)
-    errors=[];pending=[]
+    errors=audience_text_errors(p,speech);pending=[]
     if len(speech_blocks)!=len(speech):errors.append('Duplicate authored voice IDs')
     if p.get('schemaVersion')!=1:errors.append('Unsupported schema version')
     for field in ['tracks','assets','utterances','scenes','clips','stops']:
@@ -68,9 +92,9 @@ def validate(path=PROJECT):
         if c.get('assetId') and c['assetId'] not in assets:errors.append('Missing clip asset: '+c['id'])
         command=c.get('audioCommand')
         if command and (command.get('action') not in ('silence','duck') or not isinstance(command.get('channel'),str) or not command['channel'].strip() or not isinstance(command.get('gain',0),(int,float)) or not math.isfinite(command.get('gain',0)) or not 0<=command.get('gain',0)<=1):errors.append('Invalid audio command: '+c['id'])
-        for field in ['duration','sourceIn','sourceOut','gain','fadeIn','fadeOut','cleanExposure','duckBaseTo']:
+        for field in ['duration','sourceIn','sourceOut','gain','fadeIn','fadeOut','cleanExposure','duckBaseTo','voiceDuck','speechResumeAfter']:
             value=c.get(field)
-            if value is not None and (not isinstance(value,(int,float)) or not math.isfinite(value) or value<0 or field=='duckBaseTo' and value>1):errors.append('Invalid '+field+': '+c['id'])
+            if value is not None and (not isinstance(value,(int,float)) or not math.isfinite(value) or value<0 or field in ('duckBaseTo','voiceDuck') and value>1):errors.append('Invalid '+field+': '+c['id'])
         if c.get('sourceOut',c.get('sourceIn',0))<c.get('sourceIn',0):errors.append('Reversed source trim: '+c['id'])
         start=resolve_ref(c['start']);end=resolve_ref(c['end']) if c.get('end') else None
         if start is not None and (not math.isfinite(start) or start<0 or end is not None and end<start-.000001):errors.append('Invalid clip interval: '+c['id'])
@@ -88,15 +112,27 @@ def validate(path=PROJECT):
         if n['kind']=='stop' and not any(s['id']==n['stopId'] for s in p['stops']):errors.append('Missing route stop')
     for s in p['stops']:
         g=s['game']
+        for option in g.get('options', []):
+            ref = option.get('revealAt')
+            if ref:
+                at = resolve_ref(ref)
+                if at is None or not math.isfinite(at) or at < 0 or ref.get('utteranceId') and ref['utteranceId'] not in g['introIds']:
+                    errors.append('Invalid option reveal: ' + g['id'] + '.' + option['id'])
+        if g.get('show') and g['show'] not in ['millionaire','pole_chudes','chgk']:errors.append('Invalid game show: '+g['id'])
+        for aid in g.get('graphics',{}).values():
+            if aid not in assets or assets[aid]['kind']!='image':errors.append('Missing game graphic: '+g['id'])
         if g['id']=='I-02' and (not g.get('revealAll') or g.get('maxWrong')):errors.append('Invalid Househunt rules')
         if g['id']=='I-03' and g.get('maxWrong')!=1:errors.append('Invalid CHGK rules')
     info={'schemaVersion':1,'projectId':p['id'],'projectSHA256':hashlib.sha256(markdown.encode('utf-8')).hexdigest(),'compilerVersion':'chronicles-1','status':'draft' if errors or pending else 'production_ready','utteranceCount':len(us),'clipCount':len(p['clips']),'stopCount':len(p['stops']),'errors':errors,'pendingCount':len(pending)}
     return info,pending
 
 def main():
-    sys.stdout.reconfigure(encoding='utf-8');parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--draft',action='store_true');args=parser.parse_args()
-    info,pending=validate();print(json.dumps(info,ensure_ascii=False,indent=2))
-    (ROOT/'repo/src/chronicles/build-manifest.json').write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    sys.stdout.reconfigure(encoding='utf-8');parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--draft',action='store_true')
+    parser.add_argument('--project',type=Path,default=PROJECT)
+    parser.add_argument('--manifest',type=Path,default=ROOT/'repo/src/chronicles/build-manifest.json')
+    args=parser.parse_args()
+    info,pending=validate(args.project);print(json.dumps(info,ensure_ascii=False,indent=2))
+    args.manifest.write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     if info['errors']:raise SystemExit('Build rejected: invalid project')
     if pending and not args.draft:raise SystemExit(f'Production build rejected: {len(pending)} missing/stale voice or timing dependencies. Use build:candidate for an explicit draft preview.')
 

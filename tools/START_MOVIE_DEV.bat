@@ -1,14 +1,13 @@
 @echo off
+setlocal
 chcp 65001 >nul
 echo ========================================================
-echo   ЗАПУСК DEV-СЕРВЕРА ИНТЕРАКТИВНОГО ФИЛЬМА
-echo   Порт: 5174 ^| PixiJS 8 ^| Vite
-echo   Текущая версия из repo\src
+echo   CYBERBULLYING MOVIE - VITE DEV
+echo   Port: 5174 - current source from repo\src
 echo ========================================================
-cd /d "%~dp0..\repo"
+pushd "%~dp0..\repo"
+if errorlevel 1 exit /b 1
 call npm.cmd run dev -- --open
-if errorlevel 1 (
-  echo.
-  echo [!] Сервер не запущен. Если порт 5174 занят, закройте предыдущую DEV-консоль и повторите запуск.
-)
-pause
+set "CYBERBULLYING_DEV_EXIT=%ERRORLEVEL%"
+popd
+exit /b %CYBERBULLYING_DEV_EXIT%

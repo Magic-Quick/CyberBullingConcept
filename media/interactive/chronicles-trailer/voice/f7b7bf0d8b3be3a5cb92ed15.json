@@ -1,0 +1,87 @@
+{
+  "text": "В космосе никто не услышит твой крик — это хуйня. Услышат. И попросят заткнуться.",
+  "text_sha256": "f7b7bf0d8b3be3a5cb92ed154178e91783d81079ef55d3d451775c56321bb72b",
+  "file": "media/interactive/chronicles-trailer/voice/f7b7bf0d8b3be3a5cb92ed15.mp3",
+  "duration": 6.4551,
+  "words": [
+    {
+      "text": "В",
+      "start": 0.0,
+      "end": 0.093
+    },
+    {
+      "text": "космосе",
+      "start": 0.209,
+      "end": 0.731
+    },
+    {
+      "text": "никто",
+      "start": 0.789,
+      "end": 1.045
+    },
+    {
+      "text": "не",
+      "start": 1.126,
+      "end": 1.207
+    },
+    {
+      "text": "услышит",
+      "start": 1.265,
+      "end": 1.753
+    },
+    {
+      "text": "твой",
+      "start": 1.776,
+      "end": 1.997
+    },
+    {
+      "text": "крик",
+      "start": 2.055,
+      "end": 2.322
+    },
+    {
+      "text": "—",
+      "start": 2.438,
+      "end": 2.508
+    },
+    {
+      "text": "это",
+      "start": 2.659,
+      "end": 2.821
+    },
+    {
+      "text": "хуйня.",
+      "start": 2.868,
+      "end": 3.506
+    },
+    {
+      "text": "Услышат.",
+      "start": 3.622,
+      "end": 4.505
+    },
+    {
+      "text": "И",
+      "start": 4.714,
+      "end": 4.772
+    },
+    {
+      "text": "попросят",
+      "start": 4.888,
+      "end": 5.375
+    },
+    {
+      "text": "заткнуться.",
+      "start": 5.433,
+      "end": 6.455
+    }
+  ],
+  "audio_sha256": "c748c36951e3ca70e52ec7505ed51ccc4d0440391ac7cc822075092cbbec0b0b",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "text": "Толя, тебе слово. Покажи проблемные билды и что мешает их сдать. Начни с тех, которые ещё можно обсуждать без мата.",
+  "text_sha256": "52e9183c65ab0c83c14599634d9b4ebf62fda7c5e479492977eb58b31de8e321",
+  "file": "media/interactive/chronicles/voice/52e9183c65ab0c83c1459963.mp3",
+  "duration": 9.3809,
+  "words": [
+    {
+      "text": "Толя,",
+      "start": 0.0,
+      "end": 0.522
+    },
+    {
+      "text": "тебе",
+      "start": 0.604,
+      "end": 0.906
+    },
+    {
+      "text": "слово.",
+      "start": 0.952,
+      "end": 1.556
+    },
+    {
+      "text": "Покажи",
+      "start": 1.834,
+      "end": 2.287
+    },
+    {
+      "text": "проблемные",
+      "start": 2.334,
+      "end": 2.868
+    },
+    {
+      "text": "билды",
+      "start": 2.914,
+      "end": 3.297
+    },
+    {
+      "text": "и",
+      "start": 3.379,
+      "end": 3.46
+    },
+    {
+      "text": "что",
+      "start": 3.529,
+      "end": 3.692
+    },
+    {
+      "text": "мешает",
+      "start": 3.762,
+      "end": 4.203
+    },
+    {
+      "text": "их",
+      "start": 4.296,
+      "end": 4.412
+    },
+    {
+      "text": "сдать.",
+      "start": 4.458,
+      "end": 4.957
+    },
+    {
+      "text": "Начни",
+      "start": 5.166,
+      "end": 5.631
+    },
+    {
+      "text": "с",
+      "start": 5.677,
+      "end": 5.7
+    },
+    {
+      "text": "тех,",
+      "start": 5.77,
+      "end": 6.084
+    },
+    {
+      "text": "которые",
+      "start": 6.107,
+      "end": 6.513
+    },
+    {
+      "text": "ещё",
+      "start": 6.594,
+      "end": 6.931
+    },
+    {
+      "text": "можно",
+      "start": 7.047,
+      "end": 7.384
+    },
+    {
+      "text": "обсуждать",
+      "start": 7.442,
+      "end": 8.127
+    },
+    {
+      "text": "без",
+      "start": 8.301,
+      "end": 8.557
+    },
+    {
+      "text": "мата.",
+      "start": 8.638,
+      "end": 9.381
+    }
+  ],
+  "audio_sha256": "5f2fc98b9ec211f4fc3ca69950239c6d5a4e4b37f8e0dfbae83dbb32e49687bd",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "sra45e7pYEpEmV25DzYz"
+}

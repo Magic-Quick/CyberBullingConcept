@@ -18,7 +18,12 @@ test('nearby verdict, reward and song stickers keep separate click targets',()=>
   const items=[{x:20,width:30},{x:80,width:35},{x:900,width:36},{x:919,width:34},{x:925,width:32}],xs=packStickers(items,0,960,10);
   for(let i=0;i<xs.length;i++){assert.ok(xs[i]-items[i].width/2>=0);assert.ok(xs[i]+items[i].width/2<=960);if(i)assert.ok(xs[i]-items[i].width/2>=xs[i-1]+items[i-1].width/2+10-.001);}
 });
-test('original badge types the name then title at 32 characters per second and completes on seek',()=>{
-  const start=typedBadge('Егор','Толкователь',0),half=typedBadge('Егор','Толкователь',.25),end=typedBadge('Егор','Толкователь',100);
+test('badge types both full lines within three quarters of a second and completes on seek',()=>{
+  const start=typedBadge('Егор','Толкователь',0),half=typedBadge('Егор','Толкователь',8/72),end=typedBadge('Егор','Толкователь',100);
   assert.deepEqual(start,{name:'▌',title:'',count:0});assert.equal(half.name,'[ ЕГОР ]');assert.equal(half.title,'▌');assert.equal(end.title,'[ ТОЛКОВАТЕЛЬ ]');assert.equal(typedBadge('Егор','Толкователь',0,false).title,end.title);
+  const short=typedBadge('Егор','Толкователь',.51,true,1);
+  assert.equal(short.name,end.name);assert.equal(short.title,end.title);
+  assert.ok(typedBadge('Егор','Толкователь',.1,true,1).count<short.count);
+  const long=typedBadge('Павел Самойленко','Архи-Цензор Синтаксической Ереси',.76);
+  assert.equal(long.title,'[ АРХИ-ЦЕНЗОР СИНТАКСИЧЕСКОЙ ЕРЕСИ ]');
 });

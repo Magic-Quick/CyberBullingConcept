@@ -15,6 +15,16 @@ export class GameRound {
   constructor(readonly game: Game) {
     if (game.kind==='word') { this.letters=new WordGuessRound(game.answer!); this.draft=new WordGuessDraft(game.answer!.length); }
   }
+  skipAsCorrect(): AnswerResult {
+    this.finished=true;
+    if(this.letters){this.letters.guessAutomatic(this.game.answer!);this.draft!.clear();}
+    if(this.game.kind==='choice'){
+      const option=this.game.options?.find(o=>o.correct)??this.game.options?.[0];
+      if(option)this.attempted.add(option.id);
+      return {event:this.game.revealAll?'reveal_all':'correct',final:true,optionId:option?.id};
+    }
+    return {event:'correct',final:true};
+  }
   submit(raw: string): AnswerResult {
     if (this.finished) return {event:'repeat',final:true};
     if (!raw.trim()) return {event:'empty',final:false};

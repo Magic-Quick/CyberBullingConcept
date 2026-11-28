@@ -1,0 +1,123 @@
+{
+  "text": "Толя, спасибо. Внимание на экран. Помощью зала пользоваться можно. Но если весь зал единогласно выберет хуйню, она не станет правильным ответом.",
+  "text_sha256": "40b6ff0f6de11d2414b53df9c149b9bc2b87c2ad847022a2a9d2aabc089f9a6d",
+  "file": "media/interactive/chronicles/voice/40b6ff0f6de11d2414b53df9.mp3",
+  "duration": 11.7029,
+  "words": [
+    {
+      "text": "Толя,",
+      "start": 0.0,
+      "end": 0.604
+    },
+    {
+      "text": "спасибо.",
+      "start": 0.731,
+      "end": 1.73
+    },
+    {
+      "text": "Внимание",
+      "start": 1.939,
+      "end": 2.566
+    },
+    {
+      "text": "на",
+      "start": 2.647,
+      "end": 2.728
+    },
+    {
+      "text": "экран.",
+      "start": 2.763,
+      "end": 3.344
+    },
+    {
+      "text": "Помощью",
+      "start": 3.587,
+      "end": 4.11
+    },
+    {
+      "text": "зала",
+      "start": 4.191,
+      "end": 4.47
+    },
+    {
+      "text": "пользоваться",
+      "start": 4.528,
+      "end": 5.12
+    },
+    {
+      "text": "можно.",
+      "start": 5.178,
+      "end": 5.793
+    },
+    {
+      "text": "Но",
+      "start": 5.968,
+      "end": 6.153
+    },
+    {
+      "text": "если",
+      "start": 6.211,
+      "end": 6.49
+    },
+    {
+      "text": "весь",
+      "start": 6.548,
+      "end": 6.792
+    },
+    {
+      "text": "зал",
+      "start": 6.827,
+      "end": 7.094
+    },
+    {
+      "text": "единогласно",
+      "start": 7.21,
+      "end": 8.092
+    },
+    {
+      "text": "выберет",
+      "start": 8.139,
+      "end": 8.487
+    },
+    {
+      "text": "хуйню,",
+      "start": 8.533,
+      "end": 9.102
+    },
+    {
+      "text": "она",
+      "start": 9.311,
+      "end": 9.532
+    },
+    {
+      "text": "не",
+      "start": 9.578,
+      "end": 9.671
+    },
+    {
+      "text": "станет",
+      "start": 9.718,
+      "end": 10.101
+    },
+    {
+      "text": "правильным",
+      "start": 10.159,
+      "end": 10.728
+    },
+    {
+      "text": "ответом.",
+      "start": 10.797,
+      "end": 11.703
+    }
+  ],
+  "audio_sha256": "96a6856cd00b92da52c73ce8117a5ca63fd2098b23817f2b98023c1236af89d2",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "QMH24wtIjsnQzPl3NzyE"
+}

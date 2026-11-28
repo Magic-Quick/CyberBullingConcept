@@ -1,0 +1,78 @@
+{
+  "text": "Толя, покажи зелёные билды. Хочу понять: их закончили или просто заебались доделывать.",
+  "text_sha256": "171fc0b514785e1341221831a5b00c80f3391bdb1f4b57d48e7320529bd0e3bc",
+  "file": "media/interactive/chronicles/voice/171fc0b514785e1341221831.mp3",
+  "duration": 6.4551,
+  "words": [
+    {
+      "text": "Толя,",
+      "start": 0.0,
+      "end": 0.522
+    },
+    {
+      "text": "покажи",
+      "start": 0.58,
+      "end": 1.033
+    },
+    {
+      "text": "зелёные",
+      "start": 1.091,
+      "end": 1.625
+    },
+    {
+      "text": "билды.",
+      "start": 1.683,
+      "end": 2.241
+    },
+    {
+      "text": "Хочу",
+      "start": 2.334,
+      "end": 2.624
+    },
+    {
+      "text": "понять:",
+      "start": 2.659,
+      "end": 3.03
+    },
+    {
+      "text": "их",
+      "start": 3.065,
+      "end": 3.193
+    },
+    {
+      "text": "закончили",
+      "start": 3.262,
+      "end": 4.063
+    },
+    {
+      "text": "или",
+      "start": 4.122,
+      "end": 4.331
+    },
+    {
+      "text": "просто",
+      "start": 4.377,
+      "end": 4.748
+    },
+    {
+      "text": "заебались",
+      "start": 4.818,
+      "end": 5.375
+    },
+    {
+      "text": "доделывать.",
+      "start": 5.433,
+      "end": 6.455
+    }
+  ],
+  "audio_sha256": "3d68567e8700120eb5ccad5fdae135f505ab60129d5916cc3b6a1f416260e135",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "DqF9bUgApGZdYFSna1QR"
+}

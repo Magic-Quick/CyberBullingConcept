@@ -1,0 +1,98 @@
+{
+  "text": "Толя, покажи новые билды и прошлую домашку. Надо всё-таки различать «сделали» и «да хуй с ним».",
+  "text_sha256": "fe3872acf1bbf2786e16f8f2684fa2c16e7d39071ddc3d34b1a5f07c065fe51c",
+  "file": "media/interactive/chronicles/voice/fe3872acf1bbf2786e16f8f2.mp3",
+  "duration": 8.127,
+  "words": [
+    {
+      "text": "Толя,",
+      "start": 0.0,
+      "end": 0.511
+    },
+    {
+      "text": "покажи",
+      "start": 0.58,
+      "end": 1.022
+    },
+    {
+      "text": "новые",
+      "start": 1.091,
+      "end": 1.393
+    },
+    {
+      "text": "билды",
+      "start": 1.428,
+      "end": 1.858
+    },
+    {
+      "text": "и",
+      "start": 1.939,
+      "end": 2.032
+    },
+    {
+      "text": "прошлую",
+      "start": 2.09,
+      "end": 2.543
+    },
+    {
+      "text": "домашку.",
+      "start": 2.612,
+      "end": 3.367
+    },
+    {
+      "text": "Надо",
+      "start": 3.646,
+      "end": 3.889
+    },
+    {
+      "text": "всё-таки",
+      "start": 3.924,
+      "end": 4.296
+    },
+    {
+      "text": "различать",
+      "start": 4.331,
+      "end": 4.818
+    },
+    {
+      "text": "«сделали»",
+      "start": 4.841,
+      "end": 6.118
+    },
+    {
+      "text": "и",
+      "start": 6.293,
+      "end": 6.409
+    },
+    {
+      "text": "«да",
+      "start": 6.432,
+      "end": 7.036
+    },
+    {
+      "text": "хуй",
+      "start": 7.105,
+      "end": 7.349
+    },
+    {
+      "text": "с",
+      "start": 7.407,
+      "end": 7.43
+    },
+    {
+      "text": "ним».",
+      "start": 7.546,
+      "end": 8.127
+    }
+  ],
+  "audio_sha256": "0a6e1385a2207474da4bb00e2d7293eb58cac9dd5bb9e3b3ebac648a1363b576",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "77tkTnlp7PNlToBPlBOB"
+}

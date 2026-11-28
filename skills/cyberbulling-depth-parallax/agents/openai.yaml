@@ -1,0 +1,4 @@
+interface:
+  display_name: "Живая глубина Кибербуллинга"
+  short_description: "GPU-параллакс иллюстраций с камерой за курсором"
+  default_prompt: "Используй $cyberbulling-depth-parallax, чтобы подготовить карты глубины и проверить живой параллакс кадров фильма."

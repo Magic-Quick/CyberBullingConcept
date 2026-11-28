@@ -1,0 +1,83 @@
+{
+  "id": "TRAILER.V12.VENTILATION",
+  "text": "Двадцать тысяч сотрудников делят одну вентиляцию — ничто так не укрепляет корпоративную культуру.",
+  "text_sha256": "da9968fced3579c1b0ada128ea823bbfb09759d48797650e8ecb99295ce9ec43",
+  "file": "media/interactive/chronicles/voice/da9968fced3579c1b0ada128.mp3",
+  "duration": 6.8731,
+  "words": [
+    {
+      "text": "Двадцать",
+      "start": 0.0,
+      "end": 0.627
+    },
+    {
+      "text": "тысяч",
+      "start": 0.662,
+      "end": 0.987
+    },
+    {
+      "text": "сотрудников",
+      "start": 1.045,
+      "end": 1.753
+    },
+    {
+      "text": "делят",
+      "start": 1.823,
+      "end": 2.113
+    },
+    {
+      "text": "одну",
+      "start": 2.183,
+      "end": 2.392
+    },
+    {
+      "text": "вентиляцию",
+      "start": 2.438,
+      "end": 3.216
+    },
+    {
+      "text": "—",
+      "start": 3.332,
+      "end": 3.448
+    },
+    {
+      "text": "ничто",
+      "start": 3.622,
+      "end": 4.075
+    },
+    {
+      "text": "так",
+      "start": 4.145,
+      "end": 4.307
+    },
+    {
+      "text": "не",
+      "start": 4.377,
+      "end": 4.447
+    },
+    {
+      "text": "укрепляет",
+      "start": 4.493,
+      "end": 5.016
+    },
+    {
+      "text": "корпоративную",
+      "start": 5.097,
+      "end": 5.84
+    },
+    {
+      "text": "культуру.",
+      "start": 5.909,
+      "end": 6.873
+    }
+  ],
+  "audio_sha256": "05ee20a7df0a8bb5c991ae424f4fff026f5a6bc963b8e94ba9ed4198854920a4",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}
