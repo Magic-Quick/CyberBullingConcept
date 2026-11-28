@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "projectId": "playbox-chronicles-14-trailer-v21",
-  "projectSHA256": "cdf6cc725d9b5246d3a504d1532baacddb4d058afce827467c753f5018c4933f",
+  "projectSHA256": "f2e4d20c73fd9e39602c571da2effe5ad6241597405f91ee3e15becaa7bd7cf0",
   "compilerVersion": "chronicles-1",
   "status": "production_ready",
-  "utteranceCount": 32,
-  "clipCount": 130,
+  "utteranceCount": 30,
+  "clipCount": 157,
   "stopCount": 0,
   "errors": [],
   "pendingCount": 0

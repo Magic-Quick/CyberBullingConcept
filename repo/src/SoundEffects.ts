@@ -192,7 +192,7 @@ class SoundEffectsController {
         source.playbackRate.value = Math.max(0.8, Math.min(1.2, rate));
 
         const gain = ctx.createGain();
-        const finalVol = Math.max(0.01, Math.min(1.0, this._volume * volumeMul));
+        const finalVol = Math.max(0.01, Math.min(1.4, this._volume * volumeMul));
         gain.gain.setValueAtTime(finalVol, ctx.currentTime);
 
         source.connect(gain);

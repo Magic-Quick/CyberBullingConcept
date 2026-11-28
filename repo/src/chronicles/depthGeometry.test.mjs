@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import ts from 'typescript';
 const code=ts.transpileModule(await readFile(new URL('./depthGeometry.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText;
-const {depthCover,depthViewport,depthFramingZoom,depthPointer,depthEase,depthMotion,depthControlBlend,DEPTH_ORBIT_SECONDS}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const {depthCover,depthViewport,depthFramingZoom,depthPointer,depthEase,depthMotion,shipFlightMotion,depthControlBlend,DEPTH_ORBIT_SECONDS}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 
 test('art-directed framing keeps full ray footprints inside the image at camera limits',()=>{
   for(const image of [1,1.5,16/9])for(const view of [9/16,1,16/9,2535/1165,2.4])
@@ -67,11 +67,12 @@ test('automatic shots travel between opposite limits with restrained scale and p
     assert.ok(Math.abs(point.panX)<.01&&Math.abs(point.panY)<.01);
   }
 });
-test('shot directions vary, short inserts stay gentle, and seek is reproducible',()=>{
+test('shot directions vary, short inserts use full depth range, and seek is reproducible',()=>{
   const directions=new Set(Array.from({length:20},(_,i)=>{const p=depthMotion({time:0,duration:24,seed:`frame-${i}`});return `${Math.sign(p.x)},${Math.sign(p.y)}`;}));
   assert.ok(directions.size>=4);
-  const short=depthMotion({time:0,duration:3,seed:'same'}),long=depthMotion({time:0,duration:24,seed:'same'});
-  assert.ok(Math.hypot(short.x,short.y)<Math.hypot(long.x,long.y));
+  const shortStart=depthMotion({time:0,duration:3,seed:'same'}),shortEnd=depthMotion({time:3,duration:3,seed:'same'});
+  assert.ok(Math.hypot(shortStart.x,shortStart.y)>1,'short insert reaches full depth amplitude');
+  assert.ok(Math.abs(shortStart.x+shortEnd.x)<1e-10&&Math.abs(shortStart.y+shortEnd.y)<1e-10);
   const position=()=>depthMotion({time:12,duration:24,seed:'same'});
   assert.deepEqual(position(),position());
   assert.deepEqual(depthMotion({time:100,duration:14,seed:'same'}),depthMotion({time:14,duration:14,seed:'same'}));
@@ -215,4 +216,18 @@ test('portrait framing anchors the eye line and leaves intentional looking room'
   }
   const contain=depthViewport(16/9,.5,.012,1.02,0,0,[.5,.5],true,undefined,portrait);
   assert.deepEqual(contain.center,[.5,.5],'vertical contain keeps the complete picture');
+});
+
+test('ship flight moves space background while keeping the ship steady',()=>{
+  const start=shipFlightMotion({time:0,duration:8}),mid=shipFlightMotion({time:4,duration:8}),end=shipFlightMotion({time:8,duration:8});
+  assert.deepEqual(start.fg,mid.fg);
+  assert.deepEqual(mid.fg,end.fg);
+  assert.ok(Math.abs(end.bg.panX-start.bg.panX)>.05,'space background travels across the frame');
+});
+
+test('short depth shots move at constant velocity without slowing down at the end',()=>{
+  const firstStep=depthMotion({time:1,duration:10,seed:'steady'}).x-depthMotion({time:0,duration:10,seed:'steady'}).x;
+  const lastStep=depthMotion({time:10,duration:10,seed:'steady'}).x-depthMotion({time:9,duration:10,seed:'steady'}).x;
+  assert.ok(Math.abs(firstStep-lastStep)<1e-12);
+  assert.ok(Math.abs(lastStep)>.05);
 });

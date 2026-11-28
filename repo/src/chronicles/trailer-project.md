@@ -21,15 +21,15 @@
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА TRAILER.V17.U06]
+на удалёнке я не вижу, кто реально потеет, а кто сдох за монитором и саботирует отчётность.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА TRAILER.V17.U07]
 Производительность передаётся воздушно-капельным путём.
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА TRAILER.V12.VENTILATION]
-Двадцать тысяч сотрудников делят одну вентиляцию — ничто так не укрепляет корпоративную культуру.
-[КОНЕЦ РЕПЛИКИ]
-
 [ГОЛОС ЛОРДА TRAILER.V12.AIRLOCKS]
-Персонал это ценит. Правда, шлюзы заварили — эти неблагодарные суки выпрыгивают в открытый космос прямо с дейлика.
+Правда, шлюзы заварили — эти неблагодарные суки выпрыгивают в открытый космос прямо с дейлика.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА TRAILER.V12.NAME_KIRILL]
@@ -40,8 +40,8 @@
 Нафармилось двадцать два гигабайта — триста сорок шесть копий этого пакета.
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА TRAILER.V17.U11]
-Двадцать два гигабайта живой плоти сервера сожрали триста сорок шесть мутантов.
+[ГОЛОС ЛОРДА TRAILER.V12.LORD_BIOMASS]
+И живая плоть сервера сомкнулась в одну пульсирующую массу, пожирающую сборку.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА TRAILER.V12.NAME_CHRISTIAN]
@@ -52,31 +52,27 @@
 oops.
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА TRAILER.V12.OFFLINE]
-Офлайн — вершина эффективности: на удалёнке я не вижу, кто реально потеет, а кто сдох за монитором и саботирует отчётность.
-[КОНЕЦ РЕПЛИКИ]
-
 [ГОЛОС ЛОРДА TRAILER.V12.NAME_EDIK]
 Эдуард Левин.
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА TRAILER.V17.U16]
+[ГОЛОС ЛОРДА TRAILER.V17.U15]
 выбираем простые решения, которые хорошо выглядят,
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА TRAILER.V17.U17]
+[ГОЛОС ЛОРДА TRAILER.V17.U16]
 Артём Хухро и
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА TRAILER.V17.U18]
-летающей роботизированной коровы, которая затягивает пришельцев притягивающим лучом из вымени на переработку.
+[ГОЛОС ЛОРДА TRAILER.V12.QUOTE_KHUKHRO]
+корова роботизированная летает над городом пришельцев и забирает их лучом притягивающим из вымени на переработку.
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА TRAILER.V17.U19]
+[ГОЛОС ЛОРДА TRAILER.V17.U18]
 и Егор Ткачёв.
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА TRAILER.V17.U20]
+[ГОЛОС ЛОРДА TRAILER.V17.U19]
 «летает и из вымени стреляет лазером и уничтожает города».
 [КОНЕЦ РЕПЛИКИ]
 
@@ -88,40 +84,36 @@ oops.
 Ребят сидят без плееблов и обижаются. Если они не будут кушать — они отвалятся.
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА TRAILER.V17.U23]
+[ГОЛОС ЛОРДА TRAILER.V17.U22]
 Пока в станке есть плейбак — по трубкам течёт бульон.
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА TRAILER.V17.U24]
+[ГОЛОС ЛОРДА TRAILER.V17.U23]
 Нет плейбаков — клапан перекрывает еду, и био-узел с лязгом отваливается от станины.
 [КОНЕЦ РЕПЛИКИ]
 
+[ГОЛОС ЛОРДА TRAILER.V17.U24]
+отчётности экипаж продемонстрировал стопроцентную слаженность: дату начала в Notion не поставил никто.
+[КОНЕЦ РЕПЛИКИ]
+
 [ГОЛОС ЛОРДА TRAILER.V17.U25]
-«Из вами сделанных плейблов визуал брать не стоит :)»,
+Одна ошибка в коде — акции обваливаются,
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА TRAILER.V17.U26]
+а совет директоров в панике выпрыгивает прямо в открытый шлюз.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА TRAILER.V12.FINE]
+В остальном у нас всё прекрасно. Было бы, если б не было таким полным пиздецом.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА TRAILER.V12.NAME_MAMUSIN]
 Максим Мамусин.
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА TRAILER.V17.U27]
-«Заебись».
-[КОНЕЦ РЕПЛИКИ]
-
-[ГОЛОС ЛОРДА TRAILER.V17.U28]
-отчётности экипаж продемонстрировал стопроцентную слаженность: дату начала в Notion не поставил никто.
-[КОНЕЦ РЕПЛИКИ]
-
 [ГОЛОС ЛОРДА TRAILER.V17.U29]
-Одна ошибка в коде — акции обваливаются,
-[КОНЕЦ РЕПЛИКИ]
-
-[ГОЛОС ЛОРДА TRAILER.V17.U30]
-а совет директоров в панике выпрыгивает прямо в открытый шлюз.
-[КОНЕЦ РЕПЛИКИ]
-
-[ГОЛОС ЛОРДА TRAILER.V12.FINE]
-В остальном у нас всё прекрасно. Было бы, если б не было таким полным пиздецом.
+«Заебись».
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА TRAILER.V12.STINGER]
@@ -413,6 +405,83 @@ oops.
       "path": "media/interactive/chronicles-trailer/music/servotorization_original_norm.mp3",
       "duration": 237.2,
       "sha256": "4e40217e853d578c27e901bc9838e87dacd4f4b35cb7e3438a70c6e24539d916"
+    },
+    {
+      "id": "audio:trailer_braam_sub_drop",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/sfx/trailer_braam_sub_drop.mp3",
+      "duration": 4.48,
+      "sha256": "2a79253f28e0452dfcbb831faad1232a3d9c0320bc0af152a1404bf617ad1e38"
+    },
+    {
+      "id": "audio:trailer_reese_bass_distortion_hit",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/sfx/trailer_reese_bass_distortion_hit.mp3",
+      "duration": 4.0,
+      "sha256": "d64c43b5351adef1ddfa9131221e9cdc696a676a5f47b97430550eeb55efe8fa"
+    },
+    {
+      "id": "audio:trailer_industrial_anvil_slam",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/sfx/trailer_industrial_anvil_slam.mp3",
+      "duration": 3.48,
+      "sha256": "4384f4c25b402f4f941218dd0f212e4429721d30259698668b415aab7d50445f"
+    },
+    {
+      "id": "audio:braam_triple_pulse_staccato",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/sfx/braam_triple_pulse_staccato.mp3",
+      "duration": 4.48,
+      "sha256": "da73e7a41bd71209f5d9a329e484aa0a9c411d524092bab552318914555d17e6"
+    },
+    {
+      "id": "audio:braam_titan_warhorn_doom",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/sfx/braam_titan_warhorn_doom.mp3",
+      "duration": 5.48,
+      "sha256": "9b43d46e213bacc814f6d5897de0f545a29710d86330502634a712cb4bab43c5"
+    },
+    {
+      "id": "audio:braam_reactor_turbine_overdrive",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/sfx/braam_reactor_turbine_overdrive.mp3",
+      "duration": 4.48,
+      "sha256": "b242c2d2e648ab6764e4c4a4cc7d3f47db2d22d4fb6750973b81597ec102748f"
+    },
+    {
+      "id": "audio:braam_analog_synth_pitch_drop",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/sfx/braam_analog_synth_pitch_drop.mp3",
+      "duration": 5.0,
+      "sha256": "38b5126b700815f7cd23cf9f583fe2ef6daf283c8fcfb91c912f6dc2a9daeeca"
+    },
+    {
+      "id": "audio:trailer_dissonant_warp_stinger",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/sfx/trailer_dissonant_warp_stinger.mp3",
+      "duration": 4.0,
+      "sha256": "e1ea5b1800d89d7e42b86419d0e2c2676f99de900084bc05eaee5e954253b3c6"
+    },
+    {
+      "id": "audio:braam_choir_infernal_drone",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/sfx/braam_choir_infernal_drone.mp3",
+      "duration": 5.0,
+      "sha256": "923eb041dee229dcbebbe9374e03a0837504790e918d7635dcdadd5b534a00c9"
+    },
+    {
+      "id": "audio:melodic_tension_blade_runner_synth_drop",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/sfx/melodic_tension_blade_runner_synth_drop.mp3",
+      "duration": 5.48,
+      "sha256": "77567f334b6e20b0e13eb8ba4d1d206b63ccf5cd9a18fb4b339619dcb467a13c"
+    },
+    {
+      "id": "audio:melodic_tension_dark_cello_bend_braam",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/sfx/melodic_tension_dark_cello_bend_braam.mp3",
+      "duration": 5.48,
+      "sha256": "8bb925d765cd9e6e0c8c574508a6a1c9fb0a608b2798a4d26e24591b9ea9ccd5"
     },
     {
       "id": "image:playbox_real_logo",
@@ -1085,6 +1154,29 @@ oops.
       "label": "retro_film_vika_neural_corruption_v3"
     },
     {
+      "id": "audio:trailer_pneumatic_gate_crush",
+      "kind": "audio",
+      "key": "trailer_pneumatic_gate_crush",
+      "duration": 3.53
+    },
+    {
+      "id": "audio:trailer_tension_riser_to_brutal_cut",
+      "kind": "audio",
+      "key": "trailer_tension_riser_to_brutal_cut",
+      "duration": 5.04
+    },
+    {
+      "id": "audio:braam_seismic_tectonic_rumble",
+      "kind": "audio",
+      "key": "braam_seismic_tectonic_rumble",
+      "duration": 6.03
+    },
+    {
+      "id": "video:cow_destroys",
+      "kind": "video",
+      "path": "media/interactive/chronicles-trailer/video/cow_destroys.mp4"
+    },
+    {
       "id": "audio:v17.chron.room-i.p001",
       "kind": "audio",
       "path": "media/interactive/chronicles/voice/f33a155e65554b5ef55f6aaf.mp3",
@@ -1275,6 +1367,27 @@ oops.
       "path": "media/interactive/chronicles/voice/81910477da3357b5c7cdea8e.mp3",
       "duration": 1.4861,
       "sha256": "a91671565aa8e296de2493f5ba65ac8cc95c59e3c446528df726c7362fde0cf2"
+    },
+    {
+      "id": "audio:v17.tts.trailer.v12.quote_khukhro",
+      "kind": "audio",
+      "path": "media/interactive/chronicles/voice/b945ae4e15706ac82371504b.mp3",
+      "duration": 9.7524,
+      "sha256": "d475c1016ec05429dd10fdd11702d9fee864ad21e81385528f8db07957ab80f5"
+    },
+    {
+      "id": "audio:v17.tts.trailer.v12.lord_biohorror",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/voice/d4105854a090d4d6636099dd.mp3",
+      "duration": 8.7307,
+      "sha256": "48cd08209448779c9bada3d5340894f05bfe700a4817232cade9d197951dea83"
+    },
+    {
+      "id": "audio:v17.tts.trailer.v12.lord_biomass",
+      "kind": "audio",
+      "path": "media/interactive/chronicles-trailer/voice/c8abf84ca72b12c6cdb2e2e4.mp3",
+      "duration": 5.5263,
+      "sha256": "79f8316093f5e58c960aa0b328f7268d6dbf7d9eed81ea0a4c67cae4d1bcb162"
     }
   ],
   "utterances": [
@@ -1537,6 +1650,98 @@ oops.
       "id": "TRAILER.V17.U06",
       "speakerId": "lord",
       "speaker": "ИИ-Лорд",
+      "subtitleText": "На удалёнке я не вижу, кто реально потеет, а кто сдох за монитором и саботирует отчётность.",
+      "duration": 9.1951,
+      "words": [
+        {
+          "text": "на",
+          "start": 2.949,
+          "end": 3.042
+        },
+        {
+          "text": "удалёнке",
+          "start": 3.111,
+          "end": 3.611
+        },
+        {
+          "text": "я",
+          "start": 3.669,
+          "end": 3.715
+        },
+        {
+          "text": "не",
+          "start": 3.785,
+          "end": 3.855
+        },
+        {
+          "text": "вижу,",
+          "start": 3.901,
+          "end": 4.18
+        },
+        {
+          "text": "кто",
+          "start": 4.203,
+          "end": 4.389
+        },
+        {
+          "text": "реально",
+          "start": 4.447,
+          "end": 4.83
+        },
+        {
+          "text": "потеет,",
+          "start": 4.876,
+          "end": 5.422
+        },
+        {
+          "text": "а",
+          "start": 5.468,
+          "end": 5.561
+        },
+        {
+          "text": "кто",
+          "start": 5.584,
+          "end": 5.793
+        },
+        {
+          "text": "сдох",
+          "start": 5.863,
+          "end": 6.142
+        },
+        {
+          "text": "за",
+          "start": 6.2,
+          "end": 6.269
+        },
+        {
+          "text": "монитором",
+          "start": 6.327,
+          "end": 6.92
+        },
+        {
+          "text": "и",
+          "start": 7.036,
+          "end": 7.105
+        },
+        {
+          "text": "саботирует",
+          "start": 7.198,
+          "end": 7.953
+        },
+        {
+          "text": "отчётность.",
+          "start": 8.046,
+          "end": 9.195
+        }
+      ],
+      "audioAssetId": "audio:v17.tts.trailer.v12.offline",
+      "textHash": "26a30b257742b020978778ac1a1acd5d6bdad97adf5f8423a078f4a4c68ac29b",
+      "audioTextHash": "26a30b257742b020978778ac1a1acd5d6bdad97adf5f8423a078f4a4c68ac29b"
+    },
+    {
+      "id": "TRAILER.V17.U07",
+      "speakerId": "lord",
+      "speaker": "ИИ-Лорд",
       "subtitleText": "Из кают работать запрещено. Только опенспейс, двухъядерные Celeron’ы и живое присутствие. Производительность передаётся воздушно-капельным путём.",
       "duration": 10.9134,
       "words": [
@@ -1566,104 +1771,12 @@ oops.
       "audioTextHash": "ca4f492d97f6faf1448a9dacf3c20e0c64d05c114cbffd4fbc0badc61336d0ff"
     },
     {
-      "id": "TRAILER.V12.VENTILATION",
-      "speakerId": "lord",
-      "speaker": "ИИ-Лорд",
-      "subtitleText": "Двадцать тысяч сотрудников делят одну вентиляцию — ничто так не укрепляет корпоративную культуру.",
-      "duration": 6.8731,
-      "words": [
-        {
-          "text": "Двадцать",
-          "start": 0.0,
-          "end": 0.627
-        },
-        {
-          "text": "тысяч",
-          "start": 0.662,
-          "end": 0.987
-        },
-        {
-          "text": "сотрудников",
-          "start": 1.045,
-          "end": 1.753
-        },
-        {
-          "text": "делят",
-          "start": 1.823,
-          "end": 2.113
-        },
-        {
-          "text": "одну",
-          "start": 2.183,
-          "end": 2.392
-        },
-        {
-          "text": "вентиляцию",
-          "start": 2.438,
-          "end": 3.216
-        },
-        {
-          "text": "—",
-          "start": 3.332,
-          "end": 3.448
-        },
-        {
-          "text": "ничто",
-          "start": 3.622,
-          "end": 4.075
-        },
-        {
-          "text": "так",
-          "start": 4.145,
-          "end": 4.307
-        },
-        {
-          "text": "не",
-          "start": 4.377,
-          "end": 4.447
-        },
-        {
-          "text": "укрепляет",
-          "start": 4.493,
-          "end": 5.016
-        },
-        {
-          "text": "корпоративную",
-          "start": 5.097,
-          "end": 5.84
-        },
-        {
-          "text": "культуру.",
-          "start": 5.909,
-          "end": 6.873
-        }
-      ],
-      "audioAssetId": "audio:v17.tts.trailer.v12.ventilation",
-      "textHash": "da9968fced3579c1b0ada128ea823bbfb09759d48797650e8ecb99295ce9ec43",
-      "audioTextHash": "da9968fced3579c1b0ada128ea823bbfb09759d48797650e8ecb99295ce9ec43"
-    },
-    {
       "id": "TRAILER.V12.AIRLOCKS",
       "speakerId": "lord",
       "speaker": "ИИ-Лорд",
       "subtitleText": "Персонал это ценит. Правда, шлюзы заварили — эти неблагодарные суки выпрыгивают в открытый космос прямо с дейлика.",
       "duration": 8.3127,
       "words": [
-        {
-          "text": "Персонал",
-          "start": 0.0,
-          "end": 0.65
-        },
-        {
-          "text": "это",
-          "start": 0.731,
-          "end": 0.824
-        },
-        {
-          "text": "ценит.",
-          "start": 0.917,
-          "end": 1.521
-        },
         {
           "text": "Правда,",
           "start": 1.73,
@@ -1736,8 +1849,8 @@ oops.
         }
       ],
       "audioAssetId": "audio:v17.tts.trailer.v12.airlocks",
-      "textHash": "4b4087d66a405feb534565f7836fddecccb5338608487adfa493701f3b4c3529",
-      "audioTextHash": "4b4087d66a405feb534565f7836fddecccb5338608487adfa493701f3b4c3529"
+      "textHash": "e954cafdf41f20cefb295eaface0463a413467cbbfb2381dcad7333b5c804bb1",
+      "audioTextHash": "e954cafdf41f20cefb295eaface0463a413467cbbfb2381dcad7333b5c804bb1"
     },
     {
       "id": "TRAILER.V12.NAME_KIRILL",
@@ -1829,71 +1942,71 @@ oops.
       "audioTextHash": "4699f68ec238eb5ea2f039289edb80db1a1a98fe5b2a92f342029a4f062e081c"
     },
     {
-      "id": "TRAILER.V17.U11",
+      "id": "TRAILER.V12.LORD_BIOMASS",
       "speakerId": "lord",
-      "subtitleText": "Двадцать два гигабайта живой плоти сервера сожрали триста сорок шесть мутантов.",
-      "sourceLine": 755,
-      "textHash": "d171e50156e4e71ae2e2d7ef350c763da501cff6de13282fa7a7e9bc514edf95",
-      "duration": 33.7154,
-      "audioAssetId": "audio:v17.chron.room-iii.катастрофа",
-      "audioTextHash": "d171e50156e4e71ae2e2d7ef350c763da501cff6de13282fa7a7e9bc514edf95",
+      "speaker": "ИИ-Лорд",
+      "subtitleText": "И живая плоть сервера сомкнулась в одну пульсирующую массу, пожирающую сборку.",
+      "duration": 5.5263,
       "words": [
         {
-          "text": "Двадцать",
-          "start": 28.096,
-          "end": 28.677
+          "text": "И",
+          "start": 0.0,
+          "end": 0.081
         },
         {
-          "text": "два",
-          "start": 28.7,
-          "end": 28.932
+          "text": "живая",
+          "start": 0.197,
+          "end": 0.534
         },
         {
-          "text": "гигабайта",
-          "start": 28.99,
-          "end": 29.536
-        },
-        {
-          "text": "живой",
-          "start": 29.605,
-          "end": 29.872
-        },
-        {
-          "text": "плоти",
-          "start": 29.919,
-          "end": 30.232
+          "text": "плоть",
+          "start": 0.592,
+          "end": 0.882
         },
         {
           "text": "сервера",
-          "start": 30.29,
-          "end": 30.801
+          "start": 0.917,
+          "end": 1.358
         },
         {
-          "text": "сожрали",
-          "start": 30.882,
-          "end": 31.451
+          "text": "сомкнулась",
+          "start": 1.416,
+          "end": 2.032
         },
         {
-          "text": "триста",
-          "start": 31.498,
-          "end": 31.881
+          "text": "в",
+          "start": 2.078,
+          "end": 2.101
         },
         {
-          "text": "сорок",
-          "start": 31.939,
-          "end": 32.264
+          "text": "одну",
+          "start": 2.171,
+          "end": 2.38
         },
         {
-          "text": "шесть",
-          "start": 32.334,
-          "end": 32.636
+          "text": "пульсирующую",
+          "start": 2.438,
+          "end": 3.228
         },
         {
-          "text": "мутантов.",
-          "start": 32.694,
-          "end": 33.715
+          "text": "массу,",
+          "start": 3.309,
+          "end": 3.727
+        },
+        {
+          "text": "пожирающую",
+          "start": 3.762,
+          "end": 4.493
+        },
+        {
+          "text": "сборку.",
+          "start": 4.563,
+          "end": 5.526
         }
-      ]
+      ],
+      "audioAssetId": "audio:v17.tts.trailer.v12.lord_biomass",
+      "textHash": "c8abf84ca72b12c6cdb2e2e4fe66cae4f25998804a73cb2d04cc1a7fa8e828e4",
+      "audioTextHash": "c8abf84ca72b12c6cdb2e2e4fe66cae4f25998804a73cb2d04cc1a7fa8e828e4"
     },
     {
       "id": "TRAILER.V12.NAME_CHRISTIAN",
@@ -1929,118 +2042,6 @@ oops.
       "subtitleText": "oops."
     },
     {
-      "id": "TRAILER.V12.OFFLINE",
-      "speakerId": "lord",
-      "speaker": "ИИ-Лорд",
-      "subtitleText": "Офлайн — вершина эффективности: на удалёнке я не вижу, кто реально потеет, а кто сдох за монитором и саботирует отчётность.",
-      "duration": 9.1951,
-      "words": [
-        {
-          "text": "Офлайн",
-          "start": 0.0,
-          "end": 0.627
-        },
-        {
-          "text": "—",
-          "start": 0.743,
-          "end": 0.789
-        },
-        {
-          "text": "вершина",
-          "start": 0.998,
-          "end": 1.591
-        },
-        {
-          "text": "эффективности:",
-          "start": 1.614,
-          "end": 2.705
-        },
-        {
-          "text": "на",
-          "start": 2.949,
-          "end": 3.042
-        },
-        {
-          "text": "удалёнке",
-          "start": 3.111,
-          "end": 3.611
-        },
-        {
-          "text": "я",
-          "start": 3.669,
-          "end": 3.715
-        },
-        {
-          "text": "не",
-          "start": 3.785,
-          "end": 3.855
-        },
-        {
-          "text": "вижу,",
-          "start": 3.901,
-          "end": 4.18
-        },
-        {
-          "text": "кто",
-          "start": 4.203,
-          "end": 4.389
-        },
-        {
-          "text": "реально",
-          "start": 4.447,
-          "end": 4.83
-        },
-        {
-          "text": "потеет,",
-          "start": 4.876,
-          "end": 5.422
-        },
-        {
-          "text": "а",
-          "start": 5.468,
-          "end": 5.561
-        },
-        {
-          "text": "кто",
-          "start": 5.584,
-          "end": 5.793
-        },
-        {
-          "text": "сдох",
-          "start": 5.863,
-          "end": 6.142
-        },
-        {
-          "text": "за",
-          "start": 6.2,
-          "end": 6.269
-        },
-        {
-          "text": "монитором",
-          "start": 6.327,
-          "end": 6.92
-        },
-        {
-          "text": "и",
-          "start": 7.036,
-          "end": 7.105
-        },
-        {
-          "text": "саботирует",
-          "start": 7.198,
-          "end": 7.953
-        },
-        {
-          "text": "отчётность.",
-          "start": 8.046,
-          "end": 9.195
-        }
-      ],
-      "audioAssetId": "audio:v17.tts.trailer.v12.offline",
-      "textHash": "2a101e925225ab3a658c3e49b9c3aaf0fb5aa65344541b313b6c423cc773f63e",
-      "audioTextHash": "2a101e925225ab3a658c3e49b9c3aaf0fb5aa65344541b313b6c423cc773f63e"
-    },
-    {
       "id": "TRAILER.V12.NAME_EDIK",
       "speakerId": "lord",
       "speaker": "ИИ-Лорд",
@@ -2063,7 +2064,7 @@ oops.
       "audioTextHash": "9a31231d524d8a5e794c0505171d828ef8b3bb98ad5c119823e71a2cd831cebd"
     },
     {
-      "id": "TRAILER.V17.U16",
+      "id": "TRAILER.V17.U15",
       "speakerId": "lord",
       "duration": 11.2849,
       "audioAssetId": "audio:media/interactive/chronicles/voice/9e05b47498b9628df655a792.mp3",
@@ -2104,7 +2105,7 @@ oops.
       "subtitleText": "выбираем простые решения, которые хорошо выглядят,"
     },
     {
-      "id": "TRAILER.V17.U17",
+      "id": "TRAILER.V17.U16",
       "speakerId": "lord",
       "speaker": "ИИ-Лорд",
       "subtitleText": "Артём Хухро.",
@@ -2131,79 +2132,94 @@ oops.
       "audioTextHash": "1cd6380d9a9b1f261952322212558c3fde8c362209dee6919453db35d48c82d9"
     },
     {
-      "id": "TRAILER.V17.U18",
-      "speakerId": "lord",
-      "subtitleText": "летающей роботизированной коровы, которая затягивает пришельцев притягивающим лучом из вымени на переработку.",
-      "sourceLine": 977,
-      "textHash": "9f69c70dd73017a45495d67c694ff0879276635dc7044a7f236f415a37dfa707",
-      "duration": 10.6347,
-      "audioAssetId": "audio:v17.chron.room-iv.p015",
-      "audioTextHash": "9f69c70dd73017a45495d67c694ff0879276635dc7044a7f236f415a37dfa707",
+      "id": "TRAILER.V12.QUOTE_KHUKHRO",
+      "speakerId": "narrator",
+      "speaker": "Цитата",
+      "subtitleText": "Я б поиграл в то, как корова роботизированная летает над городом пришельцев и забирает их лучом притягивающим из вымени на переработку.",
+      "duration": 9.7524,
       "words": [
         {
-          "text": "летающей",
-          "start": 2.485,
-          "end": 3.251
+          "text": "корова",
+          "start": 1.672,
+          "end": 2.125
         },
         {
-          "text": "роботизированной",
-          "start": 3.309,
-          "end": 4.272
+          "text": "роботизированная",
+          "start": 2.159,
+          "end": 3.053
         },
         {
-          "text": "коровы,",
-          "start": 4.354,
-          "end": 5.027
+          "text": "летает",
+          "start": 3.1,
+          "end": 3.518
         },
         {
-          "text": "которая",
-          "start": 5.201,
-          "end": 5.584
+          "text": "над",
+          "start": 3.576,
+          "end": 3.727
         },
         {
-          "text": "затягивает",
-          "start": 5.654,
-          "end": 6.327
+          "text": "городом",
+          "start": 3.796,
+          "end": 4.168
         },
         {
           "text": "пришельцев",
-          "start": 6.362,
-          "end": 6.931
+          "start": 4.226,
+          "end": 4.923
         },
         {
-          "text": "притягивающим",
-          "start": 6.978,
-          "end": 7.767
+          "text": "и",
+          "start": 5.097,
+          "end": 5.213
+        },
+        {
+          "text": "забирает",
+          "start": 5.283,
+          "end": 5.782
+        },
+        {
+          "text": "их",
+          "start": 5.828,
+          "end": 5.909
         },
         {
           "text": "лучом",
-          "start": 7.814,
-          "end": 8.266
+          "start": 5.979,
+          "end": 6.444
+        },
+        {
+          "text": "притягивающим",
+          "start": 6.769,
+          "end": 7.732
         },
         {
           "text": "из",
-          "start": 8.51,
-          "end": 8.742
+          "start": 7.802,
+          "end": 7.988
         },
         {
           "text": "вымени",
-          "start": 8.824,
-          "end": 9.195
+          "start": 8.081,
+          "end": 8.429
         },
         {
           "text": "на",
-          "start": 9.265,
-          "end": 9.346
+          "start": 8.475,
+          "end": 8.557
         },
         {
           "text": "переработку.",
-          "start": 9.392,
-          "end": 10.635
+          "start": 8.603,
+          "end": 9.752
         }
-      ]
+      ],
+      "audioAssetId": "audio:v17.tts.trailer.v12.quote_khukhro",
+      "textHash": "fa8adb083fea5f4672848ef9ef81793623603e6eddde65ad3d292d674d3d6b6a",
+      "audioTextHash": "fa8adb083fea5f4672848ef9ef81793623603e6eddde65ad3d292d674d3d6b6a"
     },
     {
-      "id": "TRAILER.V17.U19",
+      "id": "TRAILER.V17.U18",
       "speakerId": "lord",
       "speaker": "ИИ-Лорд",
       "subtitleText": "Егор Ткачёв.",
@@ -2230,7 +2246,7 @@ oops.
       "audioTextHash": "461cfa59cf0450525e6dc4749f15b2c98deff9bda3764905f3dbc8cb9261521f"
     },
     {
-      "id": "TRAILER.V17.U20",
+      "id": "TRAILER.V17.U19",
       "speakerId": "lord",
       "subtitleText": "«летает и из вымени стреляет лазером и уничтожает города».",
       "sourceLine": 982,
@@ -2391,7 +2407,7 @@ oops.
       "audioTextHash": "3a845792504257e931b2ec52646b47dfb6319eeb36cd215de4e9366393dc9f83"
     },
     {
-      "id": "TRAILER.V17.U23",
+      "id": "TRAILER.V17.U22",
       "speakerId": "lord",
       "subtitleText": "Пока в станке есть плейбак — по трубкам течёт бульон.",
       "sourceLine": 605,
@@ -2453,7 +2469,7 @@ oops.
       ]
     },
     {
-      "id": "TRAILER.V17.U24",
+      "id": "TRAILER.V17.U23",
       "speakerId": "lord",
       "subtitleText": "Нет плейбаков — клапан перекрывает еду, и био-узел с лязгом отваливается от станины.",
       "sourceLine": 608,
@@ -2530,103 +2546,7 @@ oops.
       ]
     },
     {
-      "id": "TRAILER.V17.U25",
-      "speakerId": "lord",
-      "subtitleText": "«Из вами сделанных плейблов визуал брать не стоит :)»,",
-      "sourceLine": 1006,
-      "textHash": "2309e4790c7dca8dfe6df665aa71d44fa4631e9859b08c6c5307fe8ed34ddfdf",
-      "duration": 7.4768,
-      "audioAssetId": "audio:v17.chron.room-iv.p022",
-      "audioTextHash": "2309e4790c7dca8dfe6df665aa71d44fa4631e9859b08c6c5307fe8ed34ddfdf",
-      "words": [
-        {
-          "text": "«Из",
-          "start": 3.8,
-          "end": 4.04
-        },
-        {
-          "text": "вами",
-          "start": 4.04,
-          "end": 4.24
-        },
-        {
-          "text": "сделанных",
-          "start": 4.24,
-          "end": 4.92
-        },
-        {
-          "text": "плейблов",
-          "start": 4.92,
-          "end": 5.44
-        },
-        {
-          "text": "визуал",
-          "start": 5.44,
-          "end": 6.08
-        },
-        {
-          "text": "брать",
-          "start": 6.08,
-          "end": 6.36
-        },
-        {
-          "text": "не",
-          "start": 6.36,
-          "end": 6.58
-        },
-        {
-          "text": "стоит",
-          "start": 6.58,
-          "end": 6.84
-        },
-        {
-          "text": ":)»,",
-          "start": 6.84,
-          "end": 6.84
-        }
-      ]
-    },
-    {
-      "id": "TRAILER.V12.NAME_MAMUSIN",
-      "speakerId": "lord",
-      "speaker": "ИИ-Лорд",
-      "subtitleText": "Максим Мамусин.",
-      "duration": 1.4861,
-      "words": [
-        {
-          "text": "Максим",
-          "start": 0.0,
-          "end": 0.546
-        },
-        {
-          "text": "Мамусин.",
-          "start": 0.627,
-          "end": 1.486
-        }
-      ],
-      "audioAssetId": "audio:v17.tts.trailer.v12.name_mamusin",
-      "textHash": "81910477da3357b5c7cdea8e6ff74a4bbf4ada2a76759d42f3d2a3ff59430006",
-      "audioTextHash": "81910477da3357b5c7cdea8e6ff74a4bbf4ada2a76759d42f3d2a3ff59430006"
-    },
-    {
-      "id": "TRAILER.V17.U27",
-      "speakerId": "lord",
-      "subtitleText": "«Заебись».",
-      "sourceLine": 1010,
-      "textHash": "b7110b5b952eb37b764ef1ff48e5913ae704de6004d0b8c22f8a46796c75b996",
-      "duration": 6.2229,
-      "audioAssetId": "audio:v17.chron.room-iv.p023",
-      "audioTextHash": "b7110b5b952eb37b764ef1ff48e5913ae704de6004d0b8c22f8a46796c75b996",
-      "words": [
-        {
-          "text": "«Заебись».",
-          "start": 4.818,
-          "end": 6.223
-        }
-      ]
-    },
-    {
-      "id": "TRAILER.V17.U28",
+      "id": "TRAILER.V17.U24",
       "speakerId": "lord",
       "subtitleText": "отчётности экипаж продемонстрировал стопроцентную слаженность: дату начала в Notion не поставил никто.",
       "sourceLine": 267,
@@ -2698,7 +2618,7 @@ oops.
       ]
     },
     {
-      "id": "TRAILER.V17.U29",
+      "id": "TRAILER.V17.U25",
       "speakerId": "lord",
       "subtitleText": "Одна ошибка в коде — акции обваливаются,",
       "sourceLine": 294,
@@ -2745,7 +2665,7 @@ oops.
       ]
     },
     {
-      "id": "TRAILER.V17.U30",
+      "id": "TRAILER.V17.U26",
       "speakerId": "lord",
       "subtitleText": "а совет директоров в панике выпрыгивает прямо в открытый шлюз.",
       "sourceLine": 298,
@@ -2894,6 +2814,45 @@ oops.
       "audioTextHash": "63f33dd03812a08a1d2202d811963e66c522f450c7bb5fe24e521dabad3173e6"
     },
     {
+      "id": "TRAILER.V12.NAME_MAMUSIN",
+      "speakerId": "lord",
+      "speaker": "ИИ-Лорд",
+      "subtitleText": "Максим Мамусин.",
+      "duration": 1.4861,
+      "words": [
+        {
+          "text": "Максим",
+          "start": 0.0,
+          "end": 0.546
+        },
+        {
+          "text": "Мамусин.",
+          "start": 0.627,
+          "end": 1.486
+        }
+      ],
+      "audioAssetId": "audio:v17.tts.trailer.v12.name_mamusin",
+      "textHash": "81910477da3357b5c7cdea8e6ff74a4bbf4ada2a76759d42f3d2a3ff59430006",
+      "audioTextHash": "81910477da3357b5c7cdea8e6ff74a4bbf4ada2a76759d42f3d2a3ff59430006"
+    },
+    {
+      "id": "TRAILER.V17.U29",
+      "speakerId": "lord",
+      "subtitleText": "«Заебись».",
+      "sourceLine": 1010,
+      "textHash": "b7110b5b952eb37b764ef1ff48e5913ae704de6004d0b8c22f8a46796c75b996",
+      "duration": 6.2229,
+      "audioAssetId": "audio:v17.chron.room-iv.p023",
+      "audioTextHash": "b7110b5b952eb37b764ef1ff48e5913ae704de6004d0b8c22f8a46796c75b996",
+      "words": [
+        {
+          "text": "«Заебись».",
+          "start": 4.818,
+          "end": 6.223
+        }
+      ]
+    },
+    {
       "id": "TRAILER.V12.STINGER",
       "speakerId": "lord",
       "speaker": "ИИ-Лорд",
@@ -2963,34 +2922,32 @@ oops.
         "TRAILER.V17.U04",
         "TRAILER.V17.U05",
         "TRAILER.V17.U06",
-        "TRAILER.V12.VENTILATION",
+        "TRAILER.V17.U07",
         "TRAILER.V12.AIRLOCKS",
         "TRAILER.V12.NAME_KIRILL",
         "TRAILER.V12.QUOTE_22GB",
-        "TRAILER.V17.U11",
+        "TRAILER.V12.LORD_BIOMASS",
         "TRAILER.V12.NAME_CHRISTIAN",
         "TRAILER.V17.U13",
-        "TRAILER.V12.OFFLINE",
         "TRAILER.V12.NAME_EDIK",
+        "TRAILER.V17.U15",
         "TRAILER.V17.U16",
-        "TRAILER.V17.U17",
+        "TRAILER.V12.QUOTE_KHUKHRO",
         "TRAILER.V17.U18",
         "TRAILER.V17.U19",
-        "TRAILER.V17.U20",
         "TRAILER.V12.NAME_GORIN",
         "TRAILER.V12.QUOTE_GORIN",
+        "TRAILER.V17.U22",
         "TRAILER.V17.U23",
         "TRAILER.V17.U24",
         "TRAILER.V17.U25",
-        "TRAILER.V12.NAME_MAMUSIN",
-        "TRAILER.V17.U27",
-        "TRAILER.V17.U28",
-        "TRAILER.V17.U29",
-        "TRAILER.V17.U30",
+        "TRAILER.V17.U26",
         "TRAILER.V12.FINE",
+        "TRAILER.V12.NAME_MAMUSIN",
+        "TRAILER.V17.U29",
         "TRAILER.V12.STINGER"
       ],
-      "duration": 268.0,
+      "duration": 213.45,
       "opening": {
         "trackKey": "desolate_cry",
         "logoDisperseTime": 18.0,
@@ -2999,7 +2956,7 @@ oops.
         "titleFadeOutTime": 999.0,
         "cycleStartTime": 999.0,
         "cycleFadeOutTime": 999.0,
-        "introEndTime": 14.0,
+        "introEndTime": 10.0,
         "disclaimerStart": 0.4,
         "disclaimerTypeEnd": 5.4,
         "disclaimerHoldEnd": 6.8,
@@ -3012,31 +2969,47 @@ oops.
         "presentsText": "PRESENTS",
         "seriesSubtitle": "[ ХРОНИКИ ПРОДАКШН-КОВЧЕГА ]",
         "cycleText": "[ ЧЕТЫРНАДЦАТЫЙ ЦИКЛ ]",
-        "activeUntil": 14.0,
+        "activeUntil": 10.0,
         "timeMap": [
           {
             "time": 0.0,
             "sourceTime": 7.8
           },
           {
-            "time": 4.0,
-            "sourceTime": 10.5
+            "time": 2.6,
+            "sourceTime": 12.0
           },
           {
-            "time": 8.0,
-            "sourceTime": 14.5
+            "time": 4.2,
+            "sourceTime": 15.0
           },
           {
-            "time": 10.0,
-            "sourceTime": 16.5
+            "time": 5.6,
+            "sourceTime": 16.2
           },
           {
-            "time": 11.5,
+            "time": 6.8,
+            "sourceTime": 17.5
+          },
+          {
+            "time": 7.4,
             "sourceTime": 18.0
           },
           {
-            "time": 13.5,
+            "time": 10.0,
             "sourceTime": 21.0
+          },
+          {
+            "time": 187.99,
+            "sourceTime": 21.0
+          },
+          {
+            "time": 188.0,
+            "sourceTime": 188.0
+          },
+          {
+            "time": 195.0,
+            "sourceTime": 195.0
           }
         ]
       },
@@ -3049,14 +3022,14 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Анимированный космос · звёзды, лого Playbox на 10с, Morlock 7с под крик",
+      "label": "Анимированный космос · глитч-лого, Alien-текст с долгим фейдом",
       "start": {
         "type": "scene",
         "offset": 0.0
       },
       "end": {
         "type": "scene",
-        "offset": 23.0
+        "offset": 16.0
       },
       "assetId": "image:trailer-existing-starfield",
       "cleanExposure": 0
@@ -3066,14 +3039,14 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Лорд · Это полная хуйня (резкий срез после фразы)",
+      "label": "Лорд · Это полная хуйня (после шторки)",
       "start": {
         "type": "scene",
-        "offset": 23.0
+        "offset": 16.0
       },
       "end": {
         "type": "scene",
-        "offset": 24.7
+        "offset": 18.5
       },
       "assetId": "image:ai_lord_face_closeup_canonical_1080p",
       "cleanExposure": 0
@@ -3083,16 +3056,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Пауза · старт Death Star Riff на смене кадра",
+      "label": "Тронный зал Лорда · сейсмический эмбиент",
       "start": {
         "type": "scene",
-        "offset": 24.7
+        "offset": 18.5
       },
       "end": {
         "type": "scene",
-        "offset": 28.0
+        "offset": 19.6
       },
-      "assetId": "image:ship_cistam",
+      "assetId": "image:retro_film_ai_lord_throne_room_grand_eyes_v6",
       "cleanExposure": 0
     },
     {
@@ -3103,11 +3076,11 @@ oops.
       "label": "Лорд · Услышат. И попросят заткнуться.",
       "start": {
         "type": "scene",
-        "offset": 28.0
+        "offset": 19.6
       },
       "end": {
         "type": "scene",
-        "offset": 31.0
+        "offset": 22.8
       },
       "assetId": "image:ai_lord_face_eyes_macro_gemini_1080p",
       "cleanExposure": 0
@@ -3117,14 +3090,14 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Пауза · сразу ушли с лица Лорда",
+      "label": "ПЕРВЫЙ показ Ковчега · старт Death Star Riff",
       "start": {
         "type": "scene",
-        "offset": 31.0
+        "offset": 22.8
       },
       "end": {
         "type": "scene",
-        "offset": 34.5
+        "offset": 29.94
       },
       "assetId": "image:kovcheg_ark_ship_exterior_cistam",
       "cleanExposure": 0
@@ -3134,19 +3107,20 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Продакшен-Ковчег и цех варки Плейриума",
+      "label": "Цех варки Плейриума · ровно на «мы варим Плейриум»",
       "start": {
         "type": "scene",
-        "offset": 34.5
+        "offset": 29.94
       },
       "end": {
         "type": "scene",
-        "offset": 41.5
+        "offset": 32.0
       },
       "assetId": "image:retro_film_playrium_trap_conveyor_v1",
       "cleanExposure": 0
     },
     {
+      "fadeOut": 0.45,
       "id": "v17.frame.07",
       "sceneId": "TRAILER",
       "trackId": "V1",
@@ -3154,11 +3128,11 @@ oops.
       "label": "Тяжёлый цифровой наркотик · человек со смартфоном",
       "start": {
         "type": "scene",
-        "offset": 41.5
+        "offset": 32.0
       },
       "end": {
         "type": "scene",
-        "offset": 46.5
+        "offset": 34.8
       },
       "assetId": "image:humanoid_zombie_smartphone_v1",
       "cleanExposure": 0
@@ -3171,16 +3145,18 @@ oops.
       "label": "Чёрный · Они съебались на край Вселенной...",
       "start": {
         "type": "scene",
-        "offset": 46.5
+        "offset": 34.8
       },
       "end": {
         "type": "scene",
-        "offset": 52.5
+        "offset": 36.8
       },
       "assetId": "image:trailer-impact-black",
       "cleanExposure": 0
     },
     {
+      "fadeIn": 0.25,
+      "fadeOut": 0.4,
       "id": "v17.frame.09",
       "sceneId": "TRAILER",
       "trackId": "V1",
@@ -3188,11 +3164,11 @@ oops.
       "label": "Из кают работать запрещено",
       "start": {
         "type": "scene",
-        "offset": 52.5
+        "offset": 36.8
       },
       "end": {
         "type": "scene",
-        "offset": 54.6
+        "offset": 39.0
       },
       "assetId": "image:retro_film_airlock_gatekeeper_gemini_v1",
       "cleanExposure": 0
@@ -3202,67 +3178,70 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Пауза + Чёрный · Чтобы всё равно сидеть в офисе",
+      "label": "Чёрный · Чтобы всё равно сидеть в офисе",
       "start": {
         "type": "scene",
-        "offset": 54.6
+        "offset": 39.0
       },
       "end": {
         "type": "scene",
-        "offset": 60.5
+        "offset": 41.0
       },
       "assetId": "image:trailer-impact-black",
       "cleanExposure": 0
     },
     {
+      "fadeIn": 0.25,
       "id": "v17.frame.11",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Только опенспейс, Celeron и живое присутствие (без затяжки!)",
+      "label": "Только опенспейс, Celeron и живое присутствие (симметричная композиция)",
       "start": {
         "type": "scene",
-        "offset": 60.5
+        "offset": 41.0
       },
       "end": {
         "type": "scene",
-        "offset": 67.0
+        "offset": 46.1
       },
-      "assetId": "image:retro_film_feed_tubes_coders_v7",
+      "assetId": "image:retro_film_openspace_ventilation_gemini_v1",
       "cleanExposure": 0
     },
     {
+      "fadeIn": 0.25,
       "id": "v17.frame.12",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Лорд · Производительность передаётся воздушно-капельным путём",
+      "label": "Офлайн · кто реально потеет, а кто сдох за монитором",
       "start": {
         "type": "scene",
-        "offset": 67.0
+        "offset": 46.1
       },
       "end": {
         "type": "scene",
-        "offset": 72.5
+        "offset": 52.6
       },
-      "assetId": "image:ai_lord_throne_book_reading_narrator",
+      "assetId": "image:retro_film_coders_openspace_desiccated_corpse_v13",
       "cleanExposure": 0
     },
     {
+      "fadeOut": 0.45,
       "id": "v17.frame.13",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Чёрный · Один корабль / 20 тысяч приматов / Разумная жизнь",
+      "label": "Лорд · Производительность (фейд в темноту под бит)",
       "start": {
         "type": "scene",
-        "offset": 72.5
+        "offset": 52.6
       },
       "end": {
         "type": "scene",
-        "offset": 86.5
+        "offset": 56.7
       },
-      "assetId": "image:trailer-impact-black",
+      "assetId": "image:ai_lord_throne_book_reading_narrator",
       "cleanExposure": 0
     },
     {
@@ -3270,33 +3249,35 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Вентиляция и корпоративная культура",
+      "label": "Чёрный · Один корабль",
       "start": {
         "type": "scene",
-        "offset": 86.5
+        "offset": 56.7
       },
       "end": {
         "type": "scene",
-        "offset": 93.5
+        "offset": 58.5
       },
-      "assetId": "image:retro_film_openspace_ventilation_gemini_v1",
+      "assetId": "image:trailer-impact-black",
       "cleanExposure": 0
     },
     {
+      "fadeIn": 0.2,
+      "fadeOut": 0.4,
       "id": "v17.frame.15",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Пауза перед шлюзами",
+      "label": "Микроволновка (без шторки)",
       "start": {
         "type": "scene",
-        "offset": 93.5
+        "offset": 58.5
       },
       "end": {
         "type": "scene",
-        "offset": 96.5
+        "offset": 60.3
       },
-      "assetId": "image:kovcheg_ark_ship_exterior_cistam",
+      "assetId": "image:retro_film_openspace_microwave_fish_smell_gpt_v1",
       "cleanExposure": 0
     },
     {
@@ -3304,33 +3285,35 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Персонал ценит · шлюзы заварили",
+      "label": "Чёрный · Двадцать тысяч приматов",
       "start": {
         "type": "scene",
-        "offset": 96.5
+        "offset": 60.3
       },
       "end": {
         "type": "scene",
-        "offset": 105.0
+        "offset": 62.1
       },
-      "assetId": "image:retro_film_airlock_gatekeeper_gemini_v1",
+      "assetId": "image:trailer-impact-black",
       "cleanExposure": 0
     },
     {
+      "fadeIn": 0.2,
+      "fadeOut": 0.4,
       "id": "v17.frame.17",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Пауза после шлюзов",
+      "label": "Дух Полишинга с подписью (без шторки)",
       "start": {
         "type": "scene",
-        "offset": 105.0
+        "offset": 62.1
       },
       "end": {
         "type": "scene",
-        "offset": 108.5
+        "offset": 64.7
       },
-      "assetId": "image:kovcheg_ark_ship_exterior_cistam",
+      "assetId": "image:retro_film_warp_daemon_polishing_spirit_v4",
       "cleanExposure": 0
     },
     {
@@ -3338,33 +3321,34 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Кирилл Берёзкин (соло) · нафармилось 22 ГБ",
+      "label": "Чёрный · Разумная жизнь в чатах не обнаружена",
       "start": {
         "type": "scene",
-        "offset": 108.5
+        "offset": 64.7
       },
       "end": {
         "type": "scene",
-        "offset": 116.2
+        "offset": 66.7
       },
-      "assetId": "image:media/visual/generated/Gui/full-portraits/retro_film_kirill_beryozkin_v2.png",
+      "assetId": "image:trailer-impact-black",
       "cleanExposure": 0
     },
     {
+      "fadeIn": 0.25,
       "id": "v17.frame.19",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Заражение мутантами · 346 мутантов на микрочипах",
+      "label": "ИИ-Лорд · Шлюзы заварили — эти неблагодарные суки…",
       "start": {
         "type": "scene",
-        "offset": 116.2
+        "offset": 66.7
       },
       "end": {
         "type": "scene",
-        "offset": 126.5
+        "offset": 72.9
       },
-      "assetId": "image:retro_film_macro_facehugger_critters_microchip_3",
+      "assetId": "image:ai_lord_throne_book_reading_narrator",
       "cleanExposure": 0
     },
     {
@@ -3372,16 +3356,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Кристиан · oops.",
+      "label": "Ковчег в полёте · пауза после шлюзов",
       "start": {
         "type": "scene",
-        "offset": 126.5
+        "offset": 72.9
       },
       "end": {
         "type": "scene",
-        "offset": 132.5
+        "offset": 74.4
       },
-      "assetId": "image:retro_film_kristian_repository_guardian_v2",
+      "assetId": "image:kovcheg_ark_ship_exterior_cistam",
       "cleanExposure": 0
     },
     {
@@ -3389,16 +3373,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Офлайн · курилка/опенспейс",
+      "label": "Кирилл Берёзкин (соло) · нафармилось 22 ГБ",
       "start": {
         "type": "scene",
-        "offset": 132.5
+        "offset": 74.4
       },
       "end": {
         "type": "scene",
-        "offset": 141.7
+        "offset": 81.3
       },
-      "assetId": "image:retro_film_openspace_smoking_room_large_window_mold_gemini_v2",
+      "assetId": "image:media/visual/generated/Gui/full-portraits/retro_film_kirill_beryozkin_v2.png",
       "cleanExposure": 0
     },
     {
@@ -3406,16 +3390,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Пауза · ушли в зал",
+      "label": "Пульсирующая масса живой плоти сервера (кадр из хроник)",
       "start": {
         "type": "scene",
-        "offset": 141.7
+        "offset": 81.3
       },
       "end": {
         "type": "scene",
-        "offset": 145.0
+        "offset": 87.1
       },
-      "assetId": "image:retro_film_ai_lord_throne_room_grand_eyes_v6",
+      "assetId": "image:retro_film_server_mold_human_teeth_2",
       "cleanExposure": 0
     },
     {
@@ -3423,16 +3407,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Эдик · простые решения",
+      "label": "Кристиан · oops. (ранняя читаемая реакция)",
       "start": {
         "type": "scene",
-        "offset": 145.0
+        "offset": 87.1
       },
       "end": {
         "type": "scene",
-        "offset": 152.0
+        "offset": 90.1
       },
-      "assetId": "image:retro_warhammer_eduard_levin_gpt_v3",
+      "assetId": "image:retro_film_kristian_repository_guardian_v2",
       "cleanExposure": 0
     },
     {
@@ -3440,16 +3424,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Артём Хухро · роботизированная корова",
+      "label": "Ковчег в полёте · проигрыш после упс",
       "start": {
         "type": "scene",
-        "offset": 152.0
+        "offset": 90.1
       },
       "end": {
         "type": "scene",
-        "offset": 162.2
+        "offset": 92.3
       },
-      "assetId": "image:retro_film_artem_khukhro_guyver_gemini_v19",
+      "assetId": "image:kovcheg_ark_ship_exterior_cistam",
       "cleanExposure": 0
     },
     {
@@ -3457,14 +3441,48 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Егор Ткачёв · стреляет лазером и уничтожает города",
+      "label": "Эдик · простые решения",
       "start": {
         "type": "scene",
-        "offset": 162.2
+        "offset": 92.3
       },
       "end": {
         "type": "scene",
-        "offset": 169.0
+        "offset": 97.7
+      },
+      "assetId": "image:retro_warhammer_eduard_levin_gpt_v3",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.26",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Артём Хухро · корова роботизированная (без «я б поиграл»)",
+      "start": {
+        "type": "scene",
+        "offset": 97.7
+      },
+      "end": {
+        "type": "scene",
+        "offset": 107.2
+      },
+      "assetId": "image:retro_film_artem_khukhro_guyver_gemini_v19",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.27",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Егор Ткачёв · стреляет лазером и уничтожает города",
+      "start": {
+        "type": "scene",
+        "offset": 107.2
+      },
+      "end": {
+        "type": "scene",
+        "offset": 113.6
       },
       "assetId": "image:retro_horror_film_egor_mickey_vat_v14",
       "cleanExposure": 0
@@ -3474,50 +3492,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Кибер-корова + музыкальная пауза",
+      "label": "Кибер-корова · сначала картинка",
       "start": {
         "type": "scene",
-        "offset": 169.0
+        "offset": 113.6
       },
       "end": {
         "type": "scene",
-        "offset": 173.5
+        "offset": 116.1
       },
       "assetId": "image:retro_film_space_cyber_cow_lasers_gemini_v1",
-      "cleanExposure": 0
-    },
-    {
-      "id": "v17.frame.27",
-      "sceneId": "TRAILER",
-      "trackId": "V1",
-      "kind": "frame",
-      "label": "Алексей Горин · старт 2-й части песни на смене кадра",
-      "start": {
-        "type": "scene",
-        "offset": 173.5
-      },
-      "end": {
-        "type": "scene",
-        "offset": 184.0
-      },
-      "assetId": "image:retro_film_gorin_batman_cowl_gemini_v20",
-      "cleanExposure": 0
-    },
-    {
-      "id": "v17.frame.28",
-      "sceneId": "TRAILER",
-      "trackId": "V1",
-      "kind": "frame",
-      "label": "Питательные трубки · пока в станке есть плейбак",
-      "start": {
-        "type": "scene",
-        "offset": 184.0
-      },
-      "end": {
-        "type": "scene",
-        "offset": 188.5
-      },
-      "assetId": "image:retro_film_feed_tubes_coders_v7",
       "cleanExposure": 0
     },
     {
@@ -3525,16 +3509,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Био-узел с лязгом отваливается от станины",
+      "label": "Видео · Корова уничтожает (потом видео со звуком)",
       "start": {
         "type": "scene",
-        "offset": 188.5
+        "offset": 116.1
       },
       "end": {
         "type": "scene",
-        "offset": 197.5
+        "offset": 121.1
       },
-      "assetId": "image:retro_film_coders_openspace_desiccated_corpse_v13",
+      "assetId": "video:cow_destroys",
       "cleanExposure": 0
     },
     {
@@ -3542,16 +3526,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Клиентархи · визуал брать не стоит :)",
+      "label": "Лорд · старт трека «заварил бы в консерву» (без шторки)",
       "start": {
         "type": "scene",
-        "offset": 197.5
+        "offset": 121.1
       },
       "end": {
         "type": "scene",
-        "offset": 201.3
+        "offset": 123.1
       },
-      "assetId": "image:retro_film_clientarch_fleet_revisions_volley_v1",
+      "assetId": "image:retro_film_ai_lord_throne_room_grand_eyes_v6",
       "cleanExposure": 0
     },
     {
@@ -3559,16 +3543,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Максим Мамусин · Заебись",
+      "label": "Алексей Горин · без смены трека",
       "start": {
         "type": "scene",
-        "offset": 201.3
+        "offset": 123.1
       },
       "end": {
         "type": "scene",
-        "offset": 207.5
+        "offset": 131.1
       },
-      "assetId": "image:retro_film_maksim_mamusin_android_coding_gemini_pro_v8",
+      "assetId": "image:retro_film_gorin_batman_cowl_gemini_v20",
       "cleanExposure": 0
     },
     {
@@ -3576,14 +3560,14 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Концерт · Квартальный отчёт",
+      "label": "Концерт · «в металл заварил бы» (часть 1)",
       "start": {
         "type": "scene",
-        "offset": 207.5
+        "offset": 131.1
       },
       "end": {
         "type": "scene",
-        "offset": 211.5
+        "offset": 133.4
       },
       "assetId": "image:ai_lord_concert_arena_wide",
       "cleanExposure": 0
@@ -3593,16 +3577,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Алтарь Notion · дату начала не поставил никто",
+      "label": "Концерт · «в металл заварил бы» (часть 2)",
       "start": {
         "type": "scene",
-        "offset": 211.5
+        "offset": 133.4
       },
       "end": {
         "type": "scene",
-        "offset": 218.1
+        "offset": 135.7
       },
-      "assetId": "image:retro_film_act2_dashboard_altar_crypt_gemini_v1",
+      "assetId": "image:01_calm_wing_profile",
       "cleanExposure": 0
     },
     {
@@ -3610,16 +3594,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Концерт · музыкальная пауза на 3-й минуте",
+      "label": "Питательные трубки · пока в станке есть плейбак",
       "start": {
         "type": "scene",
-        "offset": 218.1
+        "offset": 135.7
       },
       "end": {
         "type": "scene",
-        "offset": 222.3
+        "offset": 139.9
       },
-      "assetId": "image:ai_lord_calm_singing",
+      "assetId": "image:retro_film_feed_tubes_coders_v7",
       "cleanExposure": 0
     },
     {
@@ -3627,16 +3611,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Акции обваливаются · совет директоров выпрыгивает в шлюз",
+      "label": "Нет плейбаков — био-узел отваливается от станины",
       "start": {
         "type": "scene",
-        "offset": 222.3
+        "offset": 139.9
       },
       "end": {
         "type": "scene",
-        "offset": 232.0
+        "offset": 146.2
       },
-      "assetId": "image:retro_film_clientarch_billionaires_space_freeze_gemini_v10",
+      "assetId": "image:retro_film_coders_openspace_desiccated_corpse_v13",
       "cleanExposure": 0
     },
     {
@@ -3644,33 +3628,34 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Тронный зал · В остальном всё прекрасно",
+      "label": "Концерт · 2 строки песни (часть 1)",
       "start": {
         "type": "scene",
-        "offset": 232.0
+        "offset": 146.2
       },
       "end": {
         "type": "scene",
-        "offset": 238.5
+        "offset": 148.5
       },
-      "assetId": "image:retro_film_ai_lord_throne_room_grand_eyes_v6",
+      "assetId": "image:02_calm_audience_pov",
       "cleanExposure": 0
     },
     {
+      "fadeOut": 0.4,
       "id": "v17.frame.37",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Концерт · зал на финальных титрах",
+      "label": "Концерт · 2 строки песни (часть 2)",
       "start": {
         "type": "scene",
-        "offset": 238.5
+        "offset": 148.5
       },
       "end": {
         "type": "scene",
-        "offset": 243.3
+        "offset": 150.8
       },
-      "assetId": "image:02_calm_audience_pov",
+      "assetId": "image:ai_lord_calm_singing",
       "cleanExposure": 0
     },
     {
@@ -3678,33 +3663,34 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Концерт · сцена сбоку на титрах",
+      "label": "Чёрный · Квартальный отчёт",
       "start": {
         "type": "scene",
-        "offset": 243.3
+        "offset": 150.8
       },
       "end": {
         "type": "scene",
-        "offset": 248.8
+        "offset": 153.0
       },
-      "assetId": "image:01_calm_wing_profile",
+      "assetId": "image:trailer-impact-black",
       "cleanExposure": 0
     },
     {
+      "fadeIn": 0.25,
       "id": "v17.frame.39",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Концерт · вид со сцены на зал",
+      "label": "Алтарь Notion · дату начала не поставил никто",
       "start": {
         "type": "scene",
-        "offset": 248.8
+        "offset": 153.0
       },
       "end": {
         "type": "scene",
-        "offset": 252.5
+        "offset": 159.8
       },
-      "assetId": "image:03_calm_over_shoulder",
+      "assetId": "image:retro_film_act2_dashboard_altar_crypt_gemini_v1",
       "cleanExposure": 0
     },
     {
@@ -3712,16 +3698,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Концерт · пик финала",
+      "label": "Концерт · 2 строки песни (часть 1)",
       "start": {
         "type": "scene",
-        "offset": 252.5
+        "offset": 159.8
       },
       "end": {
         "type": "scene",
-        "offset": 255.0
+        "offset": 162.1
       },
-      "assetId": "image:ai_lord_concert_extreme_low_angle",
+      "assetId": "image:03_calm_over_shoulder",
       "cleanExposure": 0
     },
     {
@@ -3729,16 +3715,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Логотип «Сыгравший в ящик» на чёрном экране",
+      "label": "Концерт · 2 строки песни (часть 2)",
       "start": {
         "type": "scene",
-        "offset": 255.0
+        "offset": 162.1
       },
       "end": {
         "type": "scene",
-        "offset": 261.5
+        "offset": 164.4
       },
-      "assetId": "image:series_title_logo",
+      "assetId": "image:ai_lord_concert_arena_wide",
       "cleanExposure": 0
     },
     {
@@ -3746,16 +3732,290 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
-      "label": "Чёрный · финальный стингер Лорда",
+      "label": "Совет директоров клиентархов · выпрыгивает в шлюз",
       "start": {
         "type": "scene",
-        "offset": 261.5
+        "offset": 164.4
       },
       "end": {
         "type": "scene",
-        "offset": 268.0
+        "offset": 172.4
+      },
+      "assetId": "image:retro_film_clientarch_billionaires_space_freeze_gemini_v10",
+      "cleanExposure": 0
+    },
+    {
+      "fadeOut": 0.45,
+      "id": "v17.frame.43",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Тронный зал · В остальном всё прекрасно (фейд в темноту)",
+      "start": {
+        "type": "scene",
+        "offset": 172.4
+      },
+      "end": {
+        "type": "scene",
+        "offset": 178.9
+      },
+      "assetId": "image:retro_film_ai_lord_throne_room_grand_eyes_v6",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.44",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Чёрный · События вымышлены",
+      "start": {
+        "type": "scene",
+        "offset": 178.9
+      },
+      "end": {
+        "type": "scene",
+        "offset": 180.8
       },
       "assetId": "image:trailer-impact-black",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.45",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Концерт · быстрая склейка под бит (1)",
+      "start": {
+        "type": "scene",
+        "offset": 180.8
+      },
+      "end": {
+        "type": "scene",
+        "offset": 182.1
+      },
+      "assetId": "image:02_calm_audience_pov",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.46",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Концерт · быстрая склейка под бит (2)",
+      "start": {
+        "type": "scene",
+        "offset": 182.1
+      },
+      "end": {
+        "type": "scene",
+        "offset": 183.4
+      },
+      "assetId": "image:03_calm_over_shoulder",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.47",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Чёрный · От создателей триллера",
+      "start": {
+        "type": "scene",
+        "offset": 183.4
+      },
+      "end": {
+        "type": "scene",
+        "offset": 185.7
+      },
+      "assetId": "image:trailer-impact-black",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.48",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Концерт · быстрая склейка под бит (3)",
+      "start": {
+        "type": "scene",
+        "offset": 185.7
+      },
+      "end": {
+        "type": "scene",
+        "offset": 187.0
+      },
+      "assetId": "image:ai_lord_calm_singing",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.49",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Концерт · быстрая склейка под бит (4)",
+      "start": {
+        "type": "scene",
+        "offset": 187.0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 188.3
+      },
+      "assetId": "image:01_calm_wing_profile",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.50",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Концерт · зал перед рёвом (5)",
+      "start": {
+        "type": "scene",
+        "offset": 188.3
+      },
+      "end": {
+        "type": "scene",
+        "offset": 189.6
+      },
+      "assetId": "image:ai_lord_concert_arena_wide",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.51",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Концерт · разгон перед титром (6)",
+      "start": {
+        "type": "scene",
+        "offset": 189.6
+      },
+      "end": {
+        "type": "scene",
+        "offset": 190.9
+      },
+      "assetId": "image:02_calm_audience_pov",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.52",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Чёрный · Хуй знает когда",
+      "start": {
+        "type": "scene",
+        "offset": 190.9
+      },
+      "end": {
+        "type": "scene",
+        "offset": 192.7
+      },
+      "assetId": "image:trailer-impact-black",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.53",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Концерт · нарастание рёва толпы",
+      "start": {
+        "type": "scene",
+        "offset": 192.7
+      },
+      "end": {
+        "type": "scene",
+        "offset": 194.5
+      },
+      "assetId": "image:03_calm_over_shoulder",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.54",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Анимация космоса + логотип «Сыгравший в ящик» на максимальном рёве толпы",
+      "start": {
+        "type": "scene",
+        "offset": 194.5
+      },
+      "end": {
+        "type": "scene",
+        "offset": 201.0
+      },
+      "assetId": "image:trailer-existing-starfield",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.55",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Максим Мамусин · Заебись",
+      "start": {
+        "type": "scene",
+        "offset": 201.0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 204.0
+      },
+      "assetId": "image:retro_film_maksim_mamusin_android_coding_gemini_pro_v8",
+      "cleanExposure": 0
+    },
+    {
+      "fadeOut": 0.45,
+      "id": "v17.frame.56",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "ИИ-Лорд · Трейлер окончен. До понедельника!",
+      "start": {
+        "type": "scene",
+        "offset": 204.0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 209.0
+      },
+      "assetId": "image:ai_lord_face_closeup_canonical_1080p",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.57",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Чёрный · финальная музыка доигрывается до конца, затем райзер",
+      "start": {
+        "type": "scene",
+        "offset": 209.0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 212.2
+      },
+      "assetId": "image:trailer-impact-black",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.58",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Дисней с рукой · синхронизирован с пиком звука райзера",
+      "start": {
+        "type": "scene",
+        "offset": 212.2
+      },
+      "end": {
+        "type": "scene",
+        "offset": 213.45
+      },
+      "assetId": "image:retro_horror_film_mickey_biovat_slime_gpt_v8",
       "cleanExposure": 0
     },
     {
@@ -3763,15 +4023,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V2",
       "kind": "image",
+      "layout": "screenshot",
       "label": "Переписка Хухро · корова с лучом",
       "assetId": "image:07a_cow_khukhro",
       "start": {
         "type": "scene",
-        "offset": 153.8
+        "offset": 98.9
       },
       "end": {
         "type": "scene",
-        "offset": 161.8
+        "offset": 107.0
       },
       "transform": {
         "x": 0.74,
@@ -3785,15 +4046,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V2",
       "kind": "image",
+      "layout": "screenshot",
       "label": "Переписка Ткачёва · лазер из вымени",
       "assetId": "image:07b_cow_tkachev",
       "start": {
         "type": "scene",
-        "offset": 163.6
+        "offset": 108.5
       },
       "end": {
         "type": "scene",
-        "offset": 168.8
+        "offset": 113.5
       },
       "transform": {
         "x": 0.74,
@@ -3807,7 +4069,32 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "V3",
       "kind": "nameplate",
+      "text": "ДУХ ПОЛИШИНГА",
+      "title": "Космический демон бесконечных правок",
+      "color": "#9d4edd",
+      "layout": "character",
+      "typewriter": true,
+      "transform": {
+        "x": 0.04,
+        "y": 0.05,
+        "width": 0.7,
+        "opacity": 1
+      },
+      "start": {
+        "type": "scene",
+        "offset": 62.1
+      },
+      "end": {
+        "type": "scene",
+        "offset": 64.6
+      }
+    },
+    {
       "avatarAssetId": "image:avatar_kirill",
+      "id": "v17.badge.02",
+      "sceneId": "TRAILER",
+      "trackId": "V3",
+      "kind": "nameplate",
       "text": "КИРИЛЛ БЕРЁЗКИН",
       "title": "Магистр Циклической Несовместимости",
       "color": "#f72585",
@@ -3821,19 +4108,19 @@ oops.
       },
       "start": {
         "type": "scene",
-        "offset": 108.5
+        "offset": 74.4
       },
       "end": {
         "type": "scene",
-        "offset": 116.0
+        "offset": 81.1
       }
     },
     {
-      "id": "v17.badge.02",
+      "avatarAssetId": "image:avatar_christian",
+      "id": "v17.badge.03",
       "sceneId": "TRAILER",
       "trackId": "V3",
       "kind": "nameplate",
-      "avatarAssetId": "image:avatar_christian",
       "text": "Кристиан",
       "title": "Хранитель Чистой Ветки",
       "color": "#06d6a0",
@@ -3847,19 +4134,19 @@ oops.
       },
       "start": {
         "type": "scene",
-        "offset": 126.5
+        "offset": 87.1
       },
       "end": {
         "type": "scene",
-        "offset": 131.5
+        "offset": 89.9
       }
     },
     {
-      "id": "v17.badge.03",
+      "avatarAssetId": "image:avatar_eduard",
+      "id": "v17.badge.04",
       "sceneId": "TRAILER",
       "trackId": "V3",
       "kind": "nameplate",
-      "avatarAssetId": "image:avatar_eduard",
       "text": "ЭДУАРД ЛЕВИН",
       "title": "Зодчий Игрового Замысла",
       "color": "#06d6a0",
@@ -3873,19 +4160,19 @@ oops.
       },
       "start": {
         "type": "scene",
-        "offset": 145.0
+        "offset": 92.3
       },
       "end": {
         "type": "scene",
-        "offset": 151.2
+        "offset": 97.5
       }
     },
     {
-      "id": "v17.badge.04",
+      "avatarAssetId": "image:avatar_huhro",
+      "id": "v17.badge.05",
       "sceneId": "TRAILER",
       "trackId": "V3",
       "kind": "nameplate",
-      "avatarAssetId": "image:avatar_huhro",
       "text": "АРТЁМ ХУХРО",
       "title": "Техноэкзорцист Графической Скверны",
       "color": "#e76f51",
@@ -3899,19 +4186,19 @@ oops.
       },
       "start": {
         "type": "scene",
-        "offset": 152.0
+        "offset": 97.7
       },
       "end": {
         "type": "scene",
-        "offset": 161.8
+        "offset": 107.0
       }
     },
     {
-      "id": "v17.badge.05",
+      "avatarAssetId": "image:avatar_egor",
+      "id": "v17.badge.06",
       "sceneId": "TRAILER",
       "trackId": "V3",
       "kind": "nameplate",
-      "avatarAssetId": "image:avatar_egor",
       "text": "ЕГОР ТКАЧЁВ",
       "title": "Преподобный Толкователь Воли Клиентархов",
       "color": "#fb8500",
@@ -3925,19 +4212,19 @@ oops.
       },
       "start": {
         "type": "scene",
-        "offset": 162.2
+        "offset": 107.2
       },
       "end": {
         "type": "scene",
-        "offset": 169.0
+        "offset": 113.5
       }
     },
     {
-      "id": "v17.badge.06",
+      "avatarAssetId": "image:avatar_gorin",
+      "id": "v17.badge.07",
       "sceneId": "TRAILER",
       "trackId": "V3",
       "kind": "nameplate",
-      "avatarAssetId": "image:avatar_gorin",
       "text": "АЛЕКСЕЙ ГОРИН",
       "title": "Верховный Надзиратель Конвейера",
       "color": "#ffd166",
@@ -3951,19 +4238,44 @@ oops.
       },
       "start": {
         "type": "scene",
-        "offset": 173.5
+        "offset": 123.1
       },
       "end": {
         "type": "scene",
-        "offset": 182.5
+        "offset": 130.7
       }
     },
     {
-      "id": "v17.badge.07",
+      "id": "v17.badge.08",
       "sceneId": "TRAILER",
       "trackId": "V3",
       "kind": "nameplate",
+      "text": "СОВЕТ ДИРЕКТОРОВ КЛИЕНТАРХОВ",
+      "title": "Паническое катапультирование в открытый шлюз",
+      "color": "#e63946",
+      "layout": "character",
+      "typewriter": true,
+      "transform": {
+        "x": 0.04,
+        "y": 0.05,
+        "width": 0.7,
+        "opacity": 1
+      },
+      "start": {
+        "type": "scene",
+        "offset": 164.4
+      },
+      "end": {
+        "type": "scene",
+        "offset": 172.2
+      }
+    },
+    {
       "avatarAssetId": "image:avatar_mamusin",
+      "id": "v17.badge.09",
+      "sceneId": "TRAILER",
+      "trackId": "V3",
+      "kind": "nameplate",
       "text": "МАКСИМ МАМУСИН",
       "title": "Палач Старого Стека",
       "color": "#48cae4",
@@ -3977,11 +4289,11 @@ oops.
       },
       "start": {
         "type": "scene",
-        "offset": 201.3
+        "offset": 201.0
       },
       "end": {
         "type": "scene",
-        "offset": 206.8
+        "offset": 203.8
       }
     },
     {
@@ -3990,17 +4302,17 @@ oops.
       "trackId": "V4",
       "kind": "screen",
       "screenStyle": "title",
-      "label": "В КОСМОСЕ НИКТО НЕ УСЛЫШИТ ТВОЙ КРИК.",
+      "label": "В КОСМОСЕ НИКТО\nНЕ УСЛЫШИТ ТВОЙ КРИК",
       "start": {
         "type": "scene",
-        "offset": 16.0
+        "offset": 10.0
       },
       "end": {
         "type": "scene",
-        "offset": 22.8
+        "offset": 15.9
       },
-      "text": "В КОСМОСЕ НИКТО НЕ УСЛЫШИТ ТВОЙ КРИК.",
-      "fadeOut": 0.2,
+      "text": "В КОСМОСЕ НИКТО\nНЕ УСЛЫШИТ ТВОЙ КРИК",
+      "fadeOut": 2.2,
       "transform": {
         "x": 0.5,
         "y": 0.5,
@@ -4014,17 +4326,17 @@ oops.
       "trackId": "V4",
       "kind": "screen",
       "screenStyle": "title",
-      "label": "ОНИ СЪЕБАЛИСЬ НА КРАЙ ВСЕЛЕННОЙ...",
+      "label": "ОНИ СЪЕБАЛИСЬ\nНА КРАЙ ВСЕЛЕННОЙ",
       "start": {
         "type": "scene",
-        "offset": 46.5
+        "offset": 34.8
       },
       "end": {
         "type": "scene",
-        "offset": 50.2
+        "offset": 36.7
       },
-      "text": "ОНИ СЪЕБАЛИСЬ НА КРАЙ ВСЕЛЕННОЙ...",
-      "fadeOut": 0.2,
+      "text": "ОНИ СЪЕБАЛИСЬ\nНА КРАЙ ВСЕЛЕННОЙ",
+      "fadeOut": 0.15,
       "transform": {
         "x": 0.5,
         "y": 0.5,
@@ -4038,17 +4350,17 @@ oops.
       "trackId": "V4",
       "kind": "screen",
       "screenStyle": "title",
-      "label": "ЧТОБЫ ВСЁ РАВНО СИДЕТЬ В ОФИСЕ.",
+      "label": "ЧТОБЫ ВСЁ РАВНО\nСИДЕТЬ В ОФИСЕ",
       "start": {
         "type": "scene",
-        "offset": 55.5
+        "offset": 39.0
       },
       "end": {
         "type": "scene",
-        "offset": 59.0
+        "offset": 40.9
       },
-      "text": "ЧТОБЫ ВСЁ РАВНО СИДЕТЬ В ОФИСЕ.",
-      "fadeOut": 0.2,
+      "text": "ЧТОБЫ ВСЁ РАВНО\nСИДЕТЬ В ОФИСЕ",
+      "fadeOut": 0.15,
       "transform": {
         "x": 0.5,
         "y": 0.5,
@@ -4062,17 +4374,17 @@ oops.
       "trackId": "V4",
       "kind": "screen",
       "screenStyle": "title",
-      "label": "ОДИН КОРАБЛЬ.",
+      "label": "ОДИН КОРАБЛЬ",
       "start": {
         "type": "scene",
-        "offset": 72.5
+        "offset": 56.7
       },
       "end": {
         "type": "scene",
-        "offset": 75.5
+        "offset": 58.4
       },
-      "text": "ОДИН КОРАБЛЬ.",
-      "fadeOut": 0.2,
+      "text": "ОДИН КОРАБЛЬ",
+      "fadeOut": 0.15,
       "transform": {
         "x": 0.5,
         "y": 0.5,
@@ -4086,17 +4398,17 @@ oops.
       "trackId": "V4",
       "kind": "screen",
       "screenStyle": "title",
-      "label": "ДВАДЦАТЬ ТЫСЯЧ ПРИМАТОВ.",
+      "label": "ДВАДЦАТЬ ТЫСЯЧ\nПРИМАТОВ",
       "start": {
         "type": "scene",
-        "offset": 76.5
+        "offset": 60.3
       },
       "end": {
         "type": "scene",
-        "offset": 79.5
+        "offset": 62.0
       },
-      "text": "ДВАДЦАТЬ ТЫСЯЧ ПРИМАТОВ.",
-      "fadeOut": 0.2,
+      "text": "ДВАДЦАТЬ ТЫСЯЧ\nПРИМАТОВ",
+      "fadeOut": 0.15,
       "transform": {
         "x": 0.5,
         "y": 0.5,
@@ -4110,17 +4422,17 @@ oops.
       "trackId": "V4",
       "kind": "screen",
       "screenStyle": "title",
-      "label": "РАЗУМНАЯ ЖИЗНЬ В ЧАТАХ НЕ ОБНАРУЖЕНА.",
+      "label": "РАЗУМНАЯ ЖИЗНЬ В ЧАТАХ\nНЕ ОБНАРУЖЕНА",
       "start": {
         "type": "scene",
-        "offset": 81.5
+        "offset": 64.7
       },
       "end": {
         "type": "scene",
-        "offset": 85.4
+        "offset": 66.6
       },
-      "text": "РАЗУМНАЯ ЖИЗНЬ В ЧАТАХ НЕ ОБНАРУЖЕНА.",
-      "fadeOut": 0.2,
+      "text": "РАЗУМНАЯ ЖИЗНЬ В ЧАТАХ\nНЕ ОБНАРУЖЕНА",
+      "fadeOut": 0.15,
       "transform": {
         "x": 0.5,
         "y": 0.5,
@@ -4134,17 +4446,17 @@ oops.
       "trackId": "V4",
       "kind": "screen",
       "screenStyle": "title",
-      "label": "ХУЛИ ВЫ ЛЫБИТЕСЬ? ЭТО ВАШ КВАРТАЛЬНЫЙ ОТЧЁТ.",
+      "label": "ВАМ СМЕШНО, БЛЯДЬ?\nЭТО ВАШ КВАРТАЛЬНЫЙ ОТЧЁТ",
       "start": {
         "type": "scene",
-        "offset": 207.5
+        "offset": 150.8
       },
       "end": {
         "type": "scene",
-        "offset": 211.9
+        "offset": 152.9
       },
-      "text": "ХУЛИ ВЫ ЛЫБИТЕСЬ? ЭТО ВАШ КВАРТАЛЬНЫЙ ОТЧЁТ.",
-      "fadeOut": 0.2,
+      "text": "ВАМ СМЕШНО, БЛЯДЬ?\nЭТО ВАШ КВАРТАЛЬНЫЙ ОТЧЁТ",
+      "fadeOut": 0.15,
       "transform": {
         "x": 0.5,
         "y": 0.5,
@@ -4158,17 +4470,17 @@ oops.
       "trackId": "V4",
       "kind": "screen",
       "screenStyle": "title",
-      "label": "СОБЫТИЯ ВЫМЫШЛЕНЫ. ПРОЁБЫ — ДОКУМЕНТАЛЬНЫЕ.",
+      "label": "СОБЫТИЯ ВЫМЫШЛЕНЫ.\nПРОЁБЫ — ДОКУМЕНТАЛЬНЫЕ",
       "start": {
         "type": "scene",
-        "offset": 238.8
+        "offset": 178.9
       },
       "end": {
         "type": "scene",
-        "offset": 243.2
+        "offset": 180.7
       },
-      "text": "СОБЫТИЯ ВЫМЫШЛЕНЫ. ПРОЁБЫ — ДОКУМЕНТАЛЬНЫЕ.",
-      "fadeOut": 0.2,
+      "text": "СОБЫТИЯ ВЫМЫШЛЕНЫ.\nПРОЁБЫ — ДОКУМЕНТАЛЬНЫЕ",
+      "fadeOut": 0.08,
       "transform": {
         "x": 0.5,
         "y": 0.5,
@@ -4182,17 +4494,17 @@ oops.
       "trackId": "V4",
       "kind": "screen",
       "screenStyle": "title",
-      "label": "ОТ СОЗДАТЕЛЕЙ ТРИЛЛЕРА «ПЛЕЙБЛ ЗА ДВА ДНЯ, ПРАВКИ НА МЕСЯЦ».",
+      "label": "ОТ СОЗДАТЕЛЕЙ\n«ПЛЕЙБЛ ЗА ДВА ДНЯ,\nПРАВКИ НА МЕСЯЦ»",
       "start": {
         "type": "scene",
-        "offset": 243.3
+        "offset": 183.4
       },
       "end": {
         "type": "scene",
-        "offset": 248.7
+        "offset": 185.6
       },
-      "text": "ОТ СОЗДАТЕЛЕЙ ТРИЛЛЕРА «ПЛЕЙБЛ ЗА ДВА ДНЯ, ПРАВКИ НА МЕСЯЦ».",
-      "fadeOut": 0.2,
+      "text": "ОТ СОЗДАТЕЛЕЙ\n«ПЛЕЙБЛ ЗА ДВА ДНЯ,\nПРАВКИ НА МЕСЯЦ»",
+      "fadeOut": 0.08,
       "transform": {
         "x": 0.5,
         "y": 0.5,
@@ -4206,41 +4518,17 @@ oops.
       "trackId": "V4",
       "kind": "screen",
       "screenStyle": "title",
-      "label": "СМОТРИТЕ НА РАБОЧИХ МОНИТОРАХ. ДОЛГОЕ МОРГАНИЕ ЗАСЧИТЫВАЕТСЯ КАК ПРОГУЛ.",
+      "label": "ХУЙ ЗНАЕТ КОГДА",
       "start": {
         "type": "scene",
-        "offset": 248.8
+        "offset": 190.9
       },
       "end": {
         "type": "scene",
-        "offset": 252.4
+        "offset": 192.6
       },
-      "text": "СМОТРИТЕ НА РАБОЧИХ МОНИТОРАХ. ДОЛГОЕ МОРГАНИЕ ЗАСЧИТЫВАЕТСЯ КАК ПРОГУЛ.",
-      "fadeOut": 0.2,
-      "transform": {
-        "x": 0.5,
-        "y": 0.5,
-        "scale": 1.0,
-        "opacity": 1
-      }
-    },
-    {
-      "id": "v17.screen.11",
-      "sceneId": "TRAILER",
-      "trackId": "V4",
-      "kind": "screen",
-      "screenStyle": "title",
-      "label": "ХУЙ ЗНАЕТ КОГДА.",
-      "start": {
-        "type": "scene",
-        "offset": 252.5
-      },
-      "end": {
-        "type": "scene",
-        "offset": 255.5
-      },
-      "text": "ХУЙ ЗНАЕТ КОГДА.",
-      "fadeOut": 0.2,
+      "text": "ХУЙ ЗНАЕТ КОГДА",
+      "fadeOut": 0.08,
       "transform": {
         "x": 0.5,
         "y": 0.5,
@@ -4256,11 +4544,11 @@ oops.
       "utteranceId": "TRAILER.V17.U01",
       "start": {
         "type": "scene",
-        "offset": 23.0
+        "offset": 16.65
       },
       "end": {
         "type": "scene",
-        "offset": 24.65
+        "offset": 18.3
       }
     },
     {
@@ -4271,11 +4559,11 @@ oops.
       "utteranceId": "TRAILER.V17.U02",
       "start": {
         "type": "scene",
-        "offset": 28.0
+        "offset": 19.6
       },
       "end": {
         "type": "scene",
-        "offset": 30.97
+        "offset": 22.57
       }
     },
     {
@@ -4286,11 +4574,11 @@ oops.
       "utteranceId": "TRAILER.V12.ARK_INTRO",
       "start": {
         "type": "scene",
-        "offset": 34.5
+        "offset": 22.8
       },
       "end": {
         "type": "scene",
-        "offset": 46.2493
+        "offset": 34.5493
       }
     },
     {
@@ -4301,11 +4589,11 @@ oops.
       "utteranceId": "TRAILER.V17.U04",
       "start": {
         "type": "scene",
-        "offset": 52.5
+        "offset": 36.8
       },
       "end": {
         "type": "scene",
-        "offset": 54.52
+        "offset": 38.82
       }
     },
     {
@@ -4316,11 +4604,11 @@ oops.
       "utteranceId": "TRAILER.V17.U05",
       "start": {
         "type": "scene",
-        "offset": 60.5
+        "offset": 41.0
       },
       "end": {
         "type": "scene",
-        "offset": 65.45
+        "offset": 45.95
       }
     },
     {
@@ -4331,26 +4619,26 @@ oops.
       "utteranceId": "TRAILER.V17.U06",
       "start": {
         "type": "scene",
-        "offset": 67.0
+        "offset": 46.1
       },
       "end": {
         "type": "scene",
-        "offset": 70.81
+        "offset": 52.3951
       }
     },
     {
-      "id": "TRAILER.V12.VENTILATION.sub",
+      "id": "TRAILER.V17.U07.sub",
       "sceneId": "TRAILER",
       "trackId": "T1",
       "kind": "subtitle",
-      "utteranceId": "TRAILER.V12.VENTILATION",
+      "utteranceId": "TRAILER.V17.U07",
       "start": {
         "type": "scene",
-        "offset": 86.5
+        "offset": 52.6
       },
       "end": {
         "type": "scene",
-        "offset": 93.3731
+        "offset": 56.41
       }
     },
     {
@@ -4361,11 +4649,11 @@ oops.
       "utteranceId": "TRAILER.V12.AIRLOCKS",
       "start": {
         "type": "scene",
-        "offset": 96.5
+        "offset": 66.7
       },
       "end": {
         "type": "scene",
-        "offset": 104.8127
+        "offset": 72.89
       }
     },
     {
@@ -4376,11 +4664,11 @@ oops.
       "utteranceId": "TRAILER.V12.NAME_KIRILL",
       "start": {
         "type": "scene",
-        "offset": 108.5
+        "offset": 74.4
       },
       "end": {
         "type": "scene",
-        "offset": 109.9861
+        "offset": 75.8861
       }
     },
     {
@@ -4391,26 +4679,26 @@ oops.
       "utteranceId": "TRAILER.V12.QUOTE_22GB",
       "start": {
         "type": "scene",
-        "offset": 110.3
+        "offset": 76.0
       },
       "end": {
         "type": "scene",
-        "offset": 115.5477
+        "offset": 81.2477
       }
     },
     {
-      "id": "TRAILER.V17.U11.sub",
+      "id": "TRAILER.V12.LORD_BIOMASS.sub",
       "sceneId": "TRAILER",
       "trackId": "T1",
       "kind": "subtitle",
-      "utteranceId": "TRAILER.V17.U11",
+      "utteranceId": "TRAILER.V12.LORD_BIOMASS",
       "start": {
         "type": "scene",
-        "offset": 116.2
+        "offset": 81.3
       },
       "end": {
         "type": "scene",
-        "offset": 121.82
+        "offset": 86.8263
       }
     },
     {
@@ -4421,11 +4709,11 @@ oops.
       "utteranceId": "TRAILER.V12.NAME_CHRISTIAN",
       "start": {
         "type": "scene",
-        "offset": 126.5
+        "offset": 87.1
       },
       "end": {
         "type": "scene",
-        "offset": 127.5681
+        "offset": 88.1681
       }
     },
     {
@@ -4436,26 +4724,11 @@ oops.
       "utteranceId": "TRAILER.V17.U13",
       "start": {
         "type": "scene",
-        "offset": 127.8
+        "offset": 88.2
       },
       "end": {
         "type": "scene",
-        "offset": 128.93
-      }
-    },
-    {
-      "id": "TRAILER.V12.OFFLINE.sub",
-      "sceneId": "TRAILER",
-      "trackId": "T1",
-      "kind": "subtitle",
-      "utteranceId": "TRAILER.V12.OFFLINE",
-      "start": {
-        "type": "scene",
-        "offset": 132.5
-      },
-      "end": {
-        "type": "scene",
-        "offset": 141.6951
+        "offset": 89.33
       }
     },
     {
@@ -4466,11 +4739,26 @@ oops.
       "utteranceId": "TRAILER.V12.NAME_EDIK",
       "start": {
         "type": "scene",
-        "offset": 145.0
+        "offset": 92.3
       },
       "end": {
         "type": "scene",
-        "offset": 146.5325
+        "offset": 93.8325
+      }
+    },
+    {
+      "id": "TRAILER.V17.U15.sub",
+      "sceneId": "TRAILER",
+      "trackId": "T1",
+      "kind": "subtitle",
+      "utteranceId": "TRAILER.V17.U15",
+      "start": {
+        "type": "scene",
+        "offset": 93.9
+      },
+      "end": {
+        "type": "scene",
+        "offset": 97.65
       }
     },
     {
@@ -4481,26 +4769,26 @@ oops.
       "utteranceId": "TRAILER.V17.U16",
       "start": {
         "type": "scene",
-        "offset": 146.8
+        "offset": 97.7
       },
       "end": {
         "type": "scene",
-        "offset": 150.55
+        "offset": 98.62
       }
     },
     {
-      "id": "TRAILER.V17.U17.sub",
+      "id": "TRAILER.V12.QUOTE_KHUKHRO.sub",
       "sceneId": "TRAILER",
       "trackId": "T1",
       "kind": "subtitle",
-      "utteranceId": "TRAILER.V17.U17",
+      "utteranceId": "TRAILER.V12.QUOTE_KHUKHRO",
       "start": {
         "type": "scene",
-        "offset": 152.0
+        "offset": 98.9
       },
       "end": {
         "type": "scene",
-        "offset": 152.92
+        "offset": 107.002
       }
     },
     {
@@ -4511,11 +4799,11 @@ oops.
       "utteranceId": "TRAILER.V17.U18",
       "start": {
         "type": "scene",
-        "offset": 153.5
+        "offset": 107.2
       },
       "end": {
         "type": "scene",
-        "offset": 161.685
+        "offset": 108.416
       }
     },
     {
@@ -4526,26 +4814,11 @@ oops.
       "utteranceId": "TRAILER.V17.U19",
       "start": {
         "type": "scene",
-        "offset": 162.2
+        "offset": 108.5
       },
       "end": {
         "type": "scene",
-        "offset": 163.416
-      }
-    },
-    {
-      "id": "TRAILER.V17.U20.sub",
-      "sceneId": "TRAILER",
-      "trackId": "T1",
-      "kind": "subtitle",
-      "utteranceId": "TRAILER.V17.U20",
-      "start": {
-        "type": "scene",
-        "offset": 163.6
-      },
-      "end": {
-        "type": "scene",
-        "offset": 168.58
+        "offset": 113.48
       }
     },
     {
@@ -4556,11 +4829,11 @@ oops.
       "utteranceId": "TRAILER.V12.NAME_GORIN",
       "start": {
         "type": "scene",
-        "offset": 173.5
+        "offset": 123.1
       },
       "end": {
         "type": "scene",
-        "offset": 174.8003
+        "offset": 124.4003
       }
     },
     {
@@ -4571,11 +4844,26 @@ oops.
       "utteranceId": "TRAILER.V12.QUOTE_GORIN",
       "start": {
         "type": "scene",
-        "offset": 175.1
+        "offset": 124.5
       },
       "end": {
         "type": "scene",
-        "offset": 181.3694
+        "offset": 130.7694
+      }
+    },
+    {
+      "id": "TRAILER.V17.U22.sub",
+      "sceneId": "TRAILER",
+      "trackId": "T1",
+      "kind": "subtitle",
+      "utteranceId": "TRAILER.V17.U22",
+      "start": {
+        "type": "scene",
+        "offset": 135.7
+      },
+      "end": {
+        "type": "scene",
+        "offset": 139.85
       }
     },
     {
@@ -4586,11 +4874,11 @@ oops.
       "utteranceId": "TRAILER.V17.U23",
       "start": {
         "type": "scene",
-        "offset": 184.0
+        "offset": 139.9
       },
       "end": {
         "type": "scene",
-        "offset": 188.15
+        "offset": 146.12
       }
     },
     {
@@ -4601,11 +4889,11 @@ oops.
       "utteranceId": "TRAILER.V17.U24",
       "start": {
         "type": "scene",
-        "offset": 188.3
+        "offset": 153.0
       },
       "end": {
         "type": "scene",
-        "offset": 194.52
+        "offset": 159.58
       }
     },
     {
@@ -4616,86 +4904,26 @@ oops.
       "utteranceId": "TRAILER.V17.U25",
       "start": {
         "type": "scene",
-        "offset": 197.5
+        "offset": 164.4
       },
       "end": {
         "type": "scene",
-        "offset": 200.6
+        "offset": 167.84
       }
     },
     {
-      "id": "TRAILER.V12.NAME_MAMUSIN.sub",
+      "id": "TRAILER.V17.U26.sub",
       "sceneId": "TRAILER",
       "trackId": "T1",
       "kind": "subtitle",
-      "utteranceId": "TRAILER.V12.NAME_MAMUSIN",
+      "utteranceId": "TRAILER.V17.U26",
       "start": {
         "type": "scene",
-        "offset": 201.3
+        "offset": 168.0
       },
       "end": {
         "type": "scene",
-        "offset": 202.7861
-      }
-    },
-    {
-      "id": "TRAILER.V17.U27.sub",
-      "sceneId": "TRAILER",
-      "trackId": "T1",
-      "kind": "subtitle",
-      "utteranceId": "TRAILER.V17.U27",
-      "start": {
-        "type": "scene",
-        "offset": 203.0
-      },
-      "end": {
-        "type": "scene",
-        "offset": 204.44
-      }
-    },
-    {
-      "id": "TRAILER.V17.U28.sub",
-      "sceneId": "TRAILER",
-      "trackId": "T1",
-      "kind": "subtitle",
-      "utteranceId": "TRAILER.V17.U28",
-      "start": {
-        "type": "scene",
-        "offset": 211.5
-      },
-      "end": {
-        "type": "scene",
-        "offset": 218.08
-      }
-    },
-    {
-      "id": "TRAILER.V17.U29.sub",
-      "sceneId": "TRAILER",
-      "trackId": "T1",
-      "kind": "subtitle",
-      "utteranceId": "TRAILER.V17.U29",
-      "start": {
-        "type": "scene",
-        "offset": 222.3
-      },
-      "end": {
-        "type": "scene",
-        "offset": 225.74
-      }
-    },
-    {
-      "id": "TRAILER.V17.U30.sub",
-      "sceneId": "TRAILER",
-      "trackId": "T1",
-      "kind": "subtitle",
-      "utteranceId": "TRAILER.V17.U30",
-      "start": {
-        "type": "scene",
-        "offset": 226.0
-      },
-      "end": {
-        "type": "scene",
-        "offset": 230.23
+        "offset": 172.23
       }
     },
     {
@@ -4706,11 +4934,41 @@ oops.
       "utteranceId": "TRAILER.V12.FINE",
       "start": {
         "type": "scene",
-        "offset": 232.0
+        "offset": 172.4
       },
       "end": {
         "type": "scene",
-        "offset": 238.2694
+        "offset": 178.6694
+      }
+    },
+    {
+      "id": "TRAILER.V12.NAME_MAMUSIN.sub",
+      "sceneId": "TRAILER",
+      "trackId": "T1",
+      "kind": "subtitle",
+      "utteranceId": "TRAILER.V12.NAME_MAMUSIN",
+      "start": {
+        "type": "scene",
+        "offset": 201.0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 202.4861
+      }
+    },
+    {
+      "id": "TRAILER.V17.U29.sub",
+      "sceneId": "TRAILER",
+      "trackId": "T1",
+      "kind": "subtitle",
+      "utteranceId": "TRAILER.V17.U29",
+      "start": {
+        "type": "scene",
+        "offset": 202.6
+      },
+      "end": {
+        "type": "scene",
+        "offset": 204.04
       }
     },
     {
@@ -4721,11 +4979,11 @@ oops.
       "utteranceId": "TRAILER.V12.STINGER",
       "start": {
         "type": "scene",
-        "offset": 262.0
+        "offset": 204.0
       },
       "end": {
         "type": "scene",
-        "offset": 267.2941
+        "offset": 209.2941
       }
     },
     {
@@ -4738,11 +4996,11 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.open_b",
       "start": {
         "type": "scene",
-        "offset": 23.0
+        "offset": 16.65
       },
       "end": {
         "type": "scene",
-        "offset": 24.65
+        "offset": 18.3
       },
       "sourceIn": 0.0,
       "sourceOut": 1.65,
@@ -4758,11 +5016,11 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.open_b",
       "start": {
         "type": "scene",
-        "offset": 28.0
+        "offset": 19.6
       },
       "end": {
         "type": "scene",
-        "offset": 30.97
+        "offset": 22.57
       },
       "sourceIn": 1.72,
       "sourceOut": 4.69,
@@ -4778,11 +5036,11 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.ark_intro",
       "start": {
         "type": "scene",
-        "offset": 34.5
+        "offset": 22.8
       },
       "end": {
         "type": "scene",
-        "offset": 46.2493
+        "offset": 34.5493
       },
       "sourceIn": 0.0,
       "sourceOut": 11.7493,
@@ -4798,11 +5056,11 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.office",
       "start": {
         "type": "scene",
-        "offset": 52.5
+        "offset": 36.8
       },
       "end": {
         "type": "scene",
-        "offset": 54.52
+        "offset": 38.82
       },
       "sourceIn": 0.0,
       "sourceOut": 2.02,
@@ -4818,11 +5076,11 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.office",
       "start": {
         "type": "scene",
-        "offset": 60.5
+        "offset": 41.0
       },
       "end": {
         "type": "scene",
-        "offset": 65.45
+        "offset": 45.95
       },
       "sourceIn": 2.05,
       "sourceOut": 7.0,
@@ -4833,39 +5091,39 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A1",
       "kind": "voice",
-      "label": "ИИ-Лорд: Производительность передаётся воздушно-капельным путём.",
+      "label": "ИИ-Лорд: на удалёнке я не вижу, кто реально потеет, а кто сдох за монитором и саботирует отчётность.",
       "utteranceId": "TRAILER.V17.U06",
-      "assetId": "audio:v17.tts.trailer.v12.office",
+      "assetId": "audio:v17.tts.trailer.v12.offline",
       "start": {
         "type": "scene",
-        "offset": 67.0
+        "offset": 46.1
       },
       "end": {
         "type": "scene",
-        "offset": 70.81
+        "offset": 52.3951
       },
-      "sourceIn": 7.1,
-      "sourceOut": 10.91,
+      "sourceIn": 2.9,
+      "sourceOut": 9.1951,
       "gain": 1
     },
     {
-      "id": "TRAILER.V12.VENTILATION.voice",
+      "id": "TRAILER.V17.U07.voice",
       "sceneId": "TRAILER",
       "trackId": "A1",
       "kind": "voice",
-      "label": "ИИ-Лорд: 20 тысяч сотрудников делят одну вентиляцию",
-      "utteranceId": "TRAILER.V12.VENTILATION",
-      "assetId": "audio:v17.tts.trailer.v12.ventilation",
+      "label": "ИИ-Лорд: Производительность передаётся воздушно-капельным путём.",
+      "utteranceId": "TRAILER.V17.U07",
+      "assetId": "audio:v17.tts.trailer.v12.office",
       "start": {
         "type": "scene",
-        "offset": 86.5
+        "offset": 52.6
       },
       "end": {
         "type": "scene",
-        "offset": 93.3731
+        "offset": 56.41
       },
-      "sourceIn": 0.0,
-      "sourceOut": 6.8731,
+      "sourceIn": 7.1,
+      "sourceOut": 10.91,
       "gain": 1
     },
     {
@@ -4873,19 +5131,19 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A1",
       "kind": "voice",
-      "label": "ИИ-Лорд: Персонал это ценит. Правда, шлюзы заварили",
+      "label": "ИИ-Лорд: шлюзы заварили — эти неблагодарные суки…",
       "utteranceId": "TRAILER.V12.AIRLOCKS",
       "assetId": "audio:v17.tts.trailer.v12.airlocks",
       "start": {
         "type": "scene",
-        "offset": 96.5
+        "offset": 66.7
       },
       "end": {
         "type": "scene",
-        "offset": 104.8127
+        "offset": 72.89
       },
-      "sourceIn": 0.0,
-      "sourceOut": 8.3127,
+      "sourceIn": 2.12,
+      "sourceOut": 8.31,
       "gain": 1
     },
     {
@@ -4898,11 +5156,11 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.name_kirill",
       "start": {
         "type": "scene",
-        "offset": 108.5
+        "offset": 74.4
       },
       "end": {
         "type": "scene",
-        "offset": 109.9861
+        "offset": 75.8861
       },
       "sourceIn": 0.0,
       "sourceOut": 1.4861,
@@ -4918,34 +5176,34 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.quote_22gb",
       "start": {
         "type": "scene",
-        "offset": 110.3
+        "offset": 76.0
       },
       "end": {
         "type": "scene",
-        "offset": 115.5477
+        "offset": 81.2477
       },
       "sourceIn": 0.0,
       "sourceOut": 5.2477,
       "gain": 1
     },
     {
-      "id": "TRAILER.V17.U11.voice",
+      "id": "TRAILER.V12.LORD_BIOMASS.voice",
       "sceneId": "TRAILER",
       "trackId": "A1",
       "kind": "voice",
-      "label": "Лорд: 22 ГБ живой плоти сервера сожрали 346 мутантов",
-      "utteranceId": "TRAILER.V17.U11",
-      "assetId": "audio:v17.chron.room-iii.катастрофа",
+      "label": "Лорд: И живая плоть сервера сомкнулась в одну пульсирующую массу, пожирающую сборку.",
+      "utteranceId": "TRAILER.V12.LORD_BIOMASS",
+      "assetId": "audio:v17.tts.trailer.v12.lord_biomass",
       "start": {
         "type": "scene",
-        "offset": 116.2
+        "offset": 81.3
       },
       "end": {
         "type": "scene",
-        "offset": 121.82
+        "offset": 86.8263
       },
-      "sourceIn": 28.1,
-      "sourceOut": 33.72,
+      "sourceIn": 0.0,
+      "sourceOut": 5.5263,
       "gain": 1
     },
     {
@@ -4958,11 +5216,11 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.name_christian",
       "start": {
         "type": "scene",
-        "offset": 126.5
+        "offset": 87.1
       },
       "end": {
         "type": "scene",
-        "offset": 127.5681
+        "offset": 88.1681
       },
       "sourceIn": 0.0,
       "sourceOut": 1.0681,
@@ -4978,34 +5236,14 @@ oops.
       "assetId": "audio:media/interactive/chronicles/voice/a3d82db6ee2d40d916e7351f.mp3",
       "start": {
         "type": "scene",
-        "offset": 127.8
+        "offset": 88.2
       },
       "end": {
         "type": "scene",
-        "offset": 128.93
+        "offset": 89.33
       },
       "sourceIn": 5.0,
       "sourceOut": 6.13,
-      "gain": 1
-    },
-    {
-      "id": "TRAILER.V12.OFFLINE.voice",
-      "sceneId": "TRAILER",
-      "trackId": "A1",
-      "kind": "voice",
-      "label": "ИИ-Лорд: Офлайн — вершина эффективности",
-      "utteranceId": "TRAILER.V12.OFFLINE",
-      "assetId": "audio:v17.tts.trailer.v12.offline",
-      "start": {
-        "type": "scene",
-        "offset": 132.5
-      },
-      "end": {
-        "type": "scene",
-        "offset": 141.6951
-      },
-      "sourceIn": 0.0,
-      "sourceOut": 9.1951,
       "gain": 1
     },
     {
@@ -5018,14 +5256,34 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.name_edik",
       "start": {
         "type": "scene",
-        "offset": 145.0
+        "offset": 92.3
       },
       "end": {
         "type": "scene",
-        "offset": 146.5325
+        "offset": 93.8325
       },
       "sourceIn": 0.0,
       "sourceOut": 1.5325,
+      "gain": 1
+    },
+    {
+      "id": "TRAILER.V17.U15.voice",
+      "sceneId": "TRAILER",
+      "trackId": "A1",
+      "kind": "voice",
+      "label": "Эдик: выбираем простые решения…",
+      "utteranceId": "TRAILER.V17.U15",
+      "assetId": "audio:media/interactive/chronicles/voice/9e05b47498b9628df655a792.mp3",
+      "start": {
+        "type": "scene",
+        "offset": 93.9
+      },
+      "end": {
+        "type": "scene",
+        "offset": 97.65
+      },
+      "sourceIn": 5.2,
+      "sourceOut": 8.95,
       "gain": 1
     },
     {
@@ -5033,39 +5291,39 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A1",
       "kind": "voice",
-      "label": "Эдик: выбираем простые решения…",
-      "utteranceId": "TRAILER.V17.U16",
-      "assetId": "audio:media/interactive/chronicles/voice/9e05b47498b9628df655a792.mp3",
-      "start": {
-        "type": "scene",
-        "offset": 146.8
-      },
-      "end": {
-        "type": "scene",
-        "offset": 150.55
-      },
-      "sourceIn": 5.2,
-      "sourceOut": 8.95,
-      "gain": 1
-    },
-    {
-      "id": "TRAILER.V17.U17.voice",
-      "sceneId": "TRAILER",
-      "trackId": "A1",
-      "kind": "voice",
       "label": "ИИ-Лорд: Артём Хухро.",
-      "utteranceId": "TRAILER.V17.U17",
+      "utteranceId": "TRAILER.V17.U16",
       "assetId": "audio:v17.tts.trailer.v12.name_artem_egor",
       "start": {
         "type": "scene",
-        "offset": 152.0
+        "offset": 97.7
       },
       "end": {
         "type": "scene",
-        "offset": 152.92
+        "offset": 98.62
       },
       "sourceIn": 0.0,
       "sourceOut": 0.92,
+      "gain": 1
+    },
+    {
+      "id": "TRAILER.V12.QUOTE_KHUKHRO.voice",
+      "sceneId": "TRAILER",
+      "trackId": "A1",
+      "kind": "voice",
+      "label": "Хухро: корова роботизированная летает над городом пришельцев…",
+      "utteranceId": "TRAILER.V12.QUOTE_KHUKHRO",
+      "assetId": "audio:v17.tts.trailer.v12.quote_khukhro",
+      "start": {
+        "type": "scene",
+        "offset": 98.9
+      },
+      "end": {
+        "type": "scene",
+        "offset": 107.002
+      },
+      "sourceIn": 1.65,
+      "sourceOut": 9.752,
       "gain": 1
     },
     {
@@ -5073,19 +5331,19 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A1",
       "kind": "voice",
-      "label": "Хухро: летающей роботизированной коровы… на переработку.",
+      "label": "ИИ-Лорд: Егор Ткачёв.",
       "utteranceId": "TRAILER.V17.U18",
-      "assetId": "audio:v17.chron.room-iv.p015",
+      "assetId": "audio:v17.tts.trailer.v12.name_artem_egor",
       "start": {
         "type": "scene",
-        "offset": 153.5
+        "offset": 107.2
       },
       "end": {
         "type": "scene",
-        "offset": 161.685
+        "offset": 108.416
       },
-      "sourceIn": 2.45,
-      "sourceOut": 10.635,
+      "sourceIn": 1.06,
+      "sourceOut": 2.276,
       "gain": 1
     },
     {
@@ -5093,36 +5351,16 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A1",
       "kind": "voice",
-      "label": "ИИ-Лорд: Егор Ткачёв.",
-      "utteranceId": "TRAILER.V17.U19",
-      "assetId": "audio:v17.tts.trailer.v12.name_artem_egor",
-      "start": {
-        "type": "scene",
-        "offset": 162.2
-      },
-      "end": {
-        "type": "scene",
-        "offset": 163.416
-      },
-      "sourceIn": 1.06,
-      "sourceOut": 2.276,
-      "gain": 1
-    },
-    {
-      "id": "TRAILER.V17.U20.voice",
-      "sceneId": "TRAILER",
-      "trackId": "A1",
-      "kind": "voice",
       "label": "Ткачёв: летает и из вымени стреляет лазером и уничтожает города",
-      "utteranceId": "TRAILER.V17.U20",
+      "utteranceId": "TRAILER.V17.U19",
       "assetId": "audio:v17.chron.room-iv.p016",
       "start": {
         "type": "scene",
-        "offset": 163.6
+        "offset": 108.5
       },
       "end": {
         "type": "scene",
-        "offset": 168.58
+        "offset": 113.48
       },
       "sourceIn": 5.7,
       "sourceOut": 10.68,
@@ -5138,11 +5376,11 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.name_gorin",
       "start": {
         "type": "scene",
-        "offset": 173.5
+        "offset": 123.1
       },
       "end": {
         "type": "scene",
-        "offset": 174.8003
+        "offset": 124.4003
       },
       "sourceIn": 0.0,
       "sourceOut": 1.3003,
@@ -5158,14 +5396,34 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.quote_gorin",
       "start": {
         "type": "scene",
-        "offset": 175.1
+        "offset": 124.5
       },
       "end": {
         "type": "scene",
-        "offset": 181.3694
+        "offset": 130.7694
       },
       "sourceIn": 0.0,
       "sourceOut": 6.2694,
+      "gain": 1
+    },
+    {
+      "id": "TRAILER.V17.U22.voice",
+      "sceneId": "TRAILER",
+      "trackId": "A1",
+      "kind": "voice",
+      "label": "ИИ-Лорд: Пока в станке есть плейбак — по трубкам течёт бульон.",
+      "utteranceId": "TRAILER.V17.U22",
+      "assetId": "audio:v17.chron.room-ii.p006",
+      "start": {
+        "type": "scene",
+        "offset": 135.7
+      },
+      "end": {
+        "type": "scene",
+        "offset": 139.85
+      },
+      "sourceIn": 7.0,
+      "sourceOut": 11.15,
       "gain": 1
     },
     {
@@ -5173,19 +5431,19 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A1",
       "kind": "voice",
-      "label": "ИИ-Лорд: Пока в станке есть плейбак — по трубкам течёт бульон.",
+      "label": "ИИ-Лорд: Нет плейбаков — клапан перекрывает еду, и био-узел с лязгом отваливается от станины.",
       "utteranceId": "TRAILER.V17.U23",
-      "assetId": "audio:v17.chron.room-ii.p006",
+      "assetId": "audio:v17.chron.room-ii.p007",
       "start": {
         "type": "scene",
-        "offset": 184.0
+        "offset": 139.9
       },
       "end": {
         "type": "scene",
-        "offset": 188.15
+        "offset": 146.12
       },
-      "sourceIn": 7.0,
-      "sourceOut": 11.15,
+      "sourceIn": 0.0,
+      "sourceOut": 6.22,
       "gain": 1
     },
     {
@@ -5193,19 +5451,19 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A1",
       "kind": "voice",
-      "label": "ИИ-Лорд: Нет плейбаков — био-узел отваливается от станины.",
+      "label": "ИИ-Лорд: дату начала в Notion не поставил никто.",
       "utteranceId": "TRAILER.V17.U24",
-      "assetId": "audio:v17.chron.room-ii.p007",
+      "assetId": "audio:v17.chron.room-i.p001",
       "start": {
         "type": "scene",
-        "offset": 188.3
+        "offset": 153.0
       },
       "end": {
         "type": "scene",
-        "offset": 194.52
+        "offset": 159.58
       },
-      "sourceIn": 0.0,
-      "sourceOut": 6.22,
+      "sourceIn": 2.3,
+      "sourceOut": 8.88,
       "gain": 1
     },
     {
@@ -5213,116 +5471,36 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A1",
       "kind": "voice",
-      "label": "Клиентархи: Из вами сделанных плейблов визуал брать не стоит :)",
-      "utteranceId": "TRAILER.V17.U25",
-      "assetId": "audio:v17.chron.room-iv.p022",
-      "start": {
-        "type": "scene",
-        "offset": 197.5
-      },
-      "end": {
-        "type": "scene",
-        "offset": 200.6
-      },
-      "sourceIn": 3.75,
-      "sourceOut": 6.85,
-      "gain": 1
-    },
-    {
-      "id": "TRAILER.V12.NAME_MAMUSIN.voice",
-      "sceneId": "TRAILER",
-      "trackId": "A1",
-      "kind": "voice",
-      "label": "ИИ-Лорд: Максим Мамусин.",
-      "utteranceId": "TRAILER.V12.NAME_MAMUSIN",
-      "assetId": "audio:v17.tts.trailer.v12.name_mamusin",
-      "start": {
-        "type": "scene",
-        "offset": 201.3
-      },
-      "end": {
-        "type": "scene",
-        "offset": 202.7861
-      },
-      "sourceIn": 0.0,
-      "sourceOut": 1.4861,
-      "gain": 1
-    },
-    {
-      "id": "TRAILER.V17.U27.voice",
-      "sceneId": "TRAILER",
-      "trackId": "A1",
-      "kind": "voice",
-      "label": "Максим Мамусин: Заебись.",
-      "utteranceId": "TRAILER.V17.U27",
-      "assetId": "audio:v17.chron.room-iv.p023",
-      "start": {
-        "type": "scene",
-        "offset": 203.0
-      },
-      "end": {
-        "type": "scene",
-        "offset": 204.44
-      },
-      "sourceIn": 4.78,
-      "sourceOut": 6.22,
-      "gain": 1
-    },
-    {
-      "id": "TRAILER.V17.U28.voice",
-      "sceneId": "TRAILER",
-      "trackId": "A1",
-      "kind": "voice",
-      "label": "ИИ-Лорд: дату начала в Notion не поставил никто.",
-      "utteranceId": "TRAILER.V17.U28",
-      "assetId": "audio:v17.chron.room-i.p001",
-      "start": {
-        "type": "scene",
-        "offset": 211.5
-      },
-      "end": {
-        "type": "scene",
-        "offset": 218.08
-      },
-      "sourceIn": 2.3,
-      "sourceOut": 8.88,
-      "gain": 1
-    },
-    {
-      "id": "TRAILER.V17.U29.voice",
-      "sceneId": "TRAILER",
-      "trackId": "A1",
-      "kind": "voice",
       "label": "ИИ-Лорд: Одна ошибка в коде — акции обваливаются,",
-      "utteranceId": "TRAILER.V17.U29",
+      "utteranceId": "TRAILER.V17.U25",
       "assetId": "audio:v17.chron.room-i.p008",
       "start": {
         "type": "scene",
-        "offset": 222.3
+        "offset": 164.4
       },
       "end": {
         "type": "scene",
-        "offset": 225.74
+        "offset": 167.84
       },
       "sourceIn": 0.0,
       "sourceOut": 3.44,
       "gain": 1
     },
     {
-      "id": "TRAILER.V17.U30.voice",
+      "id": "TRAILER.V17.U26.voice",
       "sceneId": "TRAILER",
       "trackId": "A1",
       "kind": "voice",
       "label": "ИИ-Лорд: а совет директоров выпрыгивает в шлюз.",
-      "utteranceId": "TRAILER.V17.U30",
+      "utteranceId": "TRAILER.V17.U26",
       "assetId": "audio:v17.chron.room-i.p009",
       "start": {
         "type": "scene",
-        "offset": 226.0
+        "offset": 168.0
       },
       "end": {
         "type": "scene",
-        "offset": 230.23
+        "offset": 172.23
       },
       "sourceIn": 0.0,
       "sourceOut": 4.23,
@@ -5338,14 +5516,54 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.fine",
       "start": {
         "type": "scene",
-        "offset": 232.0
+        "offset": 172.4
       },
       "end": {
         "type": "scene",
-        "offset": 238.2694
+        "offset": 178.6694
       },
       "sourceIn": 0.0,
       "sourceOut": 6.2694,
+      "gain": 1
+    },
+    {
+      "id": "TRAILER.V12.NAME_MAMUSIN.voice",
+      "sceneId": "TRAILER",
+      "trackId": "A1",
+      "kind": "voice",
+      "label": "ИИ-Лорд: Максим Мамусин.",
+      "utteranceId": "TRAILER.V12.NAME_MAMUSIN",
+      "assetId": "audio:v17.tts.trailer.v12.name_mamusin",
+      "start": {
+        "type": "scene",
+        "offset": 201.0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 202.4861
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 1.4861,
+      "gain": 1
+    },
+    {
+      "id": "TRAILER.V17.U29.voice",
+      "sceneId": "TRAILER",
+      "trackId": "A1",
+      "kind": "voice",
+      "label": "Максим Мамусин: Заебись.",
+      "utteranceId": "TRAILER.V17.U29",
+      "assetId": "audio:v17.chron.room-iv.p023",
+      "start": {
+        "type": "scene",
+        "offset": 202.6
+      },
+      "end": {
+        "type": "scene",
+        "offset": 204.04
+      },
+      "sourceIn": 4.78,
+      "sourceOut": 6.22,
       "gain": 1
     },
     {
@@ -5358,11 +5576,11 @@ oops.
       "assetId": "audio:v17.tts.trailer.v12.stinger",
       "start": {
         "type": "scene",
-        "offset": 262.0
+        "offset": 204.0
       },
       "end": {
         "type": "scene",
-        "offset": 267.2941
+        "offset": 209.2941
       },
       "sourceIn": 0.0,
       "sourceOut": 5.2941,
@@ -5373,7 +5591,7 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A2",
       "kind": "audio",
-      "label": "desolate_cry (0..16с, срез на смене кадра)",
+      "label": "desolate_cry (0..11.4с, наползает на следующий трек)",
       "assetId": "audio:desolate_cry",
       "start": {
         "type": "scene",
@@ -5381,13 +5599,13 @@ oops.
       },
       "end": {
         "type": "scene",
-        "offset": 16.0
+        "offset": 11.4
       },
       "sourceIn": 10.0,
-      "sourceOut": 26.0,
+      "sourceOut": 21.4,
       "gain": 1.0,
-      "fadeIn": 0.5,
-      "fadeOut": 0.4,
+      "fadeIn": 0.4,
+      "fadeOut": 2.0,
       "envelope": [
         {
           "time": 0,
@@ -5400,18 +5618,18 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A2",
       "kind": "audio",
-      "label": "Morlock Intro (16..23с, резкий обрыв на Лорде)",
+      "label": "Morlock Intro (10..16с, без изменений)",
       "assetId": "audio:trailer-morlock-intro",
       "start": {
         "type": "scene",
-        "offset": 16.0
+        "offset": 10.0
       },
       "end": {
         "type": "scene",
-        "offset": 23.0
+        "offset": 16.0
       },
       "sourceIn": 0.0,
-      "sourceOut": 7.0,
+      "sourceOut": 6.0,
       "gain": 1.0,
       "fadeIn": 0.0,
       "fadeOut": 0.03,
@@ -5427,280 +5645,56 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A2",
       "kind": "audio",
-      "label": "Death Star Riff (24.7..169.0с, срез на кадре коровы)",
-      "assetId": "audio:trailer-death-star-riff",
+      "label": "Сейсмический грохот до рока (16.77..22.8с)",
+      "assetId": "audio:braam_seismic_tectonic_rumble",
       "start": {
         "type": "scene",
-        "offset": 24.7
+        "offset": 16.77
       },
       "end": {
         "type": "scene",
-        "offset": 169.0
+        "offset": 22.8
       },
-      "sourceIn": 45.0,
-      "sourceOut": 189.3,
-      "gain": 1.0,
-      "fadeIn": 0.3,
-      "fadeOut": 0.4,
+      "sourceIn": 0.0,
+      "sourceOut": 6.03,
+      "gain": 0.9,
+      "fadeIn": 0.05,
+      "fadeOut": 0.3,
       "envelope": [
         {
           "time": 0,
           "value": 1
         },
         {
-          "time": 3.14,
+          "time": 0.001,
           "value": 1
         },
         {
-          "time": 3.3,
-          "value": 0.55
+          "time": 0.16,
+          "value": 0.74
         },
         {
-          "time": 6.34,
-          "value": 0.55
+          "time": 1.6,
+          "value": 0.74
         },
         {
-          "time": 6.75,
+          "time": 2.01,
           "value": 1
         },
         {
-          "time": 9.64,
+          "time": 2.67,
           "value": 1
         },
         {
-          "time": 9.8,
-          "value": 0.55
+          "time": 2.83,
+          "value": 0.74
         },
         {
-          "time": 21.6193,
-          "value": 0.55
+          "time": 5.62,
+          "value": 0.74
         },
         {
-          "time": 22.0293,
-          "value": 1
-        },
-        {
-          "time": 27.64,
-          "value": 1
-        },
-        {
-          "time": 27.8,
-          "value": 0.55
-        },
-        {
-          "time": 29.89,
-          "value": 0.55
-        },
-        {
-          "time": 30.3,
-          "value": 1
-        },
-        {
-          "time": 35.64,
-          "value": 1
-        },
-        {
-          "time": 35.8,
-          "value": 0.55
-        },
-        {
-          "time": 40.82,
-          "value": 0.55
-        },
-        {
-          "time": 41.23,
-          "value": 1
-        },
-        {
-          "time": 42.14,
-          "value": 1
-        },
-        {
-          "time": 42.3,
-          "value": 0.55
-        },
-        {
-          "time": 46.18,
-          "value": 0.55
-        },
-        {
-          "time": 46.59,
-          "value": 1
-        },
-        {
-          "time": 61.64,
-          "value": 1
-        },
-        {
-          "time": 61.8,
-          "value": 0.55
-        },
-        {
-          "time": 68.7431,
-          "value": 0.55
-        },
-        {
-          "time": 69.1531,
-          "value": 1
-        },
-        {
-          "time": 71.64,
-          "value": 1
-        },
-        {
-          "time": 71.8,
-          "value": 0.55
-        },
-        {
-          "time": 80.1827,
-          "value": 0.55
-        },
-        {
-          "time": 80.5927,
-          "value": 1
-        },
-        {
-          "time": 83.64,
-          "value": 1
-        },
-        {
-          "time": 83.8,
-          "value": 0.55
-        },
-        {
-          "time": 85.3561,
-          "value": 0.55
-        },
-        {
-          "time": 85.6,
-          "value": 0.55
-        },
-        {
-          "time": 90.9177,
-          "value": 0.55
-        },
-        {
-          "time": 91.3277,
-          "value": 1
-        },
-        {
-          "time": 91.34,
-          "value": 1
-        },
-        {
-          "time": 91.5,
-          "value": 0.55
-        },
-        {
-          "time": 97.19,
-          "value": 0.55
-        },
-        {
-          "time": 97.6,
-          "value": 1
-        },
-        {
-          "time": 101.64,
-          "value": 1
-        },
-        {
-          "time": 101.8,
-          "value": 0.55
-        },
-        {
-          "time": 102.9381,
-          "value": 0.55
-        },
-        {
-          "time": 103.1081,
-          "value": 0.55
-        },
-        {
-          "time": 104.3,
-          "value": 0.55
-        },
-        {
-          "time": 104.71,
-          "value": 1
-        },
-        {
-          "time": 107.64,
-          "value": 1
-        },
-        {
-          "time": 107.8,
-          "value": 0.55
-        },
-        {
-          "time": 117.0651,
-          "value": 0.55
-        },
-        {
-          "time": 117.4751,
-          "value": 1
-        },
-        {
-          "time": 120.14,
-          "value": 1
-        },
-        {
-          "time": 120.3,
-          "value": 0.55
-        },
-        {
-          "time": 121.9025,
-          "value": 0.55
-        },
-        {
-          "time": 122.1,
-          "value": 0.55
-        },
-        {
-          "time": 125.92,
-          "value": 0.55
-        },
-        {
-          "time": 126.33,
-          "value": 1
-        },
-        {
-          "time": 127.14,
-          "value": 1
-        },
-        {
-          "time": 127.3,
-          "value": 0.55
-        },
-        {
-          "time": 128.29,
-          "value": 0.55
-        },
-        {
-          "time": 128.8,
-          "value": 0.55
-        },
-        {
-          "time": 137.055,
-          "value": 0.55
-        },
-        {
-          "time": 137.5,
-          "value": 0.55
-        },
-        {
-          "time": 138.786,
-          "value": 0.55
-        },
-        {
-          "time": 138.956,
-          "value": 0.55
-        },
-        {
-          "time": 143.89,
-          "value": 0.55
-        },
-        {
-          "time": 144.3,
+          "time": 6.03,
           "value": 1
         }
       ]
@@ -5710,171 +5704,657 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A2",
       "kind": "audio",
-      "label": "Финал оригинала хроник (169.0..261.0с, цельно без разрыва куплетов до пика перед стингером)",
-      "assetId": "audio:trailer-original-song",
+      "label": "Death Star Riff (мягкий кроссфейд)",
+      "assetId": "audio:trailer-death-star-riff",
       "start": {
         "type": "scene",
-        "offset": 169.0
+        "offset": 22.8
       },
       "end": {
         "type": "scene",
-        "offset": 261.0
+        "offset": 121.6
       },
-      "sourceIn": 143.0,
-      "sourceOut": 235.0,
+      "sourceIn": 45.0,
+      "sourceOut": 143.8,
       "gain": 1.0,
-      "fadeIn": 0.1,
-      "fadeOut": 0.15,
+      "fadeIn": 0.15,
+      "fadeOut": 0.7,
       "envelope": [
         {
           "time": 0,
           "value": 1
         },
         {
-          "time": 4.34,
+          "time": 0.001,
           "value": 1
         },
         {
-          "time": 4.5,
-          "value": 0.55
+          "time": 0.16,
+          "value": 0.74
         },
         {
-          "time": 5.8703,
-          "value": 0.55
+          "time": 11.8193,
+          "value": 0.74
         },
         {
-          "time": 6.1,
-          "value": 0.55
-        },
-        {
-          "time": 12.4394,
-          "value": 0.55
-        },
-        {
-          "time": 12.8494,
+          "time": 12.2293,
           "value": 1
         },
         {
-          "time": 14.84,
+          "time": 13.84,
           "value": 1
         },
         {
-          "time": 15.0,
-          "value": 0.55
+          "time": 14.0,
+          "value": 0.74
         },
         {
-          "time": 19.22,
-          "value": 0.55
+          "time": 16.09,
+          "value": 0.74
         },
         {
-          "time": 19.39,
-          "value": 0.55
-        },
-        {
-          "time": 25.59,
-          "value": 0.55
-        },
-        {
-          "time": 26.0,
+          "time": 16.5,
           "value": 1
         },
         {
-          "time": 28.34,
+          "time": 18.04,
           "value": 1
         },
         {
-          "time": 28.5,
-          "value": 0.55
+          "time": 18.2,
+          "value": 0.74
         },
         {
-          "time": 31.67,
-          "value": 0.55
+          "time": 23.22,
+          "value": 0.74
         },
         {
-          "time": 32.08,
+          "time": 23.39,
+          "value": 0.74
+        },
+        {
+          "time": 29.6651,
+          "value": 0.74
+        },
+        {
+          "time": 29.8351,
+          "value": 0.74
+        },
+        {
+          "time": 33.68,
+          "value": 0.74
+        },
+        {
+          "time": 34.09,
           "value": 1
         },
         {
-          "time": 32.14,
+          "time": 43.74,
           "value": 1
         },
         {
-          "time": 32.3,
-          "value": 0.55
+          "time": 43.9,
+          "value": 0.74
         },
         {
-          "time": 33.8561,
-          "value": 0.55
+          "time": 50.16,
+          "value": 0.74
         },
         {
-          "time": 34.0261,
-          "value": 0.55
-        },
-        {
-          "time": 35.51,
-          "value": 0.55
-        },
-        {
-          "time": 35.92,
+          "time": 50.57,
           "value": 1
         },
         {
-          "time": 42.34,
+          "time": 51.44,
           "value": 1
         },
         {
-          "time": 42.5,
-          "value": 0.55
+          "time": 51.6,
+          "value": 0.74
         },
         {
-          "time": 49.15,
-          "value": 0.55
+          "time": 53.1561,
+          "value": 0.74
         },
         {
-          "time": 49.56,
+          "time": 53.3261,
+          "value": 0.74
+        },
+        {
+          "time": 58.5177,
+          "value": 0.74
+        },
+        {
+          "time": 58.6877,
+          "value": 0.74
+        },
+        {
+          "time": 64.0963,
+          "value": 0.74
+        },
+        {
+          "time": 64.3,
+          "value": 0.74
+        },
+        {
+          "time": 65.4381,
+          "value": 0.74
+        },
+        {
+          "time": 65.6081,
+          "value": 0.74
+        },
+        {
+          "time": 66.6,
+          "value": 0.74
+        },
+        {
+          "time": 67.01,
           "value": 1
         },
         {
-          "time": 53.14,
+          "time": 69.34,
           "value": 1
         },
         {
-          "time": 53.3,
-          "value": 0.55
+          "time": 69.5,
+          "value": 0.74
         },
         {
-          "time": 56.81,
-          "value": 0.55
+          "time": 71.1025,
+          "value": 0.74
         },
         {
-          "time": 57.0,
-          "value": 0.55
+          "time": 71.2725,
+          "value": 0.74
         },
         {
-          "time": 61.3,
-          "value": 0.55
+          "time": 74.92,
+          "value": 0.74
         },
         {
-          "time": 61.71,
-          "value": 1
+          "time": 75.09,
+          "value": 0.74
         },
         {
-          "time": 62.84,
-          "value": 1
+          "time": 75.89,
+          "value": 0.74
         },
         {
-          "time": 63.0,
-          "value": 0.55
+          "time": 76.1,
+          "value": 0.74
         },
         {
-          "time": 69.3394,
-          "value": 0.55
+          "time": 84.272,
+          "value": 0.74
         },
         {
-          "time": 69.7494,
+          "time": 84.442,
+          "value": 0.74
+        },
+        {
+          "time": 85.686,
+          "value": 0.74
+        },
+        {
+          "time": 85.856,
+          "value": 0.74
+        },
+        {
+          "time": 90.75,
+          "value": 0.74
+        },
+        {
+          "time": 91.16,
           "value": 1
         }
       ]
+    },
+    {
+      "id": "v17.music.05",
+      "sceneId": "TRAILER",
+      "trackId": "A2",
+      "kind": "audio",
+      "label": "Лорд + Горин + «в металл заварил бы» + бульон/станина без толпы (46.0..71.3)",
+      "assetId": "audio:trailer-original-song",
+      "start": {
+        "type": "scene",
+        "offset": 120.9
+      },
+      "end": {
+        "type": "scene",
+        "offset": 146.2
+      },
+      "sourceIn": 46.0,
+      "sourceOut": 71.3,
+      "gain": 1.0,
+      "fadeIn": 0.7,
+      "fadeOut": 0.3,
+      "envelope": [
+        {
+          "time": 0,
+          "value": 1
+        },
+        {
+          "time": 2.04,
+          "value": 1
+        },
+        {
+          "time": 2.2,
+          "value": 0.74
+        },
+        {
+          "time": 3.5703,
+          "value": 0.74
+        },
+        {
+          "time": 3.7403,
+          "value": 0.74
+        },
+        {
+          "time": 9.9394,
+          "value": 0.74
+        },
+        {
+          "time": 10.3494,
+          "value": 1
+        },
+        {
+          "time": 14.64,
+          "value": 1
+        },
+        {
+          "time": 14.8,
+          "value": 0.74
+        },
+        {
+          "time": 19.02,
+          "value": 0.74
+        },
+        {
+          "time": 19.19,
+          "value": 0.74
+        },
+        {
+          "time": 24.89,
+          "value": 0.74
+        },
+        {
+          "time": 25.3,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "v17.music.06",
+      "sceneId": "TRAILER",
+      "trackId": "A2",
+      "kind": "audio",
+      "label": "Финал до конца на чёрном фоне, лого на максимальном рёве толпы",
+      "assetId": "audio:trailer-original-song",
+      "start": {
+        "type": "scene",
+        "offset": 146.2
+      },
+      "end": {
+        "type": "scene",
+        "offset": 210.0
+      },
+      "sourceIn": 173.2,
+      "sourceOut": 237.0,
+      "gain": 1.0,
+      "fadeIn": 0.25,
+      "fadeOut": 0.4,
+      "envelope": [
+        {
+          "time": 0,
+          "value": 1
+        },
+        {
+          "time": 6.64,
+          "value": 1
+        },
+        {
+          "time": 6.8,
+          "value": 0.74
+        },
+        {
+          "time": 13.45,
+          "value": 0.74
+        },
+        {
+          "time": 13.86,
+          "value": 1
+        },
+        {
+          "time": 18.04,
+          "value": 1
+        },
+        {
+          "time": 18.2,
+          "value": 0.74
+        },
+        {
+          "time": 21.71,
+          "value": 0.74
+        },
+        {
+          "time": 21.88,
+          "value": 0.74
+        },
+        {
+          "time": 26.1,
+          "value": 0.74
+        },
+        {
+          "time": 26.27,
+          "value": 0.74
+        },
+        {
+          "time": 32.5394,
+          "value": 0.74
+        },
+        {
+          "time": 32.9494,
+          "value": 1
+        },
+        {
+          "time": 54.64,
+          "value": 1
+        },
+        {
+          "time": 54.8,
+          "value": 0.74
+        },
+        {
+          "time": 56.3561,
+          "value": 0.74
+        },
+        {
+          "time": 56.5261,
+          "value": 0.74
+        },
+        {
+          "time": 57.91,
+          "value": 0.74
+        },
+        {
+          "time": 58.08,
+          "value": 0.74
+        },
+        {
+          "time": 63.1641,
+          "value": 0.74
+        },
+        {
+          "time": 63.5741,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "v17.sfx.01",
+      "sceneId": "TRAILER",
+      "trackId": "A6",
+      "kind": "sfx",
+      "label": "Пневмошлюз краш на «Это полная хуйня»",
+      "assetId": "audio:trailer_pneumatic_gate_crush",
+      "start": {
+        "type": "scene",
+        "offset": 16.0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 17.5
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 1.5,
+      "gain": 0.75,
+      "fadeIn": 0.01,
+      "fadeOut": 0.25,
+      "loop": false
+    },
+    {
+      "id": "v17.sfx.03",
+      "sceneId": "TRAILER",
+      "trackId": "A6",
+      "kind": "sfx",
+      "label": "Райзер после финала музыки (темнота -> Дисней на самом пике -> обрыв ровно с концом пика)",
+      "assetId": "audio:trailer_tension_riser_to_brutal_cut",
+      "start": {
+        "type": "scene",
+        "offset": 209.294
+      },
+      "end": {
+        "type": "scene",
+        "offset": 212.744
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 3.45,
+      "gain": 0.92,
+      "fadeIn": 0.05,
+      "fadeOut": 0.02,
+      "loop": false
+    },
+    {
+      "id": "v17.sfx.04b",
+      "sceneId": "TRAILER",
+      "trackId": "A6",
+      "kind": "sfx",
+      "label": "Варп-стингер на первом показе Ковчега",
+      "assetId": "audio:trailer_dissonant_warp_stinger",
+      "start": {
+        "type": "scene",
+        "offset": 22.8
+      },
+      "end": {
+        "type": "scene",
+        "offset": 25.8
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 3.0,
+      "gain": 0.85,
+      "fadeIn": 0.01,
+      "fadeOut": 0.6,
+      "loop": false
+    },
+    {
+      "id": "v17.sfx.05",
+      "sceneId": "TRAILER",
+      "trackId": "A6",
+      "kind": "sfx",
+      "label": "Ударный акцент на быстрой нарезке в конце",
+      "assetId": "audio:braam_triple_pulse_staccato",
+      "start": {
+        "type": "scene",
+        "offset": 178.9
+      },
+      "end": {
+        "type": "scene",
+        "offset": 183.3
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 4.4,
+      "gain": 0.82,
+      "fadeIn": 0.02,
+      "fadeOut": 0.4,
+      "loop": false
+    },
+    {
+      "id": "v17.sfx.05b",
+      "sceneId": "TRAILER",
+      "trackId": "A6",
+      "kind": "sfx",
+      "label": "Пневмошлюз на быстрой нарезке в конце",
+      "assetId": "audio:trailer_pneumatic_gate_crush",
+      "start": {
+        "type": "scene",
+        "offset": 183.542
+      },
+      "end": {
+        "type": "scene",
+        "offset": 187.942
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 4.4,
+      "gain": 0.82,
+      "fadeIn": 0.02,
+      "fadeOut": 0.4,
+      "loop": false
+    },
+    {
+      "id": "v17.sfx.07",
+      "sceneId": "TRAILER",
+      "trackId": "A6",
+      "kind": "sfx",
+      "label": "Тройной пульс на «Они съебались...»",
+      "assetId": "audio:braam_triple_pulse_staccato",
+      "start": {
+        "type": "scene",
+        "offset": 34.8
+      },
+      "end": {
+        "type": "scene",
+        "offset": 37.2
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 2.4,
+      "gain": 0.82,
+      "fadeIn": 0.01,
+      "fadeOut": 0.5,
+      "loop": false
+    },
+    {
+      "id": "v17.sfx.08",
+      "sceneId": "TRAILER",
+      "trackId": "A6",
+      "kind": "sfx",
+      "label": "Наковальня на «Чтобы всё равно сидеть в офисе»",
+      "assetId": "audio:trailer_industrial_anvil_slam",
+      "start": {
+        "type": "scene",
+        "offset": 39.0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 40.8
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 1.8,
+      "gain": 0.78,
+      "fadeIn": 0.01,
+      "fadeOut": 0.5,
+      "loop": false
+    },
+    {
+      "id": "v17.sfx.09",
+      "sceneId": "TRAILER",
+      "trackId": "A6",
+      "kind": "sfx",
+      "label": "Синт-дроп на «Один корабль»",
+      "assetId": "audio:melodic_tension_blade_runner_synth_drop",
+      "start": {
+        "type": "scene",
+        "offset": 56.7
+      },
+      "end": {
+        "type": "scene",
+        "offset": 58.9
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 2.2,
+      "gain": 0.82,
+      "fadeIn": 0.01,
+      "fadeOut": 0.5,
+      "loop": false
+    },
+    {
+      "id": "v17.sfx.10",
+      "sceneId": "TRAILER",
+      "trackId": "A6",
+      "kind": "sfx",
+      "label": "Турбина на «Двадцать тысяч приматов»",
+      "assetId": "audio:braam_reactor_turbine_overdrive",
+      "start": {
+        "type": "scene",
+        "offset": 60.3
+      },
+      "end": {
+        "type": "scene",
+        "offset": 62.3
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 2.0,
+      "gain": 0.8,
+      "fadeIn": 0.01,
+      "fadeOut": 0.5,
+      "loop": false
+    },
+    {
+      "id": "v17.sfx.11",
+      "sceneId": "TRAILER",
+      "trackId": "A6",
+      "kind": "sfx",
+      "label": "Варп-стингер на «Разумная жизнь в чатах не обнаружена»",
+      "assetId": "audio:trailer_dissonant_warp_stinger",
+      "start": {
+        "type": "scene",
+        "offset": 64.7
+      },
+      "end": {
+        "type": "scene",
+        "offset": 66.8
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 2.1,
+      "gain": 0.8,
+      "fadeIn": 0.01,
+      "fadeOut": 0.5,
+      "loop": false
+    },
+    {
+      "id": "v17.sfx.12",
+      "sceneId": "TRAILER",
+      "trackId": "A6",
+      "kind": "sfx",
+      "label": "Тройной пульс на биомассе сервера",
+      "assetId": "audio:braam_triple_pulse_staccato",
+      "start": {
+        "type": "scene",
+        "offset": 81.248
+      },
+      "end": {
+        "type": "scene",
+        "offset": 83.648
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 2.4,
+      "gain": 0.85,
+      "fadeIn": 0.01,
+      "fadeOut": 0.5,
+      "loop": false
+    },
+    {
+      "id": "v17.sfx.13",
+      "sceneId": "TRAILER",
+      "trackId": "A6",
+      "kind": "sfx",
+      "label": "Наковальня на «Квартальный отчёт»",
+      "assetId": "audio:trailer_industrial_anvil_slam",
+      "start": {
+        "type": "scene",
+        "offset": 150.8
+      },
+      "end": {
+        "type": "scene",
+        "offset": 153.2
+      },
+      "sourceIn": 0.0,
+      "sourceOut": 2.4,
+      "gain": 0.85,
+      "fadeIn": 0.01,
+      "fadeOut": 0.5,
+      "loop": false
     }
   ],
   "stops": [],

@@ -4,7 +4,7 @@ import { artFraming } from './artFraming';
 import type { PortraitComposition } from './depthGeometry';
 
 export interface DepthLayer { colorUrl:string; depthUrl:string; strength:number; width:number; height:number; }
-export interface DepthProfile { depthUrl:string; strength:number; width:number; height:number; position?:number[]; sourceSHA256?:string; fit?:string; zoom?:number; motion?:'drift'; narrationPace?:number; safeY?:number[]; portrait?:PortraitComposition; flight?:'ship'; background?:DepthLayer; foreground?:DepthLayer; }
+export interface DepthProfile { depthUrl:string; strength:number; width:number; height:number; position?:number[]; sourceSHA256?:string; fit?:string; zoom?:number; motion?:'drift'|'screamer'; narrationPace?:number; safeY?:number[]; portrait?:PortraitComposition; flight?:'ship'; background?:DepthLayer; foreground?:DepthLayer; }
 const maps=import.meta.glob('../../../media/visual/generated/Gui/depth-parallax/*.png',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
 const urls=new Map(Object.entries(maps).map(([path,url])=>[path.split('/').pop()!,url]));
 const shipFlightMaps=import.meta.glob('../../../media/visual/generated/Gui/ship-flight/*.png',{eager:true,query:'?url',import:'default'}) as Record<string,string>;
@@ -19,7 +19,8 @@ for(const image of manifest.images){
 export function depthProfile(asset:Asset|undefined):DepthProfile|undefined {
   const key=asset?.key??asset?.path;
   const normalized=key?.replace(/\\/g,'/').toLowerCase();
-  const profile=normalized?profiles.get(normalized):undefined;
+  const stem=normalized?.split('/').pop()?.replace(/\.[^.]+$/,'');
+  const profile=normalized?(profiles.get(normalized)??(stem?profiles.get(stem):undefined)):undefined;
   const framed=artFraming(asset);
   // A newly edited color must never be paired with depth from the previous image.
   if(framed?.sourceSHA256&&profile?.sourceSHA256!==framed.sourceSHA256)return undefined;
@@ -33,6 +34,9 @@ export function depthProfile(asset:Asset|undefined):DepthProfile|undefined {
       result.background={colorUrl:bgColor,depthUrl:bgDepth,strength:.010,width:1536,height:576};
       result.foreground={colorUrl:fgColor,depthUrl:fgDepth,strength:.015,width:1024,height:576};
     }
+  }
+  if(normalized?.includes('retro_horror_film_mickey_biovat_slime_gpt_v8')){
+    result.motion='screamer';
   }
   return result;
 }

@@ -1,0 +1,13 @@
+{
+  "action": "manifest",
+  "readyUnchanged": 29,
+  "needsGeneration": [
+    "TRAILER.V17.U26"
+  ],
+  "matchingCacheAvailable": [],
+  "charactersPending": 74,
+  "master": "H:\\PLBX\\CyberBullingConcept\\repo\\src\\chronicles\\trailer-project.md",
+  "masterSha256": "05fb982688a3b411db3e01989b5e435e3a0b15b0e9cc214d63990051008873f6",
+  "output": "H:\\PLBX\\CyberBullingConcept\\media\\interactive\\chronicles\\voice-manifest.json",
+  "network": "not_used"
+}

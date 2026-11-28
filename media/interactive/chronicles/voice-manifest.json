@@ -1,8 +1,17 @@
 {
   "schemaVersion": 1,
-  "source": "current_director_markdown_project",
-  "source_sha256": "6c619a402a27380abf7f6b93f4a0f830eb56ebf9256042919b349da3b4424e04",
+  "source": "H:\\PLBX\\CyberBullingConcept\\repo\\src\\chronicles\\trailer-project.md",
+  "source_sha256": "f0793618e1e07ca0cd9938a63abc67c9a7533867a67efe92afb21ebff8fb5ca1",
   "voice_id": "GquPFn9xormgmHaJ2KdN",
   "model_id": "eleven_multilingual_v2",
-  "utterances": []
+  "utterances": [
+    {
+      "id": "TRAILER.V17.U26",
+      "text": "а совет директоров клиентархов в панике выпрыгивает прямо в открытый шлюз.",
+      "text_sha256": "8ad4477c7c043c772b71a259235848849df8f4db00efd3abd14e75a66596b49e",
+      "status": "stale",
+      "file": null,
+      "duration": null
+    }
+  ]
 }

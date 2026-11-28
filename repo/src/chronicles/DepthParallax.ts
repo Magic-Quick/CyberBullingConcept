@@ -58,7 +58,7 @@ export class DepthParallax {
   private failed=false;
   private destroyed=false;
   private dirty=true;
-  private x=0;private y=0;private tx=0;private ty=0;
+  private x=0;private y=0;private tx=0;private ty=0;private ux=0;private uy=0;
   private zoom=1.025;private panX=0;private panY=0;
   private fgX=0;private fgY=0;private fgZoom=1.01;private fgPanX=0;private fgPanY=0;
   private lastPointer=-Infinity;private manualMix=0;private motionSeed='';
@@ -205,19 +205,18 @@ export class DepthParallax {
     const isShipFlight=this.profile.flight==='ship'&&Boolean(this.fgPair&&this.profile.background&&this.profile.foreground);
     const framing=contain?undefined:this.profile;
     const newShot=Boolean(motion&&motion.seed!==this.motionSeed);
+    const ux=seek||newShot?this.tx:depthEase(this.ux,this.tx,dt);
+    const uy=seek||newShot?this.ty:depthEase(this.uy,this.ty,dt);
+    this.ux=ux;this.uy=uy;
     let autoPanRangeX=0;
     let composition=framing?.portrait;
     if(isShipFlight){
       const flight=shipFlightMotion(motion??{time:0,duration:8});
-      const txBg=flight.bg.x*(1-mix)+this.tx*.6*mix,tyBg=flight.bg.y*(1-mix)+this.ty*.6*mix;
-      const txFg=flight.fg.x*(1-mix)+this.tx*mix,tyFg=flight.fg.y*(1-mix)+this.ty*mix;
-      if(seek||newShot){
-        this.x=txBg;this.y=tyBg;this.zoom=flight.bg.zoom;this.panX=flight.bg.panX;this.panY=flight.bg.panY;
-        this.fgX=txFg;this.fgY=tyFg;this.fgZoom=flight.fg.zoom;this.fgPanX=flight.fg.panX;this.fgPanY=flight.fg.panY;
-        this.motionSeed=motion?.seed??'';this.dirty=true;
-      }
-      const x=depthEase(this.x,txBg,dt),y=depthEase(this.y,tyBg,dt),zoom=depthEase(this.zoom,flight.bg.zoom,dt),panX=depthEase(this.panX,flight.bg.panX,dt),panY=depthEase(this.panY,flight.bg.panY,dt);
-      const fgX=depthEase(this.fgX,txFg,dt),fgY=depthEase(this.fgY,tyFg,dt),fgZoom=depthEase(this.fgZoom,flight.fg.zoom,dt),fgPanX=depthEase(this.fgPanX,flight.fg.panX,dt),fgPanY=depthEase(this.fgPanY,flight.fg.panY,dt);
+      const x=flight.bg.x*(1-mix)+ux*.6*mix,y=flight.bg.y*(1-mix)+uy*.6*mix;
+      const zoom=flight.bg.zoom,panX=flight.bg.panX,panY=flight.bg.panY;
+      const fgX=flight.fg.x*(1-mix)+ux*mix,fgY=flight.fg.y*(1-mix)+uy*mix;
+      const fgZoom=flight.fg.zoom,fgPanX=flight.fg.panX,fgPanY=flight.fg.panY;
+      if(seek||newShot){this.motionSeed=motion?.seed??'';this.dirty=true;}
       this.dirty ||= x!==this.x||y!==this.y||zoom!==this.zoom||panX!==this.panX||panY!==this.panY||fgX!==this.fgX||fgY!==this.fgY||fgZoom!==this.fgZoom||fgPanX!==this.fgPanX||fgPanY!==this.fgPanY;
       this.x=x;this.y=y;this.zoom=zoom;this.panX=panX;this.panY=panY;
       this.fgX=fgX;this.fgY=fgY;this.fgZoom=fgZoom;this.fgPanX=fgPanX;this.fgPanY=fgPanY;
@@ -228,12 +227,10 @@ export class DepthParallax {
       autoPanRangeX=auto.panRangeX??0;
       const portrait=framing?.portrait;
       composition=portrait&&motion?.portraitAnchorX!==undefined?{...portrait,anchor:[motion.portraitAnchorX,portrait.anchor[1]]}:portrait;
-      const tx=auto.x*(1-mix)+this.tx*mix,ty=auto.y*(1-mix)+this.ty*mix;
-      const targetZoom=depthFramingZoom(this.profile.width/this.profile.height,viewAspect,this.profile.strength,auto.zoom,framing?.safeY);
-      const targetPanX=auto.panX,targetPanY=auto.panY;
-      if(seek||newShot){this.x=tx;this.y=ty;this.zoom=targetZoom;this.panX=targetPanX;this.panY=targetPanY;this.motionSeed=motion?.seed??'';this.dirty=true;}
-      const x=depthEase(this.x,tx,dt),y=depthEase(this.y,ty,dt);
-      const zoom=depthFramingZoom(this.profile.width/this.profile.height,viewAspect,this.profile.strength,depthEase(this.zoom,targetZoom,dt),framing?.safeY),panX=depthEase(this.panX,targetPanX,dt),panY=depthEase(this.panY,targetPanY,dt);
+      const x=auto.x*(1-mix)+ux*mix,y=auto.y*(1-mix)+uy*mix;
+      const zoom=depthFramingZoom(this.profile.width/this.profile.height,viewAspect,this.profile.strength,auto.zoom,framing?.safeY);
+      const panX=auto.panX,panY=auto.panY;
+      if(seek||newShot){this.motionSeed=motion?.seed??'';this.dirty=true;}
       this.dirty ||= x!==this.x||y!==this.y||zoom!==this.zoom||panX!==this.panX||panY!==this.panY;
       this.x=x;this.y=y;this.zoom=zoom;this.panX=panX;this.panY=panY;
     }
@@ -249,7 +246,8 @@ export class DepthParallax {
       gl.viewport(0,0,width,height);gl.useProgram(this.program!);
       if(isShipFlight&&this.fgPair&&this.profile.background&&this.profile.foreground){
         const bg=this.profile.background,fg=this.profile.foreground;
-        const fgView=depthViewport(fg.width/fg.height,aspect,fg.strength,this.fgZoom,this.fgPanX,this.fgPanY,position,contain);
+        const fgView=depthViewport(fg.width/fg.height,aspect,fg.strength,this.fgZoom,this.fgPanX,0,position,contain);
+        if(!contain)fgView.center[1]=.5+this.fgPanY;
         const bgView=contain?{cover:fgView.cover,span:[fgView.span[0]*(fg.width/fg.height)/(bg.width/bg.height),fgView.span[1]],center:[.5+this.panX,.5+this.panY]}:depthViewport(bg.width/bg.height,aspect,bg.strength,this.zoom,this.panX,this.panY,position,false);
         gl.disable(gl.BLEND);
         this.drawLayer(this.pair,this.x,this.y,bgView.cover,bg.strength,aspect,bgView.span,bgView.center,contain,false);

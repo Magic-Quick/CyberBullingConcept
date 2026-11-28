@@ -11,7 +11,7 @@ export class MovieOpening {
   private _introDisclaimerContainer!:Container;private _introDisclaimerBg!:Graphics;private _introDisclaimerCorners!:Graphics;private _introDisclaimerBadge!:Text;private _introDisclaimerLinesContainer!:Container;
   private _introLogoSprite!:Sprite;private _introRealLogoSprite!:Sprite;private _introStudiosText!:Text;private _introPresentsText!:Text;private _introSeriesContainer!:Container;private _introSeriesLogoSprite!:Sprite;private _introSeriesSubtitle!:Text;private _introCycleSubtitle!:Text;
   private _introLogoBaseScale=.2;private _introLogoBaseY=0;private _introFontScale=1;
-  private _disclaimerLineTexts:Text[]=[];private _disclaimerLines:{text:string;width:number}[]=[];private _lastDisclaimerCharCount=-1;private _lastSeriesSubCharCount=-1;
+  private _disclaimerLineTexts:Text[]=[];private _disclaimerLines:{text:string;width:number}[]=[];private _lastDisclaimerCharCount=-1;private _lastSeriesSubCharCount=-1;private _lastPresentsCharCount=-1;
   private _introGlitchSoundPlayed1=false;private _introGlitchSoundPlayed2=false;private _introAmbientStarted=false;
   private _videoElement=document.createElement('video');private _videoPlayPending=false;
   private _introProfile:OpeningConfig;private _isPlaying=false;private _currentActIndex=0;private _actTime=0;private suppressSound=false;
@@ -414,6 +414,7 @@ export class MovieOpening {
         this._introRealLogoSprite.alpha = 0;
         this._introGlitchSoundPlayed1 = false;
         this._introGlitchSoundPlayed2 = false;
+        this._lastPresentsCharCount = -1;
         this._introStudiosText.alpha = 0;
         this._introPresentsText.alpha = 0;
         this._introSeriesContainer.alpha = 0;
@@ -453,6 +454,10 @@ export class MovieOpening {
         const p = Math.min(1, (mt - 15.0) / typingSpan);
         const chars = Math.floor(p * full.length);
         this._introPresentsText.text = full.substring(0, chars);
+        if (chars !== this._lastPresentsCharCount) {
+          if (chars > 0 && this._isPlaying && !this.suppressSound) SFX.playTypewriterTick();
+          this._lastPresentsCharCount = chars;
+        }
         this._introPresentsText.alpha = 1;
         this._introPresentsText.style.letterSpacing = Math.round(4 * this._introFontScale);
         // Double electric contact glitch AFTER "PRESENTS" is fully typed (mt >= 16.3s)
@@ -469,7 +474,7 @@ export class MovieOpening {
         if (isGlitch1) {
           if (!this._introGlitchSoundPlayed1) {
             this._introGlitchSoundPlayed1 = true;
-            if(this._isPlaying&&!this.suppressSound)SFX.playElectricGlitch();
+            if(this._isPlaying&&!this.suppressSound)SFX.playElectricGlitch(1.35);
           }
           this._introLogoSprite.alpha = 0;
           this._introRealLogoSprite.alpha = 1;
@@ -480,7 +485,7 @@ export class MovieOpening {
         } else if (isGlitch2) {
           if (!this._introGlitchSoundPlayed2) {
             this._introGlitchSoundPlayed2 = true;
-            if(this._isPlaying&&!this.suppressSound)SFX.playElectricGlitch();
+            if(this._isPlaying&&!this.suppressSound)SFX.playElectricGlitch(1.35);
           }
           this._introLogoSprite.alpha = 0;
           this._introRealLogoSprite.alpha = 1;
@@ -527,6 +532,18 @@ export class MovieOpening {
         this._introSeriesSubtitle.text = '';
         this._lastSeriesSubCharCount = -1;
         this._introCycleSubtitle.alpha = 0;
+      }
+      // Finale starfield + series logo ("Сыгравший в ящик") hanging on music peak
+      if (mt >= 100.0) {
+        this._introLogoSprite.alpha = 0;
+        this._introRealLogoSprite.alpha = 0;
+        this._introStudiosText.alpha = 0;
+        this._introPresentsText.alpha = 0;
+        this._introCycleSubtitle.alpha = 0;
+        this._introSeriesSubtitle.text = '';
+        const p = Math.min(1, Math.max(0, (mt - 188.0) / 1.0));
+        this._introSeriesContainer.alpha = p;
+        this._introSeriesContainer.scale.set(0.96 + p * 0.04);
       }
       // Phase 7: titleDropTime - titleFadeOutTime: MAIN TITLE STRIKE ON MUSICAL DROP!
       // Shows series title and animated typewriter subtitle

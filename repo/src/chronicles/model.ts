@@ -4,6 +4,8 @@ export interface Clip {
   speechResumeAfter?: number;
   /** Screenshots with the same group occupy stable, separate cells. */
   imageGroup?: string;
+  /** Optional per-frame optical wipe transition (e.g. trailer cuts). */
+  transition?: Scene['transition'];
 }
 export interface OpeningTiming {
   /** A shorter opening can share a scene with the rest of a linear trailer. */

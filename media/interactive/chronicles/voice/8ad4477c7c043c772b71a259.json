@@ -1,0 +1,73 @@
+{
+  "text": "а совет директоров клиентархов в панике выпрыгивает прямо в открытый шлюз.",
+  "text_sha256": "8ad4477c7c043c772b71a259235848849df8f4db00efd3abd14e75a66596b49e",
+  "file": "media/interactive/chronicles/voice/8ad4477c7c043c772b71a259.mp3",
+  "duration": 5.4799,
+  "words": [
+    {
+      "text": "а",
+      "start": 0.0,
+      "end": 0.116
+    },
+    {
+      "text": "совет",
+      "start": 0.174,
+      "end": 0.499
+    },
+    {
+      "text": "директоров",
+      "start": 0.534,
+      "end": 1.08
+    },
+    {
+      "text": "клиентархов",
+      "start": 1.161,
+      "end": 1.927
+    },
+    {
+      "text": "в",
+      "start": 2.043,
+      "end": 2.136
+    },
+    {
+      "text": "панике",
+      "start": 2.252,
+      "end": 2.868
+    },
+    {
+      "text": "выпрыгивает",
+      "start": 2.984,
+      "end": 3.669
+    },
+    {
+      "text": "прямо",
+      "start": 3.75,
+      "end": 4.04
+    },
+    {
+      "text": "в",
+      "start": 4.075,
+      "end": 4.098
+    },
+    {
+      "text": "открытый",
+      "start": 4.168,
+      "end": 4.609
+    },
+    {
+      "text": "шлюз.",
+      "start": 4.667,
+      "end": 5.48
+    }
+  ],
+  "audio_sha256": "f0ba9a0832bf0da6ffc0ecf735cdff37ca2433bfda73ea8457b4b107c73f4e02",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  },
+  "request_id": "hc7HVObDmAVxEIrQTR3K"
+}

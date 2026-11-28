@@ -55,10 +55,15 @@ export function depthControlBlend(current:number,manual:boolean,seconds:number):
 }
 
 export interface DepthMotion {time:number;duration:number;seed:string;portraitAnchorX?:number;pace?:'song'|'narration';}
-export interface DepthFramingMotion {zoom?:number;motion?:'drift';maxZoom?:number;narrationPace?:number;}
+export interface DepthFramingMotion {zoom?:number;motion?:'drift'|'screamer';maxZoom?:number;narrationPace?:number;}
 export const DEPTH_ORBIT_SECONDS=32;
 /** Short shots cross the range once; long shots orbit continuously on film time. */
 export function depthMotion({time,duration,seed,pace}:DepthMotion,framing:DepthFramingMotion={}):{x:number;y:number;zoom:number;panX:number;panY:number;panRangeX?:number}{
+  if(framing.motion==='screamer'){
+    const p=Math.max(0,Math.min(1,time/Math.max(.001,duration)));
+    const ease=p*p;
+    return {x:0,y:-.12*ease,zoom:1.03+.25*ease,panX:0,panY:-.01*ease};
+  }
   let hash=2166136261;for(const letter of seed)hash=Math.imul(hash^letter.charCodeAt(0),16777619)>>>0;
   // Outpainted portraits use a close composition and a lateral camera move.
   // The crop is a base scale, so assigning it never freezes the small push-in.
@@ -77,8 +82,7 @@ export function depthMotion({time,duration,seed,pace}:DepthMotion,framing:DepthF
     }
     const p=Math.max(0,Math.min(1,time/Math.max(.001,duration)));
     const direction=(hash&8)?-1:1;
-    const range=Math.min(1,Math.max(.12,duration/14));
-    const x=direction*(2*p-1)*range*rate;
+    const x=direction*(2*p-1)*rate;
     // A shot starts mid-move at a steady cinematic pace, including short song
     // cuts. Travel is in screen fractions, independent of the portrait's crop.
     const travel=Math.min(.12,Math.max(.018,duration*.018))*rate;
@@ -88,28 +92,25 @@ export function depthMotion({time,duration,seed,pace}:DepthMotion,framing:DepthF
   }
   if(duration>=20){
     const angle=hash%8*Math.PI/4+((hash&8)?-1:1)*Math.max(0,time)*2*Math.PI/DEPTH_ORBIT_SECONDS;
-    const x=.82*Math.cos(angle),y=.55*Math.sin(angle);
+    const x=Math.cos(angle),y=.68*Math.sin(angle);
     const zoom=framing.zoom??(1.0295+.0175*Math.sin(angle+Math.PI/4));
     return {x,y,zoom,panX:x*.007,panY:y*.007};
   }
   const directions=[[1,.55],[-1,.55],[1,-.55],[-1,-.55],[.55,1],[-.55,1],[.55,-1],[-.55,-1]];
   const [dx,dy]=directions[hash%directions.length];
   const p=Math.max(0,Math.min(1,time/Math.max(.001,duration)));
-  const progress=.5-.5*Math.cos(Math.PI*p);
-  // Short inserts still reach both ends, with a smaller range and lower speed.
-  const amplitude=.88*Math.min(1,Math.max(.12,duration/14));
-  const x=dx*(2*progress-1)*amplitude,y=dy*(2*progress-1)*amplitude;
-  const zoom=framing.zoom??(1.012+.035*Math.min(1,Math.max(.12,duration/14))*((hash&8)?1-progress:progress));
+  // Every shot moves at a steady pace through the full safe depth camera range without slowing down at the end.
+  const x=dx*(2*p-1),y=dy*(2*p-1);
+  const zoom=framing.zoom??(1.012+.035*((hash&8)?1-p:p));
   return {x,y,zoom,panX:x*.007,panY:y*.007};
 }
 export interface ShipFlightPose { x:number; y:number; zoom:number; panX:number; panY:number; }
-/** Multi-plane flight: stars/space drift backward (right) while the Ark flies forward (left + push-in). */
+/** Multi-plane flight: stars/space drift past while the Ark holds steady. */
 export function shipFlightMotion({time,duration}:Pick<DepthMotion,'time'|'duration'>):{bg:ShipFlightPose;fg:ShipFlightPose}{
   const p=duration>=20?(Math.max(0,time)%DEPTH_ORBIT_SECONDS)/DEPTH_ORBIT_SECONDS:Math.max(0,Math.min(1,time/Math.max(.001,duration)));
-  const travel=duration>=20?1:Math.min(1,Math.max(.45,duration/7));
   const drift=Math.sin(p*Math.PI*2);
   return {
-    bg:{x:.35*drift,y:.18*Math.cos(p*Math.PI),zoom:1.02,panX:.025-.11*travel*p,panY:-.002*(p-.5)},
-    fg:{x:.55*drift-.35*(p-.5),y:.25*Math.cos(p*Math.PI),zoom:1.01+.065*travel*p,panX:-.02+.075*travel*p,panY:-.005*(p-.5)},
+    bg:{x:.35*drift,y:.18*Math.cos(p*Math.PI),zoom:1.02,panX:.025-.11*p,panY:-.002*(p-.5)},
+    fg:{x:0,y:0,zoom:1.12,panX:.045,panY:.055},
   };
 }

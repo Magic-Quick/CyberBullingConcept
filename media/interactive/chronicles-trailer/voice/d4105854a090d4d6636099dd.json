@@ -1,0 +1,97 @@
+{
+  "text": "Пульсирующая масса живой плоти сервера. Триста сорок шесть мутантов с общим отцом, но без единого наследника.",
+  "text_sha256": "d4105854a090d4d6636099dd4bcdeb4f847c83245d6171f95b0d50277d575029",
+  "file": "media/interactive/chronicles-trailer/voice/d4105854a090d4d6636099dd.mp3",
+  "duration": 8.7307,
+  "words": [
+    {
+      "text": "Пульсирующая",
+      "start": 0.0,
+      "end": 1.033
+    },
+    {
+      "text": "масса",
+      "start": 1.126,
+      "end": 1.498
+    },
+    {
+      "text": "живой",
+      "start": 1.579,
+      "end": 1.892
+    },
+    {
+      "text": "плоти",
+      "start": 1.939,
+      "end": 2.287
+    },
+    {
+      "text": "сервера.",
+      "start": 2.368,
+      "end": 3.088
+    },
+    {
+      "text": "Триста",
+      "start": 3.367,
+      "end": 3.773
+    },
+    {
+      "text": "сорок",
+      "start": 3.82,
+      "end": 4.133
+    },
+    {
+      "text": "шесть",
+      "start": 4.203,
+      "end": 4.47
+    },
+    {
+      "text": "мутантов",
+      "start": 4.528,
+      "end": 5.039
+    },
+    {
+      "text": "с",
+      "start": 5.097,
+      "end": 5.12
+    },
+    {
+      "text": "общим",
+      "start": 5.19,
+      "end": 5.445
+    },
+    {
+      "text": "отцом,",
+      "start": 5.526,
+      "end": 6.06
+    },
+    {
+      "text": "но",
+      "start": 6.304,
+      "end": 6.455
+    },
+    {
+      "text": "без",
+      "start": 6.525,
+      "end": 6.722
+    },
+    {
+      "text": "единого",
+      "start": 6.838,
+      "end": 7.361
+    },
+    {
+      "text": "наследника.",
+      "start": 7.488,
+      "end": 8.731
+    }
+  ],
+  "audio_sha256": "48cd08209448779c9bada3d5340894f05bfe700a4817232cade9d197951dea83",
+  "voice_id": "GquPFn9xormgmHaJ2KdN",
+  "model_id": "eleven_multilingual_v2",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0.0,
+    "use_speaker_boost": true
+  }
+}

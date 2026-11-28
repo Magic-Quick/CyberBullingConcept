@@ -550,11 +550,11 @@ export class ChroniclesApp {
       const allowed=this.project.clips.filter(c=>c.sceneId===this.stop!.gameSceneId&&c.kind==='frame'&&c.enabled!==false&&(!c.event||this.stop!.game.introIds.includes(c.event))&&(resolveTime(this.project,c.sceneId,c.start)??Infinity)<=(this.phase==='game_intro'?Math.min(this.time,introEnd):introEnd));
       frame=allowed[allowed.length-1];
     }
-    if(frame){const url=frame.assetId?frameAssetUrl(this.project,frame.assetId):undefined;this.picture.setSource(url,scene,this.time,seek,this.preview,depthProfile(this.project.assets.find(a=>a.id===frame.assetId)));this.prefetchPictures(frame,scene,url);if(this.draggingPreviewId!==frame.id)this.transform(this.frame,frame);this.frame.dataset.clipId=frame.id;}
+    const frameStart=frame?resolveTime(this.project,frame.sceneId,frame.start):null;
+    if(frame){const asset=this.project.assets.find(a=>a.id===frame.assetId);const isVideo=asset?.kind==='video';const url=frame.assetId?(isVideo?assetUrl(this.project,frame.assetId):frameAssetUrl(this.project,frame.assetId)):undefined;this.picture.setSource(isVideo?undefined:url,scene,this.time,seek,this.preview,isVideo?undefined:depthProfile(asset),frame.transition,isVideo?url:undefined,this.playing,Math.max(0,this.time-(frameStart??this.time)));if(!isVideo)this.prefetchPictures(frame,scene,url);if(this.draggingPreviewId!==frame.id)this.transform(this.frame,frame);this.frame.dataset.clipId=frame.id;}
     else{this.picture.setSource(undefined,scene,this.time,seek,this.preview);delete this.frame.dataset.clipId;}
     const motionRange=frame?clipRange(this.project,frame):undefined;
     this.picture.renderDepth(this.panel.isVisible,seek,frame&&motionRange?{time:Math.max(0,this.time-motionRange.start),duration:motionRange.end-motionRange.start,seed:frame.id,portraitAnchorX:scene.kind==='song'?.4:undefined,pace:scene.kind==='song'||this.project.id.includes('trailer')?'song':'narration'}:undefined);
-    const frameStart=frame?resolveTime(this.project,frame.sceneId,frame.start):null;
     const cleanPicture=frameStart!==null&&frame?.sceneId===this.sceneId&&this.time-frameStart<(frame?.cleanExposure??0);
     const characterVisible=clips.some(c=>c.kind==='nameplate');
     const keep=new Set<string>();
