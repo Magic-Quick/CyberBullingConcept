@@ -10,6 +10,7 @@ export class MoviePicture {
   private previous?:HTMLImageElement;
   private source='';
   private videoSource='';
+  private pendingVideoOffset:number|null=null;
   private sceneId='';
   private pendingScene='';
   private start=0;
@@ -17,18 +18,35 @@ export class MoviePicture {
   private depth:DepthParallax;
   constructor(readonly image:HTMLImageElement){
     this.element.className='chronicles-picture';
-    this.video.className='chronicles-frame';this.video.hidden=true;this.video.muted=true;this.video.playsInline=true;this.video.loop=true;
+    this.video.className='chronicles-frame';this.video.hidden=true;this.video.muted=true;this.video.playsInline=true;this.video.loop=true;this.video.preload='auto';
+    this.video.addEventListener('loadedmetadata',()=>{
+      if(this.pendingVideoOffset!==null&&!this.video.hidden){
+        try{this.video.currentTime=this.pendingVideoOffset;}catch{}
+        this.pendingVideoOffset=null;
+      }
+    });
     this.depth=new DepthParallax(image);this.element.append(image,this.video,this.depth.canvas);
   }
   setSource(url:string|undefined,scene:Scene,time:number,seek:boolean,preview:boolean,profile?:DepthProfile,frameTransition?:Scene['transition'],videoUrl?:string,playing=false,frameOffset=0):void{
     if(seek||preview)this.cancel();
     if(videoUrl){
+      this.cancel();
       this.image.hidden=true;this.image.removeAttribute('src');this.source='';this.depth.setSource(undefined,undefined);
       if(this.videoSource!==videoUrl){this.videoSource=videoUrl;this.video.src=videoUrl;}
       this.video.hidden=false;this.sceneId=scene.id;
       const target=Math.max(0,frameOffset);
-      if(seek||Math.abs(this.video.currentTime-target)>.45){try{this.video.currentTime=target;}catch{}}
-      if(playing&&!preview){this.video.muted=false;void this.video.play().catch(()=>{this.video.muted=true;void this.video.play().catch(()=>{});});}else{this.video.pause();}
+      if(this.video.readyState>=1){
+        if(!this.video.seeking&&(seek||Math.abs(this.video.currentTime-target)>.45)){try{this.video.currentTime=target;}catch{}}
+        this.pendingVideoOffset=null;
+      }else{
+        this.pendingVideoOffset=target;
+      }
+      if(playing&&!preview){
+        this.video.muted=false;
+        if(this.video.paused)void this.video.play().catch(()=>{this.video.muted=true;void this.video.play().catch(()=>{});});
+      }else if(!this.video.paused){
+        this.video.pause();
+      }
       return;
     }
     if(!this.video.hidden){this.video.pause();this.video.hidden=true;this.video.removeAttribute('src');this.videoSource='';}
