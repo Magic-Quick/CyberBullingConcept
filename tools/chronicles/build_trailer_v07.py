@@ -62,8 +62,8 @@ def main() -> None:
     _, chron_proj, _ = load(CHRONICLES)
     tts = json.loads(TTS_CACHE.read_text(encoding='utf-8'))
     p = copy.deepcopy(project)
-    p['id'] = 'playbox-chronicles-14-trailer-v24'
-    p['title'] = 'Хроники Плейбокса · Трейлер V24'
+    p['id'] = 'playbox-chronicles-14-trailer-v25'
+    p['title'] = 'Хроники Плейбокса · Трейлер V25'
 
     scene = next(s for s in p['scenes'] if s['id'] == SCENE)
     if 'opening' in scene:
@@ -85,9 +85,9 @@ def main() -> None:
             {'time': 6.8, 'sourceTime': 17.5},
             {'time': 7.4, 'sourceTime': 18.0},
             {'time': 10.0, 'sourceTime': 21.0},
-            {'time': 162.89, 'sourceTime': 21.0},
-            {'time': 162.9, 'sourceTime': 188.0},
-            {'time': 169.9, 'sourceTime': 195.0},
+            {'time': 164.29, 'sourceTime': 21.0},
+            {'time': 164.3, 'sourceTime': 188.0},
+            {'time': 171.3, 'sourceTime': 195.0},
         ]
 
     norm_dir = 'media/interactive/chronicles-trailer/music/'
@@ -168,7 +168,7 @@ def main() -> None:
             'audioAssetId': aid, 'textHash': meta['text_sha256'], 'audioTextHash': meta['text_sha256'],
         }
 
-    SHIFT = 6.5
+    SHIFT = 7.9
     CUT_GORIN_TOTAL = 25.1
 
     def sh(t: float) -> float:
@@ -178,12 +178,12 @@ def main() -> None:
         return round(t + SHIFT - CUT_GORIN_TOTAL, 4)
 
     voice_plan = [
-        (16.65, 'TRAILER.V12.OPEN_B', 0.0, 1.65, 'ИИ-Лорд: Это полная хуйня.'),
-        (19.6, 'TRAILER.V12.OPEN_B', 1.72, 4.69, 'ИИ-Лорд: Услышат. И попросят заткнуться.'),
-        (22.8, 'TRAILER.V12.ARK_INTRO', 0.0, None, 'ИИ-Лорд: Продакшен-Ковчег и Плейриум (цифровой наркотик)'),
-        (36.8, 'TRAILER.V12.OFFICE', 0.0, 2.02, 'ИИ-Лорд: Из кают работать запрещено.'),
-        (41.0, 'TRAILER.V12.OFFICE', 2.05, 7.00, 'ИИ-Лорд: Только опенспейс, Celeron и живое присутствие.'),
-        (46.1, 'TRAILER.V12.OFFLINE', 2.90, 9.1951, 'ИИ-Лорд: на удалёнке я не вижу, кто реально потеет, а кто сдох за монитором и саботирует отчётность.'),
+        (16.3, 'TRAILER.V12.OPEN_B', 0.0, 1.65, 'ИИ-Лорд: Это полная хуйня.'),
+        (18.6, 'TRAILER.V12.OPEN_B', 1.72, 4.69, 'ИИ-Лорд: Услышат. И попросят заткнуться.'),
+        (24.2, 'TRAILER.V12.ARK_INTRO', 0.0, None, 'ИИ-Лорд: Продакшен-Ковчег и Плейриум (цифровой наркотик)'),
+        (38.2, 'TRAILER.V12.OFFICE', 0.0, 2.02, 'ИИ-Лорд: Из кают работать запрещено.'),
+        (42.4, 'TRAILER.V12.OFFICE', 2.05, 7.00, 'ИИ-Лорд: Только опенспейс, Celeron и живое присутствие.'),
+        (47.5, 'TRAILER.V12.OFFLINE', 2.90, 9.1951, 'ИИ-Лорд: на удалёнке я не вижу, кто реально потеет, а кто сдох за монитором и саботирует отчётность.'),
         (sh(46.1), 'TRAILER.V12.OFFICE', 7.10, 10.91, 'ИИ-Лорд: Производительность передаётся воздушно-капельным путём.'),
         (sh(60.2), 'TRAILER.V12.AIRLOCKS', 2.12, 8.31, 'ИИ-Лорд: шлюзы заварили — эти неблагодарные суки…'),
         # Kirill (solo) -> Mutant infestation -> Christian 'oops.' -> Ark interlude -> Edik -> Khukhro (re-voiced!)
@@ -262,17 +262,17 @@ def main() -> None:
     # Visual frames: all slogans strictly on black, never adjacent blacks, Ark first appears on ARK_INTRO, Playrium on "варим Плейриум"!
     frames = [
         (0.0, 16.0, 'image:trailer-existing-starfield', 'Анимированный космос · глитч-лого, Alien-текст с долгим фейдом', None, 0.0, 0.0),
-        (16.0, 18.5, 'image:ai_lord_face_closeup_canonical_1080p', 'Лорд · Это полная хуйня (после шторки)', None, 0.0, 0.0),
-        (18.5, 19.6, 'image:retro_film_ai_lord_throne_room_grand_eyes_v6', 'Тронный зал Лорда · сейсмический эмбиент', None, 0.0, 0.0),
-        (19.6, 22.8, 'image:ai_lord_face_eyes_macro_gemini_1080p', 'Лорд · Услышат. И попросят заткнуться.', None, 0.0, 0.0),
-        (22.8, 29.94, 'image:kovcheg_ark_ship_exterior_cistam', 'ПЕРВЫЙ показ Ковчега · старт Death Star Riff', None, 0.0, 0.0),
-        (29.94, 32.0, 'image:retro_film_playrium_trap_conveyor_v1', 'Цех варки Плейриума · ровно на «мы варим Плейриум»', None, 0.0, 0.0),
-        (32.0, 34.8, 'image:humanoid_zombie_smartphone_v1', 'Тяжёлый цифровой наркотик · человек со смартфоном', None, 0.0, 0.45),
-        (34.8, 36.8, 'image:trailer-impact-black', 'Чёрный · Они съебались на край Вселенной...', None, 0.0, 0.0),
-        (36.8, 39.0, 'image:retro_film_airlock_gatekeeper_gemini_v1', 'Из кают работать запрещено', None, 0.25, 0.40),
-        (39.0, 41.0, 'image:trailer-impact-black', 'Чёрный · Чтобы всё равно сидеть в офисе', None, 0.0, 0.0),
-        (41.0, 46.1, 'image:retro_film_openspace_ventilation_gemini_v1', 'Только опенспейс, Celeron и живое присутствие (симметричная композиция)', None, 0.25, 0.0),
-        (46.1, sh(46.1), 'image:retro_film_coders_openspace_desiccated_corpse_v13', 'Офлайн · кто реально потеет, а кто сдох за монитором', None, 0.25, 0.0),
+        (16.0, 18.2, 'image:ai_lord_face_closeup_canonical_1080p', 'Лорд · Это полная хуйня (после шторки)', None, 0.0, 0.0),
+        (18.2, 18.6, 'image:retro_film_ai_lord_throne_room_grand_eyes_v6', 'Тронный зал Лорда · сейсмический эмбиент (короче)', None, 0.0, 0.0),
+        (18.6, 21.8, 'image:ai_lord_face_eyes_macro_gemini_1080p', 'Лорд · Услышат. И попросят заткнуться.', None, 0.0, 0.0),
+        (21.8, 31.34, 'image:kovcheg_ark_ship_exterior_cistam', 'ПЕРВЫЙ показ Ковчега · 2.4с чистой экспозиции под Death Star Riff', None, 0.0, 0.0),
+        (31.34, 33.4, 'image:retro_film_playrium_trap_conveyor_v1', 'Цех варки Плейриума · ровно на «мы варим Плейриум»', None, 0.0, 0.0),
+        (33.4, 36.2, 'image:humanoid_zombie_smartphone_v1', 'Тяжёлый цифровой наркотик · человек со смартфоном', None, 0.0, 0.45),
+        (36.2, 38.2, 'image:trailer-impact-black', 'Чёрный · Они съебались на край Вселенной...', None, 0.0, 0.0),
+        (38.2, 40.4, 'image:retro_film_airlock_gatekeeper_gemini_v1', 'Из кают работать запрещено', None, 0.25, 0.40),
+        (40.4, 42.4, 'image:trailer-impact-black', 'Чёрный · Чтобы всё равно сидеть в офисе', None, 0.0, 0.0),
+        (42.4, 47.5, 'image:retro_film_openspace_ventilation_gemini_v1', 'Только опенспейс, Celeron и живое присутствие (симметричная композиция)', None, 0.25, 0.0),
+        (47.5, sh(46.1), 'image:retro_film_coders_openspace_desiccated_corpse_v13', 'Офлайн · кто реально потеет, а кто сдох за монитором', None, 0.25, 0.0),
         (sh(46.1), sh(50.2), 'image:ai_lord_throne_book_reading_narrator', 'Лорд · Производительность (фейд в темноту под бит)', None, 0.0, 0.45),
         (sh(50.2), sh(52.0), 'image:trailer-impact-black', 'Чёрный · Один корабль', None, 0.0, 0.0),
         (sh(52.0), sh(53.8), 'image:retro_film_openspace_microwave_fish_smell_gpt_v1', 'Микроволновка (без шторки)', None, 0.2, 0.40),
@@ -360,8 +360,8 @@ def main() -> None:
     # Title cards: STRICTLY on black backgrounds only, explicit balanced line breaks, no extra trailing periods!
     raw_screens = [
         (10.0, 15.9, 'В КОСМОСЕ НИКТО\nНЕ УСЛЫШИТ ТВОЙ КРИК', 2.2),
-        (34.8, 36.7, 'ОНИ СЪЕБАЛИСЬ\nНА КРАЙ ВСЕЛЕННОЙ', 0.15),
-        (39.0, 40.9, 'ЧТОБЫ ВСЁ РАВНО\nСИДЕТЬ В ОФИСЕ', 0.15),
+        (36.2, 38.1, 'ОНИ СЪЕБАЛИСЬ\nНА КРАЙ ВСЕЛЕННОЙ', 0.15),
+        (40.4, 42.3, 'ЧТОБЫ ВСЁ РАВНО\nСИДЕТЬ В ОФИСЕ', 0.15),
         (sh(50.2), sh(51.9), 'ОДИН КОРАБЛЬ', 0.15),
         (sh(53.8), sh(55.5), 'ДВАДЦАТЬ ТЫСЯЧ\nПРИМАТОВ', 0.15),
         (sh(58.2), sh(60.1), 'РАЗУМНАЯ ЖИЗНЬ В ЧАТАХ\nНЕ ОБНАРУЖЕНА', 0.15),
@@ -379,13 +379,13 @@ def main() -> None:
         for i, (a, b, txt, fo) in enumerate(raw_screens, 1)
     ]
 
-    # Music: unified duck balance (0.74), Death Star Riff cuts straight into concert finale after cow!
+    # Music: unified duck balance (0.48 with voiceDuck=1 so AudioMixer doesn't double-duck by 0.2!), Death Star Riff cuts straight into concert finale after cow!
     music_plan = [
-        (0.0, 'audio:desolate_cry', 10.0, 21.4, 1.0, 0.4, 2.0, 0.74, 'desolate_cry (0..11.4с, наползает на следующий трек)'),
-        (10.0, 'audio:trailer-morlock-intro', 0.0, 6.0, 1.0, 0.0, 0.03, 0.74, 'Morlock Intro (10..16с, без изменений)'),
-        (16.77, 'audio:braam_seismic_tectonic_rumble', 0.0, 6.03, 0.9, 0.05, 0.3, 0.74, 'Сейсмический грохот до рока (16.77..22.8с)'),
-        (22.8, 'audio:trailer-death-star-riff', 45.0, sh(137.3), 1.0, 0.15, 0.7, 0.74, 'Death Star Riff (мягкий кроссфейд)'),
-        (sh3(139.7), 'audio:trailer-original-song', 173.2, 237.0, 1.0, 0.25, 0.4, 0.74, 'Финал до конца на чёрном фоне, лого на максимальном рёве толпы'),
+        (0.0, 'audio:desolate_cry', 10.0, 21.4, 1.0, 0.4, 2.0, 0.48, 'desolate_cry (0..11.4с, наползает на следующий трек)'),
+        (10.0, 'audio:trailer-morlock-intro', 0.0, 6.0, 1.0, 0.0, 0.03, 0.48, 'Morlock Intro (10..16с, без изменений)'),
+        (16.5, 'audio:braam_seismic_tectonic_rumble', 0.0, 5.3, 0.9, 0.05, 0.3, 0.48, 'Сейсмический грохот до рока (16.5..21.8с)'),
+        (21.8, 'audio:trailer-death-star-riff', 45.0, sh(137.3), 1.0, 0.15, 0.7, 0.48, 'Death Star Riff (мягкий кроссфейд)'),
+        (sh3(139.7), 'audio:trailer-original-song', 173.2, 237.0, 1.0, 0.25, 0.4, 0.48, 'Финал до конца на чёрном фоне, лого на максимальном рёве толпы'),
     ]
     music_clips = []
     for i, (start, aid, s_in, s_out, gain, fi, fo, duck, label) in enumerate(music_plan, 1):
@@ -393,7 +393,7 @@ def main() -> None:
         music_clips.append({
             'id': f'v17.music.{i:02d}', 'sceneId': SCENE, 'trackId': 'A2', 'kind': 'audio',
             'label': label, 'assetId': aid, 'start': scene_ref(start), 'end': scene_ref(end),
-            'sourceIn': s_in, 'sourceOut': s_out, 'gain': gain, 'fadeIn': fi, 'fadeOut': fo,
+            'sourceIn': s_in, 'sourceOut': s_out, 'gain': gain, 'voiceDuck': 1, 'fadeIn': fi, 'fadeOut': fo,
             'envelope': envelope(start, end, [(a, b, duck) for a, b in spans if a < end and b > start]),
         })
 
@@ -408,7 +408,7 @@ def main() -> None:
          'gain': 0.92, 'fadeIn': 0.05, 'fadeOut': 0.02, 'loop': False},
         {'id': 'v17.sfx.04b', 'sceneId': SCENE, 'trackId': 'A6', 'kind': 'sfx',
          'label': 'Варп-стингер на первом показе Ковчега', 'assetId': 'audio:trailer_dissonant_warp_stinger',
-         'start': scene_ref(22.8), 'end': scene_ref(25.8), 'sourceIn': 0.0, 'sourceOut': 3.0,
+         'start': scene_ref(21.8), 'end': scene_ref(24.8), 'sourceIn': 0.0, 'sourceOut': 3.0,
          'gain': 0.85, 'fadeIn': 0.01, 'fadeOut': 0.6, 'loop': False},
         {'id': 'v17.sfx.05', 'sceneId': SCENE, 'trackId': 'A6', 'kind': 'sfx',
          'label': 'Ударный акцент на быстрой нарезке в конце', 'assetId': 'audio:braam_triple_pulse_staccato',
@@ -420,8 +420,8 @@ def main() -> None:
          'gain': 0.82, 'fadeIn': 0.02, 'fadeOut': 0.4, 'loop': False},
     ]
     epic_title_hits = [
-        (34.8, 'audio:braam_triple_pulse_staccato', 2.4, 0.82, 'Тройной пульс на «Они съебались...»'),
-        (39.0, 'audio:trailer_industrial_anvil_slam', 1.8, 0.78, 'Наковальня на «Чтобы всё равно сидеть в офисе»'),
+        (36.2, 'audio:braam_triple_pulse_staccato', 2.4, 0.82, 'Тройной пульс на «Они съебались...»'),
+        (40.4, 'audio:trailer_industrial_anvil_slam', 1.8, 0.78, 'Наковальня на «Чтобы всё равно сидеть в офисе»'),
         (sh(50.2), 'audio:melodic_tension_blade_runner_synth_drop', 2.2, 0.82, 'Синт-дроп на «Один корабль»'),
         (sh(53.8), 'audio:braam_reactor_turbine_overdrive', 2.0, 0.80, 'Турбина на «Двадцать тысяч приматов»'),
         (sh(58.2), 'audio:trailer_dissonant_warp_stinger', 2.1, 0.80, 'Варп-стингер на «Разумная жизнь в чатах не обнаружена»'),
@@ -437,7 +437,7 @@ def main() -> None:
         })
 
     p['clips'] = frame_clips + slack_clips + badge_clips + screen_clips + sub_clips + voice_clips + music_clips + sfx_clips
-    intro = '# Хроники Плейбокса · Трейлер V24\n\n' + '\n\n'.join(speech_blocks) + '\n\n'
+    intro = '# Хроники Плейбокса · Трейлер V25\n\n' + '\n\n'.join(speech_blocks) + '\n\n'
     TARGET.write_text(intro + '```chronicles-config\n' + json.dumps(p, ensure_ascii=False, indent=2) + '\n```' + tail, encoding='utf-8')
     print('written', TARGET.relative_to(ROOT))
 

@@ -4,6 +4,7 @@ import { clipRange, resolveTime } from './timeline';
 interface Sound {
   audio: HTMLAudioElement; clip: Clip; url: string; failed: boolean; target: number;
   pendingPlay: boolean; audible: boolean; metadata: () => void; error: () => void; timelineStart:number; timelineEnd:number;
+  smoothedVolume?: number;
 }
 interface Bed extends Sound {
   identity: string; gain: number; once: boolean; project?: Project; ownedClip?: Clip;
@@ -59,6 +60,8 @@ export class AudioMixer {
   private controls: AudioControl[] = [];
   private controlTime = 0;
   private voiceActive = false;
+  private lastSyncAt = 0;
+  private preloaded = new Map<string, HTMLAudioElement>();
   voiceVolume = 1; musicVolume = .5; effectsVolume = .5; muted = false;
   onAudioError: (id: string, kind?: Clip['kind']) => void = () => {};
   constructor(private readonly url: (id: string) => string | undefined) {}
@@ -150,12 +153,44 @@ export class AudioMixer {
     return command.action === 'silence' ? 0 : typeof command.gain === 'number' && Number.isFinite(command.gain) ? clamp(command.gain) : .05;
   }
 
+  private applyVolume(sound: Sound, target: number, immediate: boolean, dt: number): void {
+    const v = clamp(target);
+    if (immediate || this.muted || dt <= 0 || dt > 0.25 || sound.smoothedVolume === undefined) {
+      sound.smoothedVolume = v;
+    } else {
+      const alpha = 1 - Math.exp(-12 * dt);
+      sound.smoothedVolume += (v - sound.smoothedVolume) * alpha;
+      if (Math.abs(v - sound.smoothedVolume) < 0.002) sound.smoothedVolume = v;
+    }
+    sound.audio.volume = clamp(sound.smoothedVolume);
+  }
+  private preloadUpcoming(project: Project, clips: Clip[], time: number): void {
+    if (typeof document === 'undefined' || typeof Audio === 'undefined') return;
+    for (const clip of clips) {
+      if (!AUDIO_KINDS.has(clip.kind) || !clip.assetId || !trackAllowed(project, clip)) continue;
+      const range = clipRange(project, clip);
+      if (!range || range.start < time || range.start > time + 12) continue;
+      const url = this.url(clip.assetId);
+      if (!url || this.preloaded.has(url)) continue;
+      const pre = new Audio(url);
+      pre.preload = 'auto';
+      this.preloaded.set(url, pre);
+      if (this.preloaded.size > 16) {
+        const firstKey = this.preloaded.keys().next().value;
+        if (firstKey) this.preloaded.delete(firstKey);
+      }
+    }
+  }
   sync(project: Project, clips: Clip[], time: number, playing: boolean, epoch: string, seek = false): void {
+    const nowMs = performance.now();
+    const dt = this.lastSyncAt > 0 ? Math.max(0, (nowMs - this.lastSyncAt) / 1000) : 0;
+    this.lastSyncAt = nowMs;
     this.paused = !playing;
     if (this.epoch !== epoch) {
       const old = [...this.sounds.values()]; this.sounds.clear(); old.forEach(s => this.release(s));
       this.playedSfx.clear(); this.missingVoice.clear(); this.failedKeys.clear(); this.epoch = epoch;
     }
+    this.preloadUpcoming(project, clips, time);
     const keep = new Set<string>();
     const eligible = clips.filter(c => AUDIO_KINDS.has(c.kind) && trackAllowed(project, c));
     this.controlTime = time;
@@ -246,7 +281,7 @@ export class AudioMixer {
       const cinematic=['DREAD','PEACE'].includes(cueChannel??'');
       const master = clip.kind === 'voice' ? this.voiceVolume : clip.kind === 'sfx' ? this.effectsVolume : cinematic ? this.musicVolume/.85 : this.musicVolume;
       const speechDuck=voiceActive&&commandGain===undefined&&clip.kind!=='voice'?(clip.voiceDuck??(clip.kind==='audio'?(cinematic ? .45 : .2):1)):1;
-      audio.volume = this.muted ? 0 : clamp(gain * master * speechDuck);
+      this.applyVolume(sound, this.muted ? 0 : clamp(gain * master * speechDuck), initialSound || seek, dt);
       this.transport(sound, playing&&!(clip.kind==='voice'&&this.speechBlocked), () => this.epoch === epoch && this.sounds.get(key) === sound);
     }
     for (const [key, sound] of this.sounds) if (!keep.has(key)) { this.sounds.delete(key); this.release(sound); }
