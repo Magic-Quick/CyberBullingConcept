@@ -139,6 +139,8 @@ export async function loadAllAssets(onProgress?: (ratio: number) => void): Promi
     'playbox_real_logo',
     'series_title_logo',
     'ship_cistam',
+    'playbox_ship_cruiser_deck_v1',
+    'playbox_ship_bow_windows_v1',
     'kovcheg_ark_ship_exterior_cistam',
     'ai_lord_throne_book_reading_narrator',
     'ai_lord_face_closeup_gemini_1080p',

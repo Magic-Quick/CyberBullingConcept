@@ -1,4 +1,4 @@
-# Хроники Плейбокса · Трейлер V27
+# Хроники Плейбокса · Трейлер V28
 
 [ГОЛОС ЛОРДА TRAILER.V17.U01]
 Это полная хуйня.
@@ -107,8 +107,8 @@ oops.
 ```chronicles-config
 {
   "schemaVersion": 1,
-  "id": "playbox-chronicles-14-trailer-v27",
-  "title": "Хроники Плейбокса · Трейлер V27",
+  "id": "playbox-chronicles-14-trailer-v28",
+  "title": "Хроники Плейбокса · Трейлер V28",
   "sourceScript": "docs/archive_versions/chronicles_trailer/TRAILER_SCRIPT_V03.md",
   "tracks": [
     {
@@ -481,6 +481,16 @@ oops.
       "id": "image:ship_cistam",
       "kind": "image",
       "key": "ship_cistam"
+    },
+    {
+      "id": "image:playbox_ship_cruiser_deck_v1",
+      "kind": "image",
+      "key": "playbox_ship_cruiser_deck_v1"
+    },
+    {
+      "id": "image:playbox_ship_bow_windows_v1",
+      "kind": "image",
+      "key": "playbox_ship_bow_windows_v1"
     },
     {
       "id": "image:retro_film_openspace_ventilation_gemini_v1",
@@ -2817,9 +2827,43 @@ oops.
       },
       "end": {
         "type": "scene",
-        "offset": 31.34
+        "offset": 27.2
       },
       "assetId": "image:kovcheg_ark_ship_exterior_cistam",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.04b",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Офис-крейсер «Плейбокс» · палуба со статуей и корпусами БЦ",
+      "start": {
+        "type": "scene",
+        "offset": 27.2
+      },
+      "end": {
+        "type": "scene",
+        "offset": 29.4
+      },
+      "assetId": "image:playbox_ship_cruiser_deck_v1",
+      "cleanExposure": 0
+    },
+    {
+      "id": "v17.frame.04c",
+      "sceneId": "TRAILER",
+      "trackId": "V1",
+      "kind": "frame",
+      "label": "Офис-крейсер «Плейбокс» · нос в короне и бесконечные этажи",
+      "start": {
+        "type": "scene",
+        "offset": 29.4
+      },
+      "end": {
+        "type": "scene",
+        "offset": 31.34
+      },
+      "assetId": "image:playbox_ship_bow_windows_v1",
       "cleanExposure": 0
     },
     {
@@ -5690,28 +5734,6 @@ oops.
       "sourceIn": 0.0,
       "sourceOut": 2.1,
       "gain": 0.8,
-      "fadeIn": 0.01,
-      "fadeOut": 0.5,
-      "loop": false
-    },
-    {
-      "id": "v17.sfx.12",
-      "sceneId": "TRAILER",
-      "trackId": "A6",
-      "kind": "sfx",
-      "label": "Тройной пульс на биомассе сервера",
-      "assetId": "audio:braam_triple_pulse_staccato",
-      "start": {
-        "type": "scene",
-        "offset": 82.648
-      },
-      "end": {
-        "type": "scene",
-        "offset": 85.048
-      },
-      "sourceIn": 0.0,
-      "sourceOut": 2.4,
-      "gain": 0.85,
       "fadeIn": 0.01,
       "fadeOut": 0.5,
       "loop": false

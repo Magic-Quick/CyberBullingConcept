@@ -139,6 +139,7 @@ export class ChroniclesApp {
     try{const loaded=await app.storage.load();if(loaded){app.version=loaded.version;app.replace(loaded.markdown);app.panel.markSaved();if(app.panel.isVisible)app.seekScene(app.project.scenes[0].id,0);else app.showOverlay('Начать просмотр',()=>app.start());}}
     catch(error){app.message(error instanceof Error?error.message:String(error));}
     app.overlayButton.disabled=true;const opening=app.project.scenes.find(s=>s.opening)?.opening;if(opening){app.opening=await MovieOpening.create(opening);app.stage.prepend(app.opening.element);}app.karaoke=await MovieKaraoke.create();app.stage.insertBefore(app.karaoke.element,app.captions);await app.setupTransport();app.overlayButton.disabled=false;
+    (window as unknown as Record<string, unknown>).__chroniclesApp=app;
     return app;
   }
   constructor(markdown:string){
