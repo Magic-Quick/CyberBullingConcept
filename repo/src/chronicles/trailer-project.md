@@ -1,4 +1,4 @@
-# Хроники Плейбокса · Трейлер V26
+# Хроники Плейбокса · Трейлер V27
 
 [ГОЛОС ЛОРДА TRAILER.V17.U01]
 Это полная хуйня.
@@ -107,8 +107,8 @@ oops.
 ```chronicles-config
 {
   "schemaVersion": 1,
-  "id": "playbox-chronicles-14-trailer-v26",
-  "title": "Хроники Плейбокса · Трейлер V26",
+  "id": "playbox-chronicles-14-trailer-v27",
+  "title": "Хроники Плейбокса · Трейлер V27",
   "sourceScript": "docs/archive_versions/chronicles_trailer/TRAILER_SCRIPT_V03.md",
   "tracks": [
     {
@@ -2684,7 +2684,7 @@ oops.
         "TRAILER.V17.U25",
         "TRAILER.V12.STINGER"
       ],
-      "duration": 189.044,
+      "duration": 188.8,
       "opening": {
         "trackKey": "desolate_cry",
         "logoDisperseTime": 18.0,
@@ -2783,30 +2783,13 @@ oops.
       },
       "end": {
         "type": "scene",
-        "offset": 18.2
+        "offset": 18.6
       },
       "assetId": "image:ai_lord_face_closeup_canonical_1080p",
       "cleanExposure": 0
     },
     {
       "id": "v17.frame.03",
-      "sceneId": "TRAILER",
-      "trackId": "V1",
-      "kind": "frame",
-      "label": "Тронный зал Лорда · сейсмический эмбиент (короче)",
-      "start": {
-        "type": "scene",
-        "offset": 18.2
-      },
-      "end": {
-        "type": "scene",
-        "offset": 18.6
-      },
-      "assetId": "image:retro_film_ai_lord_throne_room_grand_eyes_v6",
-      "cleanExposure": 0
-    },
-    {
-      "id": "v17.frame.04",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -2823,7 +2806,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.05",
+      "id": "v17.frame.04",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -2840,7 +2823,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.06",
+      "id": "v17.frame.05",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -2858,7 +2841,7 @@ oops.
     },
     {
       "fadeOut": 0.45,
-      "id": "v17.frame.07",
+      "id": "v17.frame.06",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -2875,7 +2858,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.08",
+      "id": "v17.frame.07",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -2894,7 +2877,7 @@ oops.
     {
       "fadeIn": 0.25,
       "fadeOut": 0.4,
-      "id": "v17.frame.09",
+      "id": "v17.frame.08",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -2911,7 +2894,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.10",
+      "id": "v17.frame.09",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -2929,7 +2912,7 @@ oops.
     },
     {
       "fadeIn": 0.25,
-      "id": "v17.frame.11",
+      "id": "v17.frame.10",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -2947,7 +2930,7 @@ oops.
     },
     {
       "fadeIn": 0.25,
-      "id": "v17.frame.12",
+      "id": "v17.frame.11",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -2965,7 +2948,7 @@ oops.
     },
     {
       "fadeOut": 0.45,
-      "id": "v17.frame.13",
+      "id": "v17.frame.12",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -2982,7 +2965,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.14",
+      "id": "v17.frame.13",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3001,7 +2984,7 @@ oops.
     {
       "fadeIn": 0.2,
       "fadeOut": 0.4,
-      "id": "v17.frame.15",
+      "id": "v17.frame.14",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3018,7 +3001,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.16",
+      "id": "v17.frame.15",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3037,7 +3020,7 @@ oops.
     {
       "fadeIn": 0.2,
       "fadeOut": 0.4,
-      "id": "v17.frame.17",
+      "id": "v17.frame.16",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3054,7 +3037,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.18",
+      "id": "v17.frame.17",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3072,7 +3055,7 @@ oops.
     },
     {
       "fadeIn": 0.25,
-      "id": "v17.frame.19",
+      "id": "v17.frame.18",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3089,7 +3072,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.20",
+      "id": "v17.frame.19",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3106,7 +3089,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.21",
+      "id": "v17.frame.20",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3123,7 +3106,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.22",
+      "id": "v17.frame.21",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3140,7 +3123,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.23",
+      "id": "v17.frame.22",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3157,7 +3140,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.24",
+      "id": "v17.frame.23",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3174,7 +3157,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.25",
+      "id": "v17.frame.24",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3191,7 +3174,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.26",
+      "id": "v17.frame.25",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3208,7 +3191,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.27",
+      "id": "v17.frame.26",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3242,7 +3225,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.29",
+      "id": "v17.frame.28",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3259,7 +3242,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.30",
+      "id": "v17.frame.29",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3277,7 +3260,7 @@ oops.
     },
     {
       "fadeOut": 0.4,
-      "id": "v17.frame.31",
+      "id": "v17.frame.30",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3294,7 +3277,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.32",
+      "id": "v17.frame.31",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3312,7 +3295,7 @@ oops.
     },
     {
       "fadeIn": 0.25,
-      "id": "v17.frame.33",
+      "id": "v17.frame.32",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3329,7 +3312,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.34",
+      "id": "v17.frame.33",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3346,7 +3329,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.35",
+      "id": "v17.frame.34",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3363,7 +3346,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.36",
+      "id": "v17.frame.35",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3381,7 +3364,7 @@ oops.
     },
     {
       "fadeOut": 0.45,
-      "id": "v17.frame.37",
+      "id": "v17.frame.36",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3398,7 +3381,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.38",
+      "id": "v17.frame.37",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3415,7 +3398,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.39",
+      "id": "v17.frame.38",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3432,7 +3415,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.40",
+      "id": "v17.frame.39",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3449,7 +3432,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.41",
+      "id": "v17.frame.40",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3466,7 +3449,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.42",
+      "id": "v17.frame.41",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3483,7 +3466,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.43",
+      "id": "v17.frame.42",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3500,7 +3483,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.44",
+      "id": "v17.frame.43",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3517,7 +3500,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.45",
+      "id": "v17.frame.44",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3534,7 +3517,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.46",
+      "id": "v17.frame.45",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3551,7 +3534,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.47",
+      "id": "v17.frame.46",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3568,7 +3551,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.48",
+      "id": "v17.frame.47",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3585,7 +3568,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.49",
+      "id": "v17.frame.48",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3603,7 +3586,7 @@ oops.
     },
     {
       "fadeOut": 0.45,
-      "id": "v17.frame.50",
+      "id": "v17.frame.49",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3620,7 +3603,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.51",
+      "id": "v17.frame.50",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3637,7 +3620,7 @@ oops.
       "cleanExposure": 0
     },
     {
-      "id": "v17.frame.52",
+      "id": "v17.frame.51",
       "sceneId": "TRAILER",
       "trackId": "V1",
       "kind": "frame",
@@ -3648,7 +3631,7 @@ oops.
       },
       "end": {
         "type": "scene",
-        "offset": 189.044
+        "offset": 188.8
       },
       "assetId": "image:retro_horror_film_mickey_biovat_slime_gpt_v8",
       "cleanExposure": 0
@@ -5143,11 +5126,11 @@ oops.
         },
         {
           "time": 0.16,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 1.52,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 1.93,
@@ -5159,11 +5142,11 @@ oops.
         },
         {
           "time": 2.1,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 4.89,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 5.3,
@@ -5203,11 +5186,11 @@ oops.
         },
         {
           "time": 2.4,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 14.2193,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 14.6293,
@@ -5219,11 +5202,11 @@ oops.
         },
         {
           "time": 16.4,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 18.49,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 18.9,
@@ -5235,27 +5218,27 @@ oops.
         },
         {
           "time": 20.6,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 25.62,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 25.79,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 32.0651,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 32.2351,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 36.08,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 36.49,
@@ -5267,11 +5250,11 @@ oops.
         },
         {
           "time": 46.3,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 52.56,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 52.97,
@@ -5283,43 +5266,43 @@ oops.
         },
         {
           "time": 54.0,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 55.5561,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 55.7261,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 60.9177,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 61.0877,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 66.4963,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 66.7,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 67.8381,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 68.0081,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 69.0,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 69.41,
@@ -5331,51 +5314,51 @@ oops.
         },
         {
           "time": 71.9,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 73.5025,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 73.6725,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 77.32,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 77.49,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 78.29,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 78.5,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 86.672,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 86.842,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 88.086,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 88.256,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 93.15,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 93.56,
@@ -5415,11 +5398,11 @@ oops.
         },
         {
           "time": 7.0,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 13.65,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 14.06,
@@ -5431,27 +5414,27 @@ oops.
         },
         {
           "time": 18.4,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 21.91,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 22.08,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 26.3,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 26.47,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 32.7394,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 33.1494,
@@ -5463,27 +5446,27 @@ oops.
         },
         {
           "time": 55.0,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 56.5561,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 56.7261,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 58.11,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 58.28,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 63.3641,
-          "value": 0.3
+          "value": 0.24
         },
         {
           "time": 63.7741,
@@ -5526,13 +5509,13 @@ oops.
       },
       "end": {
         "type": "scene",
-        "offset": 189.044
+        "offset": 188.8
       },
       "sourceIn": 0.0,
-      "sourceOut": 3.45,
+      "sourceOut": 3.206,
       "gain": 0.92,
       "fadeIn": 0.05,
-      "fadeOut": 0.02,
+      "fadeOut": 0.04,
       "loop": false
     },
     {

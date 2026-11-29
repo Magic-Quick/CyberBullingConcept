@@ -62,8 +62,8 @@ def main() -> None:
     _, chron_proj, _ = load(CHRONICLES)
     tts = json.loads(TTS_CACHE.read_text(encoding='utf-8'))
     p = copy.deepcopy(project)
-    p['id'] = 'playbox-chronicles-14-trailer-v26'
-    p['title'] = 'Хроники Плейбокса · Трейлер V26'
+    p['id'] = 'playbox-chronicles-14-trailer-v27'
+    p['title'] = 'Хроники Плейбокса · Трейлер V27'
 
     scene = next(s for s in p['scenes'] if s['id'] == SCENE)
     if 'opening' in scene:
@@ -210,7 +210,7 @@ def main() -> None:
         (sh3(197.5), 'TRAILER.V12.STINGER', 0.0, None, 'ИИ-Лорд: Трейлер окончен. До понедельника!'),
     ]
 
-    DURATION = sh3(206.244)
+    DURATION = sh3(206.0)
     scene['duration'] = DURATION
 
     new_utts = []
@@ -262,8 +262,7 @@ def main() -> None:
     # Visual frames: all slogans strictly on black, never adjacent blacks, Ark first appears on ARK_INTRO, Playrium on "варим Плейриум"!
     frames = [
         (0.0, 16.0, 'image:trailer-existing-starfield', 'Анимированный космос · глитч-лого, Alien-текст с долгим фейдом', None, 0.0, 0.0),
-        (16.0, 18.2, 'image:ai_lord_face_closeup_canonical_1080p', 'Лорд · Это полная хуйня (после шторки)', None, 0.0, 0.0),
-        (18.2, 18.6, 'image:retro_film_ai_lord_throne_room_grand_eyes_v6', 'Тронный зал Лорда · сейсмический эмбиент (короче)', None, 0.0, 0.0),
+        (16.0, 18.6, 'image:ai_lord_face_closeup_canonical_1080p', 'Лорд · Это полная хуйня (после шторки)', None, 0.0, 0.0),
         (18.6, 21.8, 'image:ai_lord_face_eyes_macro_gemini_1080p', 'Лорд · Услышат. И попросят заткнуться.', None, 0.0, 0.0),
         (21.8, 31.34, 'image:kovcheg_ark_ship_exterior_cistam', 'ПЕРВЫЙ показ Ковчега · 2.4с чистой экспозиции под Death Star Riff', None, 0.0, 0.0),
         (31.34, 33.4, 'image:retro_film_playrium_trap_conveyor_v1', 'Цех варки Плейриума · ровно на «мы варим Плейриум»', None, 0.0, 0.0),
@@ -379,13 +378,13 @@ def main() -> None:
         for i, (a, b, txt, fo) in enumerate(raw_screens, 1)
     ]
 
-    # Music: unified duck balance (0.30 with voiceDuck=1), seamless crossfade from Death Star Riff into concert finale!
+    # Music: unified duck balance (0.24 with voiceDuck=1), seamless crossfade from Death Star Riff into concert finale!
     music_plan = [
-        (0.0, 'audio:desolate_cry', 10.0, 21.4, 1.0, 0.4, 2.0, 0.30, 'desolate_cry (0..11.4с, наползает на следующий трек)'),
-        (10.0, 'audio:trailer-morlock-intro', 0.0, 6.0, 1.0, 0.0, 0.03, 0.30, 'Morlock Intro (10..16с, без изменений)'),
-        (16.5, 'audio:braam_seismic_tectonic_rumble', 0.0, 5.3, 0.9, 0.05, 0.3, 0.30, 'Сейсмический грохот до рока (16.5..21.8с)'),
-        (21.8, 'audio:trailer-death-star-riff', 45.0, 146.3, 1.0, 0.15, 0.8, 0.30, 'Death Star Riff (мягкий кроссфейд внахлёст с концертом)'),
-        (sh3(139.5), 'audio:trailer-original-song', 173.0, 237.0, 1.0, 0.5, 0.4, 0.30, 'Финал до конца на чёрном фоне, лого на максимальном рёве толпы'),
+        (0.0, 'audio:desolate_cry', 10.0, 21.4, 1.0, 0.4, 2.0, 0.24, 'desolate_cry (0..11.4с, наползает на следующий трек)'),
+        (10.0, 'audio:trailer-morlock-intro', 0.0, 6.0, 1.0, 0.0, 0.03, 0.24, 'Morlock Intro (10..16с, без изменений)'),
+        (16.5, 'audio:braam_seismic_tectonic_rumble', 0.0, 5.3, 0.9, 0.05, 0.3, 0.24, 'Сейсмический грохот до рока (16.5..21.8с)'),
+        (21.8, 'audio:trailer-death-star-riff', 45.0, 146.3, 1.0, 0.15, 0.8, 0.24, 'Death Star Riff (мягкий кроссфейд внахлёст с концертом)'),
+        (sh3(139.5), 'audio:trailer-original-song', 173.0, 237.0, 1.0, 0.5, 0.4, 0.24, 'Финал до конца на чёрном фоне, лого на максимальном рёве толпы'),
     ]
     music_clips = []
     for i, (start, aid, s_in, s_out, gain, fi, fo, duck, label) in enumerate(music_plan, 1):
@@ -404,8 +403,8 @@ def main() -> None:
          'gain': 0.75, 'fadeIn': 0.01, 'fadeOut': 0.25, 'loop': False},
         {'id': 'v17.sfx.03', 'sceneId': SCENE, 'trackId': 'A6', 'kind': 'sfx',
          'label': 'Райзер после финала музыки (темнота -> Дисней на самом пике -> обрыв ровно с концом пика)', 'assetId': 'audio:trailer_tension_riser_to_brutal_cut',
-         'start': scene_ref(sh3(202.794)), 'end': scene_ref(sh3(206.244)), 'sourceIn': 0.0, 'sourceOut': 3.45,
-         'gain': 0.92, 'fadeIn': 0.05, 'fadeOut': 0.02, 'loop': False},
+         'start': scene_ref(sh3(202.794)), 'end': scene_ref(sh3(206.0)), 'sourceIn': 0.0, 'sourceOut': 3.206,
+         'gain': 0.92, 'fadeIn': 0.05, 'fadeOut': 0.04, 'loop': False},
         {'id': 'v17.sfx.04b', 'sceneId': SCENE, 'trackId': 'A6', 'kind': 'sfx',
          'label': 'Варп-стингер на первом показе Ковчега', 'assetId': 'audio:trailer_dissonant_warp_stinger',
          'start': scene_ref(21.8), 'end': scene_ref(24.8), 'sourceIn': 0.0, 'sourceOut': 3.0,
@@ -437,7 +436,7 @@ def main() -> None:
         })
 
     p['clips'] = frame_clips + slack_clips + badge_clips + screen_clips + sub_clips + voice_clips + music_clips + sfx_clips
-    intro = '# Хроники Плейбокса · Трейлер V26\n\n' + '\n\n'.join(speech_blocks) + '\n\n'
+    intro = '# Хроники Плейбокса · Трейлер V27\n\n' + '\n\n'.join(speech_blocks) + '\n\n'
     TARGET.write_text(intro + '```chronicles-config\n' + json.dumps(p, ensure_ascii=False, indent=2) + '\n```' + tail, encoding='utf-8')
     print('written', TARGET.relative_to(ROOT))
 

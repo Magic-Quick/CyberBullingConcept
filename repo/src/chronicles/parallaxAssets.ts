@@ -16,6 +16,19 @@ for(const image of manifest.images){
   const keys=[image.key,'path' in image?image.path:undefined,image.source];
   for(const key of keys)if(typeof key==='string')profiles.set(key.replace(/\\/g,'/').toLowerCase(),profile);
 }
+const SYMMETRIC_WIDE_KEYS = [
+  'retro_film_ai_lord_throne_room_grand_eyes_v6',
+  'retro_film_openspace_ventilation_gemini_v1',
+  'retro_film_act2_dashboard_altar_crypt_gemini_v1',
+  'retro_film_airlock_gatekeeper_gemini_v1',
+  'retro_film_playrium_trap_conveyor_v1',
+  'retro_film_clientarch_billionaires_space_freeze_gemini_v10',
+  'retro_film_coders_openspace_desiccated_corpse_v13',
+  'retro_film_openspace_microwave_fish_smell_gpt_v1',
+  'retro_film_warp_daemon_polishing_spirit_v4',
+  'retro_film_server_mold_human_teeth_2',
+  'ai_lord_concert_arena_wide',
+];
 export function depthProfile(asset:Asset|undefined):DepthProfile|undefined {
   const key=asset?.key??asset?.path;
   const normalized=key?.replace(/\\/g,'/').toLowerCase();
@@ -37,6 +50,8 @@ export function depthProfile(asset:Asset|undefined):DepthProfile|undefined {
   }
   if(normalized?.includes('retro_horror_film_mickey_biovat_slime_gpt_v8')){
     result.motion='screamer';
+  } else if (normalized && SYMMETRIC_WIDE_KEYS.some(k => normalized.includes(k))) {
+    result.strength = Math.min(result.strength, 0.008);
   }
   return result;
 }

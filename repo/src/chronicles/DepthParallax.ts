@@ -224,12 +224,13 @@ export class DepthParallax {
       const restingZoom=framing?.motion==='drift'?(framing.zoom??1)*1.02:framing?.zoom??1.025;
       const motionFraming=framing?.motion==='drift'?{...framing,maxZoom:depthFramingZoom(this.profile.width/this.profile.height,viewAspect,this.profile.strength,Infinity,framing.safeY)}:framing;
       const auto=motion?depthMotion(motion,motionFraming):{x:0,y:0,zoom:restingZoom,panX:0,panY:0,panRangeX:0};
+      const wideDamp = !framing?.motion && this.profile.strength <= 0.009 ? 0.4 : 1;
       autoPanRangeX=auto.panRangeX??0;
       const portrait=framing?.portrait;
       composition=portrait&&motion?.portraitAnchorX!==undefined?{...portrait,anchor:[motion.portraitAnchorX,portrait.anchor[1]]}:portrait;
-      const x=auto.x*(1-mix)+ux*mix,y=auto.y*(1-mix)+uy*mix;
+      const x=auto.x*wideDamp*(1-mix)+ux*mix,y=auto.y*wideDamp*(1-mix)+uy*mix;
       const zoom=depthFramingZoom(this.profile.width/this.profile.height,viewAspect,this.profile.strength,auto.zoom,framing?.safeY);
-      const panX=auto.panX,panY=auto.panY;
+      const panX=auto.panX*wideDamp,panY=auto.panY*wideDamp;
       if(seek||newShot){this.motionSeed=motion?.seed??'';this.dirty=true;}
       this.dirty ||= x!==this.x||y!==this.y||zoom!==this.zoom||panX!==this.panX||panY!==this.panY;
       this.x=x;this.y=y;this.zoom=zoom;this.panX=panX;this.panY=panY;
