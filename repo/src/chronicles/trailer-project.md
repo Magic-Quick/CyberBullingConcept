@@ -1,4 +1,4 @@
-# Хроники Плейбокса · Трейлер V25
+# Хроники Плейбокса · Трейлер V26
 
 [ГОЛОС ЛОРДА TRAILER.V17.U01]
 Это полная хуйня.
@@ -107,8 +107,8 @@ oops.
 ```chronicles-config
 {
   "schemaVersion": 1,
-  "id": "playbox-chronicles-14-trailer-v25",
-  "title": "Хроники Плейбокса · Трейлер V25",
+  "id": "playbox-chronicles-14-trailer-v26",
+  "title": "Хроники Плейбокса · Трейлер V26",
   "sourceScript": "docs/archive_versions/chronicles_trailer/TRAILER_SCRIPT_V03.md",
   "tracks": [
     {
@@ -2684,7 +2684,7 @@ oops.
         "TRAILER.V17.U25",
         "TRAILER.V12.STINGER"
       ],
-      "duration": 189.75,
+      "duration": 189.044,
       "opening": {
         "trackKey": "desolate_cry",
         "logoDisperseTime": 18.0,
@@ -3648,7 +3648,7 @@ oops.
       },
       "end": {
         "type": "scene",
-        "offset": 189.75
+        "offset": 189.044
       },
       "assetId": "image:retro_horror_film_mickey_biovat_slime_gpt_v8",
       "cleanExposure": 0
@@ -5143,11 +5143,11 @@ oops.
         },
         {
           "time": 0.16,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 1.52,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 1.93,
@@ -5159,11 +5159,11 @@ oops.
         },
         {
           "time": 2.1,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 4.89,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 5.3,
@@ -5176,7 +5176,7 @@ oops.
       "sceneId": "TRAILER",
       "trackId": "A2",
       "kind": "audio",
-      "label": "Death Star Riff (мягкий кроссфейд)",
+      "label": "Death Star Riff (мягкий кроссфейд внахлёст с концертом)",
       "assetId": "audio:trailer-death-star-riff",
       "start": {
         "type": "scene",
@@ -5184,14 +5184,14 @@ oops.
       },
       "end": {
         "type": "scene",
-        "offset": 122.0
+        "offset": 123.1
       },
       "sourceIn": 45.0,
-      "sourceOut": 145.2,
+      "sourceOut": 146.3,
       "gain": 1.0,
       "voiceDuck": 1,
       "fadeIn": 0.15,
-      "fadeOut": 0.7,
+      "fadeOut": 0.8,
       "envelope": [
         {
           "time": 0,
@@ -5203,11 +5203,11 @@ oops.
         },
         {
           "time": 2.4,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 14.2193,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 14.6293,
@@ -5219,11 +5219,11 @@ oops.
         },
         {
           "time": 16.4,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 18.49,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 18.9,
@@ -5235,27 +5235,27 @@ oops.
         },
         {
           "time": 20.6,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 25.62,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 25.79,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 32.0651,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 32.2351,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 36.08,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 36.49,
@@ -5267,11 +5267,11 @@ oops.
         },
         {
           "time": 46.3,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 52.56,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 52.97,
@@ -5283,43 +5283,43 @@ oops.
         },
         {
           "time": 54.0,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 55.5561,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 55.7261,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 60.9177,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 61.0877,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 66.4963,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 66.7,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 67.8381,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 68.0081,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 69.0,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 69.41,
@@ -5331,51 +5331,51 @@ oops.
         },
         {
           "time": 71.9,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 73.5025,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 73.6725,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 77.32,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 77.49,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 78.29,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 78.5,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 86.672,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 86.842,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 88.086,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 88.256,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 93.15,
-          "value": 0.48
+          "value": 0.3
         },
         {
           "time": 93.56,
@@ -5392,17 +5392,17 @@ oops.
       "assetId": "audio:trailer-original-song",
       "start": {
         "type": "scene",
-        "offset": 122.5
+        "offset": 122.3
       },
       "end": {
         "type": "scene",
         "offset": 186.3
       },
-      "sourceIn": 173.2,
+      "sourceIn": 173.0,
       "sourceOut": 237.0,
       "gain": 1.0,
       "voiceDuck": 1,
-      "fadeIn": 0.25,
+      "fadeIn": 0.5,
       "fadeOut": 0.4,
       "envelope": [
         {
@@ -5410,83 +5410,83 @@ oops.
           "value": 1
         },
         {
-          "time": 6.64,
+          "time": 6.84,
           "value": 1
         },
         {
-          "time": 6.8,
-          "value": 0.48
+          "time": 7.0,
+          "value": 0.3
         },
         {
-          "time": 13.45,
-          "value": 0.48
+          "time": 13.65,
+          "value": 0.3
         },
         {
-          "time": 13.86,
+          "time": 14.06,
           "value": 1
         },
         {
-          "time": 18.04,
+          "time": 18.24,
           "value": 1
         },
         {
-          "time": 18.2,
-          "value": 0.48
+          "time": 18.4,
+          "value": 0.3
         },
         {
-          "time": 21.71,
-          "value": 0.48
+          "time": 21.91,
+          "value": 0.3
         },
         {
-          "time": 21.88,
-          "value": 0.48
+          "time": 22.08,
+          "value": 0.3
         },
         {
-          "time": 26.1,
-          "value": 0.48
+          "time": 26.3,
+          "value": 0.3
         },
         {
-          "time": 26.27,
-          "value": 0.48
+          "time": 26.47,
+          "value": 0.3
         },
         {
-          "time": 32.5394,
-          "value": 0.48
+          "time": 32.7394,
+          "value": 0.3
         },
         {
-          "time": 32.9494,
+          "time": 33.1494,
           "value": 1
         },
         {
-          "time": 54.64,
+          "time": 54.84,
           "value": 1
         },
         {
-          "time": 54.8,
-          "value": 0.48
+          "time": 55.0,
+          "value": 0.3
         },
         {
-          "time": 56.3561,
-          "value": 0.48
+          "time": 56.5561,
+          "value": 0.3
         },
         {
-          "time": 56.5261,
-          "value": 0.48
+          "time": 56.7261,
+          "value": 0.3
         },
         {
-          "time": 57.91,
-          "value": 0.48
+          "time": 58.11,
+          "value": 0.3
         },
         {
-          "time": 58.08,
-          "value": 0.48
+          "time": 58.28,
+          "value": 0.3
         },
         {
-          "time": 63.1641,
-          "value": 0.48
+          "time": 63.3641,
+          "value": 0.3
         },
         {
-          "time": 63.5741,
+          "time": 63.7741,
           "value": 1
         }
       ]

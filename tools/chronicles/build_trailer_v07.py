@@ -62,8 +62,8 @@ def main() -> None:
     _, chron_proj, _ = load(CHRONICLES)
     tts = json.loads(TTS_CACHE.read_text(encoding='utf-8'))
     p = copy.deepcopy(project)
-    p['id'] = 'playbox-chronicles-14-trailer-v25'
-    p['title'] = 'Хроники Плейбокса · Трейлер V25'
+    p['id'] = 'playbox-chronicles-14-trailer-v26'
+    p['title'] = 'Хроники Плейбокса · Трейлер V26'
 
     scene = next(s for s in p['scenes'] if s['id'] == SCENE)
     if 'opening' in scene:
@@ -210,7 +210,7 @@ def main() -> None:
         (sh3(197.5), 'TRAILER.V12.STINGER', 0.0, None, 'ИИ-Лорд: Трейлер окончен. До понедельника!'),
     ]
 
-    DURATION = sh3(206.95)
+    DURATION = sh3(206.244)
     scene['duration'] = DURATION
 
     new_utts = []
@@ -379,13 +379,13 @@ def main() -> None:
         for i, (a, b, txt, fo) in enumerate(raw_screens, 1)
     ]
 
-    # Music: unified duck balance (0.48 with voiceDuck=1 so AudioMixer doesn't double-duck by 0.2!), Death Star Riff cuts straight into concert finale after cow!
+    # Music: unified duck balance (0.30 with voiceDuck=1), seamless crossfade from Death Star Riff into concert finale!
     music_plan = [
-        (0.0, 'audio:desolate_cry', 10.0, 21.4, 1.0, 0.4, 2.0, 0.48, 'desolate_cry (0..11.4с, наползает на следующий трек)'),
-        (10.0, 'audio:trailer-morlock-intro', 0.0, 6.0, 1.0, 0.0, 0.03, 0.48, 'Morlock Intro (10..16с, без изменений)'),
-        (16.5, 'audio:braam_seismic_tectonic_rumble', 0.0, 5.3, 0.9, 0.05, 0.3, 0.48, 'Сейсмический грохот до рока (16.5..21.8с)'),
-        (21.8, 'audio:trailer-death-star-riff', 45.0, sh(137.3), 1.0, 0.15, 0.7, 0.48, 'Death Star Riff (мягкий кроссфейд)'),
-        (sh3(139.7), 'audio:trailer-original-song', 173.2, 237.0, 1.0, 0.25, 0.4, 0.48, 'Финал до конца на чёрном фоне, лого на максимальном рёве толпы'),
+        (0.0, 'audio:desolate_cry', 10.0, 21.4, 1.0, 0.4, 2.0, 0.30, 'desolate_cry (0..11.4с, наползает на следующий трек)'),
+        (10.0, 'audio:trailer-morlock-intro', 0.0, 6.0, 1.0, 0.0, 0.03, 0.30, 'Morlock Intro (10..16с, без изменений)'),
+        (16.5, 'audio:braam_seismic_tectonic_rumble', 0.0, 5.3, 0.9, 0.05, 0.3, 0.30, 'Сейсмический грохот до рока (16.5..21.8с)'),
+        (21.8, 'audio:trailer-death-star-riff', 45.0, 146.3, 1.0, 0.15, 0.8, 0.30, 'Death Star Riff (мягкий кроссфейд внахлёст с концертом)'),
+        (sh3(139.5), 'audio:trailer-original-song', 173.0, 237.0, 1.0, 0.5, 0.4, 0.30, 'Финал до конца на чёрном фоне, лого на максимальном рёве толпы'),
     ]
     music_clips = []
     for i, (start, aid, s_in, s_out, gain, fi, fo, duck, label) in enumerate(music_plan, 1):
@@ -437,7 +437,7 @@ def main() -> None:
         })
 
     p['clips'] = frame_clips + slack_clips + badge_clips + screen_clips + sub_clips + voice_clips + music_clips + sfx_clips
-    intro = '# Хроники Плейбокса · Трейлер V25\n\n' + '\n\n'.join(speech_blocks) + '\n\n'
+    intro = '# Хроники Плейбокса · Трейлер V26\n\n' + '\n\n'.join(speech_blocks) + '\n\n'
     TARGET.write_text(intro + '```chronicles-config\n' + json.dumps(p, ensure_ascii=False, indent=2) + '\n```' + tail, encoding='utf-8')
     print('written', TARGET.relative_to(ROOT))
 
