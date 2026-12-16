@@ -99,6 +99,100 @@ function renderPlayerScreen(snap) {
   }
 
   if (snap.phase === 'prologue') {
+    const eg = snap.embeddedGame;
+    if (eg) {
+      const isCountdown = snap.countdown && snap.countdown.active && snap.countdown.endsAt;
+      const countdownHtml = isCountdown ? `
+        <div class="countdown-banner" style="justify-content:center; font-size:18px;">
+          ⏱️ ИИ-ЛОРД СЧИТАЕТ: <span id="playerCountdownNum">10</span>
+        </div>
+      ` : '';
+      const isSelectedMe = snap.selectedPlayer && snap.selectedPlayer.id === myPlayer.id;
+      const selectedBanner = isSelectedMe ? `
+        <div class="spotlight-pill" style="justify-content:center; font-size:14px; text-align:center;">
+          ⚡ ИИ-ЛОРД ВЫБРАЛ ВАС! Назовите ответ голосом ведущему.
+        </div>
+      ` : (snap.selectedPlayer ? `
+        <div class="badge badge-amber" style="justify-content:center;">
+          🎲 Выбран участник: #${String(snap.selectedPlayer.number).padStart(2, '0')} ${escapeHtml(snap.selectedPlayer.name)}
+        </div>
+      ` : '');
+
+      if (eg.kind === 'choices' && Array.isArray(eg.options) && eg.options.length > 0) {
+        const roundKey = `${snap.sessionId}:emb:${eg.key}`;
+        const myChoice = myLocalChoiceByRound[roundKey] || null;
+        const locked = Boolean(eg.resolvedOptionId || eg.tieBreak);
+
+        const optionsHtml = eg.options.map((opt) => {
+          const isSelected = myChoice === opt.id;
+          const isWinner = eg.resolvedOptionId === opt.id;
+          const extraStyle = isWinner ? 'border-color: var(--green); background: var(--green-soft);' : '';
+          return `
+            <button
+              class="player-opt-btn ${isSelected ? 'selected' : ''}"
+              style="${extraStyle}"
+              data-opt="${opt.id}"
+              ${locked ? 'disabled' : ''}
+            >
+              <span class="option-key">${escapeHtml(opt.id)}</span>
+              <span>${escapeHtml(opt.label)}</span>
+            </button>
+          `;
+        }).join('');
+
+        const statusLine = eg.tieBreak
+          ? '<div class="badge badge-amber" style="justify-content:center;">⚖️ Голоса почти поровну — решает Ведущий!</div>'
+          : (eg.resolvedOptionId
+            ? `<div class="badge badge-green" style="justify-content:center;">✓ Выбран вариант ${escapeHtml(eg.resolvedOptionId)}</div>`
+            : (myChoice ? `<div class="mono" style="text-align:center; font-size:12px; color:var(--cyan);">Ваш голос засчитан: вариант ${escapeHtml(myChoice)}</div>` : ''));
+
+        playView.innerHTML = `
+          <div class="player-card">
+            <div class="player-media-box">
+              <img src="${eg.image}" alt="">
+            </div>
+            ${countdownHtml}
+            <div class="player-options">${optionsHtml}</div>
+            ${statusLine}
+          </div>
+        `;
+
+        playView.querySelectorAll('[data-opt]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const optionId = btn.dataset.opt;
+            myLocalChoiceByRound[roundKey] = optionId;
+            const res = await transport.vote({ role: 'player', playerId: myPlayer.id, optionId });
+            if (res.ok) renderPlayerScreen(lastSnap);
+          });
+        });
+
+        if (isCountdown) {
+          const numEl = document.getElementById('playerCountdownNum');
+          const tick = () => {
+            const left = Math.max(0, Math.ceil((snap.countdown.endsAt - Date.now()) / 1000));
+            if (numEl) numEl.textContent = String(left);
+          };
+          tick();
+          countdownTimer = setInterval(tick, 200);
+        }
+        return;
+      }
+
+      // Embedded input game (Pole Chudes / CHGK inside game.html)
+      playView.innerHTML = `
+        <div class="player-card">
+          <div class="player-media-box">
+            <img src="${eg.image}" alt="">
+          </div>
+          ${selectedBanner}
+          <p style="font-size:14px; color:var(--muted); text-align:center;">
+            ${isSelectedMe ? 'Ваш выход! Назовите букву или ответ ведущему.' : 'Идёт раунд на экране ведущего. ИИ-Лорд может выбрать участника по справедливости.'}
+          </p>
+        </div>
+      `;
+      return;
+    }
+
     playView.innerHTML = `
       <div class="player-card" style="text-align:center;">
         <div class="badge badge-cyan" style="align-self:center;">ПРОЛОГ ВСЕЛЕННОЙ</div>
@@ -106,7 +200,7 @@ function renderPlayerScreen(snap) {
           <img src="../web_assets/images/ship_cistam.png" alt="Ковчег">
         </div>
         <p style="font-size:14px; color:var(--muted);">
-          Смотрите и слушайте пролог на основном экране ведущего. Как только начнётся первая рубрика, здесь появятся варианты выбора.
+          Смотрите и слушайте на экране ведущего. Как только появится вопрос с вариантами — они сразу откроются здесь.
         </p>
       </div>
     `;

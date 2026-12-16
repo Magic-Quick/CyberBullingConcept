@@ -29,6 +29,7 @@ export function createInitialState(whitelistConfig = { strictMode: false, names:
     },
     tieBreak: null, // { leaders:[{id,count}], totalVotes, diff, margin, message }
     roundResult: null, // { roundId, chosenOptionId, isCorrect, decidedBy:'majority'|'host_tiebreak'|'pole_board', message, counts }
+    embeddedGame: null, // live bridge from embedded game.html: { key, kind:'choices'|'input', question, image, options:[{id,label}], tieBreak, resolvedOptionId }
     history: [],
     endingId: null,
     lordSpeech: 'Ожидание подключения экипажа к бортовому терминалу Ковчега.',
@@ -42,9 +43,12 @@ export function getCurrentRound(state) {
 
 export function computeVoteSummary(state) {
   const round = getCurrentRound(state);
+  const activeOptions = (state.phase === 'prologue' && state.embeddedGame && Array.isArray(state.embeddedGame.options))
+    ? state.embeddedGame.options
+    : (round && Array.isArray(round.options) ? round.options : null);
   const counts = {};
-  if (round && Array.isArray(round.options)) {
-    for (const opt of round.options) counts[opt.id] = 0;
+  if (activeOptions) {
+    for (const opt of activeOptions) counts[opt.id] = 0;
   }
   let totalVotes = 0;
   let hostVote = null;
@@ -198,14 +202,21 @@ export function startRound(state, index) {
 }
 
 export function submitVote(state, voterId, optionId) {
-  if (state.phase !== 'round_active') {
+  const isEmbeddedChoices = state.phase === 'prologue'
+    && state.embeddedGame
+    && state.embeddedGame.kind === 'choices'
+    && !state.embeddedGame.resolvedOptionId
+    && !state.embeddedGame.tieBreak;
+
+  if (state.phase !== 'round_active' && !isEmbeddedChoices) {
     return { ok: false, error: 'Голосование сейчас закрыто.' };
   }
   const round = getCurrentRound(state);
-  if (!round || !round.options) {
+  const options = isEmbeddedChoices ? state.embeddedGame.options : (round && round.options);
+  if (!options) {
     return { ok: false, error: 'В этой рубрике нет кнопочного голосования.' };
   }
-  const validOpt = round.options.some((o) => o.id === optionId);
+  const validOpt = options.some((o) => o.id === optionId);
   if (!validOpt) {
     return { ok: false, error: 'Некорректный вариант ответа.' };
   }
@@ -219,7 +230,11 @@ export function submitVote(state, voterId, optionId) {
 }
 
 export function startCountdown(state, seconds = GAME_CONFIG.countdownSeconds) {
-  if (state.phase !== 'round_active') {
+  const isEmbeddedChoices = state.phase === 'prologue'
+    && state.embeddedGame
+    && state.embeddedGame.kind === 'choices'
+    && !state.embeddedGame.resolvedOptionId;
+  if (state.phase !== 'round_active' && !isEmbeddedChoices) {
     return { ok: false, error: 'Таймер доступен только во время активного раунда.' };
   }
   const sec = Math.max(3, Math.min(30, Number(seconds) || GAME_CONFIG.countdownSeconds));
@@ -232,6 +247,104 @@ export function startCountdown(state, seconds = GAME_CONFIG.countdownSeconds) {
   state.lordSpeech = state.countdown.lordMessage;
   state.updatedAt = Date.now();
   return { ok: true };
+}
+
+export function syncEmbeddedGame(state, payload) {
+  if (state.phase !== 'prologue') return { ok: true, ignored: true };
+  if (!payload || !payload.active) {
+    if (!state.embeddedGame) return { ok: true, unchanged: true };
+    state.embeddedGame = null;
+    state.votes = {};
+    state.tieBreak = null;
+    state.selectedPlayer = null;
+    state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+    state.updatedAt = Date.now();
+    return { ok: true };
+  }
+  const key = String(payload.key || '');
+  const sameKey = state.embeddedGame && state.embeddedGame.key === key;
+  if (sameKey) {
+    // Update options/image if they just finished revealing sequentially
+    const prevLen = (state.embeddedGame.options || []).length;
+    const nextOpts = Array.isArray(payload.options) ? payload.options : [];
+    const nextImg = payload.image || state.embeddedGame.image;
+    if (nextOpts.length === prevLen && nextImg === state.embeddedGame.image && payload.question === state.embeddedGame.question) {
+      return { ok: true, unchanged: true };
+    }
+    state.embeddedGame.options = nextOpts;
+    state.embeddedGame.image = nextImg;
+    state.embeddedGame.question = payload.question || state.embeddedGame.question;
+    state.updatedAt = Date.now();
+    return { ok: true };
+  }
+
+  state.embeddedGame = {
+    key,
+    kind: payload.kind === 'choices' ? 'choices' : 'input',
+    question: String(payload.question || ''),
+    image: payload.image || '../assets/ai_lord_throne_book_reading_narrator-BayNhaMA.webp',
+    options: Array.isArray(payload.options) ? payload.options : [],
+    tieBreak: null,
+    resolvedOptionId: null,
+    decidedBy: null,
+  };
+  state.votes = {};
+  state.tieBreak = null;
+  state.selectedPlayer = null;
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+  state.lordSpeech = payload.kind === 'choices'
+    ? 'Голосуйте на своих пультах! Победивший вариант будет нажат в фильме.'
+    : 'ИИ-Лорд может выбрать участника по справедливости для ответа.';
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function evaluateEmbeddedGame(state) {
+  if (state.phase !== 'prologue' || !state.embeddedGame || state.embeddedGame.kind !== 'choices') {
+    return { ok: false, error: 'Встроенное голосование не активно.' };
+  }
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+  const summary = computeVoteSummary(state);
+  if (summary.isNearTie) {
+    const leaderText = summary.leaders.length > 0
+      ? summary.leaders.map((l) => `${l.id} (${l.count})`).join(' против ')
+      : 'голосов нет';
+    const msg = summary.totalVotes === 0
+      ? 'Никто не проголосовал — пусть решение примет Ведущий!'
+      : `Голоса разделились почти поровну (${leaderText}) — пусть решение примет Ведущий!`;
+    state.embeddedGame.tieBreak = {
+      leaders: summary.leaders,
+      totalVotes: summary.totalVotes,
+      diff: summary.diff,
+      margin: summary.margin,
+      message: msg,
+    };
+    state.lordSpeech = msg;
+    state.updatedAt = Date.now();
+    return { ok: true, tieBreak: true };
+  }
+  state.embeddedGame.tieBreak = null;
+  state.embeddedGame.resolvedOptionId = summary.top1.id;
+  state.embeddedGame.decidedBy = 'majority';
+  state.lordSpeech = `Большинство выбрало вариант ${summary.top1.id} (${summary.top1.count} гол.) — нажимаем в фильме!`;
+  state.updatedAt = Date.now();
+  return { ok: true, chosenOptionId: summary.top1.id };
+}
+
+export function hostDecideEmbeddedGame(state, optionId) {
+  if (state.phase !== 'prologue' || !state.embeddedGame || state.embeddedGame.kind !== 'choices') {
+    return { ok: false, error: 'Встроенное голосование не активно.' };
+  }
+  if (!state.embeddedGame.options.some((o) => o.id === optionId)) {
+    return { ok: false, error: 'Некорректный вариант.' };
+  }
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+  state.embeddedGame.tieBreak = null;
+  state.embeddedGame.resolvedOptionId = optionId;
+  state.embeddedGame.decidedBy = 'host_tiebreak';
+  state.lordSpeech = `Ведущий принял решающее слово: вариант ${optionId}!`;
+  state.updatedAt = Date.now();
+  return { ok: true, chosenOptionId: optionId };
 }
 
 export function evaluateVoteRound(state) {
@@ -509,6 +622,7 @@ export function buildPublicSnapshot(state, onlineSet = null) {
     countdown: state.countdown,
     tieBreak: state.tieBreak,
     roundResult: state.roundResult,
+    embeddedGame: state.embeddedGame,
     endingId: state.endingId,
     lordSpeech: state.lordSpeech,
     currentRound: round ? {

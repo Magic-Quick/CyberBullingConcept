@@ -8,6 +8,9 @@ import {
   startCountdown,
   evaluateVoteRound,
   hostDecideTieBreak,
+  syncEmbeddedGame,
+  evaluateEmbeddedGame,
+  hostDecideEmbeddedGame,
   pickFairPlayer,
   poleGuessLetter,
   poleGuessWord,
@@ -150,9 +153,14 @@ export class LiveGameTransport {
     const delay = Math.max(50, st.countdown.endsAt - Date.now());
     this.localCountdownTimer = setTimeout(() => {
       const latest = this.loadLocalState();
-      if (latest.phase === 'round_active' && latest.countdown.active) {
-        evaluateVoteRound(latest);
-        this.saveLocalState(latest);
+      if (latest.countdown.active) {
+        if (latest.phase === 'round_active') {
+          evaluateVoteRound(latest);
+          this.saveLocalState(latest);
+        } else if (latest.phase === 'prologue' && latest.embeddedGame && latest.embeddedGame.kind === 'choices') {
+          evaluateEmbeddedGame(latest);
+          this.saveLocalState(latest);
+        }
       }
     }, delay);
   }
@@ -224,6 +232,12 @@ export class LiveGameTransport {
     }
     else if (action === 'evaluate_round') res = evaluateVoteRound(st);
     else if (action === 'host_decide') res = hostDecideTieBreak(st, payload.optionId);
+    else if (action === 'sync_embedded_game') {
+      res = syncEmbeddedGame(st, payload.payload);
+      if (res.unchanged || res.ignored) return res;
+    }
+    else if (action === 'evaluate_embedded') res = evaluateEmbeddedGame(st);
+    else if (action === 'host_decide_embedded') res = hostDecideEmbeddedGame(st, payload.optionId);
     else if (action === 'pick_fair_player') res = pickFairPlayer(st);
     else if (action === 'pole_letter') res = poleGuessLetter(st, payload.letter);
     else if (action === 'pole_word') res = poleGuessWord(st, payload.word, payload.forceResult || null);

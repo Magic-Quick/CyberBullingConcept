@@ -13,6 +13,9 @@ import {
   startCountdown,
   evaluateVoteRound,
   hostDecideTieBreak,
+  syncEmbeddedGame,
+  evaluateEmbeddedGame,
+  hostDecideEmbeddedGame,
   pickFairPlayer,
   poleGuessLetter,
   poleGuessWord,
@@ -161,9 +164,14 @@ function scheduleCountdownEvaluation() {
   const delay = Math.max(50, state.countdown.endsAt - Date.now());
   countdownTimer = setTimeout(() => {
     countdownTimer = null;
-    if (state.phase === 'round_active' && state.countdown.active) {
-      evaluateVoteRound(state);
-      broadcastState();
+    if (state.countdown.active) {
+      if (state.phase === 'round_active') {
+        evaluateVoteRound(state);
+        broadcastState();
+      } else if (state.phase === 'prologue' && state.embeddedGame && state.embeddedGame.kind === 'choices') {
+        evaluateEmbeddedGame(state);
+        broadcastState();
+      }
     }
   }, delay);
 }
@@ -355,6 +363,17 @@ const server = http.createServer(async (req, res) => {
         } else if (action === 'host_decide') {
           clearCountdownTimer();
           result = hostDecideTieBreak(state, body.optionId);
+        } else if (action === 'sync_embedded_game') {
+          result = syncEmbeddedGame(state, body.payload);
+          if (result.unchanged || result.ignored) {
+            return sendJson(res, 200, { ...result, snapshot: getSnapshot() });
+          }
+        } else if (action === 'evaluate_embedded') {
+          clearCountdownTimer();
+          result = evaluateEmbeddedGame(state);
+        } else if (action === 'host_decide_embedded') {
+          clearCountdownTimer();
+          result = hostDecideEmbeddedGame(state, body.optionId);
         } else if (action === 'pick_fair_player') {
           result = pickFairPlayer(state, () => crypto.randomInt(0, 1000000) / 1000000);
         } else if (action === 'pole_letter') {
