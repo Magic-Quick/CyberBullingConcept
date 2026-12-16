@@ -2,9 +2,9 @@
   "opening": {
     "duration": 45.5,
     "music": "../assets/titan_forge-CDpZiIjv.mp3",
-    "disclaimer": "ВСЕ ПЕРСОНАЖИ ВЫМЫШЛЕНЫ. ЛЮБЫЕ СОВПАДЕНИЯ С РЕАЛЬНЫМИ ДЕДЛАЙНАМИ СЛУЧАЙНЫ.",
-    "skullLogo": "../web_assets/images/gui/playbox_skull_sketch_color.webp",
-    "titleLogo": "../web_assets/images/gui/series_title_logo.png",
+    "disclaimer": "Настоящий материал создан с применением генеративного ИИ и не отражает точку зрения компании либо её представителей. Содержание основано на анализе реальных рабочих данных.",
+    "skullLogo": "../assets/playbox_skull_logo-hTdh4YJz.png",
+    "titleLogo": "../assets/series_title_logo-BUYMZ_IL.png",
     "timing": {
       "trackKey": "titan_forge",
       "logoDisperseTime": 18,
@@ -26,7 +26,12 @@
       "presentsText": "PRESENTS",
       "seriesSubtitle": "[ ХРОНИКИ ПРОДАКШН-КОВЧЕГА ]",
       "cycleText": "[ ЧЕТЫРНАДЦАТЫЙ ЦИКЛ ]"
-    }
+    },
+    "studioLogo": "../assets/playbox_real_logo-Cz0cjOSk.png",
+    "studiosText": "STUDIOS",
+    "presentsText": "PRESENTS",
+    "seriesSubtitle": "[ ХРОНИКИ ПРОДАКШН-КОВЧЕГА ]",
+    "cycleText": "[ ЧЕТЫРНАДЦАТЫЙ ЦИКЛ ]"
   },
   "prologue": {
     "arkMusic": "../assets/dread_05_rust_and_bone_maximum_grimdark_25s-7QUeZasb.mp3",

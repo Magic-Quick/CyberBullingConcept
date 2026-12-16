@@ -128,29 +128,49 @@ function startOpeningSequence() {
   const renderOpeningTick = () => {
     if (!prologueCtrl.active || prologueCtrl.mode !== 'opening') return;
     if (prologueCtrl.paused) return;
-    prologueCtrl.openingElapsed += 0.25;
+    prologueCtrl.openingElapsed += 0.1;
     const t = prologueCtrl.openingElapsed;
-    const timing = manifest.opening.timing || {};
-    const titleDrop = timing.titleDropTime || 24;
-    const cycleStart = timing.cycleStartTime || 35.5;
-    const introEnd = manifest.opening.duration || 45.5;
+    const op = manifest.opening;
+    const timing = op.timing || {};
+    const discStart = timing.disclaimerStart ?? 0.4;
+    const discTypeEnd = timing.disclaimerTypeEnd ?? 5.4;
+    const discFadeEnd = timing.disclaimerFadeEnd ?? 7.8;
+    const logoFadeOut = timing.logoFadeOutTime ?? 21;
+    const titleDrop = timing.titleDropTime ?? 24;
+    const titleFadeOut = timing.titleFadeOutTime ?? 33.5;
+    const cycleStart = timing.cycleStartTime ?? 35.5;
+    const cycleFadeOut = timing.cycleFadeOutTime ?? 40.5;
+    const introEnd = op.duration || timing.introEndTime || 45.5;
 
-    if (t < 7.5) {
-      stageCenter.innerHTML = `<div class="opening-disclaimer">${manifest.opening.disclaimer}</div>`;
-    } else if (t < titleDrop - 2) {
+    if (t < discStart) {
+      stageCenter.innerHTML = '';
+    } else if (t < discFadeEnd) {
+      const fullText = op.disclaimer || '';
+      const ratio = Math.min(1, Math.max(0, (t - discStart) / Math.max(0.1, discTypeEnd - discStart)));
+      const visibleText = fullText.slice(0, Math.floor(fullText.length * ratio));
+      stageCenter.innerHTML = `<div class="opening-disclaimer">${escapeHtml(visibleText)}</div>`;
+    } else if (t < logoFadeOut) {
       stageCenter.innerHTML = `
-        <img src="${manifest.opening.skullLogo}" alt="Playbox" class="opening-logo">
-        <div class="mono" style="color:var(--muted); letter-spacing:0.2em; font-size:14px;">OFFLINE PRODUCTION ARK // PLAYBOX</div>
+        <img src="${op.skullLogo}" alt="Playbox" class="opening-logo">
+        ${op.studioLogo ? `<img src="${op.studioLogo}" alt="Playbox Studios" style="max-width:260px; margin-top:8px; filter:drop-shadow(0 0 18px rgba(0,245,212,0.35));">` : ''}
+        <div class="mono" style="color:var(--cyan); letter-spacing:0.3em; font-size:16px;">${escapeHtml(op.studiosText || 'STUDIOS')}</div>
+        <div class="mono" style="color:var(--muted); letter-spacing:0.25em; font-size:13px;">${escapeHtml(op.presentsText || 'PRESENTS')}</div>
+      `;
+    } else if (t < titleDrop) {
+      stageCenter.innerHTML = '';
+    } else if (t < titleFadeOut) {
+      stageCenter.innerHTML = `
+        <img src="${op.titleLogo}" alt="Сыгравший в ящик" class="opening-series-title">
+        <div class="mono" style="color:var(--cyan); letter-spacing:0.22em; font-size:18px; margin-top:6px;">${escapeHtml(op.seriesSubtitle || '[ ХРОНИКИ ПРОДАКШН-КОВЧЕГА ]')}</div>
       `;
     } else if (t < cycleStart) {
+      stageCenter.innerHTML = '';
+    } else if (t < cycleFadeOut) {
       stageCenter.innerHTML = `
-        <img src="${manifest.opening.titleLogo}" alt="Сыгравший в ящик" class="opening-series-title">
+        <div class="opening-cycle">${escapeHtml(op.cycleText || '[ ЧЕТЫРНАДЦАТЫЙ ЦИКЛ ]')}</div>
       `;
     } else if (t < introEnd) {
-      stageCenter.innerHTML = `
-        <div class="opening-cycle">[ ИНТЕРАКТИВНЫЙ ЦИКЛ ]</div>
-        <div class="mono" style="color:var(--muted); font-size:15px;">ХРОНИКИ ПРОДАКШЕН-КОВЧЕГА «СЫГРАВШИЙ В ЯЩИК»</div>
-      `;
+      stageCenter.innerHTML = '';
     } else {
       clearInterval(prologueCtrl.openingTick);
       prologueCtrl.openingTick = null;
@@ -166,7 +186,7 @@ function startOpeningSequence() {
   };
 
   renderOpeningTick();
-  prologueCtrl.openingTick = setInterval(renderOpeningTick, 250);
+  prologueCtrl.openingTick = setInterval(renderOpeningTick, 100);
 }
 
 function startPrologueNarration(index = 0) {
