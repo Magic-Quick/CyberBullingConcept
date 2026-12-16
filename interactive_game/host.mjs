@@ -41,6 +41,7 @@ const phaseBadge = document.getElementById('phaseBadge');
 const voteProgressBadge = document.getElementById('voteProgressBadge');
 const countdownBanner = document.getElementById('countdownBanner');
 const countdownNum = document.getElementById('countdownNum');
+const stageFrame = document.getElementById('stageFrame');
 const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
@@ -584,6 +585,13 @@ function renderStage(snap) {
   if (snap.phase !== 'prologue') {
     unmountChroniclesPlayer();
     if (prologueCtrl.active) stopProloguePlayback();
+  }
+
+  // Apply approved game show skin (millionaire / pole_chudes / chgk)
+  if ((snap.phase === 'round_active' || snap.phase === 'round_tiebreak' || snap.phase === 'round_result') && snap.currentRound?.format) {
+    stageFrame.setAttribute('data-show', snap.currentRound.format);
+  } else {
+    stageFrame.removeAttribute('data-show');
   }
 
   updateCountdownUI(snap);

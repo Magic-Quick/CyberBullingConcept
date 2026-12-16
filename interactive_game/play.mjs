@@ -126,11 +126,10 @@ function renderPlayerScreen(snap) {
         const optionsHtml = eg.options.map((opt) => {
           const isSelected = myChoice === opt.id;
           const isWinner = eg.resolvedOptionId === opt.id;
-          const extraStyle = isWinner ? 'border-color: var(--green); background: var(--green-soft);' : '';
+          const cls = `${isSelected ? 'selected' : ''} ${isWinner ? 'result-correct' : ''}`;
           return `
             <button
-              class="player-opt-btn ${isSelected ? 'selected' : ''}"
-              style="${extraStyle}"
+              class="player-opt-btn ${cls}"
               data-opt="${opt.id}"
               ${locked ? 'disabled' : ''}
             >
@@ -147,7 +146,7 @@ function renderPlayerScreen(snap) {
             : (myChoice ? `<div class="mono" style="text-align:center; font-size:12px; color:var(--cyan);">Ваш голос засчитан: вариант ${escapeHtml(myChoice)}</div>` : ''));
 
         playView.innerHTML = `
-          <div class="player-card">
+          <div class="player-card" data-show="millionaire">
             <div class="player-media-box">
               <img src="${eg.image}" alt="">
             </div>
@@ -180,7 +179,7 @@ function renderPlayerScreen(snap) {
 
       // Embedded input game (Pole Chudes / CHGK inside game.html)
       playView.innerHTML = `
-        <div class="player-card">
+        <div class="player-card" data-show="pole_chudes">
           <div class="player-media-box">
             <img src="${eg.image}" alt="">
           </div>
@@ -238,7 +237,7 @@ function renderPlayerScreen(snap) {
         return `<div class="pole-cell ${open ? 'revealed' : ''}" style="width:36px; height:44px; font-size:20px;">${open ? ch : ''}</div>`;
       }).join('');
       playView.innerHTML = `
-        <div class="player-card">
+        <div class="player-card" data-show="pole_chudes">
           <div class="badge badge-cyan" style="align-self:flex-start;">${escapeHtml(round.rubricTitle)}</div>
           <div class="player-media-box">
             <img src="${round.image}" alt="">
@@ -262,18 +261,17 @@ function renderPlayerScreen(snap) {
 
     const optionsHtml = round.options.map((opt) => {
       const isSelected = myChoice === opt.id;
-      let extraStyle = '';
+      let resClass = '';
       if (snap.phase === 'round_result' && snap.roundResult) {
         if (opt.id === snap.roundResult.correctOptionId) {
-          extraStyle = 'border-color: var(--green); background: var(--green-soft);';
+          resClass = 'result-correct';
         } else if (opt.id === snap.roundResult.chosenOptionId) {
-          extraStyle = 'border-color: var(--red); background: var(--red-soft);';
+          resClass = 'result-wrong';
         }
       }
       return `
         <button
-          class="player-opt-btn ${isSelected ? 'selected' : ''}"
-          style="${extraStyle}"
+          class="player-opt-btn ${isSelected ? 'selected' : ''} ${resClass}"
           data-opt="${opt.id}"
           ${locked ? 'disabled' : ''}
         >
@@ -290,7 +288,7 @@ function renderPlayerScreen(snap) {
         : (myChoice ? `<div class="mono" style="text-align:center; font-size:12px; color:var(--cyan);">Ваш голос засчитан: вариант ${myChoice}</div>` : ''));
 
     playView.innerHTML = `
-      <div class="player-card">
+      <div class="player-card" data-show="${escapeHtml(round.format)}">
         <div class="player-media-box">
           <img src="${round.image}" alt="">
         </div>

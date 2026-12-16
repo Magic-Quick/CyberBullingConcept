@@ -894,6 +894,159 @@ html, body {
   font-size: 13px;
 }
 
+/* ==================== APPROVED GAME SHOW UI (1:1 FROM gameShows.css) ==================== */
+
+/* Millionaire: approved hexagonal question & answer frames */
+.stage-frame[data-show="millionaire"] .question-box {
+  background: url('../../assets/question_blank_cutout-sj0WKX7M.png') center / 100% 100% no-repeat;
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 3px 8px #000b);
+  min-height: 78px;
+  padding: 18px 8%;
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  text-shadow: 0 1px 3px #000;
+}
+
+.stage-frame[data-show="millionaire"] .options-grid {
+  gap: 8px 14px;
+}
+
+.stage-frame[data-show="millionaire"] .option-btn,
+.player-card[data-show="millionaire"] .player-opt-btn {
+  background: url('../../assets/answer_blank_cutout-Dx7529fi.png') center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 9%;
+  min-height: 58px;
+  color: #ffffff;
+  text-shadow: 0 1px 3px #000;
+}
+
+.stage-frame[data-show="millionaire"] .option-btn:hover:not(:disabled),
+.stage-frame[data-show="millionaire"] .option-btn.host-picked,
+.stage-frame[data-show="millionaire"] .option-btn.tie-candidate,
+.player-card[data-show="millionaire"] .player-opt-btn:hover:not(:disabled),
+.player-card[data-show="millionaire"] .player-opt-btn.selected {
+  background-image: url('../../assets/answer_selected-DlIlJXfK.png');
+  box-shadow: none;
+  border: 0;
+}
+
+.stage-frame[data-show="millionaire"] .option-btn.result-correct,
+.player-card[data-show="millionaire"] .player-opt-btn.result-correct {
+  background-image: url('../../assets/answer_correct-Bsmup6VM.png');
+  box-shadow: none;
+  border: 0;
+}
+
+.stage-frame[data-show="millionaire"] .option-btn.result-wrong,
+.player-card[data-show="millionaire"] .player-opt-btn.result-wrong {
+  background-image: url('../../assets/answer_wrong-C3Yl02EK.png');
+  box-shadow: none;
+  border: 0;
+}
+
+.stage-frame[data-show="millionaire"] .option-fill {
+  display: none;
+}
+
+.stage-frame[data-show="millionaire"] .option-key,
+.player-card[data-show="millionaire"] .option-key {
+  background: transparent;
+  border: 0;
+  width: auto;
+  height: auto;
+  color: #f4bd69;
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+
+.stage-frame[data-show="millionaire"] .option-key::after,
+.player-card[data-show="millionaire"] .option-key::after {
+  content: ':';
+}
+
+.stage-frame[data-show="millionaire"] .option-count {
+  background: rgba(4, 10, 22, 0.88);
+  border: 1px solid rgba(244, 189, 105, 0.65);
+  color: #f4bd69;
+}
+
+/* Pole Chudes: approved blue/silver tile cutout and Times New Roman lettering */
+.stage-frame[data-show="pole_chudes"] .question-box {
+  background: linear-gradient(90deg, #03071be8, #061844ed, #03071be8);
+  border: 0;
+  border-top: 1px solid #8898c0;
+  border-bottom: 1px solid #8898c0;
+  box-shadow: 0 3px 14px #000b;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.stage-frame[data-show="pole_chudes"] .pole-board,
+.player-card[data-show="pole_chudes"] .pole-board {
+  background: linear-gradient(#070b17e8, #142044eb, #080c17ed);
+  padding: 10px 12px;
+  border: 1px solid #8b9bb5;
+  box-shadow: 0 5px 20px #000c;
+  gap: 5px;
+}
+
+.stage-frame[data-show="pole_chudes"] .pole-cell,
+.player-card[data-show="pole_chudes"] .pole-cell {
+  border: 0;
+  border-radius: 0;
+  background: url('../../assets/tile_blank_cutout-B7KbpAMF.png') center / 100% 100% no-repeat;
+  box-shadow: 0 2px 5px #0009;
+  color: #ffffff;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-weight: 700;
+  text-shadow: 0 2px 3px #0005;
+}
+
+/* CHGK: approved deep green/gold panel and serif typography */
+.stage-frame[data-show="chgk"] .question-box {
+  background: linear-gradient(180deg, #0a2621f2, #051613f5);
+  border: 1px solid #b9a26e;
+  box-shadow: 0 6px 24px #000c;
+  color: #f6edd8;
+  font-family: Georgia, 'Times New Roman', serif;
+  padding: 18px 24px;
+}
+
+.stage-frame[data-show="chgk"] .option-btn,
+.player-card[data-show="chgk"] .player-opt-btn {
+  background: rgba(7, 27, 24, 0.94);
+  border: 1px solid #b9a26e;
+  color: #f6edd8;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.stage-frame[data-show="chgk"] .option-btn:hover:not(:disabled),
+.stage-frame[data-show="chgk"] .option-btn.host-picked,
+.player-card[data-show="chgk"] .player-opt-btn.selected {
+  border-color: #e9c986;
+  background: rgba(16, 52, 44, 0.96);
+  box-shadow: 0 0 18px rgba(185, 162, 110, 0.35);
+}
+
+.stage-frame[data-show="chgk"] .option-key,
+.player-card[data-show="chgk"] .option-key {
+  background: rgba(185, 162, 110, 0.14);
+  border-color: #b9a26e;
+  color: #e9c986;
+}
+
+.stage-frame[data-show="chgk"] .option-count {
+  border-color: #b9a26e;
+  color: #e9c986;
+}
+
 .hidden {
   display: none !important;
 }
