@@ -19,7 +19,7 @@ ENTRIES = (
     'interactive_game/host.html',
     'interactive_game/play.html',
 )
-LIVE_GAME_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json'}
+LIVE_GAME_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json', '.png', '.webp'}
 LIVE_GAME_EXCLUDED = {'server.mjs', 'session_db.json'}
 
 def build_package(output: Path) -> dict:

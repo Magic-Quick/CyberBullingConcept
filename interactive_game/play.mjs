@@ -1,10 +1,12 @@
 import { LiveGameTransport } from './shared/transport.mjs';
 import { ENDINGS } from './shared/game_data.mjs';
+import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
 const TOKEN_KEY = 'plbx_live_player_token_v1';
 const PLAYER_KEY = 'plbx_live_player_info_v1';
 
 const transport = new LiveGameTransport();
+const depthView = new PlayerDepthParallax();
 let myPlayer = null;
 let myToken = localStorage.getItem(TOKEN_KEY) || '';
 let myLocalChoiceByRound = {};
@@ -62,6 +64,15 @@ function clearRegisteredPlayer() {
 }
 
 function renderPlayerScreen(snap) {
+  renderPlayerScreenBody(snap);
+  const mediaBox = playView.querySelector('.player-media-box');
+  const img = mediaBox?.querySelector('img');
+  if (mediaBox && img && img.getAttribute('src')) {
+    depthView.mount(mediaBox, img.getAttribute('src'));
+  }
+}
+
+function renderPlayerScreenBody(snap) {
   lastSnap = snap;
   if (countdownTimer) {
     clearInterval(countdownTimer);
