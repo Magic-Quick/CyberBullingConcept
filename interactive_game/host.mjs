@@ -48,6 +48,7 @@ const stageCenter = document.getElementById('stageCenter');
 const CHRONICLES_EMBED_URL = '../game.html?v=chronicles_20261122_vika_original_lips';
 let chroniclesMounted = false;
 let chroniclesAutoStartTimer = null;
+let chroniclesWatchTimer = null;
 
 function syncIframeMute(muted) {
   const iframe = chroniclesEmbed?.querySelector('iframe');
@@ -116,6 +117,36 @@ function mountChroniclesPlayer() {
         chroniclesAutoStartTimer = null;
       }
     }, 250);
+
+    // Watch for end of PROLOGUE inside game.html -> automatically transition to Round I
+    if (chroniclesWatchTimer) clearInterval(chroniclesWatchTimer);
+    let sawPrologueOrOpening = false;
+    chroniclesWatchTimer = setInterval(() => {
+      if (!chroniclesMounted) {
+        clearInterval(chroniclesWatchTimer);
+        chroniclesWatchTimer = null;
+        return;
+      }
+      try {
+        const doc = iframe.contentDocument;
+        if (!doc) return;
+        const titles = Array.from(doc.querySelectorAll('strong')).map((el) => (el.textContent || '').trim());
+        const inIntroStage = titles.some((t) => /^(Заставка|Пролог)\b/i.test(t));
+        if (inIntroStage) {
+          sawPrologueOrOpening = true;
+          return;
+        }
+        const passedPrologue = titles.some((t) => /^(Вступление|Слово Толе|Зал |Отсек |Миллионер|Поле чудес|Что\?)/i.test(t));
+        const captionsText = (doc.querySelector('.chronicles-captions')?.textContent || '').trim();
+        const hitIntroSpeech = /Добрый вечер,\s*мясные/i.test(captionsText);
+        if ((sawPrologueOrOpening && passedPrologue) || hitIntroSpeech) {
+          clearInterval(chroniclesWatchTimer);
+          chroniclesWatchTimer = null;
+          unmountChroniclesPlayer();
+          transport.hostAction('start_round', { roundIndex: 0 });
+        }
+      } catch {}
+    }, 400);
   });
 
   chroniclesEmbed.appendChild(iframe);
@@ -125,6 +156,10 @@ function unmountChroniclesPlayer() {
   if (chroniclesAutoStartTimer) {
     clearInterval(chroniclesAutoStartTimer);
     chroniclesAutoStartTimer = null;
+  }
+  if (chroniclesWatchTimer) {
+    clearInterval(chroniclesWatchTimer);
+    chroniclesWatchTimer = null;
   }
   if (!chroniclesMounted) return;
   chroniclesMounted = false;
