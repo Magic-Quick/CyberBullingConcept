@@ -42,7 +42,96 @@ const voteProgressBadge = document.getElementById('voteProgressBadge');
 const countdownBanner = document.getElementById('countdownBanner');
 const countdownNum = document.getElementById('countdownNum');
 const stageBg = document.getElementById('stageBg');
+const stageLayer = document.getElementById('stageLayer');
+const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
+const CHRONICLES_EMBED_URL = '../game.html?v=chronicles_20261122_vika_original_lips';
+let chroniclesMounted = false;
+let chroniclesAutoStartTimer = null;
+
+function syncIframeMute(muted) {
+  const iframe = chroniclesEmbed?.querySelector('iframe');
+  if (!iframe) return;
+  try {
+    const doc = iframe.contentDocument;
+    if (!doc) return;
+    // Toggle built-in mute button inside ChroniclesTransport if its state differs
+    const muteBtn = Array.from(doc.querySelectorAll('button')).find((b) =>
+      /выключить звук|включить звук|mute|громкость/i.test((b.getAttribute('aria-label') || '') + ' ' + (b.title || '') + ' ' + (b.textContent || ''))
+    );
+    if (muteBtn) {
+      const pressed = muteBtn.getAttribute('aria-pressed') === 'true' || /включить звук/i.test(muteBtn.getAttribute('aria-label') || muteBtn.title || '');
+      if (pressed !== muted) muteBtn.click();
+    }
+    doc.querySelectorAll('audio, video').forEach((el) => {
+      el.muted = muted;
+    });
+  } catch {}
+}
+
+function mountChroniclesPlayer() {
+  if (chroniclesMounted) return;
+  chroniclesMounted = true;
+  stopMusic();
+  voiceAudio.pause();
+  // Clear and hide stage overlay so Lobby controls can never overlap the embedded player
+  stageCenter.innerHTML = '';
+  stageBottom.innerHTML = '';
+  if (stageLayer) stageLayer.classList.add('hidden');
+  chroniclesEmbed.classList.remove('hidden');
+  chroniclesEmbed.innerHTML = '';
+
+  const iframe = document.createElement('iframe');
+  iframe.title = 'Хроники Продакшен-Ковчега — Оригинальный пролог';
+  iframe.allow = 'fullscreen; autoplay; clipboard-write; display-capture';
+  iframe.allowFullscreen = true;
+  iframe.scrolling = 'no';
+  iframe.src = `${CHRONICLES_EMBED_URL}&t=${Date.now()}`;
+
+  // Try to auto-click the built-in "Начать просмотр" button once loaded (same-origin)
+  iframe.addEventListener('load', () => {
+    if (chroniclesAutoStartTimer) clearInterval(chroniclesAutoStartTimer);
+    let tries = 0;
+    chroniclesAutoStartTimer = setInterval(() => {
+      tries += 1;
+      if (!chroniclesMounted || tries > 40) {
+        clearInterval(chroniclesAutoStartTimer);
+        chroniclesAutoStartTimer = null;
+        return;
+      }
+      try {
+        const doc = iframe.contentDocument;
+        if (!doc) return;
+        if (isMuted) syncIframeMute(true);
+        const buttons = Array.from(doc.querySelectorAll('button'));
+        const startBtn = buttons.find((b) => !b.disabled && /начать|смотреть|запустить/i.test(b.textContent || ''));
+        if (startBtn) {
+          startBtn.click();
+          if (isMuted) setTimeout(() => syncIframeMute(true), 200);
+          clearInterval(chroniclesAutoStartTimer);
+          chroniclesAutoStartTimer = null;
+        }
+      } catch {
+        clearInterval(chroniclesAutoStartTimer);
+        chroniclesAutoStartTimer = null;
+      }
+    }, 250);
+  });
+
+  chroniclesEmbed.appendChild(iframe);
+}
+
+function unmountChroniclesPlayer() {
+  if (chroniclesAutoStartTimer) {
+    clearInterval(chroniclesAutoStartTimer);
+    chroniclesAutoStartTimer = null;
+  }
+  if (!chroniclesMounted) return;
+  chroniclesMounted = false;
+  chroniclesEmbed.innerHTML = '';
+  chroniclesEmbed.classList.add('hidden');
+  if (stageLayer) stageLayer.classList.remove('hidden');
+}
 const stageBottom = document.getElementById('stageBottom');
 const dockPrimary = document.getElementById('dockPrimary');
 const dockSecondary = document.getElementById('dockSecondary');
@@ -55,6 +144,7 @@ function setMute(muted) {
   musicAudio.muted = muted;
   voiceAudio.muted = muted;
   sfxAudio.muted = muted;
+  syncIframeMute(muted);
   document.getElementById('muteBtn').textContent = muted ? '🔇 Звук: ВЫКЛ' : '🔊 Звук: ВКЛ';
 }
 
@@ -349,8 +439,9 @@ function renderStage(snap) {
   const phaseChanged = phaseKey !== lastPhaseKey;
   lastPhaseKey = phaseKey;
 
-  if (snap.phase !== 'prologue' && prologueCtrl.active) {
-    stopProloguePlayback();
+  if (snap.phase !== 'prologue') {
+    unmountChroniclesPlayer();
+    if (prologueCtrl.active) stopProloguePlayback();
   }
 
   updateCountdownUI(snap);
@@ -393,15 +484,9 @@ function renderStage(snap) {
   }
 
   if (snap.phase === 'prologue') {
-    phaseBadge.textContent = 'ПРОЛОГ ВСЕЛЕННОЙ';
+    phaseBadge.textContent = 'ХРОНИКИ · ЗАСТАВКА И ПРОЛОГ (ОРИГИНАЛ)';
     voteProgressBadge.style.display = 'none';
-    if (phaseChanged) {
-      if (snap.prologueStage === 'prologue') {
-        startPrologueNarration(0);
-      } else {
-        startOpeningSequence();
-      }
-    }
+    mountChroniclesPlayer();
     return;
   }
 
@@ -615,14 +700,14 @@ function renderDock(snap) {
   }
 
   if (snap.phase === 'prologue') {
-    addBtn(dockPrimary, prologueCtrl.paused ? '▶ Продолжить пролог' : '⏸ Пауза', '', toggleProloguePause);
-    if (prologueCtrl.mode === 'opening') {
-      addBtn(dockPrimary, '⏭ Пропустить заставку → к речи Пролога', 'btn-amber', () => {
-        startPrologueNarration(0);
-      });
-    }
-    addBtn(dockSecondary, '▶ Перейти к Рубрике I (Миллионер)', 'btn-primary', () => {
-      stopProloguePlayback();
+    const info = document.createElement('span');
+    info.className = 'mono';
+    info.style.fontSize = '13px';
+    info.style.color = 'var(--muted)';
+    info.textContent = 'Идёт оригинальный плеер Хроник (со всеми шрифтами, логотипами и нижним интерфейсом).';
+    dockPrimary.appendChild(info);
+    addBtn(dockSecondary, '▶ Завершить пролог → Рубрика I (Миллионер)', 'btn-primary', () => {
+      unmountChroniclesPlayer();
       transport.hostAction('start_round', { roundIndex: 0 });
     });
     return;
