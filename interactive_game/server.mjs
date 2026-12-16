@@ -256,11 +256,12 @@ function serveStatic(req, res, urlPath) {
     }
   }
 
+  const noCacheExts = new Set(['.html', '.js', '.mjs', '.css', '.json']);
   res.writeHead(200, {
     'Content-Type': contentType,
     'Content-Length': stat.size,
     'Accept-Ranges': 'bytes',
-    'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=300',
+    'Cache-Control': noCacheExts.has(ext) ? 'no-store, no-cache, must-revalidate' : 'public, max-age=3600',
   });
   fs.createReadStream(absPath).pipe(res);
 }
