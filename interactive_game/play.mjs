@@ -44,6 +44,7 @@ function setRegisteredPlayer(player, token) {
     localStorage.setItem(TOKEN_KEY, token);
   }
   localStorage.setItem(PLAYER_KEY, JSON.stringify(player));
+  transport.setPresencePlayerId(player.id);
   playerIdentity.textContent = `#${String(player.number).padStart(2, '0')} · ${player.name}`;
   registerView.classList.add('hidden');
   playView.classList.remove('hidden');
@@ -54,6 +55,7 @@ function clearRegisteredPlayer() {
   myToken = '';
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(PLAYER_KEY);
+  transport.setPresencePlayerId('');
   playerIdentity.textContent = 'Не зарегистрирован';
   registerView.classList.remove('hidden');
   playView.classList.add('hidden');
@@ -80,6 +82,7 @@ function renderPlayerScreen(snap) {
   if (serverMe) myPlayer = serverMe;
 
   if (snap.phase === 'lobby') {
+    const onlineCount = snap.onlineCount ?? (snap.players || []).length;
     playView.innerHTML = `
       <div class="player-card" style="text-align:center;">
         <div class="badge badge-green" style="align-self:center;">✓ ВЫ В ИГРЕ · НОМЕР #${String(myPlayer.number).padStart(2, '0')}</div>
@@ -88,7 +91,7 @@ function renderPlayerScreen(snap) {
           <img src="../web_assets/images/ship_cistam.png" alt="Ковчег">
         </div>
         <p style="font-size:14px; color:var(--muted);">
-          Смотрите трансляцию ведущего. Всего подключено участников: <strong>${snap.players.length}</strong>.
+          Ждём команду ведущего. Сейчас онлайн: <strong style="color:var(--cyan);">${onlineCount}</strong> (всего в списке: ${snap.players.length}).
         </p>
       </div>
     `;

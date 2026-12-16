@@ -606,6 +606,84 @@ html, body {
   box-shadow: 0 0 26px rgba(239, 68, 68, 0.55);
 }
 
+/* Live Lobby Online Roster */
+.lobby-counter-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 24px;
+  background: rgba(6, 12, 22, 0.92);
+  border: 1px solid var(--cyan);
+  box-shadow: 0 0 26px rgba(0, 245, 212, 0.22);
+}
+
+.live-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+  animation: livePulse 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.live-dot.offline {
+  background: var(--dim);
+  box-shadow: none;
+  animation: none;
+}
+
+@keyframes livePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.28); opacity: 0.65; }
+}
+
+.lobby-online-num {
+  font-family: var(--font-mono);
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 900;
+  color: var(--cyan);
+  line-height: 1;
+  text-shadow: 0 0 18px var(--cyan-glow);
+}
+
+.lobby-roster-grid {
+  width: 100%;
+  max-width: 880px;
+  max-height: 165px;
+  overflow-y: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: rgba(5, 9, 17, 0.78);
+  border: 1px solid rgba(59, 74, 112, 0.7);
+}
+
+.lobby-player-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  background: rgba(16, 23, 38, 0.95);
+  border: 1px solid rgba(0, 245, 212, 0.45);
+  font-size: 13px;
+  font-weight: 600;
+  color: #f8fafc;
+  animation: chipPop 0.28s ease;
+}
+
+.lobby-player-chip.offline {
+  opacity: 0.45;
+  border-color: var(--border-subtle);
+}
+
+@keyframes chipPop {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 /* Ending Placeholder Card */
 .ending-card {
   max-width: 820px;

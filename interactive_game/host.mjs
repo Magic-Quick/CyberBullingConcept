@@ -400,8 +400,9 @@ function escapeHtml(str) {
 
 function renderSidebar(snap) {
   const players = snap.players || [];
-  playersBadge.textContent = `Игроков: ${players.length}`;
-  sidebarPlayerCount.textContent = String(players.length);
+  const onlineCount = snap.onlineCount ?? players.filter((p) => p.online !== false).length;
+  playersBadge.textContent = `Онлайн: ${onlineCount}` + (players.length !== onlineCount ? ` / ${players.length}` : '');
+  sidebarPlayerCount.textContent = `${onlineCount} онлайн / ${players.length}`;
   scoreBadge.textContent = `Очки: ${snap.score} / ${snap.maxScore}`;
 
   if (players.length === 0) {
@@ -414,13 +415,15 @@ function renderSidebar(snap) {
   playerListEl.innerHTML = players.map((p) => {
     const isVoted = votedSet.has(p.id);
     const isPicked = pickedId === p.id;
+    const isOnline = p.online !== false;
     return `
-      <div class="player-row ${isVoted ? 'voted' : ''} ${isPicked ? 'picked' : ''}">
-        <div>
+      <div class="player-row ${isVoted ? 'voted' : ''} ${isPicked ? 'picked' : ''}" style="${isOnline ? '' : 'opacity:0.5;'}">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span class="live-dot ${isOnline ? '' : 'offline'}" style="width:8px; height:8px;"></span>
           <span class="mono" style="color:var(--cyan);">#${String(p.number).padStart(2, '0')}</span>
           <strong>${escapeHtml(p.name)}</strong>
-          ${isPicked ? '<span class="mono" style="color:var(--amber); margin-left:6px;">★ ВЫБРАН</span>' : ''}
-          ${isVoted ? '<span class="mono" style="color:var(--green); margin-left:6px;">✓</span>' : ''}
+          ${isPicked ? '<span class="mono" style="color:var(--amber); margin-left:4px;">★</span>' : ''}
+          ${isVoted ? '<span class="mono" style="color:var(--green); margin-left:4px;">✓</span>' : ''}
         </div>
         <button class="kick-btn" data-kick="${p.id}" title="Удалить игрока">✕</button>
       </div>
@@ -447,27 +450,45 @@ function renderStage(snap) {
   updateCountdownUI(snap);
 
   if (snap.phase === 'lobby') {
-    phaseBadge.textContent = 'ЛОББИ · СБОР ЭКИПАЖА';
+    const players = snap.players || [];
+    const onlineCount = snap.onlineCount ?? players.filter((p) => p.online !== false).length;
+    phaseBadge.textContent = 'ЛОББИ · ОЖИДАНИЕ ЭКИПАЖА';
     voteProgressBadge.style.display = 'none';
     setStageImage('../web_assets/images/ship_cistam.png');
+
+    const rosterChips = players.length > 0
+      ? players.map((p) => {
+          const isOnline = p.online !== false;
+          return `
+            <div class="lobby-player-chip ${isOnline ? '' : 'offline'}">
+              <span class="live-dot ${isOnline ? '' : 'offline'}" style="width:8px; height:8px;"></span>
+              <span class="mono" style="color:var(--cyan);">#${String(p.number).padStart(2, '0')}</span>
+              <span>${escapeHtml(p.name)}</span>
+            </div>
+          `;
+        }).join('')
+      : `<div class="mono" style="color:var(--muted); font-size:13px;">Ожидание подключений… Отправьте ссылку участникам в общий чат Slack.</div>`;
+
     stageCenter.innerHTML = `
-      <img src="../web_assets/images/gui/series_title_logo.png" alt="Сыгравший в ящик" style="max-width:400px; width:64%; filter:drop-shadow(0 0 24px rgba(0,245,212,0.4));">
-      <div class="question-box" style="max-width:740px;">
-        ИНТЕРАКТИВНОЕ ЛАЙВ-ШОУ ИИ-ЛОРДА
-        <div class="mono" style="font-size:14px; color:var(--cyan); margin-top:8px;">
-          ПОДКЛЮЧЕНО УЧАСТНИКОВ: ${snap.players.length}
+      <img src="../web_assets/images/gui/series_title_logo.png" alt="Сыгравший в ящик" style="max-width:340px; width:56%; filter:drop-shadow(0 0 24px rgba(0,245,212,0.4));">
+      <div class="lobby-counter-box">
+        <span class="live-dot ${onlineCount > 0 ? '' : 'offline'}"></span>
+        <div style="text-align:left;">
+          <div class="mono" style="font-size:11px; color:var(--muted); letter-spacing:0.12em;">УЧАСТНИКОВ ОНЛАЙН СЕЙЧАС</div>
+          <div style="display:flex; align-items:baseline; gap:10px;">
+            <span class="lobby-online-num" id="lobbyOnlineNum">${onlineCount}</span>
+            ${players.length !== onlineCount ? `<span class="mono" style="font-size:12px; color:var(--muted);">(всего в списке: ${players.length})</span>` : ''}
+          </div>
         </div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:4px;">
-        <button class="btn btn-primary" id="lobbyStartShowBtn" type="button" style="padding:14px 28px; font-size:16px;">
+      <div class="lobby-roster-grid" id="lobbyRosterGrid">${rosterChips}</div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:2px;">
+        <button class="btn btn-primary" id="lobbyStartShowBtn" type="button" style="padding:13px 28px; font-size:16px;">
           ▶ НАЧАТЬ ИГРУ (Заставка + Пролог)
         </button>
-        <button class="btn" id="lobbySkipToR1Btn" type="button" style="padding:14px 20px; font-size:14px;">
+        <button class="btn" id="lobbySkipToR1Btn" type="button" style="padding:13px 20px; font-size:14px;">
           ⏭ Сразу к Рубрике I
         </button>
-      </div>
-      <div class="mono" style="font-size:13px; color:var(--muted); max-width:680px;">
-        Отправьте участникам ссылку в общий чат. Каждый вводит имя 1-в-1 из Slack и жмёт «Начать игру».
       </div>
     `;
     document.getElementById('lobbyStartShowBtn')?.addEventListener('click', () => {

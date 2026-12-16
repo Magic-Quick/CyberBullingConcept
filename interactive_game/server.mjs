@@ -66,13 +66,69 @@ let whitelistConfig = loadWhitelist();
 let state = createInitialState(whitelistConfig);
 let countdownTimer = null;
 const sseClients = new Set();
+const onlineConnections = new Map(); // playerId -> Set<res>
+const recentRegisteredGrace = new Map(); // playerId -> timestamp (grace while SSE reconnects)
+const disconnectTimers = new Map(); // playerId -> Timeout
+
+function getOnlineSet() {
+  const now = Date.now();
+  const set = new Set();
+  for (const [pid, conns] of onlineConnections.entries()) {
+    if (conns.size > 0) set.add(pid);
+  }
+  for (const [pid, until] of recentRegisteredGrace.entries()) {
+    if (until > now) set.add(pid);
+    else recentRegisteredGrace.delete(pid);
+  }
+  return set;
+}
+
+function markPlayerConnected(playerId, res) {
+  if (!playerId) return;
+  if (disconnectTimers.has(playerId)) {
+    clearTimeout(disconnectTimers.get(playerId));
+    disconnectTimers.delete(playerId);
+  }
+  let set = onlineConnections.get(playerId);
+  if (!set) {
+    set = new Set();
+    onlineConnections.set(playerId, set);
+  }
+  const wasOffline = set.size === 0;
+  set.add(res);
+  if (wasOffline && state.players.some((p) => p.id === playerId)) {
+    broadcastState();
+  }
+}
+
+function markPlayerDisconnected(playerId, res) {
+  if (!playerId) return;
+  const set = onlineConnections.get(playerId);
+  if (!set) return;
+  set.delete(res);
+  if (set.size === 0) {
+    onlineConnections.delete(playerId);
+    // Small 1.2s grace period so page refresh doesn't flicker offline
+    const t = setTimeout(() => {
+      disconnectTimers.delete(playerId);
+      if (!onlineConnections.has(playerId) && state.players.some((p) => p.id === playerId)) {
+        broadcastState();
+      }
+    }, 1200);
+    disconnectTimers.set(playerId, t);
+  }
+}
+
+function getSnapshot() {
+  return buildPublicSnapshot(state, getOnlineSet());
+}
 
 function persistDb() {
   try {
     fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
     const dump = {
       savedAt: new Date().toISOString(),
-      snapshot: buildPublicSnapshot(state),
+      snapshot: getSnapshot(),
     };
     fs.writeFileSync(DB_PATH, JSON.stringify(dump, null, 2), 'utf8');
   } catch (err) {
@@ -82,7 +138,7 @@ function persistDb() {
 
 function broadcastState() {
   persistDb();
-  const payload = `data: ${JSON.stringify(buildPublicSnapshot(state))}\n\n`;
+  const payload = `data: ${JSON.stringify(getSnapshot())}\n\n`;
   for (const res of sseClients) {
     try {
       res.write(payload);
@@ -216,38 +272,44 @@ const server = http.createServer(async (req, res) => {
 
   // API endpoints
   if (pathname === '/api/health' && req.method === 'GET') {
+    const snap = getSnapshot();
     return sendJson(res, 200, {
       ok: true,
       mode: 'live-server',
-      playersCount: state.players.length,
+      playersCount: snap.players.length,
+      onlineCount: snap.onlineCount,
       phase: state.phase,
     });
   }
 
   if (pathname === '/api/state' && req.method === 'GET') {
-    return sendJson(res, 200, buildPublicSnapshot(state));
+    return sendJson(res, 200, getSnapshot());
   }
 
   if (pathname === '/api/events' && req.method === 'GET') {
+    const playerId = urlObj.searchParams.get('playerId') || '';
     res.writeHead(200, {
       'Content-Type': 'text/event-stream; charset=utf-8',
       'Cache-Control': 'no-cache',
       'Connection': 'keep-alive',
       'Access-Control-Allow-Origin': '*',
     });
-    res.write(`data: ${JSON.stringify(buildPublicSnapshot(state))}\n\n`);
     sseClients.add(res);
+    if (playerId) markPlayerConnected(playerId, res);
+    res.write(`data: ${JSON.stringify(getSnapshot())}\n\n`);
     const keepalive = setInterval(() => {
       try {
         res.write(': ping\n\n');
       } catch {
         clearInterval(keepalive);
         sseClients.delete(res);
+        if (playerId) markPlayerDisconnected(playerId, res);
       }
     }, 20000);
     req.on('close', () => {
       clearInterval(keepalive);
       sseClients.delete(res);
+      if (playerId) markPlayerDisconnected(playerId, res);
     });
     return;
   }
@@ -261,6 +323,8 @@ const server = http.createServer(async (req, res) => {
         state.strictWhitelist = whitelistConfig.strictMode;
         const result = registerPlayer(state, body.name, body.token, whitelistConfig.names);
         if (!result.ok) return sendJson(res, 400, result);
+        // Short grace window so newly registered player shows online immediately while SSE attaches
+        recentRegisteredGrace.set(result.player.id, Date.now() + 4000);
         broadcastState();
         return sendJson(res, 200, result);
       }
@@ -270,7 +334,7 @@ const server = http.createServer(async (req, res) => {
         const result = submitVote(state, voterId, body.optionId);
         if (!result.ok) return sendJson(res, 400, result);
         broadcastState();
-        return sendJson(res, 200, { ok: true, snapshot: buildPublicSnapshot(state) });
+        return sendJson(res, 200, { ok: true, snapshot: getSnapshot() });
       }
 
       if (pathname === '/api/host/action') {
@@ -312,7 +376,7 @@ const server = http.createServer(async (req, res) => {
         }
         if (!result.ok) return sendJson(res, 400, result);
         broadcastState();
-        return sendJson(res, 200, { ...result, snapshot: buildPublicSnapshot(state) });
+        return sendJson(res, 200, { ...result, snapshot: getSnapshot() });
       }
 
       return sendJson(res, 404, { ok: false, error: 'Unknown API endpoint' });

@@ -32,9 +32,19 @@ export class LiveGameTransport {
     this.apiBase = '';
     this.listeners = new Set();
     this.eventSource = null;
+    this.presencePlayerId = '';
     this.bc = null;
     this.localCountdownTimer = null;
     this.lastSnapshot = null;
+  }
+
+  setPresencePlayerId(playerId) {
+    const next = String(playerId || '');
+    if (this.presencePlayerId === next) return;
+    this.presencePlayerId = next;
+    if (this.mode === 'live') {
+      this.connectSse();
+    }
   }
 
   async init() {
@@ -76,7 +86,10 @@ export class LiveGameTransport {
 
   connectSse() {
     if (this.eventSource) this.eventSource.close();
-    this.eventSource = new EventSource(`${this.apiBase}/api/events`);
+    const qs = this.presencePlayerId
+      ? `?playerId=${encodeURIComponent(this.presencePlayerId)}`
+      : '';
+    this.eventSource = new EventSource(`${this.apiBase}/api/events${qs}`);
     this.eventSource.onmessage = (ev) => {
       try {
         const snap = JSON.parse(ev.data);

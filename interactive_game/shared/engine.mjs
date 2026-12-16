@@ -471,7 +471,8 @@ export function resetSession(state, keepPlayers = true, whitelistConfig = null) 
   return { ok: true };
 }
 
-export function sanitizePlayer(p) {
+export function sanitizePlayer(p, onlineSet = null) {
+  const online = onlineSet ? onlineSet.has(p.id) : (p.online !== false);
   return {
     id: p.id,
     number: p.number,
@@ -479,12 +480,15 @@ export function sanitizePlayer(p) {
     joinedAt: p.joinedAt,
     correctVotes: p.correctVotes,
     totalVotes: p.totalVotes,
+    online,
   };
 }
 
-export function buildPublicSnapshot(state) {
+export function buildPublicSnapshot(state, onlineSet = null) {
   const round = getCurrentRound(state);
   const voteSummary = computeVoteSummary(state);
+  const players = state.players.map((p) => sanitizePlayer(p, onlineSet));
+  const onlineCount = players.filter((p) => p.online).length;
   return {
     sessionId: state.sessionId,
     updatedAt: state.updatedAt,
@@ -496,7 +500,8 @@ export function buildPublicSnapshot(state) {
     score: state.score,
     maxScore: state.maxScore,
     strictWhitelist: state.strictWhitelist,
-    players: state.players.map(sanitizePlayer),
+    players,
+    onlineCount,
     selectedPlayer: state.selectedPlayer,
     voteSummary,
     votedPlayerIds: Object.keys(state.votes || {}),
