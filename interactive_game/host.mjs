@@ -340,17 +340,31 @@ function renderStage(snap) {
     voteProgressBadge.style.display = 'none';
     setStageImage('../web_assets/images/ship_cistam.png');
     stageCenter.innerHTML = `
-      <img src="../web_assets/images/gui/series_title_logo.png" alt="Сыгравший в ящик" style="max-width:440px; width:70%; filter:drop-shadow(0 0 24px rgba(0,245,212,0.4));">
+      <img src="../web_assets/images/gui/series_title_logo.png" alt="Сыгравший в ящик" style="max-width:400px; width:64%; filter:drop-shadow(0 0 24px rgba(0,245,212,0.4));">
       <div class="question-box" style="max-width:740px;">
         ИНТЕРАКТИВНОЕ ЛАЙВ-ШОУ ИИ-ЛОРДА
         <div class="mono" style="font-size:14px; color:var(--cyan); margin-top:8px;">
           ПОДКЛЮЧЕНО УЧАСТНИКОВ: ${snap.players.length}
         </div>
       </div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:4px;">
+        <button class="btn btn-primary" id="lobbyStartShowBtn" type="button" style="padding:14px 28px; font-size:16px;">
+          ▶ НАЧАТЬ ИГРУ (Заставка + Пролог)
+        </button>
+        <button class="btn" id="lobbySkipToR1Btn" type="button" style="padding:14px 20px; font-size:14px;">
+          ⏭ Сразу к Рубрике I
+        </button>
+      </div>
       <div class="mono" style="font-size:13px; color:var(--muted); max-width:680px;">
         Отправьте участникам ссылку в общий чат. Каждый вводит имя 1-в-1 из Slack и жмёт «Начать игру».
       </div>
     `;
+    document.getElementById('lobbyStartShowBtn')?.addEventListener('click', () => {
+      transport.hostAction('start_prologue', { stage: 'opening' });
+    });
+    document.getElementById('lobbySkipToR1Btn')?.addEventListener('click', () => {
+      transport.hostAction('start_round', { roundIndex: 0 });
+    });
     stageBottom.innerHTML = `
       <div class="lord-banner"><strong>ИИ-ЛОРД:</strong> ${escapeHtml(snap.lordSpeech)}</div>
     `;

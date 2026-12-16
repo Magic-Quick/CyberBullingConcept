@@ -225,6 +225,7 @@ html, body {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 156px);
   background: #020305;
   border: 1px solid var(--border-bright);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 245, 212, 0.08);
