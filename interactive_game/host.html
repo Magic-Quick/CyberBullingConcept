@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЭКРАН ВЕДУЩЕГО // СЫГРАВШИЙ В ЯЩИК — ЛАЙВ-ШОУ</title>
+  <link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+  <div class="crt-scanlines"></div>
+
+  <div class="host-shell">
+    <!-- Top Bar -->
+    <header class="host-topbar">
+      <div class="host-brand">
+        <a href="../index.html" class="btn btn-sm" title="Назад на сайт">← Сайт</a>
+        <img src="../web_assets/images/gui/playbox_skull_icon_128.png" alt="Playbox">
+        <div>
+          <div class="mono" style="font-size: 15px; color: var(--cyan); font-weight: 800;">ЭКРАН ВЕДУЩЕГО // КОВЧЕГ «СЫГРАВШИЙ В ЯЩИК»</div>
+          <div id="modeBadgeText" class="mono" style="font-size: 11px; color: var(--muted);">Подключение...</div>
+        </div>
+      </div>
+
+      <div class="host-meta">
+        <span class="badge badge-cyan" id="playersBadge">Игроков: 0</span>
+        <span class="badge badge-green" id="scoreBadge">Очки: 0 / 3</span>
+        <button class="btn btn-sm" id="copyPlayLinkBtn" type="button">📋 Ссылка для участников</button>
+        <button class="btn btn-sm" id="muteBtn" type="button">🔊 Звук: ВКЛ</button>
+        <button class="btn btn-sm" id="toggleSidebarBtn" type="button">👥 Панель</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="host-workspace" id="hostWorkspace">
+      <!-- 16:9 Broadcast Stage -->
+      <section class="stage-frame" id="stageFrame">
+        <img id="stageBg" class="stage-bg-img" alt="">
+        <div class="stage-vignette"></div>
+
+        <div class="stage-layer">
+          <!-- Stage Header -->
+          <div class="stage-header">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <span class="badge badge-cyan" id="phaseBadge">ЛОББИ</span>
+              <span class="badge" id="voteProgressBadge" style="display:none;">Голосов: 0</span>
+            </div>
+            <div id="countdownBanner" class="countdown-banner hidden">
+              ⏱️ ОТСЧЁТ ЛОРДА: <span id="countdownNum">10</span>
+            </div>
+          </div>
+
+          <!-- Stage Center Dynamic Content -->
+          <div class="stage-center" id="stageCenter"></div>
+
+          <!-- Stage Bottom: Subtitles / Options / Pole Keyboard -->
+          <div class="stage-bottom" id="stageBottom"></div>
+        </div>
+      </section>
+
+      <!-- Sidebar: Players & Quick Jump -->
+      <aside class="host-sidebar" id="hostSidebar">
+        <div>
+          <div class="sidebar-section-title">Участники в игре (<span id="sidebarPlayerCount">0</span>)</div>
+          <div style="font-size:12px; color:var(--muted); margin:6px 0 8px;">
+            Голос ведущего в обычной ситуации = <strong>1 голос</strong>. При «почти поровну» решение принимает Ведущий.
+          </div>
+          <div class="player-list" id="playerList">
+            <div style="color:var(--dim); font-size:13px;">Пока никого нет. Отправьте ссылку участникам.</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sidebar-section-title">Быстрые переходы (Тест)</div>
+          <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+            <button class="btn btn-sm" id="jumpOpeningBtn" type="button">▶ Заставка + Пролог (с начала)</button>
+            <button class="btn btn-sm" id="jumpPrologueBtn" type="button">🎙️ Сразу к Прологу (без заставки)</button>
+            <button class="btn btn-sm" id="jumpR1Btn" type="button">1️⃣ Рубрика I · Миллионер</button>
+            <button class="btn btn-sm" id="jumpR2Btn" type="button">2️⃣ Рубрика II · Поле чудес</button>
+            <button class="btn btn-sm" id="jumpR3Btn" type="button">3️⃣ Рубрика III · ЧГК</button>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:4px;">
+              <button class="btn btn-sm" data-ending="ending_1" type="button">Конц. 1</button>
+              <button class="btn btn-sm" data-ending="ending_2" type="button">Конц. 2</button>
+              <button class="btn btn-sm" data-ending="ending_3" type="button">Конц. 3</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sidebar-section-title">Ссылка и сброс</div>
+          <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+            <a class="btn btn-sm" id="openPlayerTabLink" href="play.html" target="_blank" rel="noopener">↗ Открыть окно участника</a>
+            <button class="btn btn-sm btn-danger" id="resetKeepBtn" type="button">↺ Сбросить раунды (игроки остаются)</button>
+            <button class="btn btn-sm btn-danger" id="resetAllBtn" type="button">✕ Полный сброс БД</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Host Control Dock -->
+    <footer class="host-dock">
+      <div class="dock-group" id="dockPrimary"></div>
+      <div class="dock-group" id="dockSecondary"></div>
+    </footer>
+  </div>
+
+  <script type="module" src="host.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "strictMode": false,
+  "comment": "Если strictMode=true и список names не пуст, пускает только имена 1-в-1 из Slack. Если strictMode=false, принимает любое уникальное имя из Slack без дублей.",
+  "names": []
+}

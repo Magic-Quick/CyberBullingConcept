@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>УЧАСТНИК // СЫГРАВШИЙ В ЯЩИК — ЛАЙВ-ШОУ</title>
+  <link rel="stylesheet" href="shared/styles.css">
+</head>
+<body>
+  <div class="crt-scanlines"></div>
+
+  <div class="player-shell">
+    <header class="player-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <img src="../web_assets/images/gui/playbox_skull_icon_128.png" alt="Playbox" style="width:26px; height:26px;">
+        <div>
+          <div class="mono" style="font-size:13px; color:var(--cyan); font-weight:800;">КОВЧЕГ // ПУЛЬТ УЧАСТНИКА</div>
+          <div id="playerIdentity" class="mono" style="font-size:11px; color:var(--muted);">Не зарегистрирован</div>
+        </div>
+      </div>
+      <span id="connBadge" class="badge">...</span>
+    </header>
+
+    <!-- Registration View -->
+    <section id="registerView" class="player-card">
+      <div style="text-align:center;">
+        <img src="../web_assets/images/gui/series_title_logo.png" alt="Сыгравший в ящик" style="max-width:260px; width:85%; margin-bottom:8px;">
+        <div class="mono" style="font-size:13px; color:var(--cyan);">РЕГИСТРАЦИЯ ЭКИПАЖА</div>
+      </div>
+
+      <p style="font-size:14px; color:var(--muted); line-height:1.45;">
+        Введите ваше имя <strong>1-в-1 как в Slack</strong> (чтобы избежать двойных аккаунтов) и нажмите «Начать игру».
+      </p>
+
+      <form id="registerForm" style="display:flex; flex-direction:column; gap:12px;">
+        <input
+          id="slackNameInput"
+          class="player-input"
+          type="text"
+          placeholder="Ваше имя из Slack (1-в-1)"
+          autocomplete="off"
+          maxlength="48"
+          required
+        >
+        <div id="registerError" class="error-msg hidden"></div>
+        <button id="startGameBtn" class="btn btn-primary" type="submit" style="padding:14px; font-size:16px;">
+          ▶ НАЧАТЬ ИГРУ
+        </button>
+      </form>
+    </section>
+
+    <!-- Active Game View (Registered Player) -->
+    <section id="playView" class="hidden" style="display:flex; flex-direction:column; gap:12px;"></section>
+  </div>
+
+  <script type="module" src="play.mjs"></script>
+</body>
+</html>

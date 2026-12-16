@@ -1,0 +1,733 @@
+import { LiveGameTransport } from './shared/transport.mjs';
+import { ENDINGS } from './shared/game_data.mjs';
+
+const transport = new LiveGameTransport();
+let manifest = null;
+let currentSnapshot = null;
+let isMuted = false;
+
+// Audio channels
+const musicAudio = new Audio();
+musicAudio.loop = true;
+musicAudio.volume = 0.28;
+
+const voiceAudio = new Audio();
+voiceAudio.volume = 0.95;
+
+const sfxAudio = new Audio();
+sfxAudio.volume = 0.85;
+
+// Prologue playback controller
+const prologueCtrl = {
+  active: false,
+  paused: false,
+  mode: 'idle', // 'opening' | 'prologue'
+  openingTimer: null,
+  openingElapsed: 0,
+  openingTick: null,
+  segmentIndex: 0,
+  arkMusicStarted: false,
+};
+
+let countdownInterval = null;
+let lastPhaseKey = '';
+let lastCountdownActive = false;
+
+// DOM refs
+const modeBadgeText = document.getElementById('modeBadgeText');
+const playersBadge = document.getElementById('playersBadge');
+const scoreBadge = document.getElementById('scoreBadge');
+const phaseBadge = document.getElementById('phaseBadge');
+const voteProgressBadge = document.getElementById('voteProgressBadge');
+const countdownBanner = document.getElementById('countdownBanner');
+const countdownNum = document.getElementById('countdownNum');
+const stageBg = document.getElementById('stageBg');
+const stageCenter = document.getElementById('stageCenter');
+const stageBottom = document.getElementById('stageBottom');
+const dockPrimary = document.getElementById('dockPrimary');
+const dockSecondary = document.getElementById('dockSecondary');
+const playerListEl = document.getElementById('playerList');
+const sidebarPlayerCount = document.getElementById('sidebarPlayerCount');
+const hostWorkspace = document.getElementById('hostWorkspace');
+
+function setMute(muted) {
+  isMuted = muted;
+  musicAudio.muted = muted;
+  voiceAudio.muted = muted;
+  sfxAudio.muted = muted;
+  document.getElementById('muteBtn').textContent = muted ? '🔇 Звук: ВЫКЛ' : '🔊 Звук: ВКЛ';
+}
+
+function playMusic(src, volume = 0.28, loop = true) {
+  if (!src) return;
+  if (musicAudio.dataset.src === src && !musicAudio.paused) return;
+  musicAudio.dataset.src = src;
+  musicAudio.src = src;
+  musicAudio.loop = loop;
+  musicAudio.volume = volume;
+  musicAudio.muted = isMuted;
+  musicAudio.play().catch(() => {});
+}
+
+function stopMusic() {
+  musicAudio.pause();
+  musicAudio.currentTime = 0;
+  musicAudio.dataset.src = '';
+}
+
+function playSfx(src, volume = 0.85) {
+  if (!src) return;
+  sfxAudio.pause();
+  sfxAudio.currentTime = 0;
+  sfxAudio.src = src;
+  sfxAudio.volume = volume;
+  sfxAudio.muted = isMuted;
+  sfxAudio.play().catch(() => {});
+}
+
+function setStageImage(src) {
+  if (!src) {
+    stageBg.classList.remove('visible');
+    stageBg.removeAttribute('src');
+    return;
+  }
+  if (stageBg.getAttribute('src') !== src) {
+    stageBg.classList.remove('visible');
+    stageBg.src = src;
+    requestAnimationFrame(() => stageBg.classList.add('visible'));
+  } else {
+    stageBg.classList.add('visible');
+  }
+}
+
+function stopProloguePlayback() {
+  prologueCtrl.active = false;
+  prologueCtrl.paused = false;
+  prologueCtrl.mode = 'idle';
+  prologueCtrl.arkMusicStarted = false;
+  if (prologueCtrl.openingTick) {
+    clearInterval(prologueCtrl.openingTick);
+    prologueCtrl.openingTick = null;
+  }
+  voiceAudio.onended = null;
+  voiceAudio.pause();
+  voiceAudio.currentTime = 0;
+  stopMusic();
+}
+
+function startOpeningSequence() {
+  if (!manifest) return;
+  stopProloguePlayback();
+  prologueCtrl.active = true;
+  prologueCtrl.mode = 'opening';
+  prologueCtrl.openingElapsed = 0;
+
+  setStageImage(null);
+  playMusic(manifest.opening.music, 0.55, false);
+
+  const renderOpeningTick = () => {
+    if (!prologueCtrl.active || prologueCtrl.mode !== 'opening') return;
+    if (prologueCtrl.paused) return;
+    prologueCtrl.openingElapsed += 0.25;
+    const t = prologueCtrl.openingElapsed;
+    const timing = manifest.opening.timing || {};
+    const titleDrop = timing.titleDropTime || 24;
+    const cycleStart = timing.cycleStartTime || 35.5;
+    const introEnd = manifest.opening.duration || 45.5;
+
+    if (t < 7.5) {
+      stageCenter.innerHTML = `<div class="opening-disclaimer">${manifest.opening.disclaimer}</div>`;
+    } else if (t < titleDrop - 2) {
+      stageCenter.innerHTML = `
+        <img src="${manifest.opening.skullLogo}" alt="Playbox" class="opening-logo">
+        <div class="mono" style="color:var(--muted); letter-spacing:0.2em; font-size:14px;">OFFLINE PRODUCTION ARK // PLAYBOX</div>
+      `;
+    } else if (t < cycleStart) {
+      stageCenter.innerHTML = `
+        <img src="${manifest.opening.titleLogo}" alt="Сыгравший в ящик" class="opening-series-title">
+      `;
+    } else if (t < introEnd) {
+      stageCenter.innerHTML = `
+        <div class="opening-cycle">[ ИНТЕРАКТИВНЫЙ ЦИКЛ ]</div>
+        <div class="mono" style="color:var(--muted); font-size:15px;">ХРОНИКИ ПРОДАКШЕН-КОВЧЕГА «СЫГРАВШИЙ В ЯЩИК»</div>
+      `;
+    } else {
+      clearInterval(prologueCtrl.openingTick);
+      prologueCtrl.openingTick = null;
+      startPrologueNarration(0);
+      return;
+    }
+
+    stageBottom.innerHTML = `
+      <div class="subtitle-box" style="font-size:14px; color:var(--cyan);">
+        ЗАСТАВКА ВСЕЛЕННОЙ · ${Math.min(Math.floor(t), Math.floor(introEnd))} / ${Math.floor(introEnd)} СЕК
+      </div>
+    `;
+  };
+
+  renderOpeningTick();
+  prologueCtrl.openingTick = setInterval(renderOpeningTick, 250);
+}
+
+function startPrologueNarration(index = 0) {
+  if (!manifest) return;
+  if (prologueCtrl.openingTick) {
+    clearInterval(prologueCtrl.openingTick);
+    prologueCtrl.openingTick = null;
+  }
+  prologueCtrl.active = true;
+  prologueCtrl.paused = false;
+  prologueCtrl.mode = 'prologue';
+  prologueCtrl.segmentIndex = index;
+
+  const segments = manifest.prologue.segments;
+  if (index >= segments.length) {
+    stopProloguePlayback();
+    stageCenter.innerHTML = `
+      <div class="question-box" style="max-width:740px;">
+        ПРОЛОГ ЗАВЕРШЁН. ЭКИПАЖ ГОТОВ К ТРЁМ РУБРИКАМ ИИ-ЛОРДА.
+      </div>
+      <button class="btn btn-primary" id="autoStartR1Btn" type="button">▶ Запустить Рубрику I · Миллионер Ковчега</button>
+    `;
+    stageBottom.innerHTML = '';
+    document.getElementById('autoStartR1Btn')?.addEventListener('click', () => {
+      transport.hostAction('start_round', { roundIndex: 0 });
+    });
+    return;
+  }
+
+  const seg = segments[index];
+  setStageImage(seg.image);
+
+  if (seg.id === manifest.prologue.arkMusicStartSegment && !prologueCtrl.arkMusicStarted) {
+    prologueCtrl.arkMusicStarted = true;
+    playMusic(manifest.prologue.arkMusic, 0.24, true);
+  }
+  if (seg.sfx && seg.sfx.audio) {
+    playSfx(seg.sfx.audio, 0.72);
+  }
+
+  stageCenter.innerHTML = '';
+  stageBottom.innerHTML = `
+    <div class="subtitle-box">${escapeHtml(seg.text)}</div>
+    <div class="mono" style="text-align:center; font-size:12px; color:var(--muted);">
+      ПРОЛОГ · КАДР ${index + 1} / ${segments.length} ${seg.label ? '· ' + escapeHtml(seg.label) : ''}
+    </div>
+  `;
+
+  voiceAudio.pause();
+  voiceAudio.src = seg.audio;
+  voiceAudio.muted = isMuted;
+  voiceAudio.onended = () => {
+    if (prologueCtrl.active && prologueCtrl.mode === 'prologue') {
+      startPrologueNarration(index + 1);
+    }
+  };
+  voiceAudio.play().catch(() => {
+    // Autoplay blocked fallback: show play prompt button
+    stageCenter.innerHTML = `
+      <button class="btn btn-primary" id="resumeAudioBtn" type="button">🔊 Включить звук и продолжить пролог</button>
+    `;
+    document.getElementById('resumeAudioBtn')?.addEventListener('click', () => {
+      voiceAudio.play().catch(() => {});
+      musicAudio.play().catch(() => {});
+      stageCenter.innerHTML = '';
+    });
+  });
+}
+
+function toggleProloguePause() {
+  if (!prologueCtrl.active) return;
+  prologueCtrl.paused = !prologueCtrl.paused;
+  if (prologueCtrl.paused) {
+    voiceAudio.pause();
+    musicAudio.pause();
+  } else {
+    if (prologueCtrl.mode === 'prologue') voiceAudio.play().catch(() => {});
+    musicAudio.play().catch(() => {});
+  }
+  renderDock(currentSnapshot);
+}
+
+function updateCountdownUI(snap) {
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
+  if (!snap || !snap.countdown || !snap.countdown.active || !snap.countdown.endsAt) {
+    countdownBanner.classList.add('hidden');
+    if (lastCountdownActive) {
+      lastCountdownActive = false;
+    }
+    return;
+  }
+  if (!lastCountdownActive && manifest) {
+    lastCountdownActive = true;
+    playSfx(manifest.showAssets.countdown, 0.7);
+  }
+  countdownBanner.classList.remove('hidden');
+  const tick = () => {
+    const leftMs = snap.countdown.endsAt - Date.now();
+    const leftSec = Math.max(0, Math.ceil(leftMs / 1000));
+    countdownNum.textContent = String(leftSec);
+    if (leftSec <= 0 && countdownInterval) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+      if (manifest) playSfx(manifest.showAssets.timeUp, 0.8);
+    }
+  };
+  tick();
+  countdownInterval = setInterval(tick, 180);
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderSidebar(snap) {
+  const players = snap.players || [];
+  playersBadge.textContent = `Игроков: ${players.length}`;
+  sidebarPlayerCount.textContent = String(players.length);
+  scoreBadge.textContent = `Очки: ${snap.score} / ${snap.maxScore}`;
+
+  if (players.length === 0) {
+    playerListEl.innerHTML = `<div style="color:var(--dim); font-size:13px;">Пока никого нет. Отправьте ссылку участникам.</div>`;
+    return;
+  }
+  const votedSet = new Set(snap.votedPlayerIds || []);
+  const pickedId = snap.selectedPlayer ? snap.selectedPlayer.id : null;
+
+  playerListEl.innerHTML = players.map((p) => {
+    const isVoted = votedSet.has(p.id);
+    const isPicked = pickedId === p.id;
+    return `
+      <div class="player-row ${isVoted ? 'voted' : ''} ${isPicked ? 'picked' : ''}">
+        <div>
+          <span class="mono" style="color:var(--cyan);">#${String(p.number).padStart(2, '0')}</span>
+          <strong>${escapeHtml(p.name)}</strong>
+          ${isPicked ? '<span class="mono" style="color:var(--amber); margin-left:6px;">★ ВЫБРАН</span>' : ''}
+          ${isVoted ? '<span class="mono" style="color:var(--green); margin-left:6px;">✓</span>' : ''}
+        </div>
+        <button class="kick-btn" data-kick="${p.id}" title="Удалить игрока">✕</button>
+      </div>
+    `;
+  }).join('');
+
+  playerListEl.querySelectorAll('[data-kick]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      transport.hostAction('kick_player', { playerId: btn.dataset.kick });
+    });
+  });
+}
+
+function renderStage(snap) {
+  const phaseKey = `${snap.phase}:${snap.prologueStage}:${snap.roundIndex}:${snap.endingId || ''}`;
+  const phaseChanged = phaseKey !== lastPhaseKey;
+  lastPhaseKey = phaseKey;
+
+  if (snap.phase !== 'prologue' && prologueCtrl.active) {
+    stopProloguePlayback();
+  }
+
+  updateCountdownUI(snap);
+
+  if (snap.phase === 'lobby') {
+    phaseBadge.textContent = 'ЛОББИ · СБОР ЭКИПАЖА';
+    voteProgressBadge.style.display = 'none';
+    setStageImage('../web_assets/images/ship_cistam.png');
+    stageCenter.innerHTML = `
+      <img src="../web_assets/images/gui/series_title_logo.png" alt="Сыгравший в ящик" style="max-width:440px; width:70%; filter:drop-shadow(0 0 24px rgba(0,245,212,0.4));">
+      <div class="question-box" style="max-width:740px;">
+        ИНТЕРАКТИВНОЕ ЛАЙВ-ШОУ ИИ-ЛОРДА
+        <div class="mono" style="font-size:14px; color:var(--cyan); margin-top:8px;">
+          ПОДКЛЮЧЕНО УЧАСТНИКОВ: ${snap.players.length}
+        </div>
+      </div>
+      <div class="mono" style="font-size:13px; color:var(--muted); max-width:680px;">
+        Отправьте участникам ссылку в общий чат. Каждый вводит имя 1-в-1 из Slack и жмёт «Начать игру».
+      </div>
+    `;
+    stageBottom.innerHTML = `
+      <div class="lord-banner"><strong>ИИ-ЛОРД:</strong> ${escapeHtml(snap.lordSpeech)}</div>
+    `;
+    if (phaseChanged) stopMusic();
+    return;
+  }
+
+  if (snap.phase === 'prologue') {
+    phaseBadge.textContent = 'ПРОЛОГ ВСЕЛЕННОЙ';
+    voteProgressBadge.style.display = 'none';
+    if (phaseChanged) {
+      if (snap.prologueStage === 'prologue') {
+        startPrologueNarration(0);
+      } else {
+        startOpeningSequence();
+      }
+    }
+    return;
+  }
+
+  if (snap.phase === 'round_active' || snap.phase === 'round_tiebreak' || snap.phase === 'round_result') {
+    const round = snap.currentRound;
+    if (!round) return;
+
+    phaseBadge.textContent = round.rubricTitle.toUpperCase();
+    setStageImage(round.image);
+
+    if (phaseChanged && manifest) {
+      if (snap.phase === 'round_active') {
+        const bed = manifest.showAssets[round.bedAudioKey];
+        if (round.format === 'chgk') {
+          stopMusic();
+          playSfx(bed, 0.85);
+        } else {
+          playMusic(bed, 0.28, true);
+        }
+      } else if (snap.phase === 'round_tiebreak') {
+        playSfx(manifest.showAssets.lockAnswer, 0.85);
+      } else if (snap.phase === 'round_result' && snap.roundResult) {
+        stopMusic();
+        const key = snap.roundResult.isCorrect ? round.correctAudioKey : round.wrongAudioKey;
+        playSfx(manifest.showAssets[key], 0.85);
+      }
+    }
+
+    // Center block: selected player + question + Pole Chudes board if applicable
+    const spotlightHtml = snap.selectedPlayer ? `
+      <div class="spotlight-pill">
+        🎲 ИИ-ЛОРД ВЫБРАЛ: <strong>#${String(snap.selectedPlayer.number).padStart(2, '0')} ${escapeHtml(snap.selectedPlayer.name)}</strong>
+        <span style="color:var(--cyan);">(${escapeHtml(snap.selectedPlayer.roleLabel)})</span>
+      </div>
+    ` : '';
+
+    if (round.type === 'pole_chudes') {
+      voteProgressBadge.style.display = 'none';
+      const ps = snap.poleState;
+      const cellsHtml = [...ps.word].map((ch) => {
+        const open = ps.revealedLetters.includes(ch) || snap.phase === 'round_result';
+        return `<div class="pole-cell ${open ? 'revealed' : ''}">${open ? ch : ''}</div>`;
+      }).join('');
+
+      stageCenter.innerHTML = `
+        ${spotlightHtml}
+        <div class="question-box" style="max-width:860px;">${escapeHtml(round.question)}</div>
+        <div class="pole-board">${cellsHtml}</div>
+        <div class="mono" style="font-size:13px; color:var(--amber);">
+          Ошибок: ${ps.wrongLetters.length} / ${ps.maxMistakes}
+          ${ps.wrongLetters.length ? ' · Промахи: ' + escapeHtml(ps.wrongLetters.join(', ')) : ''}
+        </div>
+      `;
+
+      if (snap.phase === 'round_active') {
+        const keysHtml = round.alphabet.map((letter) => {
+          const isHit = ps.revealedLetters.includes(letter);
+          const isMiss = ps.wrongLetters.includes(letter);
+          const cls = isHit ? 'hit' : (isMiss ? 'miss' : '');
+          return `<button class="pole-key ${cls}" data-letter="${letter}" ${isHit || isMiss ? 'disabled' : ''}>${letter}</button>`;
+        }).join('');
+        stageBottom.innerHTML = `
+          <div class="lord-banner"><strong>ИИ-ЛОРД:</strong> ${escapeHtml(snap.lordSpeech)}</div>
+          <div class="pole-keyboard">${keysHtml}</div>
+        `;
+        stageBottom.querySelectorAll('[data-letter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            transport.hostAction('pole_letter', { letter: btn.dataset.letter });
+          });
+        });
+      } else {
+        const res = snap.roundResult;
+        stageBottom.innerHTML = `
+          <div class="lord-banner" style="border-color:${res?.isCorrect ? 'var(--green)' : 'var(--red)'};">
+            <strong>${res?.isCorrect ? '✅ ВЕРНО:' : '❌ ПРОМАХ:'}</strong> ${escapeHtml(snap.lordSpeech)}
+          </div>
+        `;
+      }
+      return;
+    }
+
+    // Vote rounds (Millionaire / CHGK)
+    const vs = snap.voteSummary;
+    const totalEligible = snap.players.length + 1; // players + host (1 vote)
+    voteProgressBadge.style.display = 'inline-flex';
+    voteProgressBadge.textContent = `Голосов: ${vs.totalVotes} / ${totalEligible} (Ведущий = 1)`;
+
+    stageCenter.innerHTML = `
+      ${spotlightHtml}
+      <div class="question-box" style="max-width:880px;">${escapeHtml(round.question)}</div>
+    `;
+
+    const isTie = snap.phase === 'round_tiebreak';
+    const isResult = snap.phase === 'round_result';
+    const leaderIds = new Set((snap.tieBreak?.leaders || []).map((l) => l.id));
+
+    const optionsHtml = round.options.map((opt) => {
+      const count = vs.counts[opt.id] || 0;
+      const pct = vs.totalVotes > 0 ? Math.round((count / vs.totalVotes) * 100) : 0;
+      const isHostPicked = vs.hostVote === opt.id;
+      let extraClass = '';
+      if (isResult && snap.roundResult) {
+        if (opt.id === snap.roundResult.correctOptionId) extraClass = 'result-correct';
+        else if (opt.id === snap.roundResult.chosenOptionId) extraClass = 'result-wrong';
+      } else if (isTie && leaderIds.has(opt.id)) {
+        extraClass = 'tie-candidate';
+      } else if (isHostPicked) {
+        extraClass = 'host-picked';
+      }
+
+      const clickLabel = isTie ? '⚖️ РЕШИТЬ' : (isHostPicked ? '★ ВАШ ГОЛОС' : '');
+      return `
+        <button class="option-btn ${extraClass}" data-opt="${opt.id}" ${isResult ? 'disabled' : ''}>
+          <div class="option-fill" style="width:${pct}%"></div>
+          <div class="option-left">
+            <span class="option-key">${opt.id}</span>
+            <span>${escapeHtml(opt.label)}</span>
+          </div>
+          <div class="option-count">
+            ${clickLabel ? `<span style="font-size:11px; color:var(--amber);">${clickLabel}</span>` : ''}
+            <span>${count}</span>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    stageBottom.innerHTML = `
+      <div class="lord-banner ${isTie ? 'tie-alert' : ''}">
+        <strong>${isTie ? '⚖️ РЕШАЮЩЕЕ СЛОВО ВЕДУЩЕГО:' : 'ИИ-ЛОРД:'}</strong> ${escapeHtml(snap.lordSpeech)}
+      </div>
+      <div class="options-grid">${optionsHtml}</div>
+    `;
+
+    stageBottom.querySelectorAll('[data-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const optionId = btn.dataset.opt;
+        if (snap.phase === 'round_tiebreak') {
+          transport.hostAction('host_decide', { optionId });
+        } else if (snap.phase === 'round_active') {
+          transport.vote({ role: 'host', optionId });
+        }
+      });
+    });
+    return;
+  }
+
+  if (snap.phase === 'ending') {
+    const ending = ENDINGS[snap.endingId] || ENDINGS.ending_2;
+    phaseBadge.textContent = `ФИНАЛ · ${ending.code}`;
+    voteProgressBadge.style.display = 'none';
+    setStageImage(ending.image);
+    if (phaseChanged && manifest) {
+      stopMusic();
+      playSfx(manifest.showAssets.victory, 0.75);
+    }
+
+    const topPlayers = [...(snap.players || [])]
+      .sort((a, b) => b.correctVotes - a.correctVotes)
+      .slice(0, 5);
+
+    stageCenter.innerHTML = `
+      <div class="ending-card" style="border-color:${ending.badgeColor};">
+        <div class="mono" style="font-size:14px; color:${ending.badgeColor}; letter-spacing:0.15em;">
+          ИТОГОВЫЙ СЧЁТ ЭКИПАЖА: ${snap.score} / ${snap.maxScore}
+        </div>
+        <h1 class="mono" style="font-size:clamp(26px,3.2vw,42px); color:#fff;">${ending.code}</h1>
+        <div style="font-size:16px; color:${ending.badgeColor}; font-weight:700;">${ending.tier}</div>
+        <div class="ending-video-slot">
+          🎬 [СЛОТ ПОД СГЕНЕРИРОВАННОЕ ФИНАЛЬНОЕ ВИДЕО]<br>
+          ${escapeHtml(ending.videoPlaceholder)}
+        </div>
+        <div style="font-size:16px; color:#e2e8f0; line-height:1.45;">
+          «${escapeHtml(ending.lordComment)}»
+        </div>
+        ${topPlayers.length ? `
+          <div class="mono" style="font-size:12px; color:var(--muted); margin-top:6px;">
+            ТОП ЭКИПАЖА: ${topPlayers.map((p) => `#${String(p.number).padStart(2, '0')} ${escapeHtml(p.name)} (${p.correctVotes}✓)`).join(' · ')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+    stageBottom.innerHTML = '';
+  }
+}
+
+function renderDock(snap) {
+  if (!snap) return;
+  dockPrimary.innerHTML = '';
+  dockSecondary.innerHTML = '';
+
+  const addBtn = (container, label, cls, onClick) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `btn ${cls}`;
+    b.textContent = label;
+    b.addEventListener('click', onClick);
+    container.appendChild(b);
+  };
+
+  if (snap.phase === 'lobby') {
+    addBtn(dockPrimary, '▶ Начать шоу (Заставка + Пролог)', 'btn-primary', () => {
+      transport.hostAction('start_prologue', { stage: 'opening' });
+    });
+    addBtn(dockPrimary, '🎙️ Сразу к Прологу', '', () => {
+      transport.hostAction('start_prologue', { stage: 'prologue' });
+    });
+    addBtn(dockSecondary, '⏭ Пропустить пролог → Рубрика I', '', () => {
+      transport.hostAction('start_round', { roundIndex: 0 });
+    });
+    return;
+  }
+
+  if (snap.phase === 'prologue') {
+    addBtn(dockPrimary, prologueCtrl.paused ? '▶ Продолжить пролог' : '⏸ Пауза', '', toggleProloguePause);
+    if (prologueCtrl.mode === 'opening') {
+      addBtn(dockPrimary, '⏭ Пропустить заставку → к речи Пролога', 'btn-amber', () => {
+        startPrologueNarration(0);
+      });
+    }
+    addBtn(dockSecondary, '▶ Перейти к Рубрике I (Миллионер)', 'btn-primary', () => {
+      stopProloguePlayback();
+      transport.hostAction('start_round', { roundIndex: 0 });
+    });
+    return;
+  }
+
+  if (snap.phase === 'round_active') {
+    const round = snap.currentRound;
+    if (round.type === 'pole_chudes') {
+      addBtn(dockPrimary, '🎲 ИИ-Лорд выбирает участника', 'btn-primary', () => {
+        transport.hostAction('pick_fair_player');
+      });
+      addBtn(dockPrimary, '✅ Засчитать слово целиком', '', () => {
+        transport.hostAction('pole_word', { forceResult: 'win' });
+      });
+      addBtn(dockSecondary, '❌ Неверное слово (проигрыш)', 'btn-danger', () => {
+        transport.hostAction('pole_word', { forceResult: 'lose' });
+      });
+    } else {
+      addBtn(dockPrimary, '⏱️ Отсчёт ИИ-Лорда (10 сек)', 'btn-amber', () => {
+        transport.hostAction('start_countdown', { seconds: 10 });
+      });
+      addBtn(dockPrimary, '📊 Подсчитать голоса сейчас', 'btn-primary', () => {
+        transport.hostAction('evaluate_round');
+      });
+      if (round.type === 'chgk') {
+        addBtn(dockSecondary, '🎲 ИИ-Лорд выбирает знатока', '', () => {
+          transport.hostAction('pick_fair_player');
+        });
+      }
+    }
+    return;
+  }
+
+  if (snap.phase === 'round_tiebreak') {
+    const note = document.createElement('span');
+    note.className = 'mono';
+    note.style.color = 'var(--amber)';
+    note.textContent = '⚖️ Голоса почти поровну — кликните по выбранной кнопке ответа прямо на экране!';
+    dockPrimary.appendChild(note);
+    return;
+  }
+
+  if (snap.phase === 'round_result') {
+    const nextLabel = snap.roundIndex + 1 < snap.totalRounds
+      ? `▶ Следующая рубрика (${snap.roundIndex + 2} / ${snap.totalRounds})`
+      : '🏁 Показать итоговую концовку';
+    addBtn(dockPrimary, nextLabel, 'btn-primary', () => {
+      transport.hostAction('next_step');
+    });
+    return;
+  }
+
+  if (snap.phase === 'ending') {
+    addBtn(dockPrimary, 'Концовка 1', snap.endingId === 'ending_1' ? 'btn-primary' : '', () => {
+      transport.hostAction('preview_ending', { endingId: 'ending_1' });
+    });
+    addBtn(dockPrimary, 'Концовка 2', snap.endingId === 'ending_2' ? 'btn-primary' : '', () => {
+      transport.hostAction('preview_ending', { endingId: 'ending_2' });
+    });
+    addBtn(dockPrimary, 'Концовка 3', snap.endingId === 'ending_3' ? 'btn-primary' : '', () => {
+      transport.hostAction('preview_ending', { endingId: 'ending_3' });
+    });
+    addBtn(dockSecondary, '↺ Новая игра (игроки остаются)', '', () => {
+      transport.hostAction('reset_session', { keepPlayers: true });
+    });
+  }
+}
+
+async function boot() {
+  try {
+    const resp = await fetch('data/prologue_manifest.json');
+    manifest = await resp.json();
+  } catch (err) {
+    console.error('Failed to load prologue_manifest.json', err);
+  }
+
+  const mode = await transport.init();
+  modeBadgeText.textContent = mode === 'live'
+    ? 'LIVE-СЕРВЕР АКТИВЕН (30–50+ игроков в реальном времени)'
+    : 'ЛОКАЛЬНЫЙ ДЕМО-РЕЖИМ (синхронизация между вкладками браузера)';
+
+  transport.subscribe((snap) => {
+    currentSnapshot = snap;
+    renderSidebar(snap);
+    renderStage(snap);
+    renderDock(snap);
+  });
+
+  // Topbar & sidebar actions
+  document.getElementById('muteBtn').addEventListener('click', () => setMute(!isMuted));
+  document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
+    hostWorkspace.classList.toggle('sidebar-hidden');
+  });
+
+  document.getElementById('copyPlayLinkBtn').addEventListener('click', async () => {
+    const playUrl = new URL('play.html', window.location.href);
+    if (transport.apiBase) playUrl.searchParams.set('api', transport.apiBase);
+    try {
+      await navigator.clipboard.writeText(playUrl.href);
+      const btn = document.getElementById('copyPlayLinkBtn');
+      const prev = btn.textContent;
+      btn.textContent = '✅ Ссылка скопирована!';
+      setTimeout(() => { btn.textContent = prev; }, 1800);
+    } catch {
+      window.prompt('Скопируйте ссылку для участников:', playUrl.href);
+    }
+  });
+
+  const openPlayLink = document.getElementById('openPlayerTabLink');
+  if (transport.apiBase) {
+    openPlayLink.href = `play.html?api=${encodeURIComponent(transport.apiBase)}`;
+  }
+
+  document.getElementById('jumpOpeningBtn').addEventListener('click', () => {
+    transport.hostAction('start_prologue', { stage: 'opening' });
+  });
+  document.getElementById('jumpPrologueBtn').addEventListener('click', () => {
+    transport.hostAction('start_prologue', { stage: 'prologue' });
+  });
+  document.getElementById('jumpR1Btn').addEventListener('click', () => {
+    transport.hostAction('start_round', { roundIndex: 0 });
+  });
+  document.getElementById('jumpR2Btn').addEventListener('click', () => {
+    transport.hostAction('start_round', { roundIndex: 1 });
+  });
+  document.getElementById('jumpR3Btn').addEventListener('click', () => {
+    transport.hostAction('start_round', { roundIndex: 2 });
+  });
+  document.querySelectorAll('[data-ending]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      transport.hostAction('preview_ending', { endingId: btn.dataset.ending });
+    });
+  });
+  document.getElementById('resetKeepBtn').addEventListener('click', () => {
+    transport.hostAction('reset_session', { keepPlayers: true });
+  });
+  document.getElementById('resetAllBtn').addEventListener('click', () => {
+    transport.hostAction('reset_session', { keepPlayers: false });
+  });
+}
+
+boot();

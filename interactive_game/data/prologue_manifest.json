@@ -1,0 +1,284 @@
+{
+  "opening": {
+    "duration": 45.5,
+    "music": "../assets/titan_forge-CDpZiIjv.mp3",
+    "disclaimer": "ВСЕ ПЕРСОНАЖИ ВЫМЫШЛЕНЫ. ЛЮБЫЕ СОВПАДЕНИЯ С РЕАЛЬНЫМИ ДЕДЛАЙНАМИ СЛУЧАЙНЫ.",
+    "skullLogo": "../web_assets/images/gui/playbox_skull_sketch_color.webp",
+    "titleLogo": "../web_assets/images/gui/series_title_logo.png",
+    "timing": {
+      "trackKey": "titan_forge",
+      "logoDisperseTime": 18,
+      "logoFadeOutTime": 21,
+      "titleDropTime": 24,
+      "titleFadeOutTime": 33.5,
+      "cycleStartTime": 35.5,
+      "cycleFadeOutTime": 40.5,
+      "introEndTime": 45.5,
+      "disclaimerStart": 0.4,
+      "disclaimerTypeEnd": 5.4,
+      "disclaimerHoldEnd": 6.8,
+      "disclaimerFadeEnd": 7.8,
+      "disclaimerText": "Настоящий материал создан с применением генеративного ИИ и не отражает точку зрения компании либо её представителей. Содержание основано на анализе реальных рабочих данных.",
+      "skullLogoKey": "playbox_skull_logo",
+      "studioLogoKey": "playbox_real_logo",
+      "seriesLogoKey": "series_title_logo",
+      "studiosText": "STUDIOS",
+      "presentsText": "PRESENTS",
+      "seriesSubtitle": "[ ХРОНИКИ ПРОДАКШН-КОВЧЕГА ]",
+      "cycleText": "[ ЧЕТЫРНАДЦАТЫЙ ЦИКЛ ]"
+    }
+  },
+  "prologue": {
+    "arkMusic": "../assets/dread_05_rust_and_bone_maximum_grimdark_25s-7QUeZasb.mp3",
+    "arkMusicStartSegment": "PROLOGUE.P002",
+    "segments": [
+      {
+        "id": "PROLOGUE.P001",
+        "start": 0.0,
+        "duration": 4.783,
+        "audio": "../assets/28b9949f2ca2ddfdf64ca658-WFVXdlgm.mp3",
+        "image": null,
+        "label": "Чистый чёрный кадр",
+        "text": "Хроники Офлайн Продакшен-Ковчега «Плей-Бокс». Четырнадцатый Цикл.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P002",
+        "start": 4.783,
+        "duration": 33.948,
+        "audio": "../assets/35b3dc350d7a724e6cb78024-BnIYcrZ5.mp3",
+        "image": "../assets/ship_cistam-Bsj4f8lF.png",
+        "label": "Ковчег «Цитадель» в глубоком космосе — Офлайн Продакшен-Ковчег",
+        "text": "В ледяной пустоте глубокого космоса, где умерло само понятие земного времени и нет смены дня и ночи, сквозь радиоактивный пепел и гравитационные штормы вечно несётся исполинский ковчег-цитадель — Офлайн Продакшен-Ковчег «Сыгравший в Ящик» (известный как «Плейбокс» для сокращения). Это циклопический бронированный космический крейсер, на титановый киль которого намертво впаяна исполинская серая коробка многоэтажного офисного бизнес-центра.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P003",
+        "start": 38.731,
+        "duration": 11.285,
+        "audio": "../assets/08af6c5a0b3a215471fb252f-DkVfMKSP.mp3",
+        "image": "../assets/ship_cistam-Bsj4f8lF.png",
+        "label": "",
+        "text": "Это мануфактура обречённых. За бортом горят мёртвые звёзды, но внутри циклопического крейсера пейзаж куда безнадёжнее: бесконечные серые этажи.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P004",
+        "start": 50.016,
+        "duration": 20.526,
+        "audio": "../assets/ffae90b830bb3eea6dbd67c4-Cirf03jN.mp3",
+        "image": "../assets/retro_film_openspace_ventilation_gemini_v1-nhARXpzT.png",
+        "label": "Прокуренный опенспейс и треск ламп дневного света",
+        "text": "Пыльные тонированные окна нависают над зияющей бездной — стекло закрыто жалюзи, чтобы ледяной вакуум не казался экипажу привлекательнее отсека. В прокуренных опенспейсах трещат лампы так называемого «дневного света», которого в этой части галактики никто никогда не видел.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P005",
+        "start": 70.542,
+        "duration": 22.152,
+        "audio": "../assets/1ea396816bb1a41cb32454b6-7ATlm5rc.mp3",
+        "image": "../assets/retro_film_openspace_smoking_room_large_window_mold_gemini_v2-5YOkBkc1.png",
+        "label": "Курилка с панорамным стеклом, плесенью и бездной",
+        "text": "Под этот треск обречённый экипаж методично отбивает стук клавиш, изредка сбиваясь на азбуку Морзе со словом «помогите». В переговорках-карцерах не утихает гул уставших кулеров. И лишь иногда офисная бутыль издаёт сиплый бульк — самый содержательный комментарий ко всему происходящему.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P006",
+        "start": 92.694,
+        "duration": 10.263,
+        "audio": "../assets/4ee700d94ca89330c464034a-Bxs3JMSL.mp3",
+        "image": "../assets/retro_film_drezina_hold_gemini_v1-XG1NJUC2.png",
+        "label": "Трюмные дрезины сквозь недра Ковчега",
+        "text": "Каждое утро, чтобы успеть на дейли к одиннадцати ноль-ноль, кодер встаёт за четыре часа: впереди три пересадки на грузовых дрезинах сквозь трюмы,",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P007",
+        "start": 102.957,
+        "duration": 4.087,
+        "audio": "../assets/c0ecf621837c234a246d7263-21fxSEWb.mp3",
+        "image": "../assets/retro_film_grav_lift_shaft_gemini_v1-B41K--eH.png",
+        "label": "40-тысячепалубный гравилифт",
+        "text": "сорокатысячепалубный грави-лифт и магнитный турникет.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P008",
+        "start": 107.044,
+        "duration": 8.498,
+        "audio": "../assets/4eb2662556214a20ea6fd4b0-DcIY59Ex.mp3",
+        "image": "../assets/retro_film_airlock_gatekeeper_gemini_v1-BSBUEW5f.png",
+        "label": "Шлюзы, гермостворки и вахтёр",
+        "text": "Забыл пластиковый бейдж на тумбочке в каюте — вахтёр захлопывает створку, и ты идёшь четыре часа обратно пешком через шлюзы.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P009",
+        "start": 115.542,
+        "duration": 8.545,
+        "audio": "../assets/eb4193d20b82ad863493c437-CX7jxFGH.mp3",
+        "image": "../assets/retro_film_openspace_microwave_fish_smell_gpt_v1-geS4NyVw.png",
+        "label": "Камбузный сектор: микроволновая установка",
+        "text": "В замкнутой вентиляции опенспейса четвёртый месяц циркулирует смрад рыбы с чесноком из единственной микроволновки на сектор.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P010",
+        "start": 124.087,
+        "duration": 12.817,
+        "audio": "../assets/70bcd700c9ec811f954c2d2f-CHIBK04d.mp3",
+        "image": "../assets/retro_film_openspace_ventilation_gemini_v1-nhARXpzT.png",
+        "label": "Дует из дюз, духота и чахоточный кашель экипажа",
+        "text": "Половине зала вечно дует из дюз, второй половине душно, а на больничный уйти нельзя, поэтому двадцать тысяч созданий чахоточно кашляют друг на друга ради живого присутствия.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P011",
+        "start": 136.905,
+        "duration": 8.731,
+        "audio": "../assets/85f43e4bb824ff7e2cf62ada-BAF_0ALn.mp3",
+        "image": "../assets/ship_cistam-Bsj4f8lF.png",
+        "label": "Ковчег в космосе — Запрет работы из личных кают",
+        "text": "В личных каютах у каждого стоят квантовые станции на 128 ядер с кастомной водянкой. Но работать из кают запрещено:",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P012",
+        "start": 145.635,
+        "duration": 18.251,
+        "audio": "../assets/f0d36f086fa9889807052dfa-BZc4RqAX.mp3",
+        "image": "../assets/retro_film_feed_tubes_coders_v7-DWIipIzz.png",
+        "label": "Казённые моноблоки Celeron и прикованный экипаж в опенспейсе",
+        "text": "в опенспейсе экипаж прикован к одинаковым казённым моноблокам на процессорах Celeron. Они намертво зависают на третьей вкладке Notion, а запуск тестового билда выбивает пробки на трёх палубах, пока техподдержка в тикетах монотонно просит очистить кэш.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P013",
+        "start": 163.886,
+        "duration": 15.975,
+        "audio": "../assets/f5567f3fc2dc3c82c34fc91d-LPZW7s65.mp3",
+        "image": "../assets/retro_film_feed_tubes_coders_v7-DWIipIzz.png",
+        "label": "Ковчег в мёртвой бездне — Тьма великого конвейера",
+        "text": "Забудьте о покое. Забудьте о мягком свете далёких миров и надежде на выходной. В безнадёжной тьме Великого Конвейера нет места сантиментам — есть только дедлайны, треск ломающихся костей под прессом правок",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P014",
+        "start": 179.862,
+        "duration": 6.78,
+        "audio": "../assets/9b2f174181cdb9ad0f3acaf7-DPK2kbuh.mp3",
+        "image": "../assets/retro_film_warp_daemon_polishing_spirit_v4-Tu6RrVcm.png",
+        "label": "Ледяной шёпот Духа Полишинга из глубин кэша",
+        "text": "и ледяной шёпот Духа Полишинга, пробивающийся сквозь металл из глубин Подпространственного Кэша.",
+        "sfx": {
+          "id": "legacyMusic.cue_prologue_warp_daemon_screamer",
+          "label": "Скример: Ледяной шепот духа полишинга",
+          "audio": "../assets/trailer_dissonant_warp_stinger-CxLA3uxM.mp3"
+        }
+      },
+      {
+        "id": "PROLOGUE.P015",
+        "start": 186.642,
+        "duration": 12.585,
+        "audio": "../assets/c9a31b9d93d4f1f4e599f4a4-1HHvj0W-.mp3",
+        "image": "../assets/retro_film_ai_lord_throne_room_grand_eyes_v6-2Sh5BX_M.webp",
+        "label": "Тронный зал на мостике: ИИ-Лорд на троне из видеокарт",
+        "text": "А высоко над бездной грохочущих палуб, на вершине надзирательской башни, на троне из сотен тысяч сгоревших видеокарт восседает центральный машинный разум Ковчега — ИИ-Лорд.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P016",
+        "start": 199.227,
+        "duration": 2.972,
+        "audio": "../assets/6a497aa228044d8242516ace-UF50G9LY.mp3",
+        "image": "../assets/ai_lord_face_closeup_canonical_1080p-Cwp_2Fsa.png",
+        "label": "CU: Каноническое лицо — Он не моргает",
+        "text": "Он не моргает. Он не знает жалости.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P017",
+        "start": 202.199,
+        "duration": 11.006,
+        "audio": "../assets/3a124e69d3b59c7082f80dd5-BH-Dmqco.mp3",
+        "image": "../assets/ai_lord_face_eyes_macro_gemini_1080p-Co5kOo-B.png",
+        "label": "ECU: Макро горящих сенсоров — Фиксация пульса",
+        "text": "Он фиксирует каждое колебание пульса и каждую секунду без движения мыши. Если кодер замер, чтобы подумать, в отчёте появляется пометка: «Бездельничал».",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P018",
+        "start": 213.206,
+        "duration": 2.86,
+        "audio": "../assets/bbf3e7e7db1c857ace786ded-clean-BdhBUQHJ.mp3",
+        "image": "../assets/ai_lord_throne_book_reading_narrator-BayNhaMA.webp",
+        "label": "MCU: Трон с железной Книгой Учёта",
+        "text": "А когда завершается недельный круг страданий —",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P019",
+        "start": 216.065,
+        "duration": 2.322,
+        "audio": "../assets/e047ed0a7d923de9e1c5f0c6-D6_rILOL.mp3",
+        "image": "../assets/ark_outro_cooling_shutters_v1-9dsrXMch.png",
+        "label": "Бронированные жалюзи башни опускаются",
+        "text": "он опускает бронированные жалюзи,",
+        "sfx": {
+          "id": "legacyMusic.cue_prologue_shutters_slam_screamer",
+          "label": "Скример: Бронированные жалюзи башни",
+          "audio": "../assets/trailer_pneumatic_gate_crush-5lzTfk3j.mp3"
+        }
+      },
+      {
+        "id": "PROLOGUE.P020",
+        "start": 218.387,
+        "duration": 2.647,
+        "audio": "../assets/06f66a7978c1661a2496307c-wbAvVzd9.mp3",
+        "image": "../assets/ai_lord_throne_book_reading_narrator-BayNhaMA.webp",
+        "label": "MCU: Вскрытие железной книги учёта",
+        "text": "вскрывает железную Книгу Учёта",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P021",
+        "start": 221.035,
+        "duration": 2.043,
+        "audio": "../assets/5dc24feebcac683816b1608e-Cg0CYBeC.mp3",
+        "image": "../assets/ai_lord_face_extreme_closeup_canonical_1080p-BImcYWrj.png",
+        "label": "ECU: Приговор 14-го Цикла",
+        "text": "и зачитывает свой приговор.",
+        "sfx": null
+      },
+      {
+        "id": "PROLOGUE.P022",
+        "start": 223.078,
+        "duration": 2.601,
+        "audio": "../assets/e37d70982b664a50344dac97-CgBlKe4-.mp3",
+        "image": "../assets/ai_lord_face_extreme_closeup_canonical_1080p-BImcYWrj.png",
+        "label": "",
+        "text": "Это хроники Четырнадцатого Цикла.",
+        "sfx": null
+      }
+    ]
+  },
+  "showAssets": {
+    "lordThrone": "../assets/ai_lord_throne_book_reading_narrator-BayNhaMA.webp",
+    "lordCloseup": "../assets/ai_lord_face_closeup_canonical_1080p-DWSKe_Q8.webp",
+    "lordEyes": "../assets/ai_lord_face_eyes_macro_gemini_1080p-D73kT8dB.webp",
+    "shipArk": "../web_assets/images/ship_cistam.png",
+    "millionaireBed": "../assets/03_question_bed_q1-5-bed-2008-Jl9kAbjf.mp3",
+    "millionaireCorrect": "../assets/15_correct_easy_khsm_q1-5-correct-o-xZkcV4R3.mp3",
+    "millionaireWrong": "../assets/16_wrong_easy_khsm_q1-5-wrong-oXhjPiOT.mp3",
+    "poleBed": "../assets/02_think_60s_pole_cudes-60-seconds-5CZ5EjZt.mp3",
+    "poleCorrect": "../assets/32_word_correct_pole_word_1996-CLfk-PO_.mp3",
+    "poleWrong": "../assets/22_word_wrong_nevernoe-slovo-Cy8jxD3G.mp3",
+    "chgkGong": "../assets/21_gong_chgk2_gong-kPtW_8Pk.mp3",
+    "chgkCorrect": "../assets/38_correct_1_chgk2_yes1-N3YDO54k.mp3",
+    "chgkWrong": "../assets/24_wrong_1_chgk2_no1-DrQHfs_z.mp3",
+    "countdown": "../assets/34_phone_countdown_khsm_phone_countdown-n0Pkcc7X.mp3",
+    "timeUp": "../assets/36_time_up_74-clock-time-out-DQv3DDL4.mp3",
+    "lockAnswer": "../assets/32_lock_answer_20-q1-14-clock-stop-button-D7wZ2NuW.mp3",
+    "victory": "../assets/11_victory_pobediteli-Mgbb93Sf.mp3"
+  }
+}

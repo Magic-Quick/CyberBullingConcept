@@ -11,13 +11,27 @@ from pathlib import Path
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
-ENTRIES = ('index.html', 'game.html', 'game-previous.html', 'teaser.html')
+ENTRIES = (
+    'index.html',
+    'game.html',
+    'game-previous.html',
+    'teaser.html',
+    'interactive_game/host.html',
+    'interactive_game/play.html',
+)
+LIVE_GAME_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json'}
+LIVE_GAME_EXCLUDED = {'server.mjs', 'session_db.json'}
 
 def build_package(output: Path) -> dict:
     output = output.resolve()
     if output != ROOT / '_site':
         raise ValueError('The release output must be the project-local _site directory')
     candidates = [path for directory in ('assets', 'web_assets') for path in (ROOT / directory).rglob('*') if path.is_file()]
+    live_game_dir = ROOT / 'interactive_game'
+    if live_game_dir.is_dir():
+        for path in live_game_dir.rglob('*'):
+            if path.is_file() and path.suffix.lower() in LIVE_GAME_PUBLIC_EXTS and path.name not in LIVE_GAME_EXCLUDED:
+                candidates.append(path)
     for path in candidates:
         if not path.resolve().is_relative_to(ROOT):
             raise ValueError('Asset resolves outside the project')
@@ -34,10 +48,13 @@ def build_package(output: Path) -> dict:
         for candidate in candidates:
             relative = candidate.relative_to(ROOT).as_posix()
             # Vite sometimes emits new URL('hashed-name', document.baseURI).
-            referenced = relative in text or candidate.parent == ROOT / 'assets' and candidate.name in text
+            referenced = relative in text or (candidate.parent == ROOT / 'assets' and candidate.name in text)
+            if not referenced and candidate.is_relative_to(live_game_dir):
+                rel_live = candidate.relative_to(live_game_dir).as_posix()
+                referenced = rel_live in text or candidate.name in text
             if referenced and candidate not in selected:
                 selected.add(candidate)
-                if candidate.suffix.lower() in ('.css', '.js', '.html', '.svg'):
+                if candidate.suffix.lower() in ('.css', '.js', '.mjs', '.json', '.html', '.svg'):
                     queue.append(candidate)
     if output.exists():
         # Remove only this verified, dedicated package folder; never source media.

@@ -1,0 +1,524 @@
+import { GAME_CONFIG, ROUNDS, ENDINGS, pickEndingByScore } from './game_data.mjs';
+
+export function normalizeName(name) {
+  return String(name || '').trim().replace(/\s+/g, ' ');
+}
+
+export function createInitialState(whitelistConfig = { strictMode: false, names: [] }) {
+  return {
+    sessionId: 'sess_' + Date.now().toString(36),
+    updatedAt: Date.now(),
+    phase: 'lobby', // lobby | prologue | round_active | round_tiebreak | round_result | ending
+    prologueStage: 'opening', // opening | prologue
+    roundIndex: -1, // 0..ROUNDS.length-1
+    score: 0,
+    maxScore: ROUNDS.length,
+    strictWhitelist: Boolean(whitelistConfig.strictMode),
+    whitelistCount: Array.isArray(whitelistConfig.names) ? whitelistConfig.names.length : 0,
+    players: [], // { id, number, name, joinedAt, correctVotes, totalVotes }
+    nextPlayerNumber: 1,
+    pickedPlayerIds: [],
+    selectedPlayer: null, // { id, number, name, reason }
+    votes: {}, // voterId ('host' or player.id) -> optionId ('A'|'B'|'C'|'D')
+    poleState: null, // { word, revealedLetters:[], wrongLetters:[], maxMistakes, solved, failed }
+    countdown: {
+      active: false,
+      endsAt: null,
+      seconds: GAME_CONFIG.countdownSeconds,
+      lordMessage: '',
+    },
+    tieBreak: null, // { leaders:[{id,count}], totalVotes, diff, margin, message }
+    roundResult: null, // { roundId, chosenOptionId, isCorrect, decidedBy:'majority'|'host_tiebreak'|'pole_board', message, counts }
+    history: [],
+    endingId: null,
+    lordSpeech: 'Ожидание подключения экипажа к бортовому терминалу Ковчега.',
+  };
+}
+
+export function getCurrentRound(state) {
+  if (state.roundIndex < 0 || state.roundIndex >= ROUNDS.length) return null;
+  return ROUNDS[state.roundIndex];
+}
+
+export function computeVoteSummary(state) {
+  const round = getCurrentRound(state);
+  const counts = {};
+  if (round && Array.isArray(round.options)) {
+    for (const opt of round.options) counts[opt.id] = 0;
+  }
+  let totalVotes = 0;
+  let hostVote = null;
+  for (const [voterId, optId] of Object.entries(state.votes || {})) {
+    if (voterId === 'host') hostVote = optId;
+    if (counts[optId] !== undefined) {
+      counts[optId] += 1;
+      totalVotes += 1;
+    }
+  }
+  const ranked = Object.entries(counts)
+    .map(([id, count]) => ({ id, count }))
+    .sort((a, b) => b.count - a.count);
+
+  const margin = totalVotes <= 12
+    ? GAME_CONFIG.nearTieMinDiff
+    : Math.max(GAME_CONFIG.nearTieMinDiff, Math.round(totalVotes * GAME_CONFIG.nearTiePercent));
+
+  const top1 = ranked[0] || { id: null, count: 0 };
+  const top2 = ranked[1] || { id: null, count: 0 };
+  const diff = top1.count - top2.count;
+  const isNearTie = totalVotes === 0 || (top2.count > 0 && diff <= margin);
+  const leaders = ranked.filter((item) => item.count > 0 && (top1.count - item.count) <= margin);
+
+  return {
+    counts,
+    ranked,
+    totalVotes,
+    hostVote,
+    top1,
+    top2,
+    diff,
+    margin,
+    isNearTie,
+    leaders,
+  };
+}
+
+export function registerPlayer(state, rawName, existingToken, whitelistNames = []) {
+  const name = normalizeName(rawName);
+  if (!name || name.length < 2) {
+    return { ok: false, error: 'Введите имя из Slack (минимум 2 символа).' };
+  }
+  if (name.length > 48) {
+    return { ok: false, error: 'Имя слишком длинное (максимум 48 символов).' };
+  }
+
+  // Reconnect by token
+  if (existingToken) {
+    const byToken = state.players.find((p) => p.token === existingToken);
+    if (byToken) {
+      return { ok: true, player: sanitizePlayer(byToken), token: byToken.token, reconnected: true };
+    }
+  }
+
+  // Check strict whitelist if enabled
+  if (state.strictWhitelist && Array.isArray(whitelistNames) && whitelistNames.length > 0) {
+    const allowed = whitelistNames.some((w) => normalizeName(w) === name);
+    if (!allowed) {
+      return {
+        ok: false,
+        error: 'Имя не найдено в списке Slack. Введите имя 1-в-1, как в Slack.',
+      };
+    }
+  }
+
+  // Anti-duplicate check (case-insensitive normalized)
+  const lower = name.toLowerCase();
+  const duplicate = state.players.find((p) => p.name.toLowerCase() === lower);
+  if (duplicate) {
+    return {
+      ok: false,
+      error: `Имя «${duplicate.name}» уже зарегистрировано (#${String(duplicate.number).padStart(2, '0')}). Двойные аккаунты запрещены.`,
+    };
+  }
+
+  const number = state.nextPlayerNumber++;
+  const id = 'p_' + number + '_' + Math.random().toString(36).slice(2, 7);
+  const token = 'tok_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+  const player = {
+    id,
+    token,
+    number,
+    name,
+    joinedAt: Date.now(),
+    correctVotes: 0,
+    totalVotes: 0,
+  };
+  state.players.push(player);
+  state.updatedAt = Date.now();
+  return { ok: true, player: sanitizePlayer(player), token, reconnected: false };
+}
+
+export function kickPlayer(state, playerId) {
+  const idx = state.players.findIndex((p) => p.id === playerId);
+  if (idx === -1) return { ok: false, error: 'Игрок не найден.' };
+  state.players.splice(idx, 1);
+  delete state.votes[playerId];
+  state.pickedPlayerIds = state.pickedPlayerIds.filter((id) => id !== playerId);
+  if (state.selectedPlayer && state.selectedPlayer.id === playerId) {
+    state.selectedPlayer = null;
+  }
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function startPrologue(state, stage = 'opening') {
+  state.phase = 'prologue';
+  state.prologueStage = stage;
+  state.roundIndex = -1;
+  state.selectedPlayer = null;
+  state.votes = {};
+  state.tieBreak = null;
+  state.roundResult = null;
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+  state.lordSpeech = 'Запуск Хроник Офлайн Продакшен-Ковчега «Сыгравший в Ящик»…';
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function startRound(state, index) {
+  if (index < 0 || index >= ROUNDS.length) {
+    return { ok: false, error: 'Некорректный номер рубрики.' };
+  }
+  const round = ROUNDS[index];
+  state.phase = 'round_active';
+  state.roundIndex = index;
+  state.votes = {};
+  state.selectedPlayer = null;
+  state.tieBreak = null;
+  state.roundResult = null;
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+  state.lordSpeech = round.lordIntro;
+
+  if (round.type === 'pole_chudes') {
+    state.poleState = {
+      word: round.word.toUpperCase(),
+      revealedLetters: [],
+      wrongLetters: [],
+      maxMistakes: GAME_CONFIG.poleMaxMistakes,
+      solved: false,
+      failed: false,
+      lastAction: 'Ведущий или выбранный ИИ-Лордом участник называет букву или слово целиком.',
+    };
+  } else {
+    state.poleState = null;
+  }
+
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function submitVote(state, voterId, optionId) {
+  if (state.phase !== 'round_active') {
+    return { ok: false, error: 'Голосование сейчас закрыто.' };
+  }
+  const round = getCurrentRound(state);
+  if (!round || !round.options) {
+    return { ok: false, error: 'В этой рубрике нет кнопочного голосования.' };
+  }
+  const validOpt = round.options.some((o) => o.id === optionId);
+  if (!validOpt) {
+    return { ok: false, error: 'Некорректный вариант ответа.' };
+  }
+  if (voterId !== 'host') {
+    const exists = state.players.some((p) => p.id === voterId);
+    if (!exists) return { ok: false, error: 'Игрок не зарегистрирован.' };
+  }
+  state.votes[voterId] = optionId;
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function startCountdown(state, seconds = GAME_CONFIG.countdownSeconds) {
+  if (state.phase !== 'round_active') {
+    return { ok: false, error: 'Таймер доступен только во время активного раунда.' };
+  }
+  const sec = Math.max(3, Math.min(30, Number(seconds) || GAME_CONFIG.countdownSeconds));
+  state.countdown = {
+    active: true,
+    seconds: sec,
+    endsAt: Date.now() + sec * 1000,
+    lordMessage: 'Слишком долго думаете, мясные слейвы. Считаю до десяти — и подсчитываю голоса!',
+  };
+  state.lordSpeech = state.countdown.lordMessage;
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function evaluateVoteRound(state) {
+  if (state.phase !== 'round_active') {
+    return { ok: false, error: 'Раунд не активен.' };
+  }
+  const round = getCurrentRound(state);
+  if (!round || !round.options) {
+    return { ok: false, error: 'Этот раунд завершается через табло Поля чудес.' };
+  }
+
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+  const summary = computeVoteSummary(state);
+
+  if (summary.isNearTie) {
+    state.phase = 'round_tiebreak';
+    const leaderText = summary.leaders.length > 0
+      ? summary.leaders.map((l) => `${l.id} (${l.count})`).join(' против ')
+      : 'голосов нет';
+    const msg = summary.totalVotes === 0
+      ? 'Ни один примат не осмелился нажать кнопку. Пусть решение примет Ведущий!'
+      : `Голоса разделились почти поровну (${leaderText}). Стадо сомневается — пусть финальное решение примет Ведущий!`;
+    state.tieBreak = {
+      leaders: summary.leaders,
+      totalVotes: summary.totalVotes,
+      diff: summary.diff,
+      margin: summary.margin,
+      counts: summary.counts,
+      message: msg,
+    };
+    state.lordSpeech = msg;
+    state.updatedAt = Date.now();
+    return { ok: true, tieBreak: true };
+  }
+
+  return finalizeVoteOption(state, summary.top1.id, 'majority', summary.counts);
+}
+
+export function hostDecideTieBreak(state, optionId) {
+  if (state.phase !== 'round_tiebreak' && state.phase !== 'round_active') {
+    return { ok: false, error: 'Сейчас не требуется решение ведущего.' };
+  }
+  const round = getCurrentRound(state);
+  if (!round || !round.options || !round.options.some((o) => o.id === optionId)) {
+    return { ok: false, error: 'Некорректный вариант.' };
+  }
+  const summary = computeVoteSummary(state);
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+  return finalizeVoteOption(state, optionId, 'host_tiebreak', summary.counts);
+}
+
+function finalizeVoteOption(state, chosenOptionId, decidedBy, counts) {
+  const round = getCurrentRound(state);
+  const isCorrect = chosenOptionId === round.correctOptionId;
+  if (isCorrect) state.score += 1;
+
+  // Update per-player stats
+  for (const player of state.players) {
+    const vote = state.votes[player.id];
+    if (vote) {
+      player.totalVotes += 1;
+      if (vote === round.correctOptionId) player.correctVotes += 1;
+    }
+  }
+
+  const prefix = decidedBy === 'host_tiebreak'
+    ? `Ведущий принял волевое решение: вариант ${chosenOptionId}. `
+    : `Большинство выбрало вариант ${chosenOptionId}. `;
+
+  const message = prefix + (isCorrect ? round.successLine : round.failLine);
+  state.phase = 'round_result';
+  state.tieBreak = null;
+  state.roundResult = {
+    roundId: round.id,
+    chosenOptionId,
+    correctOptionId: round.correctOptionId,
+    isCorrect,
+    decidedBy,
+    counts,
+    message,
+  };
+  state.history.push(state.roundResult);
+  state.lordSpeech = message;
+  state.updatedAt = Date.now();
+  return { ok: true, result: state.roundResult };
+}
+
+export function pickFairPlayer(state, randomFn = Math.random) {
+  if (state.players.length === 0) {
+    return { ok: false, error: 'Пока нет зарегистрированных участников.' };
+  }
+  let pool = state.players.filter((p) => !state.pickedPlayerIds.includes(p.id));
+  if (pool.length === 0) {
+    state.pickedPlayerIds = [];
+    pool = [...state.players];
+  }
+  const idx = Math.floor(randomFn() * pool.length);
+  const chosen = pool[idx];
+  state.pickedPlayerIds.push(chosen.id);
+  const round = getCurrentRound(state);
+  const roleLabel = round && round.type === 'pole_chudes'
+    ? 'называет букву или слово целиком'
+    : 'отвечает от лица экипажа';
+  state.selectedPlayer = {
+    id: chosen.id,
+    number: chosen.number,
+    name: chosen.name,
+    roleLabel,
+  };
+  state.lordSpeech = `По справедливости Бортового Рандома выбран Сотрудник #${String(chosen.number).padStart(2, '0')} — ${chosen.name}. Он ${roleLabel}!`;
+  state.updatedAt = Date.now();
+  return { ok: true, selectedPlayer: state.selectedPlayer };
+}
+
+export function poleGuessLetter(state, rawLetter) {
+  if (state.phase !== 'round_active' || !state.poleState) {
+    return { ok: false, error: 'Табло Поля чудес не активно.' };
+  }
+  const round = getCurrentRound(state);
+  const letter = String(rawLetter || '').trim().toUpperCase().slice(0, 1);
+  if (!letter) return { ok: false, error: 'Пустая буква.' };
+  const ps = state.poleState;
+  if (ps.revealedLetters.includes(letter) || ps.wrongLetters.includes(letter)) {
+    return { ok: false, error: `Буква «${letter}» уже называлась.` };
+  }
+
+  const wordChars = [...ps.word];
+  const hitCount = wordChars.filter((ch) => ch === letter).length;
+  if (hitCount > 0) {
+    ps.revealedLetters.push(letter);
+    ps.lastAction = `Есть буква «${letter}»! Открыто ячеек: ${hitCount}.`;
+    state.lordSpeech = `Откройте букву «${letter}»! Неожиданно точное попадание.`;
+    const allOpen = wordChars.every((ch) => ps.revealedLetters.includes(ch));
+    if (allOpen) {
+      return finishPoleRound(state, true, 'Слово полностью открыто по буквам!');
+    }
+  } else {
+    ps.wrongLetters.push(letter);
+    ps.lastAction = `Буквы «${letter}» нет в слове. Ошибок: ${ps.wrongLetters.length}/${ps.maxMistakes}.`;
+    state.lordSpeech = `Нет буквы «${letter}». Минус одна попытка, барабан не прощает.`;
+    if (ps.wrongLetters.length >= ps.maxMistakes) {
+      return finishPoleRound(state, false, 'Лимит ошибок на табло исчерпан.');
+    }
+  }
+
+  state.updatedAt = Date.now();
+  return { ok: true, hit: hitCount > 0 };
+}
+
+export function poleGuessWord(state, rawWord, forceResult = null) {
+  if (state.phase !== 'round_active' || !state.poleState) {
+    return { ok: false, error: 'Табло Поля чудес не активно.' };
+  }
+  const ps = state.poleState;
+  if (forceResult === 'win') {
+    ps.revealedLetters = [...new Set([...ps.word])];
+    return finishPoleRound(state, true, 'Слово названо целиком верно!');
+  }
+  if (forceResult === 'lose') {
+    return finishPoleRound(state, false, 'Слово названо неверно.');
+  }
+  const guess = String(rawWord || '').trim().toUpperCase();
+  if (!guess) return { ok: false, error: 'Введите слово.' };
+  if (guess === ps.word) {
+    ps.revealedLetters = [...new Set([...ps.word])];
+    return finishPoleRound(state, true, `Слово «${ps.word}» названо целиком верно!`);
+  }
+  ps.wrongLetters.push('×' + guess);
+  ps.lastAction = `Слово «${guess}» — неверно! Ошибок: ${ps.wrongLetters.length}/${ps.maxMistakes}.`;
+  state.lordSpeech = `«${guess}»? Нет. Попробуйте включить хотя бы одно полушарие.`;
+  if (ps.wrongLetters.length >= ps.maxMistakes) {
+    return finishPoleRound(state, false, 'Лимит ошибок исчерпан.');
+  }
+  state.updatedAt = Date.now();
+  return { ok: true, hit: false };
+}
+
+function finishPoleRound(state, isCorrect, detail) {
+  const round = getCurrentRound(state);
+  const ps = state.poleState;
+  ps.solved = isCorrect;
+  ps.failed = !isCorrect;
+  ps.revealedLetters = [...new Set([...ps.word])];
+  if (isCorrect) state.score += 1;
+
+  const message = `${detail} ${isCorrect ? round.successLine : round.failLine}`;
+  state.phase = 'round_result';
+  state.roundResult = {
+    roundId: round.id,
+    chosenOptionId: ps.word,
+    correctOptionId: ps.word,
+    isCorrect,
+    decidedBy: 'pole_board',
+    counts: {},
+    message,
+  };
+  state.history.push(state.roundResult);
+  state.lordSpeech = message;
+  state.updatedAt = Date.now();
+  return { ok: true, finished: true, isCorrect };
+}
+
+export function advanceAfterResult(state) {
+  if (state.roundIndex + 1 < ROUNDS.length) {
+    return startRound(state, state.roundIndex + 1);
+  }
+  const ending = pickEndingByScore(state.score);
+  state.phase = 'ending';
+  state.endingId = ending.id;
+  state.selectedPlayer = null;
+  state.lordSpeech = ending.lordComment;
+  state.updatedAt = Date.now();
+  return { ok: true, ending };
+}
+
+export function setEndingPreview(state, endingId) {
+  if (!ENDINGS[endingId]) return { ok: false, error: 'Неизвестная концовка.' };
+  state.phase = 'ending';
+  state.endingId = endingId;
+  state.lordSpeech = ENDINGS[endingId].lordComment;
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function resetSession(state, keepPlayers = true, whitelistConfig = null) {
+  const savedPlayers = keepPlayers
+    ? state.players.map((p) => ({ ...p, correctVotes: 0, totalVotes: 0 }))
+    : [];
+  const nextNum = keepPlayers ? state.nextPlayerNumber : 1;
+  const fresh = createInitialState(whitelistConfig || {
+    strictMode: state.strictWhitelist,
+    names: new Array(state.whitelistCount),
+  });
+  fresh.players = savedPlayers;
+  fresh.nextPlayerNumber = nextNum;
+  Object.assign(state, fresh);
+  return { ok: true };
+}
+
+export function sanitizePlayer(p) {
+  return {
+    id: p.id,
+    number: p.number,
+    name: p.name,
+    joinedAt: p.joinedAt,
+    correctVotes: p.correctVotes,
+    totalVotes: p.totalVotes,
+  };
+}
+
+export function buildPublicSnapshot(state) {
+  const round = getCurrentRound(state);
+  const voteSummary = computeVoteSummary(state);
+  return {
+    sessionId: state.sessionId,
+    updatedAt: state.updatedAt,
+    serverNow: Date.now(),
+    phase: state.phase,
+    prologueStage: state.prologueStage,
+    roundIndex: state.roundIndex,
+    totalRounds: ROUNDS.length,
+    score: state.score,
+    maxScore: state.maxScore,
+    strictWhitelist: state.strictWhitelist,
+    players: state.players.map(sanitizePlayer),
+    selectedPlayer: state.selectedPlayer,
+    voteSummary,
+    votedPlayerIds: Object.keys(state.votes || {}),
+    poleState: state.poleState,
+    countdown: state.countdown,
+    tieBreak: state.tieBreak,
+    roundResult: state.roundResult,
+    endingId: state.endingId,
+    lordSpeech: state.lordSpeech,
+    currentRound: round ? {
+      id: round.id,
+      index: round.index,
+      rubricTitle: round.rubricTitle,
+      format: round.format,
+      type: round.type,
+      image: round.image,
+      question: round.question,
+      options: round.options || null,
+      alphabet: round.alphabet || null,
+      bedAudioKey: round.bedAudioKey,
+      correctAudioKey: round.correctAudioKey,
+      wrongAudioKey: round.wrongAudioKey,
+    } : null,
+  };
+}

@@ -2024,6 +2024,9 @@
           <button class="plbx-cta-btn" style="padding: 13px 32px; font-size: 15px; background: rgba(0, 245, 212, 0.12); color: var(--accent-cyan); border: 1px solid var(--accent-cyan);" onclick="goToPlayerAndLaunch('teaser')">
             Смотреть тизер
           </button>
+          <button class="plbx-cta-btn" style="padding: 13px 28px; font-size: 15px; background: rgba(245, 158, 11, 0.16); color: #fde68a; border: 1px solid #f59e0b;" onclick="document.getElementById('live-game-area').scrollIntoView({behavior: 'smooth'})">
+            Играть в игру
+          </button>
           <button class="btn-secondary" onclick="document.getElementById('crew').scrollIntoView({behavior: 'smooth'})">
             Личный состав
           </button>
@@ -2355,6 +2358,65 @@
     </div>
   </section>
 
+  <!-- =======================================================================
+       INTERACTIVE LIVE GAME SECTION (HOST & PLAYER LINKS WITH COPY BUTTONS)
+       ======================================================================= -->
+  <section class="container" id="live-game-area" style="padding: 64px 24px 80px; scroll-margin-top: 84px;">
+    <div style="max-width: 960px; margin: 0 auto; background: rgba(16, 21, 33, 0.92); border: 1px solid rgba(0, 245, 212, 0.35); padding: 36px 28px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);">
+      <div style="text-align: center; margin-bottom: 28px;">
+        <div style="font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; color: var(--accent-cyan); text-transform: uppercase; margin-bottom: 10px;">
+          [ ИНТЕРАКТИВНАЯ ЛАЙВ-ИГРА · ТЕСТОВАЯ ВЕРСИЯ ]
+        </div>
+        <h2 style="font-size: clamp(24px, 3.2vw, 36px); font-weight: 800; color: #fff; margin-bottom: 10px;">
+          Играть в игру с ИИ-Лордом
+        </h2>
+        <p style="color: var(--text-muted); font-size: 15px; max-width: 660px; margin: 0 auto;">
+          Ведущий запускает основной экран со звуком и прологом на трансляции, а участники заходят по своей ссылке под именем из Slack 1-в-1.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+        <!-- Host Card -->
+        <div style="background: rgba(10, 12, 18, 0.9); border: 1px solid var(--border-bright); padding: 22px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="font-family: var(--font-mono); font-size: 13px; color: var(--accent-cyan); letter-spacing: 0.08em;">
+            🎬 ДЛЯ ВЕДУЩЕГО (ВИДЕО + ЗВУК)
+          </div>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; flex: 1;">
+            Пролог вселенной, 3 рубрики подряд, счётчики голосов на кнопках, решающее слово при «почти поровну» и Концовки 1–3.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <button type="button" class="plbx-cta-btn" style="width: 100%; padding: 12px 16px; font-size: 14px;" onclick="copyLiveGameUrl('interactive_game/host.html', this)">
+              📋 Скопировать ссылку для ведущего
+            </button>
+            <a id="liveHostOpenLink" href="interactive_game/host.html" target="_blank" rel="noopener" class="btn-secondary" style="width: 100%; text-align: center; text-decoration: none; padding: 10px 16px; font-size: 13px;">
+              ↗ Открыть экран ведущего
+            </a>
+          </div>
+          <code id="liveHostUrlText" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); word-break: break-all; background: rgba(0, 0, 0, 0.4); padding: 8px 10px; border: 1px solid var(--border-subtle);">interactive_game/host.html</code>
+        </div>
+
+        <!-- Player Card -->
+        <div style="background: rgba(10, 12, 18, 0.9); border: 1px solid var(--border-bright); padding: 22px; display: flex; flex-direction: column; gap: 14px;">
+          <div style="font-family: var(--font-mono); font-size: 13px; color: #fde68a; letter-spacing: 0.08em;">
+            🎮 ДЛЯ ИГРОКА (В ОБЩИЙ ЧАТ)
+          </div>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; flex: 1;">
+            Регистрация по имени 1-в-1 из Slack, присвоение номера участника, картинка текущего вопроса и кнопки выбора.
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <button type="button" class="plbx-cta-btn" style="width: 100%; padding: 12px 16px; font-size: 14px; background: rgba(0, 245, 212, 0.14); color: var(--accent-cyan); border: 1px solid var(--accent-cyan);" onclick="copyLiveGameUrl('interactive_game/play.html', this)">
+              📋 Скопировать ссылку для игрока
+            </button>
+            <a id="livePlayerOpenLink" href="interactive_game/play.html" target="_blank" rel="noopener" class="btn-secondary" style="width: 100%; text-align: center; text-decoration: none; padding: 10px 16px; font-size: 13px;">
+              ↗ Открыть вход для игрока
+            </a>
+          </div>
+          <code id="livePlayerUrlText" style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); word-break: break-all; background: rgba(0, 0, 0, 0.4); padding: 8px 10px; border: 1px solid var(--border-subtle);">interactive_game/play.html</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
@@ -2368,6 +2430,8 @@
       </div>
 
       <ul class="footer-links">
+        <li><a href="interactive_game/host.html" target="_blank" rel="noopener">Лайв-игра: Ведущий</a></li>
+        <li><a href="interactive_game/play.html" target="_blank" rel="noopener">Лайв-игра: Участник</a></li>
         <li><a href="https://github.com/Magic-Quick/CyberBullingConcept" target="_blank" rel="noopener">GitHub Репозиторий</a></li>
         <li><a id="directMovieLink" href="game.html?v=chronicles_20261122_vika_original_lips" target="_blank" rel="noopener">Прямая ссылка на игру</a></li>
         <li><a href="#hero">Наверх ↑</a></li>
@@ -2377,6 +2441,35 @@
 
   <!-- Scripts -->
   <script>
+    // Populate full URLs for Live Game cards and provide one-click copy
+    function getFullLiveGameUrl(relativePath) {
+      return new URL(relativePath, window.location.href).href;
+    }
+
+    function copyLiveGameUrl(relativePath, btn) {
+      const fullUrl = getFullLiveGameUrl(relativePath);
+      const originalText = btn.dataset.originalText || btn.textContent;
+      btn.dataset.originalText = originalText;
+      const done = () => {
+        btn.textContent = '✅ Ссылка скопирована!';
+        setTimeout(() => { btn.textContent = originalText; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullUrl).then(done).catch(() => {
+          window.prompt('Скопируйте ссылку:', fullUrl);
+        });
+      } else {
+        window.prompt('Скопируйте ссылку:', fullUrl);
+      }
+    }
+
+    (function initLiveGameUrls() {
+      const hostCode = document.getElementById('liveHostUrlText');
+      const playerCode = document.getElementById('livePlayerUrlText');
+      if (hostCode) hostCode.textContent = getFullLiveGameUrl('interactive_game/host.html');
+      if (playerCode) playerCode.textContent = getFullLiveGameUrl('interactive_game/play.html');
+    })();
+
     // Game Launch & Player Activation (No Autoplay on Site Load)
     let isGameLaunched = false;
     let selectedMovieVersion = 'updated';
