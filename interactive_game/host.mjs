@@ -63,7 +63,7 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny2027_1';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny2027_33';
 let chroniclesMounted = false;
 let pendingRubric = null;
 let pendingSceneJump = null;
@@ -313,7 +313,13 @@ function inspectEmbeddedChroniclesGame(iframe) {
     const gameEl = doc.querySelector('.chronicles-game');
     const isVisible = Boolean(gameEl && !gameEl.hidden && doc.defaultView?.getComputedStyle(gameEl).display !== 'none');
 
-    // A visible question during narration or reaction is not an open vote.
+    // The tie announcement temporarily locks the buttons. Deactivating this
+    // run would erase the tied votes before the host can choose a winner.
+    const pending = currentSnapshot?.embeddedGame;
+    if (isVisible && gameEl.dataset.phase === 'reaction' && pending?.tieBreak &&
+        gameEl.dataset.tieNotice === pending.key && embeddedRunKey(doc,'choices') === pending.key) return;
+
+    // A visible question during narration or other reactions is not an open vote.
     if (!isVisible || gameEl.dataset.phase !== 'game_wait') {
       if (lastEmbeddedSig !== 'inactive') {
         lastEmbeddedSig = 'inactive';
