@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny-live-3';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny-cloud-1';
 import { ENDINGS } from './shared/game_data.mjs';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 

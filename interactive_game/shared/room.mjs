@@ -1,5 +1,5 @@
-import {connectRelay} from './relay.mjs?v=ny-live-3';
-const relayUrl = '';
+import {connectRelay} from './relay.mjs?v=ny-cloud-1';
+const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
 import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady} from './engine.mjs';
 
 export class BrowserRoom {
