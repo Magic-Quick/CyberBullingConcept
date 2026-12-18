@@ -224,6 +224,13 @@ export function rankedSuggestions(votes) {
   return [...groups.values()].sort((a,b)=>b.count-a.count);
 }
 
+function rememberVote(state,id,text) {
+  const log = state.proposals ??= [];
+  const name = id==='host'?'Ведущий':state.players.find(p=>p.id===id)?.name;
+  if (!log.some(p=>p.id===id && answerKey(p.text)===answerKey(text)))
+    log.push({id,name,text,at:Date.now()});
+}
+
 export function submitVote(state, voterId, optionId) {
   const game = state.embeddedGame;
   if (state.phase==='prologue' && game?.kind==='input' && ['chgk','pole_chudes'].includes(game.show)) {
@@ -234,6 +241,7 @@ export function submitVote(state, voterId, optionId) {
       return {ok:false,error:'Введите ответ длиной до 80 символов.'};
     if(game.show==='pole_chudes' && !/^\p{L}+$/u.test(raw.trim()))
       return {ok:false,error:'Введите букву или слово без пробелов.'};
+    rememberVote(state,voterId,raw.trim());
     state.votes[voterId]=raw.trim().replace(/\s+/gu,' ');
     state.updatedAt=Date.now();
     return {ok:true};
@@ -260,6 +268,7 @@ export function submitVote(state, voterId, optionId) {
     const exists = state.players.some((p) => p.id === voterId);
     if (!exists) return { ok: false, error: 'Игрок не зарегистрирован.' };
   }
+  if(isEmbeddedChoices) rememberVote(state,voterId,optionId);
   state.votes[voterId] = optionId;
   state.updatedAt = Date.now();
   return { ok: true };
@@ -348,6 +357,7 @@ export function syncEmbeddedGame(state, payload) {
     return { ok: true };
   }
 
+  state.proposals = [];
   state.embeddedGame = {
     key,
     attemptSig: nextAttemptSig,
@@ -714,6 +724,7 @@ export function buildPublicSnapshot(state, onlineSet = null) {
     onlineCount,
     selectedPlayer: state.selectedPlayer,
     voteSummary,
+    proposals: state.embeddedGame ? (state.proposals||[]).map(p=>({...p,active:answerKey(state.votes[p.id]||'')===answerKey(p.text)})) : [],
     suggestions: state.embeddedGame?.kind==='input' && ['chgk','pole_chudes'].includes(state.embeddedGame.show)
       ? rankedSuggestions(state.votes) : [],
     votedPlayerIds: Object.keys(state.votes || {}),

@@ -86,6 +86,8 @@ def build_package(output: Path) -> dict:
         target = output / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         data = source.read_bytes()
+        if source == portal_dir / 'developer.html':
+            data = data.replace(b'../repo/dist-new-year/assets/', b'../assets/')
         if source == ny_index:
             data = data.replace(b'<head>', b'<head><base href="../../">', 1)
         target.write_bytes(data)

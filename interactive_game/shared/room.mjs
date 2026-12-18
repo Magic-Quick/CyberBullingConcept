@@ -1,6 +1,6 @@
-import {connectRelay} from './relay.mjs?v=ny35';
+import {connectRelay} from './relay.mjs?v=ny37';
 const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
-import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady} from './engine.mjs?v=ny35';
+import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady} from './engine.mjs?v=ny37';
 
 export class BrowserRoom {
   constructor(transport, room) {
@@ -124,7 +124,7 @@ export class BrowserRoom {
     link.on('open', () => {
       link.lastSeen = Date.now();
       this.links.add(link);
-      if (this.host) link.send({type:'state', snapshot:{...buildPublicSnapshot(this.state,this.online()),suggestions:[]}});
+      if (this.host) link.send({type:'state', snapshot:{...buildPublicSnapshot(this.state,this.online()),suggestions:[],proposals:[]}});
       else {
         this.status('LIVE', true);
         if (this.identity) this.register(this.identity.name,this.identity.token).then(result=>this.transport.onResume?.(result));
@@ -178,7 +178,7 @@ export class BrowserRoom {
   publish() {
     try { sessionStorage.setItem(this.id,JSON.stringify(this.state)); } catch {}
     const snapshot = buildPublicSnapshot(this.state,this.online());
-    const controllerSnapshot={...snapshot,suggestions:[]};
+    const controllerSnapshot={...snapshot,suggestions:[],proposals:[]};
     for (const link of this.links) if (link.open) link.send({type:'state',snapshot:controllerSnapshot});
     this.transport.emit(snapshot);
     return snapshot;

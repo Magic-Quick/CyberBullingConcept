@@ -1,5 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny36';
-import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny36';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny37';
+import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny37';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -63,7 +63,7 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny36';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny37';
 let chroniclesMounted = false;
 let pendingRubric = null;
 let pendingSceneJump = null;
@@ -762,7 +762,7 @@ function renderPlayers(snap) {
   panel.querySelector('.sidebar-section-title').textContent=pole?'Версии игроков':'Версии знатоков';
   const list=document.getElementById('expertList');
   const suggestions=snap.suggestions||[];
-  const signature=JSON.stringify([game?.key,suggestions]);
+  const signature=JSON.stringify([game?.key,suggestions,snap.proposals]);
   if(list.dataset.signature!==signature){
     list.dataset.signature=signature;
     list.textContent=suggestions.length?'':'Ждём ответы с пультов';
@@ -781,7 +781,9 @@ function renderPlayers(snap) {
       item.title='Подставить в поле ответа без отправки';
       const badge=document.createElement('span');
       badge.textContent='👥 '+count;
-      item.append(text,badge);
+      const author=snap.proposals?.find(p=>p.active&&p.text===text);
+      const first=author&&snap.proposals.find(p=>p.text.toLowerCase().replace(/ё/g,'е')===text.toLowerCase().replace(/ё/g,'е'));
+      item.append(text+(first?' · '+first.name:''),badge);
       item.onclick=()=>{
         const doc=chroniclesEmbed.querySelector('iframe')?.contentDocument;
         if(!doc||embeddedRunKey(doc,'input')!==game.key)return;
@@ -1296,3 +1298,34 @@ async function boot() {
 }
 
 boot();
+
+import {lines,recordDecision} from './shared/verdict.mjs?v=ny37';
+window.addEventListener('ny-verdict',({detail})=>{
+  const result=recordDecision(detail,currentSnapshot);
+  if(result)detail.show=()=>presentVerdict(result,detail.muted);
+});
+function presentVerdict({id,rows,title},muted){
+  return new Promise(resolve=>{
+    const doc=chroniclesEmbed.querySelector('iframe')?.contentDocument;
+    if(!doc)return resolve();
+    const card=doc.createElement('dialog');
+    card.style.cssText='background:linear-gradient(145deg,#14252d,#080e14);border:1px solid #ad8b59;color:#eee9df;padding:4vh 5vw;width:min(78vw,980px);max-height:85vh;overflow:auto;text-align:center;box-shadow:0 0 0 100vmax #02070cdb;font:clamp(16px,2.4vh,30px)/1.45 system-ui;overflow-wrap:anywhere';
+    function add(tag,text,color){
+      const el=doc.createElement(tag);el.textContent=text;el.style.color=color;card.append(el);return el;
+    }
+    add('small','ПРОТОКОЛ  /  ИИ-ЛОРД','#8aaebd');
+    add('h2',title,'#edc586');
+    for(const row of rows)add('p',row,'#fff');
+    add('p',lines[id],'#a9c3cf');
+    const skip=add('button','Продолжить','#edc586');
+    skip.style.cssText='background:transparent;color:#edc586;border:1px solid;padding:.55em 1.5em;cursor:pointer;font:inherit';
+    doc.body.append(card);card.showModal();
+    const audio=new Audio('../game-portal/assets/verdict/'+id+'.mp3');
+    const timer=setTimeout(done,15000);
+    const sync=setInterval(()=>{audio.muted=isMuted||muted();if(!card.isConnected)done()},150);
+    function done(){clearTimeout(timer);clearInterval(sync);audio.pause();card.remove();resolve()}
+    card.oncancel=skip.onclick=audio.onended=done;
+    audio.muted=isMuted||muted();
+    audio.play().catch(()=>{});
+  });
+}
