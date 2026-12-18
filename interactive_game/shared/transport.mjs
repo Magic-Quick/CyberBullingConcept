@@ -57,7 +57,7 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io'){
-      this.apiBase='https://9cb2a2f244d4ae.app.lhr.life';
+      this.apiBase='https://0df9be29b4c0c2.app.lhr.life';
       this.mode='live';
       this.pages=true;
       const badge=document.querySelector('#modeBadgeText,#connBadge');
@@ -101,8 +101,7 @@ export class LiveGameTransport {
         return true;
       };
       while(!await poll())await retry();
-      const loop=async()=>{try{await poll();}finally{setTimeout(loop,800);}};
-      setTimeout(loop,800);
+      this.connectSse();
       return this.mode;
     }
     const isLive = await this.probeServer(candidateBase);
@@ -138,12 +137,17 @@ export class LiveGameTransport {
   }
 
   connectSse() {
-    if(this.pages)return;
+
     if (this.eventSource) this.eventSource.close();
     const qs = this.presencePlayerId
       ? `?playerId=${encodeURIComponent(this.presencePlayerId)}`
       : '';
     this.eventSource = new EventSource(`${this.apiBase}/api/events${qs}`);
+    if(this.pages){
+      const badge=document.querySelector('#modeBadgeText,#connBadge');
+      this.eventSource.onerror=()=>{badge.textContent='Переподключение…';};
+      this.eventSource.onopen=()=>{badge.textContent='LIVE';};
+    }
     this.eventSource.onmessage = (ev) => {
       try {
         const snap = JSON.parse(ev.data);

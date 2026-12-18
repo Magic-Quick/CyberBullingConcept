@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=17web';
+import { LiveGameTransport } from './shared/transport.mjs?v=17stream';
 import { ENDINGS } from './shared/game_data.mjs';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
