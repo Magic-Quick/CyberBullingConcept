@@ -56,6 +56,55 @@ export class LiveGameTransport {
     const customApi = params.get('api') || localStorage.getItem('plbx_live_api_override') || '';
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
+    if(location.hostname==='magic-quick.github.io'){
+      this.apiBase='https://apartment-devon-mill-announcement.trycloudflare.com';
+      this.mode='live';
+      this.pages=true;
+      const badge=document.querySelector('#modeBadgeText,#connBadge');
+      const form=document.querySelector('#registerForm button');
+      if(form)form.disabled=true;
+      const retry=()=>new Promise(resolve=>setTimeout(resolve,1500));
+      while(!await this.probeServer(this.apiBase)){
+        badge.textContent='Нет связи с сервером. Повтор подключения…';
+        await retry();
+      }
+      if(document.getElementById('modeBadgeText')){
+        const key='host:'+this.apiBase;
+        let code=sessionStorage.getItem(key);
+        while(true){
+          if(!code)code=prompt('Введите код ведущего');
+          if(!code){location.replace('../game-portal/');return new Promise(()=>{});}
+          const result=await this.fetchJson('/api/health',{method:'POST',body:JSON.stringify({hostCode:code.trim()})}).catch(()=>null);
+          if(result?.ok)break;
+          if(!result){await retry();continue;}
+          code=null;alert('Неверный код ведущего');
+        }
+        this.hostCode=code.trim();
+        sessionStorage.setItem(key,this.hostCode);
+      }
+      let previous='';
+      const poll=async()=>{
+        let snap;
+        try{
+          const q=this.presencePlayerId?'?playerId='+encodeURIComponent(this.presencePlayerId):'';
+          snap=await this.fetchJson('/api/state'+q);
+          if(!snap.sessionId)throw Error();
+          badge.textContent='LIVE';
+          if(form)form.disabled=false;
+        }catch{
+          badge.textContent='Нет связи. Переподключение…';
+          if(form)form.disabled=true;
+          return false;
+        }
+        const signature=JSON.stringify({...snap,serverNow:0});
+        if(previous!==signature){this.emit(snap);previous=signature;}
+        return true;
+      };
+      while(!await poll())await retry();
+      const loop=async()=>{try{await poll();}finally{setTimeout(loop,800);}};
+      setTimeout(loop,800);
+      return this.mode;
+    }
     const isLive = await this.probeServer(candidateBase);
     if (isLive) {
       this.mode = 'live';
@@ -74,7 +123,7 @@ export class LiveGameTransport {
   async probeServer(base) {
     try {
       const controller = new AbortController();
-      const t = setTimeout(() => controller.abort(), 1400);
+      const t = setTimeout(() => controller.abort(), 6500);
       const resp = await fetch(`${base}/api/health`, {
         signal: controller.signal,
         cache: 'no-store',
@@ -89,6 +138,7 @@ export class LiveGameTransport {
   }
 
   connectSse() {
+    if(this.pages)return;
     if (this.eventSource) this.eventSource.close();
     const qs = this.presencePlayerId
       ? `?playerId=${encodeURIComponent(this.presencePlayerId)}`
@@ -178,8 +228,11 @@ export class LiveGameTransport {
   }
 
   async fetchJson(path, options = {}) {
+    if(this.pages && options.body && this.hostCode)
+      options={...options,body:JSON.stringify({...JSON.parse(options.body),hostCode:this.hostCode})};
     const resp = await fetch(`${this.apiBase}${path}`, {
-      headers: { 'Content-Type': 'application/json' },
+      headers: options.body ? { 'Content-Type': 'application/json' } : {},
+      cache:'no-store',signal:AbortSignal.timeout(8000),
       ...options,
     });
     const data = await resp.json();

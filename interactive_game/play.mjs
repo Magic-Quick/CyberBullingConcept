@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs';
+import { LiveGameTransport } from './shared/transport.mjs?v=17live';
 import { ENDINGS } from './shared/game_data.mjs';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
@@ -428,7 +428,7 @@ registerForm.addEventListener('submit', async (ev) => {
     return;
   }
   setRegisteredPlayer(res.player, res.token);
-  if (lastSnap) renderPlayerScreen(lastSnap);
+  if (lastSnap?.players?.some(p=>p.id===myPlayer.id)) renderPlayerScreen(lastSnap);
 });
 
 async function boot() {
@@ -436,6 +436,7 @@ async function boot() {
   connBadge.textContent = mode === 'live' ? 'LIVE' : 'DEMO';
   connBadge.className = mode === 'live' ? 'badge badge-green' : 'badge badge-amber';
 
+  transport.subscribe(renderPlayerScreen);
   // Try silent reconnect if token exists
   const savedInfoRaw = localStorage.getItem(PLAYER_KEY);
   if (myToken && savedInfoRaw) {
@@ -452,9 +453,7 @@ async function boot() {
     }
   }
 
-  transport.subscribe((snap) => {
-    renderPlayerScreen(snap);
-  });
+  if(myPlayer && lastSnap?.players?.some(p=>p.id===myPlayer.id)) renderPlayerScreen(lastSnap);
 }
 
 boot();
