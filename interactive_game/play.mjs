@@ -1,5 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny-cloud-1';
-import { ENDINGS } from './shared/game_data.mjs';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny34';
+import { ENDINGS } from './shared/game_data.mjs?v=ny34';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
 const TOKEN_KEY = 'plbx_live_player_token_v1';
@@ -214,7 +214,44 @@ function renderPlayerScreenBody(snap) {
         return;
       }
 
-      // Embedded input game (Pole Chudes / CHGK inside game.html)
+      // Keep the live input mounted while other players submit their versions.
+      if (eg.kind==='input' && showFormat==='chgk') {
+        const key=JSON.stringify([snap.sessionId,eg.key,myPlayer.id]);
+        if (playView.querySelector('#expertForm')?.dataset.key===key) return;
+        playView.innerHTML=`
+          <section class="player-stage-frame" data-show="chgk">
+            <div class="player-bg-layer"><img src="${escapeHtml(bgSrc)}" alt=""></div>
+            <div class="stage-vignette"></div>
+            <div class="stage-layer">
+              <div class="stage-center">${questionHtml}${contextHtml}</div>
+              <form id="expertForm" class="stage-bottom">
+                <label for="expertText">Ваша версия</label>
+                <div><input id="expertText" maxlength="80" autocomplete="off" required enterkeyhint="send">
+                <button class="btn btn-primary" type="submit">Отправить</button></div>
+                <output aria-live="polite">Окончательный ответ даёт ведущий</output>
+              </form>
+            </div>
+          </section>`;
+        const form=playView.querySelector('#expertForm');
+        form.dataset.key=key;
+        const field=form.querySelector('input'), send=form.querySelector('button'), status=form.querySelector('output');
+        form.onsubmit=async event=>{
+          event.preventDefault();
+          const text=field.value.trim();
+          if(!text||send.disabled)return;
+          send.disabled=true;
+          status.textContent='Отправляем…';
+          try{
+            const result=await transport.vote({role:'player',playerId:myPlayer.id,optionId:{key:eg.key,text}});
+            status.textContent=result.ok?'Ведущий получил вашу версию «'+text+'»':result.error;
+            if(result.ok)send.textContent='Изменить';
+          }catch{status.textContent='Нет связи. Попробуйте ещё раз.'}
+          finally{send.disabled=false;}
+        };
+        return;
+      }
+
+      // Embedded letter game
       playView.innerHTML = `
         <section class="player-stage-frame" data-show="${escapeHtml(showFormat)}">
           <div class="player-bg-layer"><img src="${escapeHtml(bgSrc)}" alt=""></div>
@@ -247,7 +284,7 @@ function renderPlayerScreenBody(snap) {
           <img src="../web_assets/images/ship_cistam.png" alt="Ковчег">
         </div>
         <p style="font-size:14px; color:var(--muted);">
-          Смотрите и слушайте на экране ведущего. Как только появится вопрос с вариантами — они сразу откроются здесь.
+          Смотрите и слушайте на экране ведущего. Когда начнётся раунд, здесь появятся варианты или поле для ответа.
         </p>
       </div>
     `;

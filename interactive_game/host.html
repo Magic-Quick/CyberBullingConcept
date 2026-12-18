@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кибербуллинг · Экран ведущего</title>
-  <link rel="stylesheet" href="shared/styles.css?v=ny-cloud-1">
+  <link rel="stylesheet" href="shared/styles.css?v=ny34">
 </head>
 <body>
   <div class="crt-scanlines"></div>
@@ -61,6 +61,10 @@
 
       <!-- Players below the stage -->
       <aside class="host-sidebar" id="hostSidebar">
+        <section id="expertPanel" hidden>
+          <div class="sidebar-section-title">Версии знатоков</div>
+          <div id="expertList" aria-live="polite"></div>
+        </section>
         <div>
           <div class="sidebar-section-title">Участники в игре</div>
           <div class="player-list" id="playerList">
@@ -114,6 +118,6 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=ny-tie-2"></script>
+  <script type="module" src="host.mjs?v=ny34"></script>
 </body>
 </html>

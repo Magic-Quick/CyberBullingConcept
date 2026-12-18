@@ -1,5 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny-cloud-1';
-import { ENDINGS, ROUNDS } from './shared/game_data.mjs';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny34';
+import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny34';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -63,7 +63,7 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny2027_33';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny34';
 let chroniclesMounted = false;
 let pendingRubric = null;
 let pendingSceneJump = null;
@@ -755,6 +755,33 @@ function escapeHtml(str) {
 }
 
 function renderPlayers(snap) {
+  const panel=document.getElementById('expertPanel');
+  const game=snap.embeddedGame;
+  panel.hidden=game?.kind!=='input'||game.show!=='chgk';
+  const list=document.getElementById('expertList');
+  const suggestions=snap.suggestions||[];
+  const signature=JSON.stringify([game?.key,suggestions]);
+  if(list.dataset.signature!==signature){
+    list.dataset.signature=signature;
+    list.textContent=suggestions.length?'':'Ждём ответы с пультов';
+    for(const {text,count} of suggestions){
+      const item=document.createElement('button');
+      item.type='button';
+      item.title='Подставить в поле ответа без отправки';
+      const badge=document.createElement('span');
+      badge.textContent='👥 '+count;
+      item.append(text,badge);
+      item.onclick=()=>{
+        const doc=chroniclesEmbed.querySelector('iframe')?.contentDocument;
+        if(!doc||embeddedRunKey(doc,'input')!==game.key)return;
+        const input=doc.querySelector('.chronicles-answerline input');
+        if(!input||input.disabled)return;
+        input.value=text;
+        input.focus();
+      };
+      list.append(item);
+    }
+  }
   const players = snap.players || [];
   const onlineCount = snap.onlineCount ?? players.filter((p) => p.online !== false).length;
   playersBadge.textContent = `Онлайн: ${onlineCount}` + (players.length !== onlineCount ? ` / ${players.length}` : '');
@@ -855,6 +882,7 @@ function renderStage(snap) {
       const vs = snap.voteSummary;
       voteProgressBadge.textContent = `Голосов: ${vs.totalVotes} / ${snap.players.length + 1} (Ведущий = 1)`;
     }
+    if (phaseChanged && snap.prologueStage==='experts') pendingRubric=ROUNDS.findIndex(r=>r.type==='chgk');
     mountChroniclesPlayer();
     updateIframeVoteBadges(snap);
     return;
@@ -1088,7 +1116,7 @@ function renderDock(snap) {
         done.textContent = `✅ Выбран вариант ${eg.resolvedOptionId} — отправлено в плеер.`;
         dockPrimary.appendChild(done);
       }
-    } else if (eg && eg.kind === 'input') {
+    } else if (eg && eg.kind === 'input' && eg.show!=='chgk') {
       addBtn(dockPrimary, '🎲 ИИ-Лорд выбирает участника по справедливости', 'btn-primary btn-sm', () => {
         transport.hostAction('pick_fair_player');
       });

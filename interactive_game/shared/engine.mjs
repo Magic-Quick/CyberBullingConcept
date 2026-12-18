@@ -1,4 +1,4 @@
-import { GAME_CONFIG, ROUNDS, ENDINGS, pickEndingByScore } from './game_data.mjs';
+import { GAME_CONFIG, ROUNDS, ENDINGS, pickEndingByScore } from './game_data.mjs?v=ny34';
 
 export function normalizeName(name) {
   return String(name || '').trim().replace(/\s+/g, ' ');
@@ -54,7 +54,7 @@ export function computeVoteSummary(state) {
   let hostVote = null;
   for (const [voterId, optId] of Object.entries(state.votes || {})) {
     if (voterId === 'host') hostVote = optId;
-    if (counts[optId] !== undefined) {
+    if (Object.hasOwn(counts,optId)) {
       counts[optId] += 1;
       totalVotes += 1;
     }
@@ -181,6 +181,7 @@ export function startRound(state, index) {
     return { ok: false, error: 'Некорректный номер рубрики.' };
   }
   const round = ROUNDS[index];
+  if (round.type==='chgk') return startPrologue(state,'experts');
   state.phase = 'round_active';
   state.roundIndex = index;
   state.votes = {};
@@ -208,7 +209,33 @@ export function startRound(state, index) {
   return { ok: true };
 }
 
+function answerKey(text) {
+  return text.normalize('NFC').toLocaleLowerCase('ru').replace(/ё/g,'е')
+    .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+
+export function rankedSuggestions(votes) {
+  const groups = new Map();
+  for (const text of Object.values(votes)) {
+    const key = answerKey(text);
+    if (!groups.has(key)) groups.set(key,{text,count:0});
+    groups.get(key).count++;
+  }
+  return [...groups.values()].sort((a,b)=>b.count-a.count);
+}
+
 export function submitVote(state, voterId, optionId) {
+  const game = state.embeddedGame;
+  if (state.phase==='prologue' && game?.kind==='input' && game.show==='chgk') {
+    if (!state.players.some(p=>p.id===voterId) || optionId?.key!==game.key)
+      return {ok:false,error:'Вопрос уже сменился. Обновите пульт.'};
+    const raw=optionId?.text;
+    if (typeof raw!=='string' || raw.length>80 || !answerKey(raw))
+      return {ok:false,error:'Введите ответ длиной до 80 символов.'};
+    state.votes[voterId]=raw.trim().replace(/\s+/gu,' ');
+    state.updatedAt=Date.now();
+    return {ok:true};
+  }
   const isEmbeddedChoices = state.phase === 'prologue'
     && state.embeddedGame
     && state.embeddedGame.kind === 'choices'
@@ -685,6 +712,8 @@ export function buildPublicSnapshot(state, onlineSet = null) {
     onlineCount,
     selectedPlayer: state.selectedPlayer,
     voteSummary,
+    suggestions: state.embeddedGame?.kind==='input' && state.embeddedGame.show==='chgk'
+      ? rankedSuggestions(state.votes) : [],
     votedPlayerIds: Object.keys(state.votes || {}),
     poleState: state.poleState,
     countdown: state.countdown,

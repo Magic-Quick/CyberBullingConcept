@@ -1266,3 +1266,13 @@ html, body {
   .host-shell .host-dock { position: static; }
   .host-topbar { position: static; }
 }
+#expertPanel[hidden],.host-shell:has(#hostAdminBar[hidden]) #expertPanel {display:none}
+#expertPanel {order:-1}
+#expertList {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:6px;margin-top:8px;color:var(--dim)}
+#expertList button {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;color:#fff;background:#101722;border:1px solid #326366;text-align:left;overflow-wrap:anywhere;cursor:pointer;font:600 16px system-ui}
+#expertList button:hover,#expertList button:focus-visible {border-color:var(--cyan);background:#143334}
+#expertList span {white-space:nowrap;color:var(--cyan);font:700 14px monospace}
+#expertForm {display:grid;gap:8px;padding:14px;background:#081615f5;border:1px solid #b59853;color:#fff}
+#expertForm div {display:flex;gap:8px;flex-wrap:wrap}
+#expertText {min-width:0;flex:1 1 145px;font:18px system-ui;background:#060c10;color:#fff;border:1px solid #42746a;padding:10px}
+#expertForm output {color:var(--cyan);font:14px system-ui;overflow-wrap:anywhere}
