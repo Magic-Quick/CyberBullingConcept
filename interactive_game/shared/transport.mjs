@@ -57,7 +57,7 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io'){
-      this.apiBase='https://0df9be29b4c0c2.app.lhr.life';
+      this.apiBase='https://208e6364bd80c4.app.lhr.life';
       this.mode='live';
       this.pages=true;
       const badge=document.querySelector('#modeBadgeText,#connBadge');
