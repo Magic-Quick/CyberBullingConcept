@@ -18,6 +18,7 @@ ENTRIES = (
     'teaser.html',
     'interactive_game/host.html',
     'interactive_game/play.html',
+    'game-portal/index.html',
 )
 LIVE_GAME_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json', '.png', '.webp'}
 LIVE_GAME_EXCLUDED = {'server.mjs', 'session_db.json'}
@@ -32,6 +33,9 @@ def build_package(output: Path) -> dict:
         for path in live_game_dir.rglob('*'):
             if path.is_file() and path.suffix.lower() in LIVE_GAME_PUBLIC_EXTS and path.name not in LIVE_GAME_EXCLUDED:
                 candidates.append(path)
+    new_year_dir = ROOT / 'repo' / 'dist-new-year'
+    if new_year_dir.is_dir():
+        candidates.extend(path for path in new_year_dir.rglob('*') if path.is_file())
     for path in candidates:
         if not path.resolve().is_relative_to(ROOT):
             raise ValueError('Asset resolves outside the project')
