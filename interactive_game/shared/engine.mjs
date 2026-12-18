@@ -1,4 +1,4 @@
-import { GAME_CONFIG, ROUNDS, ENDINGS, pickEndingByScore } from './game_data.mjs?v=ny34';
+import { GAME_CONFIG, ROUNDS, ENDINGS, pickEndingByScore } from './game_data.mjs?v=ny35';
 
 export function normalizeName(name) {
   return String(name || '').trim().replace(/\s+/g, ' ');
@@ -226,12 +226,14 @@ export function rankedSuggestions(votes) {
 
 export function submitVote(state, voterId, optionId) {
   const game = state.embeddedGame;
-  if (state.phase==='prologue' && game?.kind==='input' && game.show==='chgk') {
+  if (state.phase==='prologue' && game?.kind==='input' && ['chgk','pole_chudes'].includes(game.show)) {
     if (!state.players.some(p=>p.id===voterId) || optionId?.key!==game.key)
       return {ok:false,error:'Вопрос уже сменился. Обновите пульт.'};
     const raw=optionId?.text;
     if (typeof raw!=='string' || raw.length>80 || !answerKey(raw))
       return {ok:false,error:'Введите ответ длиной до 80 символов.'};
+    if(game.show==='pole_chudes' && !/^\p{L}+$/u.test(raw.trim()))
+      return {ok:false,error:'Введите букву или слово без пробелов.'};
     state.votes[voterId]=raw.trim().replace(/\s+/gu,' ');
     state.updatedAt=Date.now();
     return {ok:true};
@@ -712,7 +714,7 @@ export function buildPublicSnapshot(state, onlineSet = null) {
     onlineCount,
     selectedPlayer: state.selectedPlayer,
     voteSummary,
-    suggestions: state.embeddedGame?.kind==='input' && state.embeddedGame.show==='chgk'
+    suggestions: state.embeddedGame?.kind==='input' && ['chgk','pole_chudes'].includes(state.embeddedGame.show)
       ? rankedSuggestions(state.votes) : [],
     votedPlayerIds: Object.keys(state.votes || {}),
     poleState: state.poleState,

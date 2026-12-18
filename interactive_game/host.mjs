@@ -1,5 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny34';
-import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny34';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny36';
+import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny36';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -63,7 +63,7 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny34';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny36';
 let chroniclesMounted = false;
 let pendingRubric = null;
 let pendingSceneJump = null;
@@ -757,14 +757,25 @@ function escapeHtml(str) {
 function renderPlayers(snap) {
   const panel=document.getElementById('expertPanel');
   const game=snap.embeddedGame;
-  panel.hidden=game?.kind!=='input'||game.show!=='chgk';
+  const pole=game?.show==='pole_chudes';
+  panel.hidden=game?.kind!=='input'||(!pole&&game.show!=='chgk');
+  panel.querySelector('.sidebar-section-title').textContent=pole?'Версии игроков':'Версии знатоков';
   const list=document.getElementById('expertList');
   const suggestions=snap.suggestions||[];
   const signature=JSON.stringify([game?.key,suggestions]);
   if(list.dataset.signature!==signature){
     list.dataset.signature=signature;
     list.textContent=suggestions.length?'':'Ждём ответы с пультов';
-    for(const {text,count} of suggestions){
+    const groups=pole ? [['Буквы',suggestions.filter(s=>[...s.text].length===1)],
+      ['Слова',suggestions.filter(s=>[...s.text].length>1)]] : [['',suggestions]];
+    for(const [label,items] of groups){
+      if(label&&items.length){
+        const heading=document.createElement('strong');
+        heading.style.gridColumn='1 / -1';
+        heading.textContent=label;
+        list.append(heading);
+      }
+      for(const {text,count} of items){
       const item=document.createElement('button');
       item.type='button';
       item.title='Подставить в поле ответа без отправки';
@@ -777,9 +788,11 @@ function renderPlayers(snap) {
         const input=doc.querySelector('.chronicles-answerline input');
         if(!input||input.disabled)return;
         input.value=text;
+        if(pole)input.dispatchEvent(new doc.defaultView.Event('input',{bubbles:true}));
         input.focus();
       };
       list.append(item);
+      }
     }
   }
   const players = snap.players || [];

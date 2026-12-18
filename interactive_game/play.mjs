@@ -1,5 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny34';
-import { ENDINGS } from './shared/game_data.mjs?v=ny34';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny36';
+import { ENDINGS } from './shared/game_data.mjs?v=ny36';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
 const TOKEN_KEY = 'plbx_live_player_token_v1';
@@ -215,17 +215,17 @@ function renderPlayerScreenBody(snap) {
       }
 
       // Keep the live input mounted while other players submit their versions.
-      if (eg.kind==='input' && showFormat==='chgk') {
+      if (eg.kind==='input' && ['chgk','pole_chudes'].includes(showFormat)) {
         const key=JSON.stringify([snap.sessionId,eg.key,myPlayer.id]);
         if (playView.querySelector('#expertForm')?.dataset.key===key) return;
         playView.innerHTML=`
-          <section class="player-stage-frame" data-show="chgk">
+          <section class="player-stage-frame" data-show="${showFormat}">
             <div class="player-bg-layer"><img src="${escapeHtml(bgSrc)}" alt=""></div>
             <div class="stage-vignette"></div>
             <div class="stage-layer">
               <div class="stage-center">${questionHtml}${contextHtml}</div>
               <form id="expertForm" class="stage-bottom">
-                <label for="expertText">Ваша версия</label>
+                <label for="expertText">${showFormat==='pole_chudes'?'Буква или слово целиком':'Ваша версия'}</label>
                 <div><input id="expertText" maxlength="80" autocomplete="off" required enterkeyhint="send">
                 <button class="btn btn-primary" type="submit">Отправить</button></div>
                 <output aria-live="polite">Окончательный ответ даёт ведущий</output>
