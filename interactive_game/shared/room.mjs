@@ -1,11 +1,12 @@
-
+import {connectRelay} from './relay.mjs?v=ny-live-3';
+const relayUrl = '';
 import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady} from './engine.mjs';
 
 export class BrowserRoom {
   constructor(transport, room) {
     this.transport = transport;
     this.host = !!document.querySelector('#modeBadgeText');
-    this.room = room;
+
     this.badge = document.querySelector('#modeBadgeText,#connBadge');
     this.button = document.querySelector('#registerForm button');
     this.id = 'plbx-ny27-8139be-' + room;
@@ -15,10 +16,9 @@ export class BrowserRoom {
   }
 
   status(text, ready = false) {
-    this.badge.textContent = this.host ? `Комната ${this.room} · ${text}` : text;
+    this.badge.textContent = text;
     if (this.host) {
       document.getElementById('copyPlayLinkBtn').disabled = !ready;
-      document.getElementById('newRoomBtn').hidden = !text.includes('уже занята');
     }
     if (this.button) {
       this.button.disabled = !ready;
@@ -27,7 +27,7 @@ export class BrowserRoom {
   }
 
   start() {
-    this.status(this.host ? 'Подключаем комнату…' : 'Ждём ведущего…');
+    this.status(this.host ? 'Подключаем комнату…' : 'Ожидаем ведущего…');
     if (this.host) {
       this.state = createInitialState();
       try {
@@ -38,7 +38,8 @@ export class BrowserRoom {
     }
     const ready = new Promise(resolve => { this.ready = resolve; });
     if (this.host) this.ready(); // Lobby and playback never wait for the signalling service.
-    this.connect();
+    if (relayUrl && !this.transport.roomName) connectRelay(this,relayUrl);
+    else this.connect();
     this.timer = setInterval(() => {
       for (const link of this.links) {
         if (Date.now() - link.lastSeen > 35000) link.close();
@@ -82,8 +83,8 @@ export class BrowserRoom {
     },20000);
     peer.on('error', e => {
       if (peer !== this.peer || this.stopped) return;
-      if (e.type === 'unavailable-id') return retry('Комната уже занята. Проверьте вкладку ведущего.');
-      if (!this.host && !this.link?.open) retry('Ждём ведущего…');
+      if (e.type === 'unavailable-id') return retry('Ведущий уже подключён. Закройте прежнюю вкладку ведущего.');
+      if (!this.host && !this.link?.open) retry('Ожидаем ведущего…');
       else if (peer.destroyed) retry('Нет связи. Повтор подключения…');
     });
     peer.on('disconnected', () => {

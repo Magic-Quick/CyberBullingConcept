@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny-room-2';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny-live-3';
 import { ENDINGS, ROUNDS } from './shared/game_data.mjs';
 
 const transport = new LiveGameTransport();
@@ -1173,7 +1173,6 @@ async function boot() {
     updateAdminBar(snap);
   });
 
-  document.getElementById('newRoomBtn').addEventListener('click', () => location.assign('host.html'));
   // Topbar actions
   document.getElementById('muteBtn').addEventListener('click', () => setMute(!isMuted));
   document.getElementById('copyPlayLinkBtn').addEventListener('click', async () => {

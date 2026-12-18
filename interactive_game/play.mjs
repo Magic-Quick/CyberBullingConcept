@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny-room-2';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny-live-3';
 import { ENDINGS } from './shared/game_data.mjs';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
@@ -464,18 +464,6 @@ registerForm.addEventListener('submit', ev => {
 
 async function boot() {
   const mode = await transport.init();
-  if (mode === 'choose-room') {
-    connBadge.textContent = 'Вход в комнату';
-    registerView.classList.add('hidden');
-    document.getElementById('chooseRoom').hidden = false;
-    document.getElementById('roomForm').addEventListener('submit', event => {
-      event.preventDefault();
-      const url = new URL(location.href);
-      url.searchParams.set('room', document.getElementById('roomCode').value.trim());
-      location.assign(url);
-    });
-    return;
-  }
   document.getElementById('startGameBtn').disabled = false;
   connBadge.textContent = mode !== 'local' ? 'LIVE' : 'DEMO';
   connBadge.className = mode !== 'local' ? 'badge badge-green' : 'badge badge-amber';

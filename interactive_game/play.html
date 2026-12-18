@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>УЧАСТНИК // СЫГРАВШИЙ В ЯЩИК — ЛАЙВ-ШОУ</title>
   <link rel="stylesheet" href="shared/styles.css?v=20261216_7">
-  <style>#chooseRoom[hidden]{display:none}</style>
+
 </head>
 <body>
   <div class="crt-scanlines"></div>
@@ -22,13 +22,6 @@
       <span id="connBadge" class="badge">...</span>
     </header>
 
-    <section id="chooseRoom" class="player-card" hidden>
-      <form id="roomForm" style="display:grid;gap:14px">
-        <label for="roomCode">Введите код комнаты с экрана ведущего или откройте ссылку, которую он прислал.</label>
-        <input id="roomCode" class="player-input" type="text" inputmode="numeric" pattern="[0-9]{9}" maxlength="9" placeholder="9 цифр" required>
-        <button class="btn btn-primary" type="submit">Подключиться</button>
-      </form>
-    </section>
     <!-- Registration View -->
     <section id="registerView" class="player-card">
       <div style="text-align:center;">
@@ -61,6 +54,6 @@
     <section id="playView" class="hidden" style="display:flex; flex-direction:column; gap:12px;"></section>
   </div>
 
-  <script type="module" src="play.mjs?v=ny-room-2"></script>
+  <script type="module" src="play.mjs?v=ny-live-3"></script>
 </body>
 </html>
