@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny-seat-2';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny-net-1';
 import { ENDINGS } from './shared/game_data.mjs';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
@@ -464,6 +464,7 @@ registerForm.addEventListener('submit', ev => {
 
 async function boot() {
   const mode = await transport.init();
+  document.getElementById('startGameBtn').disabled = false;
   connBadge.textContent = mode !== 'local' ? 'LIVE' : 'DEMO';
   connBadge.className = mode !== 'local' ? 'badge badge-green' : 'badge badge-amber';
 

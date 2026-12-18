@@ -60,7 +60,7 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io' || params.has('room')){
-      const {BrowserRoom} = await import('./room.mjs');
+      const {BrowserRoom} = await import('./room.mjs?v=ny-net-1');
       this.roomName = params.get('room')?.match(/^[a-zA-Z0-9-]{1,48}$/)?.[0] || 'main';
       this.room = new BrowserRoom(this,this.roomName);
       this.mode = 'peer';

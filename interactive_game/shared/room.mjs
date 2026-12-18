@@ -1,4 +1,4 @@
-import Peer from './peer.mjs';
+
 import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady} from './engine.mjs';
 
 export class BrowserRoom {
@@ -22,7 +22,7 @@ export class BrowserRoom {
   }
 
   start() {
-    this.status(this.host ? 'Создаём комнату…' : 'Ждём ведущего…');
+    this.status(this.host ? 'Подключаем комнату…' : 'Ждём ведущего…');
     if (this.host) {
       this.state = createInitialState();
       try {
@@ -32,6 +32,7 @@ export class BrowserRoom {
       this.transport.scheduleLocalCountdown(this.state);
     }
     const ready = new Promise(resolve => { this.ready = resolve; });
+    if (this.host) this.ready(); // Lobby and playback never wait for the signalling service.
     this.connect();
     this.timer = setInterval(() => {
       for (const link of this.links) {
@@ -49,11 +50,23 @@ export class BrowserRoom {
     return ready;
   }
 
-  connect() {
-    if (this.stopped) return;
+  async connect() {
+    if (this.stopped || this.link?.open || this.peer) return;
+    let Peer;
+    try { ({default:Peer} = await import('./peer.mjs')); }
+    catch {
+      if (!this.stopped && !this.link?.open) {
+        this.status('Не загружен модуль интернет-связи. Повторяем…');
+        this.retry = setTimeout(()=>this.connect(),5000);
+      }
+      return;
+    }
+    if (this.stopped || this.link?.open || this.peer) return;
     const peer = this.peer = new Peer(this.host ? this.id : crypto.randomUUID());
+    let everOpened = false;
     const retry = (text) => {
       if (this.stopped || peer !== this.peer) return;
+      clearTimeout(watchdog);
       this.peer = null;
       this.status(text);
       peer.destroy();
@@ -63,12 +76,15 @@ export class BrowserRoom {
       if (!peer.open && peer === this.peer && !this.links.size) retry('Нет связи. Повтор подключения…');
     },20000);
     peer.on('error', e => {
+      if (peer !== this.peer || this.stopped) return;
       if (e.type === 'unavailable-id') return retry('Комната уже занята. Проверьте вкладку ведущего.');
       if (!this.host && !this.link?.open) retry('Ждём ведущего…');
       else if (peer.destroyed) retry('Нет связи. Повтор подключения…');
     });
     peer.on('disconnected', () => {
-      if (this.host) this.status('Восстанавливаем связь для новых участников…');
+      if (this.stopped || this.peer !== peer) return;
+      if (!everOpened) return retry('Не удалось подключиться к PeerJS. Повторяем…');
+      if (this.host) this.status('Нет связи с PeerJS. Повторное подключение…');
       const reconnect = () => {
         if (peer !== this.peer || this.stopped || !peer.disconnected) return;
         if (peer.destroyed) return retry('Переподключение…');
@@ -82,6 +98,8 @@ export class BrowserRoom {
       else link.close();
     });
     peer.on('open', () => {
+      if (this.stopped || this.peer !== peer) return;
+      everOpened = true;
       clearTimeout(watchdog);
       if (this.host) {
         this.status('LIVE · Комната открыта. Не закрывайте вкладку');

@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny-nav-1';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny-net-1';
 import { ENDINGS, ROUNDS } from './shared/game_data.mjs';
 
 const transport = new LiveGameTransport();
