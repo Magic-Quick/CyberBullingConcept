@@ -1,5 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny37';
-import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny37';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny38';
+import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny38';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -63,7 +63,7 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny37';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny38';
 let chroniclesMounted = false;
 let pendingRubric = null;
 let pendingSceneJump = null;
@@ -1299,7 +1299,7 @@ async function boot() {
 
 boot();
 
-import {lines,recordDecision} from './shared/verdict.mjs?v=ny37';
+import {lines,recordDecision} from './shared/verdict.mjs?v=ny38';
 window.addEventListener('ny-verdict',({detail})=>{
   const result=recordDecision(detail,currentSnapshot);
   if(result)detail.show=()=>presentVerdict(result,detail.muted);
