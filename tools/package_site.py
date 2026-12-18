@@ -44,6 +44,12 @@ def build_package(output: Path) -> dict:
             raise ValueError('Asset resolves outside the project')
     selected = {ROOT / name for name in ENTRIES}
     selected.add(ROOT / '.nojekyll')
+    # Host verdicts use runtime IDs, independent of the developer page.
+    for index in range(10):
+        voice = portal_dir / 'assets' / 'verdict' / f'{index}.mp3'
+        if not voice.is_file():
+            raise FileNotFoundError(voice)
+        selected.add(voice)
     queue = [ROOT / name for name in ENTRIES]
     inspected = set()
     while queue:
