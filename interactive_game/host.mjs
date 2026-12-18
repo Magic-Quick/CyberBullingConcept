@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=17stream';
+import { LiveGameTransport } from './shared/transport.mjs?v=17open';
 import { ENDINGS } from './shared/game_data.mjs';
 
 const transport = new LiveGameTransport();

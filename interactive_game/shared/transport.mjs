@@ -68,20 +68,6 @@ export class LiveGameTransport {
         badge.textContent='Нет связи с сервером. Повтор подключения…';
         await retry();
       }
-      if(document.getElementById('modeBadgeText')){
-        const key='host:'+this.apiBase;
-        let code=sessionStorage.getItem(key);
-        while(true){
-          if(!code)code=prompt('Введите код ведущего');
-          if(!code){location.replace('../game-portal/');return new Promise(()=>{});}
-          const result=await this.fetchJson('/api/health',{method:'POST',body:JSON.stringify({hostCode:code.trim()})}).catch(()=>null);
-          if(result?.ok)break;
-          if(!result){await retry();continue;}
-          code=null;alert('Неверный код ведущего');
-        }
-        this.hostCode=code.trim();
-        sessionStorage.setItem(key,this.hostCode);
-      }
       let previous='';
       const poll=async()=>{
         let snap;
@@ -232,8 +218,6 @@ export class LiveGameTransport {
   }
 
   async fetchJson(path, options = {}) {
-    if(this.pages && options.body && this.hostCode)
-      options={...options,body:JSON.stringify({...JSON.parse(options.body),hostCode:this.hostCode})};
     const resp = await fetch(`${this.apiBase}${path}`, {
       headers: options.body ? { 'Content-Type': 'application/json' } : {},
       cache:'no-store',signal:AbortSignal.timeout(8000),
