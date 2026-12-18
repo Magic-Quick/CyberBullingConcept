@@ -33,6 +33,9 @@ def build_package(output: Path) -> dict:
         for path in live_game_dir.rglob('*'):
             if path.is_file() and path.suffix.lower() in LIVE_GAME_PUBLIC_EXTS and path.name not in LIVE_GAME_EXCLUDED:
                 candidates.append(path)
+    portal_dir = ROOT / 'game-portal'
+    if portal_dir.is_dir():
+        candidates.extend(path for path in portal_dir.rglob('*') if path.is_file())
     new_year_dir = ROOT / 'repo' / 'dist-new-year'
     if new_year_dir.is_dir():
         candidates.extend(path for path in new_year_dir.rglob('*') if path.is_file())
@@ -52,10 +55,12 @@ def build_package(output: Path) -> dict:
         for candidate in candidates:
             relative = candidate.relative_to(ROOT).as_posix()
             # Vite sometimes emits new URL('hashed-name', document.baseURI).
-            referenced = relative in text or (candidate.parent == ROOT / 'assets' and candidate.name in text)
+            referenced = relative in text or (candidate.parent in (ROOT / 'assets', portal_dir) and candidate.name in text)
             if not referenced and candidate.is_relative_to(live_game_dir):
                 rel_live = candidate.relative_to(live_game_dir).as_posix()
                 referenced = rel_live in text or candidate.name in text
+            if not referenced and candidate.is_relative_to(portal_dir):
+                referenced = candidate.relative_to(portal_dir).as_posix() in text
             if referenced and candidate not in selected:
                 selected.add(candidate)
                 if candidate.suffix.lower() in ('.css', '.js', '.mjs', '.json', '.html', '.svg'):
