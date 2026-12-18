@@ -103,7 +103,7 @@ export class BrowserRoom {
       if (this.host) link.send({type:'state', snapshot:buildPublicSnapshot(this.state,this.online())});
       else {
         this.status('LIVE', true);
-        if (this.identity) this.register(this.identity.name,this.identity.token);
+        if (this.identity) this.register(this.identity.name,this.identity.token).then(result=>this.transport.onResume?.(result));
         this.ready();
       }
     });
@@ -130,7 +130,10 @@ export class BrowserRoom {
       }
       let result;
       if (msg.type === 'register' && typeof msg.name === 'string') {
-        result = registerPlayer(this.state,msg.name,msg.token,[]);
+        const current = this.state.players.find(p=>p.id===link.playerId);
+        const online = this.online();
+        if (current) online.delete(current.id);
+        result = registerPlayer(this.state,current?.name ?? msg.name,current?.token ?? msg.token,[],online);
         if (result.ok) {
           link.playerId = result.player.id;
           result = {ok:true,player:result.player,token:result.token};

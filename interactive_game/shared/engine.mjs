@@ -87,7 +87,12 @@ export function computeVoteSummary(state) {
   };
 }
 
-export function registerPlayer(state, rawName, existingToken, whitelistNames = []) {
+export function nameInUse(name) {
+  return { ok: false, code: 'NAME_IN_USE',
+    error: `«${name}» уже в игре. Закройте пульт в другой вкладке или браузере и повторите вход здесь.` };
+}
+
+export function registerPlayer(state, rawName, existingToken, whitelistNames = [], online = null) {
   const name = normalizeName(rawName);
   if (!name || name.length < 2) {
     return { ok: false, error: 'Введите имя из Slack (минимум 2 символа).' };
@@ -96,17 +101,17 @@ export function registerPlayer(state, rawName, existingToken, whitelistNames = [
     return { ok: false, error: 'Имя слишком длинное (максимум 48 символов).' };
   }
 
-  // Reconnect by token
-  if (existingToken) {
-    const byToken = state.players.find((p) => p.token === existingToken);
-    if (byToken) {
-      return { ok: true, player: sanitizePlayer(byToken), token: byToken.token, reconnected: true };
-    }
+  // A saved browser identity is shared by tabs. Only a free seat can be resumed.
+  const key = name.toLowerCase();
+  const seat = state.players.find(p => normalizeName(p.name).toLowerCase() === key);
+  if (seat && online?.has(seat.id)) return nameInUse(seat.name);
+  if (existingToken && seat?.token === existingToken) {
+    return { ok: true, player: sanitizePlayer(seat), token: seat.token, reconnected: true };
   }
 
   // Check strict whitelist if enabled
   if (state.strictWhitelist && Array.isArray(whitelistNames) && whitelistNames.length > 0) {
-    const allowed = whitelistNames.some((w) => normalizeName(w) === name);
+    const allowed = whitelistNames.some((w) => normalizeName(w).toLowerCase() === key);
     if (!allowed) {
       return {
         ok: false,
@@ -115,15 +120,14 @@ export function registerPlayer(state, rawName, existingToken, whitelistNames = [
     }
   }
 
-  // Anti-duplicate check (case-insensitive normalized)
-  const lower = name.toLowerCase();
-  const duplicate = state.players.find((p) => p.name.toLowerCase() === lower);
-  if (duplicate) {
-    return {
-      ok: false,
-      error: `Имя «${duplicate.name}» уже зарегистрировано (#${String(duplicate.number).padStart(2, '0')}). Двойные аккаунты запрещены.`,
-    };
+  if (seat && online) {
+    // The previous controller has disconnected. Keep its number, vote and score.
+    seat.token = 'tok_' + globalThis.crypto.randomUUID();
+    state.updatedAt = Date.now();
+    return { ok: true, player: sanitizePlayer(seat), token: seat.token, reconnected: true };
   }
+
+  if (seat) return nameInUse(seat.name);
 
   const number = state.nextPlayerNumber++;
   const id = 'p_' + number + '_' + Math.random().toString(36).slice(2, 7);
@@ -158,6 +162,9 @@ export function kickPlayer(state, playerId) {
 export function startPrologue(state, stage = 'opening') {
   state.phase = 'prologue';
   state.prologueStage = stage;
+  state.embeddedGame = null;
+  state.poleState = null;
+  state.endingId = null;
   state.roundIndex = -1;
   state.selectedPlayer = null;
   state.votes = {};
@@ -318,7 +325,7 @@ export function syncEmbeddedGame(state, payload) {
     kind: payload.kind === 'choices' ? 'choices' : 'input',
     show: payload.show || 'millionaire',
     question: String(payload.question || ''),
-    image: payload.image || '../assets/ai_lord_throne_book_reading_narrator-BayNhaMA.webp',
+    image: payload.image || '../web_assets/images/ship_cistam.png',
     contextImage: payload.contextImage || null,
     options: Array.isArray(payload.options) ? payload.options : [],
     tieBreak: null,

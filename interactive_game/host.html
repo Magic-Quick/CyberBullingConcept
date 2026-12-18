@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кибербуллинг · Экран ведущего</title>
-  <link rel="stylesheet" href="shared/styles.css?v=ny2027_1">
+  <link rel="stylesheet" href="shared/styles.css?v=ny-score-1">
 </head>
 <body>
   <div class="crt-scanlines"></div>
@@ -22,11 +22,12 @@
       </div>
 
       <div class="host-meta">
-        <span class="badge badge-cyan" id="playersBadge">Игроков: 0</span>
-        <span class="badge badge-green" id="scoreBadge">Очки: 0 / 3</span>
         <button class="btn btn-sm" id="copyPlayLinkBtn" type="button">📋 Ссылка для участников</button>
         <button class="btn btn-sm" id="muteBtn" type="button" hidden>🔊 Звук: ВКЛ</button>
-        <button class="btn btn-sm" id="toggleSidebarBtn" type="button">👥 Панель</button>
+        <label class="btn btn-sm admin-toggle-label" title="Показать или скрыть нижнюю панель администратора">
+          <input type="checkbox" id="adminPanelToggle" checked>
+          <span>Админ</span>
+        </label>
       </div>
     </header>
 
@@ -58,13 +59,10 @@
         </div>
       </section>
 
-      <!-- Sidebar: Players & Quick Jump -->
+      <!-- Players below the stage -->
       <aside class="host-sidebar" id="hostSidebar">
         <div>
-          <div class="sidebar-section-title">Участники в игре (<span id="sidebarPlayerCount">0</span>)</div>
-          <div style="font-size:12px; color:var(--muted); margin:6px 0 8px;">
-            Голос ведущего в обычной ситуации = <strong>1 голос</strong>. При «почти поровну» решение принимает Ведущий.
-          </div>
+          <div class="sidebar-section-title">Участники в игре</div>
           <div class="player-list" id="playerList">
             <div style="color:var(--dim); font-size:13px;">Пока никого нет. Отправьте ссылку участникам.</div>
           </div>
@@ -78,11 +76,7 @@
             <button class="btn btn-sm" id="jumpR1Btn" type="button">1️⃣ Рубрика I · Миллионер</button>
             <button class="btn btn-sm" id="jumpR2Btn" type="button">2️⃣ Рубрика II · Поле чудес</button>
             <button class="btn btn-sm" id="jumpR3Btn" type="button">3️⃣ Рубрика III · ЧГК</button>
-            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; margin-top:4px;">
-              <button class="btn btn-sm" data-ending="ending_1" type="button">Конц. 1</button>
-              <button class="btn btn-sm" data-ending="ending_2" type="button">Конц. 2</button>
-              <button class="btn btn-sm" data-ending="ending_3" type="button">Конц. 3</button>
-            </div>
+
           </div>
         </div>
 
@@ -102,8 +96,24 @@
       <div class="dock-group" id="dockPrimary"></div>
       <div class="dock-group" id="dockSecondary"></div>
     </footer>
+
+    <!-- Admin Panel (toggled by checkbox) -->
+    <aside class="host-admin-bar" id="hostAdminBar" aria-label="Панель администратора">
+      <div class="dock-group">
+        <span class="mono admin-bar-title">АДМИН</span>
+        <button class="btn btn-sm btn-primary" id="adminSolveBtn" type="button">✅ Дать правильный ответ</button>
+      </div>
+      <div class="dock-group">
+        <span class="badge badge-cyan" id="playersBadge">Онлайн: 0</span>
+        <div class="score-control" role="group" aria-label="Очки команды">
+          <button class="btn btn-sm" id="scoreMinus" aria-label="Убавить очко" type="button" disabled>−</button>
+          <span id="scoreBadge" class="mono" aria-live="polite">Очки: 0 / 3</span>
+          <button class="btn btn-sm" id="scorePlus" aria-label="Добавить очко" type="button" disabled>+</button>
+        </div>
+      </div>
+    </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=18peer"></script>
+  <script type="module" src="host.mjs?v=ny-score-1"></script>
 </body>
 </html>

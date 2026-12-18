@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=18peer';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny-seat-2';
 import { ENDINGS } from './shared/game_data.mjs';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
@@ -130,7 +130,7 @@ function renderPlayerScreenBody(snap) {
       ` : '');
 
       const showFormat = eg.show || (eg.kind === 'choices' ? 'millionaire' : 'pole_chudes');
-      const bgSrc = eg.image || '../assets/ai_lord_throne_book_reading_narrator-BayNhaMA.webp';
+      const bgSrc = eg.image || '../web_assets/images/ship_cistam.png';
       const contextHtml = eg.contextImage ? `
         <div class="player-context-wrap">
           <img class="player-context-img" src="${escapeHtml(eg.contextImage)}" alt="Контекст вопроса">
@@ -418,17 +418,48 @@ function renderPlayerScreenBody(snap) {
   }
 }
 
-registerForm.addEventListener('submit', async (ev) => {
-  ev.preventDefault();
-  showRegisterError('');
-  const name = slackNameInput.value.trim();
-  const res = await transport.register(name, myToken);
+let signingIn = false;
+function finishLogin(res) {
   if (!res.ok) {
+    // A second tab shares localStorage with the first. Never erase its saved login.
+    if (myPlayer) {
+      myPlayer = null;
+      transport.setPresencePlayerId('');
+      playerIdentity.textContent = 'Не зарегистрирован';
+      registerView.classList.remove('hidden');
+      playView.classList.add('hidden');
+    }
     showRegisterError(res.error || 'Ошибка регистрации.');
     return;
   }
+  showRegisterError('');
   setRegisteredPlayer(res.player, res.token);
   if (lastSnap?.players?.some(p=>p.id===myPlayer.id)) renderPlayerScreen(lastSnap);
+}
+transport.onResume = finishLogin;
+
+async function signIn(name, automatic = false) {
+  if (signingIn || myPlayer) return;
+  signingIn = true;
+  showRegisterError('');
+  try {
+    let result = await transport.register(name, myToken);
+    if (automatic && result.code === 'NAME_IN_USE') {
+      // A reload can briefly overlap the old connection.
+      await new Promise(resolve => setTimeout(resolve, 450));
+      result = await transport.register(name, myToken);
+    }
+    finishLogin(result);
+  } catch {
+    showRegisterError('Не удалось подключиться. Повторите вход.');
+  } finally {
+    signingIn = false;
+  }
+}
+
+registerForm.addEventListener('submit', ev => {
+  ev.preventDefault();
+  signIn(slackNameInput.value.trim());
 });
 
 async function boot() {
@@ -442,12 +473,8 @@ async function boot() {
   if (myToken && savedInfoRaw) {
     try {
       const saved = JSON.parse(savedInfoRaw);
-      const res = await transport.register(saved.name, myToken);
-      if (res.ok) {
-        setRegisteredPlayer(res.player, res.token);
-      } else {
-        clearRegisteredPlayer();
-      }
+      slackNameInput.value = saved.name;
+      await signIn(saved.name, true);
     } catch {
       clearRegisteredPlayer();
     }

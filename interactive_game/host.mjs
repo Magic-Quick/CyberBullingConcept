@@ -1,5 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=18peer';
-import { ENDINGS } from './shared/game_data.mjs';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny-nav-1';
+import { ENDINGS, ROUNDS } from './shared/game_data.mjs';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -37,6 +37,23 @@ let lastCountdownActive = false;
 const modeBadgeText = document.getElementById('modeBadgeText');
 const playersBadge = document.getElementById('playersBadge');
 const scoreBadge = document.getElementById('scoreBadge');
+const scoreMinus = document.getElementById('scoreMinus');
+const scorePlus = document.getElementById('scorePlus');
+
+function renderScore(snap) {
+  const film = snap.phase === 'prologue';
+  const doc = film && chroniclesEmbed.querySelector('iframe')?.contentDocument;
+  const value = film ? doc?.documentElement?.dataset.teamScore : undefined;
+  const score = film ? Number(value ?? 0) : snap.score;
+  scoreBadge.textContent = `Очки: ${score} / ${snap.maxScore}`;
+  scoreMinus.disabled = value == null || score <= 0;
+  scorePlus.disabled = value == null || score >= snap.maxScore;
+}
+
+function adjustScore(delta) {
+  const doc = chroniclesEmbed.querySelector('iframe')?.contentDocument;
+  if (doc) doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-adjust-score', {detail:delta}));
+}
 const phaseBadge = document.getElementById('phaseBadge');
 const voteProgressBadge = document.getElementById('voteProgressBadge');
 const countdownBanner = document.getElementById('countdownBanner');
@@ -48,6 +65,104 @@ const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
 const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny2027_1';
 let chroniclesMounted = false;
+let pendingRubric = null;
+let pendingSceneJump = null;
+
+function clearNavigation() {
+  pendingSceneJump = null;
+  pendingRubric = null;
+  pendingHostChoice = null;
+  lastEmbeddedSig = '';
+  lastClickedEmbeddedKey = '';
+  lastEvaluatedEmbeddedKey = '';
+  stopProloguePlayback();
+  sfxAudio.pause();
+  sfxAudio.currentTime = 0;
+  updateCountdownUI(null);
+}
+
+function restartShow() {
+  clearNavigation();
+  unmountChroniclesPlayer();
+  transport.hostAction('start_prologue', { stage: 'opening' });
+}
+
+function continueShow(snap) {
+  const next = snap.roundIndex + 1;
+  if (next < snap.totalRounds) jumpToRubric(next);
+  else jumpToScene(snap.score >= ENDINGS.ending_1.minScore ? 'NY-END-GOOD' :
+    snap.score >= ENDINGS.ending_2.minScore ? 'NY-END-NEUTRAL' : 'NY-END-BAD');
+}
+
+function jumpToScene(sceneId) {
+  clearNavigation();
+  pendingSceneJump = sceneId;
+  if (currentSnapshot?.phase !== 'prologue') {
+    transport.hostAction('start_prologue', { stage: 'prologue' });
+  } else {
+    applySceneJump();
+  }
+}
+
+function applySceneJump() {
+  if (!pendingSceneJump) return;
+  const iframe = chroniclesEmbed?.querySelector('iframe');
+  const doc = iframe?.contentDocument;
+  if (!doc?.querySelector('.chronicles-game')) return; // Player still loading.
+  const sceneId = pendingSceneJump;
+  pendingSceneJump = null;
+  pendingHostChoice = null;
+  doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-jump-scene', { detail: { sceneId } }));
+}
+
+function adminGiveCorrectAnswer() {
+  const snap = currentSnapshot;
+  if (!snap) return;
+  if (snap.phase === 'prologue') {
+    const iframe = chroniclesEmbed?.querySelector('iframe');
+    const doc = iframe?.contentDocument;
+    if (!doc) return;
+    pendingHostChoice = null;
+    doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-solve-game'));
+    return;
+  }
+  if (snap.phase === 'round_active' || snap.phase === 'round_tiebreak') {
+    const round = ROUNDS[snap.roundIndex] || snap.currentRound;
+    if (!round) return;
+    if (round.type === 'pole_chudes') {
+      transport.hostAction('pole_word', { forceResult: 'win' });
+    } else if (round.correctOptionId) {
+      transport.hostAction('host_decide', { optionId: round.correctOptionId });
+    }
+  }
+}
+
+function updateAdminBar(snap) {
+  const solveBtn = document.getElementById('adminSolveBtn');
+  if (!solveBtn || !snap) return;
+  const canSolve = snap.phase === 'prologue' || snap.phase === 'round_active' || snap.phase === 'round_tiebreak';
+  solveBtn.disabled = !canSolve;
+}
+
+function jumpToRubric(index) {
+  clearNavigation();
+  pendingRubric = index;
+  if (currentSnapshot?.phase !== 'prologue') {
+    transport.hostAction('start_prologue', { stage: 'prologue' });
+  } else {
+    applyRubricJump();
+  }
+}
+
+function applyRubricJump() {
+  if (pendingRubric === null) return;
+  const doc = chroniclesEmbed.querySelector('iframe')?.contentDocument;
+  const marker = doc?.querySelectorAll('.chronicles-stops .game-marker')[pendingRubric];
+  if (!marker) return; // The player may still be loading.
+  pendingRubric = null;
+  pendingHostChoice = null;
+  marker.click();
+}
 let chroniclesWatchTimer = null;
 let lastEmbeddedSig = '';
 let lastClickedEmbeddedKey = '';
@@ -198,7 +313,8 @@ function inspectEmbeddedChroniclesGame(iframe) {
     const gameEl = doc.querySelector('.chronicles-game');
     const isVisible = Boolean(gameEl && !gameEl.hidden && doc.defaultView?.getComputedStyle(gameEl).display !== 'none');
 
-    if (!isVisible) {
+    // A visible question during narration or reaction is not an open vote.
+    if (!isVisible || gameEl.dataset.phase !== 'game_wait') {
       if (lastEmbeddedSig !== 'inactive') {
         lastEmbeddedSig = 'inactive';
         transport.hostAction('sync_embedded_game', { payload: { active: false } });
@@ -206,16 +322,12 @@ function inspectEmbeddedChroniclesGame(iframe) {
       return;
     }
 
-    // The question may already be visible during narration. Open voting only
-    // after the player has entered the actual answer-waiting phase.
-    if (gameEl.dataset.phase !== 'game_wait') return;
-
     const question = (doc.querySelector('#chronicles-game-question')?.textContent || '').trim();
     const bgEl = doc.querySelector('img.chronicles-frame');
     const bgSrc = bgEl && !bgEl.hidden && bgEl.getAttribute('src');
     const image = bgSrc
       ? new URL(bgSrc, iframe.contentWindow.location.href).href
-      : '../assets/ai_lord_throne_book_reading_narrator-BayNhaMA.webp';
+      : '../web_assets/images/ship_cistam.png';
 
     const ctxEl = doc.querySelector('.chronicles-game-media img:not([hidden])');
     const ctxSrc = ctxEl && !ctxEl.hidden && ctxEl.getAttribute('src');
@@ -279,6 +391,8 @@ function mountChroniclesPlayer() {
   chroniclesMounted = true;
   stopMusic();
   voiceAudio.pause();
+  sfxAudio.pause();
+  sfxAudio.currentTime = 0;
   // Clear and hide stage overlay so Lobby controls can never overlap the embedded player
   stageCenter.innerHTML = '';
   stageBottom.innerHTML = '';
@@ -296,9 +410,12 @@ function mountChroniclesPlayer() {
   // The viewer starts playback with its native button so browsers can
   // authorize audio from a real user gesture.
   iframe.addEventListener('load', () => {
+    if (!chroniclesMounted || !iframe.isConnected) return;
     if (isMuted) syncIframeMute(true);
 
     const doc = iframe.contentDocument;
+    doc?.addEventListener('chronicles-score', () => renderScore(currentSnapshot));
+    renderScore(currentSnapshot);
     doc?.addEventListener('chronicles-pick-player', () => { transport.hostAction('pick_fair_player'); });
     doc?.addEventListener('click', (event) => {
       const btn = event.target?.closest?.('.chronicles-choices button');
@@ -330,6 +447,8 @@ function mountChroniclesPlayer() {
         chroniclesWatchTimer = null;
         return;
       }
+      applyRubricJump();
+      applySceneJump();
       inspectEmbeddedChroniclesGame(iframe);
       if (pendingHostChoice) {
         const doc=iframe.contentDocument;
@@ -368,8 +487,7 @@ const stageBottom = document.getElementById('stageBottom');
 const dockPrimary = document.getElementById('dockPrimary');
 const dockSecondary = document.getElementById('dockSecondary');
 const playerListEl = document.getElementById('playerList');
-const sidebarPlayerCount = document.getElementById('sidebarPlayerCount');
-const hostWorkspace = document.getElementById('hostWorkspace');
+
 
 function setMute(muted) {
   isMuted = muted;
@@ -533,7 +651,7 @@ function startPrologueNarration(index = 0) {
     `;
     stageBottom.innerHTML = '';
     document.getElementById('autoStartR1Btn')?.addEventListener('click', () => {
-      transport.hostAction('start_round', { roundIndex: 0 });
+      jumpToRubric(0);
     });
     return;
   }
@@ -630,12 +748,11 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function renderSidebar(snap) {
+function renderPlayers(snap) {
   const players = snap.players || [];
   const onlineCount = snap.onlineCount ?? players.filter((p) => p.online !== false).length;
   playersBadge.textContent = `Онлайн: ${onlineCount}` + (players.length !== onlineCount ? ` / ${players.length}` : '');
-  sidebarPlayerCount.textContent = `${onlineCount} онлайн / ${players.length}`;
-  scoreBadge.textContent = `Очки: ${snap.score} / ${snap.maxScore}`;
+  renderScore(snap);
 
   if (players.length === 0) {
     playerListEl.innerHTML = `<div style="color:var(--dim); font-size:13px;">Пока никого нет. Отправьте ссылку участникам.</div>`;
@@ -690,39 +807,17 @@ function renderStage(snap) {
 
   updateCountdownUI(snap);
 
+  const stageHeader = document.querySelector('.stage-header');
+  if (stageHeader) stageHeader.style.display = '';
+  phaseBadge.style.display = '';
+
   if (snap.phase === 'lobby') {
-    const players = snap.players || [];
-    const onlineCount = snap.onlineCount ?? players.filter((p) => p.online !== false).length;
     phaseBadge.textContent = 'ЛОББИ · ОЖИДАНИЕ ЭКИПАЖА';
     voteProgressBadge.style.display = 'none';
     setStageImage('../web_assets/images/ship_cistam.png');
 
-    const rosterChips = players.length > 0
-      ? players.map((p) => {
-          const isOnline = p.online !== false;
-          return `
-            <div class="lobby-player-chip ${isOnline ? '' : 'offline'}">
-              <span class="live-dot ${isOnline ? '' : 'offline'}" style="width:8px; height:8px;"></span>
-              <span class="mono" style="color:var(--cyan);">#${String(p.number).padStart(2, '0')}</span>
-              <span>${escapeHtml(p.name)}</span>
-            </div>
-          `;
-        }).join('')
-      : `<div class="mono" style="color:var(--muted); font-size:13px;">Ожидание подключений… Отправьте ссылку участникам в общий чат Slack.</div>`;
-
     stageCenter.innerHTML = `
       <img src="../web_assets/images/gui/series_title_logo.png" alt="Сыгравший в ящик" class="lobby-title-logo">
-      <div class="lobby-counter-box">
-        <span class="live-dot ${onlineCount > 0 ? '' : 'offline'}"></span>
-        <div style="text-align:left;">
-          <div class="mono" style="font-size:11px; color:var(--muted); letter-spacing:0.12em;">УЧАСТНИКОВ ОНЛАЙН СЕЙЧАС</div>
-          <div style="display:flex; align-items:baseline; gap:10px;">
-            <span class="lobby-online-num" id="lobbyOnlineNum">${onlineCount}</span>
-            ${players.length !== onlineCount ? `<span class="mono" style="font-size:12px; color:var(--muted);">(всего в списке: ${players.length})</span>` : ''}
-          </div>
-        </div>
-      </div>
-      <div class="lobby-roster-grid" id="lobbyRosterGrid">${rosterChips}</div>
       <div class="lobby-actions">
         <button class="btn btn-primary" id="lobbyStartShowBtn" type="button">
           ▶ НАЧАТЬ ИГРУ (Заставка + Пролог)
@@ -733,15 +828,15 @@ function renderStage(snap) {
       </div>
     `;
     document.getElementById('lobbyStartShowBtn')?.addEventListener('click', () => {
-      transport.hostAction('start_prologue', { stage: 'opening' });
+      restartShow();
     });
     document.getElementById('lobbySkipToR1Btn')?.addEventListener('click', () => {
-      transport.hostAction('start_round', { roundIndex: 0 });
+      jumpToRubric(0);
     });
     stageBottom.innerHTML = `
       <div class="lord-banner"><strong>ИИ-ЛОРД:</strong> ${escapeHtml(snap.lordSpeech)}</div>
     `;
-    if (phaseChanged) stopMusic();
+    if (phaseChanged) clearNavigation();
     return;
   }
 
@@ -793,6 +888,8 @@ function renderStage(snap) {
     ` : '';
 
     if (round.type === 'pole_chudes') {
+      if (stageHeader) stageHeader.style.display = 'none';
+      phaseBadge.style.display = 'none';
       voteProgressBadge.style.display = 'none';
       const ps = snap.poleState;
       const cellsHtml = [...ps.word].map((ch) => {
@@ -801,7 +898,6 @@ function renderStage(snap) {
       }).join('');
 
       stageCenter.innerHTML = `
-        ${spotlightHtml}
         <div class="question-box" style="max-width:860px;">${escapeHtml(round.question)}</div>
         <div class="pole-board">${cellsHtml}</div>
         <div class="mono" style="font-size:13px; color:var(--amber);">
@@ -811,36 +907,18 @@ function renderStage(snap) {
       `;
 
       if (snap.phase === 'round_active') {
-        const keysHtml = round.alphabet.map((letter) => {
-          const isHit = ps.revealedLetters.includes(letter);
-          const isMiss = ps.wrongLetters.includes(letter);
-          const cls = isHit ? 'hit' : (isMiss ? 'miss' : '');
-          return `<button class="pole-key ${cls}" data-letter="${letter}" ${isHit || isMiss ? 'disabled' : ''}>${letter}</button>`;
-        }).join('');
-        stageBottom.innerHTML = `
-          <div class="lord-banner"><strong>ИИ-ЛОРД:</strong> ${escapeHtml(snap.lordSpeech)}</div>
-          <div class="pole-keyboard">${keysHtml}</div>
-        `;
-        stageBottom.querySelectorAll('[data-letter]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            transport.hostAction('pole_letter', { letter: btn.dataset.letter });
-          });
-        });
+        stageBottom.innerHTML = '';
       } else {
-        const res = snap.roundResult;
         const nextLabel = snap.roundIndex + 1 < snap.totalRounds
           ? `▶ Следующая рубрика (${snap.roundIndex + 2} / ${snap.totalRounds})`
           : '🏁 Показать итоговую концовку';
         stageBottom.innerHTML = `
-          <div class="lord-banner" style="border-color:${res?.isCorrect ? 'var(--green)' : 'var(--red)'};">
-            <strong>${res?.isCorrect ? '✅ ВЕРНО:' : '❌ ПРОМАХ:'}</strong> ${escapeHtml(snap.lordSpeech)}
-          </div>
           <div style="display:flex; justify-content:center;">
             <button class="btn btn-primary" id="stageNextRoundBtn" type="button" style="padding:12px 26px; font-size:15px;">${nextLabel}</button>
           </div>
         `;
         document.getElementById('stageNextRoundBtn')?.addEventListener('click', () => {
-          transport.hostAction('next_step');
+          continueShow(snap);
         });
       }
       return;
@@ -908,7 +986,7 @@ function renderStage(snap) {
     `;
 
     document.getElementById('stageNextRoundBtn')?.addEventListener('click', () => {
-      transport.hostAction('next_step');
+      continueShow(snap);
     });
 
     stageBottom.querySelectorAll('[data-opt]').forEach((btn) => {
@@ -1061,21 +1139,12 @@ function renderDock(snap) {
       ? `▶ Следующая рубрика (${snap.roundIndex + 2} / ${snap.totalRounds})`
       : '🏁 Показать итоговую концовку';
     addBtn(dockPrimary, nextLabel, 'btn-primary', () => {
-      transport.hostAction('next_step');
+      continueShow(snap);
     });
     return;
   }
 
   if (snap.phase === 'ending') {
-    addBtn(dockPrimary, 'Концовка 1', snap.endingId === 'ending_1' ? 'btn-primary' : '', () => {
-      transport.hostAction('preview_ending', { endingId: 'ending_1' });
-    });
-    addBtn(dockPrimary, 'Концовка 2', snap.endingId === 'ending_2' ? 'btn-primary' : '', () => {
-      transport.hostAction('preview_ending', { endingId: 'ending_2' });
-    });
-    addBtn(dockPrimary, 'Концовка 3', snap.endingId === 'ending_3' ? 'btn-primary' : '', () => {
-      transport.hostAction('preview_ending', { endingId: 'ending_3' });
-    });
     addBtn(dockSecondary, '↺ Новая игра (игроки остаются)', '', () => {
       transport.hostAction('reset_session', { keepPlayers: true });
     });
@@ -1097,17 +1166,14 @@ async function boot() {
 
   transport.subscribe((snap) => {
     currentSnapshot = snap;
-    renderSidebar(snap);
+    renderPlayers(snap);
     renderStage(snap);
     renderDock(snap);
+    updateAdminBar(snap);
   });
 
-  // Topbar & sidebar actions
+  // Topbar actions
   document.getElementById('muteBtn').addEventListener('click', () => setMute(!isMuted));
-  document.getElementById('toggleSidebarBtn').addEventListener('click', () => {
-    hostWorkspace.classList.toggle('sidebar-hidden');
-  });
-
   document.getElementById('copyPlayLinkBtn').addEventListener('click', async () => {
     const playUrl = new URL('play.html', window.location.href);
     if (transport.roomName) playUrl.searchParams.set('room',transport.roomName);
@@ -1130,30 +1196,54 @@ async function boot() {
   }
 
   document.getElementById('jumpOpeningBtn').addEventListener('click', () => {
-    transport.hostAction('start_prologue', { stage: 'opening' });
+    restartShow();
   });
   document.getElementById('jumpPrologueBtn').addEventListener('click', () => {
-    transport.hostAction('start_prologue', { stage: 'prologue' });
+    jumpToScene('NY-INTRO');
   });
   document.getElementById('jumpR1Btn').addEventListener('click', () => {
-    transport.hostAction('start_round', { roundIndex: 0 });
+    jumpToRubric(0);
   });
   document.getElementById('jumpR2Btn').addEventListener('click', () => {
-    transport.hostAction('start_round', { roundIndex: 1 });
+    jumpToRubric(1);
   });
   document.getElementById('jumpR3Btn').addEventListener('click', () => {
-    transport.hostAction('start_round', { roundIndex: 2 });
-  });
-  document.querySelectorAll('[data-ending]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      transport.hostAction('preview_ending', { endingId: btn.dataset.ending });
-    });
+    jumpToRubric(2);
   });
   document.getElementById('resetKeepBtn').addEventListener('click', () => {
     transport.hostAction('reset_session', { keepPlayers: true });
   });
   document.getElementById('resetAllBtn').addEventListener('click', () => {
     transport.hostAction('reset_session', { keepPlayers: false });
+  });
+
+  // Toggleable bottom admin panel
+  const adminToggle = document.getElementById('adminPanelToggle');
+  const adminBar = document.getElementById('hostAdminBar');
+  if (adminToggle && adminBar) {
+    const saved = localStorage.getItem('plbx_host_admin_panel');
+    const visible = saved !== '0';
+    adminToggle.checked = visible;
+    adminBar.hidden = !visible;
+    adminToggle.addEventListener('change', () => {
+      adminBar.hidden = !adminToggle.checked;
+      try { localStorage.setItem('plbx_host_admin_panel', adminToggle.checked ? '1' : '0'); } catch {}
+    });
+  }
+  document.getElementById('adminSolveBtn')?.addEventListener('click', adminGiveCorrectAnswer);
+  scoreMinus.addEventListener('click', () => adjustScore(-1));
+  scorePlus.addEventListener('click', () => adjustScore(1));
+
+  // Physical keyboard letter input for Pole Chudes
+  document.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+    if (event.target?.matches?.('input, textarea, select, [contenteditable]')) return;
+    const snap = currentSnapshot;
+    if (snap?.phase !== 'round_active' || snap.currentRound?.type !== 'pole_chudes') return;
+    const ch = String(event.key || '').toUpperCase().replace('Ё', 'Е');
+    if (!/^[А-Я]$/.test(ch)) return;
+    event.preventDefault();
+    transport.hostAction('pole_letter', { letter: ch });
   });
 }
 

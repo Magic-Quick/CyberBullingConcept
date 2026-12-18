@@ -1,6 +1,6 @@
 import {
   createInitialState,
-  registerPlayer,
+  registerPlayer, normalizeName, nameInUse,
   kickPlayer,
   startPrologue,
   startRound,
@@ -47,8 +47,10 @@ export class LiveGameTransport {
     if (this.presencePlayerId === next) return;
     this.presencePlayerId = next;
     if (this.room && !next) this.room.identity = null;
-    if (this.mode === 'live') {
-      this.connectSse();
+    if (!next) {
+      this.identity = null;
+      this.releaseSeat?.();
+      this.releaseSeat = null;
     }
   }
 
@@ -100,10 +102,19 @@ export class LiveGameTransport {
   connectSse() {
 
     if (this.eventSource) this.eventSource.close();
-    const qs = this.presencePlayerId
-      ? `?playerId=${encodeURIComponent(this.presencePlayerId)}`
-      : '';
-    this.eventSource = new EventSource(`${this.apiBase}/api/events${qs}`);
+    const stream = this.eventSource = new EventSource(`${this.apiBase}/api/events`);
+    stream.onerror = () => { this.connectionId = null; };
+    stream.addEventListener('controller', async ev => {
+      this.connectionId = ev.data;
+      if (!this.identity) return;
+      const { name, token } = this.identity;
+      try {
+        const result = await this.register(name, token);
+        if (ev.data === this.connectionId) this.onResume?.(result);
+      } catch {
+        if (ev.data === this.connectionId) this.onResume?.({ok:false,error:'Связь прервана. Повторите вход.'});
+      }
+    });
     this.eventSource.onmessage = (ev) => {
       try {
         const snap = JSON.parse(ev.data);
@@ -205,15 +216,32 @@ export class LiveGameTransport {
   async register(name, token) {
     if(this.room) return this.room.register(name,token);
     if (this.mode === 'live') {
-      return this.fetchJson('/api/register', {
+      // EventSource may still be opening during automatic sign-in.
+      for (let i=0; !this.connectionId && i<100; i++) await new Promise(resolve=>setTimeout(resolve,50));
+      if (!this.connectionId) return {ok:false,error:'Нет связи с игровым сервером. Обновите страницу.'};
+      const result = await this.fetchJson('/api/register', {
         method: 'POST',
-        body: JSON.stringify({ name, token }),
+        body: JSON.stringify({ name, token, connectionId:this.connectionId }),
       });
+      if (result.ok) this.identity = { name: result.player.name, token: result.token };
+      return result;
     }
-    const st = this.loadLocalState();
-    const res = registerPlayer(st, name, token, []);
-    if (res.ok) this.saveLocalState(st);
-    return res;
+    const join = online => {
+      const st = this.loadLocalState();
+      const res = registerPlayer(st, name, token, [], online);
+      if (res.ok) this.saveLocalState(st);
+      return res;
+    };
+    if (!navigator.locks) return join(null);
+    const key = 'plbx-seat:' + normalizeName(name).toLowerCase();
+    return new Promise((resolve,reject) => {
+      navigator.locks.request(key, {ifAvailable:true}, lock => {
+        if (!lock) return resolve(nameInUse(name));
+        const result = join(new Set());
+        resolve(result);
+        if (result.ok) return new Promise(release => { this.releaseSeat = release; });
+      }).catch(reject);
+    });
   }
 
   async vote({ role, playerId, optionId }) {
@@ -221,7 +249,7 @@ export class LiveGameTransport {
     if (this.mode === 'live') {
       return this.fetchJson('/api/vote', {
         method: 'POST',
-        body: JSON.stringify({ role, playerId, optionId }),
+        body: JSON.stringify({ role, playerId, optionId, connectionId:this.connectionId }),
       });
     }
     const st = this.loadLocalState();
