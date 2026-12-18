@@ -70,17 +70,29 @@ def build_package(output: Path) -> dict:
         shutil.rmtree(output)
     output.mkdir()
     files = []
+    # Publish both players against one content-hashed asset directory.
+    ny_index = new_year_dir / 'index.html'
+    ny_assets = new_year_dir / 'assets'
+    if ny_index in selected:
+        for asset in ny_assets.iterdir():
+            if asset.is_file() and (ROOT / 'assets' / asset.name) not in selected:
+                selected.add(asset)
     for source in sorted(selected):
         if not source.is_file():
             raise FileNotFoundError(source)
         relative = source.relative_to(ROOT)
+        if source.parent == ny_assets:
+            relative = Path('assets') / source.name
         target = output / relative
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
-        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        data = source.read_bytes()
+        if source == ny_index:
+            data = data.replace(b'<head>', b'<head><base href="../../">', 1)
+        target.write_bytes(data)
+        digest = hashlib.sha256(data).hexdigest()
         if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
             raise RuntimeError('Package changed bytes: ' + str(relative))
-        files.append({'path': relative.as_posix(), 'bytes': source.stat().st_size, 'sha256': digest})
+        files.append({'path': relative.as_posix(), 'bytes': len(data), 'sha256': digest})
     report = {'entries': ENTRIES, 'files': files, 'fileCount': len(files), 'bytes': sum(row['bytes'] for row in files), 'mediaReencoded': False}
     (output / 'release-manifest.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return report
