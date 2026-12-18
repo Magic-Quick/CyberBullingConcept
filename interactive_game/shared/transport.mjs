@@ -57,7 +57,7 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io'){
-      this.apiBase='https://apartment-devon-mill-announcement.trycloudflare.com';
+      this.apiBase='https://9cb2a2f244d4ae.app.lhr.life';
       this.mode='live';
       this.pages=true;
       const badge=document.querySelector('#modeBadgeText,#connBadge');
