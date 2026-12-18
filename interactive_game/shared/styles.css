@@ -218,14 +218,16 @@ html, body {
 @media (max-width: 1120px) {
   .host-workspace {
     grid-template-columns: 1fr;
+    padding: 10px 12px;
+    gap: 12px;
   }
 }
 
 .stage-frame {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: calc(100vh - 156px);
+  min-height: clamp(360px, 46vw, 680px);
+  height: auto;
   background: #020305;
   border: 1px solid var(--border-bright);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 245, 212, 0.08);
@@ -233,6 +235,12 @@ html, body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+.stage-frame.is-embed {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  max-height: calc(100vh - 156px);
 }
 
 .stage-bg-img {
@@ -268,11 +276,13 @@ html, body {
 .stage-layer {
   position: relative;
   z-index: 5;
-  height: 100%;
+  flex: 1 0 auto;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 20px 28px;
+  gap: clamp(6px, 1.2vh, 12px);
+  padding: clamp(10px, 2vw, 20px) clamp(12px, 2.5vw, 28px);
 }
 
 .chronicles-embed {
@@ -303,14 +313,40 @@ html, body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 16px;
-  padding: 12px 0;
+  gap: clamp(8px, 1.4vh, 16px);
+  padding: clamp(4px, 1vh, 12px) 0;
 }
 
 .stage-bottom {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: clamp(6px, 1vh, 12px);
+}
+
+.lobby-title-logo {
+  max-width: min(340px, 52%);
+  max-height: clamp(54px, 16vh, 155px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(0, 245, 212, 0.4));
+}
+
+.lobby-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lobby-actions .btn-primary {
+  padding: clamp(8px, 1.2vw, 13px) clamp(14px, 2.2vw, 28px);
+  font-size: clamp(13px, 1.3vw, 16px);
+}
+
+.lobby-actions .btn:not(.btn-primary) {
+  padding: clamp(8px, 1.2vw, 13px) clamp(12px, 1.8vw, 20px);
+  font-size: clamp(12px, 1.2vw, 14px);
 }
 
 /* Opening Title Animation */
@@ -610,8 +646,8 @@ html, body {
 .lobby-counter-box {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 10px 24px;
+  gap: 12px;
+  padding: clamp(6px, 1vw, 10px) clamp(12px, 2vw, 24px);
   background: rgba(6, 12, 22, 0.92);
   border: 1px solid var(--cyan);
   box-shadow: 0 0 26px rgba(0, 245, 212, 0.22);
@@ -650,7 +686,7 @@ html, body {
 .lobby-roster-grid {
   width: 100%;
   max-width: 880px;
-  max-height: 165px;
+  max-height: clamp(68px, 16vh, 165px);
   overflow-y: auto;
   display: flex;
   flex-wrap: wrap;
@@ -708,14 +744,18 @@ html, body {
 
 /* Host Control Dock */
 .host-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 45;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 20px;
-  background: var(--bg-panel);
-  border-top: 1px solid var(--border-subtle);
+  padding: 10px 18px;
+  background: rgba(16, 21, 33, 0.96);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid var(--border-bright);
 }
 
 .dock-group {
@@ -787,16 +827,16 @@ html, body {
   border-color: var(--red);
 }
 
-/* ==================== PLAYER MOBILE LAYOUT ==================== */
+/* ==================== PLAYER LAYOUT (HOST-MIRROR STAGE WITHOUT VOTE COUNTS) ==================== */
 
 .player-shell {
   min-height: 100vh;
-  max-width: 560px;
+  max-width: 820px;
   margin: 0 auto;
-  padding: 16px;
+  padding: clamp(10px, 2vw, 16px);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .player-header {
@@ -816,6 +856,61 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.player-stage-frame {
+  position: relative;
+  width: 100%;
+  min-height: clamp(340px, 52vw, 540px);
+  background: #020305;
+  border: 1px solid var(--border-bright);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(0, 245, 212, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.player-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.player-bg-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.player-context-wrap {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.player-context-img {
+  width: auto;
+  max-width: 100%;
+  max-height: clamp(130px, 26vh, 240px);
+  object-fit: contain;
+  display: block;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.8);
+  background: rgba(4, 7, 12, 0.85);
+}
+
+.player-stage-frame .option-btn.selected {
+  border-color: var(--cyan);
+  box-shadow: 0 0 18px rgba(0, 245, 212, 0.32), inset 0 0 0 1px var(--cyan);
 }
 
 .player-input {
@@ -897,13 +992,14 @@ html, body {
 /* ==================== APPROVED GAME SHOW UI (1:1 FROM gameShows.css) ==================== */
 
 /* Millionaire: approved hexagonal question & answer frames */
-.stage-frame[data-show="millionaire"] .question-box {
+.stage-frame[data-show="millionaire"] .question-box,
+.player-stage-frame[data-show="millionaire"] .question-box {
   background: url('../../assets/question_blank_cutout-sj0WKX7M.png') center / 100% 100% no-repeat;
   border: 0;
   box-shadow: none;
   filter: drop-shadow(0 3px 8px #000b);
-  min-height: 78px;
-  padding: 18px 8%;
+  min-height: clamp(48px, 6vw, 78px);
+  padding: clamp(10px, 1.5vw, 18px) 8%;
   width: 100%;
   max-width: 960px;
   display: grid;
@@ -912,25 +1008,49 @@ html, body {
   text-shadow: 0 1px 3px #000;
 }
 
-.stage-frame[data-show="millionaire"] .options-grid {
+.stage-frame[data-show="millionaire"] .options-grid,
+.player-stage-frame[data-show="millionaire"] .options-grid {
   gap: 8px 14px;
 }
 
 .stage-frame[data-show="millionaire"] .option-btn,
+.player-stage-frame[data-show="millionaire"] .option-btn,
 .player-card[data-show="millionaire"] .player-opt-btn {
   background: url('../../assets/answer_blank_cutout-Dx7529fi.png') center / 100% 100% no-repeat;
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  padding: 12px 9%;
-  min-height: 58px;
+  padding: clamp(8px, 1.1vw, 12px) 9%;
+  min-height: clamp(42px, 4.6vw, 58px);
   color: #ffffff;
   text-shadow: 0 1px 3px #000;
+}
+
+@media (max-width: 760px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .option-btn {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .pole-key {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  .lord-banner {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
 }
 
 .stage-frame[data-show="millionaire"] .option-btn:hover:not(:disabled),
 .stage-frame[data-show="millionaire"] .option-btn.host-picked,
 .stage-frame[data-show="millionaire"] .option-btn.tie-candidate,
+.player-stage-frame[data-show="millionaire"] .option-btn:hover:not(:disabled),
+.player-stage-frame[data-show="millionaire"] .option-btn.selected,
 .player-card[data-show="millionaire"] .player-opt-btn:hover:not(:disabled),
 .player-card[data-show="millionaire"] .player-opt-btn.selected {
   background-image: url('../../assets/answer_selected-DlIlJXfK.png');
@@ -939,6 +1059,7 @@ html, body {
 }
 
 .stage-frame[data-show="millionaire"] .option-btn.result-correct,
+.player-stage-frame[data-show="millionaire"] .option-btn.result-correct,
 .player-card[data-show="millionaire"] .player-opt-btn.result-correct {
   background-image: url('../../assets/answer_correct-Bsmup6VM.png');
   box-shadow: none;
@@ -946,17 +1067,20 @@ html, body {
 }
 
 .stage-frame[data-show="millionaire"] .option-btn.result-wrong,
+.player-stage-frame[data-show="millionaire"] .option-btn.result-wrong,
 .player-card[data-show="millionaire"] .player-opt-btn.result-wrong {
   background-image: url('../../assets/answer_wrong-C3Yl02EK.png');
   box-shadow: none;
   border: 0;
 }
 
-.stage-frame[data-show="millionaire"] .option-fill {
+.stage-frame[data-show="millionaire"] .option-fill,
+.player-stage-frame[data-show="millionaire"] .option-fill {
   display: none;
 }
 
 .stage-frame[data-show="millionaire"] .option-key,
+.player-stage-frame[data-show="millionaire"] .option-key,
 .player-card[data-show="millionaire"] .option-key {
   background: transparent;
   border: 0;
@@ -968,6 +1092,7 @@ html, body {
 }
 
 .stage-frame[data-show="millionaire"] .option-key::after,
+.player-stage-frame[data-show="millionaire"] .option-key::after,
 .player-card[data-show="millionaire"] .option-key::after {
   content: ':';
 }
@@ -979,7 +1104,8 @@ html, body {
 }
 
 /* Pole Chudes: approved blue/silver tile cutout and Times New Roman lettering */
-.stage-frame[data-show="pole_chudes"] .question-box {
+.stage-frame[data-show="pole_chudes"] .question-box,
+.player-stage-frame[data-show="pole_chudes"] .question-box {
   background: linear-gradient(90deg, #03071be8, #061844ed, #03071be8);
   border: 0;
   border-top: 1px solid #8898c0;
@@ -989,6 +1115,7 @@ html, body {
 }
 
 .stage-frame[data-show="pole_chudes"] .pole-board,
+.player-stage-frame[data-show="pole_chudes"] .pole-board,
 .player-card[data-show="pole_chudes"] .pole-board {
   background: linear-gradient(#070b17e8, #142044eb, #080c17ed);
   padding: 10px 12px;
@@ -998,6 +1125,7 @@ html, body {
 }
 
 .stage-frame[data-show="pole_chudes"] .pole-cell,
+.player-stage-frame[data-show="pole_chudes"] .pole-cell,
 .player-card[data-show="pole_chudes"] .pole-cell {
   border: 0;
   border-radius: 0;
@@ -1010,7 +1138,8 @@ html, body {
 }
 
 /* CHGK: approved deep green/gold panel and serif typography */
-.stage-frame[data-show="chgk"] .question-box {
+.stage-frame[data-show="chgk"] .question-box,
+.player-stage-frame[data-show="chgk"] .question-box {
   background: linear-gradient(180deg, #0a2621f2, #051613f5);
   border: 1px solid #b9a26e;
   box-shadow: 0 6px 24px #000c;
@@ -1020,6 +1149,7 @@ html, body {
 }
 
 .stage-frame[data-show="chgk"] .option-btn,
+.player-stage-frame[data-show="chgk"] .option-btn,
 .player-card[data-show="chgk"] .player-opt-btn {
   background: rgba(7, 27, 24, 0.94);
   border: 1px solid #b9a26e;
@@ -1029,6 +1159,8 @@ html, body {
 
 .stage-frame[data-show="chgk"] .option-btn:hover:not(:disabled),
 .stage-frame[data-show="chgk"] .option-btn.host-picked,
+.player-stage-frame[data-show="chgk"] .option-btn:hover:not(:disabled),
+.player-stage-frame[data-show="chgk"] .option-btn.selected,
 .player-card[data-show="chgk"] .player-opt-btn.selected {
   border-color: #e9c986;
   background: rgba(16, 52, 44, 0.96);
@@ -1036,6 +1168,7 @@ html, body {
 }
 
 .stage-frame[data-show="chgk"] .option-key,
+.player-stage-frame[data-show="chgk"] .option-key,
 .player-card[data-show="chgk"] .option-key {
   background: rgba(185, 162, 110, 0.14);
   border-color: #b9a26e;
@@ -1048,5 +1181,11 @@ html, body {
 }
 
 .hidden {
+  display: none !important;
+}
+
+#muteBtn[hidden],
+#hostSidebar > [hidden],
+.host-dock:has(#dockPrimary:empty):has(#dockSecondary:empty) {
   display: none !important;
 }

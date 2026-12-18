@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ЭКРАН ВЕДУЩЕГО // СЫГРАВШИЙ В ЯЩИК — ЛАЙВ-ШОУ</title>
-  <link rel="stylesheet" href="shared/styles.css?v=20261216_5">
+  <title>Кибербуллинг · Экран ведущего</title>
+  <link rel="stylesheet" href="shared/styles.css?v=ny2027_1">
 </head>
 <body>
   <div class="crt-scanlines"></div>
@@ -13,10 +13,10 @@
     <!-- Top Bar -->
     <header class="host-topbar">
       <div class="host-brand">
-        <a href="../index.html" class="btn btn-sm" title="Назад на сайт">← Сайт</a>
+        <a href="../game-portal/index.html" class="btn btn-sm" title="На сайт игры">← Сайт игры</a>
         <img src="../web_assets/images/gui/playbox_skull_icon_128.png" alt="Playbox">
         <div>
-          <div class="mono" style="font-size: 15px; color: var(--cyan); font-weight: 800;">ЭКРАН ВЕДУЩЕГО // КОВЧЕГ «СЫГРАВШИЙ В ЯЩИК»</div>
+          <div class="mono" style="font-size: 15px; color: var(--cyan); font-weight: 800;">ЭКРАН ВЕДУЩЕГО // КИБЕРБУЛЛИНГ</div>
           <div id="modeBadgeText" class="mono" style="font-size: 11px; color: var(--muted);">Подключение...</div>
         </div>
       </div>
@@ -25,7 +25,7 @@
         <span class="badge badge-cyan" id="playersBadge">Игроков: 0</span>
         <span class="badge badge-green" id="scoreBadge">Очки: 0 / 3</span>
         <button class="btn btn-sm" id="copyPlayLinkBtn" type="button">📋 Ссылка для участников</button>
-        <button class="btn btn-sm" id="muteBtn" type="button">🔊 Звук: ВКЛ</button>
+        <button class="btn btn-sm" id="muteBtn" type="button" hidden>🔊 Звук: ВКЛ</button>
         <button class="btn btn-sm" id="toggleSidebarBtn" type="button">👥 Панель</button>
       </div>
     </header>
@@ -70,7 +70,7 @@
           </div>
         </div>
 
-        <div>
+        <div hidden>
           <div class="sidebar-section-title">Быстрые переходы (Тест)</div>
           <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
             <button class="btn btn-sm" id="jumpOpeningBtn" type="button">▶ Заставка + Пролог (с начала)</button>
@@ -86,7 +86,7 @@
           </div>
         </div>
 
-        <div>
+        <div hidden>
           <div class="sidebar-section-title">Ссылка и сброс</div>
           <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
             <a class="btn btn-sm" id="openPlayerTabLink" href="play.html" target="_blank" rel="noopener">↗ Открыть окно участника</a>
@@ -104,6 +104,6 @@
     </footer>
   </div>
 
-  <script type="module" src="host.mjs?v=20261216_5"></script>
+  <script type="module" src="host.mjs?v=ny2027_6"></script>
 </body>
 </html>

@@ -10,6 +10,7 @@ import {
   hostDecideTieBreak,
   syncEmbeddedGame,
   evaluateEmbeddedGame,
+  resolveEmbeddedWhenReady,
   hostDecideEmbeddedGame,
   pickFairPlayer,
   poleGuessLetter,
@@ -211,7 +212,7 @@ export class LiveGameTransport {
     const st = this.loadLocalState();
     const voterId = role === 'host' ? 'host' : playerId;
     const res = submitVote(st, voterId, optionId);
-    if (res.ok) this.saveLocalState(st);
+    if (res.ok) { resolveEmbeddedWhenReady(st); this.saveLocalState(st); }
     return res;
   }
 

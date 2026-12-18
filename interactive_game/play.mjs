@@ -65,10 +65,10 @@ function clearRegisteredPlayer() {
 
 function renderPlayerScreen(snap) {
   renderPlayerScreenBody(snap);
-  const mediaBox = playView.querySelector('.player-media-box');
-  const img = mediaBox?.querySelector('img');
-  if (mediaBox && img && img.getAttribute('src')) {
-    depthView.mount(mediaBox, img.getAttribute('src'));
+  const bgLayer = playView.querySelector('.player-bg-layer') || playView.querySelector('.player-media-box');
+  const img = bgLayer?.querySelector('img');
+  if (bgLayer && img && img.getAttribute('src')) {
+    depthView.mount(bgLayer, img.getAttribute('src'));
   }
 }
 
@@ -129,8 +129,19 @@ function renderPlayerScreenBody(snap) {
         </div>
       ` : '');
 
+      const showFormat = eg.show || (eg.kind === 'choices' ? 'millionaire' : 'pole_chudes');
+      const bgSrc = eg.image || '../assets/ai_lord_throne_book_reading_narrator-BayNhaMA.webp';
+      const contextHtml = eg.contextImage ? `
+        <div class="player-context-wrap">
+          <img class="player-context-img" src="${escapeHtml(eg.contextImage)}" alt="Контекст вопроса">
+        </div>
+      ` : '';
+      const questionHtml = eg.question ? `
+        <div class="question-box" style="max-width:760px;">${escapeHtml(eg.question)}</div>
+      ` : '';
+
       if (eg.kind === 'choices' && Array.isArray(eg.options) && eg.options.length > 0) {
-        const roundKey = `${snap.sessionId}:emb:${eg.key}`;
+        const roundKey = `${snap.sessionId}:emb:${eg.key}:${eg.attemptSig || ''}`;
         const myChoice = myLocalChoiceByRound[roundKey] || null;
         const locked = Boolean(eg.resolvedOptionId || eg.tieBreak);
 
@@ -140,31 +151,46 @@ function renderPlayerScreenBody(snap) {
           const cls = `${isSelected ? 'selected' : ''} ${isWinner ? 'result-correct' : ''}`;
           return `
             <button
-              class="player-opt-btn ${cls}"
+              class="option-btn ${cls}"
               data-opt="${opt.id}"
               ${locked ? 'disabled' : ''}
             >
-              <span class="option-key">${escapeHtml(opt.id)}</span>
-              <span>${escapeHtml(opt.label)}</span>
+              <div class="option-left">
+                <span class="option-key">${escapeHtml(opt.id)}</span>
+                <span>${escapeHtml(opt.label)}</span>
+              </div>
             </button>
           `;
         }).join('');
 
-        const statusLine = eg.tieBreak
-          ? '<div class="badge badge-amber" style="justify-content:center;">⚖️ Голоса почти поровну — решает Ведущий!</div>'
+        const bannerText = eg.tieBreak
+          ? '⚖️ Голоса разделились почти поровну — решающее слово за Ведущим!'
           : (eg.resolvedOptionId
-            ? `<div class="badge badge-green" style="justify-content:center;">✓ Выбран вариант ${escapeHtml(eg.resolvedOptionId)}</div>`
-            : (myChoice ? `<div class="mono" style="text-align:center; font-size:12px; color:var(--cyan);">Ваш голос засчитан: вариант ${escapeHtml(myChoice)}</div>` : ''));
+            ? `✓ Выбран вариант ${eg.resolvedOptionId}`
+            : (myChoice ? `Ваш голос засчитан: вариант ${myChoice}` : (snap.lordSpeech || 'Голосуйте на своём пульте!')));
 
         playView.innerHTML = `
-          <div class="player-card" data-show="millionaire">
-            <div class="player-media-box">
-              <img src="${eg.image}" alt="">
+          <section class="player-stage-frame" data-show="${escapeHtml(showFormat)}">
+            <div class="player-bg-layer"><img src="${escapeHtml(bgSrc)}" alt=""></div>
+            <div class="stage-vignette"></div>
+            <div class="stage-layer">
+              <div class="stage-header">
+                <span class="badge badge-cyan">ХРОНИКИ · ИНТЕРАКТИВ</span>
+                ${countdownHtml}
+              </div>
+              <div class="stage-center">
+                ${selectedBanner}
+                ${questionHtml}
+                ${contextHtml}
+              </div>
+              <div class="stage-bottom">
+                <div class="lord-banner ${eg.tieBreak ? 'tie-alert' : ''}">
+                  <strong>ИИ-ЛОРД:</strong> ${escapeHtml(bannerText)}
+                </div>
+                <div class="options-grid">${optionsHtml}</div>
+              </div>
             </div>
-            ${countdownHtml}
-            <div class="player-options">${optionsHtml}</div>
-            ${statusLine}
-          </div>
+          </section>
         `;
 
         playView.querySelectorAll('[data-opt]').forEach((btn) => {
@@ -190,15 +216,26 @@ function renderPlayerScreenBody(snap) {
 
       // Embedded input game (Pole Chudes / CHGK inside game.html)
       playView.innerHTML = `
-        <div class="player-card" data-show="pole_chudes">
-          <div class="player-media-box">
-            <img src="${eg.image}" alt="">
+        <section class="player-stage-frame" data-show="${escapeHtml(showFormat)}">
+          <div class="player-bg-layer"><img src="${escapeHtml(bgSrc)}" alt=""></div>
+          <div class="stage-vignette"></div>
+          <div class="stage-layer">
+            <div class="stage-header">
+              <span class="badge badge-cyan">ХРОНИКИ · ИНТЕРАКТИВ</span>
+              ${countdownHtml}
+            </div>
+            <div class="stage-center">
+              ${selectedBanner}
+              ${questionHtml}
+              ${contextHtml}
+            </div>
+            <div class="stage-bottom">
+              <div class="lord-banner">
+                <strong>ИИ-ЛОРД:</strong> ${escapeHtml(isSelectedMe ? 'Ваш выход! Назовите букву или ответ ведущему.' : (snap.lordSpeech || 'Идёт раунд на экране ведущего.'))}
+              </div>
+            </div>
           </div>
-          ${selectedBanner}
-          <p style="font-size:14px; color:var(--muted); text-align:center;">
-            ${isSelectedMe ? 'Ваш выход! Назовите букву или ответ ведущему.' : 'Идёт раунд на экране ведущего. ИИ-Лорд может выбрать участника по справедливости.'}
-          </p>
-        </div>
+        </section>
       `;
       return;
     }
@@ -240,74 +277,105 @@ function renderPlayerScreenBody(snap) {
       </div>
     ` : '');
 
-    // Pole Chudes: image + board status (no button spam needed)
+    // Pole Chudes: same stage look as Host (without letter keyboard)
     if (round.type === 'pole_chudes') {
       const ps = snap.poleState;
       const cells = [...ps.word].map((ch) => {
         const open = ps.revealedLetters.includes(ch) || snap.phase === 'round_result';
-        return `<div class="pole-cell ${open ? 'revealed' : ''}" style="width:36px; height:44px; font-size:20px;">${open ? ch : ''}</div>`;
+        return `<div class="pole-cell ${open ? 'revealed' : ''}">${open ? ch : ''}</div>`;
       }).join('');
+      const res = snap.roundResult;
       playView.innerHTML = `
-        <div class="player-card" data-show="pole_chudes">
-          <div class="badge badge-cyan" style="align-self:flex-start;">${escapeHtml(round.rubricTitle)}</div>
-          <div class="player-media-box">
-            <img src="${round.image}" alt="">
+        <section class="player-stage-frame" data-show="pole_chudes">
+          <div class="player-bg-layer"><img src="${round.image}" alt=""></div>
+          <div class="stage-vignette"></div>
+          <div class="stage-layer">
+            <div class="stage-header">
+              <span class="badge badge-cyan">${escapeHtml(round.rubricTitle)}</span>
+              ${countdownHtml}
+            </div>
+            <div class="stage-center">
+              ${selectedBanner}
+              <div class="question-box" style="max-width:760px;">${escapeHtml(round.question)}</div>
+              <div class="pole-board">${cells}</div>
+              <div class="mono" style="font-size:13px; color:var(--amber);">
+                Ошибок: ${ps.wrongLetters.length} / ${ps.maxMistakes}
+                ${ps.wrongLetters.length ? ' · Промахи: ' + escapeHtml(ps.wrongLetters.join(', ')) : ''}
+              </div>
+            </div>
+            <div class="stage-bottom">
+              <div class="lord-banner" ${snap.phase === 'round_result' ? `style="border-color:${res?.isCorrect ? 'var(--green)' : 'var(--red)'};"` : ''}>
+                <strong>${snap.phase === 'round_result' ? (res?.isCorrect ? '✅ ВЕРНО:' : '❌ ПРОМАХ:') : 'ИИ-ЛОРД:'}</strong> ${escapeHtml(snap.lordSpeech)}
+              </div>
+            </div>
           </div>
-          ${selectedBanner}
-          <div class="pole-board" style="padding:10px; gap:5px;">${cells}</div>
-          <p style="font-size:13px; color:var(--muted); text-align:center;">
-            ${snap.phase === 'round_result'
-              ? escapeHtml(snap.roundResult?.message || '')
-              : 'В «Поле чудес» буквы открывает Ведущий (по выбору ИИ-Лорда).'}
-          </p>
-        </div>
+        </section>
       `;
       return;
     }
 
-    // Vote rounds: ONLY image + answer buttons (as requested!)
+    // Vote rounds: same stage view as Host, WITHOUT vote counts or percentage bars
     const roundKey = `${snap.sessionId}:${round.id}`;
     const myChoice = myLocalChoiceByRound[roundKey] || null;
     const locked = snap.phase !== 'round_active';
+    const isTie = snap.phase === 'round_tiebreak';
+    const isResult = snap.phase === 'round_result';
 
     const optionsHtml = round.options.map((opt) => {
       const isSelected = myChoice === opt.id;
       let resClass = '';
-      if (snap.phase === 'round_result' && snap.roundResult) {
+      if (isResult && snap.roundResult) {
         if (opt.id === snap.roundResult.correctOptionId) {
           resClass = 'result-correct';
         } else if (opt.id === snap.roundResult.chosenOptionId) {
           resClass = 'result-wrong';
         }
+      } else if (isSelected) {
+        resClass = 'selected';
       }
       return `
         <button
-          class="player-opt-btn ${isSelected ? 'selected' : ''} ${resClass}"
+          class="option-btn ${resClass}"
           data-opt="${opt.id}"
           ${locked ? 'disabled' : ''}
         >
-          <span class="option-key">${opt.id}</span>
-          <span>${escapeHtml(opt.label)}</span>
+          <div class="option-left">
+            <span class="option-key">${opt.id}</span>
+            <span>${escapeHtml(opt.label)}</span>
+          </div>
+          ${isSelected && !isResult ? '<span class="mono" style="font-size:11px; color:var(--cyan);">★ ВАШ ВЫБОР</span>' : ''}
         </button>
       `;
     }).join('');
 
-    const statusLine = snap.phase === 'round_tiebreak'
-      ? '<div class="badge badge-amber" style="justify-content:center;">⚖️ Голоса почти поровну — решает Ведущий!</div>'
-      : (snap.phase === 'round_result'
-        ? `<div class="badge ${snap.roundResult?.isCorrect ? 'badge-green' : 'badge-red'}" style="justify-content:center;">${snap.roundResult?.isCorrect ? '✅ КОМАНДА УГАДАЛА (+1 БАЛЛ)' : '❌ ПРОМАХ'}</div>`
+    const statusLine = isTie
+      ? '<div class="badge badge-amber" style="justify-content:center; align-self:center;">⚖️ Голоса почти поровну — решает Ведущий!</div>'
+      : (isResult
+        ? `<div class="badge ${snap.roundResult?.isCorrect ? 'badge-green' : 'badge-red'}" style="justify-content:center; align-self:center;">${snap.roundResult?.isCorrect ? '✅ КОМАНДА УГАДАЛА (+1 БАЛЛ)' : '❌ ПРОМАХ'}</div>`
         : (myChoice ? `<div class="mono" style="text-align:center; font-size:12px; color:var(--cyan);">Ваш голос засчитан: вариант ${myChoice}</div>` : ''));
 
     playView.innerHTML = `
-      <div class="player-card" data-show="${escapeHtml(round.format)}">
-        <div class="player-media-box">
-          <img src="${round.image}" alt="">
+      <section class="player-stage-frame" data-show="${escapeHtml(round.format)}">
+        <div class="player-bg-layer"><img src="${round.image}" alt=""></div>
+        <div class="stage-vignette"></div>
+        <div class="stage-layer">
+          <div class="stage-header">
+            <span class="badge badge-cyan">${escapeHtml(round.rubricTitle)}</span>
+            ${countdownHtml}
+          </div>
+          <div class="stage-center">
+            ${selectedBanner}
+            <div class="question-box" style="max-width:760px;">${escapeHtml(round.question)}</div>
+          </div>
+          <div class="stage-bottom">
+            <div class="lord-banner ${isTie ? 'tie-alert' : ''}">
+              <strong>${isTie ? '⚖️ РЕШАЮЩЕЕ СЛОВО ВЕДУЩЕГО:' : 'ИИ-ЛОРД:'}</strong> ${escapeHtml(snap.lordSpeech)}
+            </div>
+            <div class="options-grid">${optionsHtml}</div>
+            ${statusLine}
+          </div>
         </div>
-        ${countdownHtml}
-        ${selectedBanner}
-        <div class="player-options">${optionsHtml}</div>
-        ${statusLine}
-      </div>
+      </section>
     `;
 
     playView.querySelectorAll('[data-opt]').forEach((btn) => {

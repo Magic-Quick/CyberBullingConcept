@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 672" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#081421" stop-opacity=".42"/>
+      <stop offset=".24" stop-color="#081421" stop-opacity="0"/>
+      <stop offset=".74" stop-color="#081421" stop-opacity="0"/>
+      <stop offset="1" stop-color="#081421" stop-opacity=".92"/>
+    </linearGradient>
+    <g id="flake" fill="none" stroke="#d7eff2" stroke-width="1.5" stroke-linecap="round">
+      <path d="M0-12V12M-10.4-6L10.4 6M-10.4 6L10.4-6M-4-8L0-4 4-8M-4 8L0 4 4 8M-9-1L-5-3-6-7M9 1L5 3 6 7M-9 1L-5 3-6 7M9-1L5-3 6-7"/>
+    </g>
+    <g id="star" fill="#dfc18a">
+      <path d="M0-13 3-3 12 0 3 3 0 13-3 3-12 0-3-3Z"/>
+    </g>
+    <g id="sprig" fill="none" stroke-linecap="round">
+      <path d="M0 0Q35 16 84 54" stroke="#a89465" stroke-width="2"/>
+      <path d="M10 5 5 23M15 8 24-5M21 12 15 34M27 16 39 2M34 20 29 42M41 25 54 11M48 30 43 50M54 34 69 22M62 40 60 57M69 45 82 34M77 50 91 45" stroke="#6b9b93" stroke-width="3"/>
+    </g>
+  </defs>
+  <path fill="url(#shade)" d="M0 0h600v672H0z"/>
+  <g opacity=".75">
+    <use href="#flake" transform="translate(52 130) scale(.8)"/>
+    <use href="#flake" transform="translate(540 176) scale(1.15)"/>
+    <use href="#flake" transform="translate(72 390) scale(1.2)"/>
+    <use href="#flake" transform="translate(528 402) scale(.65)"/>
+    <use href="#flake" transform="translate(130 555) scale(.65)"/>
+    <use href="#flake" transform="translate(462 546) scale(.9)"/>
+  </g>
+  <g fill="#e1eff0" opacity=".8">
+    <circle cx="92" cy="82" r="2"/><circle cx="156" cy="112" r="1.4"/>
+    <circle cx="470" cy="92" r="2"/><circle cx="510" cy="245" r="1.7"/>
+    <circle cx="35" cy="270" r="2"/><circle cx="113" cy="311" r="1.5"/>
+    <circle cx="566" cy="325" r="2"/><circle cx="39" cy="468" r="1.5"/>
+    <circle cx="500" cy="484" r="2"/><circle cx="173" cy="599" r="2"/>
+  </g>
+  <g opacity=".9">
+    <use href="#sprig" transform="translate(0 5) scale(1.4)"/>
+    <use href="#sprig" transform="translate(0 0) rotate(35) scale(.85)"/>
+    <use href="#sprig" transform="translate(600 5) scale(-1.4 1.4)"/>
+    <use href="#sprig" transform="translate(600 0) scale(-1 1) rotate(35)"/>
+  </g>
+  <g stroke="#c6a76d" fill="none" stroke-width="1.2">
+    <path d="M31 0v72M564 0v95"/>
+    <circle cx="31" cy="82" r="10" fill="#263e47"/>
+    <circle cx="564" cy="105" r="10" fill="#263e47"/>
+  </g>
+  <use href="#star" transform="translate(31 82) scale(.43)"/>
+  <use href="#star" transform="translate(564 105) scale(.43)"/>
+  <g opacity=".9">
+    <use href="#sprig" transform="translate(0 666) scale(1.5 -1.5)"/>
+    <use href="#sprig" transform="translate(600 666) scale(-1.5 -1.5)"/>
+  </g>
+  <path d="M1 22 22 1h556l21 21v628l-21 21H22L1 650Z" fill="none" stroke="#d7b77b" stroke-opacity=".65" stroke-width="2"/>
+</svg>

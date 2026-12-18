@@ -261,28 +261,65 @@ export function syncEmbeddedGame(state, payload) {
     state.updatedAt = Date.now();
     return { ok: true };
   }
+  if (payload.kind === 'choices' && !String(payload.attemptSig || '').startsWith('open:')) {
+    return { ok: true, ignored: true };
+  }
   const key = String(payload.key || '');
+  const nextAttemptSig = String(payload.attemptSig || '');
   const sameKey = state.embeddedGame && state.embeddedGame.key === key;
   if (sameKey) {
-    // Update options/image if they just finished revealing sequentially
+    const prevAttemptSig = String(state.embeddedGame.attemptSig || '');
+    const isRetryAttempt = prevAttemptSig.startsWith('open:')
+      && nextAttemptSig.startsWith('open:')
+      && prevAttemptSig !== nextAttemptSig;
     const prevLen = (state.embeddedGame.options || []).length;
     const nextOpts = Array.isArray(payload.options) ? payload.options : [];
     const nextImg = payload.image || state.embeddedGame.image;
-    if (nextOpts.length === prevLen && nextImg === state.embeddedGame.image && payload.question === state.embeddedGame.question) {
+    const nextCtxImg = payload.contextImage !== undefined ? (payload.contextImage || null) : (state.embeddedGame.contextImage || null);
+    const nextShow = payload.show || state.embeddedGame.show || 'millionaire';
+    const nextQuestion = payload.question || state.embeddedGame.question;
+
+    if (
+      !isRetryAttempt
+      && nextAttemptSig === prevAttemptSig
+      && nextOpts.length === prevLen
+      && nextImg === state.embeddedGame.image
+      && nextCtxImg === (state.embeddedGame.contextImage || null)
+      && nextShow === (state.embeddedGame.show || 'millionaire')
+      && nextQuestion === state.embeddedGame.question
+    ) {
       return { ok: true, unchanged: true };
     }
+
     state.embeddedGame.options = nextOpts;
     state.embeddedGame.image = nextImg;
-    state.embeddedGame.question = payload.question || state.embeddedGame.question;
+    state.embeddedGame.contextImage = nextCtxImg;
+    state.embeddedGame.show = nextShow;
+    state.embeddedGame.question = nextQuestion;
+    state.embeddedGame.attemptSig = nextAttemptSig;
+
+    if (isRetryAttempt) {
+      state.embeddedGame.tieBreak = null;
+      state.embeddedGame.resolvedOptionId = null;
+      state.embeddedGame.decidedBy = null;
+      state.votes = {};
+      state.tieBreak = null;
+      state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+      state.lordSpeech = 'Неверно! Голосуйте за оставшиеся варианты.';
+    }
+
     state.updatedAt = Date.now();
     return { ok: true };
   }
 
   state.embeddedGame = {
     key,
+    attemptSig: nextAttemptSig,
     kind: payload.kind === 'choices' ? 'choices' : 'input',
+    show: payload.show || 'millionaire',
     question: String(payload.question || ''),
     image: payload.image || '../assets/ai_lord_throne_book_reading_narrator-BayNhaMA.webp',
+    contextImage: payload.contextImage || null,
     options: Array.isArray(payload.options) ? payload.options : [],
     tieBreak: null,
     resolvedOptionId: null,
@@ -299,11 +336,29 @@ export function syncEmbeddedGame(state, payload) {
   return { ok: true };
 }
 
-export function evaluateEmbeddedGame(state) {
+export function resolveEmbeddedWhenReady(state, onlinePlayerIds = null) {
+  const game = state.embeddedGame;
+  if (state.phase !== 'prologue' || game?.kind !== 'choices' || game.resolvedOptionId || game.tieBreak)
+    return { ok: true, waiting: true };
+  const voters = ['host', ...state.players.filter(p => !onlinePlayerIds || onlinePlayerIds.has(p.id)).map(p => p.id)];
+  if (voters.some(id => !state.votes[id])) return { ok: true, waiting: true };
+  return evaluateEmbeddedGame(state, onlinePlayerIds);
+}
+
+export function evaluateEmbeddedGame(state, onlinePlayerIds = null) {
   if (state.phase !== 'prologue' || !state.embeddedGame || state.embeddedGame.kind !== 'choices') {
     return { ok: false, error: 'Встроенное голосование не активно.' };
   }
+  if (state.embeddedGame.resolvedOptionId || state.embeddedGame.tieBreak) {
+    return { ok: false, error: 'Голосование уже завершено.' };
+  }
   state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+  const voters = ['host', ...state.players.filter(p => !onlinePlayerIds || onlinePlayerIds.has(p.id)).map(p => p.id)];
+  if (voters.some(id => !state.votes[id])) {
+    state.lordSpeech = 'Ждём голоса ведущего и подключённых игроков.';
+    state.updatedAt = Date.now();
+    return { ok: true, waiting: true };
+  }
   const summary = computeVoteSummary(state);
   if (summary.isNearTie) {
     const leaderText = summary.leaders.length > 0
@@ -334,6 +389,12 @@ export function evaluateEmbeddedGame(state) {
 export function hostDecideEmbeddedGame(state, optionId) {
   if (state.phase !== 'prologue' || !state.embeddedGame || state.embeddedGame.kind !== 'choices') {
     return { ok: false, error: 'Встроенное голосование не активно.' };
+  }
+  if (!state.embeddedGame.tieBreak || state.embeddedGame.resolvedOptionId) {
+    return { ok: false, error: 'Решающее слово доступно только после спорного голосования.' };
+  }
+  if (!state.embeddedGame.tieBreak.leaders.some((o) => o.id === optionId)) {
+    return { ok: false, error: 'Выберите один из вариантов, участвующих в спорном голосовании.' };
   }
   if (!state.embeddedGame.options.some((o) => o.id === optionId)) {
     return { ok: false, error: 'Некорректный вариант.' };

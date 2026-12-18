@@ -46,12 +46,13 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../game.html?v=chronicles_20261122_vika_original_lips';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny2027_1';
 let chroniclesMounted = false;
-let chroniclesAutoStartTimer = null;
 let chroniclesWatchTimer = null;
 let lastEmbeddedSig = '';
 let lastClickedEmbeddedKey = '';
+let lastEvaluatedEmbeddedKey = '';
+let pendingHostChoice = null;
 
 function parseChoiceButtonText(raw, idx) {
   const clean = String(raw || '').replace(/\s+/g, ' ').trim();
@@ -59,6 +60,12 @@ function parseChoiceButtonText(raw, idx) {
   if (m) return { id: m[1].toUpperCase(), label: m[2].trim() };
   const fallbackId = String.fromCharCode(65 + idx);
   return { id: fallbackId, label: clean };
+}
+
+function readButtonOption(btn, idx) {
+  const clone = btn.cloneNode(true);
+  clone.querySelectorAll('.plbx-live-vote-badge').forEach((el) => el.remove());
+  return parseChoiceButtonText(clone.textContent, idx);
 }
 
 function getChoiceButtonsFromIframe(doc) {
@@ -70,32 +77,90 @@ function getChoiceButtonsFromIframe(doc) {
   });
 }
 
+function embeddedRunKey(doc, kind) {
+  const game = doc.querySelector('.chronicles-game');
+  const question = (doc.querySelector('#chronicles-game-question')?.textContent || '').trim();
+  return game?.dataset.runId ? `${kind}:${question}:${game.dataset.runId}` : null;
+}
+
+function chooseOnScreen(doc, optionId) {
+  const key=embeddedRunKey(doc,'choices');
+  if (!key) return;
+  const game=currentSnapshot?.embeddedGame;
+  if (!game || game.key!==key) {
+    pendingHostChoice={key,optionId};
+    return;
+  }
+  pendingHostChoice=null;
+  if (game.tieBreak) {
+    const view=doc.querySelector('.chronicles-game');
+    if (view?.dataset.tieNotice!==game.key || view.dataset.phase!=='game_wait') return;
+    if (game.tieBreak.leaders.some(leader=>leader.id===optionId))
+      transport.hostAction('host_decide_embedded',{optionId});
+  } else if (!game.resolvedOptionId) transport.vote({role:'host',optionId});
+}
+
 function updateIframeVoteBadges(snap) {
   const iframe = chroniclesEmbed?.querySelector('iframe');
   if (!iframe || !snap || !snap.embeddedGame || snap.embeddedGame.kind !== 'choices') return;
   try {
     const doc = iframe.contentDocument;
     if (!doc) return;
+    const game = doc.querySelector('.chronicles-game');
+    if (game?.dataset.phase !== 'game_wait' || snap.embeddedGame.key !== embeddedRunKey(doc, 'choices')) return;
+    const allVoted=Boolean(snap.voteSummary?.hostVote) && (snap.players||[]).filter(p=>p.online !== false)
+      .every(p=>(snap.votedPlayerIds||[]).includes(p.id));
+    const evaluationKey=`${snap.embeddedGame.key}:${snap.embeddedGame.attemptSig}`;
+    if (allVoted && !snap.countdown?.active && !snap.embeddedGame.tieBreak && !snap.embeddedGame.resolvedOptionId &&
+        lastEvaluatedEmbeddedKey!==evaluationKey) {
+      lastEvaluatedEmbeddedKey=evaluationKey;
+      transport.hostAction('evaluate_embedded').then(result=>{
+        if (!result.ok || result.waiting) lastEvaluatedEmbeddedKey='';
+      }).catch(()=>{lastEvaluatedEmbeddedKey='';});
+    }
     const btns = getChoiceButtonsFromIframe(doc);
+    const attemptSig = `open:${btns.filter(b => !b.disabled).map(b => b.dataset.option).join(',')}`;
+    if (snap.embeddedGame.attemptSig !== attemptSig) return;
     const counts = snap.voteSummary?.counts || {};
     const tieLeaders = new Set((snap.embeddedGame.tieBreak?.leaders || []).map((l) => l.id));
+    if (tieLeaders.size && game.dataset.tieNotice !== snap.embeddedGame.key) {
+      game.dataset.tieNotice=snap.embeddedGame.key;
+      doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-tie-state', {
+        detail:{runId:game.dataset.runId,leaders:[...tieLeaders]},
+      }));
+      if (game.dataset.phase!=='game_wait') return;
+    }
+    const activeOptionIds = new Set((snap.embeddedGame.options || []).map((o) => o.id));
 
     btns.forEach((btn, idx) => {
-      // Strip existing badge text before parsing
+      const parsed = readButtonOption(btn, idx);
       const existing = btn.querySelector('.plbx-live-vote-badge');
-      if (existing) existing.remove();
-      const parsed = parseChoiceButtonText(btn.textContent, idx);
+      if (btn.disabled && !activeOptionIds.has(parsed.id)) {
+        if (existing) existing.remove();
+        return;
+      }
+
       const count = counts[parsed.id] || 0;
+      const borderColor = tieLeaders.has(parsed.id) ? '#f59e0b' : '#00f5d4';
+      const textColor = tieLeaders.has(parsed.id) ? '#fde68a' : '#00f5d4';
+      const badgeText = `${snap.voteSummary?.hostVote === parsed.id ? '✓ Вы · ' : ''}👥 ${count}`;
+
+      if (existing) {
+        if (existing.textContent !== badgeText) existing.textContent = badgeText;
+        existing.style.borderColor = borderColor;
+        existing.style.color = textColor;
+        return;
+      }
 
       const badge = doc.createElement('span');
       badge.className = 'plbx-live-vote-badge';
-      badge.textContent = `👥 ${count}`;
+      badge.textContent = badgeText;
       badge.style.cssText = [
         'margin-left:auto',
         'padding:2px 9px',
         'background:rgba(4,10,20,0.9)',
-        'border:1px solid ' + (tieLeaders.has(parsed.id) ? '#f59e0b' : '#00f5d4'),
-        'color:' + (tieLeaders.has(parsed.id) ? '#fde68a' : '#00f5d4'),
+        'border:1px solid ' + borderColor,
+        'color:' + textColor,
         'font-family:monospace',
         'font-size:0.85em',
         'font-weight:800',
@@ -112,17 +177,14 @@ function updateIframeVoteBadges(snap) {
       btn.appendChild(badge);
     });
 
-    // If a winner has been resolved by majority or host tie-break, click it in game.html once!
+    // If a winner has been resolved by majority or host tie-break, click it in game.html once enabled!
+    if (doc.querySelector('.chronicles-game')?.dataset.phase !== 'game_wait') return;
     const resolvedId = snap.embeddedGame.resolvedOptionId;
-    const resolveKey = `${snap.embeddedGame.key}:${resolvedId}`;
+    const resolveKey = `${snap.embeddedGame.key}:${snap.embeddedGame.attemptSig || ''}:${resolvedId}`;
     if (resolvedId && lastClickedEmbeddedKey !== resolveKey) {
-      lastClickedEmbeddedKey = resolveKey;
-      const targetBtn = btns.find((btn, idx) => {
-        const clone = btn.cloneNode(true);
-        clone.querySelectorAll('.plbx-live-vote-badge').forEach((el) => el.remove());
-        return parseChoiceButtonText(clone.textContent, idx).id === resolvedId;
-      });
+      const targetBtn = btns.find((btn, idx) => readButtonOption(btn, idx).id === resolvedId);
       if (targetBtn && !targetBtn.disabled) {
+        lastClickedEmbeddedKey = resolveKey;
         targetBtn.click();
       }
     }
@@ -144,26 +206,49 @@ function inspectEmbeddedChroniclesGame(iframe) {
       return;
     }
 
+    // The question may already be visible during narration. Open voting only
+    // after the player has entered the actual answer-waiting phase.
+    if (gameEl.dataset.phase !== 'game_wait') return;
+
     const question = (doc.querySelector('#chronicles-game-question')?.textContent || '').trim();
-    const imgEl = doc.querySelector('.chronicles-game-media img');
-    const image = (imgEl && !imgEl.hidden && imgEl.getAttribute('src'))
-      ? new URL(imgEl.getAttribute('src'), iframe.contentWindow.location.href).href
+    const bgEl = doc.querySelector('img.chronicles-frame');
+    const bgSrc = bgEl && !bgEl.hidden && bgEl.getAttribute('src');
+    const image = bgSrc
+      ? new URL(bgSrc, iframe.contentWindow.location.href).href
       : '../assets/ai_lord_throne_book_reading_narrator-BayNhaMA.webp';
 
-    const choiceBtns = getChoiceButtonsFromIframe(doc);
-    const options = choiceBtns.map((btn, idx) => {
-      const clone = btn.cloneNode(true);
-      clone.querySelectorAll('.plbx-live-vote-badge').forEach((el) => el.remove());
-      return parseChoiceButtonText(clone.textContent, idx);
-    });
+    const ctxEl = doc.querySelector('.chronicles-game-media img:not([hidden])');
+    const ctxSrc = ctxEl && !ctxEl.hidden && ctxEl.getAttribute('src');
+    const contextImage = ctxSrc
+      ? new URL(ctxSrc, iframe.contentWindow.location.href).href
+      : null;
 
-    const kind = options.length >= 2 ? 'choices' : 'input';
-    const key = `${kind}:${question}`;
-    const sig = JSON.stringify({ key, image, options });
+    const show = gameEl.dataset.show || 'millionaire';
+    const choicesEl = doc.querySelector('.chronicles-choices');
+    const choicesVisible = Boolean(choicesEl && !choicesEl.hidden && doc.defaultView?.getComputedStyle(choicesEl).display !== 'none');
+    const choiceBtns = getChoiceButtonsFromIframe(doc);
+    const enabledBtns = choiceBtns.filter((b) => !b.disabled);
+    const gameResult = gameEl.dataset.result || '';
+
+    // While a reaction voiceover is playing (buttons locked + dataset.result set),
+    // wait for it to finish before starting a new voting attempt.
+    if (choicesVisible && enabledBtns.length === 0 && gameResult) {
+      return;
+    }
+
+    const activeBtns = enabledBtns.length > 0 ? enabledBtns : choiceBtns;
+    const options = activeBtns.map((btn, idx) => readButtonOption(btn, idx));
+    const kind = choicesVisible ? 'choices' : 'input';
+    const attemptSig = kind === 'choices'
+      ? `${enabledBtns.length > 0 ? 'open' : 'intro'}:${options.map((o) => o.id).join(',')}`
+      : 'input';
+    const key = embeddedRunKey(doc, kind);
+    if (!key) return;
+    const sig = JSON.stringify({ key, show, image, contextImage, options, attemptSig });
     if (sig !== lastEmbeddedSig) {
       lastEmbeddedSig = sig;
       transport.hostAction('sync_embedded_game', {
-        payload: { active: true, key, kind, question, image, options },
+        payload: { active: true, key, kind, show, question, image, contextImage, options, attemptSig },
       });
     }
   } catch {}
@@ -202,45 +287,43 @@ function mountChroniclesPlayer() {
   chroniclesEmbed.innerHTML = '';
 
   const iframe = document.createElement('iframe');
-  iframe.title = 'Хроники Продакшен-Ковчега — Оригинальный пролог';
+  iframe.title = 'Хроники Продакшен-Ковчега — Новогодний спецвыпуск';
   iframe.allow = 'fullscreen; autoplay; clipboard-write; display-capture';
   iframe.allowFullscreen = true;
   iframe.scrolling = 'no';
   iframe.src = `${CHRONICLES_EMBED_URL}&t=${Date.now()}`;
 
-  // Try to auto-click the built-in "Начать просмотр" button once loaded (same-origin)
+  // The viewer starts playback with its native button so browsers can
+  // authorize audio from a real user gesture.
   iframe.addEventListener('load', () => {
-    if (chroniclesAutoStartTimer) clearInterval(chroniclesAutoStartTimer);
-    let tries = 0;
-    chroniclesAutoStartTimer = setInterval(() => {
-      tries += 1;
-      if (!chroniclesMounted || tries > 40) {
-        clearInterval(chroniclesAutoStartTimer);
-        chroniclesAutoStartTimer = null;
-        return;
-      }
-      try {
-        const doc = iframe.contentDocument;
-        if (!doc) return;
-        if (isMuted) syncIframeMute(true);
-        const buttons = Array.from(doc.querySelectorAll('button'));
-        const startBtn = buttons.find((b) => !b.disabled && /начать|смотреть|запустить/i.test(b.textContent || ''));
-        if (startBtn) {
-          startBtn.click();
-          if (isMuted) setTimeout(() => syncIframeMute(true), 200);
-          clearInterval(chroniclesAutoStartTimer);
-          chroniclesAutoStartTimer = null;
-        }
-      } catch {
-        clearInterval(chroniclesAutoStartTimer);
-        chroniclesAutoStartTimer = null;
-      }
-    }, 250);
+    if (isMuted) syncIframeMute(true);
+
+    const doc = iframe.contentDocument;
+    doc?.addEventListener('chronicles-pick-player', () => { transport.hostAction('pick_fair_player'); });
+    doc?.addEventListener('click', (event) => {
+      const btn = event.target?.closest?.('.chronicles-choices button');
+      if (!btn || !event.isTrusted) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (doc.querySelector('.chronicles-game')?.dataset.phase === 'game_wait' && !btn.disabled)
+        chooseOnScreen(doc,btn.dataset.option);
+    }, true);
+    doc?.addEventListener('keydown', (event) => {
+      if (doc.querySelector('.chronicles-game')?.dataset.phase !== 'game_wait' ||
+          !doc.querySelector('.chronicles-game[data-show="millionaire"]') && !doc.querySelector('.chronicles-choices:not([hidden])') ||
+          !/^[a-d]$/i.test(event.key) || event.target?.matches?.('input,textarea')) return;
+      const btn = getChoiceButtonsFromIframe(doc).find(b => b.dataset.option === event.key.toUpperCase());
+      if (!btn || btn.disabled) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      chooseOnScreen(doc,btn.dataset.option);
+    }, true);
 
     // Live bridge: detect interactive questions inside game.html and sync to all Player remotes
     if (chroniclesWatchTimer) clearInterval(chroniclesWatchTimer);
     lastEmbeddedSig = '';
     lastClickedEmbeddedKey = '';
+    lastEvaluatedEmbeddedKey = '';
     chroniclesWatchTimer = setInterval(() => {
       if (!chroniclesMounted) {
         clearInterval(chroniclesWatchTimer);
@@ -248,7 +331,20 @@ function mountChroniclesPlayer() {
         return;
       }
       inspectEmbeddedChroniclesGame(iframe);
-      if (currentSnapshot) updateIframeVoteBadges(currentSnapshot);
+      if (pendingHostChoice) {
+        const doc=iframe.contentDocument;
+        const key=doc && embeddedRunKey(doc,'choices');
+        if (key!==pendingHostChoice.key || doc?.querySelector('.chronicles-game')?.dataset.phase!=='game_wait') pendingHostChoice=null;
+        else if (currentSnapshot?.embeddedGame?.key===key) chooseOnScreen(doc,pendingHostChoice.optionId);
+      }
+      if (currentSnapshot) {
+        updateIframeVoteBadges(currentSnapshot);
+        const doc=iframe.contentDocument;
+        const picked=currentSnapshot.selectedPlayer;
+        if (doc) doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-player-state', {
+          detail: picked ? `#${picked.number} ${picked.name}` : ''
+        }));
+      }
     }, 300);
   });
 
@@ -256,10 +352,6 @@ function mountChroniclesPlayer() {
 }
 
 function unmountChroniclesPlayer() {
-  if (chroniclesAutoStartTimer) {
-    clearInterval(chroniclesAutoStartTimer);
-    chroniclesAutoStartTimer = null;
-  }
   if (chroniclesWatchTimer) {
     clearInterval(chroniclesWatchTimer);
     chroniclesWatchTimer = null;
@@ -587,6 +679,8 @@ function renderStage(snap) {
     if (prologueCtrl.active) stopProloguePlayback();
   }
 
+  stageFrame.classList.toggle('is-embed', snap.phase === 'prologue');
+
   // Apply approved game show skin (millionaire / pole_chudes / chgk)
   if ((snap.phase === 'round_active' || snap.phase === 'round_tiebreak' || snap.phase === 'round_result') && snap.currentRound?.format) {
     stageFrame.setAttribute('data-show', snap.currentRound.format);
@@ -617,7 +711,7 @@ function renderStage(snap) {
       : `<div class="mono" style="color:var(--muted); font-size:13px;">Ожидание подключений… Отправьте ссылку участникам в общий чат Slack.</div>`;
 
     stageCenter.innerHTML = `
-      <img src="../web_assets/images/gui/series_title_logo.png" alt="Сыгравший в ящик" style="max-width:340px; width:56%; filter:drop-shadow(0 0 24px rgba(0,245,212,0.4));">
+      <img src="../web_assets/images/gui/series_title_logo.png" alt="Сыгравший в ящик" class="lobby-title-logo">
       <div class="lobby-counter-box">
         <span class="live-dot ${onlineCount > 0 ? '' : 'offline'}"></span>
         <div style="text-align:left;">
@@ -629,11 +723,11 @@ function renderStage(snap) {
         </div>
       </div>
       <div class="lobby-roster-grid" id="lobbyRosterGrid">${rosterChips}</div>
-      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:2px;">
-        <button class="btn btn-primary" id="lobbyStartShowBtn" type="button" style="padding:13px 28px; font-size:16px;">
+      <div class="lobby-actions">
+        <button class="btn btn-primary" id="lobbyStartShowBtn" type="button">
           ▶ НАЧАТЬ ИГРУ (Заставка + Пролог)
         </button>
-        <button class="btn" id="lobbySkipToR1Btn" type="button" style="padding:13px 20px; font-size:14px;">
+        <button class="btn" id="lobbySkipToR1Btn" type="button">
           ⏭ Сразу к Рубрике I
         </button>
       </div>
@@ -734,11 +828,20 @@ function renderStage(snap) {
         });
       } else {
         const res = snap.roundResult;
+        const nextLabel = snap.roundIndex + 1 < snap.totalRounds
+          ? `▶ Следующая рубрика (${snap.roundIndex + 2} / ${snap.totalRounds})`
+          : '🏁 Показать итоговую концовку';
         stageBottom.innerHTML = `
           <div class="lord-banner" style="border-color:${res?.isCorrect ? 'var(--green)' : 'var(--red)'};">
             <strong>${res?.isCorrect ? '✅ ВЕРНО:' : '❌ ПРОМАХ:'}</strong> ${escapeHtml(snap.lordSpeech)}
           </div>
+          <div style="display:flex; justify-content:center;">
+            <button class="btn btn-primary" id="stageNextRoundBtn" type="button" style="padding:12px 26px; font-size:15px;">${nextLabel}</button>
+          </div>
         `;
+        document.getElementById('stageNextRoundBtn')?.addEventListener('click', () => {
+          transport.hostAction('next_step');
+        });
       }
       return;
     }
@@ -788,12 +891,25 @@ function renderStage(snap) {
       `;
     }).join('');
 
+    const nextStageBtnHtml = isResult ? `
+      <div style="display:flex; justify-content:center; margin-top:4px;">
+        <button class="btn btn-primary" id="stageNextRoundBtn" type="button" style="padding:12px 26px; font-size:15px;">
+          ${snap.roundIndex + 1 < snap.totalRounds ? `▶ Следующая рубрика (${snap.roundIndex + 2} / ${snap.totalRounds})` : '🏁 Показать итоговую концовку'}
+        </button>
+      </div>
+    ` : '';
+
     stageBottom.innerHTML = `
       <div class="lord-banner ${isTie ? 'tie-alert' : ''}">
         <strong>${isTie ? '⚖️ РЕШАЮЩЕЕ СЛОВО ВЕДУЩЕГО:' : 'ИИ-ЛОРД:'}</strong> ${escapeHtml(snap.lordSpeech)}
       </div>
       <div class="options-grid">${optionsHtml}</div>
+      ${nextStageBtnHtml}
     `;
+
+    document.getElementById('stageNextRoundBtn')?.addEventListener('click', () => {
+      transport.hostAction('next_step');
+    });
 
     stageBottom.querySelectorAll('[data-opt]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -849,6 +965,7 @@ function renderStage(snap) {
 
 function renderDock(snap) {
   if (!snap) return;
+  document.querySelector('.host-dock').style.display = snap.phase === 'prologue' ? 'none' : '';
   dockPrimary.innerHTML = '';
   dockSecondary.innerHTML = '';
 
@@ -862,15 +979,6 @@ function renderDock(snap) {
   };
 
   if (snap.phase === 'lobby') {
-    addBtn(dockPrimary, '▶ Начать шоу (Заставка + Пролог)', 'btn-primary', () => {
-      transport.hostAction('start_prologue', { stage: 'opening' });
-    });
-    addBtn(dockPrimary, '🎙️ Сразу к Прологу', '', () => {
-      transport.hostAction('start_prologue', { stage: 'prologue' });
-    });
-    addBtn(dockSecondary, '⏭ Пропустить пролог → Рубрика I', '', () => {
-      transport.hostAction('start_round', { roundIndex: 0 });
-    });
     return;
   }
 
@@ -882,31 +990,13 @@ function renderDock(snap) {
         const lbl = document.createElement('span');
         lbl.className = 'mono';
         lbl.style.color = 'var(--amber)';
-        lbl.textContent = '⚖️ Почти поровну — решающее слово Ведущего:';
+        lbl.textContent = 'Решающее слово ведущего. Нажмите выделенный вариант на экране.';
         dockPrimary.appendChild(lbl);
-        eg.options.forEach((opt) => {
-          addBtn(dockPrimary, `${opt.id} (${vs.counts[opt.id] || 0})`, 'btn-amber btn-sm', () => {
-            transport.hostAction('host_decide_embedded', { optionId: opt.id });
-          });
-        });
       } else if (!eg.resolvedOptionId) {
-        addBtn(dockPrimary, '⏱️ Отсчёт 10 сек', 'btn-amber btn-sm', () => {
-          transport.hostAction('start_countdown', { seconds: 10 });
-        });
-        addBtn(dockPrimary, '📊 Подсчитать и нажать в фильме', 'btn-primary btn-sm', () => {
-          transport.hostAction('evaluate_embedded');
-        });
-        const hostLabel = document.createElement('span');
-        hostLabel.className = 'mono';
-        hostLabel.style.cssText = 'font-size:12px; color:var(--muted); margin-left:6px;';
-        hostLabel.textContent = 'Голос ведущего (1):';
-        dockPrimary.appendChild(hostLabel);
-        eg.options.forEach((opt) => {
-          const picked = vs.hostVote === opt.id;
-          addBtn(dockPrimary, `${opt.id}${picked ? ' ✓' : ''}`, picked ? 'btn-primary btn-sm' : 'btn-sm', () => {
-            transport.vote({ role: 'host', optionId: opt.id });
-          });
-        });
+        const waiting=document.createElement('span');
+        waiting.className='mono';
+        waiting.textContent=vs.hostVote?'Ждём остальные голоса':'Голос ведущего — нажмите вариант на экране';
+        dockPrimary.appendChild(waiting);
       } else {
         const done = document.createElement('span');
         done.className = 'mono';
@@ -925,19 +1015,7 @@ function renderDock(snap) {
         sp.textContent = `★ Выбран: #${String(snap.selectedPlayer.number).padStart(2, '0')} ${snap.selectedPlayer.name}`;
         dockPrimary.appendChild(sp);
       }
-    } else {
-      const info = document.createElement('span');
-      info.className = 'mono';
-      info.style.fontSize = '13px';
-      info.style.color = 'var(--muted)';
-      info.textContent = 'Идёт оригинальный плеер Хроник · интерактивы фильма синхронизируются с пультом автоматически.';
-      dockPrimary.appendChild(info);
     }
-
-    addBtn(dockSecondary, '▶ Перейти к тестовым Рубрикам I–III', 'btn-sm', () => {
-      unmountChroniclesPlayer();
-      transport.hostAction('start_round', { roundIndex: 0 });
-    });
     return;
   }
 
