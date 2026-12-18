@@ -25,10 +25,10 @@ const LOCAL_STORAGE_KEY = 'plbx_live_game_local_state_v1';
 const BC_CHANNEL_NAME = 'plbx_live_game_channel_v1';
 
 /**
- * Dual-transport client:
+ * GitHub Pages uses a WebRTC room owned by the host tab. For other origins:
  * 1) Uses live Node.js SSE + REST API when available (same-origin or ?api=<url>).
  * 2) Falls back to BroadcastChannel + localStorage so Host & Player can be tested
- *    immediately in two tabs of the same browser even on static GitHub Pages.
+ *    immediately in two tabs of the same browser.
  */
 export class LiveGameTransport {
   constructor() {
@@ -46,6 +46,7 @@ export class LiveGameTransport {
     const next = String(playerId || '');
     if (this.presencePlayerId === next) return;
     this.presencePlayerId = next;
+    if (this.room && !next) this.room.identity = null;
     if (this.mode === 'live') {
       this.connectSse();
     }
@@ -56,38 +57,12 @@ export class LiveGameTransport {
     const customApi = params.get('api') || localStorage.getItem('plbx_live_api_override') || '';
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
-    if(location.hostname==='magic-quick.github.io'){
-      this.apiBase='https://208e6364bd80c4.app.lhr.life';
-      this.mode='live';
-      this.pages=true;
-      const badge=document.querySelector('#modeBadgeText,#connBadge');
-      const form=document.querySelector('#registerForm button');
-      if(form)form.disabled=true;
-      const retry=()=>new Promise(resolve=>setTimeout(resolve,1500));
-      while(!await this.probeServer(this.apiBase)){
-        badge.textContent='Нет связи с сервером. Повтор подключения…';
-        await retry();
-      }
-      let previous='';
-      const poll=async()=>{
-        let snap;
-        try{
-          const q=this.presencePlayerId?'?playerId='+encodeURIComponent(this.presencePlayerId):'';
-          snap=await this.fetchJson('/api/state'+q);
-          if(!snap.sessionId)throw Error();
-          badge.textContent='LIVE';
-          if(form)form.disabled=false;
-        }catch{
-          badge.textContent='Нет связи. Переподключение…';
-          if(form)form.disabled=true;
-          return false;
-        }
-        const signature=JSON.stringify({...snap,serverNow:0});
-        if(previous!==signature){this.emit(snap);previous=signature;}
-        return true;
-      };
-      while(!await poll())await retry();
-      this.connectSse();
+    if(location.hostname==='magic-quick.github.io' || params.has('room')){
+      const {BrowserRoom} = await import('./room.mjs');
+      this.roomName = params.get('room')?.match(/^[a-zA-Z0-9-]{1,48}$/)?.[0] || 'main';
+      this.room = new BrowserRoom(this,this.roomName);
+      this.mode = 'peer';
+      await this.room.start();
       return this.mode;
     }
     const isLive = await this.probeServer(candidateBase);
@@ -129,11 +104,6 @@ export class LiveGameTransport {
       ? `?playerId=${encodeURIComponent(this.presencePlayerId)}`
       : '';
     this.eventSource = new EventSource(`${this.apiBase}/api/events${qs}`);
-    if(this.pages){
-      const badge=document.querySelector('#modeBadgeText,#connBadge');
-      this.eventSource.onerror=()=>{badge.textContent='Переподключение…';};
-      this.eventSource.onopen=()=>{badge.textContent='LIVE';};
-    }
     this.eventSource.onmessage = (ev) => {
       try {
         const snap = JSON.parse(ev.data);
@@ -164,6 +134,7 @@ export class LiveGameTransport {
   }
 
   loadLocalState() {
+    if(this.room) return this.room.state;
     try {
       const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
       if (raw) return JSON.parse(raw);
@@ -174,6 +145,7 @@ export class LiveGameTransport {
   }
 
   saveLocalState(st) {
+    if(this.room) return this.room.publish();
     try {
       localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(st));
     } catch {}
@@ -199,7 +171,7 @@ export class LiveGameTransport {
           evaluateVoteRound(latest);
           this.saveLocalState(latest);
         } else if (latest.phase === 'prologue' && latest.embeddedGame && latest.embeddedGame.kind === 'choices') {
-          evaluateEmbeddedGame(latest);
+          evaluateEmbeddedGame(latest,this.room?.online());
           this.saveLocalState(latest);
         }
       }
@@ -231,6 +203,7 @@ export class LiveGameTransport {
   }
 
   async register(name, token) {
+    if(this.room) return this.room.register(name,token);
     if (this.mode === 'live') {
       return this.fetchJson('/api/register', {
         method: 'POST',
@@ -244,6 +217,7 @@ export class LiveGameTransport {
   }
 
   async vote({ role, playerId, optionId }) {
+    if(this.room && !this.room.host) return this.room.request({type:'vote',optionId});
     if (this.mode === 'live') {
       return this.fetchJson('/api/vote', {
         method: 'POST',
@@ -253,7 +227,7 @@ export class LiveGameTransport {
     const st = this.loadLocalState();
     const voterId = role === 'host' ? 'host' : playerId;
     const res = submitVote(st, voterId, optionId);
-    if (res.ok) { resolveEmbeddedWhenReady(st); this.saveLocalState(st); }
+    if (res.ok) { resolveEmbeddedWhenReady(st,this.room?.online()); this.saveLocalState(st); }
     return res;
   }
 
@@ -278,7 +252,7 @@ export class LiveGameTransport {
       res = syncEmbeddedGame(st, payload.payload);
       if (res.unchanged || res.ignored) return res;
     }
-    else if (action === 'evaluate_embedded') res = evaluateEmbeddedGame(st);
+    else if (action === 'evaluate_embedded') res = evaluateEmbeddedGame(st,this.room?.online());
     else if (action === 'host_decide_embedded') res = hostDecideEmbeddedGame(st, payload.optionId);
     else if (action === 'pick_fair_player') res = pickFairPlayer(st);
     else if (action === 'pole_letter') res = poleGuessLetter(st, payload.letter);

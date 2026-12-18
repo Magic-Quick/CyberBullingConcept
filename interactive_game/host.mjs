@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=17open2';
+import { LiveGameTransport } from './shared/transport.mjs?v=18peer';
 import { ENDINGS } from './shared/game_data.mjs';
 
 const transport = new LiveGameTransport();
@@ -1091,7 +1091,7 @@ async function boot() {
   }
 
   const mode = await transport.init();
-  modeBadgeText.textContent = mode === 'live'
+  if(mode !== 'peer') modeBadgeText.textContent = mode === 'live'
     ? 'LIVE-СЕРВЕР АКТИВЕН (30–50+ игроков в реальном времени)'
     : 'ЛОКАЛЬНЫЙ ДЕМО-РЕЖИМ (синхронизация между вкладками браузера)';
 
@@ -1110,6 +1110,7 @@ async function boot() {
 
   document.getElementById('copyPlayLinkBtn').addEventListener('click', async () => {
     const playUrl = new URL('play.html', window.location.href);
+    if (transport.roomName) playUrl.searchParams.set('room',transport.roomName);
     if (transport.apiBase) playUrl.searchParams.set('api', transport.apiBase);
     try {
       await navigator.clipboard.writeText(playUrl.href);
@@ -1123,6 +1124,7 @@ async function boot() {
   });
 
   const openPlayLink = document.getElementById('openPlayerTabLink');
+  if (transport.roomName) openPlayLink.href = 'play.html?room='+transport.roomName;
   if (transport.apiBase) {
     openPlayLink.href = `play.html?api=${encodeURIComponent(transport.apiBase)}`;
   }
