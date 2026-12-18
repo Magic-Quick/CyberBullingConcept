@@ -5,6 +5,7 @@ export class BrowserRoom {
   constructor(transport, room) {
     this.transport = transport;
     this.host = !!document.querySelector('#modeBadgeText');
+    this.room = room;
     this.badge = document.querySelector('#modeBadgeText,#connBadge');
     this.button = document.querySelector('#registerForm button');
     this.id = 'plbx-ny27-8139be-' + room;
@@ -14,7 +15,11 @@ export class BrowserRoom {
   }
 
   status(text, ready = false) {
-    this.badge.textContent = text;
+    this.badge.textContent = this.host ? `Комната ${this.room} · ${text}` : text;
+    if (this.host) {
+      document.getElementById('copyPlayLinkBtn').disabled = !ready;
+      document.getElementById('newRoomBtn').hidden = !text.includes('уже занята');
+    }
     if (this.button) {
       this.button.disabled = !ready;
       this.badge.className = 'badge ' + (ready ? 'badge-green' : 'badge-amber');
@@ -102,7 +107,7 @@ export class BrowserRoom {
       everOpened = true;
       clearTimeout(watchdog);
       if (this.host) {
-        this.status('LIVE · Комната открыта. Не закрывайте вкладку');
+        this.status('LIVE · Не закрывайте вкладку', true);
         this.ready();
       } else if (!this.link?.open) {
         const link = this.link = peer.connect(this.id, {reliable:true, serialization:'json'});

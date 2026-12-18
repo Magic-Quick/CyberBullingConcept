@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny-net-1';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny-room-2';
 import { ENDINGS, ROUNDS } from './shared/game_data.mjs';
 
 const transport = new LiveGameTransport();
@@ -1160,6 +1160,7 @@ async function boot() {
   }
 
   const mode = await transport.init();
+  if (mode !== 'peer') document.getElementById('copyPlayLinkBtn').disabled = false;
   if(mode !== 'peer') modeBadgeText.textContent = mode === 'live'
     ? 'LIVE-СЕРВЕР АКТИВЕН (30–50+ игроков в реальном времени)'
     : 'ЛОКАЛЬНЫЙ ДЕМО-РЕЖИМ (синхронизация между вкладками браузера)';
@@ -1172,6 +1173,7 @@ async function boot() {
     updateAdminBar(snap);
   });
 
+  document.getElementById('newRoomBtn').addEventListener('click', () => location.assign('host.html'));
   // Topbar actions
   document.getElementById('muteBtn').addEventListener('click', () => setMute(!isMuted));
   document.getElementById('copyPlayLinkBtn').addEventListener('click', async () => {

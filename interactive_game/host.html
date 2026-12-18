@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кибербуллинг · Экран ведущего</title>
-  <link rel="stylesheet" href="shared/styles.css?v=ny-net-1">
+  <link rel="stylesheet" href="shared/styles.css?v=ny-room-2">
+  <style>#newRoomBtn[hidden]{display:none}</style>
 </head>
 <body>
   <div class="crt-scanlines"></div>
@@ -22,7 +23,8 @@
       </div>
 
       <div class="host-meta">
-        <button class="btn btn-sm" id="copyPlayLinkBtn" type="button">📋 Ссылка для участников</button>
+        <button class="btn btn-sm" id="newRoomBtn" type="button" hidden>Создать другую комнату</button>
+        <button class="btn btn-sm" id="copyPlayLinkBtn" disabled type="button">📋 Ссылка для участников</button>
         <button class="btn btn-sm" id="muteBtn" type="button" hidden>🔊 Звук: ВКЛ</button>
         <label class="btn btn-sm admin-toggle-label" title="Показать или скрыть нижнюю панель администратора">
           <input type="checkbox" id="adminPanelToggle" checked>
@@ -114,6 +116,6 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=ny-net-1"></script>
+  <script type="module" src="host.mjs?v=ny-room-2"></script>
 </body>
 </html>

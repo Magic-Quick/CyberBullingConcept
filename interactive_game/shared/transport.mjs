@@ -60,8 +60,17 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io' || params.has('room')){
-      const {BrowserRoom} = await import('./room.mjs?v=ny-net-1');
-      this.roomName = params.get('room')?.match(/^[a-zA-Z0-9-]{1,48}$/)?.[0] || 'main';
+      const {BrowserRoom} = await import('./room.mjs?v=ny-room-2');
+      const host = !!document.getElementById('modeBadgeText');
+      this.roomName = params.get('room')?.match(/^[a-zA-Z0-9-]{1,48}$/)?.[0];
+      if (!this.roomName || this.roomName === 'main') {
+        if (!host) return 'choose-room';
+        // A fresh host link creates a room. Reloading its updated URL keeps the invitation valid.
+        this.roomName = String(100000000 + crypto.getRandomValues(new Uint32Array(1))[0] % 900000000);
+        const url = new URL(location.href);
+        url.searchParams.set('room', this.roomName);
+        history.replaceState(null, '', url);
+      }
       this.room = new BrowserRoom(this,this.roomName);
       this.mode = 'peer';
       await this.room.start();
