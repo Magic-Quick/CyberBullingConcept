@@ -12,10 +12,6 @@
 Зато я обеспечил экипажу праздничную атмосферу. Весь декабрь вы ныли, что в офисных отсеках мигают лампы — я пошёл навстречу и переименовал их в новогодние гирлянды. Не благодарите. А в общей вентиляции смрад прошлогодней рыбы с чесноком наконец благополучно перебился запахом оливье и подгоревших мандаринов.
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА INTRO.04]
-Честно говоря, под конец года я даже собирался выписать вам пару выходных. Но в ноябре мои сенсоры перехватили сигнал из канала Фан. Ярослав Филимонов смастерил подпольный файтинг, чтобы весь экипаж мог по очереди избивать меня на арене. Я оценил ваш праздничный настрой — и решил вместо подарков выписать вам пиздюлей.
-[КОНЕЦ РЕПЛИКИ]
-
 [ГОЛОС ЛОРДА INTRO.05]
 Главный хроно-рубильник заблокирован за секунду до полуночи. На ваших косяках за две тысячи двадцать шестой заклинило шестерни Курантов — пока не разберёмся с логами, стрелка не сдвинется ни на миллиметр. Чтобы провернуть механизм, переходите по ссылке в чате и вбивайте своё имя ровно так, как оно записано в Слаке — иначе при амнистии и списании в расход я случайно перепутаю однофамильцев. Пробьёте максимум — получите праздник. Уйдёте в ноль — я покажу, почему экипажи до вас перестали спрашивать про январь. Запускайте пульты.
 [КОНЕЦ РЕПЛИКИ]
@@ -251,12 +247,6 @@
       "label": "r2b"
     },
     {
-      "id": "image:ny.intro",
-      "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/intro.png",
-      "label": "intro"
-    },
-    {
       "id": "image:ny.r2blur",
       "kind": "image",
       "path": "media/interactive/new_year_2027/graphics/r2blur.png",
@@ -290,13 +280,6 @@
       "sha256": "331b0f05c5049e88c564a0ddba5574c9a2d4291e581305f64b2c70ead38e152c"
     },
     {
-      "id": "audio:ny.4b5f2118cd5633ae041afe9c",
-      "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/4b5f2118cd5633ae041afe9c.mp3",
-      "duration": 24.706,
-      "sha256": "e36eea84a61f67ef618e35567482a2415a495cadf0e79ba6f83c4949ebe57db7"
-    },
-    {
       "id": "audio:ny.33ccc6af6f9614d8aac2646f",
       "kind": "audio",
       "path": "media/interactive/new_year_2027/voice/33ccc6af6f9614d8aac2646f.mp3",
@@ -307,13 +290,6 @@
       "id": "image:retro_film_openspace_ventilation_gemini_v1",
       "kind": "image",
       "key": "retro_film_openspace_ventilation_gemini_v1"
-    },
-    {
-      "id": "video:ny.lord-arena-beating",
-      "kind": "video",
-      "path": "media/interactive/new_year_2027/video/lord-arena-beating-silent.mp4",
-      "duration": 10.03,
-      "sha256": "b5eb85d7c22a868ecef1499fd241972cae6438393261b8dddcfea81fc7665fcd"
     },
     {
       "id": "audio:trailer-death-star-riff",
@@ -1156,266 +1132,6 @@
           "text": "мандаринов.",
           "start": 23.557,
           "end": 24.613
-        }
-      ]
-    },
-    {
-      "id": "INTRO.04",
-      "speakerId": "lord",
-      "textHash": "4b5f2118cd5633ae041afe9cf1d268feac2c0972eec2ac25752e03997ac8d4bf",
-      "duration": 24.706,
-      "audioAssetId": "audio:ny.4b5f2118cd5633ae041afe9c",
-      "audioTextHash": "4b5f2118cd5633ae041afe9cf1d268feac2c0972eec2ac25752e03997ac8d4bf",
-      "words": [
-        {
-          "text": "Честно",
-          "start": 0,
-          "end": 0.441
-        },
-        {
-          "text": "говоря,",
-          "start": 0.488,
-          "end": 0.882
-        },
-        {
-          "text": "под",
-          "start": 0.917,
-          "end": 1.045
-        },
-        {
-          "text": "конец",
-          "start": 1.103,
-          "end": 1.416
-        },
-        {
-          "text": "года",
-          "start": 1.509,
-          "end": 1.904
-        },
-        {
-          "text": "я",
-          "start": 1.974,
-          "end": 2.067
-        },
-        {
-          "text": "даже",
-          "start": 2.125,
-          "end": 2.345
-        },
-        {
-          "text": "собирался",
-          "start": 2.403,
-          "end": 2.972
-        },
-        {
-          "text": "выписать",
-          "start": 3.042,
-          "end": 3.564
-        },
-        {
-          "text": "вам",
-          "start": 3.611,
-          "end": 3.773
-        },
-        {
-          "text": "пару",
-          "start": 3.855,
-          "end": 4.133
-        },
-        {
-          "text": "выходных.",
-          "start": 4.168,
-          "end": 4.946
-        },
-        {
-          "text": "Но",
-          "start": 5.19,
-          "end": 5.352
-        },
-        {
-          "text": "в",
-          "start": 5.387,
-          "end": 5.41
-        },
-        {
-          "text": "ноябре",
-          "start": 5.503,
-          "end": 6.002
-        },
-        {
-          "text": "мои",
-          "start": 6.153,
-          "end": 6.397
-        },
-        {
-          "text": "сенсоры",
-          "start": 6.478,
-          "end": 6.966
-        },
-        {
-          "text": "перехватили",
-          "start": 7.001,
-          "end": 7.581
-        },
-        {
-          "text": "сигнал",
-          "start": 7.628,
-          "end": 7.988
-        },
-        {
-          "text": "из",
-          "start": 8.081,
-          "end": 8.208
-        },
-        {
-          "text": "канала",
-          "start": 8.278,
-          "end": 8.684
-        },
-        {
-          "text": "Фан.",
-          "start": 8.766,
-          "end": 9.276
-        },
-        {
-          "text": "Ярослав",
-          "start": 9.555,
-          "end": 10.089
-        },
-        {
-          "text": "Филимонов",
-          "start": 10.124,
-          "end": 10.786
-        },
-        {
-          "text": "смастерил",
-          "start": 10.96,
-          "end": 11.575
-        },
-        {
-          "text": "подпольный",
-          "start": 11.645,
-          "end": 12.167
-        },
-        {
-          "text": "файтинг,",
-          "start": 12.237,
-          "end": 12.829
-        },
-        {
-          "text": "чтобы",
-          "start": 13.003,
-          "end": 13.27
-        },
-        {
-          "text": "весь",
-          "start": 13.351,
-          "end": 13.56
-        },
-        {
-          "text": "экипаж",
-          "start": 13.595,
-          "end": 14.048
-        },
-        {
-          "text": "мог",
-          "start": 14.164,
-          "end": 14.42
-        },
-        {
-          "text": "по",
-          "start": 14.466,
-          "end": 14.571
-        },
-        {
-          "text": "очереди",
-          "start": 14.687,
-          "end": 15.256
-        },
-        {
-          "text": "избивать",
-          "start": 15.314,
-          "end": 15.836
-        },
-        {
-          "text": "меня",
-          "start": 15.882,
-          "end": 16.115
-        },
-        {
-          "text": "на",
-          "start": 16.185,
-          "end": 16.254
-        },
-        {
-          "text": "арене.",
-          "start": 16.301,
-          "end": 17.021
-        },
-        {
-          "text": "Я",
-          "start": 18.135,
-          "end": 18.251
-        },
-        {
-          "text": "оценил",
-          "start": 18.333,
-          "end": 18.774
-        },
-        {
-          "text": "ваш",
-          "start": 18.832,
-          "end": 18.994
-        },
-        {
-          "text": "праздничный",
-          "start": 19.076,
-          "end": 19.644
-        },
-        {
-          "text": "настрой",
-          "start": 19.691,
-          "end": 20.19
-        },
-        {
-          "text": "—",
-          "start": 20.341,
-          "end": 20.48
-        },
-        {
-          "text": "и",
-          "start": 20.724,
-          "end": 20.817
-        },
-        {
-          "text": "решил",
-          "start": 20.875,
-          "end": 21.363
-        },
-        {
-          "text": "вместо",
-          "start": 21.537,
-          "end": 21.978
-        },
-        {
-          "text": "подарков",
-          "start": 22.024,
-          "end": 22.628
-        },
-        {
-          "text": "выписать",
-          "start": 22.802,
-          "end": 23.348
-        },
-        {
-          "text": "вам",
-          "start": 23.394,
-          "end": 23.569
-        },
-        {
-          "text": "пиздюлей.",
-          "start": 23.65,
-          "end": 24.706
         }
       ]
     },
@@ -4739,10 +4455,9 @@
         "INTRO.01",
         "INTRO.02",
         "INTRO.03",
-        "INTRO.04",
         "INTRO.05"
       ],
-      "duration": 115.1276
+      "duration": 90.4216
     },
     {
       "id": "NY-R2-HAND",
@@ -4911,39 +4626,6 @@
       "duration": 24.6132
     },
     {
-      "id": "ny.clip.19",
-      "sceneId": "NY-LORD",
-      "kind": "voice",
-      "trackId": "A1",
-      "utteranceId": "INTRO.04",
-      "assetId": "audio:ny.4b5f2118cd5633ae041afe9c",
-      "start": {
-        "type": "scene",
-        "offset": 52.944599999999994
-      },
-      "duration": 24.706
-    },
-    {
-      "id": "ny.clip.20",
-      "sceneId": "NY-LORD",
-      "kind": "subtitle",
-      "trackId": "T1",
-      "utteranceId": "INTRO.04",
-      "start": {
-        "type": "utterance",
-        "utteranceId": "INTRO.04",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
-        "type": "utterance",
-        "utteranceId": "INTRO.04",
-        "edge": "end",
-        "offset": 0
-      },
-      "duration": 24.706
-    },
-    {
       "id": "ny.clip.21",
       "sceneId": "NY-LORD",
       "kind": "voice",
@@ -4952,7 +4634,7 @@
       "assetId": "audio:ny.33ccc6af6f9614d8aac2646f",
       "start": {
         "type": "scene",
-        "offset": 77.6506
+        "offset": 52.9446
       },
       "duration": 37.477
     },
@@ -4975,34 +4657,6 @@
         "offset": 0
       },
       "duration": 37.477
-    },
-    {
-      "id": "ny.clip.23",
-      "sceneId": "NY-LORD",
-      "kind": "image",
-      "trackId": "V2",
-      "assetId": "image:ny.intro",
-      "start": {
-        "type": "word",
-        "utteranceId": "INTRO.04",
-        "wordIndex": 12,
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
-        "type": "word",
-        "utteranceId": "INTRO.04",
-        "wordIndex": 22,
-        "edge": "start",
-        "offset": 0
-      },
-      "layout": "screenshot",
-      "transform": {
-        "x": 0.5,
-        "y": 0.44,
-        "width": 0.68
-      },
-      "cleanExposure": 2
     },
     {
       "id": "ny.frame.INTRO.01",
@@ -5047,20 +4701,6 @@
       "cleanExposure": 0
     },
     {
-      "id": "ny.frame.INTRO.04",
-      "sceneId": "NY-LORD",
-      "kind": "frame",
-      "trackId": "V1",
-      "assetId": "image:ny.book",
-      "start": {
-        "type": "utterance",
-        "utteranceId": "INTRO.04",
-        "edge": "start",
-        "offset": 0
-      },
-      "cleanExposure": 0
-    },
-    {
       "id": "ny.frame.INTRO.05",
       "sceneId": "NY-LORD",
       "kind": "frame",
@@ -5073,47 +4713,6 @@
         "offset": 0
       },
       "cleanExposure": 2
-    },
-    {
-      "id": "ny.frame.INTRO.04.arena",
-      "sceneId": "NY-LORD",
-      "kind": "frame",
-      "trackId": "V1",
-      "assetId": "video:ny.lord-arena-beating",
-      "start": {
-        "type": "word",
-        "utteranceId": "INTRO.04",
-        "wordIndex": 22,
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
-        "type": "word",
-        "utteranceId": "INTRO.04",
-        "wordIndex": 37,
-        "edge": "start",
-        "offset": 0
-      }
-    },
-    {
-      "id": "ny.frame.INTRO.04.verdict",
-      "sceneId": "NY-LORD",
-      "kind": "frame",
-      "trackId": "V1",
-      "assetId": "image:ny.throne",
-      "start": {
-        "type": "word",
-        "utteranceId": "INTRO.04",
-        "wordIndex": 37,
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
-        "type": "utterance",
-        "utteranceId": "INTRO.04",
-        "edge": "end",
-        "offset": 0
-      }
     },
     {
       "id": "ny.portrait.INTRO.01",
@@ -6866,11 +6465,8 @@
         "offset": 0
       },
       "end": {
-        "type": "word",
-        "utteranceId": "INTRO.04",
-        "wordIndex": 12,
-        "edge": "start",
-        "offset": 0
+        "type": "scene",
+        "offset": 90.4216
       },
       "sourceIn": 0,
       "sourceOut": 83.04,
@@ -6878,57 +6474,6 @@
       "gain": 0.85,
       "voiceDuck": 0.24,
       "fadeIn": 0.45,
-      "fadeOut": 0.4
-    },
-    {
-      "id": "ny.music.NY-LORD.fight-rock",
-      "sceneId": "NY-LORD",
-      "kind": "audio",
-      "trackId": "A2",
-      "assetId": "audio:trailer-death-star-riff",
-      "start": {
-        "type": "word",
-        "utteranceId": "INTRO.04",
-        "wordIndex": 12,
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
-        "type": "utterance",
-        "utteranceId": "INTRO.04",
-        "edge": "end",
-        "offset": 0
-      },
-      "sourceIn": 45,
-      "sourceOut": 146.3,
-      "loop": true,
-      "gain": 0.9,
-      "voiceDuck": 0.22,
-      "fadeIn": 0.25,
-      "fadeOut": 0.45
-    },
-    {
-      "id": "ny.music.NY-LORD.kurants-drop",
-      "sceneId": "NY-LORD",
-      "kind": "audio",
-      "trackId": "A2",
-      "assetId": "audio:ny.jingle-bells-waltz",
-      "start": {
-        "type": "utterance",
-        "utteranceId": "INTRO.05",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
-        "type": "scene",
-        "offset": 115.1276
-      },
-      "sourceIn": 1.6,
-      "sourceOut": 83.04,
-      "loop": true,
-      "gain": 0.85,
-      "voiceDuck": 0.24,
-      "fadeIn": 0.35,
       "fadeOut": 1
     },
     {

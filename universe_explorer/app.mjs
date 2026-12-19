@@ -1,4 +1,4 @@
-const PLAYER_URL = '../repo/dist-universe-explorer/index.html?v=ue2';
+const PLAYER_URL = '../repo/dist-universe-explorer/index.html?v=ue3';
 
 const UNIVERSES = [
   {

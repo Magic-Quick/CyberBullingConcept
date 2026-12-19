@@ -14,8 +14,22 @@ const full = JSON.parse(match[1]);
 
 const keepSceneIds = new Set(['NY-LORD', 'NY-R2-HAND', 'NY-R2-GAME', 'NY-R2-STORY']);
 const keepStopIds = new Set(['NY-R2']);
+const cutUtteranceIds = new Set(['INTRO.04']);
+const cutDuration = full.utterances
+  .filter(u => cutUtteranceIds.has(u.id))
+  .reduce((sum, u) => sum + (u.duration || 0), 0);
 
-const scenes = full.scenes.filter(s => keepSceneIds.has(s.id));
+const scenes = full.scenes
+  .filter(s => keepSceneIds.has(s.id))
+  .map(s => {
+    if (s.id !== 'NY-LORD') return s;
+    return {
+      ...s,
+      utteranceIds: (s.utteranceIds || []).filter(id => !cutUtteranceIds.has(id)),
+      duration: Number(((s.duration || 0) - cutDuration).toFixed(4)),
+    };
+  });
+const lordDuration = scenes.find(s => s.id === 'NY-LORD')?.duration ?? 90.4216;
 const stops = full.stops
   .filter(s => keepStopIds.has(s.id))
   .map(s => ({ ...s, label: 'Рубрика · Куклодинг' }));
@@ -26,7 +40,34 @@ const sequence = [
   { kind: 'scene', sceneId: 'NY-R2-STORY' },
 ];
 
-const clips = full.clips.filter(c => !c.sceneId || keepSceneIds.has(c.sceneId));
+const refsCut = clip =>
+  clip.id !== 'ny.music.NY-LORD.ny-open' && (
+    cutUtteranceIds.has(clip.utteranceId) ||
+    cutUtteranceIds.has(clip.start?.utteranceId) ||
+    cutUtteranceIds.has(clip.end?.utteranceId) ||
+    clip.id === 'ny.music.NY-LORD.kurants-drop'
+  );
+
+const clips = full.clips
+  .filter(c => (!c.sceneId || keepSceneIds.has(c.sceneId)) && !refsCut(c))
+  .map(c => {
+    // Shift INTRO.05 voice clip earlier by the removed INTRO.04 duration
+    if (c.sceneId === 'NY-LORD' && c.utteranceId === 'INTRO.05' && c.start?.type === 'scene') {
+      return {
+        ...c,
+        start: { ...c.start, offset: Number((c.start.offset - cutDuration).toFixed(4)) },
+      };
+    }
+    // Extend opening waltz smoothly across the whole trimmed NY-LORD scene
+    if (c.id === 'ny.music.NY-LORD.ny-open') {
+      return {
+        ...c,
+        end: { type: 'scene', offset: lordDuration },
+        fadeOut: 1,
+      };
+    }
+    return c;
+  });
 
 const usedUtteranceIds = new Set();
 for (const scene of scenes) {
