@@ -19,9 +19,12 @@ ENTRIES = (
     'interactive_game/host.html',
     'interactive_game/play.html',
     'game-portal/index.html',
+    'universe_explorer/index.html',
 )
 LIVE_GAME_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json', '.png', '.webp'}
 LIVE_GAME_EXCLUDED = {'server.mjs', 'session_db.json'}
+UNIVERSE_EXPLORER_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json', '.png', '.webp', '.svg'}
+UNIVERSE_EXPLORER_EXCLUDED = {'build_universe_explorer.mjs'}
 
 def build_package(output: Path) -> dict:
     output = output.resolve()
@@ -39,6 +42,14 @@ def build_package(output: Path) -> dict:
     new_year_dir = ROOT / 'repo' / 'dist-new-year'
     if new_year_dir.is_dir():
         candidates.extend(path for path in new_year_dir.rglob('*') if path.is_file())
+    ue_dir = ROOT / 'universe_explorer'
+    if ue_dir.is_dir():
+        for path in ue_dir.rglob('*'):
+            if path.is_file() and path.suffix.lower() in UNIVERSE_EXPLORER_PUBLIC_EXTS and path.name not in UNIVERSE_EXPLORER_EXCLUDED:
+                candidates.append(path)
+    ue_dist_dir = ROOT / 'repo' / 'dist-universe-explorer'
+    if ue_dist_dir.is_dir():
+        candidates.extend(path for path in ue_dist_dir.rglob('*') if path.is_file())
     for path in candidates:
         if not path.resolve().is_relative_to(ROOT):
             raise ValueError('Asset resolves outside the project')
@@ -67,6 +78,9 @@ def build_package(output: Path) -> dict:
                 referenced = rel_live in text or candidate.name in text
             if not referenced and candidate.is_relative_to(portal_dir):
                 referenced = candidate.relative_to(portal_dir).as_posix() in text
+            if not referenced and candidate.is_relative_to(ue_dir):
+                rel_ue = candidate.relative_to(ue_dir).as_posix()
+                referenced = rel_ue in text or candidate.name in text
             if referenced and candidate not in selected:
                 selected.add(candidate)
                 if candidate.suffix.lower() in ('.css', '.js', '.mjs', '.json', '.html', '.svg'):
@@ -76,25 +90,33 @@ def build_package(output: Path) -> dict:
         shutil.rmtree(output)
     output.mkdir()
     files = []
-    # Publish both players against one content-hashed asset directory.
+    # Publish players against one content-hashed asset directory.
     ny_index = new_year_dir / 'index.html'
     ny_assets = new_year_dir / 'assets'
     if ny_index in selected:
         for asset in ny_assets.iterdir():
             if asset.is_file() and (ROOT / 'assets' / asset.name) not in selected:
                 selected.add(asset)
+    ue_index = ue_dist_dir / 'index.html'
+    ue_assets = ue_dist_dir / 'assets'
+    if ue_index in selected and ue_assets.is_dir():
+        existing_asset_names = {p.name for p in selected if p.parent in (ROOT / 'assets', ny_assets)}
+        for asset in ue_assets.iterdir():
+            if asset.is_file() and asset.name not in existing_asset_names:
+                selected.add(asset)
+                existing_asset_names.add(asset.name)
     for source in sorted(selected):
         if not source.is_file():
             raise FileNotFoundError(source)
         relative = source.relative_to(ROOT)
-        if source.parent == ny_assets:
+        if source.parent in (ny_assets, ue_assets):
             relative = Path('assets') / source.name
         target = output / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         data = source.read_bytes()
         if source == portal_dir / 'developer.html':
             data = data.replace(b'../repo/dist-new-year/assets/', b'../assets/')
-        if source == ny_index:
+        if source in (ny_index, ue_index):
             data = data.replace(b'<head>', b'<head><base href="../../">', 1)
         target.write_bytes(data)
         digest = hashlib.sha256(data).hexdigest()

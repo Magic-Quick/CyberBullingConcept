@@ -1,0 +1,242 @@
+/* Universe Explorer — Host-style prototype console */
+
+.ue-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.ue-title {
+  font-size: 15px;
+  color: var(--cyan);
+  font-weight: 800;
+}
+
+.ue-subtitle {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ue-workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  padding: 14px 18px;
+  align-items: start;
+}
+
+.ue-stage-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #03070a;
+  border: 1px solid var(--border-bright);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+}
+
+.ue-stage-frame .chronicles-embed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ue-stage-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #03070a;
+}
+
+.ue-stub-toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  max-width: min(90%, 620px);
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--amber);
+  background: rgba(10, 14, 22, 0.92);
+  color: #fde68a;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.ue-stub-toast.hidden {
+  display: none;
+}
+
+.ue-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.ue-panel-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ue-hint {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.ue-universe-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ue-universe-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-card);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ue-universe-btn:hover {
+  border-color: var(--cyan);
+  background: #1b2439;
+}
+
+.ue-universe-btn[aria-checked="true"] {
+  border-color: var(--cyan);
+  background: rgba(0, 245, 212, 0.12);
+  box-shadow: 0 0 16px rgba(0, 245, 212, 0.18);
+}
+
+.ue-universe-btn-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ue-universe-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.ue-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border-bright);
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.ue-pill-stub {
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.ue-pill-live {
+  border-color: rgba(0, 245, 212, 0.55);
+  color: var(--cyan);
+  background: rgba(0, 245, 212, 0.12);
+}
+
+.ue-universe-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.ue-info-card {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-subtle);
+}
+
+.ue-info-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ue-info-tag {
+  font-size: 11px;
+  color: var(--cyan);
+  letter-spacing: 0.06em;
+}
+
+.ue-info-status {
+  font-size: 11px;
+  color: #fde68a;
+}
+
+.ue-info-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ue-info-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.ue-info-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ue-info-meta dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+
+.ue-info-meta dd {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ue-dock {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 1080px) {
+  .ue-workspace {
+    grid-template-columns: 1fr;
+  }
+}

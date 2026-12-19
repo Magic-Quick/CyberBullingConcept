@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "projectId": "chronicles-universe-explorer",
+  "projectSHA256": "e7050dc630e3560ddc0936dd90172d2df1250df41befcbe8df3d4996111bcebf",
+  "compilerVersion": "chronicles-1",
+  "status": "production_ready",
+  "utteranceCount": 35,
+  "clipCount": 121,
+  "stopCount": 1,
+  "errors": [],
+  "pendingCount": 0
+}

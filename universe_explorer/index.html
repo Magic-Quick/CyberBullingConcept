@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вселенные · Пульт прототипа</title>
+  <link rel="stylesheet" href="../interactive_game/shared/styles.css?v=ny39">
+  <link rel="stylesheet" href="styles.css?v=ue1">
+</head>
+<body>
+  <div class="crt-scanlines"></div>
+
+  <div class="host-shell ue-shell">
+    <!-- Top Bar -->
+    <header class="host-topbar">
+      <div class="host-brand">
+        <a href="../game-portal/developer.html" class="btn btn-sm" title="Вернуться к странице разработчика">← Разработчик</a>
+        <a href="../game-portal/index.html" class="btn btn-sm" title="На сайт игры">Сайт игры</a>
+        <img src="../web_assets/images/gui/playbox_skull_icon_128.png" alt="Playbox">
+        <div>
+          <div class="mono ue-title">ПУЛЬТ ВСЕЛЕННЫХ // ПРОТОТИП</div>
+          <div id="universeStatusText" class="mono ue-subtitle">Укороченная игра: Вступление + 1 рубрика («Куклодинг»)</div>
+        </div>
+      </div>
+
+      <div class="host-meta">
+        <span class="badge badge-cyan" id="activeUniverseBadge">ВСЕЛЕННАЯ: БАЗОВАЯ (ГРИМДАРК)</span>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="host-workspace ue-workspace">
+      <!-- 16:9 Broadcast Stage -->
+      <section class="stage-frame ue-stage-frame" id="stageFrame">
+        <div id="chroniclesEmbed" class="chronicles-embed"></div>
+        <div class="ue-stub-toast hidden" id="stubToast" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- Universe Switcher Console (analog of Host Sidebar/Control) -->
+      <aside class="host-sidebar ue-sidebar" aria-label="Переключатель вселенных">
+        <div class="ue-panel-block">
+          <div class="sidebar-section-title">Переключение вселенной (заглушки)</div>
+          <p class="ue-hint">
+            Выберите вселенную для теста. Сейчас активна заглушка: плеер воспроизводит укороченную базу (ИИ-Лорд + «Куклодинг»), а переключение фиксирует целевой сеттинг.
+          </p>
+          <div class="ue-universe-grid" id="universeButtons" role="radiogroup" aria-label="Выбор вселенной"></div>
+        </div>
+
+        <div class="ue-panel-block ue-info-card" id="universeInfoCard">
+          <div class="ue-info-header">
+            <span class="ue-info-tag mono" id="infoTag">БАЗА</span>
+            <span class="ue-info-status mono" id="infoStatus">АКТИВНА</span>
+          </div>
+          <h2 class="ue-info-title" id="infoTitle">Ковчег «Сыгравший в Ящик»</h2>
+          <p class="ue-info-desc" id="infoDesc"></p>
+          <dl class="ue-info-meta">
+            <div>
+              <dt>Визуал</dt>
+              <dd id="infoVisual"></dd>
+            </div>
+            <div>
+              <dt>Звук</dt>
+              <dd id="infoAudio"></dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Control Dock (Shortened Game Navigation) -->
+    <footer class="host-dock ue-dock">
+      <div class="dock-group">
+        <button class="btn btn-sm btn-primary" id="jumpIntroBtn" type="button">▶ Вступление (ИИ-Лорд)</button>
+        <button class="btn btn-sm" id="jumpRubricBtn" type="button">🎯 Рубрика: Куклодинг</button>
+        <button class="btn btn-sm" id="jumpStoryBtn" type="button">📖 История после игры</button>
+      </div>
+      <div class="dock-group">
+        <button class="btn btn-sm btn-amber" id="quickSolveBtn" type="button" title="Ввести правильное слово КУКЛОДИНГ на табло">✅ Решить (КУКЛОДИНГ)</button>
+        <button class="btn btn-sm" id="reloadPlayerBtn" type="button">↺ Перезапустить</button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="app.mjs?v=ue1"></script>
+</body>
+</html>
