@@ -1,0 +1,84 @@
+/* Layout for contest screens. Colours and fonts come from the theme pack
+   through --contest-* variables; this file only places things. */
+
+.contest {
+  --contest-bg: #14161a;
+  --contest-fg: #f2f2f2;
+  --contest-accent: #ffcc00;
+  --contest-muted: #8e8e93;
+  --contest-font: system-ui, sans-serif;
+  background: var(--contest-bg);
+  color: var(--contest-fg);
+  font-family: var(--contest-font);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+.contest *, .contest *::before, .contest *::after { box-sizing: inherit; }
+.contest-title { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25; }
+.contest-note, .contest-status, .contest-error, .contest-author { margin: 0; font-size: 15px; }
+.contest-note, .contest-status { color: var(--contest-muted); }
+.contest-error { color: #ff6b6b; min-height: 1.2em; }
+.contest-author { color: var(--contest-accent); font-weight: 600; }
+.contest-timer { font-variant-numeric: tabular-nums; color: var(--contest-accent); font-size: 18px; font-weight: 600; min-height: 1.2em; }
+.contest-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.contest-btn {
+  font: inherit; font-size: 15px; color: var(--contest-fg); background: transparent;
+  border: 1px solid color-mix(in srgb, var(--contest-fg) 35%, transparent);
+  border-radius: 8px; padding: 10px 14px; min-height: 44px; cursor: pointer;
+}
+.contest-btn[aria-pressed="true"], .contest-btn.is-picked { border-color: var(--contest-accent); color: var(--contest-accent); }
+.contest-btn:disabled { opacity: .45; cursor: default; }
+.contest-tag { font-size: 12px; color: var(--contest-muted); }
+.contest-subtitle { margin: 0; font-size: 20px; line-height: 1.4; }
+.contest-subtitle b { color: var(--contest-accent); font-weight: 600; }
+
+/* Remote (phone) */
+.contest-remote { min-height: 100%; }
+.pixel-holder { width: min(100%, 360px); aspect-ratio: 1; align-self: center; }
+.pixel-editor { width: 100%; height: 100%; border: 1px solid color-mix(in srgb, var(--contest-fg) 25%, transparent); cursor: crosshair; }
+.pixel-palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.pixel-swatch { aspect-ratio: 1; min-height: 36px; border-radius: 6px; border: 2px solid transparent; cursor: pointer; }
+.pixel-swatch[aria-checked="true"] { border-color: var(--contest-fg); outline: 2px solid var(--contest-bg); outline-offset: -4px; }
+.pixel-duel, .pixel-grid { display: grid; gap: 10px; }
+.pixel-duel { grid-template-columns: 1fr 1fr; }
+.pixel-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+.pixel-card, .joke-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px;
+  background: transparent; color: inherit; font: inherit; cursor: pointer;
+  border: 2px solid color-mix(in srgb, var(--contest-fg) 20%, transparent); border-radius: 10px;
+}
+.pixel-card canvas { width: 100% !important; height: auto !important; aspect-ratio: 1; }
+.pixel-card.is-picked, .joke-card.is-picked { border-color: var(--contest-accent); }
+.pixel-card.is-dim, .joke-card.is-dim { opacity: .5; }
+.pixel-card:disabled, .joke-card:disabled { cursor: default; opacity: .55; }
+.joke-card { align-items: stretch; text-align: left; cursor: default; }
+button.joke-card { cursor: pointer; }
+.joke-list { display: grid; gap: 10px; }
+.joke-text { margin: 0; white-space: pre-wrap; font-size: 16px; line-height: 1.4; }
+.joke-rate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.joke-input { width: 100%; min-height: 120px; font: inherit; font-size: 16px; padding: 10px; color: var(--contest-fg); background: color-mix(in srgb, var(--contest-fg) 6%, transparent); border: 1px solid color-mix(in srgb, var(--contest-fg) 25%, transparent); border-radius: 8px; resize: vertical; }
+
+/* Host stage (what the call sees) */
+.contest-stage { height: 100%; gap: 16px; padding: 28px 36px; }
+.contest-stage .contest-title { font-size: 34px; }
+.contest-stage .contest-timer { font-size: 28px; }
+.contest-kicker { margin: 0; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--contest-muted); }
+.stage-main { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.stage-wall { image-rendering: pixelated; display: block; }
+.stage-wall-box { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.stage-card { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.stage-joke { max-width: 900px; font-size: 30px; line-height: 1.4; white-space: pre-wrap; text-align: center; margin: 0; }
+.stage-joke.is-compact { font-size: 22px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.stage-list { display: grid; gap: 10px; width: min(100%, 900px); }
+.stage-list { gap: 6px; }
+.stage-list .joke-card { flex-direction: row; justify-content: space-between; align-items: center; gap: 16px; padding: 6px 10px; }
+.stage-list .joke-text { font-size: 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.stage-list .contest-note { white-space: nowrap; }
+.stage-meter { height: 8px; width: min(100%, 600px); background: color-mix(in srgb, var(--contest-fg) 12%, transparent); border-radius: 4px; overflow: hidden; }
+.stage-meter > i { display: block; height: 100%; width: 0; background: var(--contest-accent); transition: width .25s; }
+
+/* Host controls (only on the host's own screen) */
+.contest-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; }

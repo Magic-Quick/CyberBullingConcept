@@ -21,7 +21,50 @@ export const MESSAGES = {
   no_timer: 'Таймер не запущен.',
 };
 
+// Neutral interface labels. A theme may override them in `theme.ui`.
+export const UI = {
+  waiting: 'Ждём начала',
+  waitOthers: 'Ждём остальных',
+  send: 'Отправить',
+  sending: 'Отправляем…',
+  sent: 'Принято',
+  saved: 'Сохранено',
+  yours: 'Ваши',
+  undo: 'Отменить',
+  clear: 'Очистить',
+  mirror: 'Зеркало',
+  pick: 'Выберите лучшее',
+  voted: 'Голос учтён',
+  own: 'Ваша работа',
+  listen: 'Слушаем финалистов',
+  round: 'Раунд {a} из {b}',
+  progress: '{a} из {b}',
+  seconds: '{s} с',
+  count: 'Принято: {n}',
+  votes: 'Голосов: {n}',
+  winner: 'Победитель',
+  winnerBy: 'Победитель: {name}',
+  by: 'Автор: {name}',
+  chars: '{n}/{max}',
+  closed: 'Приём закрыт',
+  done: 'Готово: {a} из {b}',
+  ctlOpen: 'Открыть приём',
+  ctlNext: 'Дальше',
+  ctlVote: 'Открыть голосование',
+  ctlExtend: '+15 с',
+  ctlFinish: 'Завершить',
+  ctlSkip: 'Убрать',
+  ctlPrev: '‹',
+  ctlFwd: '›',
+  ctlRead: 'Озвучить',
+};
+
+const fill = (text, vars) => text.replace(/\{(\w+)\}/g, (_, key) => String(vars[key] ?? ''));
+
 export function messageFor(code, theme = null, vars = {}) {
-  const text = theme?.messages?.[code] ?? MESSAGES[code] ?? code;
-  return text.replace(/\{(\w+)\}/g, (_, key) => String(vars[key] ?? ''));
+  return fill(theme?.messages?.[code] ?? MESSAGES[code] ?? code, vars);
+}
+
+export function uiText(key, theme = null, vars = {}) {
+  return fill(theme?.ui?.[key] ?? UI[key] ?? key, vars);
 }

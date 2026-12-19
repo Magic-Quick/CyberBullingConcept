@@ -39,7 +39,12 @@ test('messages: neutral defaults, theme can override', () => {
 // the system messages and the tests.
 test('core and contest rules hold no setting words', () => {
   const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-  const files = ['core/contest-core.mjs', 'core/scoring.mjs', 'core/rng.mjs', 'core/theme.mjs', 'pixel/logic.mjs', 'standup/logic.mjs'];
+  // Everything except theme packs, the neutral system texts, the dev harness and tests.
+  const files = ['core', 'pixel', 'standup']
+    .flatMap(dir => readdirSync(join(root, dir)).filter(f => f.endsWith('.mjs')).map(f => `${dir}/${f}`))
+    // form-csv.mjs matches Russian column headers of the Google Form, not setting words.
+    .filter(f => f !== 'core/messages.ru.mjs' && f !== 'standup/form-csv.mjs');
+  assert.ok(files.length >= 15, `only ${files.length} files checked`);
   for (const f of files) {
     const code = readFileSync(join(root, f), 'utf8')
       .split('\n').filter(line => !line.trim().startsWith('//')).join('\n');

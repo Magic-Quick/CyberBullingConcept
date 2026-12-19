@@ -376,6 +376,7 @@ export function publicView(c) {
     phase: c.phase,
     endsAt: c.endsAt,
     n: c.entries.filter(e => !e.hidden).length,
+    ...(c.config.topic != null ? { topic: c.config.topic } : {}),
     ...(c.phase === 'review' && r?.mode === 'duel' ? { round: r.round, rounds: r.rounds } : {}),
     ...(done !== undefined ? { done } : {}),
     ...(c.finaleOpen ? { open: true } : {}),

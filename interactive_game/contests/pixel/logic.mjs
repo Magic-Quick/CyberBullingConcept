@@ -42,6 +42,7 @@ export default {
     replaceOwn: true,         // each draft replaces the previous one
     minPixels: 5,
     backgroundIndex: 0,       // set from the theme palette
+    topic: null,              // index into the theme's prompts, picked by the host
     revealAuthor: 'always',
     allowSelfVote: false,
   },
