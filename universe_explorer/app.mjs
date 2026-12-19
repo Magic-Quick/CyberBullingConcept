@@ -1,4 +1,4 @@
-const PLAYER_URL = '../repo/dist-universe-explorer/index.html?v=ue1';
+const PLAYER_URL = '../repo/dist-universe-explorer/index.html?v=ue2';
 
 const UNIVERSES = [
   {
@@ -107,22 +107,20 @@ function jumpToScene(sceneId) {
   doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-jump-scene', { detail: { sceneId } }));
 }
 
-function quickSolveKukloding() {
+function jumpToRubric() {
   const doc = getIframeDoc();
-  if (!doc) return;
-  const wordInput = doc.querySelector('.chronicles-game input[type="text"], .chronicles-game input:not([type])');
-  const submitBtn = doc.querySelector('.chronicles-game button[type="submit"], .chronicles-game .chronicles-game-submit');
-  if (!wordInput) {
-    showToast('Сначала перейдите в рубрику «Куклодинг» и дождитесь появления табло.');
+  const marker = doc?.querySelectorAll('.chronicles-stops .game-marker')[0];
+  if (!marker) {
+    showToast('Плеер ещё загружается — попробуйте нажать ещё раз через секунду.');
     return;
   }
-  wordInput.value = 'КУКЛОДИНГ';
-  wordInput.dispatchEvent(new doc.defaultView.Event('input', { bubbles: true }));
-  if (submitBtn) {
-    submitBtn.click();
-  } else {
-    wordInput.form?.requestSubmit?.();
-  }
+  marker.click();
+}
+
+function quickSolveKukloding() {
+  const doc = getIframeDoc();
+  if (!doc || !doc.defaultView) return;
+  doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-solve-game'));
 }
 
 function showToast(message) {
@@ -175,7 +173,7 @@ function selectUniverse(id) {
 }
 
 document.getElementById('jumpIntroBtn').addEventListener('click', () => jumpToScene('NY-LORD'));
-document.getElementById('jumpRubricBtn').addEventListener('click', () => jumpToScene('NY-R2-HAND'));
+document.getElementById('jumpRubricBtn').addEventListener('click', () => jumpToRubric());
 document.getElementById('jumpStoryBtn').addEventListener('click', () => jumpToScene('NY-R2-STORY'));
 document.getElementById('quickSolveBtn').addEventListener('click', quickSolveKukloding);
 document.getElementById('reloadPlayerBtn').addEventListener('click', () => mountPlayer());

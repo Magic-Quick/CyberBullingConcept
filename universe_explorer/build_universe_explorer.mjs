@@ -71,7 +71,8 @@ const assets = full.assets.filter(a => usedAssetIds.has(a.id));
 
 const project = {
   schemaVersion: full.schemaVersion ?? 1,
-  id: 'chronicles-universe-explorer',
+  // Keep New Year project ID so ChroniclesApp applies the same music/ambience/game_wait audio rules.
+  id: 'chronicles-new-year-2027',
   title: 'Лаборатория вселенных · Укороченное демо',
   tracks: full.tracks,
   assets,

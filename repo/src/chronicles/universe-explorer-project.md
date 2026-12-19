@@ -143,7 +143,7 @@
 ```chronicles-config
 {
   "schemaVersion": 1,
-  "id": "chronicles-universe-explorer",
+  "id": "chronicles-new-year-2027",
   "title": "Лаборатория вселенных · Укороченное демо",
   "tracks": [
     {
