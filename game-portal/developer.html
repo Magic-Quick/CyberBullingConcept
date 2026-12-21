@@ -338,7 +338,7 @@ window.addEventListener('message',(e)=>{
   setUniverse(e.data.id,false);
  }
 });
-frame.src=`../universe_explorer/index.html?embed=player&u=${encodeURIComponent(activeUniverse)}`;
+frame.src=`../universe_explorer/index.html?embed=player&v=ue21&u=${encodeURIComponent(activeUniverse)}`;
 setUniverse(activeUniverse,false);
 const $=id=>document.getElementById(id)
 const poster=$('poster'),seek=$('seek')

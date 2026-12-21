@@ -6466,14 +6466,80 @@
       },
       "end": {
         "type": "scene",
-        "offset": 90.4216
+        "offset": 13.420499999999999
       },
       "sourceIn": 0,
       "sourceOut": 83.04,
-      "loop": true,
-      "gain": 0.85,
+      "loop": false,
+      "gain": 0.65,
       "voiceDuck": 0.24,
       "fadeIn": 0.45,
+      "fadeOut": 0.6
+    },
+    {
+      "id": "ny.music.NY-LORD.ark",
+      "sceneId": "NY-LORD",
+      "kind": "audio",
+      "trackId": "A2",
+      "assetId": "audio:trailer-death-star-riff",
+      "start": {
+        "type": "scene",
+        "offset": 12.8205
+      },
+      "end": {
+        "type": "scene",
+        "offset": 29.031399999999998
+      },
+      "sourceIn": 45,
+      "sourceOut": 146.3,
+      "loop": false,
+      "gain": 0.78,
+      "voiceDuck": 0.22,
+      "fadeIn": 0.6,
+      "fadeOut": 0.7
+    },
+    {
+      "id": "ny.music.NY-LORD.lights",
+      "sceneId": "NY-LORD",
+      "kind": "audio",
+      "trackId": "A2",
+      "assetId": "audio:ny.jingle-bells-waltz",
+      "start": {
+        "type": "scene",
+        "offset": 28.3314
+      },
+      "end": {
+        "type": "scene",
+        "offset": 53.7446
+      },
+      "sourceIn": 28.3314,
+      "sourceOut": 83.04,
+      "loop": false,
+      "gain": 0.55,
+      "voiceDuck": 0.24,
+      "fadeIn": 0.7,
+      "fadeOut": 0.8
+    },
+    {
+      "id": "ny.music.NY-LORD.clock",
+      "sceneId": "NY-LORD",
+      "kind": "audio",
+      "trackId": "A2",
+      "assetId": "audio:trailer-death-star-riff",
+      "start": {
+        "type": "scene",
+        "offset": 52.9446
+      },
+      "end": {
+        "type": "scene",
+        "offset": 90.4216
+      },
+      "sourceIn": 68,
+      "sourceOut": 146.3,
+      "loop": false,
+      "gain": 0.84,
+      "voiceDuck": 0.22,
+      "fadeIn": 0.8,
       "fadeOut": 1
     },
     {

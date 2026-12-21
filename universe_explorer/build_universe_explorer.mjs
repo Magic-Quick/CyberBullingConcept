@@ -58,16 +58,35 @@ const clips = full.clips
         start: { ...c.start, offset: Number((c.start.offset - cutDuration).toFixed(4)) },
       };
     }
-    // Extend opening waltz smoothly across the whole trimmed NY-LORD scene
-    if (c.id === 'ny.music.NY-LORD.ny-open') {
-      return {
-        ...c,
-        end: { type: 'scene', offset: lordDuration },
-        fadeOut: 1,
-      };
-    }
     return c;
   });
+
+// Only the Ark demo alternates the waltz and the existing trailer riff.
+const openingIndex = clips.findIndex(c => c.id === 'ny.music.NY-LORD.ny-open');
+const waltz = clips[openingIndex];
+const riff = clips.find(c => c.id === 'ny.rock.before-show.2');
+function voiceStart(id) {
+  const cue = clips.find(c => c.sceneId === 'NY-LORD' && c.utteranceId === id && c.kind === 'voice');
+  if (cue?.start.type !== 'scene') throw new Error('Missing opening cue ' + id);
+  return cue.start.offset;
+}
+const ark = voiceStart('INTRO.02');
+const lights = voiceStart('INTRO.03');
+const clock = voiceStart('INTRO.05');
+function musicCue(id, track, start, end, sourceIn, gain, fadeIn, fadeOut) {
+  return {
+    ...waltz, id: 'ny.music.NY-LORD.' + id, assetId: track.assetId,
+    start: { type: 'scene', offset: start }, end: { type: 'scene', offset: end },
+    sourceIn, sourceOut: track.sourceOut, loop: false, gain,
+    voiceDuck: track.voiceDuck, fadeIn, fadeOut,
+  };
+}
+clips.splice(openingIndex, 1,
+  musicCue('ny-open', waltz, 0, ark + 0.6, 0, 0.65, 0.45, 0.6),
+  musicCue('ark', riff, ark, lights + 0.7, 45, 0.78, 0.6, 0.7),
+  musicCue('lights', waltz, lights, clock + 0.8, lights, 0.55, 0.7, 0.8),
+  musicCue('clock', riff, clock, lordDuration, 68, 0.84, 0.8, 1),
+);
 
 const usedUtteranceIds = new Set();
 for (const scene of scenes) {

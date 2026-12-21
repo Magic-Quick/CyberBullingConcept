@@ -6,7 +6,7 @@ const UNIVERSES = [
     label: '0. Сыгравший в ящик',
     shortLabel: '0. Сыгравший в ящик',
     badge: 'СЫГРАВШИЙ В ЯЩИК',
-    url: '../repo/dist-universe-explorer/index.html?v=ue6',
+    url: '../repo/dist-universe-explorer/index.html?v=ue7',
     summary: 'Оригинальный Ковчег «Сыгравший в ящик» · ИИ-Лорд + видео r2',
   },
   {
