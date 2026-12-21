@@ -1159,7 +1159,7 @@ export const UNIVERSE_SCRIPTS = {
   },
   "claude-changes-profession": {
     "id": "claude-changes-profession",
-    "title": "ВСЕЛЕННАЯ 4: «КЛОД ОТ АНТРОПИКОВ ОТБИРАЕТ ПРОФЕССИЮ» (ПАРОДИЯ НА ГАЙДАЯ, 1973)",
+    "title": "ВСЕЛЕННАЯ 4: «КЛОД ОТ АНТРОПИКОВ ОТМЕНЯЕТ ПРОФЕССИЮ» (ПАРОДИЯ НА ГАЙДАЯ, 1973)",
     "meta": [
       {
         "label": "Сеттинг и тон",

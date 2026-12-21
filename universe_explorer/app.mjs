@@ -1,4 +1,4 @@
-import { UNIVERSE_SCRIPTS } from './scripts_data.mjs?v=ue18';
+import { UNIVERSE_SCRIPTS } from './scripts_data.mjs?v=ue20';
 
 const UNIVERSES = [
   {
@@ -35,11 +35,11 @@ const UNIVERSES = [
   },
   {
     id: 'claude-changes-profession',
-    label: '4. Клод от Антропиков отбирает профессию',
+    label: '4. Клод от Антропиков отменяет профессию',
     shortLabel: '4. Клод',
     badge: 'КЛОД ОТ АНТРОПИКОВ',
     url: '../repo/dist-ue-claude-profession/index.html?v=ue15',
-    summary: 'Клод от Антропиков отбирает профессию · Geremy · Зацепин (чистый инструментал) · параллакс камеры',
+    summary: 'Клод от Антропиков отменяет профессию · Geremy · Зацепин (чистый инструментал) · параллакс камеры',
   },
 ];
 
