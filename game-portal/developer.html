@@ -85,7 +85,7 @@ nav{margin:14px 0}
 <button id="prev" title="Предыдущая реплика"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 4v16L8 12zM7 4H4v16h3z"/></svg></button>
 <button id="next" title="Следующая реплика"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 4v16l13-8zM17 4h3v16h-3z"/></svg></button>
 <time id="elapsed">00:00</time><div id="rail"><div id="markers"></div><input type="range" min="0" max="10000" value="0" aria-label="Перемотка" id="seek"></div><time id="duration">–:–</time>
-<button id="sound" title="Звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+<button id="sound" title="Общая громкость" aria-label="Общая громкость" aria-controls="levels" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
 <button id="mix" title="Громкость по каналам" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></button>
 <div id="levels" hidden></div>
 <button id="cc" title="Субтитры">CC</button>
@@ -384,6 +384,8 @@ function sync(){
  if(!w?.__chroniclesApp)return
  if(movie!==w.__chroniclesApp){
  movie=w.__chroniclesApp
+ for(const [,key] of channels) setLevel(key,Math.round(movie[key]*100))
+ applyLevels()
  for(const event of ["pointermove","pointerdown","keydown"])w.addEventListener(event,wake)
  markerKey=""
  w.addEventListener("pointerdown",()=>mixer(false))
@@ -410,7 +412,6 @@ function begin(){
 poster.onclick=$('play').onclick=()=>started?movie.togglePlayPause():begin()
 $('next').onclick=()=>begin()&&movie.nextPhrase()
 $('cc').onclick=()=>movie?.toggleSubtitles()
-$('sound').onclick=()=>movie?.toggleMute()
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('cinema').requestFullscreen()
 seek.oninput=()=>{drag=true;sync()}
 seek.onchange=()=>{if(begin())movie.seekGlobal(seek.value/10000);drag=false}
@@ -422,19 +423,36 @@ function wake(){until=performance.now()+2500;cinema.classList.remove('quiet')}
 for(const event of ['pointermove','pointerdown','keydown','focusin'])cinema.addEventListener(event,wake)
 bar.onpointerenter=e=>{over=e.pointerType==='mouse';wake()}
 bar.onpointerleave=()=>{over=false;wake()}
-function mixer(open){
- levels.hidden=!open
- $('mix').setAttribute('aria-expanded',String(open))
+function mixer(mode){
+ levels.hidden=!mode
+ for(const id of ['sound','mix']) $(id).setAttribute('aria-expanded',String(mode===id))
+ for(const label of levels.children) label.hidden=label.dataset.mode!==mode
  wake()
 }
-$('mix').onclick=()=>mixer(levels.hidden)
+for(const id of ['sound','mix']) $(id).onclick=()=>{
+ mixer($(id).getAttribute('aria-expanded')==='true'?false:id)
+}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')mixer(false)})
-document.addEventListener('pointerdown',e=>{if(!levels.hidden&&!levels.contains(e.target)&&!$('mix').contains(e.target))mixer(false)})
-const channels=[['Голос','voiceVolume','setVoiceVolume'],['Музыка','musicVolume','setMusicVolume'],['Эффекты','sfxVolume','setSfxVolume']]
-for(const [name,key,setter] of channels){
+document.addEventListener('pointerdown',e=>{if(!levels.hidden&&!e.target.closest('#levels,#mix,#sound'))mixer(false)})
+const channels=[['Голос','voiceVolume','voiceVolume'],['Музыка','musicVolume','musicVolume'],['Эффекты','sfxVolume','effectsVolume']]
+function setLevel(key,value){
+ const input=$(key)
+ input.value=value
+ input.nextElementSibling.textContent=value+'%'
+}
+function applyLevels(){
+ if(!movie)return
+ const master=$('masterVolume').valueAsNumber/100
+ // Keep the channel mix independent, including while master is at zero.
+ for(const [,key,field] of channels) movie.audio[field]=master*($(key).valueAsNumber/100)
+ movie.audio.muted=master===0
+ movie.render()
+}
+for(const [name,key] of [['Общая','masterVolume'],...channels]){
  const label=document.createElement('label')
- label.innerHTML=name+'<input id="'+key+'" type="range" min="0" max="100"><output></output>'
- label.querySelector('input').oninput=e=>movie?.[setter](e.target.value/100)
+ label.dataset.mode=key==='masterVolume'?'sound':'mix'
+ label.innerHTML=name+'<input id="'+key+'" type="range" min="0" max="100" value="100" aria-label="'+(key==='masterVolume'?'Общая громкость':name)+'"><output>100%</output>'
+ label.querySelector('input').oninput=e=>{setLevel(key,e.target.value);applyLevels()}
  levels.append(label)
 }
 function jump(chapter,story=false){
@@ -468,11 +486,6 @@ function updatePanel(playing){
  const directed=movie.panel?.isVisible
  const hide=playing&&!directed&&!drag&&!over&&levels.hidden&&!bar.querySelector(':focus-visible')&&performance.now()>until
  cinema.classList.toggle('quiet',hide)
- for(const [,key] of channels){
- const control=$(key)
- control.value=Math.round(movie[key]*100)
- control.nextElementSibling.textContent=control.value+'%'
- }
 }
 $('prev').onclick=()=>begin()&&movie.previousPhrase()
 sync();setInterval(sync,120)
