@@ -727,6 +727,23 @@ body[data-universe="base-grimdark"] .crt-scanlines {
   margin-bottom: 3px;
 }
 
+body.ue-embed-player {
+  height: 100vh;
+  overflow: hidden;
+}
+
+body.ue-embed-player .ue-shell {
+  height: 100vh;
+  min-height: 0;
+  border-bottom: 0;
+}
+
+body.ue-embed-player .ue-script-section,
+body.ue-embed-player #scrollToScriptBtn,
+body.ue-embed-player .ue-brand a[href*="developer.html"] {
+  display: none !important;
+}
+
 @media (max-width: 980px) {
   .ue-brand-txt, .ue-meta, .ue-dock-info {
     display: none;

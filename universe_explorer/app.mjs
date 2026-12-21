@@ -54,11 +54,28 @@ const scriptModeTabs = [...document.querySelectorAll('#scriptModeTabs .ue-mode-t
 const playerSection = document.getElementById('playerSection');
 const scriptSection = document.getElementById('scriptSection');
 
-let selectedUniverseId = new URLSearchParams(location.search).get('u') || UNIVERSES[1].id;
+const urlParams = new URLSearchParams(location.search);
+const isEmbedPlayer = urlParams.get('embed') === 'player';
+if (isEmbedPlayer) {
+  document.body.classList.add('ue-embed-player');
+}
+
+let selectedUniverseId = urlParams.get('u') || UNIVERSES[1].id;
 if (!UNIVERSES.some(u => u.id === selectedUniverseId)) selectedUniverseId = UNIVERSES[1].id;
 let selectedMode = 'all';
 let toastTimer = null;
 let pendingSceneJump = null;
+
+function notifyParent() {
+  if (!isEmbedPlayer || window.parent === window) return;
+  const active = getActive();
+  window.parent.postMessage({
+    type: 'ue-universe-change',
+    id: active.id,
+    label: active.label,
+    badge: active.badge,
+  }, '*');
+}
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -382,15 +399,26 @@ function selectUniverse(id, options = {}) {
   history.replaceState(null, '', u.toString());
   renderUniverses();
   mountPlayer();
-  renderScript();
+  if (!isEmbedPlayer) {
+    renderScript();
+  }
+  notifyParent();
   const active = getActive();
   showToast(`Загружена вселенная: ${active.badge}`);
-  if (options.scrollTo === 'script') {
+  if (options.scrollTo === 'script' && !isEmbedPlayer) {
     scriptSection.scrollIntoView({ behavior: 'smooth' });
-  } else if (options.scrollTo === 'player') {
+  } else if (options.scrollTo === 'player' && !isEmbedPlayer) {
     playerSection.scrollIntoView({ behavior: 'smooth' });
   }
 }
+
+window.addEventListener('message', (event) => {
+  const data = event.data;
+  if (!data || typeof data !== 'object') return;
+  if (data.type === 'ue-set-universe' && UNIVERSES.some(u => u.id === data.id)) {
+    selectUniverse(data.id);
+  }
+});
 
 for (const tab of scriptModeTabs) {
   tab.addEventListener('click', () => {
@@ -407,4 +435,7 @@ document.getElementById('reloadPlayerBtn').addEventListener('click', () => mount
 
 renderUniverses();
 mountPlayer();
-renderScript();
+if (!isEmbedPlayer) {
+  renderScript();
+}
+notifyParent();
