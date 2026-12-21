@@ -7,10 +7,43 @@ import type { DepthMotion } from './depthGeometry';
 export class MoviePicture {
   readonly element=document.createElement('div');
   readonly video=document.createElement('video');
-  private previous?:HTMLImageElement;
+  private previous?:HTMLElement;
   private source='';
   private videoSource='';
+  private cachedVideos=new Map<string,string>();
+  private downloads=new AbortController();
+  async preloadVideos(urls:string[]):Promise<void>{
+    for(const url of new Set(urls)){
+      if(this.downloads.signal.aborted)return;
+      try{
+        const response=await fetch(url,{signal:this.downloads.signal});
+        if(!response.ok)continue;
+        const data=await response.blob();
+        if(!this.downloads.signal.aborted&&data.size)this.cachedVideos.set(url,URL.createObjectURL(data));
+      }catch{/* Direct playback remains available. */}
+    }
+  }
   private pendingVideoOffset:number|null=null;
+  private videoGeneration=0;
+  private videoPlayPending=false;
+  private still?:HTMLCanvasElement;
+  private clearStill():void{
+    this.still?.remove();
+    this.still=undefined;
+  }
+  private waitingForVideo=false;
+  private videoPlayBlocked=false;
+  private revealVideo():void{
+    if(!this.waitingForVideo||this.video.hidden||this.video.seeking||
+       this.pendingVideoOffset!==null||this.video.readyState<2)return;
+    this.waitingForVideo=false;
+    this.clearStill();
+    this.video.style.visibility='';
+    this.image.hidden=true;
+    this.depth.setSource(undefined,undefined);
+  }
+  private videoFallbackMuted=false;
+  private lastVideoSeek=-Infinity;
   private sceneId='';
   private pendingScene='';
   private start=0;
@@ -18,46 +51,101 @@ export class MoviePicture {
   private depth:DepthParallax;
   constructor(readonly image:HTMLImageElement){
     this.element.className='chronicles-picture';
+    this.image.addEventListener('load',()=>this.clearStill());
     this.video.className='chronicles-frame';this.video.hidden=true;this.video.muted=true;this.video.playsInline=true;this.video.loop=true;this.video.preload='auto';
+    for(const event of ['loadeddata','seeked','playing'])
+      this.video.addEventListener(event,()=>this.revealVideo());
     this.video.addEventListener('loadedmetadata',()=>{
       if(this.pendingVideoOffset!==null&&!this.video.hidden){
-        try{this.video.currentTime=this.pendingVideoOffset;}catch{}
+        this.seekVideo(this.pendingVideoOffset);
         this.pendingVideoOffset=null;
       }
     });
     this.depth=new DepthParallax(image);this.element.append(image,this.video,this.depth.canvas);
   }
-  setSource(url:string|undefined,scene:Scene,time:number,seek:boolean,preview:boolean,profile?:DepthProfile,frameTransition?:Scene['transition'],videoUrl?:string,playing=false,frameOffset=0):void{
+  private videoPosition(offset:number):number {
+    const duration=this.video.duration;
+    if(!Number.isFinite(duration)||duration<=0)return Math.max(0,offset);
+    return this.video.loop ? Math.max(0,offset)%duration : Math.min(Math.max(0,offset),Math.max(0,duration-.04));
+  }
+  private seekVideo(offset:number):void {
+    try{this.video.currentTime=this.videoPosition(offset);this.lastVideoSeek=performance.now();}catch{}
+  }
+  private playVideo():void {
+    if(this.videoPlayPending||this.videoPlayBlocked||!this.video.paused)return;
+    const generation=this.videoGeneration;
+    this.videoPlayPending=true;
+    void this.video.play().catch(async()=>{
+      if(generation!==this.videoGeneration)return;
+      if(!this.video.muted){
+        this.videoFallbackMuted=true;this.video.muted=true;
+        try{await this.video.play();return;}catch{}
+      }
+      if(generation===this.videoGeneration)this.videoPlayBlocked=true;
+    }).finally(()=>{if(generation===this.videoGeneration)this.videoPlayPending=false;});
+  }
+  setSource(url:string|undefined,scene:Scene,time:number,seek:boolean,preview:boolean,profile?:DepthProfile,frameTransition?:Scene['transition'],videoUrl?:string,playing=false,frameOffset=0,mutedVideo=false):void{
     if(seek||preview)this.cancel();
     if(videoUrl){
       this.cancel();
-      this.image.hidden=true;this.image.removeAttribute('src');this.source='';this.depth.setSource(undefined,undefined);
-      if(this.videoSource!==videoUrl){this.videoSource=videoUrl;this.video.src=videoUrl;}
+      // Keep the outgoing still until the loop has decoded its target frame.
+      if(this.video.hidden||this.videoSource!==videoUrl){
+        this.waitingForVideo=true;
+        this.video.style.visibility='hidden';
+        this.videoPlayBlocked=false;
+        this.pendingVideoOffset=frameOffset;
+      }
+      if(this.videoSource!==videoUrl){
+        this.videoGeneration++;this.videoSource=videoUrl;this.videoPlayPending=false;this.videoPlayBlocked=false;
+        this.videoFallbackMuted=false;this.lastVideoSeek=-Infinity;this.pendingVideoOffset=frameOffset;this.video.src=this.cachedVideos.get(videoUrl)??videoUrl;
+      }
       this.video.hidden=false;this.sceneId=scene.id;
-      const target=Math.max(0,frameOffset);
+      const target=this.videoPosition(frameOffset);
       if(this.video.readyState>=1){
-        if(!this.video.seeking&&(seek||Math.abs(this.video.currentTime-target)>.45)){try{this.video.currentTime=target;}catch{}}
+        const distance=Math.abs(this.video.currentTime-target), duration=this.video.duration;
+        const drift=this.video.loop&&Number.isFinite(duration)&&duration>0?Math.min(distance,Math.abs(duration-distance)):distance;
+        // A looping video wraps at its own duration. Avoid seeking beyond the
+        // end or repeatedly interrupting an in-flight decode.
+        if(!this.video.seeking&&(seek||this.pendingVideoOffset!==null||
+          (drift>(playing ? .65 : .04)&&performance.now()-this.lastVideoSeek>1000)))this.seekVideo(target);
         this.pendingVideoOffset=null;
       }else{
-        this.pendingVideoOffset=target;
+        this.pendingVideoOffset=frameOffset;
       }
+      this.revealVideo();
+      this.image.hidden=!this.waitingForVideo;
       if(playing&&!preview){
-        this.video.muted=false;
-        if(this.video.paused)void this.video.play().catch(()=>{this.video.muted=true;void this.video.play().catch(()=>{});});
+        this.video.muted=mutedVideo||this.videoFallbackMuted;
+        this.playVideo();
       }else if(!this.video.paused){
         this.video.pause();
+      }else if(!playing){
+        this.videoPlayBlocked=false;
       }
       return;
     }
-    if(!this.video.hidden){this.video.pause();this.video.hidden=true;this.video.removeAttribute('src');this.videoSource='';}
-    if(!url){this.image.hidden=true;this.image.removeAttribute('src');this.source='';this.sceneId=scene.id;this.depth.setSource(undefined,undefined);this.cancel();return;}
+    if(!this.video.hidden){this.videoGeneration++;this.videoPlayPending=false;this.pendingVideoOffset=null;this.video.pause();this.video.hidden=true;this.waitingForVideo=false;
+      // Preserve the decoder across short cutaways in the same scene.
+      if(this.sceneId!==scene.id||!url){this.video.removeAttribute('src');this.videoSource='';}
+      if(url&&this.video.readyState>=2&&this.video.style.visibility!=='hidden'){
+        const still=document.createElement('canvas');
+        still.width=this.video.videoWidth;still.height=this.video.videoHeight;
+        still.className='chronicles-frame';
+        still.getContext('2d')?.drawImage(this.video,0,0);
+        this.clearStill();
+        this.still=still;
+        this.element.prepend(still);
+      }
+      this.source='';
+    }
+    if(!url){this.clearStill();this.image.hidden=true;this.image.removeAttribute('src');this.source='';this.sceneId=scene.id;this.depth.setSource(undefined,undefined);this.cancel();return;}
     this.image.hidden=false;
     if(url===this.source){this.depth.setSource(url,profile);this.update(time);return;}
     const activeTransition=this.sceneId!==scene.id?scene.transition:frameTransition;
     const canWipe=Boolean(this.source&&activeTransition&&activeTransition.type!=='cut'&&!seek&&!preview);
-    const outgoing=this.depth.snapshot()??this.image.cloneNode() as HTMLImageElement;
+    const outgoing=canWipe?(this.depth.snapshot()??this.image.cloneNode() as HTMLImageElement):undefined;
     this.cancel();this.source=url;this.sceneId=scene.id;
-    if(canWipe&&activeTransition){
+    if(canWipe&&activeTransition&&outgoing){
       outgoing.style.width=this.image.offsetWidth+'px';outgoing.style.height=this.image.offsetHeight+'px';outgoing.style.left=this.image.offsetLeft+'px';outgoing.style.top=this.image.offsetTop+'px';
       outgoing.removeAttribute('data-clip-id');outgoing.className='chronicles-frame chronicles-previous-picture';outgoing.hidden=false;
       this.previous=outgoing;this.element.before(outgoing);this.pendingScene=scene.id;this.element.style.clipPath='inset(0 100% 0 0)';
@@ -67,7 +155,7 @@ export class MoviePicture {
   }
   renderDepth(disabled=false,seek=false,motion?:DepthMotion):void{this.depth.render(disabled,seek,motion);}
   prefetchDepth(sources:Parameters<DepthParallax['prefetch']>[0]):void{this.depth.prefetch(sources);}
-  destroy():void{this.cancel();this.depth.destroy();}
+  destroy():void{this.downloads.abort();for(const url of this.cachedVideos.values())URL.revokeObjectURL(url);this.cachedVideos.clear();this.cancel();this.depth.destroy();}
   private update(time:number):void{if(!this.transition)return;const p=Math.max(0,Math.min(1,(time-this.start)/(this.transition.duration||2.4)));if(p>=1){this.cancel();return;}this.element.style.clipPath=opticalWipe(this.transition.type,p,this.element.clientWidth,this.element.clientHeight);}
   cancel():void{this.pendingScene='';this.transition=undefined;this.previous?.remove();this.previous=undefined;this.element.style.clipPath='';this.image.onload=null;}
 }

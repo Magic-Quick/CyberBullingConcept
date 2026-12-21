@@ -19,7 +19,7 @@ import {
   setEndingPreview,
   resetSession,
   buildPublicSnapshot,
-} from './engine.mjs?v=ny37';
+} from './engine.mjs?v=ny41';
 
 const LOCAL_STORAGE_KEY = 'plbx_live_game_local_state_v1';
 const BC_CHANNEL_NAME = 'plbx_live_game_channel_v1';
@@ -60,7 +60,7 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io' || params.has('room')){
-      const {BrowserRoom} = await import('./room.mjs?v=ny37');
+      const {BrowserRoom} = await import('./room.mjs?v=ny41');
       // Explicit invitation URLs still work for ongoing games.
       this.roomName = params.get('room')?.match(/^[a-zA-Z0-9-]{1,48}$/)?.[0];
       if (this.roomName === 'main') this.roomName = undefined;
@@ -102,10 +102,25 @@ export class LiveGameTransport {
   }
 
   connectSse() {
-
+    if (this.sseRetryTimer) {
+      clearTimeout(this.sseRetryTimer);
+      this.sseRetryTimer = null;
+    }
     if (this.eventSource) this.eventSource.close();
     const stream = this.eventSource = new EventSource(`${this.apiBase}/api/events`);
-    stream.onerror = () => { this.connectionId = null; };
+    stream.onerror = () => {
+      this.connectionId = null;
+      // Issue #9: Reconnect if browser closed EventSource permanently (readyState === CLOSED).
+      if (stream === this.eventSource && stream.readyState === EventSource.CLOSED) {
+        stream.close();
+        if (!this.sseRetryTimer) {
+          this.sseRetryTimer = setTimeout(() => {
+            this.sseRetryTimer = null;
+            this.connectSse();
+          }, 2000);
+        }
+      }
+    };
     stream.addEventListener('controller', async ev => {
       this.connectionId = ev.data;
       if (!this.identity) return;
@@ -198,8 +213,14 @@ export class LiveGameTransport {
   }
 
   emit(snapshot) {
-    this.lastSnapshot = snapshot;
-    for (const fn of this.listeners) fn(snapshot);
+    // Issue #8: Merge cached players roster when compact vote snapshots omit unchanged players.
+    let merged = snapshot;
+    if (snapshot && !Array.isArray(snapshot.players) && this.lastSnapshot &&
+        this.lastSnapshot.sessionId === snapshot.sessionId && Array.isArray(this.lastSnapshot.players)) {
+      merged = { ...snapshot, players: this.lastSnapshot.players };
+    }
+    this.lastSnapshot = merged;
+    for (const fn of this.listeners) fn(merged);
   }
 
   async fetchJson(path, options = {}) {

@@ -14,7 +14,11 @@ export class WordGuessDraft {
   }
 
   update(raw: string): void {
-    this.raw = raw.normalize('NFC').trim().toLocaleUpperCase('ru');
+    const normalized = raw.normalize('NFC').trim().toLocaleUpperCase('ru');
+    if (normalized.length === this.cells.length && this.anchor !== 0) {
+      this.startAt(0);
+    }
+    this.raw = normalized;
     for (let offset = 0; offset < this.runLength; offset++) {
       if (this.anchor + offset < this.cells.length) this.cells[this.anchor + offset] = '';
     }

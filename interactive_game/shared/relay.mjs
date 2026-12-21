@@ -39,8 +39,12 @@ export function connectRelay(room,base){
     last=Date.now();
     const msg=JSON.parse(event.data);
     if(msg.type==='ready'){
-      if(room.host)room.status('LIVE · Игра открыта для участников',true);
-      else attach('host');
+      if(room.host){
+        room.relayBroadcast = msg.broadcast
+          ? (data => { if(socket.readyState===1) socket.send(JSON.stringify({type:'data',to:'*',data})); })
+          : null;
+        room.status('LIVE · Игра открыта для участников',true);
+      } else attach('host');
     }else if(msg.type==='waiting'){
       links.get('host')?.close(false);
       room.status('Ожидаем ведущего…');
@@ -57,6 +61,7 @@ export function connectRelay(room,base){
   socket.onclose=event=>{
     clearInterval(timer);
     removeEventListener('pagehide',close);
+    if(room.host)room.relayBroadcast=null;
     for(const link of links.values())link.close(false);
     if(room.stopped)return;
     room.status(event.code===4001?'Ведущий уже подключён. Закройте прежнюю вкладку ведущего.':'Восстанавливаем связь…');

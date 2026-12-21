@@ -1,0 +1,69 @@
+import { DurableObject } from 'cloudflare:workers';
+
+export default {
+  fetch(request, env) {
+    const url = new URL(request.url);
+    if (request.headers.get('Origin') !== 'https://magic-quick.github.io') return new Response('Forbidden',{status:403});
+    if (request.headers.get('Upgrade') !== 'websocket' || !['/host','/play'].includes(url.pathname))
+      return new Response('WebSocket required',{status:426});
+    return env.GAME.getByName('playbox-2027').fetch(request);
+  }
+};
+
+// The host owns the game state. Only the authenticated socket of each connection
+// can address its peer. Never forward a controller-supplied sender id.
+export class GameRoom extends DurableObject {
+  host() { return this.ctx.getWebSockets('host').find(s=>s.readyState===1); }
+  send(s,data) { if(s?.readyState===1) s.send(JSON.stringify(data)); }
+  fetch(request) {
+    const host=new URL(request.url).pathname==='/host';
+    const [client,socket]=Object.values(new WebSocketPair());
+    const response=new Response(null,{status:101,webSocket:client});
+    if(host && this.host()){
+      socket.accept();
+      socket.close(4001,'Host already present');
+      return response;
+    }
+    const id=host?'host':crypto.randomUUID();
+    this.ctx.acceptWebSocket(socket,[host?'host':'player', 'id:'+id]);
+    socket.serializeAttachment({id});
+    if(host){
+      this.send(socket,{type:'ready',broadcast:true});
+      for(const player of this.ctx.getWebSockets('player')) this.join(socket,player);
+    } else if(this.host()) this.join(this.host(),socket);
+    else this.send(socket,{type:'waiting'});
+    return response;
+  }
+  join(host,player){
+    this.send(host,{type:'join',id:player.deserializeAttachment().id});
+    this.send(player,{type:'ready'});
+  }
+  webSocketMessage(socket,raw){
+    if(typeof raw!=='string'||raw.length>262144) return socket.close(1009,'Message too large');
+    let msg;
+    try{msg=JSON.parse(raw);}catch{return;}
+    if(msg?.type==='heartbeat')return this.send(socket,{type:'alive'});
+    const {id}=socket.deserializeAttachment();
+    if(id==='host'){
+      if(this.host()!==socket || typeof msg?.to!=='string')return;
+      if(msg.to==='*' && msg.type==='data'){
+        const serialized=JSON.stringify({type:'data',id:'host',data:msg.data});
+        for(const player of this.ctx.getWebSockets('player')) if(player.readyState===1) player.send(serialized);
+        return;
+      }
+      if(msg.to.length!==36)return;
+      const target=this.ctx.getWebSockets('id:'+msg.to)[0];
+      if(msg.type==='drop')target?.close(4002,'Reconnect');
+      else this.send(target,{type:'data',data:msg.data});
+    }else if(['register','vote','ping','pong'].includes(msg?.data?.type)&&raw.length<4096){
+      this.send(this.host(),{type:'data',id,data:msg.data});
+    }
+  }
+  webSocketClose(socket){
+    const {id}=socket.deserializeAttachment();
+    if(id==='host'){
+      if(!this.host())for(const player of this.ctx.getWebSockets('player'))this.send(player,{type:'waiting'});
+    }else this.send(this.host(),{type:'leave',id});
+  }
+  webSocketError(socket){socket.close(1011,'Reconnect');this.webSocketClose(socket);}
+}

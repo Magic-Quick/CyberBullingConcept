@@ -1,6 +1,11 @@
-import {connectRelay} from './relay.mjs?v=ny37';
+import {connectRelay} from './relay.mjs?v=ny41';
 const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
-import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady} from './engine.mjs?v=ny37';
+import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady} from './engine.mjs?v=ny41';
+
+const PING_INTERVAL_MS = 3000;
+const ONLINE_FRESH_MS = 10000;
+const LINK_DROP_MS = 35000;
+const PUBLISH_THROTTLE_MS = 220;
 
 export class BrowserRoom {
   constructor(transport, room) {
@@ -13,6 +18,12 @@ export class BrowserRoom {
     this.links = new Set();
     this.pending = new Map();
     this.seq = 0;
+    this.lastOnlineSig = '';
+    this.lastBroadcastAt = 0;
+    this.broadcastTimer = null;
+    this.lastControllerRosterSig = '';
+    this.lastControllerPhaseSig = '';
+    this.relayBroadcast = null;
   }
 
   status(text, ready = false) {
@@ -41,15 +52,26 @@ export class BrowserRoom {
     if (relayUrl && !this.transport.roomName) connectRelay(this,relayUrl);
     else this.connect();
     this.timer = setInterval(() => {
+      const now = Date.now();
       for (const link of this.links) {
-        if (Date.now() - link.lastSeen > 35000) link.close();
+        if (now - link.lastSeen > LINK_DROP_MS) link.close();
         else if (link.open) link.send({type:'ping'});
       }
-    }, 8000);
+      if (this.host) {
+        const online = this.online();
+        const sig = [...online].sort().join(',');
+        if (sig !== this.lastOnlineSig) {
+          this.lastOnlineSig = sig;
+          resolveEmbeddedWhenReady(this.state, online);
+          this.publish();
+        }
+      }
+    }, PING_INTERVAL_MS);
     addEventListener('pagehide', () => {
       this.stopped = true;
       clearInterval(this.timer);
       clearTimeout(this.retry);
+      clearTimeout(this.broadcastTimer);
       this.peer?.destroy();
     });
     addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
@@ -124,7 +146,9 @@ export class BrowserRoom {
     link.on('open', () => {
       link.lastSeen = Date.now();
       this.links.add(link);
-      if (this.host) link.send({type:'state', snapshot:{...buildPublicSnapshot(this.state,this.online()),suggestions:[],proposals:[]}});
+      if (this.host) {
+        link.send({type:'state', snapshot:this.buildControllerSnapshot(buildPublicSnapshot(this.state,this.online()), true)});
+      }
       else {
         this.status('LIVE', true);
         if (this.identity) this.register(this.identity.name,this.identity.token).then(result=>this.transport.onResume?.(result));
@@ -172,15 +196,76 @@ export class BrowserRoom {
   }
 
   online() {
-    return new Set([...this.links].map(link => link.playerId).filter(Boolean));
+    const now = Date.now();
+    return new Set(
+      [...this.links]
+        .filter(link => link.open && link.playerId && (now - (link.lastSeen || 0) <= ONLINE_FRESH_MS))
+        .map(link => link.playerId)
+    );
+  }
+
+  buildControllerSnapshot(snapshot, includeRoster = true) {
+    const compact = {
+      ...snapshot,
+      suggestions: [],
+      proposals: [],
+      votedPlayerIds: [],
+      voteSummary: null,
+    };
+    if (!includeRoster) delete compact.players;
+    return compact;
+  }
+
+  flushBroadcast(snapshot) {
+    this.lastBroadcastAt = Date.now();
+    if (this.broadcastTimer) {
+      clearTimeout(this.broadcastTimer);
+      this.broadcastTimer = null;
+    }
+    const rosterSig = (snapshot.players || []).map(p => `${p.id}:${p.number}:${p.name}:${p.online ? 1 : 0}:${p.correctVotes}`).join('|');
+    const includeRoster = rosterSig !== this.lastControllerRosterSig;
+    this.lastControllerRosterSig = rosterSig;
+    const controllerSnapshot = this.buildControllerSnapshot(snapshot, includeRoster);
+    const payload = {type:'state', snapshot:controllerSnapshot};
+    if (this.relayBroadcast) {
+      this.relayBroadcast(payload);
+    } else {
+      for (const link of this.links) if (link.open) link.send(payload);
+    }
   }
 
   publish() {
     try { sessionStorage.setItem(this.id,JSON.stringify(this.state)); } catch {}
-    const snapshot = buildPublicSnapshot(this.state,this.online());
-    const controllerSnapshot={...snapshot,suggestions:[],proposals:[]};
-    for (const link of this.links) if (link.open) link.send({type:'state',snapshot:controllerSnapshot});
+    const online = this.online();
+    this.lastOnlineSig = [...online].sort().join(',');
+    const snapshot = buildPublicSnapshot(this.state, online);
     this.transport.emit(snapshot);
+
+    // Flush immediately on phase/question/result/tie/countdown changes; throttle rapid vote bursts (#8).
+    const phaseSig = JSON.stringify([
+      snapshot.sessionId,
+      snapshot.phase,
+      snapshot.roundIndex,
+      snapshot.embeddedGame?.key,
+      snapshot.embeddedGame?.attemptSig,
+      snapshot.embeddedGame?.resolvedOptionId,
+      Boolean(snapshot.embeddedGame?.tieBreak),
+      snapshot.countdown?.active,
+      snapshot.countdown?.endsAt,
+      snapshot.selectedPlayer?.id,
+      snapshot.endingId,
+    ]);
+    const urgent = phaseSig !== this.lastControllerPhaseSig;
+    this.lastControllerPhaseSig = phaseSig;
+    const elapsed = Date.now() - this.lastBroadcastAt;
+    if (urgent || elapsed >= PUBLISH_THROTTLE_MS) {
+      this.flushBroadcast(snapshot);
+    } else if (!this.broadcastTimer) {
+      this.broadcastTimer = setTimeout(() => {
+        this.broadcastTimer = null;
+        if (!this.stopped) this.flushBroadcast(buildPublicSnapshot(this.state, this.online()));
+      }, PUBLISH_THROTTLE_MS - elapsed);
+    }
     return snapshot;
   }
 

@@ -15,6 +15,7 @@ import {
   hostDecideTieBreak,
   syncEmbeddedGame,
   evaluateEmbeddedGame,
+  resolveEmbeddedWhenReady,
   hostDecideEmbeddedGame,
   pickFairPlayer,
   poleGuessLetter,
@@ -28,7 +29,8 @@ import {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.resolve(__dirname, '..');
-const DB_PATH = path.join(__dirname, 'data', 'session_db.json');
+const pagesOnly = process.env.PAGES_ONLY === '1';
+const DB_PATH = path.join(__dirname, 'data', pagesOnly ? 'pages_session_db.json' : 'session_db.json');
 const WHITELIST_PATH = path.join(__dirname, 'config', 'slack_whitelist.json');
 
 const PORT = Number(process.env.PORT || 8890);
@@ -65,23 +67,47 @@ function loadWhitelist() {
   }
 }
 
+function loadPersistedState(wlConfig) {
+  const fresh = createInitialState(wlConfig);
+  try {
+    if (!fs.existsSync(DB_PATH)) return fresh;
+    const raw = fs.readFileSync(DB_PATH, 'utf8');
+    const parsed = JSON.parse(raw);
+    const saved = parsed?.state;
+    if (!saved || typeof saved !== 'object' || !Array.isArray(saved.players)) return fresh;
+    const validPlayers = saved.players.filter((p) => p && typeof p.id === 'string' && typeof p.name === 'string' && typeof p.token === 'string');
+    if (validPlayers.length === 0) return fresh;
+    return {
+      ...fresh,
+      sessionId: typeof saved.sessionId === 'string' ? saved.sessionId : fresh.sessionId,
+      players: validPlayers,
+      nextPlayerNumber: Number.isInteger(saved.nextPlayerNumber)
+        ? Math.max(saved.nextPlayerNumber, validPlayers.reduce((m, p) => Math.max(m, Number(p.number) || 0), 0) + 1)
+        : validPlayers.length + 1,
+      score: Number.isFinite(saved.score) ? saved.score : fresh.score,
+    };
+  } catch (err) {
+    console.error('[DB] Restore error:', err.message);
+    return fresh;
+  }
+}
+
 let whitelistConfig = loadWhitelist();
-let state = createInitialState(whitelistConfig);
+let state = loadPersistedState(whitelistConfig);
 let countdownTimer = null;
+let broadcastTimer = null;
+let lastBroadcastAt = 0;
+let lastBroadcastPhaseSig = '';
+const BROADCAST_THROTTLE_MS = 200;
 const sseClients = new Set();
 const onlineConnections = new Map(); // playerId -> Set<res>
-const recentRegisteredGrace = new Map(); // playerId -> timestamp (grace while SSE reconnects)
+const controllers = new Map(); // private connection id -> open SSE response
 const disconnectTimers = new Map(); // playerId -> Timeout
 
 function getOnlineSet() {
-  const now = Date.now();
   const set = new Set();
   for (const [pid, conns] of onlineConnections.entries()) {
     if (conns.size > 0) set.add(pid);
-  }
-  for (const [pid, until] of recentRegisteredGrace.entries()) {
-    if (until > now) set.add(pid);
-    else recentRegisteredGrace.delete(pid);
   }
   return set;
 }
@@ -115,7 +141,8 @@ function markPlayerDisconnected(playerId, res) {
     const t = setTimeout(() => {
       disconnectTimers.delete(playerId);
       if (!onlineConnections.has(playerId) && state.players.some((p) => p.id === playerId)) {
-        broadcastState();
+        resolveEmbeddedWhenReady(state, getOnlineSet());
+        broadcastState(true);
       }
     }, 1200);
     disconnectTimers.set(playerId, t);
@@ -131,6 +158,12 @@ function persistDb() {
     fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
     const dump = {
       savedAt: new Date().toISOString(),
+      state: {
+        sessionId: state.sessionId,
+        players: state.players,
+        nextPlayerNumber: state.nextPlayerNumber,
+        score: state.score,
+      },
       snapshot: getSnapshot(),
     };
     fs.writeFileSync(DB_PATH, JSON.stringify(dump, null, 2), 'utf8');
@@ -139,7 +172,12 @@ function persistDb() {
   }
 }
 
-function broadcastState() {
+function flushBroadcastState() {
+  lastBroadcastAt = Date.now();
+  if (broadcastTimer) {
+    clearTimeout(broadcastTimer);
+    broadcastTimer = null;
+  }
   persistDb();
   const payload = `data: ${JSON.stringify(getSnapshot())}\n\n`;
   for (const res of sseClients) {
@@ -148,6 +186,34 @@ function broadcastState() {
     } catch {
       sseClients.delete(res);
     }
+  }
+}
+
+function broadcastState(force = false) {
+  const phaseSig = JSON.stringify([
+    state.sessionId,
+    state.phase,
+    state.roundIndex,
+    state.players.length,
+    state.embeddedGame?.key,
+    state.embeddedGame?.attemptSig,
+    state.embeddedGame?.resolvedOptionId,
+    Boolean(state.embeddedGame?.tieBreak),
+    state.countdown?.active,
+    state.countdown?.endsAt,
+    state.selectedPlayer?.id,
+    state.endingId,
+  ]);
+  const urgent = force || phaseSig !== lastBroadcastPhaseSig;
+  lastBroadcastPhaseSig = phaseSig;
+  const elapsed = Date.now() - lastBroadcastAt;
+  if (urgent || elapsed >= BROADCAST_THROTTLE_MS) {
+    flushBroadcastState();
+  } else if (!broadcastTimer) {
+    broadcastTimer = setTimeout(() => {
+      broadcastTimer = null;
+      flushBroadcastState();
+    }, BROADCAST_THROTTLE_MS - elapsed);
   }
 }
 
@@ -169,7 +235,7 @@ function scheduleCountdownEvaluation() {
         evaluateVoteRound(state);
         broadcastState();
       } else if (state.phase === 'prologue' && state.embeddedGame && state.embeddedGame.kind === 'choices') {
-        evaluateEmbeddedGame(state);
+        evaluateEmbeddedGame(state, getOnlineSet());
         broadcastState();
       }
     }
@@ -269,6 +335,11 @@ function serveStatic(req, res, urlPath) {
 const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   const pathname = urlObj.pathname;
+  if (pagesOnly && (!['/api/events','/api/health','/api/state','/api/register','/api/vote','/api/host/action'].includes(pathname)
+      || req.headers.origin && req.headers.origin !== 'https://magic-quick.github.io')) {
+    res.writeHead(403);
+    return res.end();
+  }
 
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
@@ -296,7 +367,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/events' && req.method === 'GET') {
-    const playerId = urlObj.searchParams.get('playerId') || '';
+    const connectionId = crypto.randomUUID();
     res.writeHead(200, {
       'Content-Type': 'text/event-stream; charset=utf-8',
       'Cache-Control': 'no-cache',
@@ -304,7 +375,8 @@ const server = http.createServer(async (req, res) => {
       'Access-Control-Allow-Origin': '*',
     });
     sseClients.add(res);
-    if (playerId) markPlayerConnected(playerId, res);
+    controllers.set(connectionId, res);
+    res.write(`event: controller\ndata: ${connectionId}\n\n`);
     res.write(`data: ${JSON.stringify(getSnapshot())}\n\n`);
     const keepalive = setInterval(() => {
       try {
@@ -312,13 +384,14 @@ const server = http.createServer(async (req, res) => {
       } catch {
         clearInterval(keepalive);
         sseClients.delete(res);
-        if (playerId) markPlayerDisconnected(playerId, res);
+        res.destroy();
       }
     }, 20000);
-    req.on('close', () => {
+    res.on('close', () => {
+      controllers.delete(connectionId);
       clearInterval(keepalive);
       sseClients.delete(res);
-      if (playerId) markPlayerDisconnected(playerId, res);
+      if (res.playerId) markPlayerDisconnected(res.playerId, res);
     });
     return;
   }
@@ -330,18 +403,27 @@ const server = http.createServer(async (req, res) => {
       if (pathname === '/api/register') {
         whitelistConfig = loadWhitelist();
         state.strictWhitelist = whitelistConfig.strictMode;
-        const result = registerPlayer(state, body.name, body.token, whitelistConfig.names);
-        if (!result.ok) return sendJson(res, 400, result);
-        // Short grace window so newly registered player shows online immediately while SSE attaches
-        recentRegisteredGrace.set(result.player.id, Date.now() + 4000);
-        broadcastState();
+        const controller = controllers.get(body.connectionId);
+        if (!controller || controller.destroyed) return sendJson(res, 409, {ok:false, error:'Связь с игрой прервана. Обновите страницу.'});
+        const current = state.players.find(p => p.id === controller.playerId);
+        const online = getOnlineSet();
+        if (current) online.delete(current.id);
+        const result = registerPlayer(state, current?.name ?? body.name, current?.token ?? body.token, whitelistConfig.names, online);
+        if (!result.ok) return sendJson(res, result.code === 'NAME_IN_USE' ? 409 : 400, result);
+        if (!current) {
+          controller.playerId = result.player.id;
+          markPlayerConnected(result.player.id, controller);
+        }
         return sendJson(res, 200, result);
       }
 
       if (pathname === '/api/vote') {
         const voterId = body.role === 'host' ? 'host' : body.playerId;
+        if (body.role !== 'host' && (!voterId || controllers.get(body.connectionId)?.playerId !== voterId))
+          return sendJson(res, 403, {ok:false, error:'Пульт отключён. Войдите в игру заново.'});
         const result = submitVote(state, voterId, body.optionId);
         if (!result.ok) return sendJson(res, 400, result);
+        resolveEmbeddedWhenReady(state, getOnlineSet());
         broadcastState();
         return sendJson(res, 200, { ok: true, snapshot: getSnapshot() });
       }
@@ -371,7 +453,7 @@ const server = http.createServer(async (req, res) => {
           }
         } else if (action === 'evaluate_embedded') {
           clearCountdownTimer();
-          result = evaluateEmbeddedGame(state);
+          result = evaluateEmbeddedGame(state, getOnlineSet());
         } else if (action === 'host_decide_embedded') {
           clearCountdownTimer();
           result = hostDecideEmbeddedGame(state, body.optionId);
@@ -408,7 +490,7 @@ const server = http.createServer(async (req, res) => {
   serveStatic(req, res, pathname);
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, pagesOnly ? '127.0.0.1' : '0.0.0.0', () => {
   persistDb();
   console.log('==============================================================');
   console.log(`  CYBERBULLING LIVE GAME SERVER :: http://127.0.0.1:${PORT}`);

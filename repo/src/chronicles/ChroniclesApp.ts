@@ -7,7 +7,7 @@ import { DirectorPanel } from './DirectorPanel';
 import { ProjectStorage } from './persistence';
 import { parseProject, serializeProject, sha256 } from './markdown';
 import type { Clip, GameGraphic, OpeningConfig, Project, Stop, Utterance } from './model';
-import { activeClips, captionPhrases, navigationRanges, clipRange, resolveTime, sceneDuration, spokenCaption, utteranceRanges, validateProject } from './timeline';
+import { activeClips, captionPhrases, navigationRanges, clipRange, resolveTime, sceneDuration, spokenCaption, utteranceRanges, validateProject, limitGameSpeech, invalidateTimelineCache } from './timeline';
 import type { CaptionLayout } from './timeline';
 import { assetUrl, frameAssetUrl } from './assets';
 import { AudioMixer } from './audioMixer';
@@ -28,7 +28,7 @@ import { ViewerHud } from './ViewerHud';
 import { createCharacterBadge, updateCharacterBadge } from './CharacterBadge';
 import { createLocationBadge, updateLocationBadge } from './LocationBadge';
 import { fitPicture } from './presentation';
-import { stopTimelineDuration, stopTimelineTime, viewerTimeline } from './viewerTimeline';
+import { stopTimelineDuration, stopTimelineTime, viewerTimeline, newYearEnding } from './viewerTimeline';
 
 type Phase='idle'|'scene'|'handoff'|'host'|'game_intro'|'game_wait'|'reaction'|'game_done'|'end';
 const node=<T extends HTMLElement=HTMLElement>(tag:string,className='',text=''):T=>{const n=document.createElement(tag);n.className=className;n.textContent=text;return n as T};
@@ -37,6 +37,8 @@ const clock=(time:number):string=>`${Math.floor(time/60).toString().padStart(2,'
 
 /** V15 player and director use one project, one clock and one renderer. */
 export class ChroniclesApp {
+  private newYearScore=0;
+  private previewEnding?:string;
   private project:Project;
   private markdown:string;
   private storage=new ProjectStorage();
@@ -58,6 +60,60 @@ export class ChroniclesApp {
   private overlayButton=node<HTMLButtonElement>('button','primary chronicles-action','Начать просмотр');
   private gameView=node('section','chronicles-game');
   private gameQuestion=node('h2');
+  private tieNotice=node('p','chronicles-tie-notice');
+  private playerNotice=node('p','chronicles-tie-notice');
+  private onPlayerState=(event:Event):void=>{
+    const name=String((event as CustomEvent<string>).detail||'');
+    this.playerNotice.hidden=!name;
+    this.playerNotice.textContent=name?'Выбран участник: '+name:'';
+  };
+  private tieLeaders:string[]=[];
+  private tieAnnounced=false;
+  private onTieState=(event:Event):void=>{
+    const detail=(event as CustomEvent<{runId:string;leaders:string[]}>).detail;
+    if(!detail||detail.runId!==this.gameView.dataset.runId||this.phase!=='game_wait')return;
+    this.tieLeaders=detail.leaders.filter(id=>typeof id==='string');
+    if(this.tieLeaders.length&&!this.tieAnnounced){this.tieAnnounced=true;this.prompt('near_tie');}
+    else this.render();
+  };
+  private onAdjustScore=(event:Event):void=>{
+    const delta=(event as CustomEvent<number>).detail;
+    if(this.project.id!=='chronicles-new-year-2027'||(delta!==1&&delta!==-1))return;
+    const score=Math.max(0,Math.min(3,this.newYearScore+delta));
+    if(score===this.newYearScore)return;
+    const ending=newYearEnding(score);
+    this.newYearScore=score;
+    this.previewEnding=undefined;
+    this.refreshTimeline();
+    // Only switch scenes when the host changes the outcome during an ending.
+    if(this.phase==='scene'&&this.sceneId.startsWith('NY-END-')&&this.sceneId!==ending){
+      const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===ending);
+      if(route>=0)this.seekRecorded(route,0);
+    }
+    this.render();
+  };
+  private onJumpScene=(event:Event):void=>{
+    const raw=(event as CustomEvent<{sceneId?:string}|string>).detail;
+    const id=String(typeof raw==='string'?raw:raw?.sceneId??'');
+    const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
+    if(route>=0){
+      if(this.project.id==='chronicles-new-year-2027'){
+        this.previewEnding=id.startsWith('NY-END-')?id:undefined;
+        this.refreshTimeline();
+      }
+      this.overlay.hidden=true;this.seekRecorded(route,0);this.play();this.render(true);
+    }
+  };
+  private onSolveGame=():void=>{
+    if(!this.stop||this.preview)return;
+    if(this.phase==='handoff')this.startStop(this.stop,true);
+    if(this.phase==='game_intro')this.nextPhrase();
+    if(this.phase!=='game_wait'||!this.round||!this.stop)return;
+    const ans=String(this.stop.game.answer??'');
+    if(!ans)return;
+    this.tieLeaders=[];this.playing=true;
+    this.reactToAnswer(this.round.submit(ans));
+  };
   private context=node<HTMLImageElement>('img','context');
   private gameMedia=node('div','chronicles-game-media');
   private choices=node('div','chronicles-choices');
@@ -65,7 +121,6 @@ export class ChroniclesApp {
   private answerForm=node<HTMLFormElement>('form','chronicles-answerline');
   private answer=node<HTMLInputElement>('input');
   private answerButton=node<HTMLButtonElement>('button','chronicles-action','Проверить');
-  private gameActions=node('div','chronicles-game-actions');
   private missing=node('div','chronicles-textual');
   private missingText=node('div');
   private missingNext=button('Следующая фраза',()=>this.advanceManual(),'chronicles-action');
@@ -135,10 +190,18 @@ export class ChroniclesApp {
 
   static async create():Promise<ChroniclesApp>{
     const app=new ChroniclesApp(source);
-    app.overlayButton.disabled=true;
-    try{const loaded=await app.storage.load();if(loaded){app.version=loaded.version;app.replace(loaded.markdown);app.panel.markSaved();if(app.panel.isVisible)app.seekScene(app.project.scenes[0].id,0);else app.showOverlay('Начать просмотр',()=>app.start());}}
+    if(app.project.id==='chronicles-new-year-2027')
+      void app.picture.preloadVideos(app.project.assets.filter(a=>a.kind==='video').map(a=>assetUrl(app.project,a.id)).filter((url):url is string=>!!url));
+    // Keep the main playback action available while optional Pixi interfaces load.
+    // A delayed or unavailable WebGL context must not strand the film on black.
+    app.overlayButton.disabled=false;
+    try{const loaded=app.project.id==='chronicles-new-year-2027'?null:await app.storage.load();if(loaded){app.version=loaded.version;app.replace(loaded.markdown);app.panel.markSaved();if(app.panel.isVisible)app.seekScene(app.project.scenes[0].id,0);else app.showOverlay('Начать просмотр',()=>app.start());}}
     catch(error){app.message(error instanceof Error?error.message:String(error));}
-    app.overlayButton.disabled=true;const opening=app.project.scenes.find(s=>s.opening)?.opening;if(opening){app.opening=await MovieOpening.create(opening);app.stage.prepend(app.opening.element);}app.karaoke=await MovieKaraoke.create();app.stage.insertBefore(app.karaoke.element,app.captions);await app.setupTransport();app.overlayButton.disabled=false;
+    const opening=app.project.scenes.find(s=>s.opening)?.opening;
+    if(opening)try{app.opening=await MovieOpening.create(opening);app.stage.prepend(app.opening.element);}catch(error){app.message('Заставка недоступна. Основной просмотр готов.');}
+    try{app.karaoke=await MovieKaraoke.create();app.stage.insertBefore(app.karaoke.element,app.captions);}catch(error){app.message('Караоке недоступно. Основной просмотр готов.');}
+    try{await app.setupTransport();}catch(error){app.message('Панель управления недоступна. Основной просмотр готов.');}
+    app.overlayButton.disabled=false;
     (window as unknown as Record<string, unknown>).__chroniclesApp=app;
     return app;
   }
@@ -147,11 +210,12 @@ export class ChroniclesApp {
     this.rememberBaseline();
     this.audio=new AudioMixer(id=>assetUrl(this.project,id));
     if(this.project.id.includes('trailer')){this.audio.musicVolume=1;this.audio.effectsVolume=1;}
+    if(this.project.id==='chronicles-new-year-2027'){this.audio.musicVolume=.75;this.audio.effectsVolume=.85;}
     this.audio.onAudioError=id=>{this.message('Не загрузилась запись. Доступен текст реплики.');this.showMissing(this.segmentId??this.project.clips.find(c=>c.id===id)?.utteranceId,()=>this.endSegment());};
     this.build();
     this.panel=new DirectorPanel({
       getProject:()=>this.project,
-      onChange:(next,label)=>{this.project=next;this.dirty=true;this.editGeneration++;this.audio.stop();this.buildMarkers();this.render(true);this.message(label);},
+      onChange:(next,label)=>{this.project=next;invalidateTimelineCache(next);this.dirty=true;this.editGeneration++;this.audio.stop();this.buildMarkers();this.render(true);this.message(label);},
       onSeek:(scene,time,event)=>this.seekScene(scene,time,event),
       onSave:()=>this.save(),onImport:text=>this.import(text),onExport:()=>{void this.storage.export(this.getMarkdown())},
       assetUrl:id=>assetUrl(this.project,id),onClose:()=>this.leaveDirector(),getMarkdown:()=>this.getMarkdown(),
@@ -161,8 +225,13 @@ export class ChroniclesApp {
       music:{dread:MovieApp.DREAD_OPTIONS,peace:MovieApp.PEACE_OPTIONS,transitions:MovieApp.TRANSITION_SOUNDS_METADATA,onCue:category=>this.addDirectorMusicCue(category),onSelect:(category,key)=>{if(category==='dread')this.selectedDread=key;else this.selectedPeace=key;},selected:category=>category==='dread'?this.selectedDread:this.selectedPeace,onIntro:variant=>this.setIntroTrackVariant(variant),onTransition:(key,scene)=>this.setLockedTransitionSound(key,scene),onTest:key=>this.testStarWarsTransition(key),onExport:()=>this.exportDirectorCuesJson(),onReset:()=>this.resetDirectorCuesToDefaults()},
     });
     this.buildMarkers();this.showOverlay('Начать просмотр',()=>this.start());
-    void document.fonts.ready.then(()=>{if(!this.disposed){this.captionMeasureKey='';this.captionSizingKey='';this.render();}});
+    void document.fonts.ready.then(()=>{if(!this.disposed){this.captionMeasureKey='';this.captionSizingKey='';this.captionLayoutCacheKey='';this.render();}});
     document.addEventListener('keydown',this.keydown);
+    document.addEventListener('chronicles-tie-state',this.onTieState);
+    document.addEventListener('chronicles-player-state',this.onPlayerState);
+    document.addEventListener('chronicles-adjust-score',this.onAdjustScore);
+    document.addEventListener('chronicles-jump-scene',this.onJumpScene);
+    document.addEventListener('chronicles-solve-game',this.onSolveGame);
     document.addEventListener('visibilitychange',this.visibility);
     window.addEventListener('beforeunload',this.beforeUnload);
     this.animation=requestAnimationFrame(this.tick);
@@ -199,18 +268,20 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V41':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
   private resizeTransport=():void=>{this.transport?.resize(window.innerWidth,window.innerHeight);this.captionLayout='';this.render();};
+  private stageWidth=0;private stageHeight=0;private stageObserver?:ResizeObserver;private captionLayoutCacheKey='';
   private layoutStage():void{
-    const r=this.stage.getBoundingClientRect(),key=`${r.width}:${r.height}`;if(key===this.captionLayout)return;this.captionLayout=key;this.opening?.resize(r.width,r.height);
-    const portrait=r.height>r.width,scale=Math.max(.35,Math.min(1.25,portrait?Math.min(r.width/414,r.height/736):Math.min(r.width/1280,r.height/720))),font=Math.round((portrait?17:21)*scale);
+    const w=this.stageWidth||this.stage.clientWidth,h=this.stageHeight||this.stage.clientHeight;
+    const key=`${w}:${h}`;if(key===this.captionLayout)return;this.captionLayout=key;this.captionLayoutCacheKey='';this.opening?.resize(w,h);
+    const portrait=h>w,scale=Math.max(.35,Math.min(1.25,portrait?Math.min(w/414,h/736):Math.min(w/1280,h/720))),font=Math.round((portrait?17:21)*scale);
     this.stage.style.setProperty('--scene-font',font+'px');this.stage.style.setProperty('--scene-scale',String(scale));this.stage.classList.toggle('chronicles-portrait',portrait);
     const badge=portrait?{avatar:52,pad:10,gap:12,name:15,role:11}:{avatar:62,pad:12,gap:16,name:17,role:13};
     for(const [name,value]of Object.entries(badge))this.stage.style.setProperty('--badge-'+name,Math.round(value*scale*1.5)+'px');
-    const values:Record<string,number>={font:font*2,line:Math.round(font*1.35)*2,px:Math.round((portrait?20:26)*scale),py:Math.round((portrait?10:14)*scale),max:Math.min(r.width*.9,(portrait?520:960)*scale)+2*Math.round((portrait?20:26)*scale),minWidth:Math.round(200*scale),minHeight:Math.round(38*scale)};
+    const values:Record<string,number>={font:font*2,line:Math.round(font*1.35)*2,px:Math.round((portrait?20:26)*scale),py:Math.round((portrait?10:14)*scale),max:Math.min(w*.9,(portrait?520:960)*scale)+2*Math.round((portrait?20:26)*scale),minWidth:Math.round(200*scale),minHeight:Math.round(38*scale)};
     this.captions.style.setProperty('--caption-clearance',(portrait?36:24)+'px');this.captions.style.setProperty('--caption-gap',Math.round(20*scale)+'px');
     for(const [name,value]of Object.entries(values))this.captions.style.setProperty('--caption-'+name,value+'px');
   }
@@ -230,10 +301,10 @@ export class ChroniclesApp {
     this.answer.setAttribute('aria-label','Буква, слово или окончательный ответ');this.answer.autocomplete='off';this.answer.spellcheck=false;
     this.answerButton.type='submit';this.answerForm.append(this.answer,this.answerButton);
     this.answerForm.addEventListener('submit',e=>{e.preventDefault();void this.submit()});
-    this.answer.addEventListener('input',()=>{if(this.round?.draft){if(this.answer.value.normalize('NFC').trim().length===this.round.letters?.answer.length)this.round.draft.startAt(0);this.round.draft.update(this.answer.value);this.renderBoard();}});
+    this.answer.addEventListener('input',()=>{if(this.round?.draft){if(this.answer.value.normalize('NFC').trim().length===this.round.letters?.answer.length)this.round.draft.startAt(0);this.round.draft.update(this.answer.value);this.renderBoard();if(this.answer.classList.contains('tile-input')){const end=this.answer.value.length;try{this.answer.setSelectionRange(end,end);}catch{}}}});
     this.answer.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!this.answer.value&&this.round?.draft){this.round.draft.clear();this.renderBoard();}});
-    this.gameActions.append(button('Одна буква',()=>this.prompt('letter_prompt'),'chronicles-action'),button('Слово целиком',()=>this.prompt('word_prompt'),'chronicles-action'));
-    this.gameView.append(this.gameQuestion,this.gameMedia,this.gameActions,this.choices,this.board,this.answerForm);this.gameView.hidden=true;this.stage.append(this.gameView);
+    this.playerNotice.hidden=true;
+    this.gameView.append(this.gameQuestion,this.gameMedia,this.tieNotice,this.playerNotice,this.choices,this.board,this.answerForm);this.gameView.hidden=true;this.stage.append(this.gameView);
     this.missing.hidden=true;this.missing.append(this.missingText,this.missingNext);this.stage.append(this.missing);
     const bar=node('footer','chronicles-bar'),controls=node('div','chronicles-controls');
     this.playButton.setAttribute('aria-label','Воспроизведение / пауза');this.ccButton.setAttribute('aria-label','Субтитры');
@@ -242,6 +313,12 @@ export class ChroniclesApp {
     for(const [label,key]of [['Голос','voiceVolume'],['Музыка','musicVolume'],['SFX','effectsVolume']] as const){const l=node<HTMLLabelElement>('label','chronicles-volume',label),range=node<HTMLInputElement>('input');range.type='range';range.min='0';range.max='1';range.step='.01';range.value=String(this.audio[key]);range.setAttribute('aria-label',label);range.addEventListener('input',()=>{this.audio[key]=Number(range.value);this.render()});l.append(range);controls.append(l);}
     controls.append(button('⛶',()=>{if(document.fullscreenElement)void document.exitFullscreen();else void this.shell.requestFullscreen()}));
     bar.append(controls,this.stopBar);this.shell.append(toolbar,this.stage,bar);document.body.append(this.shell);
+    if(typeof ResizeObserver!=='undefined'){
+      this.stageObserver=new ResizeObserver(entries=>{
+        for(const entry of entries){this.stageWidth=entry.contentRect.width;this.stageHeight=entry.contentRect.height;}
+      });
+      this.stageObserver.observe(this.stage);
+    }
   }
   private getMarkdown():string{return serializeProject(this.project,this.markdown);}
   private async save():Promise<void>{
@@ -259,12 +336,12 @@ export class ChroniclesApp {
   private replace(text:string):void{const d=parseProject(text);this.cancel();this.documentGeneration++;this.project=d.project;this.markdown=d.markdown;this.rememberBaseline();this.stopState.clear();this.phase='idle';this.buildMarkers();this.render();}
   private async editSpeech(id:string,text:string):Promise<void>{
     const u=this.project.utterances.find(u=>u.id===id);if(!u||u.text===text)return;
-    u.text=text;u.textHash=await sha256(text);u.words=[];this.dirty=true;this.editGeneration++;this.audio.stop();this.panel.refresh();this.render();this.message('Текст изменён: запись и привязки к словам требуют обновления.');
+    u.text=text;u.textHash=await sha256(text);u.words=[];invalidateTimelineCache(this.project);this.dirty=true;this.editGeneration++;this.audio.stop();this.panel.refresh();this.render();this.message('Текст изменён: запись и привязки к словам требуют обновления.');
   }
   private showOverlay(label:string,action:()=>void):void{this.overlayButton.textContent=label;this.overlayButton.onclick=action;this.overlayButton.disabled=false;this.overlay.hidden=false;}
   private message(text:string):void{this.status.textContent=text;}
   private cancel(preserveJingles=false,preserveAmbience=false):void{if(this.stop&&this.stopState.has(this.stop.id)&&this.stopState.get(this.stop.id)!=='Пройдено')this.stopState.set(this.stop.id,'Пропущено');this.epoch++;this.audio.stop(preserveJingles,preserveAmbience);this.queue=[];this.queueDone=undefined;this.segmentId=undefined;this.segmentEnd=undefined;this.manualDone=undefined;this.missing.hidden=true;this.manual=false;this.gameView.hidden=true;this.overlay.hidden=true;this.captions.textContent='';this.layers.forEach(n=>n.remove());this.layers.clear();}
-  private start():void{this.stopState.clear();this.preview=false;this.playing=true;this.last=performance.now();this.route=0;this.enterRoute(0);}
+  private start():void{this.previewEnding=undefined;if(this.phase!=='idle')this.newYearScore=0;this.refreshTimeline();this.stopState.clear();this.preview=false;this.playing=true;this.last=performance.now();this.route=0;this.enterRoute(0);}
   private enterRoute(index:number,preserveJingles=false):void{
     this.wakeHud();this.transitionSound=undefined;
     const target=this.project.sequence[index];
@@ -278,8 +355,10 @@ export class ChroniclesApp {
     this.render();
   }
   private startStop(stop:Stop,directGame:boolean,preserveJingles=false):void{
+    if(this.previewEnding){this.previewEnding=undefined;this.refreshTimeline();}
     this.wakeHud();
-    this.audio.holdAmbience(this.project,stop.roomSceneId);this.cancel(preserveJingles,true);this.stop=stop;this.preview=false;this.route=this.project.sequence.findIndex(n=>n.kind==='stop'&&n.stopId===stop.id);this.playing=true;
+    if(this.project.id!=='chronicles-new-year-2027')this.audio.holdAmbience(this.project,stop.roomSceneId);this.cancel(preserveJingles,this.project.id!=='chronicles-new-year-2027'||!directGame);this.stop=stop;this.preview=false;this.route=this.project.sequence.findIndex(n=>n.kind==='stop'&&n.stopId===stop.id);this.playing=true;
+    if(this.project.id==='chronicles-new-year-2027'&&!directGame)this.audio.holdAmbience(this.project,stop.handoffSceneId);
     this.stopState.set(stop.id,directGame?'В игре':'Передача');
     if(directGame){this.beginGame();return;}
     this.phase='handoff';this.sceneId=stop.handoffSceneId;this.time=0;
@@ -298,6 +377,9 @@ export class ChroniclesApp {
   }
   private beginGame():void{
     if(!this.stop)return;this.playing=true;this.last=performance.now();this.overlay.hidden=true;this.audio.stop(false,true);this.phase='game_intro';this.sceneId=this.stop.gameSceneId;this.round=new GameRound(this.stop.game);this.gameResult=undefined;this.stopState.set(this.stop.id,'В игре');this.answer.value='';
+    this.gameView.dataset.runId=globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random()}`;
+    this.tieLeaders=[];this.tieAnnounced=false;
+    this.audio.clearAmbience();
     this.prepareGameView();
     this.playQueue(this.stop.game.introIds,()=>this.waitForAnswer(),true);
   }
@@ -316,11 +398,12 @@ export class ChroniclesApp {
     this.choices.replaceChildren();
     for(const option of this.stop.game.options??[]){const b=button('',()=>{this.answer.value=option.id;void this.submit()});b.append(node('span','chronicles-option-letter',option.id+':'),node('span','chronicles-option-text',option.text));b.dataset.option=option.id;b.disabled=this.round.attempted.has(option.id);if(b.disabled)b.classList.add('is-wrong');this.choices.append(b);}
     this.choices.hidden=this.stop.game.kind!=='choice';this.board.hidden=this.stop.game.kind!=='word';this.answerForm.hidden=this.stop.game.kind==='choice';
-    this.answer.classList.toggle('tile-input',this.stop.game.kind==='word');this.answer.placeholder=this.stop.game.kind==='free'?'Ваш ответ':'Буква или слово';this.gameActions.hidden=this.stop.game.kind!=='word';
+    this.answer.classList.toggle('tile-input',this.stop.game.kind==='word');this.answer.placeholder=this.stop.game.kind==='free'?'Ваш ответ':'Буква или слово';
     this.answerButton.disabled=false;this.answer.disabled=false;this.answer.value='';if(this.round.draft&&this.round.letters){this.round.draft.clear();const next=this.round.letters.cells.findIndex(letter=>!letter);this.round.draft.startAt(next<0?0:next);}this.renderBoard();
     this.updateGameReveal();
   }
   private updateGameReveal():void{
+    this.gameView.dataset.phase=this.phase;
     if(!this.stop||!this.round||!['game_intro','game_wait','reaction'].includes(this.phase))return;
     const intro=this.phase==='game_intro',reveal=gamePresentation(this.project,this.stop,this.time),waiting=this.phase==='game_wait';
     this.gameView.hidden=intro&&!reveal.visible;
@@ -328,9 +411,12 @@ export class ChroniclesApp {
       const visible=!intro||reveal.options[i]===true;
       b.classList.toggle('is-unrevealed',!visible);b.setAttribute('aria-hidden',String(!visible));
       b.disabled=!waiting||this.round!.attempted.has(b.dataset.option??'');
+      b.classList.toggle('is-tie-leader',this.tieLeaders.includes(b.dataset.option??''));
+      b.classList.toggle('is-tie-other',this.tieLeaders.length>0&&!this.tieLeaders.includes(b.dataset.option??''));
     });
+    this.tieNotice.hidden=!this.tieLeaders.length;
+    this.tieNotice.textContent=this.tieLeaders.length?'Решающее слово ведущего. Нажмите выделенный вариант.':'';
     this.answer.disabled=!waiting;this.answerButton.disabled=!waiting;
-    this.gameActions.querySelectorAll('button').forEach(b=>{b.disabled=!waiting;});
   }
   private configureGamePresentation():void{
     if(!this.stop)return;
@@ -345,33 +431,65 @@ export class ChroniclesApp {
     if(!this.round?.letters||!this.round.draft)return;
     const round=this.round, known=round.letters!.cells, selected=document.activeElement===this.answer;
     this.board.replaceChildren();known.forEach((letter,i)=>{const b=button(round.draft!.cells[i]||letter||'',()=>{if(this.phase!=='game_wait')return;round.draft!.startAt(i);this.answer.value='';this.answer.focus();this.renderBoard();b.classList.add('selected')});b.setAttribute('aria-label',`Буква ${i+1}: ${letter||'пусто'}`);b.classList.toggle('revealed',Boolean(letter));b.disabled=this.phase!=='game_wait';this.board.append(b)});
-    if(selected)this.answer.focus({preventScroll:true});
+    if(selected&&document.activeElement!==this.answer)this.answer.focus({preventScroll:true});
   }
   private async submit():Promise<void>{
     if(this.phase!=='game_wait'||!this.round||!this.stop||!this.playing)return;
-    this.reactToAnswer(this.round.submit(this.round.draft?this.round.draft.submission(this.round.letters!.cells).value:this.answer.value));
+    if(this.tieLeaders.length&&!this.tieLeaders.includes(this.answer.value))return;
+    this.tieLeaders=[];
+    const raw=this.round.draft?this.round.draft.submission(this.round.letters!.cells).value:this.answer.value;
+    const result=this.round.submit(raw);
+    if(this.project?.id==='chronicles-new-year-2027' && window.parent!==window && ['correct','wrong','exhausted','letter_correct','letter_misplaced','word_wrong','letter_wrong'].includes(result.event)){
+      const detail={round:this.round,raw,result,muted:()=>this.audio.muted,show:undefined as undefined|(()=>Promise<void>)};
+      if(window.parent===window.frameElement?.ownerDocument.defaultView)
+        window.parent.dispatchEvent(new CustomEvent('ny-verdict',{detail}));
+      this.reactToAnswer(result,detail.show);
+    }else this.reactToAnswer(result);
   }
-  private reactToAnswer(result:AnswerResult):void{
+  private reactToAnswer(result:AnswerResult,verdict?:()=>Promise<void>):void{
     if(!this.stop)return;const game=this.stop.game;this.gameResult=result;
+    if(this.project.id==='chronicles-new-year-2027'&&result.event==='correct'){this.newYearScore=Math.min(3,this.newYearScore+1);this.refreshTimeline();}
     this.phase='reaction';this.gameView.dataset.result=result.event;this.answer.disabled=true;this.answerButton.disabled=true;
     this.choices.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.option===result.optionId){b.classList.add('chosen');if(result.event==='correct')b.classList.add('is-correct');else if(result.event==='wrong'||result.event==='exhausted')b.classList.add('is-wrong');}});this.renderBoard();
     const candidates=reactionCandidates(game,result),key=candidates.join('|'),count=this.reactionCount.get(key)??0;
     const chosen=candidates.length?[candidates[count%candidates.length]]:[];this.reactionCount.set(key,count+1);
     let ids=[...chosen];
-    if(result.event==='reveal_all'||game.kind==='free'&&result.event==='wrong')ids.push(...game.reactions.reveal??[]);
+    if(result.event==='reveal_all'||game.kind==='free'&&result.event==='wrong'||this.project.id==='chronicles-new-year-2027'&&result.event==='exhausted'&&game.id==='NY-R3')ids.push(...game.reactions.reveal??[]);
     if(result.final)this.audio.clearBed();
     this.playQueue(ids,()=>{
       if(result.event==='reveal_all')this.choices.querySelectorAll('button').forEach(b=>b.classList.add('removed'));
-      if(result.final){this.stopState.set(this.stop!.id,'Пройдено');this.finishGame();}
+      if(result.final){
+        const round=this.round;
+        if(verdict){this.phase='game_done';void verdict().finally(()=>{if(this.round===round&&this.phase==='game_done')this.finishGame();});}
+        else this.finishGame();
+      }
       else this.waitForAnswer();
     });
   }
   private prompt(kind:string):void{if(this.phase!=='game_wait'||!this.stop)return;const ids=this.stop.game.reactions[kind]??[];this.phase='reaction';this.playQueue(ids,()=>this.waitForAnswer());}
   private finishGame():void{if(!this.stop)return;this.stopState.set(this.stop.id,'Пройдено');this.enterRoute(this.route+1,true);}
-  private finishRecordedScene(route:number):void{if(sceneDuration(this.project,this.sceneId)>this.time+.001){this.phase='scene';this.segmentId=undefined;this.segmentEnd=undefined;this.render();}else this.enterRoute(route+1,true);}
+  private finishRecordedScene(route:number):void{
+    if(sceneDuration(this.project,this.sceneId)>this.time+.001){this.phase='scene';this.segmentId=undefined;this.segmentEnd=undefined;this.render();return;}
+    this.advanceScene(route);
+  }
+  private advanceScene(route:number):void{
+    if(this.project.id==='chronicles-new-year-2027'){
+      if(this.sceneId==='NY-R3-STORY'){
+        const ending=this.previewEnding??newYearEnding(this.newYearScore);
+        const index=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===ending);
+        if(index>=0){this.enterRoute(index,true);return;}
+      }
+      if(this.sceneId.startsWith('NY-END-')){this.enterRoute(this.project.sequence.length,true);return;}
+    }
+    this.enterRoute(route+1,true);
+  }
   private playQueue(ids:string[],done:()=>void,prelude=false):void{this.branchIds=[...ids];this.queue=[...ids];this.queueDone=done;this.nextSegment(prelude);}
   private nextSegment(prelude=false):void{
     const id=this.queue.shift();if(!id){this.endQueue();return;}
+    // Intro playback may never enter a reaction branch without an answer.
+    if(this.phase==='game_intro'&&this.stop&&!this.stop.game.introIds.includes(id)){
+      this.queue=[];this.queueDone=undefined;this.waitForAnswer();return;
+    }
     const scene=this.project.scenes.find(s=>s.utteranceIds.includes(id));
     if(!scene){this.nextSegment();return;}
     const previousScene=this.sceneId,previousTime=this.time;
@@ -387,7 +505,7 @@ export class ChroniclesApp {
   private endSegment():void{if(this.phase==='reaction'&&this.stop?.game.revealAll&&this.stop.game.reactions.first_choice?.includes(this.segmentId??''))this.choices.querySelectorAll('button').forEach(b=>b.classList.add('removed'));this.missing.hidden=true;this.manualDone=undefined;this.segmentEnd=undefined;this.segmentId=undefined;this.nextSegment();}
   private endQueue():void{this.segmentEnd=undefined;this.segmentId=undefined;const fn=this.queueDone;this.queueDone=undefined;fn?.();}
   private showMissing(id:string|undefined,done:()=>void):void{const u=this.project.utterances.find(u=>u.id===id);this.missingText.textContent='Запись этой реплики пока недоступна. Проверка текста:\n\n'+(u?.text??'');this.manualDone=done;this.missing.hidden=false;}
-  private manualScene():void{const scene=this.project.scenes.find(s=>s.id===this.sceneId)!;const id=scene.utteranceIds[this.manualIndex];if(!id){this.enterRoute(this.route+1);return;}this.segmentId=id;this.time=utteranceRanges(this.project,this.sceneId).find(r=>r.id===id)?.start??0;this.showMissing(id,()=>{this.manualIndex++;this.manualScene()});}
+  private manualScene():void{const scene=this.project.scenes.find(s=>s.id===this.sceneId)!;const id=scene.utteranceIds[this.manualIndex];if(!id){this.advanceScene(this.route);return;}this.segmentId=id;this.time=utteranceRanges(this.project,this.sceneId).find(r=>r.id===id)?.start??0;this.showMissing(id,()=>{this.manualIndex++;this.manualScene()});}
   private advanceManual():void{if(this.playing||this.panel.isVisible){const fn=this.manualDone;this.manualDone=undefined;fn?.();this.render(true)}}
   private toggle():void{if(this.playing)this.pause();else this.play();}
   private seekScene(sceneId:string,time:number,event?:string):void{this.cancel();this.sceneId=sceneId;this.time=Math.max(0,Math.min(sceneDuration(this.project,sceneId),time));this.event=event;this.phase='scene';this.preview=true;this.playing=false;this.stop=undefined;this.render(true);}
@@ -406,7 +524,7 @@ export class ChroniclesApp {
     if(this.extra){this.time=ratio*sceneDuration(this.project,this.sceneId);this.render(true);return;}
     const at=Math.max(0,Math.min(1,ratio))*this.totalDuration();
     const index=this.project.sequence.findIndex((_node,i)=>this.routeDurations[i]>0&&at<(this.routeRecordedStarts[i]??0)+this.routeDurations[i]);
-    const route=index<0?this.project.sequence.length-1:index,target=this.project.sequence[route];if(!target)return;
+    const route=index<0?this.routeDurations.reduce((last,d,i)=>d>0?i:last,0):index,target=this.project.sequence[route];if(!target)return;
     for(let j=0;j<route;j++){const p=this.project.sequence[j];if(p.kind==='stop'&&!this.stopState.has(p.stopId))this.stopState.set(p.stopId,'Пропущено');}
     const local=at-(this.routeRecordedStarts[route]??0);
     if(target.kind==='scene'){this.seekRecorded(route,local);return;}
@@ -422,9 +540,13 @@ export class ChroniclesApp {
     this.render(true);
   }
   nextPhrase():void{
-    if(this.stop&&this.round&&!this.preview&&['game_intro','game_wait','reaction'].includes(this.phase)&&!(this.gameResult?.final&&['correct','reveal_all'].includes(this.gameResult.event))){
-      this.audio.stop(false,true);this.epoch++;this.manualDone=undefined;this.missing.hidden=true;this.last=performance.now();
-      this.reactToAnswer(this.round.skipAsCorrect());return;
+    // Interactive questions must only be resolved by a submitted answer.
+    if(this.stop&&this.round&&!this.preview){
+      if(this.phase==='game_wait'||this.phase==='reaction')return;
+      if(this.phase==='game_intro'){
+        this.audio.stop(false,true);this.epoch++;this.manualDone=undefined;this.queue=[];this.queueDone=undefined;
+        this.missing.hidden=true;this.last=performance.now();this.waitForAnswer();return;
+      }
     }
     this.phrase(1);
   }
@@ -451,13 +573,15 @@ export class ChroniclesApp {
       const time=Math.max(this.phase==='game_intro'||this.phase==='handoff'?0:ranges[0].start,Math.min(ranges[ranges.length-1].end,at));
       const r=ranges.find(r=>r.end>time);
       if(!r){this.time=time;this.endQueue();this.render(true);return;}
-      this.audio.stop();if(this.phase==='handoff'||this.phase==='game_intro')this.audio.holdAmbience(this.project,this.stop.roomSceneId);this.time=time;this.segmentId=r.id;this.segmentEnd=r.end;this.event=r.id;this.queue=this.branchIds.slice(this.branchIds.indexOf(r.id)+1);this.missing.hidden=true;
+      this.audio.stop();if(this.project.id!=='chronicles-new-year-2027'&&(this.phase==='handoff'||this.phase==='game_intro'))this.audio.holdAmbience(this.project,this.stop.roomSceneId);this.time=time;this.segmentId=r.id;this.segmentEnd=r.end;this.event=r.id;this.queue=this.branchIds.slice(this.branchIds.indexOf(r.id)+1);this.missing.hidden=true;
     }else{this.time=at;this.audio.stop();}
     this.last=performance.now();this.audio.resetSfx();this.render(true);
   }
   nextAct(_crossfadeSec=0):void{this.changeAct(1);}
   previousAct():void{this.changeAct(-1);}
-  private changeAct(direction:number):void{const playing=this.playing;this.enterRoute(Math.max(0,Math.min(this.project.sequence.length,this.route+direction)));if(this.phase!=='end')this.playing=playing;this.last=performance.now();this.render(true);}
+  private changeAct(direction:number):void{const playing=this.playing;let next=this.route+direction;
+    while(this.project.id==='chronicles-new-year-2027' && this.routeDurations[next]===0)next+=direction;
+    this.enterRoute(Math.max(0,Math.min(this.project.sequence.length,next)));if(this.phase!=='end')this.playing=playing;this.last=performance.now();this.render(true);}
 
   private showCenterRipple():void{this.centerRipple.textContent=this.playing?'▶':'⏸';this.animateFeedback(this.centerRipple,.7,1.35,400);}
   private showSideRipple(text:string,forward=true):void{this.sideRipple.textContent=text;this.sideRipple.style.left=forward?'78%':'22%';this.animateFeedback(this.sideRipple,.8,1.25,450);}
@@ -504,12 +628,23 @@ export class ChroniclesApp {
   private buildMarkers():void{
     this.markers.clear();this.stopBar.replaceChildren();
     for(const stop of this.project.stops){const group=node('div','chronicles-stop'),n=stop.id.replace('STOP-','');const host=button('□ Слово Толе '+n,()=>this.startStop(stop,false)),game=button('◇ Интерактив '+n,()=>this.startStop(stop,true),'game-marker');host.title='Передача слова и живой блок';game.title='Запустить игровое вступление';group.append(host,game);this.stopBar.append(group);this.markers.set(stop.id,{host,game});}
-    const timeline=viewerTimeline(this.project);this.transportChapters=timeline.chapters;this.routeRecordedStarts=timeline.routeStarts;this.routeDurations=timeline.routeDurations;this.recordedDuration=timeline.total;
+    this.refreshTimeline();
+  }
+  private refreshTimeline():void{
+    if(this.project.id==='chronicles-new-year-2027'&&document.documentElement.dataset.teamScore!==String(this.newYearScore)){
+      document.documentElement.dataset.teamScore=String(this.newYearScore);
+      document.dispatchEvent(new Event('chronicles-score'));
+    }
+    const timeline=viewerTimeline(this.project,this.newYearScore,this.previewEnding);this.transportChapters=timeline.chapters;this.routeRecordedStarts=timeline.routeStarts;this.routeDurations=timeline.routeDurations;this.recordedDuration=timeline.total;
     this.transportStopPositions=this.project.sequence.flatMap((route,i)=>route.kind==='stop'?[{id:route.stopId,label:route.stopId.replace('STOP-',''),time:timeline.routeStarts[i]}]:[]);
-    this.transportStickers=navigationRanges(this.project).flatMap(cue=>{const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===cue.sceneId);return route<0?[]:[{id:cue.id,sceneId:cue.sceneId,sceneTime:cue.time,title:cue.title,sticker:cue.sticker,start:(this.routeRecordedStarts[route]??0)+cue.time,duration:Math.max(0,cue.end-cue.time)}];});
+    this.transportStickers=navigationRanges(this.project).flatMap(cue=>{const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===cue.sceneId);return route<0||!this.routeDurations[route]?[]:[{id:cue.id,sceneId:cue.sceneId,sceneTime:cue.time,title:cue.title,sticker:cue.sticker,start:(this.routeRecordedStarts[route]??0)+cue.time,duration:Math.max(0,cue.end-cue.time)}];});
   }
   private render(seek=false):void{
-    this.audio.syncOneShots(this.playing&&this.missing.hidden);this.audio.syncAmbience(this.playing&&this.missing.hidden);
+    const waitingForContinue=this.phase==='host'||this.phase==='game_done';
+    const audiblePlayback=this.playing&&this.missing.hidden;
+    this.audio.syncOneShots(audiblePlayback);
+    // Keep the speech-level mix until the presenter continues. Master faders remain live.
+    this.audio.syncAmbience(audiblePlayback,waitingForContinue?true:undefined);
     const captionBeforeMix=this.captions.textContent,wasJingleBlocking=this.audio.speechBlocked;
     SFX.setMuted(this.audio.muted);SFX.setVolume(this.audio.effectsVolume);if(this.transitionPreview){this.transitionPreview.muted=this.audio.muted;}
     const scene=this.project.scenes.find(s=>s.id===this.sceneId);
@@ -530,6 +665,9 @@ export class ChroniclesApp {
     if(this.phase==='host'||this.phase==='game_done'){this.overlayButton.disabled=false;this.captions.textContent='';return;}
     if(!scene)return;
     let clips=activeClips(this.project,this.sceneId,this.time,this.event);
+    if(scene.kind==='game'&&this.stop&&!this.preview){
+      clips=limitGameSpeech(clips,this.phase==='game_wait'?undefined:this.segmentId);
+    }
     // COMMON is shared speech; the losing sting belongs to the game just played.
     if(this.stop&&this.segmentId==='COMMON.ЛИМИТ')clips.push(...activeClips(this.project,this.sceneId,this.time,'EXHAUSTED_'+this.stop.game.id).filter(c=>c.kind==='sfx'));
     if(scene.opening&&inOpening){if(this.opening){this.opening.element.hidden=Boolean(this.project.tracks.find(t=>t.id==='V1')?.hidden);this.opening.setConfig(scene.opening);this.opening.render(this.time,this.playing,seek);}this.layers.forEach(layer=>layer.remove());this.layers.clear();this.captions.textContent='';this.audio.sync(this.project,clips,this.time,this.playing,String(this.epoch),seek);if(this.panel.isVisible)this.panel.sync(this.sceneId,this.time);return;}
@@ -538,7 +676,7 @@ export class ChroniclesApp {
       const visuals=this.project.clips.filter(c=>c.sceneId===scene.id&&c.enabled!==false&&c.kind==='frame'&&c.start.utteranceId&&scene.utteranceIds.indexOf(c.start.utteranceId)<=current);
       const latest=visuals[visuals.length-1];clips=latest?[latest]:[];
     }
-    if(this.stop&&!this.gameView.hidden&&this.phase!=='game_intro'){
+    if(this.stop&&!this.gameView.hidden&&this.phase!=='game_intro'&&this.phase!=='reaction'){
       const contextClip=this.project.clips.find(c=>c.id==='context.'+this.stop!.game.id);
       if(contextClip&&contextClip.enabled!==false&&!this.project.tracks.find(t=>t.id===contextClip.trackId)?.hidden&&!clips.some(c=>c.id===contextClip.id))clips=[...clips,contextClip];
     }
@@ -552,7 +690,7 @@ export class ChroniclesApp {
       frame=allowed[allowed.length-1];
     }
     const frameStart=frame?resolveTime(this.project,frame.sceneId,frame.start):null;
-    if(frame){const asset=this.project.assets.find(a=>a.id===frame.assetId);const isVideo=asset?.kind==='video';const url=frame.assetId?(isVideo?assetUrl(this.project,frame.assetId):frameAssetUrl(this.project,frame.assetId)):undefined;this.picture.setSource(isVideo?undefined:url,scene,this.time,seek,this.preview,isVideo?undefined:depthProfile(asset),frame.transition,isVideo?url:undefined,this.playing,Math.max(0,this.time-(frameStart??this.time)));if(!isVideo)this.prefetchPictures(frame,scene,url);if(this.draggingPreviewId!==frame.id)this.transform(this.frame,frame);this.frame.dataset.clipId=frame.id;}
+    if(frame){const asset=this.project.assets.find(a=>a.id===frame.assetId);const isVideo=asset?.kind==='video';const url=frame.assetId?(isVideo?assetUrl(this.project,frame.assetId):frameAssetUrl(this.project,frame.assetId)):undefined;this.picture.setSource(isVideo?undefined:url,scene,this.time,seek,this.preview,isVideo?undefined:depthProfile(asset),frame.transition,isVideo?url:undefined,this.playing,Math.max(0,this.time-(frameStart??this.time)),Boolean(isVideo&&asset?.path?.endsWith('-silent.mp4')));if(!isVideo)this.prefetchPictures(frame,scene,url);if(this.draggingPreviewId!==frame.id)this.transform(this.frame,frame);this.frame.dataset.clipId=frame.id;}
     else{this.picture.setSource(undefined,scene,this.time,seek,this.preview);delete this.frame.dataset.clipId;}
     const motionRange=frame?clipRange(this.project,frame):undefined;
     this.picture.renderDepth(this.panel.isVisible,seek,frame&&motionRange?{time:Math.max(0,this.time-motionRange.start),duration:motionRange.end-motionRange.start,seed:frame.id,portraitAnchorX:scene.kind==='song'?.4:undefined,pace:scene.kind==='song'||this.project.id.includes('trailer')?'song':'narration'}:undefined);
@@ -579,14 +717,16 @@ export class ChroniclesApp {
     const sourceIn=u?this.project.clips.find(c=>c.sceneId===this.sceneId&&c.kind==='voice'&&c.utteranceId===u.id&&c.enabled!==false)?.sourceIn??0:0;
     const hideCC=this.project.tracks.find(t=>t.id==='T1')?.hidden;
     const isKaraoke=scene.kind==='song';
+    const isVerse=this.project.subtitleStyle==='verse';
+    this.stage.classList.toggle('chronicles-verse-mode',isVerse);
     this.karaoke?.render(this.project,this.sceneId,this.time,this.playing,isKaraoke&&this.cc&&!hideCC&&this.missing.hidden,this.transport&&!this.transport.element.hidden?this.transport.bottomOffset:0,seek);
     if(sub?.transform){this.captions.style.right='auto';this.captions.style.bottom='auto';this.transform(this.captions,sub);}else for(const prop of ['right','bottom','left','top','width','height','transform','opacity','clip-path'])this.captions.style.removeProperty(prop);
     this.captions.style.color=sub?.color??'';
     const layout=this.getCaptionLayout();
-    const caption=!isKaraoke&&this.cc&&!hideCC&&this.missing.hidden?(wasJingleBlocking?captionBeforeMix:u&&voice?spokenCaption(u,this.time-voice.start+sourceIn,layout):this.clipCaption(sub,layout)):'';if(this.captions.textContent!==caption)this.captions.textContent=caption;
-    this.fitCaptionBox();this.layoutPictures(clips);
+    const caption=!isKaraoke&&this.cc&&!hideCC&&this.missing.hidden?(wasJingleBlocking?captionBeforeMix:u&&voice?spokenCaption(u,this.time-voice.start+sourceIn,isVerse?undefined:layout):this.clipCaption(sub,layout)):'';if(this.captions.textContent!==caption)this.captions.textContent=caption;
+    if(!isVerse)this.fitCaptionBox();this.layoutPictures(clips);
     this.captions.style.zIndex='15';this.gameView.style.zIndex='12';this.overlay.style.zIndex='20';this.missing.style.zIndex='25';
-    const audible=clips.filter(c=>!(c.kind==='voice'&&this.project.utterances.some(u=>u.id===c.utteranceId&&u.textHash&&u.audioTextHash&&u.textHash!==u.audioTextHash))).map(c=>{if(c.id===`transition.${scene.id}`&&scene.transition?.randomSound){this.transitionSound??=this.getRandomFinTransitionSound();return {...c,assetId:this.project.assets.find(a=>a.key===this.transitionSound)?.id??c.assetId};}return c;});
+    const audible=clips.filter(c=>!(this.project.id==='chronicles-new-year-2027'&&scene.kind==='game'&&c.kind==='audio'&&c.trackId==='A2'&&(this.phase==='game_wait'||this.phase==='reaction'&&!this.round?.finished))).filter(c=>!(c.kind==='voice'&&this.project.utterances.some(u=>u.id===c.utteranceId&&u.textHash&&u.audioTextHash&&u.textHash!==u.audioTextHash))).map(c=>{if(c.id===`transition.${scene.id}`&&scene.transition?.randomSound){this.transitionSound??=this.getRandomFinTransitionSound();return {...c,assetId:this.project.assets.find(a=>a.key===this.transitionSound)?.id??c.assetId};}return c;});
     if(this.stop&&this.round&&!this.round.finished&&['game_wait','reaction'].includes(this.phase)){
       const bed=this.project.clips.find(c=>c.sceneId===this.stop!.gameSceneId&&c.trackId==='A5'&&c.assetId&&c.enabled!==false&&c.event==='WAIT_'+this.stop!.game.id);
       this.audio.setGameBed(bed?.assetId??this.stop.game.thinkingAssetId,bed?.gain??.2,bed?bed.loop===false:this.stop.game.kind==='free',bed,this.project);
@@ -612,9 +752,13 @@ export class ChroniclesApp {
     const t=c.transform??{};element.classList.toggle('chronicles-auto-character',c.layout==='character');element.classList.toggle('chronicles-auto-location',c.layout==='location');element.style.left=(t.x??.5)*100+'%';element.style.top=(t.y??.5)*100+'%';element.style.width=(t.width??(c.kind==='frame'?1:.55))*100+'%';element.style.height=t.height!==undefined?t.height*100+'%':c.kind==='frame'?'100%':'auto';element.style.transform=`translate(-50%,-50%) scale(${t.scale??1}) rotate(${t.rotation??0}deg)`;let opacity=t.opacity??1;const r=clipRange(this.project,c);if(r){if(c.fadeIn)opacity*=Math.min(1,Math.max(0,(this.time-r.start)/c.fadeIn));if(c.fadeOut)opacity*=Math.min(1,Math.max(0,(r.end-this.time)/c.fadeOut));}element.style.opacity=String(opacity);element.style.color=c.color??'';element.style.clipPath=t.crop?`inset(${t.crop.y*100}% ${(1-t.crop.x-t.crop.width)*100}% ${(1-t.crop.y-t.crop.height)*100}% ${t.crop.x*100}%)`:'';
   }
   private getCaptionLayout():CaptionLayout{
+    const fastKey=`${this.captionLayout}|${this.captions.style.width}`;
+    if(this.captionSizing&&fastKey===this.captionLayoutCacheKey)return this.captionSizing;
     const style=getComputedStyle(this.captions),padding=parseFloat(style.paddingLeft)+parseFloat(style.paddingRight);
-    const maxWidth=Math.max(1,Math.min(parseFloat(style.maxWidth)||this.stage.clientWidth,this.captions.style.width?parseFloat(style.width):Infinity)-padding-4);
+    const stageW=this.stageWidth||this.stage.clientWidth;
+    const maxWidth=Math.max(1,Math.min(parseFloat(style.maxWidth)||stageW,this.captions.style.width?parseFloat(style.width):Infinity)-padding-4);
     const font=`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`,spacing=parseFloat(style.letterSpacing)||0,key=`${maxWidth}|${font}|${spacing}`;
+    this.captionLayoutCacheKey=fastKey;
     if(this.captionSizing&&key===this.captionSizingKey)return this.captionSizing;
     const context=document.createElement('canvas').getContext('2d')!;context.font=font;
     this.captionSizingKey=key;
@@ -638,7 +782,7 @@ export class ChroniclesApp {
   }
   private layoutPictures(clips:Clip[]):void{
     const bounds=this.stage.getBoundingClientRect(),margin=Math.max(10,Math.min(bounds.width,bounds.height)*.035);
-    const caption=this.captions.textContent?this.captions.getBoundingClientRect():undefined;
+    const caption=!this.stage.classList.contains('chronicles-verse-mode')&&this.captions.textContent?this.captions.getBoundingClientRect():undefined;
     const hud=this.transport&&!this.transport.element.hidden?this.transport.height:0;
     const reserved=caption?Math.max(caption.height,parseFloat(this.stage.style.getPropertyValue('--scene-font'))*2.7)+2*margin:margin;
     const bottom=Math.min(caption?caption.top-bounds.top-margin:Infinity,bounds.height-hud-reserved);
@@ -656,8 +800,10 @@ export class ChroniclesApp {
         const width=(area.width-gap*(columns-1))/columns,height=(area.height-gap*(rows-1))/rows;
         area={x:area.x+(index%columns)*(width+gap),y:area.y+Math.floor(index/columns)*(height+gap),width,height};
       }
-      // Leave the background visible around Slack screenshots at 70% of their fitted size.
-      const scale=.7;
+      // Match the type size of a 1120px Chronicles card at 70% width.
+      const scale=this.project.id==='chronicles-new-year-2027'
+        ? Math.min(1,Math.max(.7,image.naturalWidth/1600))
+        : .7;
       area={x:area.x+area.width*(1-scale)/2,y:area.y+area.height*(1-scale)/2,width:area.width*scale,height:area.height*scale};
       const box=fitPicture(image.naturalWidth||16,image.naturalHeight||9,area);
       image.style.left=box.x+'px';image.style.top=box.y+'px';image.style.width=box.width+'px';image.style.height=box.height+'px';image.style.transform='none';
@@ -687,7 +833,7 @@ export class ChroniclesApp {
       this.time=musicTime!==null?Math.max(this.time,musicTime):sampleTime??this.time+dt;
       if(this.segmentEnd!==undefined&&this.time>=this.segmentEnd)this.endSegment();
       else if(this.segmentEnd===undefined&&this.phase==='scene'&&this.time>=sceneDuration(this.project,this.sceneId)){
-        if(this.preview){this.playing=false;this.time=sceneDuration(this.project,this.sceneId);}else this.enterRoute(this.route+1,true);
+        if(this.preview){this.playing=false;this.time=sceneDuration(this.project,this.sceneId);}else this.advanceScene(this.route);
       }
     }
     this.render();this.animation=requestAnimationFrame(this.tick);
@@ -716,5 +862,5 @@ export class ChroniclesApp {
   private visibility=():void=>{if(document.hidden){this.hiddenPaused=this.playing;this.pause();}else if(this.hiddenPaused){this.hiddenPaused=false;this.play();}};
   private beforeUnload=(e:BeforeUnloadEvent):void=>{if(this.dirty){e.preventDefault();e.returnValue='';}};
   private wakeHud=():void=>{this.hud.wake(performance.now());};
-  destroy():void{this.disposed=true;cancelAnimationFrame(this.animation);this.feedbackAnimations.forEach(a=>a.cancel());this.transitionPreview?.pause();this.picture.destroy();this.audio.stop();this.panel.destroy();this.opening?.destroy();this.karaoke?.destroy();this.transport?.destroy();this.shell.remove();document.removeEventListener('keydown',this.keydown);document.removeEventListener('visibilitychange',this.visibility);window.removeEventListener('beforeunload',this.beforeUnload);window.removeEventListener('resize',this.resizeTransport);window.removeEventListener('pointermove',this.wakeHud);window.removeEventListener('pointerdown',this.wakeHud);}
+  destroy():void{this.disposed=true;cancelAnimationFrame(this.animation);this.stageObserver?.disconnect();this.feedbackAnimations.forEach(a=>a.cancel());this.transitionPreview?.pause();this.picture.destroy();this.audio.stop();this.panel.destroy();this.opening?.destroy();this.karaoke?.destroy();this.transport?.destroy();this.shell.remove();document.removeEventListener('keydown',this.keydown);document.removeEventListener('chronicles-tie-state',this.onTieState);document.removeEventListener('chronicles-player-state',this.onPlayerState);document.removeEventListener('chronicles-adjust-score',this.onAdjustScore);document.removeEventListener('chronicles-jump-scene',this.onJumpScene);document.removeEventListener('chronicles-solve-game',this.onSolveGame);document.removeEventListener('visibilitychange',this.visibility);window.removeEventListener('beforeunload',this.beforeUnload);window.removeEventListener('resize',this.resizeTransport);window.removeEventListener('pointermove',this.wakeHud);window.removeEventListener('pointerdown',this.wakeHud);}
 }

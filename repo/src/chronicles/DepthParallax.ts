@@ -64,6 +64,10 @@ export class DepthParallax {
   private lastPointer=-Infinity;private manualMix=0;private motionSeed='';
   private last=performance.now();
   private host?:HTMLElement;
+  private resizeObserver?:ResizeObserver;
+  private viewW=0;private viewH=0;
+  private lastFit='';private lastPos='';
+  private lastDrawParams?:{w:number;h:number;width:number;height:number;contain:boolean;position:[number,number];isShipFlight:boolean;framing?:DepthProfile;composition?:DepthProfile['portrait'];autoPanRangeX:number};
   private reduced=matchMedia('(prefers-reduced-motion: reduce)');
   constructor(private image:HTMLImageElement){
     this.canvas.className='chronicles-frame chronicles-depth-frame';this.canvas.hidden=true;
@@ -71,6 +75,15 @@ export class DepthParallax {
     this.canvas.addEventListener('webglcontextlost',this.contextLost);
     this.canvas.addEventListener('webglcontextrestored',this.contextRestored);
     this.reduced.addEventListener('change',this.motionChanged);
+    if(typeof ResizeObserver!=='undefined'){
+      this.resizeObserver=new ResizeObserver(entries=>{
+        for(const entry of entries){
+          const cr=entry.contentRect;
+          if(cr.width!==this.viewW||cr.height!==this.viewH){this.viewW=cr.width;this.viewH=cr.height;this.dirty=true;}
+        }
+      });
+      this.resizeObserver.observe(this.image);
+    }
   }
   private motionChanged=():void=>{const source=this.source,profile=this.profile;this.source='';this.setSource(source,profile);};
   private contextLost=(event:Event):void=>{event.preventDefault();this.generation++;this.contextEpoch++;this.loading=false;this.failed=true;this.hide();};
@@ -93,7 +106,7 @@ export class DepthParallax {
   private init():boolean{
     if(this.gl)return true;if(this.failed||this.destroyed)return false;
     try{
-      const gl=this.canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:true});
+      const gl=this.canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:false});
       if(!gl)throw new Error('WebGL2 unavailable');
       const compile=(type:number,source:string)=>{
         const shader=gl.createShader(type)!;gl.shaderSource(shader,source);gl.compileShader(shader);
@@ -188,17 +201,40 @@ export class DepthParallax {
     gl.uniform1i(this.locations.get('uForeground')!,foreground?1:0);
     gl.drawArrays(gl.TRIANGLES,0,6);
   }
+  private drawCurrentFrame(p:NonNullable<DepthParallax['lastDrawParams']>):void{
+    const gl=this.gl;if(!gl||!this.pair||!this.profile)return;
+    const aspect=p.w/Math.max(1,p.h);
+    gl.viewport(0,0,p.width,p.height);gl.useProgram(this.program!);
+    if(p.isShipFlight&&this.fgPair&&this.profile.background&&this.profile.foreground){
+      const bg=this.profile.background,fg=this.profile.foreground;
+      const fgView=depthViewport(fg.width/fg.height,aspect,fg.strength,this.fgZoom,this.fgPanX,0,p.position,p.contain);
+      if(!p.contain)fgView.center[1]=.5+this.fgPanY;
+      const bgView=p.contain?{cover:fgView.cover,span:[fgView.span[0]*(fg.width/fg.height)/(bg.width/bg.height),fgView.span[1]],center:[.5+this.panX,.5+this.panY]}:depthViewport(bg.width/bg.height,aspect,bg.strength,this.zoom,this.panX,this.panY,p.position,false);
+      gl.disable(gl.BLEND);
+      this.drawLayer(this.pair,this.x,this.y,bgView.cover,bg.strength,aspect,bgView.span,bgView.center,p.contain,false);
+      gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+      this.drawLayer(this.fgPair,this.fgX,this.fgY,fgView.cover,fg.strength,aspect,fgView.span,fgView.center,p.contain,true);
+      gl.disable(gl.BLEND);
+    }else{
+      const {cover,span,center}=depthViewport(this.profile.width/this.profile.height,aspect,this.profile.strength,this.zoom,this.panX,this.panY,p.position,p.contain,p.framing?.safeY,p.composition,p.autoPanRangeX);
+      gl.disable(gl.BLEND);
+      this.drawLayer(this.pair,this.x,this.y,cover,this.profile.strength,aspect,span,center,p.contain,false);
+    }
+  }
   render(disabled=false,seek=false,motion?:DepthMotion):void{
     const now=performance.now(),dt=(now-this.last)/1000;this.last=now;
-    const viewAspect=this.image.offsetWidth/Math.max(1,this.image.offsetHeight);
+    const w=this.viewW||this.image.offsetWidth,h=this.viewH||this.image.offsetHeight;
+    const viewAspect=w/Math.max(1,h);
     const contain=viewAspect<1;
     const position=contain?[.5,.5]:this.profile?.position??[.5,.5];
-    this.image.style.objectFit=contain?'contain':'cover';
-    this.image.style.objectPosition=`${position[0]*100}% ${position[1]*100}%`;
+    const fit=contain?'contain':'cover';
+    const pos=`${position[0]*100}% ${position[1]*100}%`;
+    if(this.lastFit!==fit){this.image.style.objectFit=fit;this.lastFit=fit;}
+    if(this.lastPos!==pos){this.image.style.objectPosition=pos;this.lastPos=pos;}
     if(disabled||this.image.hidden||this.image.parentElement?.hidden||document.hidden||this.reduced.matches||this.failed){this.hide();return;}
     if(this.loading){this.image.dataset.depthActive='true';return;}
     if(!this.pair||!this.profile||!this.gl){this.hide();return;}
-    const r=this.image.getBoundingClientRect();if(r.width<=0||r.height<=0){this.hide();return;}
+    if(w<=0||h<=0){this.hide();return;}
     const manual=now-this.lastPointer<1300;
     this.manualMix=depthControlBlend(this.manualMix,manual,dt);
     const mix=this.manualMix;
@@ -237,29 +273,13 @@ export class DepthParallax {
     }
     const css=this.image.style.cssText;
     if(this.canvas.style.cssText!==css){this.canvas.style.cssText=css;this.dirty=true;}
-    const w=this.image.offsetWidth,h=this.image.offsetHeight;
     const scale=Math.min(devicePixelRatio||1,1.5,1920/Math.max(1,w),1080/Math.max(1,h));
     const width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
     if(this.canvas.width!==width||this.canvas.height!==height){this.canvas.width=width;this.canvas.height=height;this.dirty=true;}
-    const gl=this.gl;
+    const drawParams={w,h,width,height,contain,position:[position[0],position[1]] as [number,number],isShipFlight,framing,composition,autoPanRangeX};
+    this.lastDrawParams=drawParams;
     if(this.dirty||this.canvas.hidden){
-      const aspect=w/Math.max(1,h);
-      gl.viewport(0,0,width,height);gl.useProgram(this.program!);
-      if(isShipFlight&&this.fgPair&&this.profile.background&&this.profile.foreground){
-        const bg=this.profile.background,fg=this.profile.foreground;
-        const fgView=depthViewport(fg.width/fg.height,aspect,fg.strength,this.fgZoom,this.fgPanX,0,position,contain);
-        if(!contain)fgView.center[1]=.5+this.fgPanY;
-        const bgView=contain?{cover:fgView.cover,span:[fgView.span[0]*(fg.width/fg.height)/(bg.width/bg.height),fgView.span[1]],center:[.5+this.panX,.5+this.panY]}:depthViewport(bg.width/bg.height,aspect,bg.strength,this.zoom,this.panX,this.panY,position,false);
-        gl.disable(gl.BLEND);
-        this.drawLayer(this.pair,this.x,this.y,bgView.cover,bg.strength,aspect,bgView.span,bgView.center,contain,false);
-        gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
-        this.drawLayer(this.fgPair,this.fgX,this.fgY,fgView.cover,fg.strength,aspect,fgView.span,fgView.center,contain,true);
-        gl.disable(gl.BLEND);
-      }else{
-        const {cover,span,center}=depthViewport(this.profile.width/this.profile.height,aspect,this.profile.strength,this.zoom,this.panX,this.panY,position,contain,framing?.safeY,composition,autoPanRangeX);
-        gl.disable(gl.BLEND);
-        this.drawLayer(this.pair,this.x,this.y,cover,this.profile.strength,aspect,span,center,contain,false);
-      }
+      this.drawCurrentFrame(drawParams);
       this.dirty=false;
     }
     this.canvas.hidden=false;this.image.dataset.depthActive='true';this.canvas.dataset.depthState='ready';this.canvas.dataset.depthSource=this.source;
@@ -268,13 +288,24 @@ export class DepthParallax {
     this.canvas.dataset.controlBlend=this.manualMix.toFixed(4);
     this.canvas.dataset.fit=contain?'contain':'cover';
   }
-  snapshot():HTMLImageElement|undefined{
-    if(this.canvas.hidden||!this.pair)return undefined;
-    try{const image=new Image();image.style.cssText=this.image.style.cssText;image.src=this.canvas.toDataURL('image/webp',.92);return image;}catch{return undefined;}
+  snapshot():HTMLCanvasElement|undefined{
+    if(this.canvas.hidden||!this.pair||!this.lastDrawParams)return undefined;
+    try{
+      // Re-draw into WebGL canvas in the same frame so preserveDrawingBuffer:false stays valid.
+      this.drawCurrentFrame(this.lastDrawParams);
+      const copy=document.createElement('canvas');
+      copy.width=this.canvas.width;copy.height=this.canvas.height;
+      copy.style.cssText=this.image.style.cssText;
+      const ctx=copy.getContext('2d');
+      if(!ctx)return undefined;
+      ctx.drawImage(this.canvas,0,0);
+      return copy;
+    }catch{return undefined;}
   }
   private hide():void{this.canvas.hidden=true;delete this.image.dataset.depthActive;}
   destroy():void{
     this.destroyed=true;this.generation++;this.contextEpoch++;this.loading=false;this.hide();
+    this.resizeObserver?.disconnect();
     this.host?.removeEventListener('pointermove',this.pointer);this.host?.removeEventListener('pointerleave',this.leave);
     this.canvas.removeEventListener('webglcontextlost',this.contextLost);this.canvas.removeEventListener('webglcontextrestored',this.contextRestored);
     this.reduced.removeEventListener('change',this.motionChanged);

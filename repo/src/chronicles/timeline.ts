@@ -1,11 +1,91 @@
-import type { Clip, Diagnostic, Project, TimeRef, Utterance } from './model';
+import type { Asset, Clip, Diagnostic, Project, Scene, TimeRef, Track, Utterance } from './model';
 
 export interface UtteranceRange { id: string; start: number; end: number; }
-const rangeCache=new WeakMap<Project,Map<string,UtteranceRange[]>>();
+
+interface ProjectIndex {
+  clipsRef: Clip[];
+  clipsLen: number;
+  scenesLen: number;
+  assetsLen: number;
+  utterancesLen: number;
+  tracksLen: number;
+  assetsById: Map<string, Asset>;
+  scenesById: Map<string, Scene>;
+  tracksById: Map<string, Track>;
+  utterancesById: Map<string, Utterance>;
+  clipsByScene: Map<string, Clip[]>;
+  voiceBySceneUtterance: Map<string, Clip[]>;
+  utteranceRanges: Map<string, UtteranceRange[]>;
+  utteranceRangeById: Map<string, Map<string, UtteranceRange>>;
+  sceneDuration: Map<string, number>;
+}
+
+const projectIndexCache = new WeakMap<Project, ProjectIndex>();
+
+export function invalidateTimelineCache(project: Project): void {
+  projectIndexCache.delete(project);
+}
+
+function getIndex(project: Project): ProjectIndex {
+  const existing = projectIndexCache.get(project);
+  if (
+    existing &&
+    existing.clipsRef === project.clips &&
+    existing.clipsLen === project.clips.length &&
+    existing.scenesLen === project.scenes.length &&
+    existing.assetsLen === project.assets.length &&
+    existing.utterancesLen === project.utterances.length &&
+    existing.tracksLen === project.tracks.length
+  ) {
+    return existing;
+  }
+  const assetsById = new Map<string, Asset>();
+  for (const a of project.assets) assetsById.set(a.id, a);
+  const scenesById = new Map<string, Scene>();
+  for (const s of project.scenes) scenesById.set(s.id, s);
+  const tracksById = new Map<string, Track>();
+  for (const t of project.tracks) tracksById.set(t.id, t);
+  const utterancesById = new Map<string, Utterance>();
+  for (const u of project.utterances) utterancesById.set(u.id, u);
+  const clipsByScene = new Map<string, Clip[]>();
+  const voiceBySceneUtterance = new Map<string, Clip[]>();
+  for (const c of project.clips) {
+    let list = clipsByScene.get(c.sceneId);
+    if (!list) { list = []; clipsByScene.set(c.sceneId, list); }
+    list.push(c);
+    if (c.kind === 'voice' && c.utteranceId) {
+      const k = c.sceneId + '\0' + c.utteranceId;
+      let vlist = voiceBySceneUtterance.get(k);
+      if (!vlist) { vlist = []; voiceBySceneUtterance.set(k, vlist); }
+      vlist.push(c);
+    }
+  }
+  const idx: ProjectIndex = {
+    clipsRef: project.clips,
+    clipsLen: project.clips.length,
+    scenesLen: project.scenes.length,
+    assetsLen: project.assets.length,
+    utterancesLen: project.utterances.length,
+    tracksLen: project.tracks.length,
+    assetsById,
+    scenesById,
+    tracksById,
+    utterancesById,
+    clipsByScene,
+    voiceBySceneUtterance,
+    utteranceRanges: new Map(),
+    utteranceRangeById: new Map(),
+    sceneDuration: new Map(),
+  };
+  projectIndexCache.set(project, idx);
+  return idx;
+}
 
 /** Timeline length and source trim are the same contract for playback and anchors. */
 function clipLength(project: Project, clip: Clip | undefined, utterance?: Utterance): number | undefined {
-  const asset = project.assets.find(a => a.id === (clip?.assetId ?? utterance?.audioAssetId));
+  const idx = getIndex(project);
+  const assetId = clip?.assetId ?? utterance?.audioAssetId;
+  const asset = assetId ? idx.assetsById.get(assetId) : undefined;
   const sourceDuration = asset?.duration ?? utterance?.duration ?? undefined;
   // Imported music holds to its authored end (duration: 0 means no fixed
   // length). It must still play up to that end or the real source out-point.
@@ -23,13 +103,16 @@ function clipLength(project: Project, clip: Clip | undefined, utterance?: Uttera
 }
 
 export function utteranceRanges(project: Project, sceneId: string): UtteranceRange[] {
-  const cached=rangeCache.get(project)?.get(sceneId);if(cached)return cached;
-  const scene = project.scenes.find(s => s.id === sceneId);
+  const idx = getIndex(project);
+  const cached = idx.utteranceRanges.get(sceneId);
+  if (cached) return cached;
+  const scene = idx.scenesById.get(sceneId);
   if (!scene) return [];
   let cursor = 0;
-  const ranges=scene.utteranceIds.map(id => {
-    const u = project.utterances.find(x => x.id === id);
-    const voices = project.clips.filter(c => c.sceneId === sceneId && c.kind === 'voice' && c.utteranceId === id);
+  const byId = new Map<string, UtteranceRange>();
+  const ranges = scene.utteranceIds.map(id => {
+    const u = idx.utterancesById.get(id);
+    const voices = idx.voiceBySceneUtterance.get(sceneId + '\0' + id) ?? [];
     const voice = voices.find(c => c.enabled !== false);
     const disabled = voices.length > 0 && !voice;
     const start = voice?.start.type === 'scene' ? voice.start.offset : cursor;
@@ -38,31 +121,39 @@ export function utteranceRanges(project: Project, sceneId: string): UtteranceRan
       ? Math.min(voice.end.offset, start + Math.max(0, length))
       : start + Math.max(0, length);
     cursor = Math.max(cursor, end);
-    return { id, start, end };
+    const r = { id, start, end };
+    byId.set(id, r);
+    return r;
   });
-  let index=rangeCache.get(project);if(!index){index=new Map();rangeCache.set(project,index);}index.set(sceneId,ranges);return ranges;
+  idx.utteranceRanges.set(sceneId, ranges);
+  idx.utteranceRangeById.set(sceneId, byId);
+  return ranges;
 }
 
 export function resolveTime(project: Project, sceneId: string, ref: TimeRef): number | null {
   if (!ref || !Number.isFinite(ref.offset)) return null;
   if (ref.type === 'scene') return ref.offset;
-  const range = utteranceRanges(project, sceneId).find(r => r.id === ref.utteranceId);
+  const idx = getIndex(project);
+  if (!idx.utteranceRangeById.has(sceneId)) utteranceRanges(project, sceneId);
+  const range = ref.utteranceId ? idx.utteranceRangeById.get(sceneId)?.get(ref.utteranceId) : undefined;
   if (!range) return null;
   if (ref.type === 'utterance') return (ref.edge === 'end' ? range.end : range.start) + ref.offset;
-  const u = project.utterances.find(x => x.id === ref.utteranceId);
+  const u = ref.utteranceId ? idx.utterancesById.get(ref.utteranceId) : undefined;
   const word = u?.words?.[ref.wordIndex ?? -1];
   if (!word) return null;
-  const voice = project.clips.find(c => c.sceneId === sceneId && c.kind === 'voice' && c.utteranceId === u?.id && c.enabled !== false);
+  const voices = u ? (idx.voiceBySceneUtterance.get(sceneId + '\0' + u.id) ?? []) : [];
+  const voice = voices.find(c => c.enabled !== false);
   return range.start + (ref.edge === 'end' ? word.end : word.start) - (voice?.sourceIn ?? 0) + ref.offset;
 }
 
 export function clipRange(project: Project, clip: Clip): { start: number; end: number } | null {
   const start = resolveTime(project, clip.sceneId, clip.start);
   if (start === null) return null;
-  const u = project.utterances.find(x => x.id === clip.utteranceId);
+  const idx = getIndex(project);
+  const u = clip.utteranceId ? idx.utterancesById.get(clip.utteranceId) : undefined;
   const length = clipLength(project, clip, u);
   let end = clip.end ? resolveTime(project, clip.sceneId, clip.end)
-    : length !== undefined && length !== null ? start + length : project.scenes.find(s => s.id === clip.sceneId)?.duration ?? start;
+    : length !== undefined && length !== null ? start + length : idx.scenesById.get(clip.sceneId)?.duration ?? start;
   if (end !== null && length !== undefined && !clip.loop && ['voice', 'audio', 'sfx'].includes(clip.kind)) {
     end = Math.min(end, start + length);
   }
@@ -71,12 +162,18 @@ export function clipRange(project: Project, clip: Clip): { start: number; end: n
 }
 
 export function sceneDuration(project: Project, sceneId: string): number {
-  let duration = project.scenes.find(s => s.id === sceneId)?.duration ?? 0;
+  const idx = getIndex(project);
+  const cached = idx.sceneDuration.get(sceneId);
+  if (cached !== undefined) return cached;
+  let duration = idx.scenesById.get(sceneId)?.duration ?? 0;
   for (const r of utteranceRanges(project, sceneId)) duration = Math.max(duration, r.end);
-  for (const clip of project.clips.filter(c => c.sceneId === sceneId && c.enabled !== false)) {
+  const sceneClips = idx.clipsByScene.get(sceneId) ?? [];
+  for (const clip of sceneClips) {
+    if (clip.enabled === false) continue;
     const range = clipRange(project, clip);
     if (range && Number.isFinite(range.end)) duration = Math.max(duration, range.end);
   }
+  idx.sceneDuration.set(sceneId, duration);
   return duration;
 }
 
@@ -87,14 +184,26 @@ export function navigationRanges(project:Project){
 }
 
 export function activeClips(project: Project, sceneId: string, time: number, event?: string): Clip[] {
-  return project.clips.filter(clip => {
-    const scene=project.scenes.find(s=>s.id===sceneId);
-    if (clip.sceneId !== sceneId || clip.enabled === false || (clip.event && clip.event !== event && scene?.kind==='game')) return false;
-    const track = project.tracks.find(t => t.id === clip.trackId);
-    if (track?.hidden || track?.muted && ['voice','audio','sfx'].includes(clip.kind)) return false;
+  const idx = getIndex(project);
+  const scene = idx.scenesById.get(sceneId);
+  const sceneClips = idx.clipsByScene.get(sceneId);
+  if (!sceneClips || sceneClips.length === 0) return [];
+  const out: Clip[] = [];
+  for (const clip of sceneClips) {
+    if (clip.enabled === false || (clip.event && clip.event !== event && scene?.kind === 'game')) continue;
+    const track = idx.tracksById.get(clip.trackId);
+    if (track?.hidden || (track?.muted && ['voice', 'audio', 'sfx'].includes(clip.kind))) continue;
     const r = clipRange(project, clip);
-    return r !== null && r.end > r.start && time >= r.start && time < r.end;
-  }).sort((a, b) => (project.tracks.find(t => t.id === a.trackId)?.order ?? 0) - (project.tracks.find(t => t.id === b.trackId)?.order ?? 0));
+    if (r !== null && r.end > r.start && time >= r.start && time < r.end) out.push(clip);
+  }
+  return out.sort((a, b) => (idx.tracksById.get(a.trackId)?.order ?? 0) - (idx.tracksById.get(b.trackId)?.order ?? 0));
+}
+
+/** Game speech belongs to the queued segment, even when the clock is parked
+ * exactly where the next (unselected) reaction begins. */
+export function limitGameSpeech(clips: Clip[], segmentId?: string): Clip[] {
+  return clips.filter(clip => !['voice', 'subtitle'].includes(clip.kind)
+    || Boolean(segmentId && clip.utteranceId === segmentId));
 }
 
 /** Identical phrase boundaries drive the displayed captions and ⏮ / ⏭ buttons. */
@@ -159,6 +268,21 @@ function layoutCaptions(u:Utterance,layout:CaptionLayout):{start:number;text:str
 }
 
 export function captionPhrases(u: Utterance,layout?:CaptionLayout): {start:number;text:string}[] {
+  // Explicit verse stanzas (separated by blank lines) stay intact as whole quatrains synced to speech.
+  if (u.subtitleText && u.subtitleText.includes('\n\n')) {
+    const cached=phraseCache.get(u);if(cached&&cached.words===u.words&&cached.text===u.text&&cached.subtitle===u.subtitleText&&cached.duration===u.duration&&cached.layout===undefined)return cached.phrases;
+    const stanzas=u.subtitleText.split(/\n{2,}/).map(s=>s.trim()).filter(Boolean);
+    const words=u.words??[];
+    let cursor=0;
+    const phrases=stanzas.map((text,idx)=>{
+      const start=idx===0?0:(words[Math.min(cursor,Math.max(0,words.length-1))]?.start??0);
+      const count=(text.match(/\S+/gu)??[]).length;
+      cursor+=count;
+      return {start,text};
+    });
+    phraseCache.set(u,{words:u.words,text:u.text,subtitle:u.subtitleText,duration:u.duration,phrases});
+    return phrases;
+  }
   const cached=phraseCache.get(u);if(cached&&cached.words===u.words&&cached.text===u.text&&cached.subtitle===u.subtitleText&&cached.duration===u.duration&&cached.layout===layout)return cached.phrases;
   if(layout){
     const phrases=layoutCaptions(u,layout);

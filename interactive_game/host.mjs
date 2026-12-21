@@ -1,5 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny39';
-import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny39';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny41';
+import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny41';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -63,15 +63,49 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny39';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny41';
+const HOST_FILM_POS_KEY = 'plbx_host_film_pos_v1';
 let chroniclesMounted = false;
 let pendingRubric = null;
 let pendingSceneJump = null;
+let restoringFilmUntil = 0;
+
+function saveFilmPosition(pos) {
+  try {
+    const sid = currentSnapshot?.sessionId || '';
+    sessionStorage.setItem(HOST_FILM_POS_KEY, JSON.stringify({ ...pos, sessionId: sid, savedAt: Date.now() }));
+  } catch {}
+}
+
+function loadFilmPosition(sessionId) {
+  try {
+    const raw = sessionStorage.getItem(HOST_FILM_POS_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (sessionId && parsed.sessionId && parsed.sessionId !== sessionId) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function clearFilmPosition() {
+  try { sessionStorage.removeItem(HOST_FILM_POS_KEY); } catch {}
+}
+
+function rubricIndexFromEmbeddedGame(eg) {
+  if (!eg) return null;
+  if (eg.show === 'millionaire') return 0;
+  if (eg.show === 'pole_chudes') return 1;
+  if (eg.show === 'chgk') return 2;
+  return null;
+}
 
 function clearNavigation() {
   pendingSceneJump = null;
   pendingRubric = null;
   pendingHostChoice = null;
+  restoringFilmUntil = 0;
   lastEmbeddedSig = '';
   lastClickedEmbeddedKey = '';
   lastEvaluatedEmbeddedKey = '';
@@ -83,6 +117,7 @@ function clearNavigation() {
 
 function restartShow() {
   clearNavigation();
+  clearFilmPosition();
   unmountChroniclesPlayer();
   transport.hostAction('start_prologue', { stage: 'opening' });
 }
@@ -97,6 +132,7 @@ function continueShow(snap) {
 function jumpToScene(sceneId) {
   clearNavigation();
   pendingSceneJump = sceneId;
+  saveFilmPosition({ sceneId });
   if (currentSnapshot?.phase !== 'prologue') {
     transport.hostAction('start_prologue', { stage: 'prologue' });
   } else {
@@ -147,6 +183,7 @@ function updateAdminBar(snap) {
 function jumpToRubric(index) {
   clearNavigation();
   pendingRubric = index;
+  saveFilmPosition({ rubricIndex: index });
   if (currentSnapshot?.phase !== 'prologue') {
     transport.hostAction('start_prologue', { stage: 'prologue' });
   } else {
@@ -321,12 +358,19 @@ function inspectEmbeddedChroniclesGame(iframe) {
 
     // A visible question during narration or other reactions is not an open vote.
     if (!isVisible || gameEl.dataset.phase !== 'game_wait') {
+      // Issue #7: Do not clear players' active question while restoring film position after host reload.
+      if ((typeof pendingRubric !== 'undefined' && pendingRubric !== null) ||
+          (typeof pendingSceneJump !== 'undefined' && pendingSceneJump !== null) ||
+          (typeof restoringFilmUntil !== 'undefined' && Date.now() < restoringFilmUntil)) {
+        return;
+      }
       if (lastEmbeddedSig !== 'inactive') {
         lastEmbeddedSig = 'inactive';
         transport.hostAction('sync_embedded_game', { payload: { active: false } });
       }
       return;
     }
+    if (typeof restoringFilmUntil !== 'undefined' && restoringFilmUntil) restoringFilmUntil = 0;
 
     const question = (doc.querySelector('#chronicles-game-question')?.textContent || '').trim();
     const bgEl = doc.querySelector('img.chronicles-frame');
@@ -365,6 +409,10 @@ function inspectEmbeddedChroniclesGame(iframe) {
     const sig = JSON.stringify({ key, show, image, contextImage, options, attemptSig });
     if (sig !== lastEmbeddedSig) {
       lastEmbeddedSig = sig;
+      if (typeof rubricIndexFromEmbeddedGame === 'function' && typeof saveFilmPosition === 'function') {
+        const inferredRubric = rubricIndexFromEmbeddedGame({ show });
+        if (inferredRubric !== null) saveFilmPosition({ rubricIndex: inferredRubric });
+      }
       transport.hostAction('sync_embedded_game', {
         payload: { active: true, key, kind, show, question, image, contextImage, options, attemptSig },
       });
@@ -412,6 +460,22 @@ function mountChroniclesPlayer() {
   iframe.allowFullscreen = true;
   iframe.scrolling = 'no';
   iframe.src = `${CHRONICLES_EMBED_URL}&t=${Date.now()}`;
+
+  // Issue #7: If host reloaded mid-show, restore the saved rubric/scene instead of resetting to opening.
+  if (pendingRubric === null && pendingSceneJump === null && currentSnapshot?.phase === 'prologue') {
+    const savedPos = loadFilmPosition(currentSnapshot.sessionId);
+    const inferredRubric = rubricIndexFromEmbeddedGame(currentSnapshot.embeddedGame);
+    if (inferredRubric !== null) {
+      pendingRubric = inferredRubric;
+      restoringFilmUntil = Date.now() + 12000;
+    } else if (savedPos?.sceneId) {
+      pendingSceneJump = savedPos.sceneId;
+      restoringFilmUntil = Date.now() + 12000;
+    } else if (typeof savedPos?.rubricIndex === 'number') {
+      pendingRubric = savedPos.rubricIndex;
+      restoringFilmUntil = Date.now() + 12000;
+    }
+  }
 
   // The viewer starts playback with its native button so browsers can
   // authorize audio from a real user gesture.

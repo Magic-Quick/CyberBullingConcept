@@ -7,7 +7,14 @@ import './chroniclesTransport.css';
 import { packStickers } from './presentation';
 import { NEUTRAL_COLOR, type ViewerChapter } from './viewerTimeline';
 
-const PLASTIC_PROGRESS_COLOR = 0xb4a886;
+const PROGRESS_COLOR = 0xff0033;
+const RUBRIC_COLOR = 0xffc83d;
+const TICK_COLOR = 0xf5efe2;
+const isRubric = (chapter: ViewerChapter) => Boolean(chapter.stopId || (chapter.interactiveDuration ?? 0) > 0);
+const accentColor = (chapter: ViewerChapter) => {
+  const color = chapter.color ?? NEUTRAL_COLOR;
+  return color === NEUTRAL_COLOR ? (isRubric(chapter) ? RUBRIC_COLOR : TICK_COLOR) : color;
+};
 
 export type TransportChapter = ViewerChapter;
 export interface TransportMarker { id: string; label: string; time: number; state?: string; }
@@ -59,6 +66,11 @@ export class ChroniclesTransport {
   private revealState={p:1};private revealed=true;
   private readonly shadeHeight=64;
   private animated = new Set<object>();
+  private animateUntil = 0;
+  private lastProgressX = -Infinity;
+  private lastProgressSig = '';
+  private lastLcdText = '';
+  private dirty = true;
   private resizeHandler = () => this.resize(window.innerWidth, window.innerHeight);
 
   static async create(options: TransportOptions): Promise<ChroniclesTransport> {
@@ -89,7 +101,8 @@ export class ChroniclesTransport {
     }
     try { await document.fonts.load("14px 'DSEG7 Classic'"); await document.fonts.load("14px 'Share Tech Mono'"); } catch { /* Fonts retain the exact original fallback stack. */ }
     const app = new Application();
-    await app.init({ width: window.innerWidth, height: 120, backgroundAlpha: 0, antialias: true, autoDensity: true, resolution: Math.min(window.devicePixelRatio || 1, 2) });
+    await app.init({ autoStart: false, width: window.innerWidth, height: 120, backgroundAlpha: 0, antialias: true, autoDensity: true, resolution: Math.min(window.devicePixelRatio || 1, 2) });
+    app.ticker.stop();
     return new ChroniclesTransport(app, textures, options);
   }
 
@@ -136,13 +149,33 @@ export class ChroniclesTransport {
       }));
     }
     this.resize(window.innerWidth, window.innerHeight);
-    this.app.ticker.add(ticker => { updateTweens(Math.min(.1, ticker.deltaMS / 1000));this.element.style.transform=`translateY(${(this.barHeight+this.shadeHeight)*(1-this.revealState.p)}px)`; this.drawProgress(); this.updateLcd(); });
+    this.app.ticker.add(ticker => {
+      updateTweens(Math.min(.1, ticker.deltaMS / 1000));
+      this.element.style.transform=`translateY(${(this.barHeight+this.shadeHeight)*(1-this.revealState.p)}px)`;
+      this.updateLcd();
+      this.app.render();
+      if (performance.now() >= this.animateUntil && performance.now() >= this.lcdOverrideUntil) {
+        this.app.ticker.stop();
+      }
+    });
     window.addEventListener('resize', this.resizeHandler);
+  }
+
+  private wakeAnimation(durationMs = 600): void {
+    this.animateUntil = Math.max(this.animateUntil, performance.now() + durationMs);
+    this.dirty = true;
+    if (!this.dead && !this.app.ticker.started) this.app.ticker.start();
+  }
+
+  private renderIfDirty(): void {
+    if (this.dead || !this.dirty) return;
+    this.dirty = false;
+    if (!this.app.ticker.started) this.app.render();
   }
 
   get height(): number { return this.barHeight; }
   get bottomOffset():number{return Math.max(0,(this.barHeight+this.shadeHeight)*this.revealState.p-this.shadeHeight);}
-  setRevealed(show:boolean):void{if(this.revealed===show)return;this.revealed=show;cancelTween(this.revealState);tween(this.revealState,{p:show?1:0},show?.45:.55,show?ease.outBack:ease.inBack);}
+  setRevealed(show:boolean):void{if(this.revealed===show)return;this.revealed=show;cancelTween(this.revealState);tween(this.revealState,{p:show?1:0},show?.45:.55,show?ease.outBack:ease.inBack);this.wakeAnimation(650);}
   private texture(key: string): Texture { return this.textures.get(key) || Texture.WHITE; }
   private click(): void { ClickTracker.exclude(); SFX.playClick(); }
 
@@ -150,7 +183,8 @@ export class ChroniclesTransport {
     if (this.dead) return;
     const previousTotal = this.state.total;
     this.state = { ...this.state, ...next };
-    const texture = this.texture(this.state.playing ? 'gui_btn_pause' : 'gui_btn_play'); if (this.playKey.sprite.texture !== texture) this.playKey.sprite.texture = texture;
+    const texture = this.texture(this.state.playing ? 'gui_btn_pause' : 'gui_btn_play');
+    if (this.playKey.sprite.texture !== texture) { this.playKey.sprite.texture = texture; this.dirty = true; }
     this.ccKey.setLatched(this.state.cc); this.muteKey.setLatched(this.state.muted); this.modeKey.setLatched(Boolean(document.fullscreenElement));
     this.sliders.voice.setVol(this.state.voiceVolume, false); this.sliders.music.setVol(this.state.musicVolume, false); this.sliders.sfx.setVol(this.state.sfxVolume, false);
     SFX.setMuted(this.state.muted); SFX.setVolume(this.state.sfxVolume);
@@ -169,8 +203,11 @@ export class ChroniclesTransport {
       item.hotspot.element.setAttribute('aria-pressed', String(active));
       item.hotspot.element.setAttribute('aria-label', item.chapter.title + (marker ? ` · интерактив и глава. ${marker.state || 'Впереди'}` : ''));
     }
-    for (const item of this.stickers) item.sprite.alpha = (item.chapter.sceneId??item.chapter.id)===this.state.currentSceneId&&this.state.time>=item.chapter.start&&this.state.time<item.chapter.start+item.chapter.duration ? 1 : .88;
-    this.updateLcd(); this.drawProgress();
+    for (const item of this.stickers) {
+      const nextAlpha = (item.chapter.sceneId??item.chapter.id)===this.state.currentSceneId&&this.state.time>=item.chapter.start&&this.state.time<item.chapter.start+item.chapter.duration ? 1 : .88;
+      if (item.sprite.alpha !== nextAlpha) { item.sprite.alpha = nextAlpha; this.dirty = true; }
+    }
+    this.updateLcd(); this.drawProgress(); this.renderIfDirty();
   }
 
   resize(width: number, _height: number): void {
@@ -195,13 +232,19 @@ export class ChroniclesTransport {
     this.staticHotspots.get('Субтитры')?.setRect(width - rightWidth + (189.5 - 29.5) * g, 51 * g, 59 * g, 57 * g);
     this.staticHotspots.get('Полный экран')?.setRect(width - rightWidth + (249 - 30) * g, 51 * g, 60 * g, 57 * g);
     this.staticHotspots.get('Перейти к записанному фрагменту')?.setRect(this.trackStart, 62 * g, this.innerWidth, 39 * g);
-    this.layoutChapterControls(); this.drawProgress();
+    this.layoutChapterControls(); this.lastProgressX = -Infinity; this.drawProgress(); this.dirty = true; this.renderIfDirty();
   }
 
-  private updateLcd(): void { if (performance.now() >= this.lcdOverrideUntil) this.lcd.text = this.state.statusLabel || `${clock(this.state.time)} / ${clock(this.state.total)}`; }
+  private updateLcd(): void {
+    if (performance.now() >= this.lcdOverrideUntil) {
+      const text = this.state.statusLabel || `${clock(this.state.time)} / ${clock(this.state.total)}`;
+      if (text !== this.lastLcdText) { this.lastLcdText = text; this.lcd.text = text; this.dirty = true; }
+    }
+  }
   private volume(kind: 'voice' | 'music' | 'sfx', value: number): void {
     const v = clamp(value); this.state[kind === 'voice' ? 'voiceVolume' : kind === 'music' ? 'musicVolume' : 'sfxVolume'] = v;
-    this.lcd.text = `${kind.toUpperCase()} ${Math.round(v * 100)}%`; this.lcdOverrideUntil = performance.now() + 1600;
+    const text = `${kind.toUpperCase()} ${Math.round(v * 100)}%`; this.lastLcdText = text; this.lcd.text = text; this.lcdOverrideUntil = performance.now() + 1600;
+    this.wakeAnimation(1700);
     if (kind === 'sfx') { SFX.setVolume(v); SFX.playPreview(); }
     this.options.onVolume(kind, v);
   }
@@ -211,7 +254,7 @@ export class ChroniclesTransport {
     const container = new Container(); container.eventMode = 'static'; container.cursor = 'pointer';
     const sprite = new Sprite(this.texture(textureKey)); sprite.anchor.set(.5); container.addChild(sprite); this.animated.add(sprite.scale);
     let latched = initial, pressed = false;
-    const apply = (down: boolean, animate: boolean) => { cancelTween(sprite.scale); sprite.y = 0; const scale = down ? .72 : latching && latched ? .86 : 1; sprite.tint = down ? 0x8a8a8a : latching && latched ? 0xc4c4c4 : 0xffffff; if (animate) tween(sprite.scale, { x: scale, y: scale }, .15, ease.outBack); else sprite.scale.set(scale); };
+    const apply = (down: boolean, animate: boolean) => { cancelTween(sprite.scale); sprite.y = 0; const scale = down ? .72 : latching && latched ? .86 : 1; sprite.tint = down ? 0x8a8a8a : latching && latched ? 0xc4c4c4 : 0xffffff; if (animate) { tween(sprite.scale, { x: scale, y: scale }, .15, ease.outBack); this.wakeAnimation(220); } else { sprite.scale.set(scale); this.dirty = true; this.renderIfDirty(); } };
     apply(false, false);
     container.on('pointerdown', (e: FederatedPointerEvent) => { e.stopPropagation(); ClickTracker.exclude(); pressed = true; apply(true, false); });
     container.on('pointerup', (e: FederatedPointerEvent) => { if (!pressed) return; e.stopPropagation(); pressed = false; this.click(); onClick(); apply(false, true); });
@@ -223,25 +266,32 @@ export class ChroniclesTransport {
   /** Original socket/shadow/cap/lamp construction, with chapter metadata supplied by the caller. */
   private actButton(chapter: TransportChapter): ActButton {
     const container = new Container(); container.eventMode = 'static'; container.cursor = 'pointer'; container.hitArea = new Rectangle(-12, -30, 24, 48);
+    const rubric = isRubric(chapter);
+    const lampColor = rubric ? accentColor(chapter) : (chapter.color ?? NEUTRAL_COLOR);
     const hole = new Sprite(this.texture('gui_act_btn_hole')); hole.anchor.set(.5);
     const shadow = new Sprite(this.texture('gui_act_btn_shadow')); shadow.anchor.set(.5); shadow.position.set(-3.5, 4.5); shadow.alpha = .65;
     const cap = new Sprite(this.texture('gui_act_btn')); cap.anchor.set(.5);
-    const lamp = new Sprite(this.texture('gui_act_lamp_off_neutral')); lamp.anchor.set(.5); lamp.position.set(0, -20.5); lamp.tint = chapter.color ?? NEUTRAL_COLOR;
+    const lamp = new Sprite(this.texture('gui_act_lamp_off_neutral')); lamp.anchor.set(.5); lamp.position.set(0, -20.5); lamp.tint = lampColor;
+    if (rubric) {
+      const ring = new Graphics(); ring.circle(0, 0, 9.5).stroke({ color: lampColor, width: 1.5, alpha: .85 });
+      container.addChild(ring);
+      lamp.scale.set(1.2);
+    }
     container.addChild(hole, shadow, cap, lamp); this.animated.add(cap.scale); this.animated.add(shadow.scale); this.animated.add(shadow.position);
     let latched = false, pressed = false;
-    const apply = (animate: boolean) => { const scale = pressed ? .72 : latched ? .86 : 1; cap.tint = pressed ? 0x8a8a8a : latched ? 0xc4c4c4 : 0xffffff; for (const target of [cap.scale, shadow.scale, shadow.position]) cancelTween(target); if (animate) { tween(cap.scale, { x: scale, y: scale }, .15, ease.outBack); tween(shadow.scale, { x: scale, y: scale }, .15, ease.outBack); tween(shadow.position, { x: -3.5 * scale, y: 4.5 * scale }, .15, ease.outBack); } else { cap.scale.set(scale); shadow.scale.set(scale); shadow.position.set(-3.5 * scale, 4.5 * scale); } };
+    const apply = (animate: boolean) => { const scale = pressed ? .72 : latched ? .86 : 1; cap.tint = pressed ? 0x8a8a8a : latched ? 0xc4c4c4 : 0xffffff; for (const target of [cap.scale, shadow.scale, shadow.position]) cancelTween(target); if (animate) { tween(cap.scale, { x: scale, y: scale }, .15, ease.outBack); tween(shadow.scale, { x: scale, y: scale }, .15, ease.outBack); tween(shadow.position, { x: -3.5 * scale, y: 4.5 * scale }, .15, ease.outBack); this.wakeAnimation(220); } else { cap.scale.set(scale); shadow.scale.set(scale); shadow.position.set(-3.5 * scale, 4.5 * scale); this.dirty = true; this.renderIfDirty(); } };
     container.on('pointerdown', (e: FederatedPointerEvent) => { e.stopPropagation(); ClickTracker.exclude(); pressed = true; apply(false); });
     container.on('pointerup', (e: FederatedPointerEvent) => { if (!pressed) return; pressed = false; e.stopPropagation(); this.click(); this.options.onChapter(chapter.sceneId??chapter.id,chapter.sceneTime); apply(true); });
     const cancel = () => { if (pressed) { pressed = false; apply(true); } this.tooltip.hidden = true; };
     container.on('pointerupoutside', cancel); container.on('pointerout', cancel);
     container.on('pointerover', (e: FederatedPointerEvent) => this.showTooltip(chapter.title, e.global.x, e.global.y));
-    return { container, setLatched: value => { if (latched !== value) { latched = value; if (!pressed) apply(true); } }, setLampActive: value => { lamp.texture = this.texture(value ? 'gui_act_lamp_on_neutral' : 'gui_act_lamp_off_neutral'); lamp.alpha = value ? .9 + Math.sin(Date.now() * .006) * .1 : .75; } };
+    return { container, setLatched: value => { if (latched !== value) { latched = value; if (!pressed) apply(true); } }, setLampActive: value => { const nextTex = this.texture(value ? 'gui_act_lamp_on_neutral' : 'gui_act_lamp_off_neutral'); const nextAlpha = value ? 1 : rubric ? .92 : .75; if (lamp.texture !== nextTex || lamp.alpha !== nextAlpha) { lamp.texture = nextTex; lamp.alpha = nextAlpha; this.dirty = true; } } };
   }
 
   private knobSlider(textureKey: string, start: number, end: number, y: number, initial: number, onChange: (value: number) => void, label: string): Slider {
     const container = new Container(); container.eventMode = 'static'; container.cursor = 'ew-resize'; container.hitArea = new Rectangle(start - 20, y - 32, end - start + 40, 64);
     const knob = new Sprite(this.texture(textureKey)); knob.anchor.set(.5); knob.position.set(start + initial * (end - start), y); container.addChild(knob);
-    const setVol = (value: number, notify = true) => { const v = clamp(value); knob.x = start + v * (end - start); if (notify) onChange(v); };
+    const setVol = (value: number, notify = true) => { const v = clamp(value); const nextX = start + v * (end - start); if (knob.x !== nextX) { knob.x = nextX; this.dirty = true; } if (notify) { onChange(v); this.renderIfDirty(); } };
     container.on('pointerdown', (event: FederatedPointerEvent) => { event.stopPropagation(); ClickTracker.exclude(); this.windowDrag(event.global.x, (_x, e) => { const local = container.toLocal(this.screenPoint(e)); setVol((local.x - start) / (end - start)); this.showTooltip(`${label}: ${Math.round(clamp((local.x - start) / (end - start)) * 100)}%`, this.screenPoint(e).x, this.screenPoint(e).y); }); });
     return { container, knob, setVol };
   }
@@ -290,21 +340,52 @@ export class ChroniclesTransport {
   private drawProgress(): void {
     if (this.dead || !this.trackWidth) return;
     const ratio = this.state.total ? clamp(this.state.time / this.state.total) : 0;
-    const x = 28 + ratio * Math.max(10, this.trackWidth - 56); this.knob.position.set(x, 18); this.progress.clear();
     const span = Math.max(10, this.trackWidth - 56), total = Math.max(1, this.state.total);
-    for (const chapter of this.state.chapters || []) {
+    const x = 28 + ratio * span;
+    const sig = `${this.trackWidth}:${total}:${this.chapterSignature}`;
+    if (sig === this.lastProgressSig && Math.abs(x - this.lastProgressX) < 1) return;
+    this.lastProgressSig = sig;
+    this.lastProgressX = x;
+    this.dirty = true;
+    this.knob.position.set(x, 18); this.progress.clear();
+    const chapters = this.state.chapters || [];
+    for (const chapter of chapters) {
       const left = 28 + clamp(chapter.start / total) * span, right = 28 + clamp((chapter.start + chapter.duration) / total) * span;
-      const chapterColor = chapter.color ?? NEUTRAL_COLOR;
-      const color = chapterColor === NEUTRAL_COLOR ? PLASTIC_PROGRESS_COLOR : chapterColor, filled = Math.min(x, right);
-      if (right > left) this.progress.rect(left, 16.5, right - left, 3).fill({ color, alpha: .22 });
-      if (filled > left) this.progress.rect(left, 16.5, filled - left, 3).fill({ color, alpha: .95 });
+      if (right <= left || !isRubric(chapter)) continue;
+      const color = accentColor(chapter);
       const introEnd = Math.min(right, left + (chapter.interactiveDuration ?? 0) / total * span);
-      // A scanline band is part of the chapter rail, not a separate stop button.
-      for (let stripe = left + 2; stripe < introEnd; stripe += 5) {
-        this.progress.rect(stripe, 12.5, Math.min(1.5, introEnd - stripe), 11).fill({ color, alpha: stripe <= x ? .9 : .38 });
+      const bandEnd = introEnd > left ? introEnd : right;
+      const played = x >= left;
+      this.progress.rect(left, 10.5, bandEnd - left, 15).fill({ color: 0x07080b, alpha: .5 });
+      this.progress.rect(left, 10.5, bandEnd - left, 15).fill({ color, alpha: played ? .28 : .2 });
+      this.progress.rect(left, 9.5, bandEnd - left, 2).fill({ color, alpha: .92 });
+      this.progress.rect(left, 24.5, bandEnd - left, 2).fill({ color, alpha: .92 });
+      for (let stripe = left + 2; stripe < bandEnd; stripe += 6) {
+        this.progress.rect(stripe, 11.5, Math.min(2.5, bandEnd - stripe), 13).fill({ color, alpha: stripe <= x ? .88 : .62 });
+      }
+      if (introEnd > left && right > introEnd) {
+        this.progress.rect(introEnd, 14, right - introEnd, 8).fill({ color, alpha: .12 });
       }
     }
-    for (const chapter of (this.state.chapters || []).slice(1)) { const tickX = 28 + clamp(chapter.start / Math.max(1, this.state.total)) * Math.max(10, this.trackWidth - 56); this.progress.rect(tickX - 1.25, 14.5, 2.5, 7).fill({ color: 0x07080b, alpha: .8 }); this.progress.rect(tickX - .75, 14.5, 1.5, 7).fill({ color: PLASTIC_PROGRESS_COLOR, alpha: .95 }); }
+    this.progress.roundRect(28, 16, span, 4, 2).fill({ color: PROGRESS_COLOR, alpha: .2 });
+    if (ratio > .001) this.progress.roundRect(28, 16, Math.max(2, x - 28), 4, 2).fill({ color: PROGRESS_COLOR, alpha: .98 });
+    for (let i = 0; i < chapters.length; i++) {
+      const chapter = chapters[i], rubric = isRubric(chapter);
+      if (i === 0 && !rubric) continue;
+      const tickX = 28 + clamp(chapter.start / total) * span;
+      if (rubric) {
+        const color = accentColor(chapter);
+        this.progress.rect(tickX - 2.5, 8, 5, 20).fill({ color: 0x07080b, alpha: .92 });
+        this.progress.rect(tickX - 1.5, 8, 3, 20).fill({ color, alpha: 1 });
+        this.progress.poly([tickX - 5, 2.5, tickX + 5, 2.5, tickX, 8.5]).fill({ color: 0x07080b, alpha: .9 });
+        this.progress.poly([tickX - 3.5, 3.5, tickX + 3.5, 3.5, tickX, 7.5]).fill({ color, alpha: 1 });
+        this.progress.poly([tickX - 5, 33.5, tickX + 5, 33.5, tickX, 27.5]).fill({ color: 0x07080b, alpha: .9 });
+        this.progress.poly([tickX - 3.5, 32.5, tickX + 3.5, 32.5, tickX, 28.5]).fill({ color, alpha: 1 });
+      } else {
+        this.progress.rect(tickX - 2, 11, 4, 14).fill({ color: 0x07080b, alpha: .88 });
+        this.progress.rect(tickX - 1, 11.5, 2, 13).fill({ color: TICK_COLOR, alpha: .95 });
+      }
+    }
   }
 
   private hotspot(title: string, action: () => void): Hotspot {

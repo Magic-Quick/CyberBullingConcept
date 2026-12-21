@@ -20,7 +20,8 @@ export class MovieOpening {
     await document.fonts.load('20px "Share Tech Mono"');
     const textures=new Map<string,Texture>();
     await Promise.all([settings.skullLogoKey,settings.studioLogoKey,settings.seriesLogoKey].map(async key=>{const url=getImageUrl(key);if(!url)throw new Error('Не найден исходный логотип: '+key);textures.set(key,await Assets.load<Texture>(url));}));
-    const app=new Application();await app.init({backgroundAlpha:0,antialias:true,autoDensity:true,resolution:Math.min(devicePixelRatio||1,2)});
+    const app=new Application();await app.init({autoStart:false,backgroundAlpha:0,antialias:true,autoDensity:true,resolution:Math.min(devicePixelRatio||1,2)});
+    app.ticker.stop();
     return new MovieOpening(app,textures,settings);
   }
   private texture(key:string):Texture{return this.textures.get(key)??Texture.EMPTY;}
@@ -118,7 +119,7 @@ export class MovieOpening {
     this._introContainer.addChild(this._introCycleSubtitle);
   }
   setConfig(settings:OpeningConfig):void{if(this.settings===settings)return;this.settings=settings;this._introProfile=settings;this._introLogoSprite.texture=this.texture(settings.skullLogoKey);this._introRealLogoSprite.texture=this.texture(settings.studioLogoKey);this._introSeriesLogoSprite.texture=this.texture(settings.seriesLogoKey);this._introStudiosText.text=settings.studiosText;this._introCycleSubtitle.text=settings.cycleText;this.resize(this.app.renderer.width,this.app.renderer.height);for(const key of [settings.skullLogoKey,settings.studioLogoKey,settings.seriesLogoKey]){const url=getImageUrl(key);if(url&&!this.textures.has(key))void Assets.load<Texture>(url).then(texture=>{this.textures.set(key,texture);if(this.settings===settings){this._introLogoSprite.texture=this.texture(settings.skullLogoKey);this._introRealLogoSprite.texture=this.texture(settings.studioLogoKey);this._introSeriesLogoSprite.texture=this.texture(settings.seriesLogoKey);this.resize(this.app.renderer.width,this.app.renderer.height);}}).catch(()=>{});}}
-  render(time:number,playing:boolean,seek=false):void{time=openingSourceTime(this.settings,time);this._isPlaying=playing;this.suppressSound=seek;this._actTime=time;this._introRealLogoSprite.alpha=0;this._updateIntroTimeline(time);const phase=time<this.settings.disclaimerFadeEnd?'disclaimer':time<9?'stars':time<13?'skull':time<this.settings.logoFadeOutTime?'studios':time<this.settings.titleDropTime?'stars':time<this.settings.cycleStartTime?'series':'cycle';this.element.dataset.openingPhase=phase;this.phaseLabel.setAttribute('aria-label',phase==='disclaimer'?this.settings.disclaimerText:phase==='skull'||phase==='studios'?'PLAYBOX STUDIOS PRESENTS':phase==='series'?this.settings.seriesSubtitle:phase==='cycle'?this.settings.cycleText:'Космическая заставка');if(!playing)this._videoElement.pause();}
+  render(time:number,playing:boolean,seek=false):void{time=openingSourceTime(this.settings,time);this._isPlaying=playing;this.suppressSound=seek;this._actTime=time;this._introRealLogoSprite.alpha=0;this._updateIntroTimeline(time);const phase=time<this.settings.disclaimerFadeEnd?'disclaimer':time<9?'stars':time<13?'skull':time<this.settings.logoFadeOutTime?'studios':time<this.settings.titleDropTime?'stars':time<this.settings.cycleStartTime?'series':'cycle';this.element.dataset.openingPhase=phase;this.phaseLabel.setAttribute('aria-label',phase==='disclaimer'?this.settings.disclaimerText:phase==='skull'||phase==='studios'?'PLAYBOX STUDIOS PRESENTS':phase==='series'?this.settings.seriesSubtitle:phase==='cycle'?this.settings.cycleText:'Космическая заставка');if(!playing)this._videoElement.pause();if(!this.element.hidden)this.app.render();}
   resize(w:number,h:number):void{if(w<=0||h<=0)return;this.app.renderer.resize(w,h);const isPortrait=h>w;
     this._introContainer.position.set(w / 2, h / 2);
     // 0. Disclaimer Layout (NO FRAME / BORDER, pure green terminal text, stationary pre-centered lines!)
@@ -168,7 +169,7 @@ export class MovieOpening {
     this._introCycleSubtitle.style.letterSpacing = Math.round((isPortrait ? 6 : 10) * fontScale);
     this._introCycleSubtitle.position.set(0, 0); // Center of screen after main logo disappears
   }
-  stop():void{this.element.hidden=true;this._videoElement.pause();this._isPlaying=false;}
+  stop():void{this.element.hidden=true;this._videoElement.pause();this._isPlaying=false;this.app.ticker.stop();}
   destroy():void{this.stop();this._videoElement.removeAttribute('src');this._videoElement.load();this.app.destroy(true,{children:true});this.element.remove();}
   private _clearDisclaimerLines(): void {
     for (const lineText of this._disclaimerLineTexts) {
