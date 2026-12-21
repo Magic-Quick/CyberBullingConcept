@@ -1,13 +1,13 @@
-import { UNIVERSE_SCRIPTS } from './scripts_data.mjs?v=ue16';
+import { UNIVERSE_SCRIPTS } from './scripts_data.mjs?v=ue18';
 
 const UNIVERSES = [
   {
     id: 'base-grimdark',
-    label: '0. База (Ящик)',
-    shortLabel: '0. База',
-    badge: 'БАЗА · ГРИМДАРК',
+    label: '0. Сыгравший в ящик',
+    shortLabel: '0. Сыгравший в ящик',
+    badge: 'СЫГРАВШИЙ В ЯЩИК',
     url: '../repo/dist-universe-explorer/index.html?v=ue6',
-    summary: 'Оригинальный Ковчег «Сыгравший в Ящик» · ИИ-Лорд + видео r2',
+    summary: 'Оригинальный Ковчег «Сыгравший в ящик» · ИИ-Лорд + видео r2',
   },
   {
     id: 'blue-light',
@@ -247,7 +247,7 @@ function renderScript() {
   const eyebrow = el('div', 'ue-script-eyebrow');
   eyebrow.append(
     el('span', 'ue-script-badge', active.badge),
-    el('span', 'ue-script-source', `Сценарий выпуска · ${script.sourceFile}`),
+    el('span', 'ue-script-source', 'Принцип вселенной и сценарий выпуска'),
   );
   header.append(eyebrow, el('h1', 'ue-script-title', script.title));
 

@@ -20,6 +20,35 @@ function cleanInlineMd(s) {
     .trim();
 }
 
+function cleanCueText(s) {
+  const out = cleanInlineMd(s)
+    .replace(/\s*\(≤\s*[\d.,]+\s*с\)/gi, '')
+    .replace(/\s*\(ответ и тред (?:скрыты|закрыты)\)/gi, '')
+    .replace(/Табло исчезает\.\s*Чистая экспозиция\s*\([\d.,]+\s*с\)\s*/gi, 'Табло сменяется показом ')
+    .replace(/Табло сменяется\s+чистой экспозицией\s*\([\d.,]+\s*с\)\s+распечатки/gi, 'Табло сменяется распечаткой')
+    .replace(/\s*Чистая экспозиция\s*\([\d.,]+\s*с\)\s*/gi, ' ')
+    .replace(/\s*чистой экспозицией\s*\([\d.,]+\s*с\)\s*/gi, ' ')
+    .replace(/\s*Чистая экспозиция\s*[\d.,]+\s*с\s*(?:до речи)?\.?/gi, '')
+    .replace(/\s*Чистая экспозиция\s*[\d.,]+\s*с,\s*/gi, ' ')
+    .replace(/,\s*чтобы зритель мгновенно считал то же лицо\.?/gi, '.')
+    .replace(/\s+\./g, '.')
+    .replace(/\.\s*\./g, '.')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/^,\s*/, '')
+    .trim();
+  return out ? out[0].toUpperCase() + out.slice(1) : out;
+}
+
+function isInternalMeta(label) {
+  return /^(статус|факты\s+раунда)/i.test(label.trim());
+}
+
+function cleanMetaLabel(label) {
+  return label
+    .replace(/\s*\(универсальная под любые вопросы\)/gi, '')
+    .trim();
+}
+
 function cleanSpeechText(s) {
   return s
     .split('\n')
@@ -73,7 +102,10 @@ function parseUniverseMarkdown(mdPath, universeId) {
       const content = trimmed.replace(/^>\s*/, '');
       const m = content.match(/^\*\*([^:*]+):\*\*\s*(.+)$/);
       if (m) {
-        meta.push({ label: cleanInlineMd(m[1]), value: cleanInlineMd(m[2]) });
+        const label = cleanMetaLabel(cleanInlineMd(m[1]));
+        if (!isInternalMeta(label)) {
+          meta.push({ label, value: cleanInlineMd(m[2]) });
+        }
       }
       continue;
     }
@@ -178,9 +210,9 @@ function parseUniverseMarkdown(mdPath, universeId) {
       if (rawKind === 'ЗВУК') {
         currentAct.items.push({ type: 'sound', text: cleanInlineMd(val) });
       } else if (rawKind === 'КАДР') {
-        currentAct.items.push({ type: 'shot', text: cleanInlineMd(val) });
+        currentAct.items.push({ type: 'shot', text: cleanCueText(val) });
       } else {
-        currentAct.items.push({ type: 'screen', label: cleanInlineMd(rawKind), text: cleanInlineMd(val) });
+        currentAct.items.push({ type: 'screen', label: cleanInlineMd(rawKind), text: cleanCueText(val) });
       }
       continue;
     }
@@ -192,7 +224,6 @@ function parseUniverseMarkdown(mdPath, universeId) {
   return {
     id: universeId,
     title,
-    sourceFile: path.relative(root, mdPath).replace(/\\/g, '/'),
     meta,
     acts,
   };
@@ -221,15 +252,12 @@ function parseBaseGrimdark(projectMdPath) {
 
   return {
     id: 'base-grimdark',
-    title: 'ВСЕЛЕННАЯ 0: КОВЧЕГ «СЫГРАВШИЙ В ЯЩИК» — БАЗОВОЕ ДЕМО (ГРИМДАРК)',
-    sourceFile: 'repo/src/chronicles/universe-explorer-project.md',
+    title: 'ВСЕЛЕННАЯ 0: «СЫГРАВШИЙ В ЯЩИК»',
     fullScriptHref: '../game-portal/developer.html',
     fullScriptLabel: 'Полный сценарий всех 3 раундов (Разработчик) →',
     meta: [
-      { label: 'Статус', value: 'Базовый референс (укороченное демо без блока #fun)' },
-      { label: 'Сеттинг и тон', value: 'Офлайн Продакшен-Ковчег «Сыгравший в Ящик», Dread Contrast, WebGL2 depth-parallax, неоновые титры' },
-      { label: 'Сквозная механика', value: 'Заблокированные шестерни Курантов (23:59:59) — в демо показана вторая шестерня' },
-      { label: 'Факты раунда «Куклодинг»', value: '20 ноября, Вика, канал #fun, 9 букв, КУКЛОДИНГ, 4 ошибки, через 42 секунды Максим Мамусин — «с детства куклод»' },
+      { label: 'Сеттинг и тон', value: 'Офлайн Продакшен-Ковчег «Сыгравший в ящик», мрачный sci-fi гримдарк, серьёзный визуал против невозмутимого сарказма (Dread Contrast)' },
+      { label: 'Сквозная механика', value: 'Заблокированные шестерни Курантов (23:59:59) — пока команда не пройдёт раунды, Новый год не наступит' },
     ],
     acts: [
       {
@@ -238,7 +266,7 @@ function parseBaseGrimdark(projectMdPath) {
         kind: 'act1',
         items: [
           { type: 'sound', text: 'Новогодний хоррор-вальс на фоне эмбиента тронного зала Ковчега.' },
-          { type: 'shot', text: 'Тронный зал Лорда. Над троном горит промышленный хронометр 23:59:59, стрелка мертва. Чистая экспозиция 2 с.' },
+          { type: 'shot', text: 'Тронный зал Лорда. Над троном горит промышленный хронометр 23:59:59, стрелка мертва.' },
           ...pick(['INTRO.01', 'INTRO.02', 'INTRO.03', 'INTRO.05']),
         ],
       },
@@ -248,7 +276,7 @@ function parseBaseGrimdark(projectMdPath) {
         kind: 'act2',
         items: [
           { type: 'sound', text: 'Джингл «Поля чудес» и холодный щелчок промышленного табло.' },
-          { type: 'shot', text: 'Карточка Виктории Фесенко (чистая экспозиция 1,25 с до речи), затем синее табло на 9 закрытых ячеек + заблюренный скриншот #fun.' },
+          { type: 'shot', text: 'Карточка Виктории Фесенко, затем синее табло на 9 закрытых ячеек и заблюренный скриншот #fun.' },
           ...pick(['R2.ВХОД', 'R2.КОНТЕКСТ', 'R2.ВОПРОС']),
         ],
       },
@@ -267,7 +295,7 @@ function parseBaseGrimdark(projectMdPath) {
         title: 'Общее продолжение (после любого исхода)',
         kind: 'story',
         items: [
-          { type: 'screen', label: 'ЭКРАН R2', text: 'Табло сменяется чистой экспозицией (2 с) подлинного скриншота #fun с ответом Вики и комментарием Максима Мамусина.' },
+          { type: 'screen', label: 'ЭКРАН R2', text: 'Табло сменяется подлинным скриншотом #fun с ответом Вики и комментарием Максима Мамусина.' },
           ...pick(['R2.ИСТОРИЯ']),
         ],
       },
