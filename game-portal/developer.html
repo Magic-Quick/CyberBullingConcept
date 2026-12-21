@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Разработчик · Новый год 2027</title>
+<title>Playbox · Новогодние вселенные</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:820px;padding:32px 5vw 90px;background:#0b141b;color:#e5ecee;font:17px/1.55 system-ui}
 @media(min-width:900px){body{padding-inline:28px}}
@@ -70,10 +70,29 @@ nav{margin:14px 0}
 .alt-modes button{flex:1;min-width:74px;padding:9px 8px;border-radius:7px;font-weight:600}
 .alt-modes button[aria-selected="true"]{background:#92dfdb;color:#092129;border-color:#92dfdb}
 </style>
-<main><div class="topbar"><a href="./index.html">← К выбору роли</a></div>
-<div class="ue-hero-wrap" aria-label="Пульт и плеер вселенных">
-  <iframe id="universePlayerFrame" class="ue-hero-frame" title="Пульт вселенных и плеер Chronicles" allow="autoplay; fullscreen" src="../universe_explorer/index.html?embed=player&u=base-grimdark"></iframe>
+<link rel="stylesheet" href="playbox.css">
+<header><a href="https://magic-quick.github.io/PlayboxSite/"><img width="116" src="playbox/logo.svg" alt="Playbox"></a>
+<div class="links"><a href="#watch">Плеер</a><a href="#universeGallery">Галерея</a><a href="#script">Сценарий</a></div>
+<a class="role" href="./index.html">К выбору роли ↗</a></header>
+<section id="watch">
+<div class="heading"><h1>PlayBox TV</h1></div><div role="navigation" id="world" aria-label="Вселенные"></div>
+<div id="cinema"><div id="screen"><div class="ue-hero-wrap" aria-label="Пульт и плеер вселенных">
+  <iframe id="universePlayerFrame" class="ue-hero-frame" title="Пульт вселенных и плеер Chronicles" allow="autoplay; fullscreen"></iframe>
 </div>
+<button id="poster" aria-label="Начать просмотр"></button></div>
+<div id="bar">
+<button id="play" aria-label="Воспроизвести"></button>
+<button id="prev" title="Предыдущая реплика"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 4v16L8 12zM7 4H4v16h3z"/></svg></button>
+<button id="next" title="Следующая реплика"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 4v16l13-8zM17 4h3v16h-3z"/></svg></button>
+<time id="elapsed">00:00</time><div id="rail"><div id="markers"></div><input type="range" min="0" max="10000" value="0" aria-label="Перемотка" id="seek"></div><time id="duration">–:–</time>
+<button id="sound" title="Звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+<button id="mix" title="Громкость по каналам" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></button>
+<div id="levels" hidden></div>
+<button id="cc" title="Субтитры">CC</button>
+<button id="full" title="Полный экран"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg></button>
+</div></div>
+</section>
+<main>
 <section class="ue-gallery-wrap" id="universeGallery" aria-label="Галерея кадров вселенной">
   <div class="ue-gallery-head">
     <h2>Галерея кадров</h2>
@@ -321,4 +340,140 @@ window.addEventListener('message',(e)=>{
 });
 frame.src=`../universe_explorer/index.html?embed=player&u=${encodeURIComponent(activeUniverse)}`;
 setUniverse(activeUniverse,false);
+const $=id=>document.getElementById(id)
+const poster=$('poster'),seek=$('seek')
+baseBlock.insertAdjacentHTML('beforebegin','<h2 id="script">Сценарий</h2>')
+
+for(const item of ORDER){
+ const a=document.createElement('a')
+ a.textContent=item.label.slice(3)
+ a.href='?u='+item.id
+ a.dataset.id=item.id
+ $('world').append(a)
+}
+function centerWorld(){
+ const row=$('world'),a=row.querySelector('[aria-current]')
+ if(a)row.scrollLeft=a.offsetLeft-(row.clientWidth-a.clientWidth)/2
+}
+new ResizeObserver(centerWorld).observe($('world'))
+document.fonts.ready.then(centerWorld)
+let movie,started=false,drag=false,current
+const clock=s=>[Math.floor(s/60),Math.floor(s%60)].map(n=>String(n).padStart(2,'0')).join(':')
+const style=(doc,css)=>{const s=doc.createElement('style');s.textContent=css;doc.head.append(s)}
+function sync(){
+ if(current!==activeUniverse){
+ current=activeUniverse
+  for(const a of $('world').children){
+ if(a.dataset.id===current){
+ a.setAttribute('aria-current','page')
+ centerWorld()
+ }else a.removeAttribute('aria-current')
+ }
+ document.querySelector('h1').textContent=ORDER.find(x=>x.id===current).label.slice(3)
+ poster.style.backgroundImage=current==='blue-light'?`url(${imgSrc(UNIVERSE_GALLERIES[current].find(item=>item.file.startsWith('establishing_playbox_tv_ident')))})`:'url(playbox/logo.svg)'
+ poster.style.backgroundSize=current==='blue-light'?'cover':'36%'
+ started=false;poster.hidden=false;movie=null
+ }
+ const d=frame.contentDocument
+ if(!d?.querySelector('#playerSection')) return
+ if(!d.body.dataset.skin){
+ d.body.dataset.skin=1
+ style(d,'.ue-topbar,.ue-dock,.crt-scanlines{display:none!important} #playerSection,.ue-workspace,#stageFrame,#chroniclesEmbed,#chroniclesEmbed iframe{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}')
+ }
+ const w=d.querySelector('#chroniclesEmbed iframe')?.contentWindow
+ if(!w?.__chroniclesApp)return
+ if(movie!==w.__chroniclesApp){
+ movie=w.__chroniclesApp
+ for(const event of ["pointermove","pointerdown","keydown"])w.addEventListener(event,wake)
+ markerKey=""
+ w.addEventListener("pointerdown",()=>mixer(false))
+ style(w.document,'.chronicles-transport{display:none!important}')
+ }
+ const total=movie.totalDuration()||0
+ if(!drag)seek.value=started&&total?10000*movie.globalTime()/total:0
+ seek.style.setProperty('--pos',seek.value/100+'%')
+ $('elapsed').textContent=clock(total*seek.value/10000)
+ $('duration').textContent=clock(total)
+ const playing=started&&movie.isPlaying
+ $('play').classList.toggle('pause',playing)
+ $('play').setAttribute('aria-label',playing?'Пауза':'Воспроизвести')
+ $('sound').classList.toggle('off',movie.audio.muted)
+ updatePanel(playing)
+ $('cc').classList.toggle('off',!movie.cc)
+}
+
+function begin(){
+ if(!movie||movie.overlayButton.disabled)return false
+ if(!started){movie.overlayButton.click();started=true;poster.hidden=true}
+ return true
+}
+poster.onclick=$('play').onclick=()=>started?movie.togglePlayPause():begin()
+$('next').onclick=()=>begin()&&movie.nextPhrase()
+$('cc').onclick=()=>movie?.toggleSubtitles()
+$('sound').onclick=()=>movie?.toggleMute()
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('cinema').requestFullscreen()
+seek.oninput=()=>{drag=true;sync()}
+seek.onchange=()=>{if(begin())movie.seekGlobal(seek.value/10000);drag=false}
+
+
+const bar=$('bar'),levels=$('levels'),cinema=$('cinema')
+let until=0,markerKey='',over=false
+function wake(){until=performance.now()+2500;cinema.classList.remove('quiet')}
+for(const event of ['pointermove','pointerdown','keydown','focusin'])cinema.addEventListener(event,wake)
+bar.onpointerenter=e=>{over=e.pointerType==='mouse';wake()}
+bar.onpointerleave=()=>{over=false;wake()}
+function mixer(open){
+ levels.hidden=!open
+ $('mix').setAttribute('aria-expanded',String(open))
+ wake()
+}
+$('mix').onclick=()=>mixer(levels.hidden)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')mixer(false)})
+document.addEventListener('pointerdown',e=>{if(!levels.hidden&&!levels.contains(e.target)&&!$('mix').contains(e.target))mixer(false)})
+const channels=[['Голос','voiceVolume','setVoiceVolume'],['Музыка','musicVolume','setMusicVolume'],['Эффекты','sfxVolume','setSfxVolume']]
+for(const [name,key,setter] of channels){
+ const label=document.createElement('label')
+ label.innerHTML=name+'<input id="'+key+'" type="range" min="0" max="100"><output></output>'
+ label.querySelector('input').oninput=e=>movie?.[setter](e.target.value/100)
+ levels.append(label)
+}
+function jump(chapter,story=false){
+ if(!chapter||!begin())return
+ movie.transport.options.onChapter(chapter.id,story?0:undefined)
+ wake()
+}
+function marks(){
+ const chapters=movie.transportChapters,total=movie.totalDuration()
+ const signature=JSON.stringify([chapters,total,movie.extra?.id])
+ if(signature===markerKey)return
+ markerKey=signature
+ $('markers').replaceChildren()
+ if(!total||movie.extra)return
+ function add(time,label,chapter,story=false){
+ const mark=document.createElement('button')
+ mark.className=chapter.stopId&&!story?'question':'chapter'
+ mark.style.left=(time/total*100)+'%'
+ const hint=label+' · '+clock(Math.round(time))
+ mark.setAttribute('aria-label',hint)
+ mark.onclick=()=>jump(chapter,story)
+ $('markers').append(mark)
+ }
+ for(const c of chapters){
+ add(c.start,c.stopId?'Начало вопроса':c.title,c)
+ if(c.stopId&&c.interactiveDuration)add(c.start+c.interactiveDuration,'История',c,true)
+ }
+}
+function updatePanel(playing){
+ marks()
+ const directed=movie.panel?.isVisible
+ const hide=playing&&!directed&&!drag&&!over&&levels.hidden&&!bar.querySelector(':focus-visible')&&performance.now()>until
+ cinema.classList.toggle('quiet',hide)
+ for(const [,key] of channels){
+ const control=$(key)
+ control.value=Math.round(movie[key]*100)
+ control.nextElementSibling.textContent=control.value+'%'
+ }
+}
+$('prev').onclick=()=>begin()&&movie.previousPhrase()
+sync();setInterval(sync,120)
 </script></html>
