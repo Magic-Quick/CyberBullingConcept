@@ -48,7 +48,7 @@ nav{margin:14px 0}
 .alt-modes button{flex:1;min-width:74px;padding:9px 8px;border-radius:7px;font-weight:600}
 .alt-modes button[aria-selected="true"]{background:#92dfdb;color:#092129;border-color:#92dfdb}
 </style>
-<main><div class="topbar"><a href="./index.html">← К выбору роли</a><a class="universes-btn" id="openStandaloneBtn" href="../universe_explorer/index.html?u=base-grimdark">🌌 Открыть отдельно ↗</a></div>
+<main><div class="topbar"><a href="./index.html">← К выбору роли</a></div>
 <div class="ue-hero-wrap" aria-label="Пульт и плеер вселенных">
   <iframe id="universePlayerFrame" class="ue-hero-frame" title="Пульт вселенных и плеер Chronicles" allow="autoplay; fullscreen" src="../universe_explorer/index.html?embed=player&u=base-grimdark"></iframe>
 </div>
@@ -115,7 +115,6 @@ const ORDER = [
  { id:'claude-changes-profession', label:'4. Клод от Антропиков отбирает профессию', badge:'КЛОД ОТ АНТРОПИКОВ' },
 ];
 const frame = document.getElementById('universePlayerFrame');
-const standaloneBtn = document.getElementById('openStandaloneBtn');
 const baseBlock = document.getElementById('baseScriptBlock');
 const altBlock = document.getElementById('altUniverseScript');
 const validIds = new Set(ORDER.map(u=>u.id));
@@ -203,7 +202,6 @@ function setUniverse(id,tellFrame=false){
  const u=new URL(location.href);
  u.searchParams.set('u',id);
  history.replaceState(null,'',u.toString());
- standaloneBtn.href=`../universe_explorer/index.html?u=${encodeURIComponent(id)}`;
  if(id==='base-grimdark'){
   baseBlock.hidden=false;
   altBlock.hidden=true;
