@@ -1,98 +1,97 @@
-const PLAYER_URL = '../repo/dist-universe-explorer/index.html?v=ue3';
+import { UNIVERSE_SCRIPTS } from './scripts_data.mjs?v=ue16';
 
 const UNIVERSES = [
   {
     id: 'base-grimdark',
-    shortLabel: 'БАЗОВАЯ (ГРИМДАРК)',
-    tag: 'БАЗА · LIVE',
-    status: 'АКТИВНОЕ ДЕМО',
-    isStub: false,
-    name: '0. Ковчег «Сыгравший в Ящик»',
-    sub: 'Текущая база: ИИ-Лорд + «Куклодинг»',
-    desc: 'Базовый референс на движке Хроник: короткое вступление с ИИ-Лордом и один раунд «Поле чудес» с загадкой про куклодинг. Точка сравнения для новых новогодних вселенных.',
-    visual: 'Гримдарк WH40K, WebGL2 depth-parallax, неоновые титры.',
-    audio: 'Голос ИИ-Лорда (Geremy), музыка вступления и джинглы «Поля чудес».',
+    label: '0. База (Ящик)',
+    shortLabel: '0. База',
+    badge: 'БАЗА · ГРИМДАРК',
+    url: '../repo/dist-universe-explorer/index.html?v=ue6',
+    summary: 'Оригинальный Ковчег «Сыгравший в Ящик» · ИИ-Лорд + видео r2',
   },
   {
     id: 'blue-light',
-    shortLabel: 'ГОЛУБОЙ ОГОНЁК',
-    tag: 'ВСЕЛЕННАЯ #1',
-    status: 'ЗАГЛУШКА',
-    isStub: true,
-    name: '1. «Голубой огонёк» / Карнавальная ночь',
-    sub: 'Новогодний телеэфир, столики и Лорд-конферансье',
-    desc: 'Уютная советская телестудия 60–80-х: столики с мандаринами, серпантин, ИИ-Лорд в смокинге («товарищ Огурцов»), добрая ТВ-прожарка и нативные места под рекламу и «А давайте вспомним».',
-    visual: 'Тёплая киноплёнка, ёлка, дождик, золотые ретро-титры, Клод-ЭВМ в колпаке.',
-    audio: 'Эстрадный новогодний оркестр, звон бокалов, аплодисменты зала.',
+    label: '1. PlayBox TV',
+    shortLabel: '1. PlayBox TV',
+    badge: 'PLAYBOX TV',
+    url: '../repo/dist-ue-blue-light/index.html?v=ue14',
+    summary: 'PlayBox TV ~2007 · Geremy · оркестр Огонька · параллакс камеры',
   },
   {
     id: 'office-sitcom',
-    shortLabel: 'ОФИС · СИТКОМ 90-Х',
-    tag: 'ВСЕЛЕННАЯ #2',
-    status: 'ЗАГЛУШКА',
-    isStub: true,
-    name: '2. Офисный ситком 90-х («Офис»)',
-    sub: 'Старая ТВ-съёмка + закадровый смех',
-    desc: 'Псевдодокументальный американский ситком с новогодней мишурой: неловкие паузы, взгляды в камеру, интервью на фоне жалюзи и закадровый смех в самые неловкие моменты.',
-    visual: 'Эффект старой ТВ-съёмки (VHS/Betacam), опенспейс, зум камеры «с руки».',
-    audio: 'Закадровый смех (laugh track), фанковые бас-перебивки, гул офиса.',
+    label: '2. Санитарный корпоратив',
+    shortLabel: '2. Ситком',
+    badge: 'САНИТАРНЫЙ КОРПОРАТИВ',
+    url: '../repo/dist-ue-office-sitcom/index.html?v=ue23',
+    summary: 'Санитарный корпоратив · Geremy · гитарный джингл v3 · смех зала · параллакс камеры',
   },
   {
     id: 'soviet-fairytale',
-    shortLabel: 'СКАЗКА × ФЕДОТ-СТРЕЛЕЦ',
-    tag: 'ВСЕЛЕННАЯ #3',
-    status: 'ЗАГЛУШКА',
-    isStub: true,
-    name: '3. Советская киносказка × Федот-стрелец',
-    sub: 'Бабушка открывает ставни, Кощей и стихотворный сказ',
-    desc: 'Телесказка 90-х («В гостях у сказки» + фильмы Роу): бабушка открывает резные ставни избы, старички-боровички, Кощей и бойкий добрый стихотворный сказ в духе Леонида Филатова.',
-    visual: 'Киноплёнка «Свема», терем, деревянные ставни, павильонный грим.',
-    audio: 'Скрип ставен, гусли, балалайка, колокольчик, народно-сатирический стих.',
+    label: '3. Игровой ларец',
+    shortLabel: '3. Ларец',
+    badge: 'ИГРОВОЙ ЛАРЕЦ',
+    url: '../repo/dist-ue-soviet-fairytale/index.html?v=ue23',
+    summary: 'Игровой ларец · Geremy по строфам · В гостях у сказки + Три орешка · параллакс камеры',
   },
   {
     id: 'claude-changes-profession',
-    shortLabel: 'КЛОД МЕНЯЕТ ПРОФЕССИЮ',
-    tag: 'ВСЕЛЕННАЯ #4',
-    status: 'ЗАГЛУШКА',
-    isStub: true,
-    name: '4. «Клод меняет профессию» (Гайдай)',
-    sub: 'Пародия на «Иван Васильевич»: Клод отбирает профессию',
-    desc: 'Гайдаевская новогодняя комедия: машина времени Шурика (терминал Антропиков с колбами и искрами), Клод отбирает профессию у команды, а коллектив наблюдает в режиме «куклодинга».',
-    visual: 'Яркая советская плёнка, квартира-лаборатория, палаты, динамичный монтаж.',
-    audio: 'Задорный гайдаевский оркестр/синт, треск искр, комедийные акценты.',
+    label: '4. Клод от Антропиков отбирает профессию',
+    shortLabel: '4. Клод',
+    badge: 'КЛОД ОТ АНТРОПИКОВ',
+    url: '../repo/dist-ue-claude-profession/index.html?v=ue15',
+    summary: 'Клод от Антропиков отбирает профессию · Geremy · Зацепин (чистый инструментал) · параллакс камеры',
   },
 ];
 
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const universeButtons = document.getElementById('universeButtons');
+const stickyUniverseButtons = document.getElementById('stickyUniverseButtons');
 const activeUniverseBadge = document.getElementById('activeUniverseBadge');
+const infoSummary = document.getElementById('infoSummary');
 const stubToast = document.getElementById('stubToast');
-const infoTag = document.getElementById('infoTag');
-const infoStatus = document.getElementById('infoStatus');
-const infoTitle = document.getElementById('infoTitle');
-const infoDesc = document.getElementById('infoDesc');
-const infoVisual = document.getElementById('infoVisual');
-const infoAudio = document.getElementById('infoAudio');
+const scriptContent = document.getElementById('scriptContent');
+const scriptModeTabs = [...document.querySelectorAll('#scriptModeTabs .ue-mode-tab')];
+const playerSection = document.getElementById('playerSection');
+const scriptSection = document.getElementById('scriptSection');
 
-let selectedUniverseId = UNIVERSES[0].id;
+let selectedUniverseId = new URLSearchParams(location.search).get('u') || UNIVERSES[1].id;
+if (!UNIVERSES.some(u => u.id === selectedUniverseId)) selectedUniverseId = UNIVERSES[1].id;
+let selectedMode = 'all';
 let toastTimer = null;
 let pendingSceneJump = null;
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
 
 function getIframeDoc() {
   return chroniclesEmbed.querySelector('iframe')?.contentDocument ?? null;
 }
 
+function getActiveIndex() {
+  const idx = UNIVERSES.findIndex(u => u.id === selectedUniverseId);
+  return idx >= 0 ? idx : 0;
+}
+
+function getActive() {
+  return UNIVERSES[getActiveIndex()];
+}
+
 function mountPlayer() {
+  const active = getActive();
   chroniclesEmbed.innerHTML = '';
   const iframe = document.createElement('iframe');
-  iframe.src = PLAYER_URL;
-  iframe.title = 'Укороченная игра: Вступление + Куклодинг';
+  iframe.src = active.url;
+  iframe.title = `Chronicles · ${active.label}`;
   iframe.allow = 'autoplay; fullscreen';
   iframe.addEventListener('load', () => {
     if (pendingSceneJump) {
       const target = pendingSceneJump;
       pendingSceneJump = null;
-      setTimeout(() => jumpToScene(target), 250);
+      setTimeout(() => jumpToScene(target), 280);
     }
   });
   chroniclesEmbed.appendChild(iframe);
@@ -111,7 +110,7 @@ function jumpToRubric() {
   const doc = getIframeDoc();
   const marker = doc?.querySelectorAll('.chronicles-stops .game-marker')[0];
   if (!marker) {
-    showToast('Плеер ещё загружается — попробуйте нажать ещё раз через секунду.');
+    showToast('Плеер ещё загружается — нажмите ещё раз через секунду.');
     return;
   }
   marker.click();
@@ -127,49 +126,277 @@ function showToast(message) {
   if (toastTimer) clearTimeout(toastTimer);
   stubToast.textContent = message;
   stubToast.classList.remove('hidden');
-  toastTimer = setTimeout(() => {
-    stubToast.classList.add('hidden');
-  }, 4200);
+  toastTimer = setTimeout(() => stubToast.classList.add('hidden'), 2600);
+}
+
+function countSpeechBlocks(act) {
+  return act.items.reduce((sum, item) => {
+    if (item.type === 'speech') return sum + 1;
+    if (item.type === 'reactionGroup') return sum + item.items.length;
+    return sum;
+  }, 0);
+}
+
+function pluralLines(n) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${n} реплика`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return `${n} реплики`;
+  return `${n} реплик`;
+}
+
+function renderSpeech(item) {
+  const card = el('article', 'ue-speech');
+  const head = el('div', 'ue-speech-head');
+  head.append(
+    el('span', 'ue-speech-speaker', 'ГОЛОС ЛОРДА'),
+    el('span', 'ue-speech-id', item.id),
+  );
+  const text = el('p', 'ue-speech-text', item.text);
+  card.append(head, text);
+  return card;
+}
+
+function renderScriptItem(item) {
+  if (item.type === 'speech') {
+    return renderSpeech(item);
+  }
+  if (item.type === 'sound') {
+    const cue = el('div', 'ue-cue ue-cue-sound');
+    cue.append(el('span', 'ue-cue-tag', 'ЗВУК'), el('span', '', item.text));
+    return cue;
+  }
+  if (item.type === 'shot') {
+    const cue = el('div', 'ue-cue ue-cue-shot');
+    cue.append(el('span', 'ue-cue-tag', 'КАДР'), el('span', '', item.text));
+    return cue;
+  }
+  if (item.type === 'screen') {
+    const cue = el('div', 'ue-cue ue-cue-screen');
+    cue.append(el('span', 'ue-cue-tag', item.label || 'ЭКРАН'), el('span', '', item.text));
+    return cue;
+  }
+  if (item.type === 'tolya') {
+    const box = el('aside', 'ue-tolya');
+    box.append(el('span', 'ue-tolya-label', item.label), document.createTextNode(item.text));
+    return box;
+  }
+  if (item.type === 'reactionGroup') {
+    const group = el('div', 'ue-reaction-group');
+    group.append(el('h4', '', item.title));
+    for (const sub of item.items) {
+      group.append(renderSpeech(sub));
+    }
+    return group;
+  }
+  return el('p', 'ue-meta-row', item.text || '');
+}
+
+function syncToggleAllLabel(btn) {
+  const visibleActs = [...scriptContent.querySelectorAll('.ue-act')].filter(d => !d.hidden);
+  btn.textContent = visibleActs.some(d => d.open) ? 'Свернуть всё' : 'Раскрыть всё';
+}
+
+function applyModeFilter() {
+  for (const tab of scriptModeTabs) {
+    tab.setAttribute('aria-selected', String(tab.dataset.mode === selectedMode));
+  }
+  const acts = [...scriptContent.querySelectorAll('.ue-act')];
+  for (const d of acts) {
+    const match = selectedMode === 'all' || d.dataset.kind === selectedMode;
+    d.hidden = !match;
+    if (match) {
+      // Keep reaction bank folded by default in "all" view so Act I -> Act II -> Story read cleanly.
+      d.open = selectedMode === 'all' ? d.dataset.kind !== 'reactions' : true;
+    }
+  }
+  const toggleBtn = scriptContent.querySelector('[data-role="toggle-all"]');
+  if (toggleBtn) syncToggleAllLabel(toggleBtn);
+}
+
+function renderScript() {
+  const active = getActive();
+  const activeIdx = getActiveIndex();
+  const script = UNIVERSE_SCRIPTS[active.id];
+  scriptContent.innerHTML = '';
+
+  if (!script) {
+    scriptContent.append(el('p', 'ue-meta-row', 'Сценарий для этой вселенной пока не добавлен.'));
+    return;
+  }
+
+  // Header
+  const header = el('header', 'ue-script-header');
+  const eyebrow = el('div', 'ue-script-eyebrow');
+  eyebrow.append(
+    el('span', 'ue-script-badge', active.badge),
+    el('span', 'ue-script-source', `Сценарий выпуска · ${script.sourceFile}`),
+  );
+  header.append(eyebrow, el('h1', 'ue-script-title', script.title));
+
+  if (script.meta?.length) {
+    const metaBox = el('div', 'ue-script-meta');
+    for (const row of script.meta) {
+      const p = el('div', 'ue-meta-row');
+      p.append(el('strong', '', `${row.label}:`), document.createTextNode(row.value));
+      metaBox.append(p);
+    }
+    header.append(metaBox);
+  }
+
+  const toolbar = el('div', 'ue-script-toolbar');
+  const jumps = el('div', 'ue-script-jumps');
+
+  const btnIntro = el('button', 'ue-script-link-btn', '▶ Вступление в плеере');
+  btnIntro.type = 'button';
+  btnIntro.addEventListener('click', () => {
+    playerSection.scrollIntoView({ behavior: 'smooth' });
+    jumpToScene('NY-LORD');
+  });
+
+  const btnRubric = el('button', 'ue-script-toggle-all', '🎯 Куклодинг');
+  btnRubric.type = 'button';
+  btnRubric.addEventListener('click', () => {
+    playerSection.scrollIntoView({ behavior: 'smooth' });
+    jumpToRubric();
+  });
+
+  const btnStory = el('button', 'ue-script-toggle-all', '📖 История (A+B)');
+  btnStory.type = 'button';
+  btnStory.addEventListener('click', () => {
+    playerSection.scrollIntoView({ behavior: 'smooth' });
+    jumpToScene('NY-R2-STORY');
+  });
+
+  jumps.append(btnIntro, btnRubric, btnStory);
+
+  if (script.fullScriptHref) {
+    const fullLink = el('a', 'ue-script-toggle-all', script.fullScriptLabel || 'Полный сценарий →');
+    fullLink.href = script.fullScriptHref;
+    jumps.append(fullLink);
+  }
+
+  const toggleAllBtn = el('button', 'ue-script-toggle-all', 'Свернуть всё');
+  toggleAllBtn.type = 'button';
+  toggleAllBtn.dataset.role = 'toggle-all';
+  toggleAllBtn.addEventListener('click', () => {
+    const visibleActs = [...scriptContent.querySelectorAll('.ue-act')].filter(d => !d.hidden);
+    const shouldOpen = !visibleActs.some(d => d.open);
+    for (const d of visibleActs) d.open = shouldOpen;
+    syncToggleAllLabel(toggleAllBtn);
+  });
+
+  toolbar.append(jumps, toggleAllBtn);
+  header.append(toolbar);
+  scriptContent.append(header);
+
+  // Acts
+  for (const act of script.acts) {
+    const details = el('details', 'ue-act');
+    details.dataset.kind = act.kind;
+    details.id = act.id;
+    details.open = act.kind !== 'reactions';
+
+    const summary = el('summary');
+    summary.append(
+      el('span', 'ue-act-title', act.title),
+      el('span', 'ue-act-count', pluralLines(countSpeechBlocks(act))),
+    );
+    details.append(summary);
+
+    const body = el('div', 'ue-act-body');
+    for (const item of act.items) {
+      body.append(renderScriptItem(item));
+    }
+    details.append(body);
+    details.addEventListener('toggle', () => syncToggleAllLabel(toggleAllBtn));
+    scriptContent.append(details);
+  }
+
+  // Prev / Next Universe Pager
+  const prev = UNIVERSES[(activeIdx - 1 + UNIVERSES.length) % UNIVERSES.length];
+  const next = UNIVERSES[(activeIdx + 1) % UNIVERSES.length];
+
+  const pager = el('nav', 'ue-pager');
+  pager.setAttribute('aria-label', 'Переход между вселенными');
+
+  const prevBtn = el('button', 'ue-pager-btn');
+  prevBtn.type = 'button';
+  prevBtn.append(el('span', 'ue-pager-sub', '← Предыдущая вселенная'), document.createTextNode(prev.label));
+  prevBtn.addEventListener('click', () => selectUniverse(prev.id, { scrollTo: 'script' }));
+
+  const topBtn = el('a', 'btn btn-sm', '↑ К пульту');
+  topBtn.href = '#playerSection';
+
+  const nextBtn = el('button', 'ue-pager-btn next');
+  nextBtn.type = 'button';
+  nextBtn.append(el('span', 'ue-pager-sub', 'Следующая вселенная →'), document.createTextNode(next.label));
+  nextBtn.addEventListener('click', () => selectUniverse(next.id, { scrollTo: 'script' }));
+
+  pager.append(prevBtn, topBtn, nextBtn);
+  scriptContent.append(pager);
+
+  applyModeFilter();
 }
 
 function renderUniverses() {
+  document.body.dataset.universe = selectedUniverseId;
+
   universeButtons.innerHTML = '';
+  stickyUniverseButtons.innerHTML = '';
+
   for (const u of UNIVERSES) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'ue-universe-btn';
     btn.setAttribute('role', 'radio');
     btn.setAttribute('aria-checked', String(u.id === selectedUniverseId));
-    btn.innerHTML = `
-      <span class="ue-universe-btn-top">
-        <span class="ue-universe-name">${u.name}</span>
-        <span class="ue-pill ${u.isStub ? 'ue-pill-stub' : 'ue-pill-live'}">${u.isStub ? 'Заглушка' : 'База'}</span>
-      </span>
-      <span class="ue-universe-sub">${u.sub}</span>
-    `;
+    btn.title = u.summary;
+    btn.textContent = u.label;
     btn.addEventListener('click', () => selectUniverse(u.id));
     universeButtons.appendChild(btn);
+
+    const mini = document.createElement('button');
+    mini.type = 'button';
+    mini.className = 'ue-mini-btn';
+    mini.setAttribute('role', 'radio');
+    mini.setAttribute('aria-checked', String(u.id === selectedUniverseId));
+    mini.title = u.label;
+    mini.textContent = u.shortLabel;
+    mini.addEventListener('click', () => selectUniverse(u.id));
+    stickyUniverseButtons.appendChild(mini);
   }
 
-  const active = UNIVERSES.find(u => u.id === selectedUniverseId) || UNIVERSES[0];
-  activeUniverseBadge.textContent = `ВСЕЛЕННАЯ: ${active.shortLabel}`;
-  infoTag.textContent = active.tag;
-  infoStatus.textContent = active.status;
-  infoTitle.textContent = active.name;
-  infoDesc.textContent = active.desc;
-  infoVisual.textContent = active.visual;
-  infoAudio.textContent = active.audio;
+  const active = getActive();
+  activeUniverseBadge.textContent = active.badge;
+  infoSummary.textContent = active.summary;
+  document.title = `${active.badge} · Вселенные · Прототип и сценарий`;
 }
 
-function selectUniverse(id) {
+function selectUniverse(id, options = {}) {
+  if (id === selectedUniverseId && chroniclesEmbed.querySelector('iframe')) return;
   selectedUniverseId = id;
+  pendingSceneJump = null;
+  const u = new URL(location.href);
+  u.searchParams.set('u', id);
+  history.replaceState(null, '', u.toString());
   renderUniverses();
-  const active = UNIVERSES.find(u => u.id === id);
-  if (active?.isStub) {
-    showToast(`Заглушка «${active.shortLabel}»: ассеты и сценарий этой вселенной ещё не подключены — работает базовая укороченная версия.`);
-  } else {
-    showToast('Активна базовая укороченная версия: Вступление (ИИ-Лорд) + Рубрика «Куклодинг».');
+  mountPlayer();
+  renderScript();
+  const active = getActive();
+  showToast(`Загружена вселенная: ${active.badge}`);
+  if (options.scrollTo === 'script') {
+    scriptSection.scrollIntoView({ behavior: 'smooth' });
+  } else if (options.scrollTo === 'player') {
+    playerSection.scrollIntoView({ behavior: 'smooth' });
   }
+}
+
+for (const tab of scriptModeTabs) {
+  tab.addEventListener('click', () => {
+    selectedMode = tab.dataset.mode;
+    applyModeFilter();
+  });
 }
 
 document.getElementById('jumpIntroBtn').addEventListener('click', () => jumpToScene('NY-LORD'));
@@ -180,3 +407,4 @@ document.getElementById('reloadPlayerBtn').addEventListener('click', () => mount
 
 renderUniverses();
 mountPlayer();
+renderScript();

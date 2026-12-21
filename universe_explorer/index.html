@@ -3,84 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Вселенные · Пульт прототипа</title>
+  <title>Вселенные · Прототип и сценарий выпуска (Chronicles)</title>
   <link rel="stylesheet" href="../interactive_game/shared/styles.css?v=ny39">
-  <link rel="stylesheet" href="styles.css?v=ue1">
+  <link rel="stylesheet" href="styles.css?v=ue11">
 </head>
 <body>
   <div class="crt-scanlines"></div>
 
-  <div class="host-shell ue-shell">
-    <!-- Top Bar -->
-    <header class="host-topbar">
-      <div class="host-brand">
+  <!-- SECTION 1: Full-viewport Prototype Console -->
+  <section class="host-shell ue-shell" id="playerSection">
+    <header class="host-topbar ue-topbar">
+      <div class="host-brand ue-brand">
         <a href="../game-portal/developer.html" class="btn btn-sm" title="Вернуться к странице разработчика">← Разработчик</a>
-        <a href="../game-portal/index.html" class="btn btn-sm" title="На сайт игры">Сайт игры</a>
         <img src="../web_assets/images/gui/playbox_skull_icon_128.png" alt="Playbox">
-        <div>
-          <div class="mono ue-title">ПУЛЬТ ВСЕЛЕННЫХ // ПРОТОТИП</div>
-          <div id="universeStatusText" class="mono ue-subtitle">Укороченная игра: Вступление + 1 рубрика («Куклодинг»)</div>
+        <div class="ue-brand-txt">
+          <div class="mono ue-title">ПУЛЬТ ВСЕЛЕННЫХ</div>
+          <div id="universeStatusText" class="mono ue-subtitle">Прототип + сценарий выпуска</div>
         </div>
       </div>
 
-      <div class="host-meta">
-        <span class="badge badge-cyan" id="activeUniverseBadge">ВСЕЛЕННАЯ: БАЗОВАЯ (ГРИМДАРК)</span>
+      <div class="ue-universe-bar" id="universeButtons" role="radiogroup" aria-label="Выбор вселенной"></div>
+
+      <div class="host-meta ue-meta">
+        <span class="badge badge-cyan" id="activeUniverseBadge">БАЗА</span>
       </div>
     </header>
 
-    <!-- Main Workspace -->
-    <main class="host-workspace ue-workspace">
-      <!-- 16:9 Broadcast Stage -->
+    <main class="ue-workspace">
       <section class="stage-frame ue-stage-frame" id="stageFrame">
         <div id="chroniclesEmbed" class="chronicles-embed"></div>
         <div class="ue-stub-toast hidden" id="stubToast" role="status" aria-live="polite"></div>
       </section>
-
-      <!-- Universe Switcher Console (analog of Host Sidebar/Control) -->
-      <aside class="host-sidebar ue-sidebar" aria-label="Переключатель вселенных">
-        <div class="ue-panel-block">
-          <div class="sidebar-section-title">Переключение вселенной (заглушки)</div>
-          <p class="ue-hint">
-            Выберите вселенную для теста. Сейчас активна заглушка: плеер воспроизводит укороченную базу (ИИ-Лорд + «Куклодинг»), а переключение фиксирует целевой сеттинг.
-          </p>
-          <div class="ue-universe-grid" id="universeButtons" role="radiogroup" aria-label="Выбор вселенной"></div>
-        </div>
-
-        <div class="ue-panel-block ue-info-card" id="universeInfoCard">
-          <div class="ue-info-header">
-            <span class="ue-info-tag mono" id="infoTag">БАЗА</span>
-            <span class="ue-info-status mono" id="infoStatus">АКТИВНА</span>
-          </div>
-          <h2 class="ue-info-title" id="infoTitle">Ковчег «Сыгравший в Ящик»</h2>
-          <p class="ue-info-desc" id="infoDesc"></p>
-          <dl class="ue-info-meta">
-            <div>
-              <dt>Визуал</dt>
-              <dd id="infoVisual"></dd>
-            </div>
-            <div>
-              <dt>Звук</dt>
-              <dd id="infoAudio"></dd>
-            </div>
-          </dl>
-        </div>
-      </aside>
     </main>
 
-    <!-- Control Dock (Shortened Game Navigation) -->
     <footer class="host-dock ue-dock">
       <div class="dock-group">
-        <button class="btn btn-sm btn-primary" id="jumpIntroBtn" type="button">▶ Вступление (ИИ-Лорд)</button>
-        <button class="btn btn-sm" id="jumpRubricBtn" type="button">🎯 Рубрика: Куклодинг</button>
-        <button class="btn btn-sm" id="jumpStoryBtn" type="button">📖 История после игры</button>
+        <button class="btn btn-sm btn-primary" id="jumpIntroBtn" type="button">▶ Вступление</button>
+        <button class="btn btn-sm" id="jumpRubricBtn" type="button">🎯 Куклодинг</button>
+        <button class="btn btn-sm" id="jumpStoryBtn" type="button">📖 История (A+B)</button>
+      </div>
+      <div class="dock-group ue-dock-info">
+        <span id="infoSummary" class="mono ue-info-inline"></span>
       </div>
       <div class="dock-group">
-        <button class="btn btn-sm btn-amber" id="quickSolveBtn" type="button" title="Ввести правильное слово КУКЛОДИНГ на табло">✅ Решить (КУКЛОДИНГ)</button>
-        <button class="btn btn-sm" id="reloadPlayerBtn" type="button">↺ Перезапустить</button>
+        <a class="btn btn-sm ue-scroll-script-btn" href="#scriptSection" id="scrollToScriptBtn">↓ Сценарий</a>
+        <button class="btn btn-sm btn-amber" id="quickSolveBtn" type="button" title="Ввести правильное слово КУКЛОДИНГ на табло">✅ Решить</button>
+        <button class="btn btn-sm" id="reloadPlayerBtn" type="button">↺ Перезапуск</button>
       </div>
     </footer>
-  </div>
+  </section>
 
-  <script type="module" src="app.mjs?v=ue4"></script>
+  <!-- SECTION 2: Synchronized Script for Active Universe -->
+  <section class="ue-script-section" id="scriptSection" aria-label="Сценарий выбранной вселенной">
+    <div class="ue-script-sticky">
+      <div class="ue-script-sticky-inner">
+        <div class="ue-sticky-universes" id="stickyUniverseButtons" role="radiogroup" aria-label="Быстрое переключение вселенной"></div>
+        <div class="ue-sticky-actions">
+          <div class="ue-mode-tabs" id="scriptModeTabs" role="tablist" aria-label="Разделы сценария">
+            <button type="button" class="ue-mode-tab" data-mode="all" role="tab" aria-selected="true">Всё</button>
+            <button type="button" class="ue-mode-tab" data-mode="act1" role="tab" aria-selected="false">Акт I</button>
+            <button type="button" class="ue-mode-tab" data-mode="act2" role="tab" aria-selected="false">Акт II</button>
+            <button type="button" class="ue-mode-tab" data-mode="reactions" role="tab" aria-selected="false">Реакции</button>
+            <button type="button" class="ue-mode-tab" data-mode="story" role="tab" aria-selected="false">История</button>
+          </div>
+          <a href="#playerSection" class="btn btn-sm ue-top-btn" id="scrollToPlayerBtn">↑ К пульту</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ue-script-container" id="scriptContent"></div>
+  </section>
+
+  <script type="module" src="app.mjs?v=ue16"></script>
 </body>
 </html>

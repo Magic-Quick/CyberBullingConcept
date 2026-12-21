@@ -24,7 +24,14 @@ ENTRIES = (
 LIVE_GAME_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json', '.png', '.webp'}
 LIVE_GAME_EXCLUDED = {'server.mjs', 'session_db.json'}
 UNIVERSE_EXPLORER_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json', '.png', '.webp', '.svg'}
-UNIVERSE_EXPLORER_EXCLUDED = {'build_universe_explorer.mjs'}
+UNIVERSE_EXPLORER_EXCLUDED = {'build_universe_explorer.mjs', 'build_scripts_data.mjs'}
+UE_DIST_NAMES = (
+    'dist-universe-explorer',
+    'dist-ue-blue-light',
+    'dist-ue-office-sitcom',
+    'dist-ue-soviet-fairytale',
+    'dist-ue-claude-profession',
+)
 
 def build_package(output: Path) -> dict:
     output = output.resolve()
@@ -45,11 +52,15 @@ def build_package(output: Path) -> dict:
     ue_dir = ROOT / 'universe_explorer'
     if ue_dir.is_dir():
         for path in ue_dir.rglob('*'):
+            rel_ue_parts = path.relative_to(ue_dir).parts
+            if rel_ue_parts and rel_ue_parts[0] in ('art', 'refs', 'scripts'):
+                continue
             if path.is_file() and path.suffix.lower() in UNIVERSE_EXPLORER_PUBLIC_EXTS and path.name not in UNIVERSE_EXPLORER_EXCLUDED:
                 candidates.append(path)
-    ue_dist_dir = ROOT / 'repo' / 'dist-universe-explorer'
-    if ue_dist_dir.is_dir():
-        candidates.extend(path for path in ue_dist_dir.rglob('*') if path.is_file())
+    ue_dist_dirs = [ROOT / 'repo' / name for name in UE_DIST_NAMES]
+    for ue_dist_dir in ue_dist_dirs:
+        if ue_dist_dir.is_dir():
+            candidates.extend(path for path in ue_dist_dir.rglob('*') if path.is_file())
     for path in candidates:
         if not path.resolve().is_relative_to(ROOT):
             raise ValueError('Asset resolves outside the project')
@@ -97,26 +108,31 @@ def build_package(output: Path) -> dict:
         for asset in ny_assets.iterdir():
             if asset.is_file() and (ROOT / 'assets' / asset.name) not in selected:
                 selected.add(asset)
-    ue_index = ue_dist_dir / 'index.html'
-    ue_assets = ue_dist_dir / 'assets'
-    if ue_index in selected and ue_assets.is_dir():
-        existing_asset_names = {p.name for p in selected if p.parent in (ROOT / 'assets', ny_assets)}
-        for asset in ue_assets.iterdir():
-            if asset.is_file() and asset.name not in existing_asset_names:
-                selected.add(asset)
-                existing_asset_names.add(asset.name)
+    ue_index_files = set()
+    ue_asset_dirs = []
+    existing_asset_names = {p.name for p in selected if p.parent in (ROOT / 'assets', ny_assets)}
+    for ue_dist_dir in ue_dist_dirs:
+        ue_index = ue_dist_dir / 'index.html'
+        ue_assets = ue_dist_dir / 'assets'
+        if ue_index in selected and ue_assets.is_dir():
+            ue_index_files.add(ue_index)
+            ue_asset_dirs.append(ue_assets)
+            for asset in ue_assets.iterdir():
+                if asset.is_file() and asset.name not in existing_asset_names:
+                    selected.add(asset)
+                    existing_asset_names.add(asset.name)
     for source in sorted(selected):
         if not source.is_file():
             raise FileNotFoundError(source)
         relative = source.relative_to(ROOT)
-        if source.parent in (ny_assets, ue_assets):
+        if source.parent == ny_assets or source.parent in ue_asset_dirs:
             relative = Path('assets') / source.name
         target = output / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         data = source.read_bytes()
         if source == portal_dir / 'developer.html':
             data = data.replace(b'../repo/dist-new-year/assets/', b'../assets/')
-        if source in (ny_index, ue_index):
+        if source == ny_index or source in ue_index_files:
             data = data.replace(b'<head>', b'<head><base href="../../">', 1)
         target.write_bytes(data)
         digest = hashlib.sha256(data).hexdigest()
