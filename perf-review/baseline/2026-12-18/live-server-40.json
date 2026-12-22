@@ -1,0 +1,407 @@
+{
+ "kind": "live",
+ "label": "live-server-40",
+ "mode": "server",
+ "players": 40,
+ "room": null,
+ "phoneCpu": 4,
+ "spreadMs": 2000,
+ "hostReadyMs": 18,
+ "join": {
+  "connectMs": null,
+  "registerMs": {
+   "n": 40,
+   "p50": 7.3,
+   "p95": 16.3,
+   "max": 24.9
+  },
+  "registerFailed": [],
+  "hostRosterMs": 1406,
+  "hostOnline": 41
+ },
+ "rounds": {
+  "r1": {
+   "optionsToPlayersMs": {
+    "n": 40,
+    "p50": 288.8,
+    "p95": 289.8,
+    "max": 289.9
+   },
+   "optionsToPhoneMs": 392,
+   "votes": 42,
+   "failedVotes": [],
+   "voteToHostMs": {
+    "n": 41,
+    "p50": 2,
+    "p95": 12.5,
+    "max": 470.1
+   },
+   "voteToAllPlayersMs": {
+    "n": 41,
+    "p50": 4.8,
+    "p95": 10.8,
+    "max": 472.1
+   },
+   "resolveAfterLastVoteMs": {
+    "host": 6,
+    "allPlayers": 13,
+    "film": 21
+   },
+   "fanout": {
+    "hostMessages": null,
+    "hostSentKB": null,
+    "playersReceivedKB": 11861,
+    "snapshotsPerPlayer": 43,
+    "snapshotKB": 7.14,
+    "hostStateWrites": null
+   },
+   "phone": {
+    "renders": 44
+   },
+   "converge": {
+    "hostVoted": 42,
+    "hostPlayers": 41,
+    "botsVotedSet": [
+     42
+    ],
+    "botsPlayersSet": [
+     41
+    ],
+    "ok": true
+   },
+   "resolved": true
+  },
+  "r3_drop": {
+   "optionsToPlayersMs": {
+    "n": 38,
+    "p50": 23.8,
+    "p95": 25.1,
+    "max": 25.2
+   },
+   "optionsToPhoneMs": 192,
+   "votes": 40,
+   "failedVotes": [],
+   "voteToHostMs": {
+    "n": 39,
+    "p50": 1.8,
+    "p95": 2.9,
+    "max": 1108.9
+   },
+   "voteToAllPlayersMs": {
+    "n": 39,
+    "p50": 4.2,
+    "p95": 6.2,
+    "max": 1109.9
+   },
+   "resolveAfterLastVoteMs": {
+    "host": null,
+    "allPlayers": null,
+    "film": null
+   },
+   "fanout": {
+    "hostMessages": null,
+    "hostSentKB": null,
+    "playersReceivedKB": 10515,
+    "snapshotsPerPlayer": 40,
+    "snapshotKB": 7.16,
+    "hostStateWrites": null
+   },
+   "phone": {
+    "renders": 41
+   },
+   "converge": {
+    "hostVoted": 40,
+    "hostPlayers": 41,
+    "botsVotedSet": [
+     40
+    ],
+    "botsPlayersSet": [
+     41
+    ],
+    "ok": true
+   },
+   "resolved": false,
+   "dropped": {
+    "hard": 1,
+    "closed": 1
+   }
+  }
+ },
+ "reconnect": {
+  "firstSnapshotMs": 3011
+ },
+ "restart": {
+  "what": "server.mjs restart",
+  "hostBackMs": 224,
+  "playersBackMs": {
+   "n": 38,
+   "p50": 3024.6,
+   "p95": 3025.6,
+   "max": 3025.7
+  },
+  "playersNotBack": 0,
+  "filmAfterRestart": null,
+  "filmPositionLost": null,
+  "rosterKept": false,
+  "playersAfter": 0,
+  "phoneAskedToRegisterAgain": true
+ },
+ "hostFilm": {
+  "voting": {
+   "frames": 191,
+   "p50": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "max": 16.8,
+   "over50": 0,
+   "over100": 0,
+   "jankMs": 1,
+   "jsP99": 1.2,
+   "jsMax": 1.7,
+   "fps": 60,
+   "gapsOver1s": 0
+  },
+  "afterVote": {
+   "frames": 1071,
+   "p50": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "max": 33.2,
+   "over50": 0,
+   "over100": 0,
+   "jankMs": 22,
+   "jsP99": 1.8,
+   "jsMax": 16.5,
+   "fps": 59.9,
+   "gapsOver1s": 0
+  },
+  "filmStart": {
+   "frames": 0,
+   "p50": null,
+   "p95": null,
+   "p99": null,
+   "max": null,
+   "over50": 0,
+   "over100": 0,
+   "jankMs": 0,
+   "jsP99": null,
+   "jsMax": null,
+   "fps": null,
+   "gapsOver1s": 0
+  },
+  "longTasksVoting": {
+   "count": 0,
+   "totalMs": 0,
+   "worstMs": 0,
+   "over100": 0,
+   "worstSteps": []
+  },
+  "loafVoting": []
+ },
+ "hostTab": {
+  "longTasks": {
+   "count": 4,
+   "totalMs": 364,
+   "worstMs": 107,
+   "over100": 2,
+   "worstSteps": [
+    [
+     "film-start",
+     4,
+     107
+    ]
+   ]
+  },
+  "loafTop": [
+   {
+    "ms": 180.9,
+    "blockingMs": 0,
+    "step": "load",
+    "scripts": []
+   },
+   {
+    "ms": 163.2,
+    "blockingMs": 99.9,
+    "step": "film-start",
+    "scripts": [
+     [
+      147.8,
+      "FrameRequestCallback",
+      "",
+      ":-1"
+     ]
+    ]
+   },
+   {
+    "ms": 123.1,
+    "blockingMs": 60.2,
+    "step": "film-start",
+    "scripts": [
+     [
+      107.7,
+      "#document.onkeydown",
+      "",
+      "index.html?v=ny2027_1&t=1797608882725:2225843"
+     ]
+    ]
+   },
+   {
+    "ms": 116.5,
+    "blockingMs": 56.8,
+    "step": "film-start",
+    "scripts": [
+     [
+      104.5,
+      "#document.onkeydown",
+      "",
+      "index.html?v=ny2027_1&t=1797608882725:2225843"
+     ]
+    ]
+   },
+   {
+    "ms": 101.9,
+    "blockingMs": 51.6,
+    "step": "film-start",
+    "scripts": [
+     [
+      97.5,
+      "http://127.0.0.1:8892/repo/dist-new-year/index.html?v=ny2027_1&t=1797608882725",
+      "",
+      "index.html?v=ny2027_1&t=1797608882725:0"
+     ]
+    ]
+   },
+   {
+    "ms": 66.7,
+    "blockingMs": 3.7,
+    "step": "film-start",
+    "scripts": []
+   }
+  ]
+ },
+ "phone": {
+  "cpu": 4,
+  "voting": {
+   "frames": 191,
+   "p50": 16.7,
+   "p95": 16.7,
+   "p99": 16.8,
+   "max": 16.8,
+   "over50": 0,
+   "over100": 0,
+   "jankMs": 1,
+   "jsP99": 0.7,
+   "jsMax": 0.8,
+   "fps": 60,
+   "gapsOver1s": 0
+  },
+  "longTasks": {
+   "count": 3,
+   "totalMs": 218,
+   "worstMs": 83,
+   "over100": 0,
+   "worstSteps": [
+    [
+     "load",
+     2,
+     83
+    ],
+    [
+     "film-start",
+     1,
+     67
+    ]
+   ]
+  },
+  "loafTop": [
+   {
+    "ms": 191.5,
+    "blockingMs": 0,
+    "step": "load",
+    "scripts": []
+   },
+   {
+    "ms": 119,
+    "blockingMs": 68.8,
+    "step": "load",
+    "scripts": [
+     [
+      5.5,
+      "FORM#registerForm.onsubmit",
+      "",
+      "play.mjs?v=18peer:17294"
+     ]
+    ]
+   },
+   {
+    "ms": 83.2,
+    "blockingMs": 9.7,
+    "step": "film-start",
+    "scripts": [
+     [
+      13.6,
+      "EventSource.onmessage",
+      "",
+      "transport.mjs?v=18peer:3141"
+     ]
+    ]
+   },
+   {
+    "ms": 74.4,
+    "blockingMs": 19.6,
+    "step": "load",
+    "scripts": [
+     [
+      68.3,
+      "Response.json.then",
+      "",
+      "transport.mjs?v=18peer:5819"
+     ]
+    ]
+   },
+   {
+    "ms": 52,
+    "blockingMs": 0,
+    "step": "load",
+    "scripts": [
+     [
+      30.8,
+      "IMG[src=\"shared/ship_cistam_depth.png\"].onload",
+      "",
+      "depth_parallax_view.mjs:6483"
+     ],
+     [
+      6.3,
+      "FrameRequestCallback",
+      "",
+      ":-1"
+     ]
+    ]
+   }
+  ],
+  "glContexts": 1,
+  "texUploads": 2,
+  "texUploadMs": 28.9,
+  "liveTexMB": 3.5
+ },
+ "errors": {
+  "host": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ /favicon.ico",
+   "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING @ /api/events"
+  ],
+  "phone": [
+   "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING @ /api/events?playerId=p_41_6uz2q"
+  ],
+  "bots": []
+ },
+ "invariants": {
+  "completed": true,
+  "countsConverge": true,
+  "roundResolves": true,
+  "noHangOnDroppedPlayer": false,
+  "reconnectUnder10s": true,
+  "restartKeepsRoster": false,
+  "noPageErrors": true
+ },
+ "wallSec": 116
+}

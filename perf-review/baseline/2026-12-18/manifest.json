@@ -1,0 +1,45 @@
+{
+ "started": "2026-12-18T15:32:22.516Z",
+ "host": "darwin",
+ "node": "v24.22.1",
+ "git": "7840821",
+ "runs": [
+  {
+   "name": "film-previous-cpu1",
+   "code": 0
+  },
+  {
+   "name": "film-game-cpu1",
+   "code": 0
+  },
+  {
+   "name": "film-game-cpu4",
+   "code": 0
+  },
+  {
+   "name": "film-newyear-cpu1",
+   "code": 0
+  },
+  {
+   "name": "film-newyear-cpu4",
+   "code": 0
+  },
+  {
+   "name": "live-server-10",
+   "code": 0
+  },
+  {
+   "name": "live-server-40",
+   "code": 0
+  },
+  {
+   "name": "live-room-10",
+   "code": 0
+  },
+  {
+   "name": "live-room-40",
+   "code": 0
+  }
+ ],
+ "finished": "2026-12-18T15:53:03.447Z"
+}

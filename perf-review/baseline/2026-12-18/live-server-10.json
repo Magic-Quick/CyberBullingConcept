@@ -1,0 +1,363 @@
+{
+ "kind": "live",
+ "label": "live-server-10",
+ "mode": "server",
+ "players": 10,
+ "room": null,
+ "phoneCpu": 4,
+ "spreadMs": 2000,
+ "hostReadyMs": 10,
+ "join": {
+  "connectMs": null,
+  "registerMs": {
+   "n": 10,
+   "p50": 1.6,
+   "p95": 2.5,
+   "max": 4.1
+  },
+  "registerFailed": [],
+  "hostRosterMs": 780,
+  "hostOnline": 11
+ },
+ "rounds": {
+  "r1": {
+   "optionsToPlayersMs": {
+    "n": 10,
+    "p50": 154.8,
+    "p95": 155,
+    "max": 155
+   },
+   "optionsToPhoneMs": 243,
+   "votes": 12,
+   "failedVotes": [],
+   "voteToHostMs": {
+    "n": 11,
+    "p50": 1.4,
+    "p95": 17.7,
+    "max": 33.6
+   },
+   "voteToAllPlayersMs": {
+    "n": 11,
+    "p50": 2.4,
+    "p95": 2.8,
+    "max": 34.2
+   },
+   "resolveAfterLastVoteMs": {
+    "host": 4,
+    "allPlayers": 4,
+    "film": 13
+   },
+   "fanout": {
+    "hostMessages": null,
+    "hostSentKB": null,
+    "playersReceivedKB": 400,
+    "snapshotsPerPlayer": 13,
+    "snapshotKB": 3.12,
+    "hostStateWrites": null
+   },
+   "phone": {
+    "renders": 14
+   },
+   "converge": {
+    "hostVoted": 12,
+    "hostPlayers": 11,
+    "botsVotedSet": [
+     12
+    ],
+    "botsPlayersSet": [
+     11
+    ],
+    "ok": true
+   },
+   "resolved": true
+  },
+  "r3_drop": {
+   "optionsToPlayersMs": {
+    "n": 8,
+    "p50": 252.8,
+    "p95": 252.9,
+    "max": 252.9
+   },
+   "optionsToPhoneMs": 320,
+   "votes": 10,
+   "failedVotes": [],
+   "voteToHostMs": {
+    "n": 9,
+    "p50": 1.4,
+    "p95": 1.6,
+    "max": 84.9
+   },
+   "voteToAllPlayersMs": {
+    "n": 9,
+    "p50": 2.3,
+    "p95": 2.7,
+    "max": 85.3
+   },
+   "resolveAfterLastVoteMs": {
+    "host": null,
+    "allPlayers": null,
+    "film": null
+   },
+   "fanout": {
+    "hostMessages": null,
+    "hostSentKB": null,
+    "playersReceivedKB": 249,
+    "snapshotsPerPlayer": 10,
+    "snapshotKB": 3.14,
+    "hostStateWrites": null
+   },
+   "phone": {
+    "renders": 11
+   },
+   "converge": {
+    "hostVoted": 10,
+    "hostPlayers": 11,
+    "botsVotedSet": [
+     10
+    ],
+    "botsPlayersSet": [
+     11
+    ],
+    "ok": true
+   },
+   "resolved": false,
+   "dropped": {
+    "hard": 1,
+    "closed": 1
+   }
+  }
+ },
+ "reconnect": {
+  "firstSnapshotMs": 3005
+ },
+ "restart": {
+  "what": "server.mjs restart",
+  "hostBackMs": 120,
+  "playersBackMs": {
+   "n": 8,
+   "p50": 3033.4,
+   "p95": 3036.6,
+   "max": 3037.4
+  },
+  "playersNotBack": 0,
+  "filmAfterRestart": null,
+  "filmPositionLost": null,
+  "rosterKept": false,
+  "playersAfter": 0,
+  "phoneAskedToRegisterAgain": true
+ },
+ "hostFilm": {
+  "voting": {
+   "frames": 184,
+   "p50": 16.7,
+   "p95": 16.7,
+   "p99": 16.8,
+   "max": 16.8,
+   "over50": 0,
+   "over100": 0,
+   "jankMs": 1,
+   "jsP99": 1,
+   "jsMax": 1.1,
+   "fps": 60,
+   "gapsOver1s": 0
+  },
+  "afterVote": {
+   "frames": 1075,
+   "p50": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "max": 16.8,
+   "over50": 0,
+   "over100": 0,
+   "jankMs": 6,
+   "jsP99": 1.3,
+   "jsMax": 7.7,
+   "fps": 60,
+   "gapsOver1s": 0
+  },
+  "filmStart": {
+   "frames": 0,
+   "p50": null,
+   "p95": null,
+   "p99": null,
+   "max": null,
+   "over50": 0,
+   "over100": 0,
+   "jankMs": 0,
+   "jsP99": null,
+   "jsMax": null,
+   "fps": null,
+   "gapsOver1s": 0
+  },
+  "longTasksVoting": {
+   "count": 0,
+   "totalMs": 0,
+   "worstMs": 0,
+   "over100": 0,
+   "worstSteps": []
+  },
+  "loafVoting": []
+ },
+ "hostTab": {
+  "longTasks": {
+   "count": 3,
+   "totalMs": 240,
+   "worstMs": 86,
+   "over100": 0,
+   "worstSteps": [
+    [
+     "film-start",
+     3,
+     86
+    ]
+   ]
+  },
+  "loafTop": [
+   {
+    "ms": 179.1,
+    "blockingMs": 0,
+    "step": "load",
+    "scripts": []
+   },
+   {
+    "ms": 102.8,
+    "blockingMs": 38.3,
+    "step": "film-start",
+    "scripts": [
+     [
+      86.7,
+      "#document.onkeydown",
+      "",
+      "index.html?v=ny2027_1&t=1797608766280:2225843"
+     ]
+    ]
+   },
+   {
+    "ms": 92.1,
+    "blockingMs": 30.9,
+    "step": "film-start",
+    "scripts": [
+     [
+      79.3,
+      "#document.onkeydown",
+      "",
+      "index.html?v=ny2027_1&t=1797608766280:2225843"
+     ]
+    ]
+   },
+   {
+    "ms": 81.6,
+    "blockingMs": 27.2,
+    "step": "film-start",
+    "scripts": [
+     [
+      74.2,
+      "http://127.0.0.1:8892/repo/dist-new-year/index.html?v=ny2027_1&t=1797608766280",
+      "",
+      "index.html?v=ny2027_1&t=1797608766280:0"
+     ]
+    ]
+   },
+   {
+    "ms": 52.3,
+    "blockingMs": 0,
+    "step": "load",
+    "scripts": []
+   },
+   {
+    "ms": 51.5,
+    "blockingMs": 0,
+    "step": "film-start",
+    "scripts": [
+     [
+      7.8,
+      "FrameRequestCallback",
+      "",
+      ":-1"
+     ]
+    ]
+   }
+  ]
+ },
+ "phone": {
+  "cpu": 4,
+  "voting": {
+   "frames": 183,
+   "p50": 16.7,
+   "p95": 16.7,
+   "p99": 16.8,
+   "max": 16.8,
+   "over50": 0,
+   "over100": 0,
+   "jankMs": 1,
+   "jsP99": 0.5,
+   "jsMax": 0.8,
+   "fps": 60,
+   "gapsOver1s": 0
+  },
+  "longTasks": {
+   "count": 1,
+   "totalMs": 55,
+   "worstMs": 55,
+   "over100": 0,
+   "worstSteps": [
+    [
+     "load",
+     1,
+     55
+    ]
+   ]
+  },
+  "loafTop": [
+   {
+    "ms": 209.7,
+    "blockingMs": 0,
+    "step": "load",
+    "scripts": []
+   },
+   {
+    "ms": 63.5,
+    "blockingMs": 6.3,
+    "step": "load",
+    "scripts": [
+     [
+      55,
+      "Response.json.then",
+      "",
+      "transport.mjs?v=18peer:5819"
+     ]
+    ]
+   },
+   {
+    "ms": 58,
+    "blockingMs": 0,
+    "step": "load",
+    "scripts": []
+   }
+  ],
+  "glContexts": 1,
+  "texUploads": 2,
+  "texUploadMs": 22.6,
+  "liveTexMB": 3.5
+ },
+ "errors": {
+  "host": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ /favicon.ico",
+   "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING @ /api/events"
+  ],
+  "phone": [
+   "Failed to load resource: net::ERR_INCOMPLETE_CHUNKED_ENCODING @ /api/events?playerId=p_11_r5irw"
+  ],
+  "bots": []
+ },
+ "invariants": {
+  "completed": true,
+  "countsConverge": true,
+  "roundResolves": true,
+  "noHangOnDroppedPlayer": false,
+  "reconnectUnder10s": true,
+  "restartKeepsRoster": false,
+  "noPageErrors": true
+ },
+ "wallSec": 113
+}
