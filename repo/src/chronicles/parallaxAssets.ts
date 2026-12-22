@@ -28,6 +28,7 @@ const SYMMETRIC_WIDE_KEYS = [
   'retro_film_warp_daemon_polishing_spirit_v4',
   'retro_film_server_mold_human_teeth_2',
   'ai_lord_concert_arena_wide',
+  'new_year_2027/graphics/throne',
 ];
 export function depthProfile(asset:Asset|undefined):DepthProfile|undefined {
   const key=asset?.key??asset?.path;

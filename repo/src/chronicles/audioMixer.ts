@@ -89,6 +89,10 @@ export class AudioMixer {
   syncAmbience(playing:boolean,voiceActive=this.voiceActive):void{
     const entry=this.ambience;if(!entry)return;const {sound,project}=entry;
     sound.audio.loop=true;
+    // Loop only the authored excerpt, not the whole recording around it.
+    // The file itself wraps to zero, so a missing sourceOut needs no check here.
+    const from=sound.clip.sourceIn||0,end=sound.clip.sourceOut??Infinity;
+    if(sound.audio.currentTime<from-.02||sound.audio.currentTime>=end){sound.target=from;this.seek(sound);}
     sound.audio.volume=this.muted||!trackAllowed(project,sound.clip)?0:clamp((sound.clip.gain??.15)*this.musicVolume*(voiceActive?(sound.clip.voiceDuck??.25):1)*(this.oneShots.size?.2:1));
     this.transport(sound,playing,()=>this.ambience===entry);
   }
