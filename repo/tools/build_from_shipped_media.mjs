@@ -7,12 +7,15 @@
 //
 //   node repo/tools/build_from_shipped_media.mjs --out scratch/ue-new
 //   node repo/tools/build_from_shipped_media.mjs --project-from repo/dist-ue-blue-light --out scratch/blue-new
+//   --publish     compress only the frames this demo uses and leave out files that the published
+//                 site already takes from repo/dist-new-year/assets (as the committed demos do)
 //   --src <dir>   take repo/src from another checkout (for a "before" build)
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { compressFrames } from './webp_frames.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const argv = process.argv.slice(2);
@@ -22,6 +25,7 @@ const out = path.resolve(root, opt('--out', 'scratch/universe-explorer'));
 const sourceRepo = path.resolve(root, opt('--src', 'repo'));
 if (/(^|[\\/])Fin([\\/]|$)/.test(out)) throw new Error('Never write into Fin');
 
+const publish = argv.includes('--publish');
 const html = fs.readFileSync(path.join(from, 'index.html'), 'utf8');
 /** Balanced object literal around/after `start`, evaluated as plain data. */
 function literal(start) {
@@ -77,10 +81,13 @@ if (argv.includes('--project-from')) {
   fs.writeFileSync(path.join(repo, 'src/chronicles/universe-explorer-project.md'), vm.runInNewContext(html.slice(open, end + 1)));
 }
 console.log(`[restore] ${restored} media files${missing.length ? `, ${missing.length} not found: ${missing.slice(0, 5).join(', ')}` : ''}`);
-const run = args => { const r = spawnSync(process.execPath, args, { cwd: repo, stdio: 'inherit', env: { ...process.env } }); if (r.status) process.exit(r.status ?? 1); };
+const run = args => { const r = spawnSync(process.execPath, args, { cwd: repo, stdio: 'inherit', env: { ...process.env, ...(publish ? { FRAME_WEBP: '0' } : {}) } }); if (r.status) process.exit(r.status ?? 1); };
 if (argv.includes('--typecheck')) run(['node_modules/typescript/bin/tsc', '--noEmit']);
 run(['node_modules/vite/bin/vite.js', 'build', '--config', 'vite.universe-explorer.config.ts', '--configLoader', 'native', '--logLevel', 'warn']);
 run(['tools/patch_html.js', '--candidate', '--dist=dist-universe-explorer']);
+const built = path.join(repo, 'dist-universe-explorer');
+if (publish) await compressFrames([built], { usedOnly: true });
+const shared = path.join(root, 'repo/dist-new-year/assets');
 fs.rmSync(out, { recursive: true, force: true });
-fs.cpSync(path.join(repo, 'dist-universe-explorer'), out, { recursive: true, mode: fs.constants.COPYFILE_FICLONE });
+fs.cpSync(built, out, { recursive: true, mode: fs.constants.COPYFILE_FICLONE, filter: file => !publish || path.dirname(file) !== path.join(built, 'assets') || !fs.existsSync(path.join(shared, path.basename(file))) });
 console.log('[build] ' + path.relative(root, out));
