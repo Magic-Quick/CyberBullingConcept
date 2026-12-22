@@ -55,7 +55,8 @@ class RelayLink {
 }
 
 export function connectRelay(room,base){
-  const url=base+(room.host?'/host':'/play');
+  // The server before ny45 ignores the query.
+  const url=base+(room.host?'/host?tab='+encodeURIComponent(room.tab):'/play');
   const links=new Map();
   let socket=null;
   let startedAt=0;
@@ -65,6 +66,8 @@ export function connectRelay(room,base){
   let failures=0;                    // attempts in a row that never reached the room
   let wokeAt=-Infinity;
   let retry=null;
+  let replaced=false;
+  let wasLive=false;
 
   function open(){
     clearTimeout(retry);
@@ -99,6 +102,8 @@ export function connectRelay(room,base){
         room.relayBroadcast=msg.broadcast
           ? (data=>{ if(current.readyState===1)current.send(JSON.stringify({type:'data',to:'*',data})); })
           : null;
+        wasLive=true;
+        room.returned();
         room.status('LIVE · Игра открыта для участников','online');
       }else attach('host');
     }else if(msg.type==='waiting'){
@@ -115,10 +120,21 @@ export function connectRelay(room,base){
     const early=heardAt===startedAt;
     socket=null;
     probe=null;
-    if(room.host)room.relayBroadcast=null;
+    if(room.host){
+      room.relayBroadcast=null;
+      room.away();
+    }
     for(const link of [...links.values()])link.close(false);
     if(room.stopped)return;
-    room.status(code===4001?'Ведущий уже подключён. Закройте прежнюю вкладку ведущего.':'Восстанавливаем связь…','restoring');
+    if(code===4003){
+      // Another tab with this tab's id. Coming back would throw it out in turn.
+      replaced=true;
+      room.status('Игра открыта в другой вкладке. Чтобы вести отсюда, закройте её и обновите эту страницу.','waiting');
+      return;
+    }
+    room.status(code!==4001?'Восстанавливаем связь…'
+      :wasLive?'Восстанавливаем связь… Сервер ещё держит прежнее соединение, не закрывайте страницу.'
+      :'Ведущий уже подключён. Закройте прежнюю вкладку ведущего.','restoring');
     retry=setTimeout(open,pause(code,early));
   }
 
@@ -165,7 +181,7 @@ export function connectRelay(room,base){
 
   // The screen is on again, the tab is in front, or the device has a network.
   function wake(){
-    if(room.stopped)return;
+    if(room.stopped || replaced)return;
     wokeAt=Date.now();
     if(!socket)open();
     else if(socket.readyState===1)check(Math.min(patience,WAKE_ANSWER_MS));

@@ -7,6 +7,7 @@ const SEAT_WAIT_MS = 15000;
 const ONLINE_FRESH_MS = 10000;
 const LINK_DROP_MS = 35000;
 const HOST_QUIET_MS = 7000;
+const RETURN_MS = 10000;
 const PUBLISH_THROTTLE_MS = 220;
 
 export class BrowserRoom {
@@ -27,6 +28,7 @@ export class BrowserRoom {
     this.relayBroadcast = null;
     this.relay = null;
     this.heardAt = 0; // the last word from the relay, whoever it is about
+    this.held = null; // players who were here when the host's own link broke
     this.linkDropMs = LINK_DROP_MS + (this.host ? 0 : Math.random()*6000); // remotes must not reconnect all at once
     this.contest = null; // host bridge while a contest runs (contests/live/link.mjs)
   }
@@ -171,7 +173,7 @@ export class BrowserRoom {
     const close = () => {
       if (!this.links.delete(link)) return;
       if (this.host) {
-        if (link.playerId) this.publish();
+        if (link.playerId && !this.held) this.publish();
       } else if (this.link === link) {
         this.link = null;
         for (const finish of [...this.pending.values()]) finish({ok:false,code:'OFFLINE',error:'Связь прервана. Повторите попытку.'});
@@ -198,7 +200,7 @@ export class BrowserRoom {
       if (msg.type === 'register' && typeof msg.name === 'string') {
         this.dropOldLink(link,msg.tab);
         const current = this.state.players.find(p=>p.id===link.playerId);
-        const online = this.online();
+        const online = this.connected();
         if (current) online.delete(current.id);
         result = registerPlayer(this.state,current?.name ?? msg.name,current?.token ?? msg.token,[],online);
         if (result.ok) {
@@ -233,7 +235,20 @@ export class BrowserRoom {
     }
   }
 
+  // Everyone the game waits for. While the host is cut off, and until the
+  // remotes have had time to come back, those who were here still count:
+  // otherwise the question would close without them.
   online() {
+    const online = this.connected();
+    if (this.held && Date.now() > this.held.until) this.held = null;
+    if (this.held) for (const id of this.held.ids) online.add(id);
+    return online;
+  }
+
+  away() { this.held = {ids:this.online(), until:Infinity}; }
+  returned() { if (this.held) this.held.until = Date.now() + RETURN_MS; }
+
+  connected() {
     // With a relay, silence is counted up to its last word: when nothing at all
     // is heard, it is the host who is cut off, not the players.
     const now = this.heardAt || Date.now();

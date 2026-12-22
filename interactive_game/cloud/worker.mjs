@@ -13,20 +13,30 @@ export default {
 // The host owns the game state. Only the authenticated socket of each connection
 // can address its peer. Never forward a controller-supplied sender id.
 export class GameRoom extends DurableObject {
-  host() { return this.ctx.getWebSockets('host').find(s=>s.readyState===1); }
+  host() { return this.ctx.getWebSockets('host').find(s=>s.readyState===1 && !s.deserializeAttachment()?.replaced); }
   send(s,data) { if(s?.readyState===1) s.send(JSON.stringify(data)); }
   fetch(request) {
-    const host=new URL(request.url).pathname==='/host';
+    const url=new URL(request.url);
+    const host=url.pathname==='/host';
+    // The host's tab names itself (shared/relay.mjs); older pages do not.
+    const tab=host && url.searchParams.get('tab')?.slice(0,64) || null;
     const [client,socket]=Object.values(new WebSocketPair());
     const response=new Response(null,{status:101,webSocket:client});
-    if(host && this.host()){
+    const present=host && this.host();
+    if(present && tab && present.deserializeAttachment().tab===tab){
+      // The same tab over a new network: its old connection is dead, but may
+      // take minutes to look so. Remotes sign in again, as after any host break.
+      present.serializeAttachment({id:'host',tab,replaced:true});
+      present.close(4003,'Replaced by the same tab');
+      for(const player of this.ctx.getWebSockets('player'))this.send(player,{type:'waiting'});
+    }else if(present){
       socket.accept();
       socket.close(4001,'Host already present');
       return response;
     }
     const id=host?'host':crypto.randomUUID();
     this.ctx.acceptWebSocket(socket,[host?'host':'player', 'id:'+id]);
-    socket.serializeAttachment({id});
+    socket.serializeAttachment(host?{id,tab}:{id});
     if(host){
       this.send(socket,{type:'ready',broadcast:true});
       for(const player of this.ctx.getWebSockets('player')) this.join(socket,player);
