@@ -389,115 +389,115 @@
     {
       "id": "image:ny.kurants_gemini",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/kurants_gemini.jpeg",
+      "path": "media/interactive/new_year_2027/graphics/kurants_gemini.webp",
       "label": "kurants_gemini"
     },
     {
       "id": "image:ny.throne",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/throne.png",
+      "path": "media/interactive/new_year_2027/graphics/throne.webp",
       "label": "throne"
     },
     {
       "id": "image:ny.book",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/book.png",
+      "path": "media/interactive/new_year_2027/graphics/book.webp",
       "label": "book"
     },
     {
       "id": "image:ny.face",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/face.png",
+      "path": "media/interactive/new_year_2027/graphics/face.webp",
       "label": "face"
     },
     {
       "id": "image:ny.eyes",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/eyes.png",
+      "path": "media/interactive/new_year_2027/graphics/eyes.webp",
       "label": "eyes"
     },
     {
       "id": "image:ny.r2a",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/r2a.png",
+      "path": "media/interactive/new_year_2027/graphics/r2a.webp",
       "label": "r2a"
     },
     {
       "id": "image:ny.r2b",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/r2b.png",
+      "path": "media/interactive/new_year_2027/graphics/r2b.webp",
       "label": "r2b"
     },
     {
       "id": "image:ny.r3a",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/r3a.png",
+      "path": "media/interactive/new_year_2027/graphics/r3a.webp",
       "label": "r3a"
     },
     {
       "id": "image:ny.r3b",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/r3b.png",
+      "path": "media/interactive/new_year_2027/graphics/r3b.webp",
       "label": "r3b"
     },
     {
       "id": "image:ny.end1",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/end1.png",
+      "path": "media/interactive/new_year_2027/graphics/end1.webp",
       "label": "end1"
     },
     {
       "id": "image:ny.end2",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/end2.png",
+      "path": "media/interactive/new_year_2027/graphics/end2.webp",
       "label": "end2"
     },
     {
       "id": "image:ny.end3",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/end3.png",
+      "path": "media/interactive/new_year_2027/graphics/end3.webp",
       "label": "end3"
     },
     {
       "id": "image:ny.intro",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/intro.png",
+      "path": "media/interactive/new_year_2027/graphics/intro.webp",
       "label": "intro"
     },
     {
       "id": "image:ny.r1blur",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/r1blur.png",
+      "path": "media/interactive/new_year_2027/graphics/r1blur.webp",
       "label": "r1blur"
     },
     {
       "id": "image:ny.r2blur",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/r2blur.png",
+      "path": "media/interactive/new_year_2027/graphics/r2blur.webp",
       "label": "r2blur"
     },
     {
       "id": "image:ny.r2clean",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/r2clean.png",
+      "path": "media/interactive/new_year_2027/graphics/r2clean.webp",
       "label": "r2clean"
     },
     {
       "id": "image:ny.r3blur",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/r3blur.png",
+      "path": "media/interactive/new_year_2027/graphics/r3blur.webp",
       "label": "r3blur"
     },
     {
       "id": "image:ny.r3clean",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/r3clean.png",
+      "path": "media/interactive/new_year_2027/graphics/r3clean.webp",
       "label": "r3clean"
     },
     {
       "id": "image:ny.toxie",
       "kind": "image",
-      "path": "media/interactive/new_year_2027/graphics/toxie.png",
+      "path": "media/interactive/new_year_2027/graphics/toxie.webp",
       "label": "toxie"
     },
     {
