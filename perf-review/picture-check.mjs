@@ -21,7 +21,9 @@ const sleep = ms => new Promise(done => setTimeout(done, ms));
 if (shots) fs.mkdirSync(shots, { recursive: true });
 
 const WATCH = () => {
-  const app = window.__chroniclesApp, base = u => (u || '').split('/').pop(), W = window.__watch = { empty: 0, frames: 0, bad: [], cuts: [], history: [] };
+  const app = window.__chroniclesApp, base = u => (u || '').split('/').pop(), W = window.__watch = { empty: 0, frames: 0, bad: [], cuts: [], history: [], asked: [] };
+  // Jumps can change the picture several times between two frames; those pictures were asked for too.
+  new MutationObserver(list => { for (const m of list) { const name = base(m.oldValue); if (name && !W.asked.includes(name)) W.asked.push(name); } }).observe(app.frame, { attributes: true, attributeFilter: ['src'], attributeOldValue: true });
   const look = () => {
     const img = app.frame, canvas = app.picture.depth.canvas, video = app.picture.video, wanted = !video.hidden && app.picture.image.hidden ? 'video' : base(img.getAttribute('src'));
     const active = !app.picture.element.hidden && (!img.hidden || !video.hidden) && app.phase !== 'idle';
@@ -32,7 +34,7 @@ const WATCH = () => {
         .map(e => e.tagName === 'IMG' ? base(e.getAttribute('src')) : e === canvas ? base(canvas.dataset.depthSource) : e.tagName === 'VIDEO' ? 'video' : 'still');
       const before = Boolean(document.querySelector('.chronicles-previous-picture'));
       if (!shown.length && !before) W.empty++;
-      for (const name of shown) if (name !== 'still' && !W.history.includes(name)) W.bad.push(name);
+      for (const name of shown) if (name !== 'still' && !W.history.includes(name) && !W.asked.includes(name)) W.bad.push(name);
       const top = shown.at(-1); if (W.cuts.at(-1)?.shown !== top) W.cuts.push({ at: +app.time.toFixed(2), scene: app.sceneId, wanted, shown: top });
     }
     requestAnimationFrame(look);

@@ -80,6 +80,13 @@ node weak-pc.mjs --page $P --runs 3                                        # о�
 | `fps`, `fpsAfterDepthOff` | Кадры в секунду за весь прогон / после отключения глубины |
 | `depthOffAfterS` | Сколько секунд глубина рисовалась до отключения. `null` — не отключалась |
 
+`picture-check.mjs` проходит всё, что меняет картинку: склейки, паузу, прыжки по таймлайну, шторку, видеовставку. На каждом кадре он проверяет, что экран не пуст и что показан текущий или предыдущий кадр, но не будущий. С `--compare` снимает одни и те же моменты двух сборок и считает разницу изображений.
+
+```bash
+node picture-check.mjs --page $P                      # и ещё раз с --query depth=0
+node picture-check.mjs --page $P --compare scratch/old/index.html
+```
+
 Сборка демо из исходников без библиотеки автора: `node repo/tools/build_from_shipped_media.mjs --out scratch/ue-new`.
 
 ## Набор сценариев
@@ -207,6 +214,8 @@ node compare.mjs baseline/2026-12-18 baseline/2026-12-18 --pair film-previous-cp
 | `compare.mjs`, `thresholds.json` | Сравнение с базой, пороги |
 | `diag-scene.mjs`, `diag-timeline.mjs`, `live/lost-tap-probe.mjs` | Точечные проверки: профиль кадра, таймлайн, потерянные нажатия |
 | `scenarios/film-chronicles.mjs`, `scenarios/film-legacy.mjs` | Сценарии фильма v2.x / v1.0 |
+| `picture-check.mjs` | Смена кадров, пауза, перемотка, шторка, видеовставка; сравнение вида двух сборок |
+| `lib/site-server.mjs` | Локальный сервер с правилом общей папки `assets/` и ограничением скорости |
 | `lib/instrument.js` | Код, внедряемый в страницу: кадры, long tasks, LoAF, WebGL, память текстур, медиа |
 | `lib/stats.mjs`, `lib/summary.mjs` | Статистика и сводка |
 | `live/bots.html`, `live/node-bots.mjs`, `live/host-probe.js` | Игроки WebRTC, игроки сервера, счётчики вкладки ведущего |

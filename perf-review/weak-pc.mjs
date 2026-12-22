@@ -8,6 +8,7 @@
 //   node weak-pc.mjs --page … --mbps 10 --query depth=0                             # depth off by hand
 //   node weak-pc.mjs --page … --gl slow                                             # weak card that does not report itself as software
 // Flags: --runs 3  --seconds 24  --reduced (prefers-reduced-motion)  --out f.json  --shots dir
+//        --start NY-LORD@0 (begin with a jump to a chapter)
 //        --scale 2 (page zoom of a high-density screen)  --port 8895
 // Runs are strictly sequential: parallel runs would measure each other.
 import { chromium } from 'playwright-core';
@@ -50,13 +51,14 @@ function brightness(png) {
   return sum / (rows * width * 3);
 }
 
-const PROBE = () => {
+const PROBE = start => {
   const app = window.__chroniclesApp, S = window.__weak = { samples: [], gaps: [], frames: 0, started: performance.now(), wanted: [] };
   const base = u => (u || '').split('/').pop();
   let last = performance.now();
   const raf = now => { S.frames++; S.gaps.push(+(now - last).toFixed(1)); last = now; requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
   app.overlayButton.click();
+  if (start) { const [scene, at] = start.split('@'); app.seekRecorded(app.project.sequence.findIndex(n => n.sceneId === scene), Number(at || 0)); app.play(); }
   let counted = 0;
   setInterval(() => {
     const img = app.frame, canvas = app.picture.depth.canvas, video = app.picture.video;
@@ -96,7 +98,7 @@ async function once(index) {
     await page.goto(`http://127.0.0.1:${port}/${pagePath}${query ? '?' + query : ''}`, { waitUntil: 'commit', timeout: 60000 });
     await page.waitForFunction(() => window.__chroniclesApp && window.__movieAppReady && !window.__chroniclesApp.overlayButton.disabled, null, { timeout: 60000, polling: 50 });
     const readyS = (Date.now() - begin) / 1000;
-    await page.evaluate(PROBE);
+    await page.evaluate(PROBE, opt('--start'));
     const pixels = [], start = Date.now(), shots = opt('--shots');
     if (shots) fs.mkdirSync(shots, { recursive: true });
     while (Date.now() - start < seconds * 1000) {
