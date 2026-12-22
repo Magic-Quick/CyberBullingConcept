@@ -7,11 +7,14 @@ export const MAX_QUESTION = 220;
 export const MAX_OPTION = 80;
 export const MAX_ANSWER = 80;   // the remote sends no more
 export const MAX_WORD = 16;     // the film's board, one line
+export const MAX_NICKNAME = 30; // a narrow column of the card with four groups
 
 const SHOWS = [
   { show: 'millionaire', kind: 'choice', name: 'Миллионер', test: /миллион/i },
   { show: 'pole_chudes', kind: 'word', name: 'Поле чудес', test: /пол[ея]\s*чудес/i },
   { show: 'chgk', kind: 'free', name: 'Что? Где? Когда?', test: /что\W*где|чгк|свободн/i },
+  // No right answer and no points; the film shows it as a Millionaire question.
+  { show: 'millionaire', kind: 'choice', groups: true, name: 'Лорд делит на группы', test: /дел[а-яё]*\s+на\s+групп/i },
 ];
 const COLUMNS = {
   round: 'Раунд', type: 'Тип', question: 'Вопрос', options: 'Варианты', answer: 'Ответ', reactions: 'Реакции ИИ-Лорда',
@@ -76,8 +79,21 @@ function parseReactions(cell, fail) {
     const [, caption, letter, text] = /^([^:(]{3,40}?)\s*(?:\(\s*([A-Da-dА-Да-дСс])\s*\))?\s*:\s*(.*)$/u.exec(line) ?? [];
     const event = REACTIONS[caption?.toLowerCase()];
     if (event) lines.push({ event, letter: letter?.toUpperCase(), text });
-    else if (letter || !lines.length || caption && /^[А-ЯЁ][а-яё]+( [а-яё]+){0,3}$/u.test(caption))
+    else if (letter || !lines.length || /^группа\s/i.test(line) || caption && /^[А-ЯЁ][а-яё]+( [а-яё]+){0,3}$/u.test(caption))
       fail(`в столбце «${COLUMNS.reactions}» непонятная подпись «${line.slice(0, 40)}…». Каждая реакция начинается с одной из подписей: ${Object.keys(REACTIONS).filter(k => k !== 'пустой ввод').join(', ')}`);
+    else lines.at(-1).text += ' ' + line;   // a line broken inside the cell
+  }
+  return lines;
+}
+
+/** «Группа A (старожилы): текст»: what the lord says about those who chose A, and what he calls them. */
+function parseGroups(cell, fail) {
+  const lines = [];
+  for (const line of cell.split('\n').map(oneLine).filter(Boolean)) {
+    const [, letter, nickname = '', text] = /^группа\s*([^\s:()]+)\s*(?:\(([^()]*)\))?\s*:\s*(.*)$/iu.exec(line) ?? [];
+    if (letter) lines.push({ letter: letter.toUpperCase(), nickname: nickname.trim(), text });
+    else if (!lines.length || /^группа\s|^[А-ЯЁ][а-яё]+( [а-яё]+){0,3}\s*:/iu.test(line))
+      fail(`в столбце «${COLUMNS.reactions}» непонятная подпись «${line.slice(0, 40)}…». Комментарий к группе пишется так: «Группа A (прозвище): текст», прозвище в скобках необязательно`);
     else lines.at(-1).text += ' ' + line;   // a line broken inside the cell
   }
   return lines;
@@ -117,11 +133,13 @@ export function readQuestions(text) {
       else seen.set(key, number);
     }
     const item = {
-      row: number, id: /NY-R\d+/i.exec(line('round'))?.[0].toUpperCase(), show: show?.show, kind: show?.kind, question,
+      row: number, id: /NY-R\d+/i.exec(line('round'))?.[0].toUpperCase(), show: show?.show, kind: show?.kind, ...show?.groups && { groups: true }, question,
       intro: line('intro'), context: line('context'), story: line('story'), picture: line('picture'),
     };
     const answer = line('answer');
-    if (!answer) fail('нет правильного ответа');
+    if (show?.groups) {
+      if (answer) fail(`у рубрики «${show.name}» нет правильного ответа, а в столбце «${COLUMNS.answer}» написано «${answer}». Очистите эту ячейку`);
+    } else if (!answer) fail('нет правильного ответа');
     if (show?.kind === 'choice') {
       let { labels, texts } = parseOptions(cell('options'));
       const latin = labels.map(l => LATIN[l] ?? l).join('') === 'ABCD'.slice(0, labels.length);
@@ -135,16 +153,19 @@ export function readQuestions(text) {
         texts.forEach((t, i) => { if (t.length > MAX_OPTION) fail(`вариант ${'ABCD'[i]} слишком длинный для пульта: ${t.length} знаков, а помещается ${MAX_OPTION}`); });
         if (!labels.length) labels = [...'ABCD'].slice(0, texts.length);
         const place = letter => labels.indexOf(latin ? LATIN[letter] ?? letter : letter);
-        const [, letter, rest] = /^([A-Da-dА-Да-дСс])(?:\s*[).:]\s*(.*))?$/u.exec(answer) ?? [];
-        let right = texts.findIndex(t => sameKey(t) === sameKey(answer));
-        if (right < 0 && letter) {
-          right = place(letter.toUpperCase());
-          if (rest && right >= 0 && sameKey(texts[right]) !== sameKey(rest)) right = -1;
-        }
-        if (answer && right < 0) fail(`правильный ответ «${answer}» не совпадает ни с одним вариантом`);
-        item.options = texts.map((t, i) => ({ id: 'ABCD'[i], text: t, correct: i === right }));
-        item.answer = 'ABCD'[right];
         item.letter = letter => 'ABCD'[place(letter)];
+        if (show.groups) item.options = texts.map((t, i) => ({ id: 'ABCD'[i], text: t }));
+        else {
+          const [, letter, rest] = /^([A-Da-dА-Да-дСс])(?:\s*[).:]\s*(.*))?$/u.exec(answer) ?? [];
+          let right = texts.findIndex(t => sameKey(t) === sameKey(answer));
+          if (right < 0 && letter) {
+            right = place(letter.toUpperCase());
+            if (rest && right >= 0 && sameKey(texts[right]) !== sameKey(rest)) right = -1;
+          }
+          if (answer && right < 0) fail(`правильный ответ «${answer}» не совпадает ни с одним вариантом`);
+          item.options = texts.map((t, i) => ({ id: 'ABCD'[i], text: t, correct: i === right }));
+          item.answer = 'ABCD'[right];
+        }
       }
     } else if (show?.kind === 'word' && answer) {
       const word = answer.toLocaleUpperCase('ru');
@@ -165,7 +186,16 @@ export function readQuestions(text) {
       }
     }
     item.reactions = {};
-    for (const { event, letter, text } of parseReactions(cell('reactions'), fail)) {
+    if (show?.groups) for (const { letter, nickname, text } of parseGroups(cell('reactions'), fail)) {
+      if (!item.letter) continue;   // the options themselves are wrong
+      const id = item.letter(letter), option = item.options.find(o => o.id === id);
+      if (!option) { fail(`есть комментарий к группе ${letter}, а такого варианта нет`); continue; }
+      if (nickname.length > MAX_NICKNAME) fail(`прозвище группы ${letter} слишком длинное: ${nickname.length} знаков, а помещается ${MAX_NICKNAME}`);
+      if (nickname && option.nickname && nickname !== option.nickname) fail(`у группы ${letter} два разных прозвища: «${option.nickname}» и «${nickname}»`);
+      if (nickname) option.nickname = nickname;
+      const variants = text.split(/\s\/\s/).map(oneLine).filter(Boolean);
+      if (variants.length) (item.reactions['group.' + id] ??= []).push(...variants);
+    } else for (const { event, letter, text } of parseReactions(cell('reactions'), fail)) {
       let name = event;
       if (letter) {
         if (show?.kind === 'choice' && !item.letter) continue;   // the options themselves are wrong
@@ -181,6 +211,7 @@ export function readQuestions(text) {
     questions.push(item);
   });
   if (!questions.length && !errors.length) errors.push('В таблице нет ни одного вопроса');
+  if (questions.length && questions.every(q => q.groups)) errors.push('В таблице только рубрика «Лорд делит на группы», а она не даёт очков. Добавьте хотя бы один вопрос с правильным ответом: от него зависит концовка');
   if (questions.length > MAX_QUESTIONS) errors.push(`В таблице вопросов: ${questions.length}. Игра рассчитана не больше чем на ${MAX_QUESTIONS}`);
   return { questions: errors.length ? [] : questions, errors };
 }

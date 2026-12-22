@@ -176,3 +176,65 @@ test('файл с переводами строк Windows остаётся та�
   assert.equal(run(table, windows).markdown, windows);
   assert.equal(run(example, windows).markdown, run(example).markdown.replace(/\n/g, '\r\n'));
 });
+
+// ---- «Лорд делит на группы»
+const groups = decodeTable(read('tools/chronicles/testdata/questions_groups_6.csv'));
+const divide = (change = {}) => choice({ type: 'Лорд делит на группы', question: 'Давно вы здесь?', options: 'A) Давно; B) Недавно', answer: '', ...change });
+const withScore = (...items) => one(choice(), ...items);
+
+test('рубрика «Лорд делит на группы»: прозвища, комментарии и фразы по умолчанию', () => {
+  const result = run(groups), { stops, utterances, sequence } = result.project;
+  const say = id => utterances.find(u => u.id === id).text;
+  assert.deepEqual(stops.map(s => Boolean(s.game.groups)), [true, false, true, true, false, true]);
+  assert.deepEqual(sequence.filter(n => n.kind === 'stop').map(n => n.stopId), stops.map(s => s.id));
+  const [first, , , fourth] = stops.map(s => s.game);
+  assert.equal(first.show, 'millionaire');
+  assert.equal(first.answer, undefined);
+  assert.deepEqual(first.options, [{ id: 'A', text: 'Больше трёх лет', nickname: 'старожилы' }, { id: 'B', text: 'От года до трёх', nickname: 'середняки' }, { id: 'C', text: 'Меньше года', nickname: 'новички' }]);
+  assert.deepEqual(Object.keys(first.reactions), ['group.A', 'group.B', 'group.C']);
+  assert.equal(say(first.reactions['group.A'][0]), 'Первая реплика про группу A.');
+  assert.deepEqual(fourth.options.map(o => o.nickname), [undefined, 'сони', undefined, undefined]);
+  assert.deepEqual(fourth.reactions['group.B'].map(say), ['Реплика про группу B.', 'Другая реплика про группу B.']);
+  assert.deepEqual(fourth.reactions['group.D'].map(say), ['Реплика про группу D с переносом строки.']);
+  assert.deepEqual(fourth.reactions['group.A'].map(say), ['Эта группа выбрала: Слушаю куранты.']);
+  assert.deepEqual(result.report.find(q => q.number === '4').added, ['group.A', 'group.C']);
+  // A nickname is for the screen when the lord gets there: no line spoken before the count has it.
+  for (const { game } of stops) for (const { nickname } of game.options ?? []) if (nickname) assert.ok(game.introIds.every(id => !say(id).includes(nickname)));
+  const again = run(groups, result.markdown);
+  assert.equal(again.changed, false);
+  assert.equal(run(table, result.markdown).project.stops.length, 3);
+});
+
+test('рубрика: русская раскладка, правка прозвища и смена типа у того же вопроса', () => {
+  const source = change => withScore(divide(change));
+  const first = run(source({ options: 'А) Давно; В) Недавно', reactions: 'группа В (новички): Рады вам.' }));
+  const game = p => p.stops[1].game;
+  assert.deepEqual(game(first.project).options.map(o => o.nickname), [undefined, 'новички']);
+  const renamed = run(source({ reactions: 'Группа B (юнги): Рады вам.' }), first.markdown).project;
+  assert.equal(game(renamed).options[1].nickname, 'юнги');
+  assert.equal(renamed.stops[1].id, first.project.stops[1].id);
+  const scored = run(source({ type: 'Миллионер', answer: 'A' }), first.markdown).project;
+  assert.equal(game(scored).groups, undefined);
+  assert.equal(game(scored).answer, 'A');
+  assert.ok(!Object.keys(game(scored).reactions).some(event => event.startsWith('group.')));
+});
+
+const BAD_GROUPS = {
+  'заполнен ответ': [{ answer: 'A' }, /^Строка 3: у рубрики «Лорд делит на группы» нет правильного ответа, а в столбце «Ответ» написано «A»\. Очистите эту ячейку$/],
+  'один вариант': [{ options: 'A) Давно' }, /^Строка 3: вариантов ответа 1, а нужно от 2 до 4/],
+  'группа без варианта': [{ reactions: 'Группа C (юнги): Рады.' }, /^Строка 3: есть комментарий к группе C, а такого варианта нет$/],
+  'непонятная буква': [{ reactions: 'Группа Ж: Рады.' }, /^Строка 3: есть комментарий к группе Ж, а такого варианта нет$/],
+  'длинное прозвище': [{ reactions: `Группа A (${'ы'.repeat(31)}): Рады.` }, /^Строка 3: прозвище группы A слишком длинное: 31 знаков, а помещается 30$/],
+  'два прозвища': [{ reactions: 'Группа A (юнги): Раз.\nГруппа A (коки): Два.' }, /^Строка 3: у группы A два разных прозвища: «юнги» и «коки»$/],
+  'чужая подпись': [{ reactions: 'Группа A: Раз.\nВерно: Да.' }, /^Строка 3: в столбце «Реакции ИИ-Лорда» непонятная подпись «Верно: Да\.…»\. Комментарий к группе пишется так: «Группа A \(прозвище\): текст»/],
+};
+for (const [name, [change, message]] of Object.entries(BAD_GROUPS)) test('ошибка в рубрике с группами: ' + name, () => {
+  const { errors } = readQuestions(withScore(divide(change)));
+  assert.equal(errors.length, 1, errors.join('\n'));
+  assert.match(errors[0], message);
+});
+
+test('комментарий к группе у обычного вопроса и таблица из одних рубрик не проходят', () => {
+  assert.match(readQuestions(one(choice({ reactions: 'Верно: Да.\nГруппа A (юнги): Рады.' }))).errors.join('\n'), /^Строка 2: .*непонятная подпись «Группа A \(юнги\)/);
+  assert.match(readQuestions(one(divide())).errors.join('\n'), /^В таблице только рубрика «Лорд делит на группы»/);
+});
