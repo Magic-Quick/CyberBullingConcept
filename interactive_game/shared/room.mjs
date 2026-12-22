@@ -6,6 +6,7 @@ const PING_INTERVAL_MS = 3000;
 const SEAT_WAIT_MS = 15000;
 const ONLINE_FRESH_MS = 10000;
 const LINK_DROP_MS = 35000;
+const HOST_QUIET_MS = 7000;
 const PUBLISH_THROTTLE_MS = 220;
 
 export class BrowserRoom {
@@ -73,9 +74,14 @@ export class BrowserRoom {
         }
       }
     }, PING_INTERVAL_MS);
+    if (!this.host) this.quietTimer = setInterval(() => {
+      if (this.relay?.asking) return; // it may be this side that is cut off
+      if (this.link?.open && Date.now() - this.link.lastSeen > HOST_QUIET_MS) this.status('Ожидаем ведущего…','waiting');
+    }, 1000);
     addEventListener('pagehide', () => {
       this.stopped = true;
       clearInterval(this.timer);
+      clearInterval(this.quietTimer);
       clearTimeout(this.retry);
       clearTimeout(this.broadcastTimer);
       this.peer?.destroy();
@@ -156,6 +162,9 @@ export class BrowserRoom {
         link.send({type:'state', snapshot:this.buildControllerSnapshot(buildPublicSnapshot(this.state,this.online()), true)});
       }
       else {
+        // The relay opens a link even to a host who has just vanished:
+        // "online" waits for the first word from the host (see 'data').
+        this.status('Ожидаем ведущего…','waiting');
         if (this.identity) this.resume(link);
       }
     });

@@ -8,7 +8,7 @@ const TOKEN_KEY = 'plbx_live_player_token_v1';
 const PLAYER_KEY = 'plbx_live_player_info_v1';
 
 const transport = new LiveGameTransport();
-const LINK_TEXT = { online: 'LIVE', restoring: 'Восстанавливаем связь…', waiting: 'Ожидаем ведущего…' };
+const LINK_TEXT = { online: 'На связи', restoring: 'Восстанавливаем связь…', waiting: 'Ждём ведущего…' };
 const depthView = new PlayerDepthParallax();
 let myPlayer = null;
 let myToken = localStorage.getItem(TOKEN_KEY) || '';

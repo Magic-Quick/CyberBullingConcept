@@ -9,6 +9,7 @@
 const TICK_MS = 500;
 const QUIET_MS = 5000;               // the host pings every 3 s
 const IDLE_QUIET_MS = 15000;         // a remote without a host has nobody to hear
+const DOUBT_MS = 2000;               // the remote says so before the socket is given up
 const ANSWER_MS = 3500;
 const WAKE_ANSWER_MS = 2500;         // the screen is on again, the player is looking
 const ANSWER_MAX_MS = 14000;
@@ -150,6 +151,7 @@ export function connectRelay(room,base){
     if(socket.readyState!==1){
       if(now-startedAt>CONNECT_MS)abandon();
     }else if(probe){
+      if(!room.host && now-probe.at>DOUBT_MS)room.status('Восстанавливаем связь…','restoring');
       if(now-probe.at<=probe.limit)return;
       // After a long pause of the page the answer may be waiting in the queue.
       const asked=probe;
@@ -179,5 +181,5 @@ export function connectRelay(room,base){
     socket?.close();
   });
   open();
-  return { check, get socket(){return socket;} };
+  return { check, get socket(){return socket;}, get asking(){return !!probe;} };
 }
