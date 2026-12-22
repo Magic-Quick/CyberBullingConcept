@@ -1,5 +1,5 @@
-import { GAME_CONFIG, ROUNDS, ENDINGS, pickEndingByScore } from './game_data.mjs?v=ny43';
-import { TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny43';
+import { GAME_CONFIG, ROUNDS, ENDINGS, pickEndingByScore } from './game_data.mjs?v=ny44';
+import { TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny44';
 
 export function normalizeName(name) {
   return String(name || '').trim().replace(/\s+/g, ' ');
@@ -730,6 +730,7 @@ export function resetSession(state, keepPlayers = true, whitelistConfig = null) 
   if (keepPlayers) fresh.teamCount = state.teamCount ?? 2;
   fresh.nextPlayerNumber = nextNum;
   Object.assign(state, fresh);
+  delete state.contest;
   return { ok: true };
 }
 
@@ -794,5 +795,7 @@ export function buildPublicSnapshot(state, onlineSet = null) {
       correctAudioKey: round.correctAudioKey,
       wrongAudioKey: round.wrongAudioKey,
     } : null,
+    // Optional contest (contests/live/link.mjs); absent unless the host started one.
+    ...(state.contest?.pub ? { contest: state.contest.pub } : {}),
   };
 }

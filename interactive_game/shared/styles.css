@@ -1281,7 +1281,7 @@ html, body {
 .teams-head {display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .teams-head .sidebar-section-title {border:0;padding:0}
 .teams-controls {display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.teams-controls[hidden],.team-badge[hidden] {display:none}
+.teams-controls[hidden],.team-badge[hidden],#contestBtn[hidden],#contestMenu[hidden] {display:none}
 .teams-controls .btn[data-team-count][aria-pressed="true"] {background:var(--cyan);border-color:var(--cyan);color:#04110f;font-weight:800}
 .teams-hint,.teams-empty {color:var(--dim);font-size:13px}
 .team-columns {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin-top:10px}
