@@ -1,6 +1,8 @@
 import type { Scene } from './model';
 import type { DepthProfile } from './parallaxAssets';
-import { DepthParallax } from './DepthParallax';
+import { DepthParallax, type UpcomingPicture } from './DepthParallax';
+import { DepthPolicy, pageDepthOverride } from './depthPolicy';
+import { PicturePreloader } from './picturePreload';
 import type { DepthMotion } from './depthGeometry';
 
 /** Original five 2.4 s optical wipes, driven by film time so pause/seek remain exact. */
@@ -16,9 +18,13 @@ export class MoviePicture {
     for(const url of new Set(urls)){
       if(this.downloads.signal.aborted)return;
       try{
-        const response=await fetch(url,{signal:this.downloads.signal});
-        if(!response.ok)continue;
-        const data=await response.blob();
+        await this.pictures.idle();
+        const response=await fetch(url,{signal:this.downloads.signal,priority:'low'});
+        if(!response.ok||!response.body)continue;
+        // Videos are the heaviest files: stop reading whenever a film frame needs the line.
+        const parts:BlobPart[]=[],reader=response.body.getReader();
+        for(;;){await this.pictures.idle();const {done,value}=await reader.read();if(done)break;parts.push(value);}
+        const data=new Blob(parts,{type:response.headers.get('content-type')??'video/mp4'});
         if(!this.downloads.signal.aborted&&data.size)this.cachedVideos.set(url,URL.createObjectURL(data));
       }catch{/* Direct playback remains available. */}
     }
@@ -48,10 +54,11 @@ export class MoviePicture {
   private pendingScene='';
   private start=0;
   private transition?:Scene['transition'];
+  private beginTransition?:()=>void;
+  private pictures=new PicturePreloader();
   private depth:DepthParallax;
   constructor(readonly image:HTMLImageElement){
     this.element.className='chronicles-picture';
-    this.image.addEventListener('load',()=>this.clearStill());
     this.video.className='chronicles-frame';this.video.hidden=true;this.video.muted=true;this.video.playsInline=true;this.video.loop=true;this.video.preload='auto';
     for(const event of ['loadeddata','seeked','playing'])
       this.video.addEventListener(event,()=>this.revealVideo());
@@ -61,7 +68,8 @@ export class MoviePicture {
         this.pendingVideoOffset=null;
       }
     });
-    this.depth=new DepthParallax(image);this.element.append(image,this.video,this.depth.canvas);
+    this.depth=new DepthParallax(image,this.pictures,new DepthPolicy(pageDepthOverride()));this.element.append(image,this.video,this.depth.flat.element,this.depth.canvas);
+    this.depth.onShown=()=>{this.clearStill();this.beginTransition?.();};
   }
   private videoPosition(offset:number):number {
     const duration=this.video.duration;
@@ -143,21 +151,23 @@ export class MoviePicture {
     if(url===this.source){this.depth.setSource(url,profile);this.update(time);return;}
     const activeTransition=this.sceneId!==scene.id?scene.transition:frameTransition;
     const canWipe=Boolean(this.source&&activeTransition&&activeTransition.type!=='cut'&&!seek&&!preview);
-    const outgoing=canWipe?(this.depth.snapshot()??this.image.cloneNode() as HTMLImageElement):undefined;
+    const outgoing=canWipe?(this.depth.snapshot()??this.image.cloneNode() as HTMLElement):undefined;
     this.cancel();this.source=url;this.sceneId=scene.id;
     if(canWipe&&activeTransition&&outgoing){
       outgoing.style.width=this.image.offsetWidth+'px';outgoing.style.height=this.image.offsetHeight+'px';outgoing.style.left=this.image.offsetLeft+'px';outgoing.style.top=this.image.offsetTop+'px';
       outgoing.removeAttribute('data-clip-id');outgoing.className='chronicles-frame chronicles-previous-picture';outgoing.hidden=false;
       this.previous=outgoing;this.element.before(outgoing);this.pendingScene=scene.id;this.element.style.clipPath='inset(0 100% 0 0)';
-      this.image.onload=()=>{if(this.pendingScene!==scene.id)return;this.pendingScene='';this.transition=activeTransition;this.start=time;this.update(time);};
+      this.beginTransition=()=>{this.beginTransition=undefined;if(this.pendingScene!==scene.id)return;this.pendingScene='';this.transition=activeTransition;this.start=time;this.update(time);};
     }
     this.image.src=url;this.depth.setSource(url,profile);this.update(time);
   }
   renderDepth(disabled=false,seek=false,motion?:DepthMotion):void{this.depth.render(disabled,seek,motion);}
-  prefetchDepth(sources:Parameters<DepthParallax['prefetch']>[0]):void{this.depth.prefetch(sources);}
-  destroy():void{this.downloads.abort();for(const url of this.cachedVideos.values())URL.revokeObjectURL(url);this.cachedVideos.clear();this.cancel();this.depth.destroy();}
+  prefetch(sources:UpcomingPicture[]):void{this.depth.prefetch(sources);}
+  prepare(item:UpcomingPicture):Promise<void>{return this.depth.prepare(item);}
+  observeIdle(ms:number):void{this.depth.observeIdle(ms);}
+  destroy():void{this.downloads.abort();for(const url of this.cachedVideos.values())URL.revokeObjectURL(url);this.cachedVideos.clear();this.cancel();this.depth.destroy();this.pictures.destroy();}
   private update(time:number):void{if(!this.transition)return;const p=Math.max(0,Math.min(1,(time-this.start)/(this.transition.duration||2.4)));if(p>=1){this.cancel();return;}this.element.style.clipPath=opticalWipe(this.transition.type,p,this.element.clientWidth,this.element.clientHeight);}
-  cancel():void{this.pendingScene='';this.transition=undefined;this.previous?.remove();this.previous=undefined;this.element.style.clipPath='';this.image.onload=null;}
+  cancel():void{this.pendingScene='';this.transition=undefined;this.previous?.remove();this.previous=undefined;this.element.style.clipPath='';this.beginTransition=undefined;}
 }
 
 export function opticalWipe(type:NonNullable<Scene['transition']>['type'],progress:number,w:number,h:number):string{

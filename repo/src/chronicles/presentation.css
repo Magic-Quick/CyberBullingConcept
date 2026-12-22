@@ -1,5 +1,5 @@
 /* Fill the stage beneath the transport and preserve the original corner badge. */
-.chronicles-depth-frame{pointer-events:none}.chronicles-depth-frame[hidden]{display:none}img.chronicles-frame[data-depth-active=true]{visibility:hidden}
+.chronicles-depth-frame,.chronicles-flat-frame{pointer-events:none}.chronicles-flat-image{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform}.chronicles-depth-frame[hidden],.chronicles-flat-frame[hidden]{display:none}img.chronicles-frame[data-depth-active=true]{visibility:hidden}
 .chronicles-frame{object-fit:cover}
 .chronicles-character-badge{display:flex;align-items:center;gap:var(--badge-gap,16px);padding:var(--badge-pad,12px);background:rgba(0,0,0,.94);border:0;border-radius:0;white-space:normal;height:auto!important;max-width:calc(100% - 56px);color:#fff;pointer-events:none}
 .chronicles-auto-character,.chronicles-auto-location{width:max-content!important;left:28px!important;top:var(--badge-top,28px)!important;transform:none!important}
