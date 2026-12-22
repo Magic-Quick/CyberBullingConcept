@@ -23,7 +23,11 @@ export function stopTimelineDuration(project: Project, stop: Stop): { handoff: n
 }
 
 /** Viewer chapters group a stop, its continuation and its room without changing playback order. */
-export function viewerTimeline(project: Project) {
+export function newYearEnding(score: number) {
+  return 'NY-END-' + (score >= 3 ? 'GOOD' : score === 0 ? 'BAD' : 'NEUTRAL');
+}
+
+export function viewerTimeline(project: Project, score = 0, previewEnding?: string) {
   const chapters: ViewerChapter[] = [], routeStarts: number[] = [], routeDurations: number[] = [];
   let cursor = 0, group: ViewerChapter | undefined;
   for (const route of project.sequence) {
@@ -40,6 +44,11 @@ export function viewerTimeline(project: Project) {
         chapters.push(group);
       }
       cursor += duration;
+      continue;
+    }
+    // Preserve route indices for seeking, but count only the selected or earned ending.
+    if (project.id === 'chronicles-new-year-2027' && route.sceneId.startsWith('NY-END-') && route.sceneId !== (previewEnding ?? newYearEnding(score))) {
+      routeDurations.push(0);
       continue;
     }
     const scene = project.scenes.find(s => s.id === route.sceneId);

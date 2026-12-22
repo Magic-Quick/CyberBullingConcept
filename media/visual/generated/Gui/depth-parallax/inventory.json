@@ -1,0 +1,880 @@
+[
+  {
+    "source": "repo/src/assets/images/01_calm_wing_profile.webp",
+    "key": "01_calm_wing_profile",
+    "path": null,
+    "assetIds": [
+      "image:01_calm_wing_profile"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/02_calm_audience_pov.webp",
+    "key": "02_calm_audience_pov",
+    "path": null,
+    "assetIds": [
+      "image:02_calm_audience_pov"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/03_calm_over_shoulder.webp",
+    "key": "03_calm_over_shoulder",
+    "path": null,
+    "assetIds": [
+      "image:03_calm_over_shoulder"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/ai_lord_baton.webp",
+    "key": "ai_lord_baton",
+    "path": null,
+    "assetIds": [
+      "image:ai_lord_baton"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/ai_lord_calm_singing.webp",
+    "key": "ai_lord_calm_singing",
+    "path": null,
+    "assetIds": [
+      "image:ai_lord_calm_singing"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/ai_lord_concert_arena_wide.webp",
+    "key": "ai_lord_concert_arena_wide",
+    "path": null,
+    "assetIds": [
+      "image:ai_lord_concert_arena_wide"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/ai_lord_concert_extreme_low_angle_edgefill_v2_20261119.webp",
+    "key": "ai_lord_concert_extreme_low_angle",
+    "path": null,
+    "assetIds": [
+      "image:ai_lord_concert_extreme_low_angle"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "repo/src/assets/images/ai_lord_drive_back.webp",
+    "key": "ai_lord_drive_back",
+    "path": null,
+    "assetIds": [
+      "image:ai_lord_drive_back"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/ai_lord_drive_default.webp",
+    "key": "ai_lord_drive_default",
+    "path": null,
+    "assetIds": [
+      "image:ai_lord_drive_default"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/ai_lord_face_closeup_canonical_1080p.webp",
+    "key": "ai_lord_face_closeup_canonical_1080p",
+    "path": null,
+    "assetIds": [
+      "image:ai_lord_face_closeup_canonical_1080p"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/ai_lord_face_closeup_gemini_1080p.webp",
+    "key": "ai_lord_face_closeup_gemini_1080p",
+    "path": null,
+    "assetIds": [
+      "image:ai_lord_face_closeup_gemini_1080p"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/ai_lord_face_extreme_closeup_canonical_1080p.webp",
+    "key": "ai_lord_face_extreme_closeup_canonical_1080p",
+    "path": null,
+    "assetIds": [
+      "image:ai_lord_face_extreme_closeup_canonical_1080p"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/ai_lord_face_eyes_macro_gemini_1080p.webp",
+    "key": "ai_lord_face_eyes_macro_gemini_1080p",
+    "path": null,
+    "assetIds": [
+      "image:ai_lord_face_eyes_macro_gemini_1080p"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/ai_lord_throne_book_reading_narrator.webp",
+    "key": "ai_lord_throne_book_reading_narrator",
+    "path": null,
+    "assetIds": [
+      "image:ai_lord_throne_book_reading_narrator"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/ai_lord_throne_tribunal_awards.webp",
+    "key": "ai_lord_throne_tribunal_awards",
+    "path": null,
+    "assetIds": [
+      "image:ai_lord_throne_tribunal_awards"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/ark_outro_cooling_shutters_v1.png",
+    "key": "ark_outro_cooling_shutters_v1",
+    "path": null,
+    "assetIds": [
+      "image:ark_outro_cooling_shutters_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/humanoid_zombie_smartphone_v1_wide_20261119.webp",
+    "key": "humanoid_zombie_smartphone_v1",
+    "path": null,
+    "assetIds": [
+      "image:humanoid_zombie_smartphone_v1"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/khukhro_art_bottleneck_magnifier_v1.png",
+    "key": "khukhro_art_bottleneck_magnifier_v1",
+    "path": null,
+    "assetIds": [
+      "image:khukhro_art_bottleneck_magnifier_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/kovcheg_ark_ship_exterior_cistam.png",
+    "key": "kovcheg_ark_ship_exterior_cistam",
+    "path": null,
+    "assetIds": [
+      "image:kovcheg_ark_ship_exterior_cistam"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/manufactorum_scoreboard_37_v1.png",
+    "key": "manufactorum_scoreboard_37_v1",
+    "path": null,
+    "assetIds": [
+      "image:manufactorum_scoreboard_37_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_alexey_novice_v4_wide_20261119.webp",
+    "key": null,
+    "path": "media/visual/generated/Gui/full-portraits/retro_film_alexey_novice_v4.png",
+    "assetIds": [
+      "image:media/visual/generated/Gui/full-portraits/retro_film_alexey_novice_v4.png"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_artem_khukhro_guyver_gemini_v19_wide_20261119.webp",
+    "key": null,
+    "path": "media/visual/generated/Gui/full-portraits/retro_film_artem_khukhro_guyver_gemini_v19.png",
+    "assetIds": [
+      "image:media/visual/generated/Gui/full-portraits/retro_film_artem_khukhro_guyver_gemini_v19.png"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_danial_iskakov_sapper_v1_edgefill_v2_20261119.webp",
+    "key": null,
+    "path": "media/visual/generated/Gui/full-portraits/retro_film_danial_iskakov_sapper_v1.png",
+    "assetIds": [
+      "image:media/visual/generated/Gui/full-portraits/retro_film_danial_iskakov_sapper_v1.png"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Gui/full-portraits/retro_film_kristian_repository_guardian_v2.png",
+    "key": null,
+    "path": "media/visual/generated/Gui/full-portraits/retro_film_kristian_repository_guardian_v2.png",
+    "assetIds": [
+      "image:media/visual/generated/Gui/full-portraits/retro_film_kristian_repository_guardian_v2.png"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_nick_egorov_speedrun_v3_wide_20261119.webp",
+    "key": null,
+    "path": "media/visual/generated/Gui/full-portraits/retro_film_nick_egorov_speedrun_v3.png",
+    "assetIds": [
+      "image:media/visual/generated/Gui/full-portraits/retro_film_nick_egorov_speedrun_v3.png"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Gui/full-portraits/retro_film_tribunal_scaffold_kirill_kristian_v1.png",
+    "key": null,
+    "path": "media/visual/generated/Gui/full-portraits/retro_film_tribunal_scaffold_kirill_kristian_v1.png",
+    "assetIds": [
+      "image:media/visual/generated/Gui/full-portraits/retro_film_tribunal_scaffold_kirill_kristian_v1.png"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_horror_film_egor_mickey_vat_v14_wide_20261119.webp",
+    "key": null,
+    "path": "media/visual/generated/Gui/full-portraits/retro_horror_film_egor_mickey_vat_v14.webp",
+    "assetIds": [
+      "image:media/visual/generated/Gui/full-portraits/retro_horror_film_egor_mickey_vat_v14.webp"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Fin/Заявочные планы/retro_film_act2_dashboard_altar_crypt_gemini_v1.png",
+    "key": "retro_film_act2_dashboard_altar_crypt_gemini_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_act2_dashboard_altar_crypt_gemini_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Заявочные планы/retro_film_act3_command_bridge_chronos_gorin_v3.png",
+    "key": "retro_film_act3_command_bridge_chronos_gorin_v3",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_act3_command_bridge_chronos_gorin_v3"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Заявочные планы/retro_film_act4_motor_deck_render_factorum_gemini_v1.png",
+    "key": "retro_film_act4_motor_deck_render_factorum_gemini_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_act4_motor_deck_render_factorum_gemini_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Заявочные планы/retro_film_act5_outer_perimeter_clientarch_siege_gemini_v1.png",
+    "key": "retro_film_act5_outer_perimeter_clientarch_siege_gemini_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_act5_outer_perimeter_clientarch_siege_gemini_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Заявочные планы/retro_film_act6_tribunal_sealed_vault_door_mj_v1_1793571316_3.png",
+    "key": "retro_film_act6_tribunal_sealed_vault_door_mj_v1_1793571316_3",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_act6_tribunal_sealed_vault_door_mj_v1_1793571316_3"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/retro_film_ai_lord_throne_room_grand_eyes_v6.webp",
+    "key": "retro_film_ai_lord_throne_room_grand_eyes_v6",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_ai_lord_throne_room_grand_eyes_v6"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_airlock_gatekeeper_gemini_v1.png",
+    "key": "retro_film_airlock_gatekeeper_gemini_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_airlock_gatekeeper_gemini_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_alexey_novice_v4_wide_20261119.webp",
+    "key": "retro_film_alexey_novice_v4",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_alexey_novice_v4"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_artem_khukhro_guyver_gemini_v19_wide_20261119.webp",
+    "key": "retro_film_artem_khukhro_guyver_gemini_v19",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_artem_khukhro_guyver_gemini_v19"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "repo/src/assets/images/retro_film_artem_mechanicus_cowl_flying_cow_v12.webp",
+    "key": "retro_film_artem_mechanicus_cowl_flying_cow_v12",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_artem_mechanicus_cowl_flying_cow_v12"
+    ],
+    "active": true,
+    "strength": 0.004
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_clientarch_billionaires_space_freeze_gemini_v10.png",
+    "key": "retro_film_clientarch_billionaires_space_freeze_gemini_v10",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_clientarch_billionaires_space_freeze_gemini_v10"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_clientarch_fleet_revisions_volley_v1.png",
+    "key": "retro_film_clientarch_fleet_revisions_volley_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_clientarch_fleet_revisions_volley_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_clientarch_hand_skull_flagship_window_v2.png",
+    "key": "retro_film_clientarch_hand_skull_flagship_window_v2",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_clientarch_hand_skull_flagship_window_v2"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_coders_openspace_desiccated_corpse_v13.png",
+    "key": "retro_film_coders_openspace_desiccated_corpse_v13",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_coders_openspace_desiccated_corpse_v13"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_danial_iskakov_sapper_v1_edgefill_v2_20261119.webp",
+    "key": "retro_film_danial_iskakov_sapper_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_danial_iskakov_sapper_v1"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_dildache_catacombs_infestation_v1.png",
+    "key": "retro_film_dildache_catacombs_infestation_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_dildache_catacombs_infestation_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_dildache_catacombs_infestation_v2.png",
+    "key": "retro_film_dildache_catacombs_infestation_v2",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_dildache_catacombs_infestation_v2"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_drezina_hold_gemini_v1.png",
+    "key": "retro_film_drezina_hold_gemini_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_drezina_hold_gemini_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_eduard_danial_playable_autopsy_green_v6_wide_20261119.webp",
+    "key": "retro_film_eduard_danial_playable_autopsy_green_v6",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_eduard_danial_playable_autopsy_green_v6"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_eva_theatrical_prop_helmet_v7_wide_20261119.webp",
+    "key": "retro_film_eva_theatrical_prop_helmet_v7",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_eva_theatrical_prop_helmet_v7"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_feed_tubes_coders_v7.png",
+    "key": "retro_film_feed_tubes_coders_v7",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_feed_tubes_coders_v7"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/gorin_full_cap_16x9_20261119.webp",
+    "key": "retro_film_gorin_batman_cowl_gemini_v20",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_gorin_batman_cowl_gemini_v20"
+    ],
+    "active": true,
+    "strength": 0.008
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_grav_lift_shaft_gemini_v1.png",
+    "key": "retro_film_grav_lift_shaft_gemini_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_grav_lift_shaft_gemini_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Team_Fin/retro_film_kristian_repository_guardian_v2.png",
+    "key": "retro_film_kristian_repository_guardian_v2",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_kristian_repository_guardian_v2"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_macro_facehugger_critters_microchip_3.png",
+    "key": "retro_film_macro_facehugger_critters_microchip_3",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_macro_facehugger_critters_microchip_3"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_maksim_mamusin_android_coding_gemini_pro_v8_wide_20261119.webp",
+    "key": "retro_film_maksim_mamusin_android_coding_gemini_pro_v8",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_maksim_mamusin_android_coding_gemini_pro_v8"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_management_time_machine_v1.png",
+    "key": "retro_film_management_time_machine_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_management_time_machine_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_mavis_ark_office_gemini_v1.png",
+    "key": "retro_film_mavis_ark_office_gemini_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_mavis_ark_office_gemini_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_mavis_phone_horror_contrast_gemini_v4_wide_20261119.webp",
+    "key": "retro_film_mavis_phone_horror_contrast_gemini_v4",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_mavis_phone_horror_contrast_gemini_v4"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_nick_egorov_speedrun_v3_wide_20261119.webp",
+    "key": "retro_film_nick_egorov_speedrun_v3",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_nick_egorov_speedrun_v3"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_openspace_microwave_fish_smell_gpt_v1.png",
+    "key": "retro_film_openspace_microwave_fish_smell_gpt_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_openspace_microwave_fish_smell_gpt_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_openspace_smoking_room_large_window_mold_gemini_v2.png",
+    "key": "retro_film_openspace_smoking_room_large_window_mold_gemini_v2",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_openspace_smoking_room_large_window_mold_gemini_v2"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_openspace_ventilation_gemini_v1.png",
+    "key": "retro_film_openspace_ventilation_gemini_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_openspace_ventilation_gemini_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_pavel_claude_banned_blind_stumble_v1_wide_20261119.webp",
+    "key": "retro_film_pavel_claude_banned_blind_stumble_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_pavel_claude_banned_blind_stumble_v1"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_playrium_trap_conveyor_v1.png",
+    "key": "retro_film_playrium_trap_conveyor_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_playrium_trap_conveyor_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_server_mold_human_teeth_2.png",
+    "key": "retro_film_server_mold_human_teeth_2",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_server_mold_human_teeth_2"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_server_mold_human_teeth_4.png",
+    "key": "retro_film_server_mold_human_teeth_4",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_server_mold_human_teeth_4"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/retro_film_ship_storage_coffee_vault_v2.webp",
+    "key": "retro_film_ship_storage_coffee_vault_v2",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_ship_storage_coffee_vault_v2"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_space_cyber_cow_lasers_gemini_v1.png",
+    "key": "retro_film_space_cyber_cow_lasers_gemini_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_space_cyber_cow_lasers_gemini_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_tolya_gpt_v2_wide_20261119.webp",
+    "key": "retro_film_tolya_gpt_v2",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_tolya_gpt_v2"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_treasure_chest_egg_beak_horror_v4.png",
+    "key": "retro_film_treasure_chest_egg_beak_horror_v4",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_treasure_chest_egg_beak_horror_v4"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_tribunal_scaffold_kirill_kristian_v1.png",
+    "key": "retro_film_tribunal_scaffold_kirill_kristian_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_tribunal_scaffold_kirill_kristian_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_vika_face_retouched_20261122.webp",
+    "key": "retro_film_vika_neural_corruption_v3",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_vika_neural_corruption_v3"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_voron_arch_abbot_v7_wide_20261119.webp",
+    "key": "retro_film_voron_arch_abbot_v7",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_voron_arch_abbot_v7"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_warp_daemon_polishing_spirit_v4_wide_20261119.webp",
+    "key": "retro_film_warp_daemon_polishing_spirit_v4",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_warp_daemon_polishing_spirit_v4"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_film_zhenya_artist_real_v11_wide_20261119.webp",
+    "key": "retro_film_zhenya_artist_real_v11",
+    "path": null,
+    "assetIds": [
+      "image:retro_film_zhenya_artist_real_v11"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_horror_film_egor_mickey_vat_v14_wide_20261119.webp",
+    "key": "retro_horror_film_egor_mickey_vat_v14",
+    "path": null,
+    "assetIds": [
+      "image:retro_horror_film_egor_mickey_vat_v14"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_horror_film_mickey_biovat_slime_gemini_v6_wide_20261119.webp",
+    "key": "retro_horror_film_mickey_biovat_slime_gemini_v6",
+    "path": null,
+    "assetIds": [
+      "image:retro_horror_film_mickey_biovat_slime_gemini_v6"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "repo/src/assets/images/retro_horror_film_mickey_biovat_slime_gpt_v8.webp",
+    "key": "retro_horror_film_mickey_biovat_slime_gpt_v8",
+    "path": null,
+    "assetIds": [
+      "image:retro_horror_film_mickey_biovat_slime_gpt_v8"
+    ],
+    "active": true
+  },
+  {
+    "source": "repo/src/assets/images/retro_horror_film_mickey_catacomb_stasis_wide_gemini_v1.webp",
+    "key": "retro_horror_film_mickey_catacomb_stasis_wide_gemini_v1",
+    "path": null,
+    "assetIds": [
+      "image:retro_horror_film_mickey_catacomb_stasis_wide_gemini_v1"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/Team_Fin/retro_soviet_film_pavel_playbox_logo_gpt_v4.png",
+    "key": "retro_soviet_film_pavel_playbox_logo_gpt_v4",
+    "path": null,
+    "assetIds": [
+      "image:retro_soviet_film_pavel_playbox_logo_gpt_v4"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Gui/framing/retro_warhammer_eduard_levin_gpt_v3_wide_20261119.webp",
+    "key": "retro_warhammer_eduard_levin_gpt_v3",
+    "path": null,
+    "assetIds": [
+      "image:retro_warhammer_eduard_levin_gpt_v3"
+    ],
+    "active": true,
+    "strength": 0.012
+  },
+  {
+    "source": "repo/src/assets/images/ship_cistam.webp",
+    "key": "ship_cistam",
+    "path": null,
+    "assetIds": [
+      "image:ship_cistam"
+    ],
+    "active": true
+  },
+  {
+    "source": "media/visual/generated/Fin/AILORD_fin/ai_lord_cookie.png",
+    "key": "ai_lord_cookie",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Concert_Fin/01_main_song_base.png",
+    "key": "01_main_song_base",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Concert_Fin/02_furious_vocal_peak_solo.png",
+    "key": "02_furious_vocal_peak_solo",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Concert_Fin/02b_furious_vocal_peak_solo_softer_alt.png",
+    "key": "02b_furious_vocal_peak_solo_softer_alt",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Concert_Fin/03_cutaway_back_to_crowd.png",
+    "key": "03_cutaway_back_to_crowd",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Concert_Fin/04_cutaway_over_crowd.png",
+    "key": "04_cutaway_over_crowd",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Concert_Fin/05_cutaway_hands_bass.png",
+    "key": "05_cutaway_hands_bass",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Concert_Fin/ai_lord_concert_drive_back.png",
+    "key": "ai_lord_concert_drive_back",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Concert_Fin/ai_lord_concert_drive_solo.png",
+    "key": "ai_lord_concert_drive_solo",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Concert_Fin/ai_lord_concert_practical_1970s.png",
+    "key": "ai_lord_concert_practical_1970s",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_macro_triops_shield_parasites_1.png",
+    "key": "retro_film_macro_triops_shield_parasites_1",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_playbox_assembly_factorum_grimdark_gemini_v4.png",
+    "key": "retro_film_playbox_assembly_factorum_grimdark_gemini_v4",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_production_digest_terminal_counter_1783_v2.png",
+    "key": "retro_film_production_digest_terminal_counter_1783_v2",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_server_mold_human_teeth_1.png",
+    "key": "retro_film_server_mold_human_teeth_1",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Story_Fin/retro_film_server_mold_human_teeth_3.png",
+    "key": "retro_film_server_mold_human_teeth_3",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Team_Fin/retro_film_artem_khukhro_guyver_gemini_v13.png",
+    "key": "retro_film_artem_khukhro_guyver_gemini_v13",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Team_Fin/retro_film_davit_gazaryan_old_engine_v6.png",
+    "key": "retro_film_davit_gazaryan_old_engine_v6",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Team_Fin/retro_film_kirill_beryozkin_v2.png",
+    "key": "retro_film_kirill_beryozkin_v2",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Team_Fin/retro_film_nick_egorov_speedrun_v2.png",
+    "key": "retro_film_nick_egorov_speedrun_v2",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Team_Fin/retro_film_vova_khaetsky_v11.png",
+    "key": "retro_film_vova_khaetsky_v11",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Team_Fin/warhammer_gorin.png",
+    "key": "warhammer_gorin",
+    "assetIds": [],
+    "active": false
+  },
+  {
+    "source": "media/visual/generated/Fin/Заявочные планы/retro_film_act3_command_bridge_chronos_gemini_v1.png",
+    "key": "retro_film_act3_command_bridge_chronos_gemini_v1",
+    "assetIds": [],
+    "active": false
+  }
+]

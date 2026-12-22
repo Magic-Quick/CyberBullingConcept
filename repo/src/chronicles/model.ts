@@ -35,7 +35,7 @@ export interface Game { id: string; kind: 'choice' | 'word' | 'free'; show?: Gam
 export interface Stop { id: string; label: string; theme: string; handoffSceneId: string; gameSceneId: string; roomSceneId: string; game: Game; }
 export type RouteNode = { kind: 'scene'; sceneId: string } | { kind: 'stop'; stopId: string };
 export interface NavigationCue {id:string;sceneId:string;title:string;sticker:'logo'|'speech'|'punishment'|'reward';at:TimeRef;}
-export interface Project { schemaVersion: 1; id: string; title: string; sourceScript?: string; tracks: Track[]; assets: Asset[]; utterances: Utterance[]; scenes: Scene[]; clips: Clip[]; stops: Stop[]; sequence: RouteNode[]; extras?: RouteNode[]; navigation?:NavigationCue[]; }
+export interface Project { schemaVersion: 1; id: string; title: string; sourceScript?: string; subtitleStyle?: 'verse'; tracks: Track[]; assets: Asset[]; utterances: Utterance[]; scenes: Scene[]; clips: Clip[]; stops: Stop[]; sequence: RouteNode[]; extras?: RouteNode[]; navigation?:NavigationCue[]; }
 export interface Diagnostic { severity: 'error' | 'warning'; code: string; message: string; id?: string; }
 
 export const DEFAULT_TRACKS: Track[] = [
