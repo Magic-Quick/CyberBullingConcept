@@ -28,12 +28,14 @@ const SYMMETRIC_WIDE_KEYS = [
   'retro_film_warp_daemon_polishing_spirit_v4',
   'retro_film_server_mold_human_teeth_2',
   'ai_lord_concert_arena_wide',
+  'new_year_2027/graphics/throne',
 ];
 export function depthProfile(asset:Asset|undefined):DepthProfile|undefined {
   const key=asset?.key??asset?.path;
   const normalized=key?.replace(/\\/g,'/').toLowerCase();
   const stem=normalized?.split('/').pop()?.replace(/\.[^.]+$/,'');
-  const profile=normalized?(profiles.get(normalized)??(stem?profiles.get(stem):undefined)):undefined;
+  // Frames recompressed to WebP keep the depth map that was made from their PNG.
+  const profile=normalized?(profiles.get(normalized)??profiles.get(normalized.replace(/\.webp$/,'.png'))??(stem?profiles.get(stem):undefined)):undefined;
   const framed=artFraming(asset);
   // A newly edited color must never be paired with depth from the previous image.
   if(framed?.sourceSHA256&&profile?.sourceSHA256!==framed.sourceSHA256)return undefined;
