@@ -6,7 +6,7 @@ export function sceneOrder(project:Project):string[]{
   for(const route of project.sequence){
     if(route.kind==='scene'){order.push(route.sceneId);continue;}
     const stop=project.stops.find(s=>s.id===route.stopId);
-    if(stop)order.push(stop.handoffSceneId,stop.gameSceneId,stop.roomSceneId);
+    if(stop)order.push(stop.handoffSceneId,stop.gameSceneId,...stop.roomSceneId?[stop.roomSceneId]:[]);
   }
   return [...new Set(order)];
 }
