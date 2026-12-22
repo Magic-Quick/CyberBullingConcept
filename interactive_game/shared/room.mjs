@@ -1,6 +1,6 @@
-import {connectRelay} from './relay.mjs?v=ny43';
+import {connectRelay} from './relay.mjs?v=ny44';
 const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
-import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady} from './engine.mjs?v=ny43';
+import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady} from './engine.mjs?v=ny44';
 
 const PING_INTERVAL_MS = 3000;
 const ONLINE_FRESH_MS = 10000;
@@ -24,6 +24,7 @@ export class BrowserRoom {
     this.lastControllerRosterSig = '';
     this.lastControllerPhaseSig = '';
     this.relayBroadcast = null;
+    this.contest = null; // host bridge while a contest runs (contests/live/link.mjs)
   }
 
   status(text, ready = false) {
@@ -174,6 +175,7 @@ export class BrowserRoom {
       if (!this.host) {
         if (msg.type === 'state') this.transport.emit(msg.snapshot);
         if (msg.type === 'reply') this.pending.get(msg.id)?.(msg.result);
+        if (msg.type === 'contest_task' || msg.type === 'contest_shared') this.transport.onContest?.(msg);
         return;
       }
       let result;
@@ -185,7 +187,14 @@ export class BrowserRoom {
         if (result.ok) {
           link.playerId = result.player.id;
           result = {ok:true,player:result.player,token:result.token};
+          this.contest?.reconnect(link.playerId);
         }
+      } else if (msg.type === 'vote' && link.playerId && msg.optionId?.contest) {
+        // The relay lets only votes through, so contest actions travel inside one.
+        // They never reach submitVote: no vote, no tally, no film snapshot.
+        result = this.contest?.playerAction(link.playerId,msg.optionId.contest) ?? {ok:false,error:'not_in_phase'};
+        this.save();
+        return link.send({type:'reply',id:msg.id,result});
       } else if (msg.type === 'vote' && link.playerId) {
         result = submitVote(this.state,link.playerId,msg.optionId);
         if (result.ok) resolveEmbeddedWhenReady(this.state,this.online());
@@ -227,16 +236,24 @@ export class BrowserRoom {
     const includeRoster = rosterSig !== this.lastControllerRosterSig;
     this.lastControllerRosterSig = rosterSig;
     const controllerSnapshot = this.buildControllerSnapshot(snapshot, includeRoster);
-    const payload = {type:'state', snapshot:controllerSnapshot};
-    if (this.relayBroadcast) {
-      this.relayBroadcast(payload);
-    } else {
-      for (const link of this.links) if (link.open) link.send(payload);
-    }
+    this.sendAll({type:'state', snapshot:controllerSnapshot});
+  }
+
+  sendTo(playerId, msg) {
+    for (const link of this.links) if (link.open && link.playerId === playerId) link.send(msg);
+  }
+
+  sendAll(msg) {
+    if (this.relayBroadcast) this.relayBroadcast(msg);
+    else for (const link of this.links) if (link.open) link.send(msg);
+  }
+
+  save() {
+    try { sessionStorage.setItem(this.id,JSON.stringify(this.state)); } catch {}
   }
 
   publish() {
-    try { sessionStorage.setItem(this.id,JSON.stringify(this.state)); } catch {}
+    this.save();
     const online = this.online();
     this.lastOnlineSig = [...online].sort().join(',');
     const snapshot = buildPublicSnapshot(this.state, online);
@@ -255,6 +272,7 @@ export class BrowserRoom {
       snapshot.countdown?.endsAt,
       snapshot.selectedPlayer?.id,
       snapshot.endingId,
+      snapshot.contest && [snapshot.contest.key, snapshot.contest.phase, snapshot.contest.round, snapshot.contest.open, snapshot.contest.endsAt],
     ]);
     const urgent = phaseSig !== this.lastControllerPhaseSig;
     this.lastControllerPhaseSig = phaseSig;

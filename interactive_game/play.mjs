@@ -1,6 +1,6 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny43';
-import { ENDINGS } from './shared/game_data.mjs?v=ny43';
-import { TEAMS } from './shared/teams.mjs?v=ny43';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny44';
+import { ENDINGS } from './shared/game_data.mjs?v=ny44';
+import { TEAMS } from './shared/teams.mjs?v=ny44';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
 const TOKEN_KEY = 'plbx_live_player_token_v1';
@@ -162,8 +162,45 @@ function updateSelectedSlot(snap) {
   }
 }
 
+// Contests (contests/live/remote.mjs) load only when the host starts one.
+let contest = null;
+let contestLoading = false;
+const contestInbox = {}; // the latest contest message of each type
+transport.onContest = msg => {
+  contestInbox[msg.type] = msg;
+  contest?.receive(msg);
+};
+function syncContest(snap) {
+  const pub = myPlayer && snap.contest;
+  document.body.classList.toggle('contest-on', Boolean(contest && pub && !pub.bg));
+  if (!pub) return contest?.close();
+  if (contest) return contest.update(snap, contestInbox);
+  if (contestLoading) return;
+  contestLoading = true;
+  import('./contests/live/remote.mjs?v=ny44')
+    .then(({ joinContest }) => joinContest({
+      root: document.getElementById('contestView'),
+      teams: TEAMS,
+      act: action => transport.vote({ role: 'player', playerId: myPlayer?.id, optionId: { contest: action } }),
+    }))
+    .then(joined => { contest = joined; }, error => console.error('Contest', error))
+    .finally(() => {
+      contestLoading = false;
+      if (contest && lastSnap) syncContest(lastSnap);
+    });
+}
+
+let contestQuestion = '';
 function renderPlayerScreen(snap) {
   renderPlayerScreenBody(snap);
+  syncContest(snap);
+  // A new question must be seen even by someone writing in the contest panel.
+  const question = snap.embeddedGame?.key || '';
+  if (question && question !== contestQuestion && contest && snap.contest?.bg) {
+    contest.fold();
+    scrollTo(0, 0);
+  }
+  contestQuestion = question;
   const bgLayer = playView.querySelector('.player-bg-layer') || playView.querySelector('.player-media-box');
   const img = bgLayer?.querySelector('img');
   const src = img?.getAttribute('src') || '';
@@ -599,6 +636,7 @@ function finishLogin(res) {
   }
   showRegisterError('');
   setRegisteredPlayer(res.player, res.token);
+  contest?.reconnected();
   if (lastSnap?.players?.some(p=>p.id===myPlayer.id)) renderPlayerScreen(lastSnap);
 }
 transport.onResume = finishLogin;

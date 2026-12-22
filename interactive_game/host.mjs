@@ -1,6 +1,6 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny43';
-import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny43';
-import { TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny43';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny44';
+import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny44';
+import { TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny44';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -190,29 +190,100 @@ function saveSolvedTeams(doc, snap) {
   if (record) transport.hostAction('save_team_result', record);
 }
 
-// Totals stay closed from the start of a question until its cards are over.
-function canShowTotals(snap) {
+// Totals and contests stay closed from the start of a question until its cards are over.
+function betweenQuestions() {
   const doc = chroniclesEmbed.querySelector('iframe')?.contentDocument;
-  return Boolean(doc && Object.keys(snap?.teamResults || {}).length && !doc.querySelector('.lord-verdict') &&
+  return Boolean(doc && !doc.querySelector('.lord-verdict') &&
     !['game_intro', 'game_wait', 'reaction', 'game_done'].includes(doc.querySelector('.chronicles-game')?.dataset.phase));
+}
+function canShowTotals(snap) {
+  return betweenQuestions() && Object.keys(snap?.teamResults || {}).length > 0 && !contestOnStage(snap);
 }
 
 async function showTotalsNow() {
   if (!canShowTotals(currentSnapshot)) return;
-  const doc = chroniclesEmbed.querySelector('iframe').contentDocument;
-  const play = doc.querySelector('[aria-label="Воспроизведение / пауза"]');
+  const resume = pauseFilm();
+  await presentTotals();
+  resume();
+}
+
+// Returns a function that plays the film again if it was playing.
+function pauseFilm() {
+  const play = chroniclesEmbed.querySelector('iframe')?.contentDocument?.querySelector('[aria-label="Воспроизведение / пауза"]');
   const wasPlaying = play?.getAttribute('aria-pressed') === 'true';
   if (wasPlaying) play.click();
-  await presentTotals();
-  if (wasPlaying && play.isConnected) play.click();
+  return () => { if (wasPlaying && play.isConnected) play.click(); };
+}
+
+// ---------- Contests ----------
+// Optional: nothing from contests/ is requested until the host starts one.
+// Only for the browser room; server.mjs does not know contest messages.
+const contestBtn = document.getElementById('contestBtn');
+const contestMenu = document.getElementById('contestMenu');
+const contestStage = document.getElementById('contestStage');
+const contestOnStage = (snap) => Boolean(snap?.contest && !snap.contest.bg);
+let contest = null;
+let contestLoading = false;
+let resumeFilm = null;
+
+function canStageContest() {
+  if (currentSnapshot?.phase === 'lobby') return true;
+  return currentSnapshot?.phase === 'prologue' && betweenQuestions() && pendingRubric === null && pendingSceneJump === null &&
+    Boolean(chroniclesEmbed.querySelector('iframe').contentDocument.querySelector('.chronicles-game'));
+}
+
+async function loadContest(kind) {
+  if (contest || contestLoading) return;
+  contestLoading = true;
+  try {
+    const { openContest } = await import('./contests/live/host.mjs?v=ny44');
+    contest = await openContest({
+      room: transport.room, kind, teams: TEAMS, isFree: canStageContest,
+      stageRoot: contestStage, controlsRoot: document.getElementById('contestControls'),
+    });
+    contestBtn.textContent = '🎨 Конкурсы';
+    if (kind) focusFilm();
+  } catch (error) {
+    console.error('Contest', error);
+    contestBtn.textContent = '🎨 Конкурс не загрузился, повторите';
+  } finally {
+    contestLoading = false;
+    if (contest) syncContest(currentSnapshot);
+    else if (currentSnapshot?.contest) setTimeout(() => syncContest(currentSnapshot), 3000);
+  }
+}
+
+function syncContest(snap) {
+  if (!transport.room) return;
+  if (snap.contest && !contest) loadContest(null); // the host page was reloaded
+  if (!snap.contest && contest) { contest.destroy(); contest = null; }
+  const staged = contestOnStage(snap);
+  if (staged === Boolean(resumeFilm)) return;
+  contestStage.classList.toggle('hidden', !staged);
+  stageLayer.inert = chroniclesEmbed.inert = staged;
+  if (staged) resumeFilm = pauseFilm();
+  else { resumeFilm(); resumeFilm = null; focusFilm(); }
+}
+
+// The film's keyboard shortcuts work only while its frame has the focus.
+function focusFilm() {
+  chroniclesEmbed.querySelector('iframe')?.focus();
+}
+
+function updateContestButton(snap) {
+  contestBtn.hidden = !transport.room || Boolean(snap.contest);
+  contestBtn.disabled = !canStageContest();
+  if (contestBtn.hidden || contestBtn.disabled) contestMenu.hidden = true;
+  contestBtn.setAttribute('aria-expanded', String(!contestMenu.hidden));
 }
 
 function updateAdminBar(snap) {
   document.getElementById('teamTotalsBtn').disabled = !canShowTotals(snap);
+  updateContestButton(snap);
   const solveBtn = document.getElementById('adminSolveBtn');
   if (!solveBtn || !snap) return;
   const canSolve = snap.phase === 'prologue' || snap.phase === 'round_active' || snap.phase === 'round_tiebreak';
-  solveBtn.disabled = !canSolve;
+  solveBtn.disabled = !canSolve || contestOnStage(snap);
 }
 
 function jumpToRubric(index) {
@@ -1015,7 +1086,8 @@ function renderStage(snap) {
       voteProgressBadge.textContent = `Голосов: ${vs.totalVotes} / ${snap.players.length + 1} (Ведущий = 1)`;
     }
     if (phaseChanged && snap.prologueStage==='experts') pendingRubric=ROUNDS.findIndex(r=>r.type==='chgk');
-    mountChroniclesPlayer();
+    // After a reload in the middle of a contest the film waits for its end.
+    if (chroniclesMounted || !contestOnStage(snap)) mountChroniclesPlayer();
     updateIframeVoteBadges(snap);
     return;
   }
@@ -1336,6 +1408,7 @@ async function boot() {
     renderPlayers(snap);
     renderStage(snap);
     renderDock(snap);
+    syncContest(snap);
     updateAdminBar(snap);
   });
 
@@ -1402,6 +1475,11 @@ async function boot() {
   });
   document.getElementById('shuffleTeamsBtn').addEventListener('click', () => transport.hostAction('shuffle_teams'));
   document.getElementById('teamTotalsBtn').addEventListener('click', showTotalsNow);
+  contestBtn.addEventListener('click', () => { contestMenu.hidden = !contestMenu.hidden; updateContestButton(currentSnapshot); });
+  contestMenu.addEventListener('click', (event) => {
+    const kind = event.target.closest('button')?.dataset.contest;
+    if (kind && canStageContest()) { contestMenu.hidden = true; loadContest(kind); }
+  });
   document.getElementById('adminSolveBtn')?.addEventListener('click', adminGiveCorrectAnswer);
   scoreMinus.addEventListener('click', () => adjustScore(-1));
   scorePlus.addEventListener('click', () => adjustScore(1));
@@ -1421,7 +1499,7 @@ async function boot() {
 
 boot();
 
-import {lines,recordDecision} from './shared/verdict.mjs?v=ny43';
+import {lines,recordDecision} from './shared/verdict.mjs?v=ny44';
 window.addEventListener('ny-verdict',({detail})=>{
   const result=recordDecision(detail,currentSnapshot);
   const teams=recordTeams(detail,currentSnapshot);
