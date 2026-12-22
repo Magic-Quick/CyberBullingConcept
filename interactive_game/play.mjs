@@ -1,8 +1,8 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny44';
-import { ENDINGS } from './shared/game_data.mjs?v=ny44';
-import { TEAMS } from './shared/teams.mjs?v=ny44';
-import { createBallot, ballotText } from './shared/ballot.mjs?v=ny44';
-import { createWakeLock } from './shared/wake_lock.mjs?v=ny44';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny45';
+import { ENDINGS } from './shared/game_data.mjs?v=ny45';
+import { TEAMS } from './shared/teams.mjs?v=ny45';
+import { createBallot, ballotText } from './shared/ballot.mjs?v=ny45';
+import { createWakeLock } from './shared/wake_lock.mjs?v=ny45';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
 const TOKEN_KEY = 'plbx_live_player_token_v1';
@@ -195,7 +195,7 @@ function syncContest(snap) {
   if (contest) return contest.update(snap, contestInbox);
   if (contestLoading) return;
   contestLoading = true;
-  import('./contests/live/remote.mjs?v=ny44')
+  import('./contests/live/remote.mjs?v=ny45')
     .then(({ joinContest }) => joinContest({
       root: document.getElementById('contestView'),
       teams: TEAMS,

@@ -1,9 +1,9 @@
 // Pixel contest on the player's phone. DOM is built once per phase (or duel
 // round) and then updated in place; picks go through one delegated handler.
 
-import { h, setText, applyThemeCss, onPick, countdown, authorLine } from '../core/dom.mjs?v=ny44';
-import { uiText, messageFor } from '../core/messages.ru.mjs?v=ny44';
-import { createPixelCanvas, pixelsToCanvas } from './canvas.mjs?v=ny44';
+import { h, setText, applyThemeCss, onPick, countdown, authorLine } from '../core/dom.mjs?v=ny45';
+import { uiText, messageFor } from '../core/messages.ru.mjs?v=ny45';
+import { createPixelCanvas, pixelsToCanvas } from './canvas.mjs?v=ny45';
 
 export function mountPixelRemote(root, { client, theme, teams = [] }) {
   const t = theme.pixel;

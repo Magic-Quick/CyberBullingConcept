@@ -1,5 +1,5 @@
-import { GAME_CONFIG, ROUNDS, ENDINGS, pickEndingByScore } from './game_data.mjs?v=ny44';
-import { TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny44';
+import { GAME_CONFIG, ROUNDS, ENDINGS, pickEndingByScore } from './game_data.mjs?v=ny45';
+import { TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny45';
 
 export function normalizeName(name) {
   return String(name || '').trim().replace(/\s+/g, ' ');

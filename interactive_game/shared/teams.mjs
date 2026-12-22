@@ -1,4 +1,4 @@
-import {correctKeys,key} from './verdict.mjs?v=ny44';
+import {correctKeys,key} from './verdict.mjs?v=ny45';
 
 // Названия и цвета команд меняются только здесь.
 export const TEAMS = [

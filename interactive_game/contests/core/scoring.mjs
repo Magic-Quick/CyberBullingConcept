@@ -4,7 +4,7 @@
 // Elo K=32 from 1000, each entry shown about equally, no repeated pairs,
 // rounds by player count.
 
-import { shuffle } from './rng.mjs?v=ny44';
+import { shuffle } from './rng.mjs?v=ny45';
 
 export const ELO_START = 1000;
 

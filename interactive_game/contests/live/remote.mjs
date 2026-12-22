@@ -1,12 +1,12 @@
 // The contest on a player's remote. play.mjs loads this file when the first
 // contest starts and gives it one empty element.
 
-import { createRemoteClient } from '../core/remote-client.mjs?v=ny44';
-import { h } from '../core/dom.mjs?v=ny44';
-import { mountPixelRemote } from '../pixel/remote-view.mjs?v=ny44';
-import { mountStandupRemote } from '../standup/remote-view.mjs?v=ny44';
-import { loadStyles } from './styles.mjs?v=ny44';
-import { theme } from './rules.mjs?v=ny44';
+import { createRemoteClient } from '../core/remote-client.mjs?v=ny45';
+import { h } from '../core/dom.mjs?v=ny45';
+import { mountPixelRemote } from '../pixel/remote-view.mjs?v=ny45';
+import { mountStandupRemote } from '../standup/remote-view.mjs?v=ny45';
+import { loadStyles } from './styles.mjs?v=ny45';
+import { theme } from './rules.mjs?v=ny45';
 
 const MOUNT = { pixel: mountPixelRemote, standup: mountStandupRemote };
 

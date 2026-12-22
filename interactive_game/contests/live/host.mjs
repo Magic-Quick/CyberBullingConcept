@@ -1,13 +1,13 @@
 // The contest on the host page. host.mjs loads this file on the first start
 // only and gives it two empty elements: the stage and a strip on the panel.
 
-import { mountHostControls } from '../core/host-controls.mjs?v=ny44';
-import { mountPixelHost } from '../pixel/host-view.mjs?v=ny44';
-import { mountStandupHost, createStageState } from '../standup/host-view.mjs?v=ny44';
-import { createVoice } from '../standup/voice.mjs?v=ny44';
-import { connectContest } from './link.mjs?v=ny44';
-import { loadStyles } from './styles.mjs?v=ny44';
-import { theme } from './rules.mjs?v=ny44';
+import { mountHostControls } from '../core/host-controls.mjs?v=ny45';
+import { mountPixelHost } from '../pixel/host-view.mjs?v=ny45';
+import { mountStandupHost, createStageState } from '../standup/host-view.mjs?v=ny45';
+import { createVoice } from '../standup/voice.mjs?v=ny45';
+import { connectContest } from './link.mjs?v=ny45';
+import { loadStyles } from './styles.mjs?v=ny45';
+import { theme } from './rules.mjs?v=ny45';
 
 // kind: 'pixel' | 'standup', or null to pick up a contest saved before a reload.
 // isFree: () => false while a film question or its cards are on.
