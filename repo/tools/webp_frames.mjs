@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Lighter film pictures: PNG/JPEG frames of a built player become WebP of the same size.
-// Runs at the end of every Vite build (plugin below) and on builds that already exist:
+// Run it on a finished build:
 //
 //   node repo/tools/webp_frames.mjs repo/dist-new-year                      # one ready build, in place
 //   node repo/tools/webp_frames.mjs repo/dist-new-year repo/dist-ue-*       # together: they share files on the site
@@ -94,7 +94,7 @@ export async function compressFrames(folders, { quality = 82, usedOnly = false, 
     const file = path.join(dir, 'assets', name), bytes = fs.statSync(file).size;
     if (/\.(png|jpe?g)$/i.test(name) && bytes >= MIN_BYTES && !lossless.has(name) && !keepsLossless('', name) && (!used || used.has(name))) jobs.push({ file, name, bytes });
   }
-  const cache = process.env.WEBP_CACHE || path.join(root, 'scratch', 'webp-cache'), renamed = new Map(), done = [];
+  const cache = path.join(root, 'scratch', 'webp-cache'), renamed = new Map(), done = [];
   if (!dry) fs.mkdirSync(cache, { recursive: true });
   let next = 0, before = 0, after = 0, fine = 0;
   const worker = async () => {
@@ -103,8 +103,6 @@ export async function compressFrames(folders, { quality = 82, usedOnly = false, 
       if (!fs.existsSync(ready)) {
         if (dry) { before += job.bytes; continue; }
         const part = ready + `.${process.pid}.${next}.part`;
-        const head = fs.readFileSync(job.file).subarray(0, 12).toString('latin1');
-        if (/^RIFF[\s\S]{4}WEBP$/.test(head)) continue; // already compressed, only the name is old
         try { if (await encode(job.file, part, quality) !== quality) fine++; } catch (error) { log(`[webp] ${job.name} stays as it is: ${String(error.message).split('\n')[0]}`); fs.rmSync(part, { force: true }); continue; }
         fs.renameSync(part, ready);
       }
@@ -126,16 +124,6 @@ export async function compressFrames(folders, { quality = 82, usedOnly = false, 
   for (const job of done) if (others.includes(job.name)) kept++; else fs.rmSync(job.file);
   log(`[webp] ${done.length} pictures: ${(before / 1e6).toFixed(1)} -> ${(after / 1e6).toFixed(1)} MB` + (fine ? `, ${fine} with fine text at quality ${FINE_QUALITY}` : '') + (kept ? `; ${kept} originals kept for other pages of the site` : ''));
   return { files: done.length, before, after, kept, renamed };
-}
-
-/** Vite: the same step after the page is written. FRAME_WEBP=0 skips it. */
-export function webpFrames() {
-  let out = '';
-  return {
-    name: 'chronicles-webp-frames', apply: 'build', enforce: 'post',
-    configResolved(config) { out = path.resolve(config.root, config.build.outDir); },
-    async closeBundle() { if (process.env.FRAME_WEBP !== '0') await compressFrames([out]); },
-  };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {

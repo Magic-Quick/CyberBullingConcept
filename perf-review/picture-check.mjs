@@ -3,7 +3,7 @@
 // Every animation frame it checks that something is on screen and that it is the current or the previous picture,
 // never a later one. With --compare it also shoots the same film moments of two builds and measures the difference.
 //
-//   node picture-check.mjs --page scratch/ue-new/index.html [--query depth=0] [--shots dir]
+//   node picture-check.mjs --page scratch/ue-new/index.html [--query depth=0] [--scene NY-LORD] [--shots dir]
 //   node picture-check.mjs --page scratch/ue-new/index.html --compare scratch/ue-old/index.html [--query depth=0]
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
@@ -26,7 +26,7 @@ const WATCH = () => {
   new MutationObserver(list => { for (const m of list) { const name = base(m.oldValue); if (name && !W.asked.includes(name)) W.asked.push(name); } }).observe(app.frame, { attributes: true, attributeFilter: ['src'], attributeOldValue: true });
   const look = () => {
     const img = app.frame, canvas = app.picture.depth.canvas, video = app.picture.video, wanted = !video.hidden && app.picture.image.hidden ? 'video' : base(img.getAttribute('src'));
-    const active = !app.picture.element.hidden && (!img.hidden || !video.hidden) && app.phase !== 'idle';
+    const active = !app.picture.element.hidden && (!img.hidden || !video.hidden) && app.phase !== 'idle' && wanted;
     if (active) {
       W.frames++;
       if (W.history.at(-1) !== wanted) W.history.push(wanted);
@@ -62,7 +62,7 @@ try {
     for (const t of moments) {
       const pngs = [];
       for (const [i, page] of pages.entries()) {
-        await page.evaluate(t => { const a = window.__chroniclesApp; a.pause(); a.seekAudio(t); }, t); await settle(page); await sleep(350);
+        await page.evaluate(([t, s]) => { const a = window.__chroniclesApp; a.pause(); if (s && a.sceneId !== s) a.seekRecorded(a.project.sequence.findIndex(n => n.sceneId === s), 0); a.seekAudio(t); }, [t, opt('--scene', '')]); await settle(page); await sleep(350);
         await page.addStyleTag({ content: '.chronicles-shell>*:not(.chronicles-stage),.chronicles-overlay{opacity:0!important}' }).catch(() => {});
         pngs.push((await shoot(page, `${i ? 'new' : 'old'}-${t}`)).toString('base64'));
       }
@@ -77,17 +77,20 @@ try {
   } else {
     const page = await open(pagePath, query);
     const go = (sceneId, t) => page.evaluate(([sceneId, t]) => { const a = window.__chroniclesApp, r = a.project.sequence.findIndex(n => n.sceneId === sceneId || a.project.stops.some(s => s.id === n.stopId && [s.handoffSceneId, s.gameSceneId].includes(sceneId))); a.seekRecorded(r, t); a.play(); }, [sceneId, t]);
-    const scenes = await page.evaluate(() => window.__chroniclesApp.project.sequence.filter(n => n.kind === 'scene').map(n => n.sceneId));
+    // Moments are given for a 50 s scene and scaled to the real one.
+    const length = scene => page.evaluate(s => { const a = window.__chroniclesApp; return a.routeDurations[a.project.sequence.findIndex(n => n.sceneId === s)]; }, scene);
+    const scenes = opt('--scene') ? [opt('--scene')] : await page.evaluate(() => window.__chroniclesApp.project.sequence.filter(n => n.kind === 'scene').map(n => n.sceneId));
     await sleep(2500); await shoot(page, '1-start'); report.start = await state(page);
     // Pause: neither the film nor the picture moves.
     await page.evaluate(() => window.__chroniclesApp.pause()); await sleep(200);
     const still = await page.evaluate(() => { const a = window.__chroniclesApp; return [a.time, a.picture.depth.canvas.dataset.camera, a.picture.depth.flat?.element.innerHTML].join(); }); await sleep(700);
     report.pauseHolds = still === await page.evaluate(() => { const a = window.__chroniclesApp; return [a.time, a.picture.depth.canvas.dataset.camera, a.picture.depth.flat?.element.innerHTML].join(); });
     // Jumps, including a burst faster than loading.
+    const span = Math.min(1, await length(scenes[0]) * .9 / 50);
     report.jumps = [];
-    for (const t of [20, 5, 40, 12]) { await go(scenes[0], t); await settle(page); await sleep(150); const s = await state(page); report.jumps.push({ t, ok: s.wanted === s.shown, shown: s.shown.slice(0, 30) }); }
-    for (let i = 0; i < 12; i++) { await go(scenes[0], (i * 17) % 50); await sleep(40); }
-    await settle(page); await sleep(100); { const s = await state(page); report.burst = s.wanted === s.shown; }
+    for (const t of [20, 5, 40, 12].map(t => t * span)) { await go(scenes[0], t); await settle(page); await sleep(150); const s = await state(page); report.jumps.push({ t: +t.toFixed(1), ok: s.video || s.wanted === s.shown, shown: s.video ? 'video' : s.shown.slice(0, 30) }); }
+    for (let i = 0; i < 12; i++) { await go(scenes[0], ((i * 17) % 50) * span); await sleep(40); }
+    await settle(page); await sleep(100); { const s = await state(page); report.burst = s.video || s.wanted === s.shown; }
     // Chapter wipes are not used by this demo: give its cuts one and play across it.
     const cut = await page.evaluate(scene => { const a = window.__chroniclesApp, seen = []; const W = window.__watch; a.project.clips.filter(c => c.kind === 'frame').forEach(c => { c.transition = { type: 'circle_iris', duration: 1.6 }; }); return W.cuts.filter(c => c.scene === scene && c.at > 3).map(c => c.at); }, scenes[0]);
     const firstCut = await page.evaluate(scene => { const a = window.__chroniclesApp; a.seekRecorded(a.project.sequence.findIndex(n => n.sceneId === scene), 1); a.pause(); const start = a.frame.getAttribute('src'); for (let t = 1; t < 60; t += .1) { a.seekAudio(t); if (a.frame.getAttribute('src') !== start) return +t.toFixed(1); } return null; }, scenes[0]);

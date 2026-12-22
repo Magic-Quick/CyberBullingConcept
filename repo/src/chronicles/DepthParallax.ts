@@ -151,7 +151,7 @@ export class DepthParallax {
     if(source===this.source&&profile?.depthUrl===this.profile?.depthUrl&&profile?.foreground?.colorUrl===this.profile?.foreground?.colorUrl){if(profile?.strength!==this.profile?.strength)this.dirty=true;this.profile=profile;return;}
     const generation=++this.generation;this.source=source;this.profile=profile;this.dirty=true;this.drewLast=false;
     this.x=0;this.y=0;this.fgX=0;this.fgY=0;this.last=performance.now();
-    if(!source){this.loading=false;this.pair=undefined;this.fgPair=undefined;this.shown='';this.flat.clear();this.hide();return;}
+    if(!source){this.loading=false;this.pair=undefined;this.fgPair=undefined;this.shown='';delete this.image.dataset.shown;this.flat.clear();this.hide();return;}
     if(!profile||!this.depthReady()){this.pair=undefined;this.fgPair=undefined;this.useFlat();return;}
     const bgColor=profile.background?.colorUrl??source,bgDepth=profile.background?.depthUrl??profile.depthUrl;
     const fgColor=profile.foreground?.colorUrl,fgDepth=profile.foreground?.depthUrl;

@@ -87,8 +87,6 @@ node picture-check.mjs --page $P                      # и ещё раз с --qu
 node picture-check.mjs --page $P --compare scratch/old/index.html
 ```
 
-Сборка демо из исходников без библиотеки автора: `node repo/tools/build_from_shipped_media.mjs --out scratch/ue-new`.
-
 ## Набор сценариев
 
 ### Фильм (`film-bench.mjs`)

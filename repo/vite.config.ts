@@ -2,7 +2,6 @@ import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { watchExternalMedia } from './tools/watch_external_media.mjs';
 import { releaseMedia } from './tools/release_media.mjs';
-import { webpFrames } from './tools/webp_frames.mjs';
 
 export default defineConfig({
   base: './',
@@ -11,7 +10,6 @@ export default defineConfig({
     watchExternalMedia(),
     releaseMedia(),
     viteSingleFile({ useRecommendedBuildConfig: false }),
-    webpFrames(),
   ],
   server: {
     host: '0.0.0.0',
