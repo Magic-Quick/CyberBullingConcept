@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>perf bots (WebRTC room players)</title>
+<!-- N simulated players in one page. Each bot is a real BrowserRoom (own PeerJS peer and
+     RTCPeerConnection to the host tab), with a fake transport that only records snapshots.
+     Served by interactive_game/server.mjs at /perf-review/live/bots.html. No #modeBadgeText:
+     BrowserRoom then runs in player mode. -->
+<span id="connBadge"></span>
+<script type="module">
+import { BrowserRoom } from '/interactive_game/shared/room.mjs';
+const now = () => performance.timeOrigin + performance.now();
+class Bot {
+  constructor(i, room) {
+    this.i = i; this.name = `Perf Bot ${String(i + 1).padStart(2, '0')}`;
+    this.snaps = []; this.bytes = 0; this.player = null; this.token = '';
+    this.transport = { emit: (s) => this.onSnap(s), scheduleLocalCountdown() {} };
+    this.room = new BrowserRoom(this.transport, room);
+    this.connectedAt = null;
+  }
+  // Snapshot row: [t, players, online, votedPlayerIds[], embeddedKey, resolvedOptionId, myNumber, phase, bytes, optionsOpen]
+  onSnap(s) {
+    const size = JSON.stringify(s).length;
+    this.bytes += size;
+    const me = this.player && s.players.find((p) => p.id === this.player.id);
+    this.snaps.push([now(), s.players.length, s.onlineCount, s.votedPlayerIds, s.embeddedGame?.key || '', s.embeddedGame?.resolvedOptionId || '', me ? me.number : 0, s.phase, size, (s.embeddedGame?.attemptSig || '').startsWith('open') ? 1 : 0]);
+    if (this.connectedAt === null) this.connectedAt = now();
+  }
+  async start() { this.t0 = now(); await this.room.start(); this.readyAt = now(); }
+  async register() { const t = now(); const r = await this.room.register(this.name, this.token); if (r.ok) { this.player = r.player; this.token = r.token; } return { ok: r.ok, ms: now() - t, error: r.error, number: r.player?.number }; }
+  async vote(optionId) { const t = now(); this.lastVoteAt = t; const r = await this.room.request({ type: 'vote', optionId }); return { ok: r.ok, sentAt: t, replyMs: now() - t, error: r.error }; }
+  // Hard drop: phone loses network. Nothing is closed; the host only learns from missing pongs.
+  freeze() { const l = this.room.link; if (l) { l.send = () => {}; l.removeAllListeners?.('data'); } this.room.stopped = true; clearInterval(this.room.timer); }
+  // Soft drop: tab closed / network error. The connection closes; BrowserRoom retries in 3–4 s.
+  drop() { this.dropAt = now(); this.room.link?.close(); }
+  // Player leaves for good: close and never retry.
+  leave() { this.room.stopped = true; clearInterval(this.room.timer); clearTimeout(this.room.retry); this.room.link?.close(); this.room.peer?.destroy(); }
+}
+window.bots = {
+  list: [],
+  async start(n, room) { this.list = Array.from({ length: n }, (_, i) => new Bot(i, room)); await Promise.all(this.list.map((b, i) => new Promise((r) => setTimeout(r, i * 60)).then(() => b.start()))); return this.list.map((b) => b.readyAt - b.t0); },
+  register() { return Promise.all(this.list.map((b) => b.register())); },
+  vote(i, opt) { return this.list[i].vote(opt); },
+  freeze(i) { this.list[i].freeze(); }, drop(i) { this.list[i].drop(); }, leave(i) { this.list[i].leave(); },
+  ids() { return this.list.map((b) => b.player?.id ?? null); },
+  summary() { return this.list.map((b) => ({ i: b.i, number: b.player?.number ?? null, bytes: b.bytes, snaps: b.snaps.length, last: b.snaps.at(-1) || null, lastVoteAt: b.lastVoteAt ?? null, dropAt: b.dropAt ?? null })); },
+  snaps(i, since = 0) { return this.list[i].snaps.filter((s) => s[0] >= since); },
+  allSnaps(since = 0) { return this.list.map((b) => b.snaps.filter((s) => s[0] >= since)); },
+};
+document.title = 'perf bots ready';
+</script>

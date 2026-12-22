@@ -1,0 +1,571 @@
+{
+ "kind": "film",
+ "label": "film-previous-cpu1",
+ "url": "/game-previous.html",
+ "completed": true,
+ "failure": null,
+ "cold": true,
+ "cpu": 1,
+ "viewport": "1280x720@1",
+ "chrome": "159.0.8154.112",
+ "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+ "status": 200,
+ "wallSec": 108,
+ "startup": {
+  "firstPaintMs": 436,
+  "readyMs": 1261,
+  "loadLongTasks": 4,
+  "loadLongestTaskMs": 2390
+ },
+ "frames": {
+  "frames": 6034,
+  "p50": 16.7,
+  "p95": 16.7,
+  "p99": 16.8,
+  "max": 450,
+  "over50": 2,
+  "over100": 1,
+  "jankMs": 627,
+  "jsP99": 3.2,
+  "jsMax": 414,
+  "fps": 59.6,
+  "gapsOver1s": 0
+ },
+ "longTasks": {
+  "count": 2,
+  "totalMs": 500,
+  "worstMs": 422,
+  "over100": 1,
+  "worstSteps": [
+   [
+    "act:1",
+    1,
+    422
+   ],
+   [
+    "opening",
+    1,
+    78
+   ]
+  ]
+ },
+ "loafTop": [
+  {
+   "ms": 468.9,
+   "blockingMs": 409,
+   "renderMs": 420.9,
+   "step": "act:1",
+   "scripts": [
+    [
+     414,
+     "FrameRequestCallback",
+     "",
+     ":-1"
+    ],
+    [
+     31,
+     "DOMWindow.onkeydown",
+     "",
+     "game-previous.html:1153997"
+    ]
+   ]
+  },
+  {
+   "ms": 116,
+   "blockingMs": 53.9,
+   "renderMs": 25.8,
+   "step": "opening",
+   "scripts": [
+    [
+     53.2,
+     "DOMWindow.onkeydown",
+     "",
+     "game-previous.html:1153997"
+    ],
+    [
+     23.6,
+     "FrameRequestCallback",
+     "",
+     ":-1"
+    ],
+    [
+     10,
+     "DOMWindow.onkeydown",
+     "e",
+     "game-previous.html:835461"
+    ]
+   ]
+  },
+  {
+   "ms": 68.5,
+   "blockingMs": 15.4,
+   "renderMs": 37.3,
+   "step": "act:10",
+   "scripts": [
+    [
+     36.6,
+     "FrameRequestCallback",
+     "",
+     ":-1"
+    ],
+    [
+     28.1,
+     "DOMWindow.onkeydown",
+     "",
+     "game-previous.html:1153997"
+    ]
+   ]
+  }
+ ],
+ "gpu": {
+  "contexts": 3,
+  "programs": 4,
+  "programsAfterReady": 2,
+  "linkMsAfterReady": 0.6,
+  "texUploads": 152,
+  "texUploadMs": 83,
+  "texUploadWorstMs": 7.8,
+  "slowTexUploads": 11,
+  "toDataURL": 0,
+  "toDataURLMs": 0,
+  "toDataURLWorstMs": 0,
+  "liveTexMBEnd": 55.3,
+  "peakTexMB": 72.6,
+  "texDeletes": 5
+ },
+ "memory": {
+  "afterReady": {
+   "heapMB": 6.8,
+   "nodes": 605,
+   "listeners": 92,
+   "texMB": 15,
+   "glContexts": 3,
+   "audioCreated": 1,
+   "layoutMs": 83,
+   "styleMs": 11,
+   "layouts": 29,
+   "styles": 31
+  },
+  "end": {
+   "heapMB": 10.1,
+   "nodes": 631,
+   "listeners": 113,
+   "texMB": 55.3,
+   "glContexts": 3,
+   "audioCreated": 27,
+   "layoutMs": 577,
+   "styleMs": 1603,
+   "layouts": 6134,
+   "styles": 6139
+  },
+  "heapGrowthMB": 3.3,
+  "nodesGrowth": 26,
+  "listenersGrowth": 21,
+  "texGrowthMB": 40.3,
+  "samples": [
+   [
+    3,
+    "ready",
+    6.1,
+    605,
+    15,
+    1
+   ],
+   [
+    7,
+    "opening",
+    8.4,
+    607,
+    15.2,
+    1
+   ],
+   [
+    10,
+    "opening",
+    8.2,
+    608,
+    15.6,
+    1
+   ],
+   [
+    13,
+    "opening",
+    8.4,
+    609,
+    15.6,
+    1
+   ],
+   [
+    16,
+    "opening",
+    7.8,
+    609,
+    15.6,
+    1
+   ],
+   [
+    19,
+    "act:1",
+    10.1,
+    610,
+    17.9,
+    2
+   ],
+   [
+    22,
+    "act:1",
+    8.5,
+    610,
+    17.9,
+    2
+   ],
+   [
+    25,
+    "act:2",
+    8.4,
+    617,
+    21.9,
+    5
+   ],
+   [
+    28,
+    "act:2",
+    9.2,
+    621,
+    22,
+    5
+   ],
+   [
+    31,
+    "act:2",
+    9.3,
+    621,
+    29.8,
+    5
+   ],
+   [
+    34,
+    "act:3",
+    9.7,
+    629,
+    32.1,
+    8
+   ],
+   [
+    37,
+    "act:3",
+    10.4,
+    630,
+    32.1,
+    8
+   ],
+   [
+    40,
+    "act:3",
+    8.3,
+    619,
+    38.1,
+    8
+   ],
+   [
+    43,
+    "act:4",
+    10.2,
+    625,
+    40.3,
+    11
+   ],
+   [
+    46,
+    "act:4",
+    10.5,
+    625,
+    40.3,
+    11
+   ],
+   [
+    49,
+    "act:5",
+    9.7,
+    629,
+    42.5,
+    13
+   ],
+   [
+    52,
+    "act:5",
+    12.7,
+    629,
+    42.5,
+    13
+   ],
+   [
+    55,
+    "act:5",
+    9.7,
+    631,
+    42.5,
+    14
+   ],
+   [
+    58,
+    "act:6",
+    11,
+    637,
+    44.8,
+    17
+   ],
+   [
+    61,
+    "act:6",
+    10.9,
+    637,
+    44.8,
+    17
+   ],
+   [
+    64,
+    "act:6",
+    15.7,
+    637,
+    44.8,
+    17
+   ],
+   [
+    67,
+    "act:7",
+    15.9,
+    641,
+    49.3,
+    19
+   ],
+   [
+    70,
+    "act:7",
+    13.9,
+    627,
+    49.3,
+    19
+   ],
+   [
+    73,
+    "act:8",
+    13.5,
+    635,
+    57.2,
+    23
+   ],
+   [
+    76,
+    "act:8",
+    14,
+    635,
+    57.2,
+    23
+   ],
+   [
+    79,
+    "act:8",
+    11.1,
+    635,
+    57.2,
+    23
+   ],
+   [
+    82,
+    "act:9",
+    14,
+    639,
+    63.2,
+    25
+   ],
+   [
+    85,
+    "act:9",
+    12.6,
+    639,
+    63.2,
+    25
+   ],
+   [
+    88,
+    "act:9",
+    10.3,
+    639,
+    63.2,
+    25
+   ],
+   [
+    91,
+    "act:10",
+    12.8,
+    633,
+    53,
+    27
+   ],
+   [
+    94,
+    "act:10",
+    20.6,
+    633,
+    55.3,
+    27
+   ],
+   [
+    97,
+    "act:10",
+    16.5,
+    633,
+    55.3,
+    27
+   ],
+   [
+    100,
+    "tail",
+    18.6,
+    633,
+    55.3,
+    27
+   ],
+   [
+    103,
+    "tail",
+    20.6,
+    633,
+    55.3,
+    27
+   ]
+  ]
+ },
+ "sync": null,
+ "media": {
+  "created": 27,
+  "waiting": 35,
+  "stalled": 0
+ },
+ "coverage": {
+  "project": "movieapp-v1",
+  "routes": 11,
+  "reached": 11,
+  "emptyRoutes": [],
+  "missingRoutes": [],
+  "games": []
+ },
+ "errors": {
+  "console": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8891/favicon.ico"
+  ],
+  "http404": [],
+  "unexpected404": [],
+  "failedRequests": [],
+  "warnings": [
+   "[AmbientManager] Autoplay prevented for 'rust_and_bone': AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22",
+   "[AmbientManager] Autoplay prevented for 'chronicles_ambient': AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"
+  ]
+ },
+ "perStep": {
+  "opening": {
+   "frames": 725,
+   "p95": 16.7,
+   "max": 100,
+   "over50": 1,
+   "jankMs": 120,
+   "jsMax": 26.9
+  },
+  "act:1": {
+   "frames": 485,
+   "p95": 16.7,
+   "max": 450,
+   "over50": 1,
+   "jankMs": 436,
+   "jsMax": 414
+  },
+  "act:2": {
+   "frames": 481,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 2,
+   "jsMax": 9.4
+  },
+  "act:3": {
+   "frames": 485,
+   "p95": 16.7,
+   "max": 33.3,
+   "over50": 0,
+   "jankMs": 19,
+   "jsMax": 11.9
+  },
+  "act:4": {
+   "frames": 481,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 2,
+   "jsMax": 6.9
+  },
+  "act:5": {
+   "frames": 484,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 2,
+   "jsMax": 5.7
+  },
+  "act:6": {
+   "frames": 481,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 2,
+   "jsMax": 7.9
+  },
+  "act:7": {
+   "frames": 481,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 2,
+   "jsMax": 8.3
+  },
+  "act:8": {
+   "frames": 487,
+   "p95": 16.8,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 3,
+   "jsMax": 9.3
+  },
+  "act:9": {
+   "frames": 483,
+   "p95": 16.7,
+   "max": 50,
+   "over50": 0,
+   "jankMs": 36,
+   "jsMax": 36.6
+  },
+  "act:10": {
+   "frames": 481,
+   "p95": 16.8,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 3,
+   "jsMax": 4.2
+  },
+  "tail": {
+   "frames": 480,
+   "p95": 16.8,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 3,
+   "jsMax": 3.9
+  }
+ },
+ "invariants": {
+  "completed": true,
+  "noUnexpected404": true,
+  "noPageErrors": true,
+  "allRoutesReached": true,
+  "allGamesFinished": true
+ }
+}

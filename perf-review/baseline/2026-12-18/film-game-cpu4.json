@@ -1,0 +1,1211 @@
+{
+ "kind": "film",
+ "label": "film-game-cpu4",
+ "patch": null,
+ "url": "/game.html",
+ "completed": true,
+ "failure": null,
+ "cold": true,
+ "cpu": 4,
+ "viewport": "1280x720@1",
+ "chrome": "159.0.8154.112",
+ "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+ "status": 200,
+ "wallSec": 203,
+ "startup": {
+  "firstPaintMs": 768,
+  "readyMs": 1734,
+  "loadLongTasks": 6,
+  "loadLongestTaskMs": 464
+ },
+ "frames": {
+  "frames": 11150,
+  "p50": 16.7,
+  "p95": 16.8,
+  "p99": 16.8,
+  "max": 583.2,
+  "over50": 61,
+  "over100": 45,
+  "jankMs": 12132,
+  "jsP99": 7.8,
+  "jsMax": 393,
+  "fps": 56.3,
+  "gapsOver1s": 0
+ },
+ "longTasks": {
+  "count": 62,
+  "totalMs": 12635,
+  "worstMs": 579,
+  "over100": 44,
+  "worstSteps": [
+   [
+    "scene:EPILOGUE",
+    6,
+    579
+   ],
+   [
+    "scene:ROOM-III",
+    4,
+    437
+   ],
+   [
+    "scene:ROOM-V",
+    5,
+    396
+   ],
+   [
+    "scene:VERDICT",
+    5,
+    385
+   ],
+   [
+    "scene:SONG",
+    2,
+    379
+   ],
+   [
+    "scene:SHARED-I-04",
+    3,
+    372
+   ]
+  ]
+ },
+ "loafTop": [
+  {
+   "ms": 603,
+   "blockingMs": 542.3,
+   "renderMs": 13.2,
+   "step": "scene:EPILOGUE",
+   "scripts": [
+    [
+     578.9,
+     "#document.onkeydown",
+     "",
+     "game.html:3142712"
+    ],
+    [
+     8.7,
+     "FrameRequestCallback",
+     "",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "ms": 456.7,
+   "blockingMs": 400.4,
+   "renderMs": 12.7,
+   "step": "scene:ROOM-III",
+   "scripts": [
+    [
+     437.6,
+     "#document.onkeydown",
+     "",
+     "game.html:3142712"
+    ],
+    [
+     5.3,
+     "FrameRequestCallback",
+     "",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "ms": 410,
+   "blockingMs": 346.8,
+   "renderMs": 396.7,
+   "step": "scene:EPILOGUE",
+   "scripts": [
+    [
+     395.4,
+     "FrameRequestCallback",
+     "",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "ms": 407.3,
+   "blockingMs": 345.8,
+   "renderMs": 395.7,
+   "step": "scene:ROOM-V",
+   "scripts": [
+    [
+     394.3,
+     "FrameRequestCallback",
+     "",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "ms": 406.3,
+   "blockingMs": 341.5,
+   "renderMs": 6,
+   "step": "scene:VERDICT",
+   "scripts": [
+    [
+     385.5,
+     "#document.onkeydown",
+     "",
+     "game.html:3142712"
+    ]
+   ]
+  },
+  {
+   "ms": 392.5,
+   "blockingMs": 326.9,
+   "renderMs": 5.9,
+   "step": "reaction:STOP-V",
+   "scripts": [
+    [
+     371,
+     "#document.onkeydown",
+     "",
+     "game.html:3142712"
+    ]
+   ]
+  },
+  {
+   "ms": 388.8,
+   "blockingMs": 328.5,
+   "renderMs": 378.5,
+   "step": "scene:SONG",
+   "scripts": [
+    [
+     376.8,
+     "FrameRequestCallback",
+     "",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "ms": 383.1,
+   "blockingMs": 328.4,
+   "renderMs": 8.8,
+   "step": "reaction:STOP-III",
+   "scripts": [
+    [
+     369.5,
+     "#document.onkeydown",
+     "",
+     "game.html:3142712"
+    ]
+   ]
+  },
+  {
+   "ms": 382.9,
+   "blockingMs": 323.5,
+   "renderMs": 6,
+   "step": "stop:STOP-III",
+   "scripts": [
+    [
+     367.4,
+     "#document.onkeydown",
+     "",
+     "game.html:3142712"
+    ]
+   ]
+  },
+  {
+   "ms": 382.3,
+   "blockingMs": 328.3,
+   "renderMs": 6.2,
+   "step": "scene:SHARED-I-04",
+   "scripts": [
+    [
+     372.2,
+     "#document.onkeydown",
+     "",
+     "game.html:3142712"
+    ]
+   ]
+  },
+  {
+   "ms": 378.3,
+   "blockingMs": 314.2,
+   "renderMs": 364.2,
+   "step": "scene:SHARED-I-02",
+   "scripts": [
+    [
+     362.4,
+     "FrameRequestCallback",
+     "",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "ms": 374.1,
+   "blockingMs": 310.6,
+   "renderMs": 5.1,
+   "step": "scene:SHARED-I-05",
+   "scripts": [
+    [
+     355.5,
+     "#document.onkeydown",
+     "",
+     "game.html:3142712"
+    ]
+   ]
+  }
+ ],
+ "gpu": {
+  "contexts": 6,
+  "programs": 9,
+  "programsAfterReady": 3,
+  "linkMsAfterReady": 2.2,
+  "texUploads": 221,
+  "texUploadMs": 3987.4,
+  "texUploadWorstMs": 137.1,
+  "slowTexUploads": 90,
+  "toDataURL": 24,
+  "toDataURLMs": 8058.4,
+  "toDataURLWorstMs": 406.2,
+  "liveTexMBEnd": 35,
+  "peakTexMB": 55.7,
+  "texDeletes": 83
+ },
+ "memory": {
+  "afterReady": {
+   "heapMB": 13.8,
+   "nodes": 849,
+   "listeners": 191,
+   "texMB": 15.2,
+   "glContexts": 5,
+   "audioCreated": 0,
+   "layoutMs": 57,
+   "styleMs": 31,
+   "layouts": 8,
+   "styles": 256
+  },
+  "end": {
+   "heapMB": 18.7,
+   "nodes": 914,
+   "listeners": 217,
+   "texMB": 35,
+   "glContexts": 6,
+   "audioCreated": 103,
+   "layoutMs": 1179,
+   "styleMs": 1846,
+   "layouts": 5030,
+   "styles": 24063
+  },
+  "heapGrowthMB": 4.9,
+  "nodesGrowth": 65,
+  "listenersGrowth": 26,
+  "texGrowthMB": 19.8,
+  "samples": [
+   [
+    3,
+    "ready",
+    16.3,
+    1810,
+    15.2,
+    0
+   ],
+   [
+    6,
+    "opening",
+    14.7,
+    2844,
+    15.2,
+    2
+   ],
+   [
+    9,
+    "opening",
+    17.3,
+    2482,
+    15.5,
+    2
+   ],
+   [
+    12,
+    "opening",
+    15.1,
+    5017,
+    15.8,
+    2
+   ],
+   [
+    15,
+    "opening",
+    17.8,
+    7538,
+    15.8,
+    2
+   ],
+   [
+    18,
+    "scene:PROLOGUE",
+    16.6,
+    9929,
+    24.6,
+    4
+   ],
+   [
+    21,
+    "scene:PROLOGUE",
+    17.9,
+    12456,
+    28.1,
+    5
+   ],
+   [
+    24,
+    "scene:PROLOGUE",
+    19.1,
+    14976,
+    28.1,
+    5
+   ],
+   [
+    27,
+    "scene:INTRO",
+    19.4,
+    2683,
+    39.3,
+    8
+   ],
+   [
+    30,
+    "scene:INTRO",
+    19,
+    4955,
+    39.3,
+    9
+   ],
+   [
+    33,
+    "scene:INTRO",
+    22.4,
+    7524,
+    39.3,
+    11
+   ],
+   [
+    36,
+    "stop:STOP-I",
+    16.4,
+    9967,
+    42.6,
+    12
+   ],
+   [
+    39,
+    "stop:STOP-I",
+    18.4,
+    12543,
+    42.6,
+    15
+   ],
+   [
+    42,
+    "reaction:STOP-I",
+    18.3,
+    847,
+    42.6,
+    20
+   ],
+   [
+    45,
+    "scene:SHARED-I-04",
+    21.4,
+    3367,
+    42.6,
+    20
+   ],
+   [
+    48,
+    "scene:SHARED-I-04",
+    17.2,
+    5888,
+    42.6,
+    20
+   ],
+   [
+    51,
+    "scene:ROOM-I",
+    19.4,
+    7960,
+    38.6,
+    23
+   ],
+   [
+    54,
+    "scene:ROOM-I",
+    18.5,
+    10548,
+    38.6,
+    23
+   ],
+   [
+    57,
+    "scene:ROOM-I",
+    17.4,
+    13183,
+    38.6,
+    23
+   ],
+   [
+    60,
+    "stop:STOP-II",
+    18,
+    15530,
+    38.6,
+    26
+   ],
+   [
+    63,
+    "stop:STOP-II",
+    20.5,
+    18084,
+    38.6,
+    28
+   ],
+   [
+    67,
+    "stop:STOP-II",
+    22.8,
+    20625,
+    38.6,
+    30
+   ],
+   [
+    70,
+    "game:STOP-II",
+    20.1,
+    23187,
+    38.6,
+    31
+   ],
+   [
+    73,
+    "scene:ROOM-II",
+    22,
+    25723,
+    38.7,
+    36
+   ],
+   [
+    76,
+    "scene:ROOM-II",
+    21.7,
+    28410,
+    38.7,
+    36
+   ],
+   [
+    79,
+    "scene:ROOM-II",
+    22.7,
+    30744,
+    37,
+    37
+   ],
+   [
+    82,
+    "stop:STOP-III",
+    20,
+    32907,
+    42.6,
+    40
+   ],
+   [
+    85,
+    "stop:STOP-III",
+    19.9,
+    35199,
+    42.6,
+    42
+   ],
+   [
+    88,
+    "stop:STOP-III",
+    24.4,
+    2119,
+    42.6,
+    44
+   ],
+   [
+    91,
+    "game:STOP-III",
+    23.2,
+    4675,
+    42.6,
+    46
+   ],
+   [
+    94,
+    "scene:SHARED-I-03",
+    25.6,
+    1270,
+    35.9,
+    50
+   ],
+   [
+    97,
+    "scene:SHARED-I-03",
+    23,
+    3791,
+    35.9,
+    50
+   ],
+   [
+    100,
+    "scene:SHARED-I-03",
+    19.9,
+    6312,
+    35.9,
+    50
+   ],
+   [
+    103,
+    "scene:ROOM-III",
+    25.4,
+    8522,
+    32.5,
+    53
+   ],
+   [
+    106,
+    "scene:ROOM-III",
+    23.4,
+    11235,
+    32.5,
+    54
+   ],
+   [
+    109,
+    "scene:ROOM-III",
+    29.2,
+    13424,
+    39.3,
+    55
+   ],
+   [
+    112,
+    "stop:STOP-IV",
+    29.3,
+    15417,
+    45.4,
+    59
+   ],
+   [
+    115,
+    "stop:STOP-IV",
+    26.3,
+    17989,
+    45.4,
+    62
+   ],
+   [
+    118,
+    "stop:STOP-IV",
+    23.3,
+    20529,
+    45.4,
+    64
+   ],
+   [
+    121,
+    "reaction:STOP-IV",
+    23.8,
+    23133,
+    45.4,
+    66
+   ],
+   [
+    124,
+    "scene:SHARED-I-02",
+    27,
+    2250,
+    45.4,
+    68
+   ],
+   [
+    127,
+    "scene:SHARED-I-02",
+    23.4,
+    4714,
+    45.4,
+    68
+   ],
+   [
+    130,
+    "scene:SHARED-I-02",
+    24,
+    6556,
+    38.6,
+    74
+   ],
+   [
+    133,
+    "scene:ROOM-IV",
+    25.2,
+    9090,
+    38.6,
+    74
+   ],
+   [
+    136,
+    "scene:ROOM-IV",
+    26.5,
+    11778,
+    38.6,
+    74
+   ],
+   [
+    139,
+    "stop:STOP-V",
+    26.9,
+    14366,
+    38.6,
+    78
+   ],
+   [
+    142,
+    "stop:STOP-V",
+    23.8,
+    16947,
+    38.6,
+    81
+   ],
+   [
+    145,
+    "stop:STOP-V",
+    21.1,
+    19507,
+    38.6,
+    85
+   ],
+   [
+    148,
+    "game:STOP-V",
+    19.8,
+    22080,
+    38.6,
+    86
+   ],
+   [
+    151,
+    "scene:SHARED-I-05",
+    17.3,
+    1628,
+    42.7,
+    90
+   ],
+   [
+    154,
+    "scene:SHARED-I-05",
+    27.2,
+    4148,
+    42.7,
+    90
+   ],
+   [
+    157,
+    "scene:SHARED-I-05",
+    24.4,
+    6683,
+    42.7,
+    90
+   ],
+   [
+    160,
+    "scene:ROOM-V",
+    29.8,
+    8965,
+    39.9,
+    93
+   ],
+   [
+    163,
+    "scene:ROOM-V",
+    21.3,
+    11113,
+    41.5,
+    94
+   ],
+   [
+    166,
+    "scene:ROOM-V",
+    18.3,
+    13814,
+    41.5,
+    94
+   ],
+   [
+    169,
+    "scene:VERDICT",
+    25.2,
+    15965,
+    39.8,
+    96
+   ],
+   [
+    172,
+    "scene:VERDICT",
+    25.9,
+    18488,
+    39.8,
+    97
+   ],
+   [
+    175,
+    "scene:VERDICT",
+    23,
+    20774,
+    34.8,
+    97
+   ],
+   [
+    178,
+    "scene:EPILOGUE",
+    27.1,
+    22833,
+    41.6,
+    100
+   ],
+   [
+    181,
+    "scene:EPILOGUE",
+    25.1,
+    25354,
+    41.6,
+    100
+   ],
+   [
+    184,
+    "scene:EPILOGUE",
+    30,
+    27516,
+    43.3,
+    101
+   ],
+   [
+    187,
+    "scene:SONG",
+    24.1,
+    2160,
+    34.9,
+    102
+   ],
+   [
+    190,
+    "scene:SONG",
+    30.5,
+    4347,
+    34.9,
+    102
+   ],
+   [
+    193,
+    "scene:SONG",
+    30.4,
+    6867,
+    34.9,
+    102
+   ],
+   [
+    196,
+    "tail",
+    27.3,
+    9432,
+    35,
+    103
+   ],
+   [
+    199,
+    "tail",
+    22.4,
+    11952,
+    35,
+    103
+   ]
+  ]
+ },
+ "sync": {
+  "driftSamples": 1357,
+  "driftMs": {
+   "p50": 12,
+   "p95": 17,
+   "max": 37,
+   "over100": 0
+  },
+  "pictureCuts": 26,
+  "flatCuts": 0,
+  "pictureLagMs": {
+   "n": 26,
+   "p50": 26,
+   "p95": 340,
+   "max": 353,
+   "over250": 8
+  },
+  "captionChanges": 78
+ },
+ "media": {
+  "created": 103,
+  "waiting": 132,
+  "stalled": 0
+ },
+ "coverage": {
+  "project": "chronicles-14-guardians-v15",
+  "routes": 21,
+  "reached": 20,
+  "emptyRoutes": [
+   "SHARED-I-01"
+  ],
+  "missingRoutes": [],
+  "games": [
+   {
+    "id": "STOP-I",
+    "kind": "choice",
+    "reachedWait": true,
+    "answered": true,
+    "finished": true,
+    "waitMs": 5910
+   },
+   {
+    "id": "STOP-II",
+    "kind": "word",
+    "reachedWait": true,
+    "answered": true,
+    "finished": true,
+    "waitMs": 8479
+   },
+   {
+    "id": "STOP-III",
+    "kind": "free",
+    "reachedWait": true,
+    "answered": true,
+    "finished": true,
+    "waitMs": 9181
+   },
+   {
+    "id": "STOP-IV",
+    "kind": "choice",
+    "reachedWait": true,
+    "answered": true,
+    "finished": true,
+    "waitMs": 8548
+   },
+   {
+    "id": "STOP-V",
+    "kind": "word",
+    "reachedWait": true,
+    "answered": true,
+    "finished": true,
+    "waitMs": 8505
+   }
+  ],
+  "stopPhases": {
+   "STOP-I": [
+    "handoff",
+    "host",
+    "game_intro",
+    "game_wait",
+    "reaction"
+   ],
+   "STOP-II": [
+    "handoff",
+    "host",
+    "game_intro",
+    "game_wait"
+   ],
+   "STOP-III": [
+    "handoff",
+    "host",
+    "game_intro",
+    "game_wait",
+    "reaction"
+   ],
+   "STOP-IV": [
+    "handoff",
+    "host",
+    "game_intro",
+    "game_wait",
+    "reaction"
+   ],
+   "STOP-V": [
+    "handoff",
+    "host",
+    "game_intro",
+    "game_wait",
+    "reaction"
+   ]
+  }
+ },
+ "errors": {
+  "console": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8891/api/chronicles/project",
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8891/favicon.ico"
+  ],
+  "http404": [
+   "404 /api/chronicles/project"
+  ],
+  "unexpected404": [],
+  "failedRequests": [],
+  "warnings": []
+ },
+ "perStep": {
+  "opening": {
+   "frames": 748,
+   "p95": 16.7,
+   "max": 150,
+   "over50": 3,
+   "jankMs": 337,
+   "jsMax": 30.6
+  },
+  "scene:PROLOGUE": {
+   "frames": 490,
+   "p95": 16.7,
+   "max": 266.7,
+   "over50": 3,
+   "jankMs": 535,
+   "jsMax": 19.8
+  },
+  "scene:INTRO": {
+   "frames": 486,
+   "p95": 16.8,
+   "max": 349.9,
+   "over50": 2,
+   "jankMs": 652,
+   "jsMax": 358
+  },
+  "stop:STOP-I": {
+   "frames": 339,
+   "p95": 16.8,
+   "max": 116.6,
+   "over50": 3,
+   "jankMs": 269,
+   "jsMax": 7.4
+  },
+  "game:STOP-I": {
+   "frames": 91,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 0,
+   "jsMax": 4.7
+  },
+  "reaction:STOP-I": {
+   "frames": 74,
+   "p95": 16.8,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 1,
+   "jsMax": 5.7
+  },
+  "scene:SHARED-I-04": {
+   "frames": 492,
+   "p95": 16.7,
+   "max": 366.7,
+   "over50": 3,
+   "jankMs": 602,
+   "jsMax": 6
+  },
+  "scene:ROOM-I": {
+   "frames": 506,
+   "p95": 16.8,
+   "max": 333.3,
+   "over50": 1,
+   "jankMs": 319,
+   "jsMax": 26.6
+  },
+  "stop:STOP-II": {
+   "frames": 509,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 3,
+   "jsMax": 5.4
+  },
+  "game:STOP-II": {
+   "frames": 138,
+   "p95": 16.8,
+   "max": 33.3,
+   "over50": 0,
+   "jankMs": 17,
+   "jsMax": 4.1
+  },
+  "reaction:STOP-II": {
+   "frames": 7,
+   "p95": 100,
+   "max": 150,
+   "over50": 2,
+   "jankMs": 217,
+   "jsMax": 14.8
+  },
+  "scene:ROOM-II": {
+   "frames": 474,
+   "p95": 16.7,
+   "max": 316.7,
+   "over50": 5,
+   "jankMs": 801,
+   "jsMax": 321.4
+  },
+  "stop:STOP-III": {
+   "frames": 503,
+   "p95": 16.8,
+   "max": 366.7,
+   "over50": 3,
+   "jankMs": 803,
+   "jsMax": 7.8
+  },
+  "game:STOP-III": {
+   "frames": 119,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 0,
+   "jsMax": 5.5
+  },
+  "reaction:STOP-III": {
+   "frames": 37,
+   "p95": 16.7,
+   "max": 366.6,
+   "over50": 1,
+   "jankMs": 367,
+   "jsMax": 8
+  },
+  "scene:SHARED-I-03": {
+   "frames": 501,
+   "p95": 16.8,
+   "max": 333.2,
+   "over50": 3,
+   "jankMs": 419,
+   "jsMax": 5.6
+  },
+  "scene:ROOM-III": {
+   "frames": 479,
+   "p95": 16.8,
+   "max": 449.9,
+   "over50": 4,
+   "jankMs": 952,
+   "jsMax": 325
+  },
+  "stop:STOP-IV": {
+   "frames": 498,
+   "p95": 16.7,
+   "max": 149.9,
+   "over50": 2,
+   "jankMs": 252,
+   "jsMax": 10.2
+  },
+  "game:STOP-IV": {
+   "frames": 91,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 0,
+   "jsMax": 4.5
+  },
+  "reaction:STOP-IV": {
+   "frames": 74,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 0,
+   "jsMax": 4.8
+  },
+  "scene:SHARED-I-02": {
+   "frames": 463,
+   "p95": 16.8,
+   "max": 349.9,
+   "over50": 5,
+   "jankMs": 1035,
+   "jsMax": 361.2
+  },
+  "scene:ROOM-IV": {
+   "frames": 505,
+   "p95": 16.8,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 3,
+   "jsMax": 7
+  },
+  "stop:STOP-V": {
+   "frames": 510,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 2,
+   "jsMax": 17.3
+  },
+  "game:STOP-V": {
+   "frames": 120,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 0,
+   "jsMax": 4.5
+  },
+  "reaction:STOP-V": {
+   "frames": 27,
+   "p95": 83.3,
+   "max": 366.6,
+   "over50": 3,
+   "jankMs": 550,
+   "jsMax": 7.9
+  },
+  "scene:SHARED-I-05": {
+   "frames": 503,
+   "p95": 16.7,
+   "max": 350.1,
+   "over50": 1,
+   "jankMs": 386,
+   "jsMax": 7
+  },
+  "scene:ROOM-V": {
+   "frames": 468,
+   "p95": 16.8,
+   "max": 383.4,
+   "over50": 5,
+   "jankMs": 952,
+   "jsMax": 392.1
+  },
+  "scene:VERDICT": {
+   "frames": 474,
+   "p95": 16.7,
+   "max": 383.3,
+   "over50": 4,
+   "jankMs": 901,
+   "jsMax": 294.9
+  },
+  "scene:EPILOGUE": {
+   "frames": 461,
+   "p95": 16.8,
+   "max": 583.2,
+   "over50": 6,
+   "jankMs": 1335,
+   "jsMax": 393
+  },
+  "scene:SONG": {
+   "frames": 481,
+   "p95": 16.8,
+   "max": 366.7,
+   "over50": 2,
+   "jankMs": 419,
+   "jsMax": 373.7
+  },
+  "tail": {
+   "frames": 482,
+   "p95": 16.8,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 3,
+   "jsMax": 7.4
+  }
+ },
+ "invariants": {
+  "completed": true,
+  "noUnexpected404": true,
+  "noPageErrors": true,
+  "allRoutesReached": true,
+  "allGamesFinished": true
+ }
+}
