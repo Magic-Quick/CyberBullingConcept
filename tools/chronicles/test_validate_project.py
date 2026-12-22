@@ -4,6 +4,8 @@ import importlib.util
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -42,6 +44,29 @@ class ProductionValidationTests(unittest.TestCase):
         self.assertEqual(info['status'], 'draft')
         self.assertTrue(any('stale voice' in problem for problem in pending))
         self.assertTrue(any('missing word alignment' in problem for problem in pending))
+
+    def test_silent_lines_pass_only_with_the_explicit_flag(self):
+        project = HERE.parents[1] / 'repo/src/chronicles/new-year-project.md'
+        text = project.read_text(encoding='utf-8')
+        # A new text over an old recording, and a line without any recording.
+        config = json.loads(re.search(r'```chronicles-config\n([\s\S]*?)\n```', text)[1])
+        changed = next(u for u in config['utterances'] if u['id'] == 'R1.ВЕРНО')
+        changed['textHash'] = validator.hashlib.sha256('Верно.'.encode()).hexdigest()
+        missing = next(u for u in config['utterances'] if u['id'] == 'R1.ПУСТО')
+        for field in ('audioAssetId', 'words', 'duration'):
+            del missing[field]
+        text = re.sub(r'(\[ГОЛОС ЛОРДА R1.ВЕРНО\]\n)[\s\S]*?(\n\[КОНЕЦ РЕПЛИКИ\])', r'\1Верно.\2', text)
+        text = re.sub(r'(```chronicles-config\n)[\s\S]*?(\n```)', lambda m: m[1] + json.dumps(config, ensure_ascii=False) + m[2], text)
+        with tempfile.TemporaryDirectory() as folder:
+            path, manifest = Path(folder) / 'project.md', Path(folder) / 'manifest.json'
+            path.write_text(text, encoding='utf-8')
+            run = lambda *flags: subprocess.run([sys.executable, HERE / 'validate_project.py', '--project', path, '--manifest', manifest, *flags],
+                                                capture_output=True, text=True, encoding='utf-8')
+            self.assertNotEqual(run().returncode, 0)
+            silent = run('--allow-silent')
+            self.assertEqual(silent.returncode, 0, silent.stderr)
+            self.assertIn('Реплики без озвучки пойдут субтитрами (2):\n  R1.ВЕРНО\n  R1.ПУСТО', silent.stdout)
+            self.assertEqual(json.loads(manifest.read_text(encoding='utf-8'))['status'], 'silent_lines')
 
     def test_management_cards_block_production_on_all_audience_channels(self):
         for kind in ('screen', 'subtitle', 'nameplate'):

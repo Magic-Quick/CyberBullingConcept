@@ -1,6 +1,6 @@
 # Таблица вопросов новогоднего выпуска (Хроники 2027)
 
-> Единый источник для синхронизации фильма (`repo/src/chronicles/new-year-project.md`) и лайв-игры (`interactive_game/`).
+> Копия для чтения. Игра берёт вопросы из [NEW_YEAR_QUESTIONS_TABLE.csv](NEW_YEAR_QUESTIONS_TABLE.csv), как их менять: [HOW_TO_CHANGE_QUESTIONS.md](HOW_TO_CHANGE_QUESTIONS.md).
 
 | Раунд | Тип | Вопрос | Варианты | Ответ | Реакции ИИ-Лорда |
 | :--- | :--- | :--- | :--- | :--- | :--- |
