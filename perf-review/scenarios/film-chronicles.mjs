@@ -18,7 +18,12 @@ const IN_PAGE_PROBE = () => {
   let lastPhase = '';
   setInterval(() => {
     // Picture: the GPU canvas keeps the previous frame until the next texture pair is uploaded.
-    if (pending && canvas) {
+    // Newer builds name the picture on screen themselves, with relief or without it.
+    if (pending && img.dataset.shown !== undefined) {
+      const late = performance.now() - pending.at;
+      if (img.dataset.shown === pending.src) { S.pictureLag.push(+late.toFixed(0)); if (canvas?.hidden) S.flatCuts++; pending = null; }
+      else if (late > 15000) { S.pictureLag.push(15000); pending = null; }
+    } else if (pending && canvas) {
       if (!canvas.hidden && canvas.dataset.depthSource === pending.src) { S.pictureLag.push(+(performance.now() - pending.at).toFixed(0)); pending = null; }
       else if (canvas.hidden && img.dataset.depthActive !== 'true') { S.flatCuts++; pending = null; }
       else if (performance.now() - pending.at > 15000) { S.pictureLag.push(15000); pending = null; }
