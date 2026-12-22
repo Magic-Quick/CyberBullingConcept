@@ -61,7 +61,9 @@ for (const [, name, ext] of fs.readFileSync(path.join(repo, 'src/assetsManager.t
   wanted.push([path.join(repo, 'src', `${name}.${ext}`), [...files.values()].find(f => path.basename(f).startsWith(path.basename(name) + '-') && f.endsWith('.' + ext))]);
 for (const [target, emitted] of wanted) {
   if (!emitted) continue;
-  const found = pools.map(p => path.join(p, path.basename(emitted))).find(f => fs.existsSync(f));
+  // A page with compressed frames still names their sources: take the original while any player has it.
+  const names = [path.basename(emitted).replace(/\.webp$/, path.extname(target)), path.basename(emitted)];
+  const found = names.flatMap(name => pools.map(p => path.join(p, name))).find(f => fs.existsSync(f));
   if (!found) { missing.push(path.relative(work, target)); continue; }
   if (fs.existsSync(target)) continue;
   fs.mkdirSync(path.dirname(target), { recursive: true });

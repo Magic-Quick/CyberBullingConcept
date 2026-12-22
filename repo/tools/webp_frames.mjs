@@ -103,6 +103,8 @@ export async function compressFrames(folders, { quality = 82, usedOnly = false, 
       if (!fs.existsSync(ready)) {
         if (dry) { before += job.bytes; continue; }
         const part = ready + `.${process.pid}.${next}.part`;
+        const head = fs.readFileSync(job.file).subarray(0, 12).toString('latin1');
+        if (/^RIFF[\s\S]{4}WEBP$/.test(head)) continue; // already compressed, only the name is old
         try { if (await encode(job.file, part, quality) !== quality) fine++; } catch (error) { log(`[webp] ${job.name} stays as it is: ${String(error.message).split('\n')[0]}`); fs.rmSync(part, { force: true }); continue; }
         fs.renameSync(part, ready);
       }
