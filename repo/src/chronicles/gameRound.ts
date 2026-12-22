@@ -65,8 +65,7 @@ const SUFFIXES: Record<AnswerEvent,string[]> = {
   correct:['ВЕРНО','ПОБЕДА'],wrong:['НЕВЕРНО','ОШИБКА'],exhausted:['COMMON.ЛИМИТ'],reveal_all:['ПЕРВЫЙ_ВЫБОР'],
 };
 export function reactionCandidates(game: Game, result: AnswerResult): string[] {
-  // The last wrong vote of a New Year round still gets the joke of the chosen option.
-  if((result.event==='wrong'||result.event==='exhausted'&&game.id.startsWith('NY-R'))&&result.optionId&&game.reactions['wrong.'+result.optionId]?.length)return game.reactions['wrong.'+result.optionId];
+  if(result.event==='wrong'&&result.optionId&&game.reactions['wrong.'+result.optionId]?.length)return game.reactions['wrong.'+result.optionId];
   const direct=game.reactions[result.event==='reveal_all'?'first_choice':result.event];if(direct?.length)return direct;
   const all=[...new Set(Object.values(game.reactions).flat())];if(result.event==='exhausted')return ['COMMON.ЛИМИТ'];
   for(const suffix of SUFFIXES[result.event]){const prefix=`${game.id}.${suffix}`, found=all.filter(id=>id===prefix||id.startsWith(prefix+'.'));if(found.length)return found;}

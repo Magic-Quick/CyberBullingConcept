@@ -1,5 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny41';
-import { ENDINGS } from './shared/game_data.mjs?v=ny41';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny42';
+import { ENDINGS } from './shared/game_data.mjs?v=ny42';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
 const TOKEN_KEY = 'plbx_live_player_token_v1';

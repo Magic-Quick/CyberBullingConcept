@@ -1,5 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny41';
-import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny41';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny42';
+import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny42';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -63,7 +63,7 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny41';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny42';
 const HOST_FILM_POS_KEY = 'plbx_host_film_pos_v1';
 let chroniclesMounted = false;
 let pendingRubric = null;

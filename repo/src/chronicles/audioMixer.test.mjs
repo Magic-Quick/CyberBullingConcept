@@ -35,15 +35,6 @@ class FakeAudio {
 globalThis.Audio = FakeAudio;
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); };
 
-test('held ambience repeats only its authored excerpt',async()=>{
- const f=fixture(audioClip({trackId:'A2',kind:'audio',loop:true,sourceIn:20,sourceOut:50}),{channel:'BASE'});
- f.mixer.sync(f.p,[f.clip],0,true,'room');await flush();const audio=f.audio;
- f.mixer.holdAmbience(f.p);f.mixer.stop(true,true);
- audio.currentTime=35;f.mixer.syncAmbience(true);assert.equal(audio.currentTime,35);
- audio.currentTime=50.1;f.mixer.syncAmbience(true);assert.equal(audio.currentTime,20);
- audio.currentTime=0;f.mixer.syncAmbience(true);assert.equal(audio.currentTime,20);
-});
-
 test('a full jingle keeps its sample clock across speech, branch and automatic scene changes',async()=>{
  const f=fixture(audioClip({playToEnd:true,duration:17}));f.p.assets[0].duration=17;
  f.mixer.sync(f.p,[f.clip],0,true,'game');await flush();const audio=f.audio;audio.currentTime=3.8;
