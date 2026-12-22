@@ -109,6 +109,12 @@
 .key.result-correct .cap { background: var(--good); color: var(--key-on-text); }
 .key.result-wrong .cap { background: var(--bad); color: var(--key-on-text); }
 
+/* The keys come only with a question: quickly, over the final layout, so the text never jumps. */
+.keys-enter .key { animation: key-in .2s cubic-bezier(.2, .8, .3, 1) backwards; }
+.keys-enter .key:nth-child(even) { animation-delay: .04s; }
+@keyframes key-in { from { opacity: 0; transform: var(--key-from, translateY(48px)); } }
+.keys-off > .deck-keys { display: none; }
+
 /* A wide key with words: «Отправить», contest tools. */
 .plate { min-height: 48px; padding: 8px 16px; border: 0; border-radius: 14px; background: var(--key-color); color: var(--key-text); font-weight: 600; line-height: 1.15; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 4px 0 var(--key-side); cursor: pointer; transition: transform .07s ease-out; }
 .remote-page .plate { color: var(--key-text); font-weight: 600; }
@@ -150,9 +156,10 @@
   .console-body:not(.has-form) { display: grid; grid-template-columns: var(--side) minmax(0, 1fr) var(--side); grid-template-rows: repeat(var(--key-rows, 2), minmax(0, 1fr)); gap: 12px 14px; }
   .console-body:not(.has-form) > .screen { grid-column: 2; grid-row: 1 / -1; }
   .console-body:not(.has-form) > .deck { display: contents; }
-  .console-body:not(.has-form) > .screen:last-child { grid-column: 1 / -1; }
-  .deck-keys > .key { grid-column: 1; align-self: center; height: min(100%, 150px); }
-  .deck-keys > .key:nth-child(even) { grid-column: 3; }
+  .console-body:not(.has-form) > .screen:last-child, .console-body.keys-off > .screen { grid-column: 1 / -1; }
+  .console-body.keys-off > .deck-keys { display: none; }
+  .deck-keys > .key { --key-from: translateX(-48px); grid-column: 1; align-self: center; height: min(100%, 150px); }
+  .deck-keys > .key:nth-child(even) { --key-from: translateX(48px); grid-column: 3; }
   .rows { grid-template-columns: 1fr 1fr; gap: 6px; }
   .screen-foot { min-height: 34px; }
   .has-form { gap: 8px; }

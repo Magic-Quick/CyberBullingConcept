@@ -207,10 +207,13 @@ function updateSelectedSlot(snap) {
 
 // ---------- The console: a screen and a deck. Built once per screenKey, then updated in place. ----------
 
-function mountScreen({ state, body, message = false, foot = true, deck = keysHtml(keySlots([])) }) {
+// Without a deck there is nothing to press, and the screen takes the whole console.
+function mountScreen({ state, body, message = false, foot = true, deck = '' }) {
   if (zoomView.open) zoomView.close();
   fitObserver.disconnect();
   playView.classList.toggle('has-form', deck.includes('<form'));
+  playView.classList.toggle('keys-enter', deck.includes('deck-keys') && !playView.querySelector('.deck-keys'));
+  playView.classList.remove('keys-off');
   playView.innerHTML = `
     <div class="screen" data-state="${state}">
       <div class="screen-body${message ? ' is-message' : ''}">${body}</div>
@@ -232,7 +235,6 @@ function askHtml(question, picture) {
   return `<div class="ask"><p class="ask-text">${escapeHtml(question)}</p>${thumb}</div>`;
 }
 
-// Without options the keys are there, but dead.
 function keysHtml(slots) {
   const keys = slots.map(({ id, label, off }, i) => {
     const cap = `<span class="cap">${escapeHtml(id)}</span>`;
@@ -250,14 +252,17 @@ function rowsHtml(slots) {
 
 // marks(id) → class names for the key and its line on the screen.
 function updateKeys(locked, marks) {
+  let shown = !locked;   // closed keys stay only while they show a choice
   for (const btn of playView.querySelectorAll('button[data-opt]')) {
     btn.disabled = locked || 'off' in btn.dataset;
     const on = marks(btn.dataset.opt);
     btn.setAttribute('aria-pressed', String(Boolean(on.selected)));
+    shown ||= Object.values(on).some(Boolean);
     for (const el of [btn, playView.querySelector(`[data-row="${CSS.escape(btn.dataset.opt)}"]`)]) {
       for (const [name, value] of Object.entries(on)) el?.classList.toggle(name, Boolean(value));
     }
   }
+  playView.classList.toggle('keys-off', !shown);
 }
 
 // Contests (contests/live/remote.mjs) load only when the host starts one.
