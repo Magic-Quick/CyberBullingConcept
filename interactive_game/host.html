@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кибербуллинг · Экран ведущего</title>
-  <link rel="stylesheet" href="shared/styles.css?v=ny50">
-  <link rel="stylesheet" href="shared/playbox-host.css?v=ny50">
+  <link rel="stylesheet" href="shared/styles.css?v=ny51">
+  <link rel="stylesheet" href="shared/playbox-host.css?v=ny51">
 </head>
 <body>
   <div class="crt-scanlines"></div>
@@ -90,9 +90,10 @@
               <button class="btn btn-sm" data-team-count="2" type="button">2</button>
               <button class="btn btn-sm" data-team-count="3" type="button">3</button>
               <button class="btn btn-sm" data-team-count="4" type="button">4</button>
+              <button class="btn btn-sm" data-team-count="1" type="button">Без команд</button>
               <button class="btn btn-sm" id="shuffleTeamsBtn" type="button">🔀 Перемешать</button>
             </div>
-            <span class="teams-hint">Клик по участнику переносит его в другую команду</span>
+            <span class="teams-hint" id="teamsHint">Клик по участнику переносит его в другую команду</span>
           </div>
           <div class="team-columns" id="playerList"></div>
         </div>
@@ -148,7 +149,7 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=ny50"></script>
-  <script type="module" src="shared/playbox-player.mjs?v=ny50"></script>
+  <script type="module" src="host.mjs?v=ny51"></script>
+  <script type="module" src="shared/playbox-player.mjs?v=ny51"></script>
 </body>
 </html>

@@ -64,7 +64,10 @@ const SUFFIXES: Record<AnswerEvent,string[]> = {
   letter_correct:['БУКВА.ВЕРНО'],letter_misplaced:['БУКВА.ДРУГОЕ_МЕСТО'],letter_wrong:['БУКВА.НЕВЕРНО'],word_wrong:['СЛОВО.НЕВЕРНО'],
   correct:['ВЕРНО','ПОБЕДА'],wrong:['НЕВЕРНО','ОШИБКА'],exhausted:['COMMON.ЛИМИТ'],reveal_all:['ПЕРВЫЙ_ВЫБОР'],
 };
+export const groupLines = (game: Game, optionId?: string): string[] => game.reactions['group.'+optionId] ?? [];
 export function reactionCandidates(game: Game, result: AnswerResult): string[] {
+  // A film without the game page has one viewer, so it has one group.
+  if(game.groups)return groupLines(game,result.optionId);
   // The last wrong vote of a New Year round still gets the joke of the chosen option.
   if((result.event==='wrong'||result.event==='exhausted'&&game.id.startsWith('NY-R'))&&result.optionId&&game.reactions['wrong.'+result.optionId]?.length)return game.reactions['wrong.'+result.optionId];
   const direct=game.reactions[result.event==='reveal_all'?'first_choice':result.event];if(direct?.length)return direct;

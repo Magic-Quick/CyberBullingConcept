@@ -4,7 +4,7 @@ import {
   createInitialState, registerPlayer, startPrologue, syncEmbeddedGame, submitVote,
   buildPublicSnapshot, resetSession, setTeamCount, shuffleTeams, moveToTeam, saveTeamResult,
 } from '../shared/engine.mjs';
-import { recordTeams, teamTotals, winners } from '../shared/teams.mjs';
+import { DEFAULT_TEAM_COUNT, NO_TEAMS, recordTeams, teamOf, teamTotals, winners } from '../shared/teams.mjs';
 
 const CHOICE = { kind: 'choice', question: 'Кличка?', options: [{ id: 'A' }, { id: 'B', correct: true }, { id: 'C' }] };
 const WORD = { kind: 'word', question: 'Слово?', answer: 'КУКЛОДИНГ' };
@@ -155,6 +155,39 @@ test('переигровка заменяет результат вопроса,
   ask(state, CHOICE, '2')(two[0], 'B');
   finish(state, online, CHOICE);
   assert.deepEqual(teamTotals(state.teamResults, 2), [100, 100]);
+});
+
+test('новая игра начинается с двух команд', () => {
+  assert.equal(DEFAULT_TEAM_COUNT, 2);
+  assert.equal(createInitialState().teamCount, 2);
+});
+
+test('без команд: один общий результат, команды нигде не видно', () => {
+  const { state, online } = crowd(10, NO_TEAMS);
+  assert.deepEqual(new Set(state.players.map(p => p.team)), new Set([0]));
+  assert.equal(teamOf(state.players[0], state.teamCount), undefined);
+  assert.equal(teamOf(state.players[0], 2).name, 'Мандарины');
+  startPrologue(state);
+  const vote = ask(state, CHOICE);
+  state.players.slice(0, 7).forEach(p => vote(p, 'B'));
+  state.players.slice(7, 9).forEach(p => vote(p, 'A'));
+  assert.deepEqual(finish(state, online, CHOICE), [{ correct: 7, total: 10, points: 70 }]);
+  assert.equal(join(state, online, 'Опоздавший').team, 0);
+  const back = state.players[3];
+  online.delete(back.id);
+  assert.equal(registerPlayer(state, back.name, back.token, [], online).player.team, 0);
+  assert.equal(buildPublicSnapshot(state, online).teamCount, NO_TEAMS);
+  resetSession(state, true);
+  assert.equal(state.teamCount, NO_TEAMS);
+});
+
+test('без команд и обратно: все снова поровну', () => {
+  const { state } = crowd(9, 3);
+  assert.ok(setTeamCount(state, NO_TEAMS).ok);
+  assert.deepEqual(sizes(state), [9]);
+  assert.ok(setTeamCount(state, 4).ok);
+  assert.ok(spread(sizes(state)) <= 1);
+  assert.equal(setTeamCount(state, 0).ok, false);
 });
 
 test('победитель, равенство и пустая команда', () => {

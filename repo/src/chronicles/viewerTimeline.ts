@@ -22,16 +22,20 @@ export function stopTimelineDuration(project: Project, stop: Stop): { handoff: n
   return { handoff, game, total: handoff + game };
 }
 
-/** The questions of the evening in playing order: their number is the top score. */
+/** The questions of the evening in playing order. */
 export function questionStops(project: Project): Stop[] {
   return project.sequence.flatMap(node => node.kind === 'stop' ? project.stops.filter(s => s.id === node.stopId) : []);
 }
 
-/** The share of right answers for the good and the bad ending; anything between is neutral. Change it only here. */
+/** Those with a right answer: their number is the top score. */
+export const scoredStops = (project: Project): Stop[] => questionStops(project).filter(s => !s.game.groups);
+
+/** The share of right answers for the good and the bad ending; anything between is neutral. Change it only here.
+ *  Two endings without the neutral one: the same share twice, { GOOD: .5, BAD: .5 } — a half and more is good. */
 const ENDING_SHARE = { GOOD: 1, BAD: 0 };
-export function newYearEnding(score: number, total: number) {
+export function newYearEnding(score: number, total: number, shares = ENDING_SHARE) {
   const share = total ? score / total : 0;
-  return 'NY-END-' + (share >= ENDING_SHARE.GOOD ? 'GOOD' : share <= ENDING_SHARE.BAD ? 'BAD' : 'NEUTRAL');
+  return 'NY-END-' + (share >= shares.GOOD ? 'GOOD' : share <= shares.BAD ? 'BAD' : 'NEUTRAL');
 }
 export const isEnding = (sceneId?: string) => Boolean(sceneId?.startsWith('NY-END-'));
 
@@ -39,7 +43,7 @@ export const isEnding = (sceneId?: string) => Boolean(sceneId?.startsWith('NY-EN
 
 export function viewerTimeline(project: Project, score = 0, previewEnding?: string) {
   const chapters: ViewerChapter[] = [], routeStarts: number[] = [], routeDurations: number[] = [];
-  const earned = previewEnding ?? newYearEnding(score, questionStops(project).length);
+  const earned = previewEnding ?? newYearEnding(score, scoredStops(project).length);
   let cursor = 0, group: ViewerChapter | undefined;
   for (const route of project.sequence) {
     routeStarts.push(cursor);

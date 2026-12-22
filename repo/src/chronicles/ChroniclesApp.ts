@@ -11,7 +11,7 @@ import { activeClips, captionPhrases, navigationRanges, clipRange, resolveTime, 
 import type { CaptionLayout } from './timeline';
 import { assetUrl, frameAssetUrl } from './assets';
 import { AudioMixer } from './audioMixer';
-import { GameRound, reactionCandidates, type AnswerResult } from './gameRound';
+import { GameRound, groupLines, reactionCandidates, type AnswerResult } from './gameRound';
 import { gamePresentation } from './gamePresentation';
 import { ChroniclesTransport } from './ChroniclesTransport';
 import { MovieOpening } from './MovieOpening';
@@ -29,7 +29,7 @@ import { ViewerHud } from './ViewerHud';
 import { createCharacterBadge, updateCharacterBadge } from './CharacterBadge';
 import { createLocationBadge, updateLocationBadge } from './LocationBadge';
 import { fitPicture } from './presentation';
-import { stopTimelineDuration, stopTimelineTime, viewerTimeline, newYearEnding, questionStops, isEnding } from './viewerTimeline';
+import { stopTimelineDuration, stopTimelineTime, viewerTimeline, newYearEnding, questionStops, scoredStops, isEnding } from './viewerTimeline';
 import { prepareSilentLines } from './voiceLayout.mjs';
 
 type Phase='idle'|'scene'|'handoff'|'host'|'game_intro'|'game_wait'|'reaction'|'game_done'|'end';
@@ -37,6 +37,17 @@ const node=<T extends HTMLElement=HTMLElement>(tag:string,className='',text=''):
 const button=(text:string,callback:()=>void,className=''):HTMLButtonElement=>{const b=node<HTMLButtonElement>('button',className,text);b.type='button';b.addEventListener('click',callback);return b};
 const clock=(time:number):string=>`${Math.floor(time/60).toString().padStart(2,'0')}:${Math.floor(time%60).toString().padStart(2,'0')}`;
 
+/** «Лорд делит на группы»: the game page has counted the votes and draws the groups, the film speaks. */
+interface GroupTalk {
+  runId:string;
+  /** The groups to speak about, in this order. */
+  ids:string[];
+  onGroup:(id:string,nickname:string)=>void;
+  /** After the last group; the film goes on when it resolves. */
+  onEnd:()=>Promise<void>;
+  /** Set by the film once it has taken the talk: go to the next group, or past all of them. */
+  next?:(all?:boolean)=>void;
+}
 /** The longest the start button waits for the first picture. */
 const FIRST_PICTURE_MS=10000;
 
@@ -70,6 +81,43 @@ export class ChroniclesApp {
   private gameQuestion=node('h2');
   private tieNotice=node('p','chronicles-tie-notice');
   private playerNotice=node('p','chronicles-tie-notice');
+  /** «Лорд делит на группы» with the game page: how many have voted and the button that ends the vote. */
+  private voteBar=node('div','chronicles-vote-bar');
+  private voteText=node('span');
+  private voteButton=button('Закончить голосование',()=>this.tellHost('ny-close-vote',{}),'chronicles-action');
+  private onVoteState=(event:Event):void=>{
+    const {runId,text,closing}=(event as CustomEvent<{runId:string;text:string;closing:boolean}>).detail;
+    this.voteBar.hidden=runId!==this.gameView.dataset.runId||this.phase!=='game_wait';
+    this.voteText.textContent=text;this.voteButton.disabled=closing;
+  };
+  private onGroups=(event:Event):void=>{
+    const talk=(event as CustomEvent<GroupTalk>).detail,round=this.round,game=this.stop?.game;
+    // During the introduction only after the game page was reloaded in the middle of the talk.
+    if(!round||!game?.groups||this.preview||talk.runId!==this.gameView.dataset.runId||!['game_intro','game_wait'].includes(this.phase))return;
+    const left=[...talk.ids];
+    const speak=():void=>{
+      const id=left.shift();
+      if(id===undefined){
+        this.phase='game_done';this.audio.stop(false,true);
+        void talk.onEnd().finally(()=>{if(this.round===round&&this.phase==='game_done')this.finishGame();});
+        return;
+      }
+      talk.onGroup(id,game.options?.find(o=>o.id===id)?.nickname??'');
+      this.playQueue(this.nextVariant(groupLines(game,id)),speak);
+    };
+    const skip=():void=>{
+      this.audio.stop(false,true);this.epoch++;this.manualDone=undefined;this.queue=[];this.queueDone=undefined;this.missing.hidden=true;
+    };
+    talk.next=all=>{
+      if(this.round!==round||this.phase!=='reaction')return;
+      if(all)left.length=0;
+      skip();speak();
+    };
+    skip();round.finished=true;this.audio.clearBed();
+    this.phase='reaction';this.gameView.dataset.phase=this.phase;this.gameView.dataset.result='reveal_all';
+    this.playing=true;this.last=performance.now();
+    speak();
+  };
   private onPlayerState=(event:Event):void=>{
     const name=String((event as CustomEvent<string>).detail||'');
     this.playerNotice.hidden=!name;
@@ -122,7 +170,7 @@ export class ChroniclesApp {
     }
   };
   private onSolveGame=():void=>{
-    if(!this.stop||this.preview)return;
+    if(!this.stop||this.preview||this.stop.game.groups)return;
     const waited=this.phase==='game_wait';
     if(this.phase==='handoff')this.startStop(this.stop,true);
     if(this.phase==='game_intro')this.nextPhrase();
@@ -260,6 +308,8 @@ export class ChroniclesApp {
     document.addEventListener('chronicles-restore-score',this.onRestoreScore);
     document.addEventListener('chronicles-jump-scene',this.onJumpScene);
     document.addEventListener('chronicles-solve-game',this.onSolveGame);
+    document.addEventListener('chronicles-groups',this.onGroups);
+    document.addEventListener('chronicles-vote-state',this.onVoteState);
     document.addEventListener('visibilitychange',this.visibility);
     window.addEventListener('beforeunload',this.beforeUnload);
     this.animation=requestAnimationFrame(this.tick);
@@ -296,7 +346,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V44':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V45':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -331,8 +381,8 @@ export class ChroniclesApp {
     this.answerForm.addEventListener('submit',e=>{e.preventDefault();void this.submit()});
     this.answer.addEventListener('input',()=>{if(this.round?.draft){if(this.answer.value.normalize('NFC').trim().length===this.round.letters?.answer.length)this.round.draft.startAt(0);this.round.draft.update(this.answer.value);this.renderBoard();if(this.answer.classList.contains('tile-input')){const end=this.answer.value.length;try{this.answer.setSelectionRange(end,end);}catch{}}}});
     this.answer.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!this.answer.value&&this.round?.draft){this.round.draft.clear();this.renderBoard();}});
-    this.playerNotice.hidden=true;
-    this.gameView.append(this.gameQuestion,this.gameMedia,this.tieNotice,this.playerNotice,this.choices,this.board,this.answerForm);this.gameView.hidden=true;this.stage.append(this.gameView);
+    this.playerNotice.hidden=true;this.voteBar.hidden=true;this.voteBar.append(this.voteText,this.voteButton);
+    this.gameView.append(this.gameQuestion,this.gameMedia,this.tieNotice,this.playerNotice,this.choices,this.voteBar,this.board,this.answerForm);this.gameView.hidden=true;this.stage.append(this.gameView);
     this.missing.hidden=true;this.missing.append(this.missingText,this.missingNext);this.stage.append(this.missing);
     const bar=node('footer','chronicles-bar'),controls=node('div','chronicles-controls');
     this.playButton.setAttribute('aria-label','Воспроизведение / пауза');this.ccButton.setAttribute('aria-label','Субтитры');
@@ -366,7 +416,7 @@ export class ChroniclesApp {
     const u=this.project.utterances.find(u=>u.id===id);if(!u||u.text===text)return;
     u.text=text;u.textHash=await sha256(text);u.words=[];this.prepareVoices();invalidateTimelineCache(this.project);this.dirty=true;this.editGeneration++;this.audio.stop();this.panel.refresh();this.render();this.message('Текст изменён: запись и привязки к словам требуют обновления.');
   }
-  private get questionTotal():number{return questionStops(this.project).length;}
+  private get questionTotal():number{return scoredStops(this.project).length;}
   private get newYearScore():number{return Math.max(0,Math.min(this.questionTotal,this.solved.size+this.extraScore));}
   /** In the New Year film a line without a recording goes on as subtitles; other films ask the presenter to read it. */
   private prepareVoices():void{if(this.project.id==='chronicles-new-year-2027')prepareSilentLines(this.project,id=>Boolean(assetUrl(this.project,id)));}
@@ -413,7 +463,7 @@ export class ChroniclesApp {
   private beginGame():void{
     if(!this.stop)return;this.playing=true;this.last=performance.now();this.overlay.hidden=true;this.audio.stop(false,true);this.phase='game_intro';this.sceneId=this.stop.gameSceneId;this.round=new GameRound(this.stop.game);this.gameResult=undefined;this.stopState.set(this.stop.id,'В игре');this.answer.value='';
     this.gameView.dataset.runId=globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random()}`;
-    this.gameView.dataset.gameId=this.stop.id;
+    this.gameView.dataset.gameId=this.stop.id;this.gameView.toggleAttribute('data-groups',Boolean(this.stop.game.groups));this.voteBar.hidden=true;
     this.tieLeaders=[];this.tieAnnounced=false;
     this.audio.clearAmbience();
     this.prepareGameView();
@@ -483,20 +533,18 @@ export class ChroniclesApp {
   }
   private reactToAnswer(result:AnswerResult,verdict?:()=>Promise<void>):void{
     if(!this.stop)return;const game=this.stop.game;this.gameResult=result;
-    if(this.project.id==='chronicles-new-year-2027'&&result.final){
+    if(this.project.id==='chronicles-new-year-2027'&&result.final&&!game.groups){
       // Playing a question again replaces its point.
       if(result.event==='correct')this.solved.add(this.stop.id);else this.solved.delete(this.stop.id);
       this.lastAnswered=this.stop.id;this.refreshTimeline();
     }
     this.phase='reaction';this.gameView.dataset.result=result.event;this.answer.disabled=true;this.answerButton.disabled=true;
     this.choices.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.option===result.optionId){b.classList.add('chosen');if(result.event==='correct')b.classList.add('is-correct');else if(result.event==='wrong'||result.event==='exhausted')b.classList.add('is-wrong');}});this.renderBoard();
-    const candidates=reactionCandidates(game,result),key=candidates.join('|'),count=this.reactionCount.get(key)??0;
-    const chosen=candidates.length?[candidates[count%candidates.length]]:[];this.reactionCount.set(key,count+1);
-    let ids=[...chosen];
+    const ids=this.nextVariant(reactionCandidates(game,result));
     if(result.event==='reveal_all'||game.kind==='free'&&result.event==='wrong'||this.project.id==='chronicles-new-year-2027'&&result.event==='exhausted')ids.push(...game.reactions.reveal??[]);
     if(result.final)this.audio.clearBed();
     this.playQueue(ids,()=>{
-      if(result.event==='reveal_all')this.choices.querySelectorAll('button').forEach(b=>b.classList.add('removed'));
+      if(result.event==='reveal_all'&&!game.groups)this.choices.querySelectorAll('button').forEach(b=>b.classList.add('removed'));
       if(result.final){
         const round=this.round;
         if(verdict){this.phase='game_done';void verdict().finally(()=>{if(this.round===round&&this.phase==='game_done')this.finishGame();});}
@@ -504,6 +552,11 @@ export class ChroniclesApp {
       }
       else this.waitForAnswer();
     });
+  }
+  /** One of the lines written for the same case; the next time it will be the next one. */
+  private nextVariant(candidates:string[]):string[]{
+    const key=candidates.join('|'),count=this.reactionCount.get(key)??0;this.reactionCount.set(key,count+1);
+    return candidates.length?[candidates[count%candidates.length]]:[];
   }
   private prompt(kind:string):void{if(this.phase!=='game_wait'||!this.stop)return;const ids=this.stop.game.reactions[kind]??[];this.phase='reaction';this.playQueue(ids,()=>this.waitForAnswer());}
   private finishGame():void{if(!this.stop)return;this.stopState.set(this.stop.id,'Пройдено');this.advanceScene(this.route);}
@@ -670,7 +723,7 @@ export class ChroniclesApp {
   private playingOrder():Stop[]{const played=questionStops(this.project);return [...played,...this.project.stops.filter(s=>!played.includes(s))];}
   private buildMarkers():void{
     this.markers.clear();this.stopBar.replaceChildren();
-    for(const stop of this.playingOrder()){const group=node('div','chronicles-stop'),n=stop.id.replace('STOP-','');const host=button('□ Слово Толе '+n,()=>this.startStop(stop,false)),game=button('◇ Интерактив '+n,()=>this.startStop(stop,true),'game-marker');host.title='Передача слова и живой блок';game.title='Запустить игровое вступление';game.dataset.gameId=stop.id;group.append(host,game);this.stopBar.append(group);this.markers.set(stop.id,{host,game});}
+    for(const stop of this.playingOrder()){const group=node('div','chronicles-stop'),n=stop.id.replace('STOP-','');const host=button('□ Слово Толе '+n,()=>this.startStop(stop,false)),game=button('◇ Интерактив '+n,()=>this.startStop(stop,true),'game-marker');host.title='Передача слова и живой блок';game.title='Запустить игровое вступление';game.dataset.gameId=stop.id;game.toggleAttribute('data-groups',Boolean(stop.game.groups));group.append(host,game);this.stopBar.append(group);this.markers.set(stop.id,{host,game});}
     this.refreshTimeline();
   }
   private refreshTimeline():void{
@@ -915,5 +968,5 @@ export class ChroniclesApp {
   private visibility=():void=>{if(document.hidden){this.hiddenPaused=this.playing;this.pause();}else if(this.hiddenPaused){this.hiddenPaused=false;this.play();}};
   private beforeUnload=(e:BeforeUnloadEvent):void=>{if(this.dirty){e.preventDefault();e.returnValue='';}};
   private wakeHud=():void=>{this.hud.wake(performance.now());};
-  destroy():void{this.disposed=true;cancelAnimationFrame(this.animation);this.stageObserver?.disconnect();this.feedbackAnimations.forEach(a=>a.cancel());this.transitionPreview?.pause();this.picture.destroy();this.audio.stop();this.panel.destroy();this.opening?.destroy();this.karaoke?.destroy();this.transport?.destroy();this.shell.remove();document.removeEventListener('keydown',this.keydown);document.removeEventListener('chronicles-tie-state',this.onTieState);document.removeEventListener('chronicles-player-state',this.onPlayerState);document.removeEventListener('chronicles-adjust-score',this.onAdjustScore);document.removeEventListener('chronicles-restore-score',this.onRestoreScore);document.removeEventListener('chronicles-jump-scene',this.onJumpScene);document.removeEventListener('chronicles-solve-game',this.onSolveGame);document.removeEventListener('visibilitychange',this.visibility);window.removeEventListener('beforeunload',this.beforeUnload);window.removeEventListener('resize',this.resizeTransport);window.removeEventListener('pointermove',this.wakeHud);window.removeEventListener('pointerdown',this.wakeHud);}
+  destroy():void{this.disposed=true;cancelAnimationFrame(this.animation);this.stageObserver?.disconnect();this.feedbackAnimations.forEach(a=>a.cancel());this.transitionPreview?.pause();this.picture.destroy();this.audio.stop();this.panel.destroy();this.opening?.destroy();this.karaoke?.destroy();this.transport?.destroy();this.shell.remove();document.removeEventListener('keydown',this.keydown);document.removeEventListener('chronicles-tie-state',this.onTieState);document.removeEventListener('chronicles-player-state',this.onPlayerState);document.removeEventListener('chronicles-adjust-score',this.onAdjustScore);document.removeEventListener('chronicles-restore-score',this.onRestoreScore);document.removeEventListener('chronicles-jump-scene',this.onJumpScene);document.removeEventListener('chronicles-solve-game',this.onSolveGame);document.removeEventListener('chronicles-groups',this.onGroups);document.removeEventListener('chronicles-vote-state',this.onVoteState);document.removeEventListener('visibilitychange',this.visibility);window.removeEventListener('beforeunload',this.beforeUnload);window.removeEventListener('resize',this.resizeTransport);window.removeEventListener('pointermove',this.wakeHud);window.removeEventListener('pointerdown',this.wakeHud);}
 }

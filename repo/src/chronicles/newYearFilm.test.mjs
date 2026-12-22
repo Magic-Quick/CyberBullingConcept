@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {loadSources} from './filmSources.testutil.mjs';
 import {hasVoice,layoutScene,prepareSilentLines,readingSeconds} from './voiceLayout.mjs';
 import {convert} from '../../../tools/chronicles/apply_questions.mjs';
-const film=await loadSources('timeline','viewerTimeline','picturePreload','markdown');
+const film=await loadSources('timeline','viewerTimeline','picturePreload','markdown','../interactive/wordGuessModel.ts','../interactive/wordGuessDraft.ts','gameRound');
 const read=file=>readFile(new URL('../../../'+file,import.meta.url),'utf8');
 const markdown=await read('repo/src/chronicles/new-year-project.md');
 const example=await read('tools/chronicles/testdata/questions_example_6.csv');
@@ -29,6 +29,27 @@ for(const total of [1,3,6,15])test(`${total} questions: the endings, the timelin
   }
   assert.ok(film.sceneOrder(p).every(id=>p.scenes.some(s=>s.id===id)));
   assert.deepEqual(errors(p),[]);
+});
+
+test('two endings without the neutral one: one share for both',()=>{
+  const half={GOOD:.5,BAD:.5};
+  for(let total=1;total<=15;total++)for(let score=0;score<=total;score++)
+    assert.equal(film.newYearEnding(score,total,half),score*2>=total?'NY-END-GOOD':'NY-END-BAD');
+});
+test('«Лорд делит на группы» first, twice in a row and last: no points, no share in the ending',async()=>{
+  const p=film.parseProject(convert(markdown,await read('tools/chronicles/testdata/questions_groups_6.csv')).markdown).project;
+  prepareSilentLines(p);
+  assert.deepEqual(errors(p),[]);
+  assert.equal(film.questionStops(p).length,6);
+  assert.deepEqual(film.scoredStops(p).map(s=>s.id),['NY-R2','NY-R5']);
+  for(const [score,ending] of [[0,'BAD'],[1,'NEUTRAL'],[2,'GOOD']])
+    assert.deepEqual(film.viewerTimeline(p,score).chapters.map(c=>c.id).filter(id=>film.isEnding(id)),['NY-END-'+ending]);
+  for(const {game} of p.stops.filter(s=>s.game.groups)){
+    const round=new film.GameRound(game),result=round.submit('B');
+    assert.deepEqual(result,{event:'reveal_all',final:true,optionId:'B'});
+    assert.deepEqual(film.reactionCandidates(game,result),game.reactions['group.B']);
+    for(const {id} of game.options)assert.ok(film.groupLines(game,id).length,game.id+id);
+  }
 });
 
 test('a film with every voice in place is not touched',()=>{

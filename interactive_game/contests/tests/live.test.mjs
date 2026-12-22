@@ -181,6 +181,22 @@ test('команда автора видна только в итоге, очк�
   link.detach();
 });
 
+test('без команд у победителя только имя', () => {
+  const room = openRoom();
+  room.state.teamCount = 1;
+  const people = crowd(room, 4);
+  const { link } = start(room, 'pixel');
+  people.forEach((p, i) => p.contest({ type: 'submit', payload: { px: px(i) } }));
+  link.bridge.hostAction({ type: 'close' });
+  while (link.bridge.contest.phase === 'review') link.bridge.hostAction({ type: 'next' });
+  link.bridge.hostAction({ type: 'next' });
+  for (const { winner } of [people[0].shared(), link.view()]) {
+    assert.ok(winner.authorName);
+    assert.equal('team' in winner, false);
+  }
+  link.detach();
+});
+
 test('сброс игры убирает конкурс', () => {
   const room = openRoom();
   crowd(room, 2);

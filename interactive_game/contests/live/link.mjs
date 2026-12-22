@@ -2,10 +2,10 @@
 // room.state.contest = { key, data, pub }: it is saved with the game, and the
 // game snapshot carries `pub` (engine.mjs). Removing it ends the contest.
 
-import { createContest, hostView } from '../core/contest-core.mjs?v=ny50';
-import { createHostBridge } from '../core/host-bridge.mjs?v=ny50';
-import { themeConfig } from '../core/theme.mjs?v=ny50';
-import { PLUGINS, theme } from './rules.mjs?v=ny50';
+import { createContest, hostView } from '../core/contest-core.mjs?v=ny51';
+import { createHostBridge } from '../core/host-bridge.mjs?v=ny51';
+import { themeConfig } from '../core/theme.mjs?v=ny51';
+import { PLUGINS, theme } from './rules.mjs?v=ny51';
 
 const RESUME_MS = 8000;       // remotes need a moment to come back after a host reload
 
@@ -19,12 +19,14 @@ export function connectContest(room, kind = null, { clock = Date.now, timers = g
   }
   const saved = room.state.contest;
   const { key, data } = saved;
+  // Without teams the winner has a name only.
+  const players = () => (room.state.teamCount === 1 ? room.state.players.map(p => ({ ...p, team: null })) : room.state.players);
   if (resumed && data.endsAt) data.endsAt = Math.max(data.endsAt, now + RESUME_MS);
 
   const bridge = createHostBridge({
     plugin: PLUGINS[data.id],
     contest: data,
-    players: () => room.state.players,
+    players,
     online: () => (resumed && clock() < now + RESUME_MS ? null : room.online()),
     send: (id, msg) => room.sendTo(id, { ...msg, key }),
     broadcast: msg => room.sendAll({ ...msg, key }),
@@ -41,7 +43,7 @@ export function connectContest(room, kind = null, { clock = Date.now, timers = g
     key,
     kind: data.id,
     bridge,
-    view: () => hostView(data, room.state.players),
+    view: () => hostView(data, players()),
     // The contest leaves the game state, and everyone returns to the game.
     end() {
       this.detach();

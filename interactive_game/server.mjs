@@ -20,6 +20,8 @@ import {
   shuffleTeams,
   moveToTeam,
   saveTeamResult,
+  showGroup,
+  endGroups,
   buildPublicSnapshot,
 } from './shared/engine.mjs';
 
@@ -454,6 +456,10 @@ const server = http.createServer(async (req, res) => {
           result = moveToTeam(state, body.playerId, body.team);
         } else if (action === 'save_team_result') {
           result = saveTeamResult(state, body);
+        } else if (action === 'show_group') {
+          result = showGroup(state, body);
+        } else if (action === 'end_groups') {
+          result = endGroups(state);
         } else if (action === 'reset_session') {
           clearCountdownTimer();
           whitelistConfig = loadWhitelist();

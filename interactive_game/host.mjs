@@ -1,5 +1,7 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny50';
-import { TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny50';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny51';
+import { TEAMS, NO_TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny51';
+import { groupsReady } from './shared/engine.mjs?v=ny51';
+import { drawGroups } from './shared/groups_card.mjs?v=ny51';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -45,7 +47,7 @@ function renderScore(snap) {
   const doc = film && chroniclesEmbed.querySelector('iframe')?.contentDocument;
   const value = film ? doc?.documentElement?.dataset.teamScore : undefined;
   const score = Number(value ?? 0);
-  const total = filmQuestions().length;
+  const total = scoredQuestions();
   scoreBadge.textContent = `Очки: ${score} / ${total}`;
   scoreMinus.disabled = value == null || score <= 0;
   scorePlus.disabled = value == null || score >= total;
@@ -64,8 +66,8 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny50';
-const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=ny50';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny51';
+const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=ny51';
 const HOST_FILM_POS_KEY = 'plbx_host_film_pos_v1';
 const HOST_FILM_SCORE_KEY = 'plbx_host_film_score_v1';
 let chroniclesMounted = false;
@@ -76,10 +78,13 @@ let pendingSceneJump = null;
 let restoringFilmUntil = 0;
 
 // The film knows its questions; until it is on the stage, the list from its build serves.
-function filmQuestions() {
+function filmList() {
   const markers = chroniclesEmbed.querySelector('iframe')?.contentDocument?.querySelectorAll('.chronicles-stops .game-marker');
-  return markers?.length ? [...markers].map((m) => m.dataset.gameId) : questionList.map((q) => q.id);
+  return markers?.length ? [...markers].map((m) => ({ id: m.dataset.gameId, groups: 'groups' in m.dataset })) : questionList;
 }
+const filmQuestions = () => filmList().map((q) => q.id);
+// «Лорд делит на группы» gives no points.
+const scoredQuestions = () => filmList().filter((q) => !q.groups).length;
 
 function saveFilm(key, data) {
   try {
@@ -207,7 +212,7 @@ async function loadContest(kind) {
   if (contest || contestLoading) return;
   contestLoading = true;
   try {
-    const { openContest } = await import('./contests/live/host.mjs?v=ny50');
+    const { openContest } = await import('./contests/live/host.mjs?v=ny51');
     contest = await openContest({
       room: transport.room, kind, teams: TEAMS, isFree: canStageContest,
       stageRoot: contestStage, controlsRoot: document.getElementById('contestControls'),
@@ -253,7 +258,7 @@ function updateAdminBar(snap) {
   updateContestButton(snap);
   const solveBtn = document.getElementById('adminSolveBtn');
   if (!solveBtn || !snap) return;
-  solveBtn.disabled = snap.phase !== 'prologue' || contestOnStage(snap);
+  solveBtn.disabled = snap.phase !== 'prologue' || contestOnStage(snap) || Boolean(groupsQuestion());
 }
 
 function jumpToQuestion(id) {
@@ -340,6 +345,25 @@ function chooseOnScreen(doc, optionId) {
   } else if (!game.resolvedOptionId) transport.vote({role:'host',optionId});
 }
 
+// The film's view while its question is «Лорд делит на группы».
+function groupsQuestion() {
+  const view = chroniclesEmbed.querySelector('iframe')?.contentDocument?.querySelector('.chronicles-game[data-groups]');
+  return view && !view.hidden ? view : null;
+}
+
+// Before the count the screen shows how many have voted, never for what.
+function updateGroupsVote(snap, doc, view) {
+  const { embeddedGame: game, countdown } = snap;
+  if (game.resolvedOptionId) return;
+  for (const btn of doc.querySelectorAll('.chronicles-choices button')) btn.classList.toggle('chosen', snap.voteSummary?.hostVote === btn.dataset.option);
+  const online = snap.players.filter((p) => p.online !== false);
+  const left = countdown?.active ? Math.max(0, Math.ceil((countdown.endsAt - Date.now()) / 1000)) : null;
+  doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-vote-state', { detail: {
+    runId: view.dataset.runId, closing: left !== null,
+    text: `Проголосовали: ${online.filter((p) => snap.votedPlayerIds.includes(p.id)).length} из ${online.length}` + (left === null ? '' : ` · Осталось ${left} с`),
+  } }));
+}
+
 function updateIframeVoteBadges(snap) {
   const iframe = chroniclesEmbed?.querySelector('iframe');
   if (!iframe || !snap || !snap.embeddedGame || snap.embeddedGame.kind !== 'choices') return;
@@ -348,6 +372,7 @@ function updateIframeVoteBadges(snap) {
     if (!doc) return;
     const game = doc.querySelector('.chronicles-game');
     if (game?.dataset.phase !== 'game_wait' || snap.embeddedGame.key !== embeddedRunKey(doc, 'choices')) return;
+    if (snap.embeddedGame.groups) return updateGroupsVote(snap, doc, game);
     const allVoted=Boolean(snap.voteSummary?.hostVote) && (snap.players||[]).filter(p=>p.online !== false)
       .every(p=>(snap.votedPlayerIds||[]).includes(p.id));
     const evaluationKey=`${snap.embeddedGame.key}:${snap.embeddedGame.attemptSig}`;
@@ -500,7 +525,7 @@ function inspectEmbeddedChroniclesGame(iframe) {
       lastEmbeddedSig = sig;
       if (typeof saveFilmPosition === 'function') saveFilmPosition({ questionId: gameId });
       transport.hostAction('sync_embedded_game', {
-        payload: { active: true, key, gameId, kind, show, question, image, contextImage, options, attemptSig },
+        payload: { active: true, key, gameId, kind, show, question, image, contextImage, options, attemptSig, ...('groups' in gameEl.dataset && { groups: true }) },
       });
     }
   } catch {}
@@ -551,8 +576,9 @@ function mountChroniclesPlayer() {
   if (currentSnapshot?.phase === 'prologue') pendingScore = loadFilm(HOST_FILM_SCORE_KEY, currentSnapshot.sessionId);
   if (pendingQuestion === null && pendingSceneJump === null && currentSnapshot?.phase === 'prologue') {
     const savedPos = loadFilm(HOST_FILM_POS_KEY, currentSnapshot.sessionId);
-    const questionId = currentSnapshot.embeddedGame?.gameId || savedPos?.questionId;
-    if (currentSnapshot.embeddedGame?.gameId) {
+    const openId = currentSnapshot.groups?.gameId || currentSnapshot.embeddedGame?.gameId;
+    const questionId = openId || savedPos?.questionId;
+    if (openId) {
       pendingQuestion = questionId;
       restoringFilmUntil = Date.now() + 12000;
     } else if (savedPos?.sceneId) {
@@ -620,6 +646,7 @@ function mountChroniclesPlayer() {
       if (currentSnapshot) {
         updateAdminBar(currentSnapshot);
         updateIframeVoteBadges(currentSnapshot);
+        syncGroups(iframe.contentDocument);
         const doc=iframe.contentDocument;
         const picked=currentSnapshot.selectedPlayer;
         if (doc) doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-player-state', {
@@ -965,7 +992,11 @@ function renderPlayers(snap) {
   renderScore(snap);
 
   const lobby = snap.phase === 'lobby';
+  const alone = snap.teamCount === NO_TEAMS;
   document.getElementById('teamControls').hidden = !lobby;
+  document.getElementById('shuffleTeamsBtn').hidden = alone;
+  document.getElementById('teamsHint').hidden = alone;
+  document.getElementById('teamTotalsBtn').textContent = alone ? '🏆 Общий счёт' : '🏆 Итоги команд';
   document.querySelectorAll('[data-team-count]').forEach((btn) => {
     btn.setAttribute('aria-pressed', String(Number(btn.dataset.teamCount) === snap.teamCount));
   });
@@ -977,25 +1008,28 @@ function renderPlayers(snap) {
     const isPicked = pickedId === p.id;
     const isOnline = p.online !== false;
     const next = (p.team + 1) % snap.teamCount;
+    const [open, close] = alone ? ['<div class="move-btn">', '</div>']
+      : [`<button class="move-btn" data-move="${p.id}" data-team="${next}" type="button" title="Перенести в команду «${TEAMS[next].name}»">`, '</button>'];
     return `
       <div class="player-row ${isVoted ? 'voted' : ''} ${isPicked ? 'picked' : ''}" style="${isOnline ? '' : 'opacity:0.5;'}">
-        <button class="move-btn" data-move="${p.id}" data-team="${next}" type="button" title="Перенести в команду «${TEAMS[next].name}»">
+        ${open}
           <span class="live-dot ${isOnline ? '' : 'offline'}" style="width:8px; height:8px;"></span>
           <span class="mono" style="color:var(--cyan);">#${String(p.number).padStart(2, '0')}</span>
           <strong>${escapeHtml(p.name)}</strong>
           ${isPicked ? '<span class="mono" style="color:var(--amber);">★</span>' : ''}
           ${isVoted ? '<span class="mono" style="color:var(--green);">✓</span>' : ''}
-        </button>
+        ${close}
         <button class="kick-btn" data-kick="${p.id}" type="button" title="Удалить игрока">✕</button>
       </div>
     `;
   };
   const html = (players.length ? '' : '<div class="teams-empty">Пока никого нет. Отправьте ссылку участникам.</div>') +
-    TEAMS.slice(0, snap.teamCount).map((team, index) => {
+    (alone ? [{ name: 'Все вместе', color: 'var(--muted)' }] : TEAMS.slice(0, snap.teamCount)).map((team, index) => {
+      if (alone && !players.length) return '';
       const members = players.filter((p) => p.team === index);
       const online = members.filter((p) => p.online !== false).length;
       return `
-        <section class="team-column" style="--team:${team.color}">
+        <section class="team-column${alone ? ' is-everyone' : ''}" style="--team:${team.color}">
           <h3>${escapeHtml(team.name)} <span>${online}${online === members.length ? '' : ' / ' + members.length}</span></h3>
           <div class="player-list">${members.map(playerRow).join('')}</div>
         </section>
@@ -1129,16 +1163,107 @@ function renderDock(snap) {
 
 const SHOW_NAMES = { millionaire: 'Миллионер', pole_chudes: 'Поле чудес', chgk: 'ЧГК' };
 function renderQuestionJumps() {
-  document.getElementById('jumpQuestions').replaceChildren(...questionList.map(({ id, show }, i) => {
+  document.getElementById('jumpQuestions').replaceChildren(...questionList.map(({ id, show, groups }, i) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn btn-sm';
     btn.id = `jumpR${i + 1}Btn`;
-    btn.textContent = `${i + 1}. ${SHOW_NAMES[show]}`;
+    btn.textContent = `${i + 1}. ${groups ? 'Группы' : SHOW_NAMES[show]}`;
     btn.addEventListener('click', () => jumpToQuestion(id));
     return btn;
   }));
 }
+
+// ---------- «Лорд делит на группы» ----------
+// The count is over (snap.groups): the card shows who is with whom, and the film
+// speaks about the groups in turn. The state outlives a reload of this page, so
+// the talk goes on from the group it stopped at.
+let groupsCard = null;
+function syncGroups(doc) {
+  if (groupsCard || !doc || pendingQuestion !== null || pendingSceneJump !== null) return; // the film may still be loading
+  const view = doc.querySelector('.chronicles-game');
+  const game = currentSnapshot.embeddedGame;
+  if (game?.groups && !game.resolvedOptionId && view?.dataset.phase === 'game_wait' && game.key === embeddedRunKey(doc, 'choices') &&
+      groupsReady(currentSnapshot)) transport.hostAction('evaluate_embedded');
+  const { groups } = currentSnapshot;
+  if (!groups) return;
+  if (view?.dataset.gameId === groups.gameId && ['game_intro', 'game_wait'].includes(view.dataset.phase)) void presentGroups(doc, view, groups);
+  else if (Date.now() >= restoringFilmUntil) transport.hostAction('end_groups'); // the host has gone to another place of the film
+}
+
+async function presentGroups(doc, view, { gameId, options, members, late, current, shown }) {
+  const names = new Map([['host', 'Ведущий'], ...currentSnapshot.players.map((p) => [p.id, p.name])]);
+  const list = options.map((o) => ({ ...o, names: members[o.id].map((id) => names.get(id)).filter(Boolean) }));
+  const order = list.filter((g) => g.names.length).map((g) => g.id);
+  const parts = createCard(doc);
+  const { card, stars, stage, add } = parts;
+  Object.assign(stage.style, { boxSizing: 'border-box', padding: '2.5vh 2.5vw', gap: '1.6vh' });
+  add('h2', 'Лорд делит на группы', HEADING_CSS);
+  const drawing = drawGroups(parts, { groups: list, late });
+  const buttons = add('div', '', 'flex:none;display:flex;gap:1.5em');
+  const button = (text, onclick) => Object.assign(buttons.appendChild(doc.createElement('button')), { textContent: text, onclick, style: ACTION_CSS });
+  const nextBtn = button('Следующая группа', () => talk.next());
+  const finishBtn = button('Закончить рубрику', finish);
+
+  const captions = doc.querySelector('.chronicles-captions');
+  const subtitles = new MutationObserver(() => drawing.say(captions.textContent));
+  let finished = false, timer, release;
+  function finish() {
+    if (finished) return;
+    finished = true;
+    release?.();
+    talk.next(true);
+  }
+  function close() {
+    clearInterval(watchdog);
+    clearTimeout(timer);
+    subtitles.disconnect();
+    drawing.close();
+    stars.pause();
+    card.remove();
+    groupsCard = null;
+    transport.hostAction('end_groups');
+  }
+  const runId = view.dataset.runId;
+  // The host has gone to another scene, restarted the show or left it.
+  const watchdog = setInterval(() => {
+    if (!card.isConnected || view.dataset.runId !== runId || !['reaction', 'game_done'].includes(view.dataset.phase)) close();
+  }, 200);
+  const talk = {
+    runId,
+    ids: current ? order.slice(order.indexOf(current)) : order,
+    onGroup(id, nickname) {
+      if (order.at(-1) === id) nextBtn.hidden = true;
+      drawing.speakAbout(id);
+      drawing.name(id, nickname);
+      transport.hostAction('show_group', { id, nickname });
+    },
+    async onEnd() {
+      subtitles.disconnect();
+      drawing.speakAbout(null);
+      drawing.say('');
+      if (!finished) {
+        nextBtn.hidden = true;
+        finishBtn.textContent = 'Продолжить';
+        await new Promise((resolve) => { release = resolve; timer = setTimeout(resolve, 8000); });
+      }
+      finished = true;
+      if (!groupsCard) return;
+      close();
+      if (gameId === filmQuestions().at(-1) && Object.keys(currentSnapshot.teamResults).length) await presentTotals();
+    },
+  };
+  groupsCard = card;
+  card.oncancel = (e) => { e.preventDefault(); finish(); };
+  doc.body.append(card);
+  card.showModal();
+  void stars.play().catch(() => {});
+  subtitles.observe(captions, { childList: true, characterData: true, subtree: true });
+  for (const [id, nickname] of Object.entries(shown)) drawing.name(id, nickname);
+  doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-groups', { detail: talk }));
+  if (!talk.next) { clearInterval(watchdog); drawing.close(); subtitles.disconnect(); card.remove(); groupsCard = null; } // the film was not ready, the next tick tries again
+}
+window.addEventListener('ny-close-vote', () => transport.hostAction('start_countdown'));
 
 async function boot() {
   try {
@@ -1237,7 +1362,7 @@ async function boot() {
 
 boot();
 
-import {lines,recordDecision} from './shared/verdict.mjs?v=ny50';
+import {lines,recordDecision} from './shared/verdict.mjs?v=ny51';
 window.addEventListener('ny-verdict',({detail})=>{
   const result=recordDecision(detail,currentSnapshot);
   const teams=recordTeams(detail,currentSnapshot);
@@ -1270,7 +1395,7 @@ function createCard(doc){
     function add(tag,text,css){
       const el=doc.createElement(tag);el.textContent=text;el.style.cssText=css;stage.append(el);return el;
     }
-    return {card,stars,add};
+    return {card,stars,stage,add};
 }
 // Without a duration the card waits for the host.
 function presentTeamCard(title,fill,duration){
@@ -1301,16 +1426,27 @@ function addTeamTable(add,columns,rows){
   }
 }
 const teamShare=({correct,total})=>total?'верно '+correct+' из '+total:'нет игроков';
+const teamSum=(team,field)=>Object.values(currentSnapshot.teamResults).reduce((n,score)=>n+(score[team]?.[field]||0),0);
+// Without teams the company has one score: the questions of the film answered right.
+const commonScore=()=>(chroniclesEmbed.querySelector('iframe')?.contentDocument?.documentElement.dataset.teamScore??0)+' из '+scoredQuestions();
+const BIG_CSS='font-size:2em;line-height:1.15;font-weight:bold;max-width:92%;color:#58ffe8';
 function presentScore(score){
+  if(score.length===NO_TEAMS)return presentTeamCard('Итог вопроса',add=>{
+    add('div','Верно ответили '+score[0].correct+' из '+score[0].total,BIG_CSS);
+    add('div','Общий счёт: '+commonScore(),'color:#bcfff5');
+  },8000);
   const totals=teamTotals(currentSnapshot.teamResults,score.length);
   return presentTeamCard('Счёт команд',add=>addTeamTable(add,['','этот вопрос','очки','всего'],
     score.map((t,team)=>({team,cells:[teamShare(t),'+'+t.points,String(totals[team])]}))),8000);
 }
 function presentTotals(){
   const {teamResults,teamCount}=currentSnapshot;
+  if(teamCount===NO_TEAMS)return presentTeamCard('Общий счёт',add=>{
+    add('div',commonScore(),BIG_CSS);
+    add('div','Верных ответов за всю игру: '+teamSum(0,'correct')+' из '+teamSum(0,'total'),'color:#bcfff5');
+  });
   const totals=teamTotals(teamResults,teamCount);
   const best=winners(teamResults,teamCount);
-  const sum=(team,field)=>Object.values(teamResults).reduce((n,score)=>n+(score[team]?.[field]||0),0);
   return presentTeamCard('Итоги команд',add=>{
     add('div',best.length>1?'Ничья! Победили:':'Победили:','color:#bcfff5');
     const names=add('div','','font-size:2em;line-height:1.15;font-weight:bold;max-width:92%');
@@ -1320,7 +1456,7 @@ function presentTotals(){
       names.append(i?(i===best.length-1?' и ':', '):'',name);
     });
     addTeamTable(add,['','за всю игру','очки'],totals.map((_,team)=>team).sort((a,b)=>totals[b]-totals[a])
-      .map(team=>({team,cells:[teamShare({correct:sum(team,'correct'),total:sum(team,'total')}),String(totals[team])]})));
+      .map(team=>({team,cells:[teamShare({correct:teamSum(team,'correct'),total:teamSum(team,'total')}),String(totals[team])]})));
   });
 }
 function presentVerdict({id,rows,title},muted){
