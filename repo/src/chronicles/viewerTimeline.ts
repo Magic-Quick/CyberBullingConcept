@@ -22,8 +22,13 @@ export function stopTimelineDuration(project: Project, stop: Stop): { handoff: n
   return { handoff, game, total: handoff + game };
 }
 
+/** The New Year ending follows the team score; only one of the three plays. */
+export function newYearEnding(score: number): string {
+  return 'NY-END-' + (score >= 3 ? 'GOOD' : score === 0 ? 'BAD' : 'NEUTRAL');
+}
+
 /** Viewer chapters group a stop, its continuation and its room without changing playback order. */
-export function viewerTimeline(project: Project) {
+export function viewerTimeline(project: Project, score = 0, previewEnding?: string) {
   const chapters: ViewerChapter[] = [], routeStarts: number[] = [], routeDurations: number[] = [];
   let cursor = 0, group: ViewerChapter | undefined;
   for (const route of project.sequence) {
@@ -40,6 +45,10 @@ export function viewerTimeline(project: Project) {
         chapters.push(group);
       }
       cursor += duration;
+      continue;
+    }
+    if (project.id === 'chronicles-new-year-2027' && route.sceneId.startsWith('NY-END-') && route.sceneId !== (previewEnding ?? newYearEnding(score))) {
+      routeDurations.push(0);
       continue;
     }
     const scene = project.scenes.find(s => s.id === route.sceneId);
