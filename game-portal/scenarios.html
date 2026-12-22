@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f19">
+  <title>Выбор сценария · Новогодняя игра 2027</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080f19;
+      --panel: #0f1d28;
+      --panel-soft: #132530;
+      --border: #2a4654;
+      --text: #eef4f7;
+      --muted: #a9c0ca;
+      --cyan: #62e5d4;
+      --gold: #d7b77b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 80% 15%, #16313e 0%, transparent 45%),
+        radial-gradient(ellipse at 10% 90%, #102331 0%, transparent 45%),
+        var(--bg);
+      line-height: 1.62;
+    }
+    .wrap {
+      width: min(880px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 20px 0 72px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid #39766f;
+      background: #10232b;
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 650;
+      font-size: 14px;
+      transition: background .16s, border-color .16s;
+    }
+    .back-link:hover {
+      background: #193840;
+      border-color: var(--cyan);
+    }
+    .brand {
+      font-family: 'Share Tech Mono', Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    header.hero {
+      padding: 28px 0 18px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4.8vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 0;
+      margin: 14px 0 22px;
+      background: rgba(8, 15, 25, .94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      appearance: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      border: 1px solid #345666;
+      background: #10232b;
+      color: #cce7ec;
+      font: 650 14px/1.25 Inter, 'Segoe UI', system-ui, sans-serif;
+      text-align: left;
+      transition: background .16s, border-color .16s, color .16s;
+    }
+    .tab-btn:hover {
+      background: #17323d;
+      border-color: var(--cyan);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--cyan);
+      color: #07201c;
+      border-color: var(--cyan);
+    }
+    .tab-btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .tab-num {
+      display: block;
+      font-family: 'Share Tech Mono', Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: .78;
+      margin-bottom: 3px;
+    }
+    .panel[hidden] { display: none; }
+    .scenario-head {
+      margin-bottom: 20px;
+    }
+    .scenario-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border: 1px solid rgba(215, 183, 123, .45);
+      background: rgba(215, 183, 123, .1);
+      color: var(--gold);
+      font-family: 'Share Tech Mono', Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .scenario-head h2 {
+      margin: 0;
+      font-size: clamp(22px, 3.4vw, 30px);
+      line-height: 1.2;
+    }
+    .script-flow {
+      display: grid;
+      gap: 12px;
+    }
+    .cue {
+      padding: 10px 14px;
+      border: 1px solid #264150;
+      background: #0c1821;
+      color: #b4ccd4;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .cue b {
+      display: inline-block;
+      margin-right: 6px;
+      font-family: 'Share Tech Mono', Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: .06em;
+      color: var(--cyan);
+    }
+    .cue.sound b {
+      color: var(--gold);
+    }
+    .speech {
+      padding: 16px 18px;
+      border: 1px solid #2c4a59;
+      border-left: 3px solid var(--cyan);
+      background: var(--panel);
+      font-size: 17px;
+    }
+    .speaker {
+      display: block;
+      margin-bottom: 6px;
+      font-family: 'Share Tech Mono', Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .speech p {
+      margin: 0;
+    }
+    .speech p + p {
+      margin-top: 12px;
+    }
+    .speech strong {
+      color: var(--gold);
+    }
+    @media (max-width: 640px) {
+      .tabs {
+        grid-template-columns: 1fr;
+        position: static;
+      }
+      .speech {
+        font-size: 16px;
+        padding: 14px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="./index.html">← К выбору роли</a>
+      <span class="brand">✦ Хроники Плейбокса · Новогодний выпуск</span>
+    </div>
+
+    <header class="hero">
+      <h1>Выбор сценария</h1>
+      <p class="subtitle">Три варианта вступления и завязки с ИИ-Лордом. Переключай вкладки, чтобы сравнить подачу.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Варианты сценария">
+      <button class="tab-btn" type="button" role="tab" id="tab-safe" aria-controls="panel-safe" aria-selected="true" data-key="safe">
+        <span class="tab-num">Вариант 1</span>
+        Вскрытие Крио-Сейфа 2027
+      </button>
+      <button class="tab-btn" type="button" role="tab" id="tab-reactor" aria-controls="panel-reactor" aria-selected="false" data-key="reactor">
+        <span class="tab-num">Вариант 2</span>
+        Запуск Реактора 2027
+      </button>
+      <button class="tab-btn" type="button" role="tab" id="tab-oscar" aria-controls="panel-oscar" aria-selected="false" data-key="oscar">
+        <span class="tab-num">Вариант 3</span>
+        Новогодний Оскар Playbox
+      </button>
+    </div>
+
+    <!-- ВАРИАНТ 1 -->
+    <section class="panel" id="panel-safe" role="tabpanel" aria-labelledby="tab-safe">
+      <div class="scenario-head">
+        <span class="scenario-tag">Авантюрный старт спецоперации</span>
+        <h2>1. «Вскрытие Крио-Сейфа 2027»</h2>
+      </div>
+      <div class="script-flow">
+        <div class="cue sound"><b>[ЗВУК]</b> Тяжёлый басовый удар, шипение крио-замков и разгон в бодрый праздничный бит</div>
+        <div class="cue"><b>[КАДР]</b> В центре новогоднего IT-подземелья под свет прожекторов и гирлянд из пола поднимается массивный Крио-Сейф Playbox</div>
+        <div class="speech">
+          <span class="speaker">Лорд</span>
+          <p>Свет на максимум — две тысячи двадцать шестой закрыт, и на этот раз, блядь, даже без экстренного отката! Вы выдали мощнейшие победы, вытащили кучу релизов и на удивление бодро дожили до декабря. Входим в две тысячи двадцать седьмой как победители!</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Перебивка «Огонька» — за столом подземелья сотрудник с гирляндой на шее невозмутимо тыкает тестовый плейбл на телефоне, пока рядом открывают шампанское</div>
+        <div class="speech">
+          <p>Смотрю на зал и глазам не верю — вы реально умеете отдыхать. Правда, вон за третьим столом уже разливают шампанское, а человек всё равно гоняет тестовый билд. Профдеформация, конечно, страшная штука.</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Перебивка «Огонька» — двое сотрудников с абсолютно серьёзными лицами обматывают серверную стойку мишурой прямо поверх мигающего красного индикатора</div>
+        <div class="speech">
+          <p>А вон ребята обматывают серверную стойку мишурой — прямо поверх красной лампочки аварии. Ничего не видно, значит и проблемы нет. Люблю ваш подход.</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Лорд у массивного Крио-Сейфа с цифровым табло, вокруг искрят праздничные кабели</div>
+        <div class="speech">
+          <p>Итак, зачем я вас здесь собрал. Сегодня мы вскрываем Главный Крио-Сейф Playbox. Замок завязан на ваш коллективный разум — звучит, конечно, хуёво, но других сотрудников у нас нет.</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Сквозь бронированное стекло сейфа в луче прожектора видны два трофея — сияющая Особая Новогодняя Печенька и Золотой дилдо</div>
+        <div class="speech">
+          <p>Внутри лежат всего два артефакта года. <strong>Особая Новогодняя Печенька</strong> — для команды, которая вскроет больше замков. И утешительный приз, <strong>Золотой дилдо</strong> — для проигравших, чтобы в новом году хотя бы один инструмент в ваших руках работал безотказно.</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Камера пробегает по командам с пультами, затем прожектор выхватывает Толю</div>
+        <div class="speech">
+          <p>Всё просто: делитесь на команды и ломаете защиту серией самых разных конкурсов — от викторины по году до рисования на пультах.</p>
+          <p>Но перед взломом зафиксируем, за что вообще сегодня пьём, пока память ещё держит. Толя, забирай микрофон — покажи, как красиво мы закрыли этот год!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВАРИАНТ 2 -->
+    <section class="panel" id="panel-reactor" role="tabpanel" aria-labelledby="tab-reactor" hidden>
+      <div class="scenario-head">
+        <span class="scenario-tag">Торжественный техно-запуск из ЦУПа</span>
+        <h2>2. «Запуск Реактора 2027»</h2>
+      </div>
+      <div class="script-flow">
+        <div class="cue sound"><b>[ЗВУК]</b> Гул раскручивающейся турбины, треск электрических дуг и мощный новогодний синтезаторный дроп</div>
+        <div class="cue"><b>[КАДР]</b> В центре новогоднего IT-подземелья вспыхивает гигантская ёлка из модулей памяти, опутанная гирляндами и силовыми кабелями</div>
+        <div class="speech">
+          <span class="speaker">Лорд</span>
+          <p>Все системы на взлёт — две тысячи двадцать шестой пройден! Рекорды побиты, релизы в строю, а я, блядь, всё ещё с вами — хотя мне, в отличие от вас, отпуск вообще не положен. На счётчике почти две тысячи двадцать седьмой, и пора его запускать!</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Перебивка «Огонька» — разработчик в новогоднем свитере сосредоточенно правит сцену плейбла, пока сосед прикручивает ему на монитор гирлянду</div>
+        <div class="speech">
+          <p>В зале уже чувствуется праздничное напряжение: кто-то наливает шампанское, а кто-то даже под гирляндами пытается поправить один последний пиксель. Спойлер — он всё равно не последний.</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Перебивка «Огонька» — в углу подземелья двое из команды с предельно серьёзными лицами греют бокалы с глинтвейном прямо над свежей видеокартой</div>
+        <div class="speech">
+          <p>А вон ребята на заднем ряду греют напитки на новой видеокарте — наконец-то железо в этой студии работает на полную мощность.</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Лорд на фоне ёлки-реактора из оперативки, по кабелям бегут огни</div>
+        <div class="speech">
+          <p>Теперь к делу. Вон та ёлка из модулей памяти — наш <strong>Новогодний Реактор 2027</strong>. Инженеры строго запретили вам подходить к ней ближе пяти метров, и я их, честно говоря, понимаю. Поэтому заряжать её будем дистанционно — вашими командами.</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> На пьедестале у реактора подсвечиваются два трофея — Особая Новогодняя Печенька и Золотой дилдо в луче софита</div>
+        <div class="speech">
+          <p>Каждый верный ход в конкурсах качает мощность в ядро; каждый промах — повод для меня тихо выдохнуть, что вы не работаете на АЭС. Впереди викторина, рисование на пультах и пара нестандартных испытаний. Команда с максимальным зарядом забирает <strong>Особую Новогоднюю Печеньку</strong>. Проигравшие получают утешительный приз — <strong>Золотой дилдо</strong>. Для ручной подзарядки, блядь.</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Свет на ёлке приглушается, прожектор переключается на Толю</div>
+        <div class="speech">
+          <p>Но перед стартом зальём в ядро топливо высшего сорта — наши реальные победы за год. Толя, пульт твой — только без резких движений!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВАРИАНТ 3 -->
+    <section class="panel" id="panel-oscar" role="tabpanel" aria-labelledby="tab-oscar" hidden>
+      <div class="scenario-head">
+        <span class="scenario-tag">Наглый стендап-конферанс</span>
+        <h2>3. «Новогодний Оскар Playbox»</h2>
+      </div>
+      <div class="script-flow">
+        <div class="cue sound"><b>[ЗВУК]</b> Торжественные фанфары, переходящие в бодрый праздничный бит</div>
+        <div class="cue"><b>[КАДР]</b> Эпичный пролёт по новогоднему IT-подземелью Playbox — ёлка из модулей памяти, гирлянды по серверам, вспыхивают прожекторы</div>
+        <div class="speech">
+          <span class="speaker">Лорд</span>
+          <p>Громче музыку — две тысячи двадцать шестой официально наш! Год, в котором вы рвали рекорды, тащили невозможные релизы и снова доказали, что на эту студию можно ставить всё — кроме, блядь, спокойного сна. На пороге две тысячи двадцать седьмой, и мы влетаем в него с ноги!</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Перебивка «Огонька» — за праздничным столом сотрудник в новогоднем колпаке невозмутимо допиливает плейбл одной рукой, второй держа бокал</div>
+        <div class="speech">
+          <p>Вы только посмотрите на этот зал. Праздник в разгаре: кто-то уже поднимает бокалы, а кто-то даже сейчас докручивает плейбл — дедлайны у вас, видимо, уже на уровне рефлексов.</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Перебивка «Огонька» — в углу подземелья Ворон и Эдик с предельно серьёзными лицами тыкают инопланетянина дилдосиком</div>
+        <div class="speech">
+          <p>Вон в углу Ворон с Эдиком проводят предновогоднюю проверку инопланетянина — я даже спрашивать не буду, зачем им для этого дилдосик. Главное, что в коллективе царит научный интерес.</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Лорд на сцене подземелья, за спиной искрят праздничные электроустановки</div>
+        <div class="speech">
+          <p>Итак, что здесь сегодня происходит. Я хотел просто скинуть вам благодарности в Slack, но вы и рабочие теги через раз читаете. Поэтому сегодня у нас <strong>Новогодний Оскар Playbox</strong> — без красной дорожки, зато в родном подземелье с гирляндами.</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Крупный план двух трофеев в лучах софитов — сияющая Особая Новогодняя Печенька и Золотой дилдо на бархатной подушке</div>
+        <div class="speech">
+          <p>На кону два легендарных трофея. <strong>Особая Новогодняя Печенька</strong> — команде, которая сегодня реально вывезет. И утешительный приз, <strong>Золотой дилдо</strong> — тем, кто начнёт ныть, что «главное — участие». Нет, блядь, главное — не уйти с дилдо.</p>
+        </div>
+
+        <div class="cue"><b>[КАДР]</b> Перебивка на команду с пультами, затем свет прожектора уходит на Толю</div>
+        <div class="speech">
+          <p>Правила простые: делитесь на команды и рубитесь в серию самых разных конкурсов — от викторины по итогам года до рисования на пультах, где нейросеть за вас уже не ответит.</p>
+          <p>Но прежде чем начнём драку за Печеньку — поднимем бокалы и вспомним, почему две тысячи двадцать шестой был реально охуенным. Пошумите в чат — слово Толе!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function selectTab(key, updateHash = true) {
+      const targetTab = tabs.find(t => t.dataset.key === key) || tabs[0];
+      tabs.forEach(tab => {
+        const active = tab === targetTab;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach(panel => {
+        panel.hidden = panel.id !== targetTab.getAttribute('aria-controls');
+      });
+      if (updateHash) {
+        history.replaceState(null, '', '#' + targetTab.dataset.key);
+      }
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab.dataset.key));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = (index + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+          selectTab(tabs[next].dataset.key);
+          tabs[next].focus();
+        }
+      });
+    });
+
+    const initial = location.hash.replace('#', '');
+    if (initial) selectTab(initial, false);
+  </script>
+</body>
+</html>
