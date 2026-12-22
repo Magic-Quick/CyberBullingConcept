@@ -419,7 +419,7 @@ export function syncEmbeddedGame(state, payload) {
     kind: payload.kind === 'choices' ? 'choices' : 'input',
     show: payload.show || 'millionaire',
     question: String(payload.question || ''),
-    image: payload.image || '../web_assets/images/ship_cistam.png',
+    image: payload.image || '../web_assets/images/ship_cistam.webp',
     contextImage: payload.contextImage || null,
     options: Array.isArray(payload.options) ? payload.options : [],
     tieBreak: null,

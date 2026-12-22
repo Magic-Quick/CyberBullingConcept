@@ -483,7 +483,7 @@ function inspectEmbeddedChroniclesGame(iframe) {
     const bgSrc = bgEl && !bgEl.hidden && bgEl.getAttribute('src');
     const image = bgSrc
       ? new URL(bgSrc, iframe.contentWindow.location.href).href
-      : '../web_assets/images/ship_cistam.png';
+      : '../web_assets/images/ship_cistam.webp';
 
     const ctxEl = doc.querySelector('.chronicles-game-media img:not([hidden])');
     const ctxSrc = ctxEl && !ctxEl.hidden && ctxEl.getAttribute('src');
@@ -1050,10 +1050,10 @@ function renderStage(snap) {
   if (snap.phase === 'lobby') {
     phaseBadge.textContent = 'ЛОББИ · ОЖИДАНИЕ ЭКИПАЖА';
     voteProgressBadge.style.display = 'none';
-    setStageImage('../web_assets/images/ship_cistam.png');
+    setStageImage('../web_assets/images/ship_cistam.webp');
 
     stageCenter.innerHTML = `
-      <img src="../web_assets/images/gui/series_title_logo.png" alt="Сыгравший в ящик" class="lobby-title-logo">
+      <img src="../web_assets/images/gui/series_title_logo.webp" alt="Сыгравший в ящик" class="lobby-title-logo">
       <div class="lobby-actions">
         <button class="btn btn-primary" id="lobbyStartShowBtn" type="button">
           ▶ НАЧАТЬ ИГРУ (Заставка + Пролог)

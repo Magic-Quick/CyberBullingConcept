@@ -11,13 +11,13 @@ export default {
   id: 'neutral',
   lord: { name: 'ИИ-Лорд', title: 'Ведущий конкурса' },
 
-  // Цвета сцены ведущего: те же, что в shared/styles.css. Цвета пульта — в shared/remote-theme.css.
+  // Цвета сцены ведущего: Playbox-палитра. Цвета пульта — в shared/remote-theme.css.
   css: {
-    '--contest-bg': '#0A0D14',
-    '--contest-fg': '#F1F5F9',
-    '--contest-accent': '#00F5D4',
-    '--contest-muted': '#94A3B8',
-    '--contest-font': "'Inter', system-ui, sans-serif",
+    '--contest-bg': '#0C0916',
+    '--contest-fg': '#F6F5F9',
+    '--contest-accent': '#FFB626',
+    '--contest-muted': '#B9B5C6',
+    '--contest-font': "'Body', 'Onest', system-ui, sans-serif",
   },
 
   standup: {
