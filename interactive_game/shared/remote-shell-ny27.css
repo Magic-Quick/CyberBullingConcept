@@ -1,0 +1,650 @@
+/* NY27 Cyber-Dungeon Gamepad Shell for Player Remote (play.html)
+   Style source: media/visual/style_refs/vladimir_ny27_cyber_dungeon/
+   Asset: shared/remote-shell-ny27.webp (universal 3-slot chassis) */
+
+.remote-page {
+  background: #06030d;
+}
+
+.console {
+  position: fixed;
+  inset: 0;
+  width: min(100vw, 490px);
+  height: 100vh;
+  height: var(--view-height, 100dvh);
+  top: var(--view-top, 0px);
+  margin: 0 auto;
+  padding: 0;
+  display: block;
+  border-radius: 0;
+  box-shadow: none;
+  background:
+    url('remote-shell-ny27.webp') center / 100% 100% no-repeat,
+    #06030d;
+}
+
+@media (min-width: 520px) and (min-height: 560px) {
+  .console {
+    width: min(480px, calc((var(--view-height, 100dvh) - 16px) * 0.5625));
+    height: min(854px, var(--view-height, 100dvh) - 16px);
+    top: 50%;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* Slot 1: Top status strip inside the upper dark bar */
+.console-top {
+  position: absolute;
+  top: 11.9%;
+  left: 17.8%;
+  right: 17.8%;
+  height: 3.6%;
+  min-height: 0;
+  padding: 0 8px;
+  gap: 6px;
+  align-items: center;
+  z-index: 10;
+}
+
+.team-light {
+  width: 10px;
+  height: 10px;
+}
+
+#playerIdentity {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.team-badge {
+  font-size: 11px;
+  line-height: 1.1;
+}
+
+.link-badge {
+  max-width: 48%;
+  font-size: 11px;
+  gap: 5px;
+}
+
+.link-badge::before {
+  width: 7px;
+  height: 7px;
+}
+
+/* Floating notices inside top of screen slot (never shift hardware slots) */
+#linkNotice,
+#playerNotice {
+  position: absolute;
+  left: 22.4%;
+  right: 22.4%;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(16, 11, 28, 0.94);
+  border: 1px solid rgba(255, 191, 0, 0.45);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  font-size: 12px;
+  line-height: 1.25;
+  z-index: 30;
+}
+
+#linkNotice {
+  top: 22.0%;
+}
+
+#playerNotice {
+  top: 22.0%;
+}
+
+#linkNotice:not([hidden]) ~ #playerNotice:not(.hidden) {
+  top: calc(22.0% + 52px);
+}
+
+/* Body overlay container */
+.console-body:not(.hidden) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.console-body > * {
+  pointer-events: auto;
+}
+
+/* Slot 2: Central recessed display screen — PlayboxSite minimalist cosmic style (non-game screens) */
+.console-body > .screen {
+  position: absolute;
+  top: 21.4%;
+  left: 21.6%;
+  right: 21.6%;
+  height: 46.2%;
+  border: 0;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse 75% 55% at 28% 22%, rgba(88, 18, 191, 0.34), transparent 70%),
+    radial-gradient(ellipse 65% 50% at 78% 72%, rgba(18, 98, 192, 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 72% 28%, rgba(189, 50, 137, 0.18), transparent 70%),
+    rgba(8, 6, 18, 0.94);
+  box-shadow: none;
+}
+
+.screen-body {
+  padding: 12px 13px;
+  gap: 8px;
+}
+
+.screen-foot {
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(6, 3, 13, 0.42);
+}
+
+.screen-status {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+}
+
+.countdown {
+  font-size: 22px;
+  min-width: 34px;
+}
+
+.screen-title {
+  font-family: Onest, Body, sans-serif;
+  font-size: clamp(16px, 4.4vw, 19px) !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.screen-note {
+  font-size: 12.5px;
+  color: #9e99b0;
+}
+
+.login-logo {
+  width: 178px;
+  max-width: 84%;
+  filter: drop-shadow(0 6px 20px rgba(114, 4, 255, 0.35));
+}
+
+.player-media-box {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.me {
+  gap: 8px;
+}
+
+.me-number {
+  font-size: 28px;
+  letter-spacing: -0.03em;
+}
+
+.me h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.team-card {
+  font-size: 12px;
+  color: #9e99b0;
+}
+
+.team-card strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Minimal Playbox status pill in bottom deck when no interactive buttons are needed */
+.deck-status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.deck-status-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--team, #34d399);
+  box-shadow: 0 0 8px var(--team, #34d399);
+}
+
+/* Hide dead dummy A/B/C/D keys on non-game screens */
+.console:not([data-show]) .deck.deck-keys:not(:has(button)) {
+  display: none !important;
+}
+
+.ask-text {
+  font-size: 0.94em;
+}
+
+.rows {
+  gap: 4px;
+}
+
+.row {
+  min-height: 32px;
+  padding: 4px 8px 4px 4px;
+  font-size: 13px;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.pole-cell {
+  width: 1.55em;
+  height: 1.8em;
+  font-size: 14px;
+}
+
+/* Slot 3: Universal bottom control deck */
+.console-body > .deck {
+  position: absolute;
+  top: 73.4%;
+  left: 19.0%;
+  right: 19.0%;
+  height: 12.6%;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 4-key tactile row inside bottom deck (A / B / C / D) */
+.console-body > .deck.deck-keys {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  align-items: stretch;
+}
+
+.console-body > .deck.deck-keys .key {
+  grid-column: auto !important;
+  height: 100% !important;
+  min-height: 44px;
+  min-width: 0;
+  border-radius: 12px;
+  --key-travel: 5px;
+  background: #120d1f;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.console-body > .deck.deck-keys .cap {
+  border-radius: 12px;
+  font-size: clamp(18px, 4.8vw, 24px);
+  background: linear-gradient(180deg, #2d2542, #1f1930);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.console-body > .deck.deck-keys .key.selected .cap,
+.console-body > .deck.deck-keys .key.selected:disabled .cap {
+  background: linear-gradient(175deg, #ffce03, #ff6200);
+  color: #ffffff;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.55), 0 0 16px rgba(255, 116, 0, 0.55);
+}
+
+.console-body > .deck.deck-keys .key:disabled .cap,
+.console-body > .deck.deck-keys span.key .cap {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.console-body > .deck.deck-keys .key.result-correct .cap,
+.console-body > .deck.deck-keys .key.result-correct:disabled .cap {
+  background: linear-gradient(175deg, #34d399, #059669);
+  color: #ffffff;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 0 16px rgba(52, 211, 153, 0.45);
+}
+
+.console-body > .deck.deck-keys .key.result-wrong .cap,
+.console-body > .deck.deck-keys .key.result-wrong:disabled .cap {
+  background: linear-gradient(175deg, #f87171, #dc2626);
+  color: #ffffff;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 0 14px rgba(248, 113, 113, 0.4);
+}
+
+/* Forms inside bottom deck (Login, Pole Chudes, ChGK) */
+.console-body > .deck.deck-form {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 2px 6px;
+}
+
+.deck-form label {
+  font-size: 11px;
+  line-height: 1.1;
+  color: var(--console-muted);
+}
+
+.deck-form > div {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.deck-form .field {
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.deck-form .plate {
+  min-height: 34px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.remote-page .plate.is-main {
+  background: linear-gradient(175deg, #ffce03, #ff6200);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.55), 0 4px 16px rgba(255, 116, 0, 0.42);
+}
+
+.remote-page .plate.is-main:disabled {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.38);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.form-error {
+  font-size: 11px;
+  line-height: 1.15;
+  color: #ffbf00;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Contest panel inside the screen slot */
+#contestView:not(.hidden) {
+  position: absolute;
+  top: 21.4%;
+  left: 21.6%;
+  right: 21.6%;
+  bottom: 14.0%;
+  z-index: 25;
+  border-radius: 14px;
+  overflow: auto;
+}
+
+/* On-screen keyboard open on phones: drop decorative margins so input stays visible */
+.console.has-keyboard {
+  background: #06030d;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.console.has-keyboard .console-body {
+  position: static;
+  display: flex !important;
+  flex-direction: column;
+  flex: 1 1 0;
+  gap: 8px;
+}
+
+.console.has-keyboard .console-body > .screen,
+.console.has-keyboard .console-body > .deck {
+  position: static;
+  height: auto;
+  inset: auto;
+}
+
+.console.has-keyboard .console-body > .screen {
+  flex: 1 1 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.console.has-keyboard .shell-overlays {
+  display: none;
+}
+
+/* ==================== FOREGROUND HARDWARE PNG OVERLAYS (OVER UI & BUTTONS) ==================== */
+.shell-overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.shell-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Make buttons sit slightly wider so the foreground metallic corner brackets & braided cables physically overlap their outer edges */
+.console-body > .deck {
+  top: 73.1%;
+  left: 18.4%;
+  right: 18.4%;
+  height: 13.1%;
+  padding: 2px 3px;
+}
+
+/* ==================== PER-GAME TV SHOW THEMES ==================== */
+
+/* 1. КТО ХОЧЕТ СТАТЬ МИЛЛИОНЕРОМ (Royal Sapphire Studio + Hexagonal Silver-Rimmed Lozenges + Golden Orange Active) */
+.console[data-show="millionaire"] .console-body > .screen {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 18%, rgba(28, 72, 168, 0.88), rgba(7, 17, 48, 0.96) 72%),
+    #06102c;
+  box-shadow: inset 0 0 28px rgba(56, 152, 255, 0.24);
+}
+
+.console[data-show="millionaire"] .ask-text {
+  color: #f4f8ff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+}
+
+.console[data-show="millionaire"] .row {
+  border: 1.5px solid rgba(135, 198, 255, 0.55);
+  border-radius: 6px;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+  padding: 5px 12px 5px 10px;
+  background: linear-gradient(180deg, rgba(16, 46, 114, 0.92), rgba(7, 22, 62, 0.96));
+  box-shadow: inset 0 1px 0 rgba(190, 225, 255, 0.3);
+}
+
+.console[data-show="millionaire"] .row b {
+  width: auto;
+  min-width: 2.1em;
+  white-space: nowrap;
+  color: #ffbd3b;
+}
+
+.console[data-show="millionaire"] .row b::before {
+  content: '◆ ';
+  font-size: 0.72em;
+  vertical-align: 1px;
+}
+
+.console[data-show="millionaire"] .row.selected {
+  background: linear-gradient(180deg, #ffae19, #d96b00);
+  border-color: #ffe399;
+  color: #0e0a04;
+  font-weight: 700;
+}
+
+.console[data-show="millionaire"] .row.selected b {
+  color: #ffffff;
+}
+
+.console[data-show="millionaire"] .row.result-correct {
+  background: linear-gradient(180deg, #22c55e, #0f7642);
+  border-color: #a7f3d0;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.console[data-show="millionaire"] .row.result-wrong {
+  background: linear-gradient(180deg, #ef4444, #991b1b);
+  border-color: #fecaca;
+  color: #ffffff;
+}
+
+.console[data-show="millionaire"] .screen-foot {
+  border-top-color: rgba(135, 198, 255, 0.25);
+  background: rgba(5, 14, 42, 0.72);
+}
+
+.console[data-show="millionaire"] .deck.deck-keys .key {
+  background: #061336;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1.5px rgba(135, 198, 255, 0.45);
+}
+
+.console[data-show="millionaire"] .deck.deck-keys .cap {
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1a4aa8, #0b2460);
+  color: #eef6ff;
+  border: 1px solid rgba(150, 210, 255, 0.55);
+  box-shadow: inset 0 1px 1px rgba(210, 236, 255, 0.45), inset 0 -5px 10px rgba(3, 10, 32, 0.5);
+}
+
+.console[data-show="millionaire"] .deck.deck-keys .key.selected .cap,
+.console[data-show="millionaire"] .deck.deck-keys .key.selected:disabled .cap {
+  background: linear-gradient(180deg, #ffd24d, #ff8800);
+  border-color: #fff0b3;
+  color: #160c00;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7), 0 0 18px rgba(255, 168, 0, 0.65);
+}
+
+/* 2. ПОЛЕ ЧУДЕС (Classic Cobalt Studio Blue + Silver-Rimmed Blue Tiles + Golden Drum Accent) */
+.console[data-show="pole_chudes"] .console-body > .screen {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 25%, rgba(22, 62, 142, 0.9), rgba(9, 24, 66, 0.96) 75%),
+    #081840;
+  box-shadow: inset 0 0 26px rgba(255, 209, 92, 0.16);
+}
+
+.console[data-show="pole_chudes"] .pole-board {
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: rgba(4, 14, 42, 0.65);
+  border: 1.5px solid rgba(255, 209, 92, 0.45);
+}
+
+.console[data-show="pole_chudes"] .pole-cell {
+  width: 1.85em;
+  height: 2.1em;
+  border: 2px solid #cfd8e8;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1b4db8, #0e2e7a);
+  color: transparent;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.console[data-show="pole_chudes"] .pole-cell.revealed {
+  background: linear-gradient(180deg, #ffffff, #e8edf7);
+  border-color: #ffd15c;
+  color: #0b1c48;
+  box-shadow: 0 0 10px rgba(255, 209, 92, 0.4);
+}
+
+.console[data-show="pole_chudes"] .picked.is-me {
+  background: rgba(255, 209, 92, 0.16);
+  border-color: #ffd15c;
+  color: #ffe599;
+}
+
+.console[data-show="pole_chudes"] .deck-form .field {
+  border-color: rgba(255, 209, 92, 0.65);
+  background: rgba(9, 24, 66, 0.92);
+  color: #ffffff;
+}
+
+.console[data-show="pole_chudes"] .deck-form .plate.is-main {
+  background: linear-gradient(180deg, #ffe066, #d98200);
+  color: #1a1000;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.65), 0 3px 0 #7a4600, 0 4px 14px rgba(255, 188, 36, 0.45);
+}
+
+/* 3. ЧТО? ГДЕ? КОГДА? (Elite Club Dark Emerald-Velvet + Gold Leaf Accents) */
+.console[data-show="chgk"] .console-body > .screen {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 22%, rgba(16, 62, 46, 0.86), rgba(7, 18, 14, 0.96) 76%),
+    #06110d;
+  box-shadow: inset 0 0 24px rgba(218, 175, 78, 0.16);
+}
+
+.console[data-show="chgk"] .ask-text {
+  color: #fbf6e9;
+}
+
+.console[data-show="chgk"] .thumb {
+  border-color: rgba(218, 175, 78, 0.65);
+}
+
+.console[data-show="chgk"] .picked {
+  border-color: rgba(218, 175, 78, 0.45);
+  background: rgba(218, 175, 78, 0.1);
+  color: #f3d893;
+}
+
+.console[data-show="chgk"] .screen-foot {
+  border-top-color: rgba(218, 175, 78, 0.28);
+  background: rgba(5, 16, 12, 0.72);
+}
+
+.console[data-show="chgk"] .deck-form .field {
+  border-color: rgba(218, 175, 78, 0.58);
+  background: rgba(7, 20, 15, 0.94);
+  color: #fbf6e9;
+}
+
+.console[data-show="chgk"] .deck-form .plate {
+  background: linear-gradient(180deg, #d8b25c, #997324);
+  color: #140f04;
+  text-shadow: 0 1px 0 rgba(255, 245, 210, 0.4);
+  box-shadow: inset 0 1px 2px rgba(255, 245, 210, 0.55), 0 3px 0 #4d380d;
+}
+

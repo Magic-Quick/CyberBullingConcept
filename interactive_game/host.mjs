@@ -217,11 +217,11 @@ async function loadContest(kind) {
       room: transport.room, kind, teams: TEAMS, isFree: canStageContest,
       stageRoot: contestStage, controlsRoot: document.getElementById('contestControls'),
     });
-    contestBtn.textContent = '🎨 Конкурсы';
+    (contestBtn.querySelector('.btn-label') || contestBtn).textContent = 'Конкурсы';
     if (kind) focusFilm();
   } catch (error) {
     console.error('Contest', error);
-    contestBtn.textContent = '🎨 Конкурс не загрузился, повторите';
+    (contestBtn.querySelector('.btn-label') || contestBtn).textContent = 'Конкурс не загрузился, повторите';
   } finally {
     contestLoading = false;
     if (contest) syncContest(currentSnapshot);
@@ -690,7 +690,7 @@ function setMute(muted) {
   voiceAudio.muted = muted;
   sfxAudio.muted = muted;
   syncIframeMute(muted);
-  document.getElementById('muteBtn').textContent = muted ? '🔇 Звук: ВЫКЛ' : '🔊 Звук: ВКЛ';
+  document.getElementById('muteBtn').textContent = muted ? 'Звук: ВЫКЛ' : 'Звук: ВКЛ';
 }
 
 function playMusic(src, volume = 0.28, loop = true) {
@@ -1304,9 +1304,10 @@ async function boot() {
     try {
       await navigator.clipboard.writeText(playUrl.href);
       const btn = document.getElementById('copyPlayLinkBtn');
-      const prev = btn.textContent;
-      btn.textContent = '✅ Ссылка скопирована!';
-      setTimeout(() => { btn.textContent = prev; }, 1800);
+      const label = btn.querySelector('.btn-label') || btn;
+      const prev = label.textContent;
+      label.textContent = 'Ссылка скопирована';
+      setTimeout(() => { label.textContent = prev; }, 1800);
     } catch {
       window.prompt('Скопируйте ссылку для участников:', playUrl.href);
     }

@@ -3,7 +3,7 @@ import {correctKeys,key} from './verdict.mjs?v=ny51';
 // Названия и цвета команд меняются только здесь.
 export const TEAMS = [
   {name:'Мандарины', color:'#ff9f45'},
-  {name:'Оливье', color:'#7be36a'},
+  {name:'Оливье', color:'#34d399'},
   {name:'Гирлянды', color:'#6cb8ff'},
   {name:'Хлопушки', color:'#ff7ac0'},
 ];

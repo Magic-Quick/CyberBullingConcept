@@ -325,17 +325,25 @@ function updateExpertForm() {
   send.textContent = vote.status === 'accepted' ? WORDS.change : WORDS.send;
 }
 
+function setShowTheme(show = '') {
+  const el = document.getElementById('console');
+  if (!el) return;
+  if (show) el.dataset.show = show;
+  else delete el.dataset.show;
+}
+
 function renderPlayerScreenBody(snap) {
   lastSnap = snap;
 
   // If server was wiped and our player no longer exists in roster -> show registration again
   if (myPlayer && Array.isArray(snap.players) && !snap.players.some((p) => p.id === myPlayer.id)) {
     clearRegisteredPlayer();
+    setShowTheme('');
     showRegisterError(WORDS.loginReset);
     return;
   }
 
-  if (!myPlayer) return;
+  if (!myPlayer) { setShowTheme(''); return; }
 
   // Keep player info fresh
   const serverMe = Array.isArray(snap.players) ? snap.players.find((p) => p.id === myPlayer.id) : null;
@@ -343,6 +351,7 @@ function renderPlayerScreenBody(snap) {
   renderTeam();
 
   if (snap.phase === 'lobby') {
+    setShowTheme('');
     activeVoteContext = null;
     syncCountdown(null);
     const onlineCount = snap.onlineCount ?? (snap.players || []).length;
@@ -351,15 +360,14 @@ function renderPlayerScreenBody(snap) {
     const screenKey = `lobby:${snap.sessionId}:${myPlayer.id}:${myPlayer.number}:${myPlayer.name}:${team?.name ?? ''}`;
     if (currentScreenKey !== screenKey) {
       currentScreenKey = screenKey;
-      mountScreen({ state: 'lobby', message: true, body: `
+      mountScreen({ state: 'lobby', message: true, foot: false, body: `
         ${PICTURES.lobby ? `<div class="player-media-box"><img src="${escapeHtml(PICTURES.lobby)}" alt=""></div>` : ''}
-        <div class="me">
-          <strong class="me-number">${String(myPlayer.number).padStart(2, '0')}</strong>
-          <div><h2>${escapeHtml(myPlayer.name)}</h2>
-          ${team ? `<div class="team-card">${escapeHtml(WORDS.team)}<strong>${escapeHtml(team.name)}</strong></div>` : ''}</div>
-        </div>
-        <p class="screen-note">${escapeHtml(WORDS.lobby)}</p>` });
+        <p class="screen-title">${escapeHtml(WORDS.lobby)}</p>
+        <p class="screen-note" id="lobbyOnlineNote"></p>`,
+        deck: `<div class="deck"><div class="deck-status-pill"><span class="dot"></span>${team ? escapeHtml(team.name) : escapeHtml(myPlayer.name)}</div></div>` });
     }
+    const lobbyOnline = document.getElementById('lobbyOnlineNote');
+    if (lobbyOnline) lobbyOnline.textContent = fill(WORDS.online, { online: onlineCount, total: totalCount });
     setStatus(fill(WORDS.online, { online: onlineCount, total: totalCount }));
     return;
   }
@@ -385,6 +393,7 @@ function renderPlayerScreenBody(snap) {
     const eg = snap.embeddedGame;
     if (eg) {
       const showFormat = eg.show || (eg.kind === 'choices' ? 'millionaire' : 'pole_chudes');
+      setShowTheme(showFormat);
       const questionHtml = askHtml(eg.question, eg.contextImage);
 
       if (eg.kind === 'choices' && Array.isArray(eg.options) && eg.options.length > 0) {
@@ -454,13 +463,15 @@ function renderPlayerScreenBody(snap) {
     }
 
     activeVoteContext = null;
+    setShowTheme('');
     syncCountdown(null);
     const screenKey = `prologue-wait:${snap.sessionId}`;
     if (currentScreenKey !== screenKey) {
       currentScreenKey = screenKey;
       mountScreen({ state: 'film', message: true, foot: false, body: `
         <p class="screen-title">${escapeHtml(WORDS.film)}</p>
-        <p class="screen-note">${escapeHtml(WORDS.filmHint)}</p>` });
+        <p class="screen-note">${escapeHtml(WORDS.filmHint)}</p>`,
+        deck: `<div class="deck"><div class="deck-status-pill"><span class="dot"></span>${escapeHtml(WORDS.badge.online)}</div></div>` });
     }
     return;
   }
@@ -471,6 +482,7 @@ function renderPlayerScreenBody(snap) {
 
     // Pole Chudes: same stage look as Host (without letter keyboard)
     if (round.type === 'pole_chudes') {
+      setShowTheme('pole_chudes');
       activeVoteContext = null;
       const ps = snap.poleState;
       const res = snap.roundResult;
@@ -505,6 +517,7 @@ function renderPlayerScreenBody(snap) {
     }
 
     // Vote rounds: same stage view as Host, WITHOUT vote counts or percentage bars
+    setShowTheme(round.show || 'millionaire');
     const roundKey = `${snap.sessionId}:${round.id}`;
     const myVote = ballot.view();
     const locked = snap.phase !== 'round_active';
@@ -535,6 +548,7 @@ function renderPlayerScreenBody(snap) {
   }
 
   if (snap.phase === 'ending') {
+    setShowTheme('');
     activeVoteContext = null;
     syncCountdown(null);
     const ending = ENDINGS[snap.endingId] || ENDINGS.ending_2;
@@ -543,8 +557,8 @@ function renderPlayerScreenBody(snap) {
       currentScreenKey = screenKey;
       mountScreen({ state: 'ending', message: true, foot: false, body: `
         <div class="player-media-box"><img src="${escapeHtml(ending.image)}" alt=""></div>
-        <p class="screen-title">${escapeHtml(WORDS.ending)}</p>
-        <p class="screen-note">${escapeHtml(fill(WORDS.score, { score: snap.score, max: snap.maxScore }))}<br>${escapeHtml(fill(WORDS.myScore, { n: myPlayer.correctVotes }))}</p>` });
+        <p class="screen-title">${escapeHtml(WORDS.ending)}</p>`,
+        deck: `<div class="deck"><div class="deck-status-pill"><span class="dot"></span>${escapeHtml(fill(WORDS.score, { score: snap.score, max: snap.maxScore }))}</div></div>` });
     }
   }
 }

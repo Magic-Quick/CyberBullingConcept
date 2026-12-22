@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кибербуллинг · Экран ведущего</title>
   <link rel="stylesheet" href="shared/styles.css?v=ny51">
-  <link rel="stylesheet" href="shared/playbox-host.css?v=ny51">
+  <link rel="stylesheet" href="shared/playbox-host.css?v=ny52">
 </head>
 <body>
   <div class="crt-scanlines"></div>
@@ -23,8 +23,8 @@
       </div>
 
       <div class="host-meta">
-        <button class="btn btn-sm" id="copyPlayLinkBtn" disabled type="button">📋 Ссылка для участников</button>
-        <button class="btn btn-sm" id="muteBtn" type="button" hidden>🔊 Звук: ВКЛ</button>
+        <button class="btn btn-sm" id="copyPlayLinkBtn" disabled type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="btn-label">Ссылка для участников</span></button>
+        <button class="btn btn-sm" id="muteBtn" type="button" hidden>Звук: ВКЛ</button>
         <label class="btn btn-sm admin-toggle-label" title="Показать или скрыть нижнюю панель администратора">
           <input type="checkbox" id="adminPanelToggle" checked>
           <span>Админ</span>
@@ -36,31 +36,34 @@
     <main class="host-workspace" id="hostWorkspace">
       <!-- 16:9 Broadcast Stage + Playbox Player Bar -->
       <div class="pb-cinema" id="cinema">
-      <section class="stage-frame" id="stageFrame">
-        <img id="stageBg" class="stage-bg-img" alt="">
-        <div class="stage-vignette"></div>
-        <div id="chroniclesEmbed" class="chronicles-embed hidden"></div>
-        <div id="contestStage" class="hidden"></div>
+      <div class="ny-stage-wrap">
+        <section class="stage-frame" id="stageFrame">
+          <img id="stageBg" class="stage-bg-img" alt="">
+          <div class="stage-vignette"></div>
+          <div id="chroniclesEmbed" class="chronicles-embed hidden"></div>
+          <div id="contestStage" class="hidden"></div>
 
-        <div class="stage-layer" id="stageLayer">
-          <!-- Stage Header -->
-          <div class="stage-header">
-            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-              <span class="badge badge-cyan" id="phaseBadge">ЛОББИ</span>
-              <span class="badge" id="voteProgressBadge" style="display:none;">Голосов: 0</span>
+          <div class="stage-layer" id="stageLayer">
+            <!-- Stage Header -->
+            <div class="stage-header">
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <span class="badge badge-cyan" id="phaseBadge">ЛОББИ</span>
+                <span class="badge" id="voteProgressBadge" style="display:none;">Голосов: 0</span>
+              </div>
+              <div id="countdownBanner" class="countdown-banner hidden">
+                ОТСЧЁТ ЛОРДА: <span id="countdownNum">10</span>
+              </div>
             </div>
-            <div id="countdownBanner" class="countdown-banner hidden">
-              ⏱️ ОТСЧЁТ ЛОРДА: <span id="countdownNum">10</span>
-            </div>
+
+            <!-- Stage Center Dynamic Content -->
+            <div class="stage-center" id="stageCenter"></div>
+
+            <!-- Stage Bottom: Subtitles / Options / Pole Keyboard -->
+            <div class="stage-bottom" id="stageBottom"></div>
           </div>
-
-          <!-- Stage Center Dynamic Content -->
-          <div class="stage-center" id="stageCenter"></div>
-
-          <!-- Stage Bottom: Subtitles / Options / Pole Keyboard -->
-          <div class="stage-bottom" id="stageBottom"></div>
-        </div>
-      </section>
+        </section>
+        <div class="ny-frame-overlay" aria-hidden="true"></div>
+      </div>
       <div id="bar" hidden>
         <button id="play" type="button" aria-label="Воспроизвести"></button>
         <button id="prev" type="button" title="Предыдущая реплика"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 4v16L8 12zM7 4H4v16h3z"/></svg></button>
@@ -91,7 +94,7 @@
               <button class="btn btn-sm" data-team-count="3" type="button">3</button>
               <button class="btn btn-sm" data-team-count="4" type="button">4</button>
               <button class="btn btn-sm" data-team-count="1" type="button">Без команд</button>
-              <button class="btn btn-sm" id="shuffleTeamsBtn" type="button">🔀 Перемешать</button>
+              <button class="btn btn-sm" id="shuffleTeamsBtn" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span class="btn-label">Перемешать</span></button>
             </div>
             <span class="teams-hint" id="teamsHint">Клик по участнику переносит его в другую команду</span>
           </div>
@@ -129,9 +132,9 @@
     <aside class="host-admin-bar" id="hostAdminBar" aria-label="Панель администратора">
       <div class="dock-group">
         <span class="mono admin-bar-title">АДМИН</span>
-        <button class="btn btn-sm btn-primary" id="adminSolveBtn" type="button">✅ Дать правильный ответ</button>
-        <button class="btn btn-sm" id="teamTotalsBtn" type="button" disabled>🏆 Итоги команд</button>
-        <button class="btn btn-sm" id="contestBtn" type="button" aria-expanded="false" hidden>🎨 Конкурсы</button>
+        <button class="btn btn-sm btn-primary" id="adminSolveBtn" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="btn-label">Дать правильный ответ</span></button>
+        <button class="btn btn-sm" id="teamTotalsBtn" type="button" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span class="btn-label">Итоги команд</span></button>
+        <button class="btn btn-sm" id="contestBtn" type="button" aria-expanded="false" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span class="btn-label">Конкурсы</span></button>
         <span class="dock-group" id="contestMenu" hidden>
           <button class="btn btn-sm" data-contest="pixel" type="button">Пиксель-арт</button>
           <button class="btn btn-sm" data-contest="standup" type="button">Стендап</button>
@@ -149,7 +152,7 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=ny51"></script>
+  <script type="module" src="host.mjs?v=ny52"></script>
   <script type="module" src="shared/playbox-player.mjs?v=ny51"></script>
 </body>
 </html>

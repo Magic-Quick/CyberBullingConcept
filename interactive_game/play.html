@@ -7,6 +7,7 @@
   <!-- Colours, fonts, pictures: remote-theme.css. Words: remote-words.mjs. -->
   <link rel="stylesheet" href="shared/remote-theme.css?v=ny51">
   <link rel="stylesheet" href="shared/remote.css?v=ny51">
+  <link rel="stylesheet" href="shared/remote-shell-ny27.css?v=ny52">
 </head>
 <body class="remote-page">
   <div id="console" class="console">
@@ -41,6 +42,13 @@
 
     <!-- The game; play.mjs fills it with a screen and a deck -->
     <section id="playView" class="console-body hidden"></section>
+
+    <!-- Foreground hardware overlays (wires, lights, metallic bevels over UI edges) -->
+    <div class="shell-overlays" aria-hidden="true">
+      <img class="shell-overlay shell-overlay-rails" src="shared/overlays/ny27_frame_side_rails.png?v=ny51" alt="">
+      <img class="shell-overlay shell-overlay-top" src="shared/overlays/ny27_frame_top_lights.png?v=ny51" alt="">
+      <img class="shell-overlay shell-overlay-cables" src="shared/overlays/ny27_frame_cables_bottom.png?v=ny51" alt="">
+    </div>
   </div>
 
   <dialog id="zoomView" class="zoom"><img alt=""><button type="button" class="plate"></button></dialog>
