@@ -67,6 +67,10 @@ for (const [target, emitted] of wanted) {
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.copyFileSync(found, target, fs.constants.COPYFILE_FICLONE); restored++;
 }
+// Every video in the library is bundled; one that the shipped page never had would only add weight.
+const known = new Set(wanted.map(([target]) => target)), library = path.join(work, 'media/interactive');
+for (const name of fs.readdirSync(library, { recursive: true }))
+  if (/\.(mp4|webm)$/i.test(name) && !known.has(path.join(library, name))) fs.rmSync(path.join(library, name));
 const gui = path.join(work, 'media/visual/generated/Gui');
 for (const [name, data] of [['framing/framing.json', framing], ['depth-parallax/manifest.json', manifest]]) {
   fs.mkdirSync(path.dirname(path.join(gui, name)), { recursive: true });
@@ -88,6 +92,8 @@ run(['tools/patch_html.js', '--candidate', '--dist=dist-universe-explorer']);
 const built = path.join(repo, 'dist-universe-explorer');
 if (publish) await compressFrames([built], { usedOnly: true });
 const shared = path.join(root, 'repo/dist-new-year/assets');
+// Files the demo already carried stay with it, even if the shared folder has them by now.
+const own = new Set(publish && fs.existsSync(path.join(out, 'assets')) ? fs.readdirSync(path.join(out, 'assets')) : []);
 fs.rmSync(out, { recursive: true, force: true });
-fs.cpSync(built, out, { recursive: true, mode: fs.constants.COPYFILE_FICLONE, filter: file => !publish || path.dirname(file) !== path.join(built, 'assets') || !fs.existsSync(path.join(shared, path.basename(file))) });
+fs.cpSync(built, out, { recursive: true, mode: fs.constants.COPYFILE_FICLONE, filter: file => !publish || path.dirname(file) !== path.join(built, 'assets') || own.has(path.basename(file)) || !fs.existsSync(path.join(shared, path.basename(file))) });
 console.log('[build] ' + path.relative(root, out));
