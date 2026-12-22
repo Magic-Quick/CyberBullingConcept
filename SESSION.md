@@ -1,7 +1,6 @@
 # SESSION.md ([GLOBAL_RULES.md](file:///F:/AI/GLOBAL_RULES.md))
 
-- **Фокус:** Выпуск V43 новогодней игры (`WS-V43` / `ny43`) для праздника 25.12.2026, собран в ветке `claude/release-v43-9d4048`.
-- **Вошло:** Деление на 2–4 команды и счёт после каждого вопроса. 3D-глубина сама отключается на слабом компьютере, картинки загружаются заранее. Возвращено потерянное в V42: шутка после неверного ответа, глубина у кадров `.webp`, повтор заданного отрезка музыки, два кадра вступления (было 8 секунд чёрного экрана). Фильм пересобран, 95 кадров сжаты в WebP.
-- **Сборка:** `npm run build:new-year` в `repo/`, затем из корня `node repo/tools/webp_frames.mjs repo/dist-new-year` (нужен `cwebp`). Исходные PNG этих 95 кадров остаются в папке: на сайте ими пользуются демо вселенных.
-- **Дальше:** Влить ветку в `master` после проверки; пуш в `master` сразу обновляет сайт.
-- **Известно:** Если ведущий перезагрузит страницу во время истории после вопроса, фильм вернётся к этому вопросу; счёт сохраняется.
+- **Фокус:** Перенесены все оптимизации для слабых ПК (`WS-V43`) на автономный сайт с выбором вселенной (`game-portal/developer.html` + `universe_explorer/index.html`) и все 5 плееров вселенных.
+- **Готово:** Текущая версия до правок сохранена в `origin/backup/universes-before-weak-pc-20261222` (`981865f`). В `depthPolicy.ts` добавлено чтение `window.top.location.search` (поддержка `?depth=0|1` через двойной iframe `developer.html`), в галерею добавлен `decoding="async"`, пересобраны все 5 плееров (`dist-universe-explorer`, `dist-ue-blue-light`, `dist-ue-office-sitcom`, `dist-ue-soviet-fairytale`, `dist-ue-claude-profession`) на `WS-V43` (`DepthPolicy`, `FlatPicture`, `PicturePreloader`, `ImageBitmap`, WebP), обновлён cache-bust `?v=ue43`. 150/150 тестов и `tsc --noEmit` пройдены, `_site` проверен (`385,25 МБ`, 0 битых ссылок), запушено в `origin/master`.
+- **Дальше:** Через 1–2 минуты обновить `game-portal/developer.html` (`Ctrl+F5`) и при желании проверить `?depth=0` на слабом ПК.
+- **Важно:** Рабочий worktree `.tmp/playbox-visual` (`codex/playbox-visual-and-size`). Бэкап до оптимизации: `origin/backup/universes-before-weak-pc-20261222`.
