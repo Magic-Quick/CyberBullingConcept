@@ -1,11 +1,11 @@
 // Pixel contest on the host stage — what the whole call sees. Anonymous
 // until the reveal. Reads hostView() locally; no network.
 
-import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=ny46';
-import { uiText } from '../core/messages.ru.mjs?v=ny46';
-import { pickLine } from '../core/theme.mjs?v=ny46';
-import { drawPixels, pixelsToCanvas } from './canvas.mjs?v=ny46';
-import { GRID } from './logic.mjs?v=ny46';
+import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=ny47';
+import { uiText } from '../core/messages.ru.mjs?v=ny47';
+import { pickLine } from '../core/theme.mjs?v=ny47';
+import { drawPixels, pixelsToCanvas } from './canvas.mjs?v=ny47';
+import { GRID } from './logic.mjs?v=ny47';
 
 const LINE_FOR = { collect: 'drawing', review: 'duel', finale: 'finale', reveal: 'winner', done: 'winner' };
 

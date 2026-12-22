@@ -1,11 +1,11 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny46';
-import { ENDINGS } from './shared/game_data.mjs?v=ny46';
-import { TEAMS } from './shared/teams.mjs?v=ny46';
-import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=ny46';
-import { createWakeLock } from './shared/wake_lock.mjs?v=ny46';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny47';
+import { ENDINGS } from './shared/game_data.mjs?v=ny47';
+import { TEAMS } from './shared/teams.mjs?v=ny47';
+import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=ny47';
+import { createWakeLock } from './shared/wake_lock.mjs?v=ny47';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
-import { WORDS, PICTURES } from './shared/remote-words.mjs?v=ny46';
-import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny46';
+import { WORDS, PICTURES } from './shared/remote-words.mjs?v=ny47';
+import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny47';
 
 const TOKEN_KEY = 'plbx_live_player_token_v1';
 const PLAYER_KEY = 'plbx_live_player_info_v1';
@@ -275,7 +275,7 @@ function syncContest(snap) {
   if (contest) return contest.update(snap, contestInbox);
   if (contestLoading) return;
   contestLoading = true;
-  import('./contests/live/remote.mjs?v=ny46')
+  import('./contests/live/remote.mjs?v=ny47')
     .then(({ joinContest }) => joinContest({
       root: document.getElementById('contestView'),
       teams: TEAMS,

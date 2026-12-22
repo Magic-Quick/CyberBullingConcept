@@ -1,5 +1,5 @@
-import { GAME_CONFIG, ROUNDS, ENDINGS, pickEndingByScore } from './game_data.mjs?v=ny46';
-import { TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny46';
+import { GAME_CONFIG } from './game_data.mjs?v=ny47';
+import { TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny47';
 
 export function normalizeName(name) {
   return String(name || '').trim().replace(/\s+/g, ' ');
@@ -9,11 +9,8 @@ export function createInitialState(whitelistConfig = { strictMode: false, names:
   return {
     sessionId: 'sess_' + Date.now().toString(36),
     updatedAt: Date.now(),
-    phase: 'lobby', // lobby | prologue | round_active | round_tiebreak | round_result | ending
+    phase: 'lobby', // lobby | prologue: the film runs and asks its questions
     prologueStage: 'opening', // opening | prologue
-    roundIndex: -1, // 0..ROUNDS.length-1
-    score: 0,
-    maxScore: ROUNDS.length,
     strictWhitelist: Boolean(whitelistConfig.strictMode),
     whitelistCount: Array.isArray(whitelistConfig.names) ? whitelistConfig.names.length : 0,
     players: [], // { id, number, name, team, joinedAt, correctVotes, totalVotes }
@@ -24,32 +21,19 @@ export function createInitialState(whitelistConfig = { strictMode: false, names:
     selectedPlayer: null, // { id, number, name, reason }
     ask: 0, // grows each time the votes start from zero; see voteKey
     votes: {}, // voterId ('host' or player.id) -> optionId ('A'|'B'|'C'|'D')
-    poleState: null, // { word, revealedLetters:[], wrongLetters:[], maxMistakes, solved, failed }
     countdown: {
       active: false,
       endsAt: null,
       seconds: GAME_CONFIG.countdownSeconds,
       lordMessage: '',
     },
-    tieBreak: null, // { leaders:[{id,count}], totalVotes, diff, margin, message }
-    roundResult: null, // { roundId, chosenOptionId, isCorrect, decidedBy:'majority'|'host_tiebreak'|'pole_board', message, counts }
-    embeddedGame: null, // live bridge from embedded game.html: { key, kind:'choices'|'input', question, image, options:[{id,label}], tieBreak, resolvedOptionId }
-    history: [],
-    endingId: null,
+    embeddedGame: null, // live bridge from embedded game.html: { key, gameId, kind:'choices'|'input', question, image, options:[{id,label}], tieBreak, resolvedOptionId }
     lordSpeech: 'Ожидание подключения экипажа к бортовому терминалу Ковчега.',
   };
 }
 
-export function getCurrentRound(state) {
-  if (state.roundIndex < 0 || state.roundIndex >= ROUNDS.length) return null;
-  return ROUNDS[state.roundIndex];
-}
-
 export function computeVoteSummary(state) {
-  const round = getCurrentRound(state);
-  const activeOptions = (state.phase === 'prologue' && state.embeddedGame && Array.isArray(state.embeddedGame.options))
-    ? state.embeddedGame.options
-    : (round && Array.isArray(round.options) ? round.options : null);
+  const activeOptions = state.phase === 'prologue' ? state.embeddedGame?.options : null;
   const counts = {};
   if (activeOptions) {
     for (const opt of activeOptions) counts[opt.id] = 0;
@@ -203,48 +187,10 @@ export function startPrologue(state, stage = 'opening') {
   state.phase = 'prologue';
   state.prologueStage = stage;
   state.embeddedGame = null;
-  state.poleState = null;
-  state.endingId = null;
-  state.roundIndex = -1;
   state.selectedPlayer = null;
   state.votes = {};
-  state.tieBreak = null;
-  state.roundResult = null;
   state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
   state.lordSpeech = 'Запуск Хроник Офлайн Продакшен-Ковчега «Сыгравший в Ящик»…';
-  state.updatedAt = Date.now();
-  return { ok: true };
-}
-
-export function startRound(state, index) {
-  if (index < 0 || index >= ROUNDS.length) {
-    return { ok: false, error: 'Некорректный номер рубрики.' };
-  }
-  const round = ROUNDS[index];
-  if (round.type==='chgk') return startPrologue(state,'experts');
-  state.phase = 'round_active';
-  state.roundIndex = index;
-  askAgain(state);
-  state.selectedPlayer = null;
-  state.tieBreak = null;
-  state.roundResult = null;
-  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
-  state.lordSpeech = round.lordIntro;
-
-  if (round.type === 'pole_chudes') {
-    state.poleState = {
-      word: round.word.toUpperCase(),
-      revealedLetters: [],
-      wrongLetters: [],
-      maxMistakes: GAME_CONFIG.poleMaxMistakes,
-      solved: false,
-      failed: false,
-      lastAction: 'Ведущий или выбранный ИИ-Лордом участник называет букву или слово целиком.',
-    };
-  } else {
-    state.poleState = null;
-  }
-
   state.updatedAt = Date.now();
   return { ok: true };
 }
@@ -305,15 +251,10 @@ export function submitVote(state, voterId, optionId, key) {
     && !state.embeddedGame.resolvedOptionId
     && !state.embeddedGame.tieBreak;
 
-  if (state.phase !== 'round_active' && !isEmbeddedChoices) {
+  if (!isEmbeddedChoices) {
     return { ok: false, code: 'CLOSED', error: 'Голосование сейчас закрыто.' };
   }
-  const round = getCurrentRound(state);
-  const options = isEmbeddedChoices ? state.embeddedGame.options : (round && round.options);
-  if (!options) {
-    return { ok: false, error: 'В этой рубрике нет кнопочного голосования.' };
-  }
-  const validOpt = options.some((o) => o.id === optionId);
+  const validOpt = state.embeddedGame.options.some((o) => o.id === optionId);
   if (!validOpt) {
     return { ok: false, error: 'Некорректный вариант ответа.' };
   }
@@ -321,7 +262,7 @@ export function submitVote(state, voterId, optionId, key) {
     const exists = state.players.some((p) => p.id === voterId);
     if (!exists) return { ok: false, error: 'Игрок не зарегистрирован.' };
   }
-  if(isEmbeddedChoices) rememberVote(state,voterId,optionId);
+  rememberVote(state,voterId,optionId);
   state.votes[voterId] = optionId;
   state.updatedAt = Date.now();
   return { ok: true };
@@ -332,8 +273,8 @@ export function startCountdown(state, seconds = GAME_CONFIG.countdownSeconds) {
     && state.embeddedGame
     && state.embeddedGame.kind === 'choices'
     && !state.embeddedGame.resolvedOptionId;
-  if (state.phase !== 'round_active' && !isEmbeddedChoices) {
-    return { ok: false, error: 'Таймер доступен только во время активного раунда.' };
+  if (!isEmbeddedChoices) {
+    return { ok: false, error: 'Таймер доступен только во время голосования.' };
   }
   const sec = Math.max(3, Math.min(30, Number(seconds) || GAME_CONFIG.countdownSeconds));
   state.countdown = {
@@ -353,7 +294,6 @@ export function syncEmbeddedGame(state, payload) {
     if (!state.embeddedGame) return { ok: true, unchanged: true };
     state.embeddedGame = null;
     state.votes = {};
-    state.tieBreak = null;
     state.selectedPlayer = null;
     state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
     state.updatedAt = Date.now();
@@ -401,7 +341,6 @@ export function syncEmbeddedGame(state, payload) {
       state.embeddedGame.resolvedOptionId = null;
       state.embeddedGame.decidedBy = null;
       askAgain(state);
-      state.tieBreak = null;
       state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
       state.lordSpeech = 'Неверно! Голосуйте за оставшиеся варианты.';
     }
@@ -415,6 +354,7 @@ export function syncEmbeddedGame(state, payload) {
   state.proposalsKey = key;
   state.embeddedGame = {
     key,
+    gameId: String(payload.gameId || ''),
     attemptSig: nextAttemptSig,
     kind: payload.kind === 'choices' ? 'choices' : 'input',
     show: payload.show || 'millionaire',
@@ -427,7 +367,6 @@ export function syncEmbeddedGame(state, payload) {
     decidedBy: null,
   };
   askAgain(state);
-  state.tieBreak = null;
   state.selectedPlayer = null;
   state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
   state.lordSpeech = payload.kind === 'choices'
@@ -509,91 +448,6 @@ export function hostDecideEmbeddedGame(state, optionId) {
   return { ok: true, chosenOptionId: optionId };
 }
 
-export function evaluateVoteRound(state) {
-  if (state.phase !== 'round_active') {
-    return { ok: false, error: 'Раунд не активен.' };
-  }
-  const round = getCurrentRound(state);
-  if (!round || !round.options) {
-    return { ok: false, error: 'Этот раунд завершается через табло Поля чудес.' };
-  }
-
-  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
-  const summary = computeVoteSummary(state);
-
-  if (summary.isNearTie) {
-    state.phase = 'round_tiebreak';
-    const leaderText = summary.leaders.length > 0
-      ? summary.leaders.map((l) => `${l.id} (${l.count})`).join(' против ')
-      : 'голосов нет';
-    const msg = summary.totalVotes === 0
-      ? 'Ни один примат не осмелился нажать кнопку. Пусть решение примет Ведущий!'
-      : `Голоса разделились почти поровну (${leaderText}). Стадо сомневается — пусть финальное решение примет Ведущий!`;
-    state.tieBreak = {
-      leaders: summary.leaders,
-      totalVotes: summary.totalVotes,
-      diff: summary.diff,
-      margin: summary.margin,
-      counts: summary.counts,
-      message: msg,
-    };
-    state.lordSpeech = msg;
-    state.updatedAt = Date.now();
-    return { ok: true, tieBreak: true };
-  }
-
-  return finalizeVoteOption(state, summary.top1.id, 'majority', summary.counts);
-}
-
-export function hostDecideTieBreak(state, optionId) {
-  if (state.phase !== 'round_tiebreak' && state.phase !== 'round_active') {
-    return { ok: false, error: 'Сейчас не требуется решение ведущего.' };
-  }
-  const round = getCurrentRound(state);
-  if (!round || !round.options || !round.options.some((o) => o.id === optionId)) {
-    return { ok: false, error: 'Некорректный вариант.' };
-  }
-  const summary = computeVoteSummary(state);
-  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
-  return finalizeVoteOption(state, optionId, 'host_tiebreak', summary.counts);
-}
-
-function finalizeVoteOption(state, chosenOptionId, decidedBy, counts) {
-  const round = getCurrentRound(state);
-  const isCorrect = chosenOptionId === round.correctOptionId;
-  if (isCorrect) state.score += 1;
-
-  // Update per-player stats
-  for (const player of state.players) {
-    const vote = state.votes[player.id];
-    if (vote) {
-      player.totalVotes += 1;
-      if (vote === round.correctOptionId) player.correctVotes += 1;
-    }
-  }
-
-  const prefix = decidedBy === 'host_tiebreak'
-    ? `Ведущий принял волевое решение: вариант ${chosenOptionId}. `
-    : `Большинство выбрало вариант ${chosenOptionId}. `;
-
-  const message = prefix + (isCorrect ? round.successLine : round.failLine);
-  state.phase = 'round_result';
-  state.tieBreak = null;
-  state.roundResult = {
-    roundId: round.id,
-    chosenOptionId,
-    correctOptionId: round.correctOptionId,
-    isCorrect,
-    decidedBy,
-    counts,
-    message,
-  };
-  state.history.push(state.roundResult);
-  state.lordSpeech = message;
-  state.updatedAt = Date.now();
-  return { ok: true, result: state.roundResult };
-}
-
 export function pickFairPlayer(state, randomFn = Math.random) {
   if (state.players.length === 0) {
     return { ok: false, error: 'Пока нет зарегистрированных участников.' };
@@ -606,10 +460,7 @@ export function pickFairPlayer(state, randomFn = Math.random) {
   const idx = Math.floor(randomFn() * pool.length);
   const chosen = pool[idx];
   state.pickedPlayerIds.push(chosen.id);
-  const round = getCurrentRound(state);
-  const roleLabel = round && round.type === 'pole_chudes'
-    ? 'называет букву или слово целиком'
-    : 'отвечает от лица экипажа';
+  const roleLabel = 'отвечает от лица экипажа';
   state.selectedPlayer = {
     id: chosen.id,
     number: chosen.number,
@@ -619,116 +470,6 @@ export function pickFairPlayer(state, randomFn = Math.random) {
   state.lordSpeech = `По справедливости Бортового Рандома выбран Сотрудник #${String(chosen.number).padStart(2, '0')} — ${chosen.name}. Он ${roleLabel}!`;
   state.updatedAt = Date.now();
   return { ok: true, selectedPlayer: state.selectedPlayer };
-}
-
-export function poleGuessLetter(state, rawLetter) {
-  if (state.phase !== 'round_active' || !state.poleState) {
-    return { ok: false, error: 'Табло Поля чудес не активно.' };
-  }
-  const round = getCurrentRound(state);
-  const letter = String(rawLetter || '').trim().toUpperCase().slice(0, 1);
-  if (!letter) return { ok: false, error: 'Пустая буква.' };
-  const ps = state.poleState;
-  if (ps.revealedLetters.includes(letter) || ps.wrongLetters.includes(letter)) {
-    return { ok: false, error: `Буква «${letter}» уже называлась.` };
-  }
-
-  const wordChars = [...ps.word];
-  const hitCount = wordChars.filter((ch) => ch === letter).length;
-  if (hitCount > 0) {
-    ps.revealedLetters.push(letter);
-    ps.lastAction = `Есть буква «${letter}»! Открыто ячеек: ${hitCount}.`;
-    state.lordSpeech = `Откройте букву «${letter}»! Неожиданно точное попадание.`;
-    const allOpen = wordChars.every((ch) => ps.revealedLetters.includes(ch));
-    if (allOpen) {
-      return finishPoleRound(state, true, 'Слово полностью открыто по буквам!');
-    }
-  } else {
-    ps.wrongLetters.push(letter);
-    ps.lastAction = `Буквы «${letter}» нет в слове. Ошибок: ${ps.wrongLetters.length}/${ps.maxMistakes}.`;
-    state.lordSpeech = `Нет буквы «${letter}». Минус одна попытка, барабан не прощает.`;
-    if (ps.wrongLetters.length >= ps.maxMistakes) {
-      return finishPoleRound(state, false, 'Лимит ошибок на табло исчерпан.');
-    }
-  }
-
-  state.updatedAt = Date.now();
-  return { ok: true, hit: hitCount > 0 };
-}
-
-export function poleGuessWord(state, rawWord, forceResult = null) {
-  if (state.phase !== 'round_active' || !state.poleState) {
-    return { ok: false, error: 'Табло Поля чудес не активно.' };
-  }
-  const ps = state.poleState;
-  if (forceResult === 'win') {
-    ps.revealedLetters = [...new Set([...ps.word])];
-    return finishPoleRound(state, true, 'Слово названо целиком верно!');
-  }
-  if (forceResult === 'lose') {
-    return finishPoleRound(state, false, 'Слово названо неверно.');
-  }
-  const guess = String(rawWord || '').trim().toUpperCase();
-  if (!guess) return { ok: false, error: 'Введите слово.' };
-  if (guess === ps.word) {
-    ps.revealedLetters = [...new Set([...ps.word])];
-    return finishPoleRound(state, true, `Слово «${ps.word}» названо целиком верно!`);
-  }
-  ps.wrongLetters.push('×' + guess);
-  ps.lastAction = `Слово «${guess}» — неверно! Ошибок: ${ps.wrongLetters.length}/${ps.maxMistakes}.`;
-  state.lordSpeech = `«${guess}»? Нет. Попробуйте включить хотя бы одно полушарие.`;
-  if (ps.wrongLetters.length >= ps.maxMistakes) {
-    return finishPoleRound(state, false, 'Лимит ошибок исчерпан.');
-  }
-  state.updatedAt = Date.now();
-  return { ok: true, hit: false };
-}
-
-function finishPoleRound(state, isCorrect, detail) {
-  const round = getCurrentRound(state);
-  const ps = state.poleState;
-  ps.solved = isCorrect;
-  ps.failed = !isCorrect;
-  ps.revealedLetters = [...new Set([...ps.word])];
-  if (isCorrect) state.score += 1;
-
-  const message = `${detail} ${isCorrect ? round.successLine : round.failLine}`;
-  state.phase = 'round_result';
-  state.roundResult = {
-    roundId: round.id,
-    chosenOptionId: ps.word,
-    correctOptionId: ps.word,
-    isCorrect,
-    decidedBy: 'pole_board',
-    counts: {},
-    message,
-  };
-  state.history.push(state.roundResult);
-  state.lordSpeech = message;
-  state.updatedAt = Date.now();
-  return { ok: true, finished: true, isCorrect };
-}
-
-export function advanceAfterResult(state) {
-  if (state.roundIndex + 1 < ROUNDS.length) {
-    return startRound(state, state.roundIndex + 1);
-  }
-  const ending = pickEndingByScore(state.score);
-  state.phase = 'ending';
-  state.endingId = ending.id;
-  state.selectedPlayer = null;
-  state.lordSpeech = ending.lordComment;
-  state.updatedAt = Date.now();
-  return { ok: true, ending };
-}
-
-export function setEndingPreview(state, endingId) {
-  if (!ENDINGS[endingId]) return { ok: false, error: 'Неизвестная концовка.' };
-  state.phase = 'ending';
-  state.endingId = endingId;
-  state.lordSpeech = ENDINGS[endingId].lordComment;
-  state.updatedAt = Date.now();
-  return { ok: true };
 }
 
 export function resetSession(state, keepPlayers = true, whitelistConfig = null) {
@@ -763,7 +504,6 @@ export function sanitizePlayer(p, onlineSet = null) {
 }
 
 export function buildPublicSnapshot(state, onlineSet = null) {
-  const round = getCurrentRound(state);
   const voteSummary = computeVoteSummary(state);
   const players = state.players.map((p) => sanitizePlayer(p, onlineSet));
   const onlineCount = players.filter((p) => p.online).length;
@@ -773,11 +513,7 @@ export function buildPublicSnapshot(state, onlineSet = null) {
     serverNow: Date.now(),
     phase: state.phase,
     prologueStage: state.prologueStage,
-    roundIndex: state.roundIndex,
     voteKey: voteKey(state),
-    totalRounds: ROUNDS.length,
-    score: state.score,
-    maxScore: state.maxScore,
     strictWhitelist: state.strictWhitelist,
     players,
     teamCount: state.teamCount ?? 2,
@@ -789,27 +525,9 @@ export function buildPublicSnapshot(state, onlineSet = null) {
     suggestions: state.embeddedGame?.kind==='input' && ['chgk','pole_chudes'].includes(state.embeddedGame.show)
       ? rankedSuggestions(state.votes) : [],
     votedPlayerIds: Object.keys(state.votes || {}),
-    poleState: state.poleState,
     countdown: state.countdown,
-    tieBreak: state.tieBreak,
-    roundResult: state.roundResult,
     embeddedGame: state.embeddedGame,
-    endingId: state.endingId,
     lordSpeech: state.lordSpeech,
-    currentRound: round ? {
-      id: round.id,
-      index: round.index,
-      rubricTitle: round.rubricTitle,
-      format: round.format,
-      type: round.type,
-      image: round.image,
-      question: round.question,
-      options: round.options || null,
-      alphabet: round.alphabet || null,
-      bedAudioKey: round.bedAudioKey,
-      correctAudioKey: round.correctAudioKey,
-      wrongAudioKey: round.wrongAudioKey,
-    } : null,
     // Optional contest (contests/live/link.mjs); absent unless the host started one.
     ...(state.contest?.pub ? { contest: state.contest.pub } : {}),
   };

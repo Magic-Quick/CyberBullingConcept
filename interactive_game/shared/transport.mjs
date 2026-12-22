@@ -3,27 +3,20 @@ import {
   registerPlayer, normalizeName, nameInUse,
   kickPlayer,
   startPrologue,
-  startRound,
   submitVote,
   startCountdown,
-  evaluateVoteRound,
-  hostDecideTieBreak,
   syncEmbeddedGame,
   evaluateEmbeddedGame,
   resolveEmbeddedWhenReady,
   hostDecideEmbeddedGame,
   pickFairPlayer,
-  poleGuessLetter,
-  poleGuessWord,
-  advanceAfterResult,
-  setEndingPreview,
   resetSession,
   setTeamCount,
   shuffleTeams,
   moveToTeam,
   saveTeamResult,
   buildPublicSnapshot,
-} from './engine.mjs?v=ny46';
+} from './engine.mjs?v=ny47';
 
 const LOCAL_STORAGE_KEY = 'plbx_live_game_local_state_v1';
 const BC_CHANNEL_NAME = 'plbx_live_game_channel_v1';
@@ -64,7 +57,7 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io' || params.has('room')){
-      const {BrowserRoom} = await import('./room.mjs?v=ny46');
+      const {BrowserRoom} = await import('./room.mjs?v=ny47');
       // Explicit invitation URLs still work for ongoing games.
       this.roomName = params.get('room')?.match(/^[a-zA-Z0-9-]{1,48}$/)?.[0];
       if (this.roomName === 'main') this.roomName = undefined;
@@ -201,10 +194,7 @@ export class LiveGameTransport {
     this.localCountdownTimer = setTimeout(() => {
       const latest = this.loadLocalState();
       if (latest.countdown.active) {
-        if (latest.phase === 'round_active') {
-          evaluateVoteRound(latest);
-          this.saveLocalState(latest);
-        } else if (latest.phase === 'prologue' && latest.embeddedGame && latest.embeddedGame.kind === 'choices') {
+        if (latest.phase === 'prologue' && latest.embeddedGame && latest.embeddedGame.kind === 'choices') {
           evaluateEmbeddedGame(latest,this.room?.online());
           this.saveLocalState(latest);
         }
@@ -299,13 +289,10 @@ export class LiveGameTransport {
     const st = this.loadLocalState();
     let res = { ok: false, error: 'Неизвестная команда.' };
     if (action === 'start_prologue') res = startPrologue(st, payload.stage || 'opening');
-    else if (action === 'start_round') res = startRound(st, Number(payload.roundIndex ?? 0));
     else if (action === 'start_countdown') {
       res = startCountdown(st, payload.seconds);
       if (res.ok) this.scheduleLocalCountdown(st);
     }
-    else if (action === 'evaluate_round') res = evaluateVoteRound(st);
-    else if (action === 'host_decide') res = hostDecideTieBreak(st, payload.optionId);
     else if (action === 'sync_embedded_game') {
       res = syncEmbeddedGame(st, payload.payload);
       if (res.unchanged || res.ignored) return res;
@@ -313,10 +300,6 @@ export class LiveGameTransport {
     else if (action === 'evaluate_embedded') res = evaluateEmbeddedGame(st,this.room?.online());
     else if (action === 'host_decide_embedded') res = hostDecideEmbeddedGame(st, payload.optionId);
     else if (action === 'pick_fair_player') res = pickFairPlayer(st);
-    else if (action === 'pole_letter') res = poleGuessLetter(st, payload.letter);
-    else if (action === 'pole_word') res = poleGuessWord(st, payload.word, payload.forceResult || null);
-    else if (action === 'next_step') res = advanceAfterResult(st);
-    else if (action === 'preview_ending') res = setEndingPreview(st, payload.endingId);
     else if (action === 'kick_player') res = kickPlayer(st, payload.playerId);
     else if (action === 'set_team_count') res = setTeamCount(st, payload.count, this.room?.online());
     else if (action === 'shuffle_teams') res = shuffleTeams(st, this.room?.online());

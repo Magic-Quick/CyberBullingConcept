@@ -1,6 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny46';
-import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny46';
-import { TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny46';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny47';
+import { TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny47';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -45,10 +44,11 @@ function renderScore(snap) {
   const film = snap.phase === 'prologue';
   const doc = film && chroniclesEmbed.querySelector('iframe')?.contentDocument;
   const value = film ? doc?.documentElement?.dataset.teamScore : undefined;
-  const score = film ? Number(value ?? 0) : snap.score;
-  scoreBadge.textContent = `Очки: ${score} / ${snap.maxScore}`;
+  const score = Number(value ?? 0);
+  const total = filmQuestions().length;
+  scoreBadge.textContent = `Очки: ${score} / ${total}`;
   scoreMinus.disabled = value == null || score <= 0;
-  scorePlus.disabled = value == null || score >= snap.maxScore;
+  scorePlus.disabled = value == null || score >= total;
 }
 
 function adjustScore(delta) {
@@ -64,23 +64,34 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny43';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny47';
+const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=ny47';
 const HOST_FILM_POS_KEY = 'plbx_host_film_pos_v1';
+const HOST_FILM_SCORE_KEY = 'plbx_host_film_score_v1';
 let chroniclesMounted = false;
-let pendingRubric = null;
+let questionList = []; // the film's questions in playing order: [{ id, show }]
+let pendingQuestion = null; // id of the film's question to open
+let pendingScore = null;
 let pendingSceneJump = null;
 let restoringFilmUntil = 0;
 
-function saveFilmPosition(pos) {
-  try {
-    const sid = currentSnapshot?.sessionId || '';
-    sessionStorage.setItem(HOST_FILM_POS_KEY, JSON.stringify({ ...pos, sessionId: sid, savedAt: Date.now() }));
-  } catch {}
+// The film knows its questions; until it is on the stage, the list from its build serves.
+function filmQuestions() {
+  const markers = chroniclesEmbed.querySelector('iframe')?.contentDocument?.querySelectorAll('.chronicles-stops .game-marker');
+  return markers?.length ? [...markers].map((m) => m.dataset.gameId) : questionList.map((q) => q.id);
 }
 
-function loadFilmPosition(sessionId) {
+function saveFilm(key, data) {
   try {
-    const raw = sessionStorage.getItem(HOST_FILM_POS_KEY);
+    const sid = currentSnapshot?.sessionId || '';
+    sessionStorage.setItem(key, JSON.stringify({ ...data, sessionId: sid, savedAt: Date.now() }));
+  } catch {}
+}
+const saveFilmPosition = (pos) => saveFilm(HOST_FILM_POS_KEY, pos);
+
+function loadFilm(key, sessionId) {
+  try {
+    const raw = sessionStorage.getItem(key);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (sessionId && parsed.sessionId && parsed.sessionId !== sessionId) return null;
@@ -91,20 +102,16 @@ function loadFilmPosition(sessionId) {
 }
 
 function clearFilmPosition() {
-  try { sessionStorage.removeItem(HOST_FILM_POS_KEY); } catch {}
-}
-
-function rubricIndexFromEmbeddedGame(eg) {
-  if (!eg) return null;
-  if (eg.show === 'millionaire') return 0;
-  if (eg.show === 'pole_chudes') return 1;
-  if (eg.show === 'chgk') return 2;
-  return null;
+  pendingScore = null;
+  try {
+    sessionStorage.removeItem(HOST_FILM_POS_KEY);
+    sessionStorage.removeItem(HOST_FILM_SCORE_KEY);
+  } catch {}
 }
 
 function clearNavigation() {
   pendingSceneJump = null;
-  pendingRubric = null;
+  pendingQuestion = null;
   pendingHostChoice = null;
   restoringFilmUntil = 0;
   lastEmbeddedSig = '';
@@ -121,13 +128,6 @@ function restartShow() {
   clearFilmPosition();
   unmountChroniclesPlayer();
   transport.hostAction('start_prologue', { stage: 'opening' });
-}
-
-function continueShow(snap) {
-  const next = snap.roundIndex + 1;
-  if (next < snap.totalRounds) jumpToRubric(next);
-  else jumpToScene(snap.score >= ENDINGS.ending_1.minScore ? 'NY-END-GOOD' :
-    snap.score >= ENDINGS.ending_2.minScore ? 'NY-END-NEUTRAL' : 'NY-END-BAD');
 }
 
 function jumpToScene(sceneId) {
@@ -154,40 +154,11 @@ function applySceneJump() {
 
 function adminGiveCorrectAnswer() {
   const snap = currentSnapshot;
-  if (!snap) return;
-  if (snap.phase === 'prologue') {
-    const iframe = chroniclesEmbed?.querySelector('iframe');
-    const doc = iframe?.contentDocument;
-    if (!doc) return;
-    pendingHostChoice = null;
-    saveSolvedTeams(doc, snap);
-    doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-solve-game'));
-    return;
-  }
-  if (snap.phase === 'round_active' || snap.phase === 'round_tiebreak') {
-    const round = ROUNDS[snap.roundIndex] || snap.currentRound;
-    if (!round) return;
-    if (round.type === 'pole_chudes') {
-      transport.hostAction('pole_word', { forceResult: 'win' });
-    } else if (round.correctOptionId) {
-      transport.hostAction('host_decide', { optionId: round.correctOptionId });
-    }
-  }
-}
-
-// The film solves a question for the admin without a verdict event.
-function saveSolvedTeams(doc, snap) {
-  const game = snap.embeddedGame;
-  const round = ROUNDS[rubricIndexFromEmbeddedGame(game)];
-  if (!round || doc.querySelector('.chronicles-game')?.dataset.phase !== 'game_wait') return;
-  const record = recordTeams({ result: { final: true }, round: { game: {
-    kind: round.type === 'vote' ? 'choice' : round.type === 'chgk' ? 'free' : 'word',
-    question: game.question,
-    options: [{ id: round.correctOptionId, correct: true }],
-    answer: round.word,
-    acceptedAnswers: round.acceptedAnswers,
-  } } }, snap);
-  if (record) transport.hostAction('save_team_result', record);
+  if (snap?.phase !== 'prologue') return;
+  const doc = chroniclesEmbed?.querySelector('iframe')?.contentDocument;
+  if (!doc) return;
+  pendingHostChoice = null;
+  doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-solve-game'));
 }
 
 // Totals and contests stay closed from the start of a question until its cards are over.
@@ -228,7 +199,7 @@ let resumeFilm = null;
 
 function canStageContest() {
   if (currentSnapshot?.phase === 'lobby') return true;
-  return currentSnapshot?.phase === 'prologue' && betweenQuestions() && pendingRubric === null && pendingSceneJump === null &&
+  return currentSnapshot?.phase === 'prologue' && betweenQuestions() && pendingQuestion === null && pendingSceneJump === null &&
     Boolean(chroniclesEmbed.querySelector('iframe').contentDocument.querySelector('.chronicles-game'));
 }
 
@@ -236,7 +207,7 @@ async function loadContest(kind) {
   if (contest || contestLoading) return;
   contestLoading = true;
   try {
-    const { openContest } = await import('./contests/live/host.mjs?v=ny46');
+    const { openContest } = await import('./contests/live/host.mjs?v=ny47');
     contest = await openContest({
       room: transport.room, kind, teams: TEAMS, isFree: canStageContest,
       stageRoot: contestStage, controlsRoot: document.getElementById('contestControls'),
@@ -282,29 +253,40 @@ function updateAdminBar(snap) {
   updateContestButton(snap);
   const solveBtn = document.getElementById('adminSolveBtn');
   if (!solveBtn || !snap) return;
-  const canSolve = snap.phase === 'prologue' || snap.phase === 'round_active' || snap.phase === 'round_tiebreak';
-  solveBtn.disabled = !canSolve || contestOnStage(snap);
+  solveBtn.disabled = snap.phase !== 'prologue' || contestOnStage(snap);
 }
 
-function jumpToRubric(index) {
+function jumpToQuestion(id) {
   clearNavigation();
-  pendingRubric = index;
-  saveFilmPosition({ rubricIndex: index });
+  pendingQuestion = id;
+  saveFilmPosition({ questionId: id });
   if (currentSnapshot?.phase !== 'prologue') {
     transport.hostAction('start_prologue', { stage: 'prologue' });
   } else {
-    applyRubricJump();
+    applyQuestionJump();
   }
 }
 
-function applyRubricJump() {
-  if (pendingRubric === null) return;
+function applyQuestionJump() {
+  if (pendingQuestion === null) return;
   const doc = chroniclesEmbed.querySelector('iframe')?.contentDocument;
-  const marker = doc?.querySelectorAll('.chronicles-stops .game-marker')[pendingRubric];
-  if (!marker) return; // The player may still be loading.
-  pendingRubric = null;
+  const markers = [...(doc?.querySelectorAll('.chronicles-stops .game-marker') || [])];
+  if (!markers.length) return; // The player may still be loading.
+  const marker = markers.find((m) => m.dataset.gameId === pendingQuestion);
+  pendingQuestion = null;
+  if (!marker) return;
   pendingHostChoice = null;
   marker.click();
+}
+
+// The film starts with no points after the host page was reloaded.
+function applySavedScore() {
+  if (!pendingScore) return;
+  const doc = chroniclesEmbed.querySelector('iframe')?.contentDocument;
+  if (!doc?.querySelector('.chronicles-game')) return; // Player still loading.
+  const detail = pendingScore;
+  pendingScore = null;
+  doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-restore-score', { detail }));
 }
 let chroniclesWatchTimer = null;
 let lastEmbeddedSig = '';
@@ -465,7 +447,7 @@ function inspectEmbeddedChroniclesGame(iframe) {
     // A visible question during narration or other reactions is not an open vote.
     if (!isVisible || gameEl.dataset.phase !== 'game_wait') {
       // Issue #7: Do not clear players' active question while restoring film position after host reload.
-      if ((typeof pendingRubric !== 'undefined' && pendingRubric !== null) ||
+      if ((typeof pendingQuestion !== 'undefined' && pendingQuestion !== null) ||
           (typeof pendingSceneJump !== 'undefined' && pendingSceneJump !== null) ||
           (typeof restoringFilmUntil !== 'undefined' && Date.now() < restoringFilmUntil)) {
         return;
@@ -492,6 +474,7 @@ function inspectEmbeddedChroniclesGame(iframe) {
       : null;
 
     const show = gameEl.dataset.show || 'millionaire';
+    const gameId = gameEl.dataset.gameId;
     const choicesEl = doc.querySelector('.chronicles-choices');
     const choicesVisible = Boolean(choicesEl && !choicesEl.hidden && doc.defaultView?.getComputedStyle(choicesEl).display !== 'none');
     const choiceBtns = getChoiceButtonsFromIframe(doc);
@@ -515,12 +498,9 @@ function inspectEmbeddedChroniclesGame(iframe) {
     const sig = JSON.stringify({ key, show, image, contextImage, options, attemptSig });
     if (sig !== lastEmbeddedSig) {
       lastEmbeddedSig = sig;
-      if (typeof rubricIndexFromEmbeddedGame === 'function' && typeof saveFilmPosition === 'function') {
-        const inferredRubric = rubricIndexFromEmbeddedGame({ show });
-        if (inferredRubric !== null) saveFilmPosition({ rubricIndex: inferredRubric });
-      }
+      if (typeof saveFilmPosition === 'function') saveFilmPosition({ questionId: gameId });
       transport.hostAction('sync_embedded_game', {
-        payload: { active: true, key, kind, show, question, image, contextImage, options, attemptSig },
+        payload: { active: true, key, gameId, kind, show, question, image, contextImage, options, attemptSig },
       });
     }
   } catch {}
@@ -567,18 +547,19 @@ function mountChroniclesPlayer() {
   iframe.scrolling = 'no';
   iframe.src = `${CHRONICLES_EMBED_URL}&t=${Date.now()}`;
 
-  // Issue #7: If host reloaded mid-show, restore the saved rubric/scene instead of resetting to opening.
-  if (pendingRubric === null && pendingSceneJump === null && currentSnapshot?.phase === 'prologue') {
-    const savedPos = loadFilmPosition(currentSnapshot.sessionId);
-    const inferredRubric = rubricIndexFromEmbeddedGame(currentSnapshot.embeddedGame);
-    if (inferredRubric !== null) {
-      pendingRubric = inferredRubric;
+  // Issue #7: If host reloaded mid-show, restore the saved question or scene instead of resetting to opening.
+  if (currentSnapshot?.phase === 'prologue') pendingScore = loadFilm(HOST_FILM_SCORE_KEY, currentSnapshot.sessionId);
+  if (pendingQuestion === null && pendingSceneJump === null && currentSnapshot?.phase === 'prologue') {
+    const savedPos = loadFilm(HOST_FILM_POS_KEY, currentSnapshot.sessionId);
+    const questionId = currentSnapshot.embeddedGame?.gameId || savedPos?.questionId;
+    if (currentSnapshot.embeddedGame?.gameId) {
+      pendingQuestion = questionId;
       restoringFilmUntil = Date.now() + 12000;
     } else if (savedPos?.sceneId) {
       pendingSceneJump = savedPos.sceneId;
       restoringFilmUntil = Date.now() + 12000;
-    } else if (typeof savedPos?.rubricIndex === 'number') {
-      pendingRubric = savedPos.rubricIndex;
+    } else if (questionId) {
+      pendingQuestion = questionId;
       restoringFilmUntil = Date.now() + 12000;
     }
   }
@@ -590,7 +571,10 @@ function mountChroniclesPlayer() {
     if (isMuted) syncIframeMute(true);
 
     const doc = iframe.contentDocument;
-    doc?.addEventListener('chronicles-score', () => renderScore(currentSnapshot));
+    doc?.addEventListener('chronicles-score', () => {
+      if (!pendingScore) saveFilm(HOST_FILM_SCORE_KEY, JSON.parse(doc.documentElement.dataset.scoreState));
+      renderScore(currentSnapshot);
+    });
     renderScore(currentSnapshot);
     doc?.addEventListener('chronicles-pick-player', () => { transport.hostAction('pick_fair_player'); });
     doc?.addEventListener('click', (event) => {
@@ -623,7 +607,8 @@ function mountChroniclesPlayer() {
         chroniclesWatchTimer = null;
         return;
       }
-      applyRubricJump();
+      applySavedScore();
+      applyQuestionJump();
       applySceneJump();
       inspectEmbeddedChroniclesGame(iframe);
       if (pendingHostChoice) {
@@ -834,7 +819,7 @@ function startPrologueNarration(index = 0) {
     `;
     stageBottom.innerHTML = '';
     document.getElementById('autoStartR1Btn')?.addEventListener('click', () => {
-      jumpToRubric(0);
+      jumpToQuestion(filmQuestions()[0]);
     });
     return;
   }
@@ -1023,7 +1008,7 @@ function renderPlayers(snap) {
 }
 
 function renderStage(snap) {
-  const phaseKey = `${snap.phase}:${snap.prologueStage}:${snap.roundIndex}:${snap.endingId || ''}`;
+  const phaseKey = `${snap.phase}:${snap.prologueStage}`;
   const phaseChanged = phaseKey !== lastPhaseKey;
   lastPhaseKey = phaseKey;
 
@@ -1033,13 +1018,6 @@ function renderStage(snap) {
   }
 
   stageFrame.classList.toggle('is-embed', snap.phase === 'prologue');
-
-  // Apply approved game show skin (millionaire / pole_chudes / chgk)
-  if ((snap.phase === 'round_active' || snap.phase === 'round_tiebreak' || snap.phase === 'round_result') && snap.currentRound?.format) {
-    stageFrame.setAttribute('data-show', snap.currentRound.format);
-  } else {
-    stageFrame.removeAttribute('data-show');
-  }
 
   updateCountdownUI(snap);
 
@@ -1067,7 +1045,7 @@ function renderStage(snap) {
       restartShow();
     });
     document.getElementById('lobbySkipToR1Btn')?.addEventListener('click', () => {
-      jumpToRubric(0);
+      jumpToQuestion(filmQuestions()[0]);
     });
     stageBottom.innerHTML = `
       <div class="lord-banner"><strong>ИИ-ЛОРД:</strong> ${escapeHtml(snap.lordSpeech)}</div>
@@ -1085,197 +1063,10 @@ function renderStage(snap) {
       const vs = snap.voteSummary;
       voteProgressBadge.textContent = `Голосов: ${vs.totalVotes} / ${snap.players.length + 1} (Ведущий = 1)`;
     }
-    if (phaseChanged && snap.prologueStage==='experts') pendingRubric=ROUNDS.findIndex(r=>r.type==='chgk');
     // After a reload in the middle of a contest the film waits for its end.
     if (chroniclesMounted || !contestOnStage(snap)) mountChroniclesPlayer();
     updateIframeVoteBadges(snap);
     return;
-  }
-
-  if (snap.phase === 'round_active' || snap.phase === 'round_tiebreak' || snap.phase === 'round_result') {
-    const round = snap.currentRound;
-    if (!round) return;
-
-    phaseBadge.textContent = round.rubricTitle.toUpperCase();
-    setStageImage(round.image);
-
-    if (phaseChanged && manifest) {
-      if (snap.phase === 'round_active') {
-        const bed = manifest.showAssets[round.bedAudioKey];
-        if (round.format === 'chgk') {
-          stopMusic();
-          playSfx(bed, 0.85);
-        } else {
-          playMusic(bed, 0.28, true);
-        }
-      } else if (snap.phase === 'round_tiebreak') {
-        playSfx(manifest.showAssets.lockAnswer, 0.85);
-      } else if (snap.phase === 'round_result' && snap.roundResult) {
-        stopMusic();
-        const key = snap.roundResult.isCorrect ? round.correctAudioKey : round.wrongAudioKey;
-        playSfx(manifest.showAssets[key], 0.85);
-      }
-    }
-
-    // Center block: selected player + question + Pole Chudes board if applicable
-    const spotlightHtml = snap.selectedPlayer ? `
-      <div class="spotlight-pill">
-        🎲 ИИ-ЛОРД ВЫБРАЛ: <strong>#${String(snap.selectedPlayer.number).padStart(2, '0')} ${escapeHtml(snap.selectedPlayer.name)}</strong>
-        <span style="color:var(--cyan);">(${escapeHtml(snap.selectedPlayer.roleLabel)})</span>
-      </div>
-    ` : '';
-
-    if (round.type === 'pole_chudes') {
-      if (stageHeader) stageHeader.style.display = 'none';
-      phaseBadge.style.display = 'none';
-      voteProgressBadge.style.display = 'none';
-      const ps = snap.poleState;
-      const cellsHtml = [...ps.word].map((ch) => {
-        const open = ps.revealedLetters.includes(ch) || snap.phase === 'round_result';
-        return `<div class="pole-cell ${open ? 'revealed' : ''}">${open ? ch : ''}</div>`;
-      }).join('');
-
-      stageCenter.innerHTML = `
-        <div class="question-box" style="max-width:860px;">${escapeHtml(round.question)}</div>
-        <div class="pole-board">${cellsHtml}</div>
-        <div class="mono" style="font-size:13px; color:var(--amber);">
-          Ошибок: ${ps.wrongLetters.length} / ${ps.maxMistakes}
-          ${ps.wrongLetters.length ? ' · Промахи: ' + escapeHtml(ps.wrongLetters.join(', ')) : ''}
-        </div>
-      `;
-
-      if (snap.phase === 'round_active') {
-        stageBottom.innerHTML = '';
-      } else {
-        const nextLabel = snap.roundIndex + 1 < snap.totalRounds
-          ? `▶ Следующая рубрика (${snap.roundIndex + 2} / ${snap.totalRounds})`
-          : '🏁 Показать итоговую концовку';
-        stageBottom.innerHTML = `
-          <div style="display:flex; justify-content:center;">
-            <button class="btn btn-primary" id="stageNextRoundBtn" type="button" style="padding:12px 26px; font-size:15px;">${nextLabel}</button>
-          </div>
-        `;
-        document.getElementById('stageNextRoundBtn')?.addEventListener('click', () => {
-          continueShow(snap);
-        });
-      }
-      return;
-    }
-
-    // Vote rounds (Millionaire / CHGK)
-    const vs = snap.voteSummary;
-    const totalEligible = snap.players.length + 1; // players + host (1 vote)
-    voteProgressBadge.style.display = 'inline-flex';
-    voteProgressBadge.textContent = `Голосов: ${vs.totalVotes} / ${totalEligible} (Ведущий = 1)`;
-
-    stageCenter.innerHTML = `
-      ${spotlightHtml}
-      <div class="question-box" style="max-width:880px;">${escapeHtml(round.question)}</div>
-    `;
-
-    const isTie = snap.phase === 'round_tiebreak';
-    const isResult = snap.phase === 'round_result';
-    const leaderIds = new Set((snap.tieBreak?.leaders || []).map((l) => l.id));
-
-    const optionsHtml = round.options.map((opt) => {
-      const count = vs.counts[opt.id] || 0;
-      const pct = vs.totalVotes > 0 ? Math.round((count / vs.totalVotes) * 100) : 0;
-      const isHostPicked = vs.hostVote === opt.id;
-      let extraClass = '';
-      if (isResult && snap.roundResult) {
-        if (opt.id === snap.roundResult.correctOptionId) extraClass = 'result-correct';
-        else if (opt.id === snap.roundResult.chosenOptionId) extraClass = 'result-wrong';
-      } else if (isTie && leaderIds.has(opt.id)) {
-        extraClass = 'tie-candidate';
-      } else if (isHostPicked) {
-        extraClass = 'host-picked';
-      }
-
-      const clickLabel = isTie ? '⚖️ РЕШИТЬ' : (isHostPicked ? '★ ВАШ ГОЛОС' : '');
-      return `
-        <button class="option-btn ${extraClass}" data-opt="${opt.id}" ${isResult ? 'disabled' : ''}>
-          <div class="option-fill" style="width:${pct}%"></div>
-          <div class="option-left">
-            <span class="option-key">${opt.id}</span>
-            <span>${escapeHtml(opt.label)}</span>
-          </div>
-          <div class="option-count">
-            ${clickLabel ? `<span style="font-size:11px; color:var(--amber);">${clickLabel}</span>` : ''}
-            <span>${count}</span>
-          </div>
-        </button>
-      `;
-    }).join('');
-
-    const nextStageBtnHtml = isResult ? `
-      <div style="display:flex; justify-content:center; margin-top:4px;">
-        <button class="btn btn-primary" id="stageNextRoundBtn" type="button" style="padding:12px 26px; font-size:15px;">
-          ${snap.roundIndex + 1 < snap.totalRounds ? `▶ Следующая рубрика (${snap.roundIndex + 2} / ${snap.totalRounds})` : '🏁 Показать итоговую концовку'}
-        </button>
-      </div>
-    ` : '';
-
-    stageBottom.innerHTML = `
-      <div class="lord-banner ${isTie ? 'tie-alert' : ''}">
-        <strong>${isTie ? '⚖️ РЕШАЮЩЕЕ СЛОВО ВЕДУЩЕГО:' : 'ИИ-ЛОРД:'}</strong> ${escapeHtml(snap.lordSpeech)}
-      </div>
-      <div class="options-grid">${optionsHtml}</div>
-      ${nextStageBtnHtml}
-    `;
-
-    document.getElementById('stageNextRoundBtn')?.addEventListener('click', () => {
-      continueShow(snap);
-    });
-
-    stageBottom.querySelectorAll('[data-opt]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const optionId = btn.dataset.opt;
-        if (snap.phase === 'round_tiebreak') {
-          transport.hostAction('host_decide', { optionId });
-        } else if (snap.phase === 'round_active') {
-          transport.vote({ role: 'host', optionId });
-        }
-      });
-    });
-    return;
-  }
-
-  if (snap.phase === 'ending') {
-    const ending = ENDINGS[snap.endingId] || ENDINGS.ending_2;
-    phaseBadge.textContent = `ФИНАЛ · ${ending.code}`;
-    voteProgressBadge.style.display = 'none';
-    setStageImage(ending.image);
-    if (phaseChanged && manifest) {
-      stopMusic();
-      playSfx(manifest.showAssets.victory, 0.75);
-    }
-
-    const topPlayers = [...(snap.players || [])]
-      .sort((a, b) => b.correctVotes - a.correctVotes)
-      .slice(0, 5);
-
-    stageCenter.innerHTML = `
-      <div class="ending-card" style="border-color:${ending.badgeColor};">
-        <div class="mono" style="font-size:14px; color:${ending.badgeColor}; letter-spacing:0.15em;">
-          ИТОГОВЫЙ СЧЁТ ЭКИПАЖА: ${snap.score} / ${snap.maxScore}
-        </div>
-        <h1 class="mono" style="font-size:clamp(26px,3.2vw,42px); color:#fff;">${ending.code}</h1>
-        <div style="font-size:16px; color:${ending.badgeColor}; font-weight:700;">${ending.tier}</div>
-        <div class="ending-video-slot">
-          🎬 [СЛОТ ПОД СГЕНЕРИРОВАННОЕ ФИНАЛЬНОЕ ВИДЕО]<br>
-          ${escapeHtml(ending.videoPlaceholder)}
-        </div>
-        <div style="font-size:16px; color:#e2e8f0; line-height:1.45;">
-          «${escapeHtml(ending.lordComment)}»
-        </div>
-        ${topPlayers.length ? `
-          <div class="mono" style="font-size:12px; color:var(--muted); margin-top:6px;">
-            ТОП ЭКИПАЖА: ${topPlayers.map((p) => `#${String(p.number).padStart(2, '0')} ${escapeHtml(p.name)} (${p.correctVotes}✓)`).join(' · ')}
-          </div>
-        ` : ''}
-      </div>
-    `;
-    stageBottom.innerHTML = '';
   }
 }
 
@@ -1334,59 +1125,19 @@ function renderDock(snap) {
     }
     return;
   }
+}
 
-  if (snap.phase === 'round_active') {
-    const round = snap.currentRound;
-    if (round.type === 'pole_chudes') {
-      addBtn(dockPrimary, '🎲 ИИ-Лорд выбирает участника', 'btn-primary', () => {
-        transport.hostAction('pick_fair_player');
-      });
-      addBtn(dockPrimary, '✅ Засчитать слово целиком', '', () => {
-        transport.hostAction('pole_word', { forceResult: 'win' });
-      });
-      addBtn(dockSecondary, '❌ Неверное слово (проигрыш)', 'btn-danger', () => {
-        transport.hostAction('pole_word', { forceResult: 'lose' });
-      });
-    } else {
-      addBtn(dockPrimary, '⏱️ Отсчёт ИИ-Лорда (10 сек)', 'btn-amber', () => {
-        transport.hostAction('start_countdown', { seconds: 10 });
-      });
-      addBtn(dockPrimary, '📊 Подсчитать голоса сейчас', 'btn-primary', () => {
-        transport.hostAction('evaluate_round');
-      });
-      if (round.type === 'chgk') {
-        addBtn(dockSecondary, '🎲 ИИ-Лорд выбирает знатока', '', () => {
-          transport.hostAction('pick_fair_player');
-        });
-      }
-    }
-    return;
-  }
-
-  if (snap.phase === 'round_tiebreak') {
-    const note = document.createElement('span');
-    note.className = 'mono';
-    note.style.color = 'var(--amber)';
-    note.textContent = '⚖️ Голоса почти поровну — кликните по выбранной кнопке ответа прямо на экране!';
-    dockPrimary.appendChild(note);
-    return;
-  }
-
-  if (snap.phase === 'round_result') {
-    const nextLabel = snap.roundIndex + 1 < snap.totalRounds
-      ? `▶ Следующая рубрика (${snap.roundIndex + 2} / ${snap.totalRounds})`
-      : '🏁 Показать итоговую концовку';
-    addBtn(dockPrimary, nextLabel, 'btn-primary', () => {
-      continueShow(snap);
-    });
-    return;
-  }
-
-  if (snap.phase === 'ending') {
-    addBtn(dockSecondary, '↺ Новая игра (игроки остаются)', '', () => {
-      transport.hostAction('reset_session', { keepPlayers: true });
-    });
-  }
+const SHOW_NAMES = { millionaire: 'Миллионер', pole_chudes: 'Поле чудес', chgk: 'ЧГК' };
+function renderQuestionJumps() {
+  document.getElementById('jumpQuestions').replaceChildren(...questionList.map(({ id, show }, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-sm';
+    btn.id = `jumpR${i + 1}Btn`;
+    btn.textContent = `${i + 1}. ${SHOW_NAMES[show]}`;
+    btn.addEventListener('click', () => jumpToQuestion(id));
+    return btn;
+  }));
 }
 
 async function boot() {
@@ -1396,6 +1147,13 @@ async function boot() {
   } catch (err) {
     console.error('Failed to load prologue_manifest.json', err);
   }
+
+  try {
+    questionList = await (await fetch(FILM_QUESTIONS_URL, { cache: 'no-cache' })).json();
+  } catch (err) {
+    console.error('Failed to load the film questions', err);
+  }
+  renderQuestionJumps();
 
   const mode = await transport.init();
   if (mode !== 'peer') document.getElementById('copyPlayLinkBtn').disabled = false;
@@ -1441,15 +1199,6 @@ async function boot() {
   document.getElementById('jumpPrologueBtn').addEventListener('click', () => {
     jumpToScene('NY-INTRO');
   });
-  document.getElementById('jumpR1Btn').addEventListener('click', () => {
-    jumpToRubric(0);
-  });
-  document.getElementById('jumpR2Btn').addEventListener('click', () => {
-    jumpToRubric(1);
-  });
-  document.getElementById('jumpR3Btn').addEventListener('click', () => {
-    jumpToRubric(2);
-  });
   document.getElementById('resetKeepBtn').addEventListener('click', () => {
     transport.hostAction('reset_session', { keepPlayers: true });
   });
@@ -1484,22 +1233,11 @@ async function boot() {
   scoreMinus.addEventListener('click', () => adjustScore(-1));
   scorePlus.addEventListener('click', () => adjustScore(1));
 
-  // Physical keyboard letter input for Pole Chudes
-  document.addEventListener('keydown', (event) => {
-    if (event.ctrlKey || event.altKey || event.metaKey) return;
-    if (event.target?.matches?.('input, textarea, select, [contenteditable]')) return;
-    const snap = currentSnapshot;
-    if (snap?.phase !== 'round_active' || snap.currentRound?.type !== 'pole_chudes') return;
-    const ch = String(event.key || '').toUpperCase().replace('Ё', 'Е');
-    if (!/^[А-Я]$/.test(ch)) return;
-    event.preventDefault();
-    transport.hostAction('pole_letter', { letter: ch });
-  });
 }
 
 boot();
 
-import {lines,recordDecision} from './shared/verdict.mjs?v=ny46';
+import {lines,recordDecision} from './shared/verdict.mjs?v=ny47';
 window.addEventListener('ny-verdict',({detail})=>{
   const result=recordDecision(detail,currentSnapshot);
   const teams=recordTeams(detail,currentSnapshot);
@@ -1508,8 +1246,13 @@ window.addEventListener('ny-verdict',({detail})=>{
     await presentVerdict(result,detail.muted);
     if(!teams)return;
     await presentScore(teams.score);
-    if(rubricIndexFromEmbeddedGame(detail.round.game)===ROUNDS.length-1)await presentTotals();
+    if(detail.round.game.id===filmQuestions().at(-1))await presentTotals();
   };
+});
+// «Дать правильный ответ»: the film has answered itself, without the lord's verdict.
+window.addEventListener('ny-solved',({detail})=>{
+  const teams=currentSnapshot?.embeddedGame&&recordTeams(detail,currentSnapshot);
+  if(teams)transport.hostAction('save_team_result',teams);
 });
 const HEADING_CSS='margin:0;color:#ff9058;text-transform:uppercase;letter-spacing:.13em;font:bold .96em monospace;text-shadow:0 0 18px #ff5e1aaa';
 const ACTION_CSS='border:0;border-bottom:1px solid #78e2d788;background:transparent;color:#bcfff5;cursor:pointer;font:inherit;font-size:.68em;padding:.6em 1em';
