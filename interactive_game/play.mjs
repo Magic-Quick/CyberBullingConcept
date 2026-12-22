@@ -2,6 +2,7 @@ import { LiveGameTransport } from './shared/transport.mjs?v=ny44';
 import { ENDINGS } from './shared/game_data.mjs?v=ny44';
 import { TEAMS } from './shared/teams.mjs?v=ny44';
 import { createBallot, ballotText } from './shared/ballot.mjs?v=ny44';
+import { createWakeLock } from './shared/wake_lock.mjs?v=ny44';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
 const TOKEN_KEY = 'plbx_live_player_token_v1';
@@ -10,6 +11,7 @@ const PLAYER_KEY = 'plbx_live_player_info_v1';
 const transport = new LiveGameTransport();
 const LINK_TEXT = { online: 'На связи', restoring: 'Восстанавливаем связь…', waiting: 'Ждём ведущего…' };
 const depthView = new PlayerDepthParallax();
+const wakeLock = createWakeLock();
 let myPlayer = null;
 let myToken = localStorage.getItem(TOKEN_KEY) || '';
 let countdownTimer = null;
@@ -81,6 +83,7 @@ function renderTeam() {
 
 function setRegisteredPlayer(player, token) {
   myPlayer = player;
+  wakeLock.on();
   if (token) {
     myToken = token;
     localStorage.setItem(TOKEN_KEY, token);
@@ -95,6 +98,7 @@ function setRegisteredPlayer(player, token) {
 
 function clearRegisteredPlayer() {
   myPlayer = null;
+  wakeLock.off();
   myToken = '';
   currentScreenKey = '';
   currentBgLayer = null;
@@ -644,6 +648,7 @@ let signingIn = false;
 function finishLogin(res) {
   if (!res.ok) {
     // A second tab shares localStorage with the first. Never erase its saved login.
+    wakeLock.off();
     if (myPlayer) {
       myPlayer = null;
       transport.setPresencePlayerId('');
@@ -676,6 +681,7 @@ async function signIn(name, automatic = false) {
     }
     finishLogin(result);
   } catch {
+    wakeLock.off();
     showRegisterError('Не удалось подключиться. Повторите вход.');
   } finally {
     signingIn = false;
@@ -684,6 +690,7 @@ async function signIn(name, automatic = false) {
 
 registerForm.addEventListener('submit', ev => {
   ev.preventDefault();
+  wakeLock.on(); // while this press still counts as a tap
   signIn(slackNameInput.value.trim());
 });
 
