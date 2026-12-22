@@ -1276,3 +1276,28 @@ html, body {
 #expertForm div {display:flex;gap:8px;flex-wrap:wrap}
 #expertText {min-width:0;flex:1 1 145px;font:18px system-ui;background:#060c10;color:#fff;border:1px solid #42746a;padding:10px}
 #expertForm output {color:var(--cyan);font:14px system-ui;overflow-wrap:anywhere}
+
+/* ==================== TEAMS ==================== */
+.teams-head {display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.teams-head .sidebar-section-title {border:0;padding:0}
+.teams-controls {display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.teams-controls[hidden],.team-badge[hidden] {display:none}
+.teams-controls [aria-pressed="true"] {background:var(--cyan);border-color:var(--cyan);color:#04110f;font-weight:800}
+.teams-hint,.teams-empty {color:var(--dim);font-size:13px}
+.team-columns {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin-top:10px}
+.teams-empty {grid-column:1 / -1}
+.team-column {min-width:0;padding:8px 10px 10px;border:1px solid var(--border-subtle);border-top:3px solid var(--team)}
+.team-column h3 {display:flex;justify-content:space-between;gap:8px;color:var(--team);font:700 17px var(--font-sans)}
+.host-sidebar .team-column .player-list {grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr));margin-top:8px}
+.team-column .player-row {padding:0}
+.move-btn {display:flex;align-items:center;gap:6px;flex:1;min-width:0;padding:6px 8px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.move-btn:hover,.move-btn:focus-visible {background:color-mix(in srgb,var(--team) 18%,transparent)}
+.host-workspace:has(.lobby-actions) .host-sidebar {max-height:none}
+.host-workspace:has(.lobby-actions) .stage-frame {min-height:clamp(300px,min(40vw,100dvh - 420px),680px)}
+.team-badge {margin-left:auto;padding:5px 12px;background:var(--team);color:#0a0d14;font:800 15px var(--font-sans)}
+.team-card {padding:10px;border:2px solid var(--team);color:var(--muted);font-size:13px}
+.team-card strong {display:block;color:var(--team);font-size:26px;line-height:1.25}
+@media (max-width: 480px) {
+  .player-header {flex-wrap:wrap}
+  .team-badge {order:1;flex-basis:100%;text-align:center}
+}

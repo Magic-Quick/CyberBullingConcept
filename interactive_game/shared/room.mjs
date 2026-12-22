@@ -1,6 +1,6 @@
-import {connectRelay} from './relay.mjs?v=ny42';
+import {connectRelay} from './relay.mjs?v=ny43';
 const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
-import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady} from './engine.mjs?v=ny42';
+import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady} from './engine.mjs?v=ny43';
 
 const PING_INTERVAL_MS = 3000;
 const ONLINE_FRESH_MS = 10000;
@@ -211,6 +211,7 @@ export class BrowserRoom {
       proposals: [],
       votedPlayerIds: [],
       voteSummary: null,
+      teamResults: null,
     };
     if (!includeRoster) delete compact.players;
     return compact;
@@ -222,7 +223,7 @@ export class BrowserRoom {
       clearTimeout(this.broadcastTimer);
       this.broadcastTimer = null;
     }
-    const rosterSig = (snapshot.players || []).map(p => `${p.id}:${p.number}:${p.name}:${p.online ? 1 : 0}:${p.correctVotes}`).join('|');
+    const rosterSig = (snapshot.players || []).map(p => `${p.id}:${p.number}:${p.name}:${p.team}:${p.online ? 1 : 0}:${p.correctVotes}`).join('|');
     const includeRoster = rosterSig !== this.lastControllerRosterSig;
     this.lastControllerRosterSig = rosterSig;
     const controllerSnapshot = this.buildControllerSnapshot(snapshot, includeRoster);

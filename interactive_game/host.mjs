@@ -1,5 +1,6 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny42';
-import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny42';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny43';
+import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny43';
+import { TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny43';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -159,6 +160,7 @@ function adminGiveCorrectAnswer() {
     const doc = iframe?.contentDocument;
     if (!doc) return;
     pendingHostChoice = null;
+    saveSolvedTeams(doc, snap);
     doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-solve-game'));
     return;
   }
@@ -173,7 +175,40 @@ function adminGiveCorrectAnswer() {
   }
 }
 
+// The film solves a question for the admin without a verdict event.
+function saveSolvedTeams(doc, snap) {
+  const game = snap.embeddedGame;
+  const round = ROUNDS[rubricIndexFromEmbeddedGame(game)];
+  if (!round || doc.querySelector('.chronicles-game')?.dataset.phase !== 'game_wait') return;
+  const record = recordTeams({ result: { final: true }, round: { game: {
+    kind: round.type === 'vote' ? 'choice' : round.type === 'chgk' ? 'free' : 'word',
+    question: game.question,
+    options: [{ id: round.correctOptionId, correct: true }],
+    answer: round.word,
+    acceptedAnswers: round.acceptedAnswers,
+  } } }, snap);
+  if (record) transport.hostAction('save_team_result', record);
+}
+
+// Totals stay closed from the start of a question until its cards are over.
+function canShowTotals(snap) {
+  const doc = chroniclesEmbed.querySelector('iframe')?.contentDocument;
+  return Boolean(doc && Object.keys(snap?.teamResults || {}).length && !doc.querySelector('.lord-verdict') &&
+    !['game_intro', 'game_wait', 'reaction', 'game_done'].includes(doc.querySelector('.chronicles-game')?.dataset.phase));
+}
+
+async function showTotalsNow() {
+  if (!canShowTotals(currentSnapshot)) return;
+  const doc = chroniclesEmbed.querySelector('iframe').contentDocument;
+  const play = doc.querySelector('[aria-label="Воспроизведение / пауза"]');
+  const wasPlaying = play?.getAttribute('aria-pressed') === 'true';
+  if (wasPlaying) play.click();
+  await presentTotals();
+  if (wasPlaying && play.isConnected) play.click();
+}
+
 function updateAdminBar(snap) {
+  document.getElementById('teamTotalsBtn').disabled = !canShowTotals(snap);
   const solveBtn = document.getElementById('adminSolveBtn');
   if (!solveBtn || !snap) return;
   const canSolve = snap.phase === 'prologue' || snap.phase === 'round_active' || snap.phase === 'round_tiebreak';
@@ -527,6 +562,7 @@ function mountChroniclesPlayer() {
         else if (currentSnapshot?.embeddedGame?.key===key) chooseOnScreen(doc,pendingHostChoice.optionId);
       }
       if (currentSnapshot) {
+        updateAdminBar(currentSnapshot);
         updateIframeVoteBadges(currentSnapshot);
         const doc=iframe.contentDocument;
         const picked=currentSnapshot.selectedPlayer;
@@ -557,6 +593,12 @@ const stageBottom = document.getElementById('stageBottom');
 const dockPrimary = document.getElementById('dockPrimary');
 const dockSecondary = document.getElementById('dockSecondary');
 const playerListEl = document.getElementById('playerList');
+let playerListHtml = '';
+playerListEl.addEventListener('click', (event) => {
+  const { move, team, kick } = event.target.closest('button')?.dataset || {};
+  if (move) transport.hostAction('move_to_team', { playerId: move, team: Number(team) });
+  if (kick) transport.hostAction('kick_player', { playerId: kick });
+});
 
 
 function setMute(muted) {
@@ -866,36 +908,47 @@ function renderPlayers(snap) {
   playersBadge.textContent = `Онлайн: ${onlineCount}` + (players.length !== onlineCount ? ` / ${players.length}` : '');
   renderScore(snap);
 
-  if (players.length === 0) {
-    playerListEl.innerHTML = `<div style="color:var(--dim); font-size:13px;">Пока никого нет. Отправьте ссылку участникам.</div>`;
-    return;
-  }
+  const lobby = snap.phase === 'lobby';
+  document.getElementById('teamControls').hidden = !lobby;
+  document.querySelectorAll('[data-team-count]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(Number(btn.dataset.teamCount) === snap.teamCount));
+  });
+
   const votedSet = new Set(snap.votedPlayerIds || []);
   const pickedId = snap.selectedPlayer ? snap.selectedPlayer.id : null;
-
-  playerListEl.innerHTML = players.map((p) => {
+  const playerRow = (p) => {
     const isVoted = votedSet.has(p.id);
     const isPicked = pickedId === p.id;
     const isOnline = p.online !== false;
+    const next = (p.team + 1) % snap.teamCount;
     return `
       <div class="player-row ${isVoted ? 'voted' : ''} ${isPicked ? 'picked' : ''}" style="${isOnline ? '' : 'opacity:0.5;'}">
-        <div style="display:flex; align-items:center; gap:6px;">
+        <button class="move-btn" data-move="${p.id}" data-team="${next}" type="button" title="Перенести в команду «${TEAMS[next].name}»">
           <span class="live-dot ${isOnline ? '' : 'offline'}" style="width:8px; height:8px;"></span>
           <span class="mono" style="color:var(--cyan);">#${String(p.number).padStart(2, '0')}</span>
           <strong>${escapeHtml(p.name)}</strong>
-          ${isPicked ? '<span class="mono" style="color:var(--amber); margin-left:4px;">★</span>' : ''}
-          ${isVoted ? '<span class="mono" style="color:var(--green); margin-left:4px;">✓</span>' : ''}
-        </div>
-        <button class="kick-btn" data-kick="${p.id}" title="Удалить игрока">✕</button>
+          ${isPicked ? '<span class="mono" style="color:var(--amber);">★</span>' : ''}
+          ${isVoted ? '<span class="mono" style="color:var(--green);">✓</span>' : ''}
+        </button>
+        <button class="kick-btn" data-kick="${p.id}" type="button" title="Удалить игрока">✕</button>
       </div>
     `;
-  }).join('');
-
-  playerListEl.querySelectorAll('[data-kick]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      transport.hostAction('kick_player', { playerId: btn.dataset.kick });
-    });
-  });
+  };
+  const html = (players.length ? '' : '<div class="teams-empty">Пока никого нет. Отправьте ссылку участникам.</div>') +
+    TEAMS.slice(0, snap.teamCount).map((team, index) => {
+      const members = players.filter((p) => p.team === index);
+      const online = members.filter((p) => p.online !== false).length;
+      return `
+        <section class="team-column" style="--team:${team.color}">
+          <h3>${escapeHtml(team.name)} <span>${online}${online === members.length ? '' : ' / ' + members.length}</span></h3>
+          <div class="player-list">${members.map(playerRow).join('')}</div>
+        </section>
+      `;
+    }).join('');
+  // Leave the rows alone while nothing changed, so that a click is never lost.
+  if (html === playerListHtml) return;
+  playerListHtml = html;
+  playerListEl.innerHTML = html;
 }
 
 function renderStage(snap) {
@@ -1344,6 +1397,11 @@ async function boot() {
       try { localStorage.setItem('plbx_host_admin_panel', adminToggle.checked ? '1' : '0'); } catch {}
     });
   }
+  document.querySelectorAll('[data-team-count]').forEach((btn) => {
+    btn.addEventListener('click', () => transport.hostAction('set_team_count', { count: Number(btn.dataset.teamCount) }));
+  });
+  document.getElementById('shuffleTeamsBtn').addEventListener('click', () => transport.hostAction('shuffle_teams'));
+  document.getElementById('teamTotalsBtn').addEventListener('click', showTotalsNow);
   document.getElementById('adminSolveBtn')?.addEventListener('click', adminGiveCorrectAnswer);
   scoreMinus.addEventListener('click', () => adjustScore(-1));
   scorePlus.addEventListener('click', () => adjustScore(1));
@@ -1363,15 +1421,21 @@ async function boot() {
 
 boot();
 
-import {lines,recordDecision} from './shared/verdict.mjs?v=ny39';
+import {lines,recordDecision} from './shared/verdict.mjs?v=ny43';
 window.addEventListener('ny-verdict',({detail})=>{
   const result=recordDecision(detail,currentSnapshot);
-  if(result)detail.show=()=>presentVerdict(result,detail.muted);
+  const teams=recordTeams(detail,currentSnapshot);
+  if(teams)transport.hostAction('save_team_result',teams);
+  if(result)detail.show=async()=>{
+    await presentVerdict(result,detail.muted);
+    if(!teams)return;
+    await presentScore(teams.score);
+    if(rubricIndexFromEmbeddedGame(detail.round.game)===ROUNDS.length-1)await presentTotals();
+  };
 });
-function presentVerdict({id,rows,title},muted){
-  return new Promise(resolve=>{
-    const doc=chroniclesEmbed.querySelector('iframe')?.contentDocument;
-    if(!doc)return resolve();
+const HEADING_CSS='margin:0;color:#ff9058;text-transform:uppercase;letter-spacing:.13em;font:bold .96em monospace;text-shadow:0 0 18px #ff5e1aaa';
+const ACTION_CSS='border:0;border-bottom:1px solid #78e2d788;background:transparent;color:#bcfff5;cursor:pointer;font:inherit;font-size:.68em;padding:.6em 1em';
+function createCard(doc){
     const card=doc.createElement('dialog');
     card.className='lord-verdict';
     card.style.cssText='position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#010309;color:white;text-align:center;overflow:hidden;font:clamp(15px,3.8vmin,44px)/1.4 "Share Tech Mono",monospace';
@@ -1385,10 +1449,68 @@ function presentVerdict({id,rows,title},muted){
     function add(tag,text,css){
       const el=doc.createElement(tag);el.textContent=text;el.style.cssText=css;stage.append(el);return el;
     }
-    const heading=add('h2','ИИ-ЛОРД','margin:0;color:#ff9058;text-transform:uppercase;letter-spacing:.13em;font:bold .96em monospace;text-shadow:0 0 18px #ff5e1aaa');
+    return {card,stars,add};
+}
+// Without a duration the card waits for the host.
+function presentTeamCard(title,fill,duration){
+  return new Promise(resolve=>{
+    const doc=chroniclesEmbed.querySelector('iframe')?.contentDocument;
+    if(!doc)return resolve();
+    const {card,stars,add}=createCard(doc);
+    add('h2',title,HEADING_CSS);
+    fill(add);
+    const action=add('button','Продолжить',ACTION_CSS);
+    const timer=duration&&setTimeout(done,duration);
+    function done(){clearTimeout(timer);stars.pause();card.remove();resolve();}
+    action.onclick=done;
+    card.oncancel=e=>{e.preventDefault();done()};
+    doc.body.append(card);card.showModal();
+    void stars.play().catch(()=>{});
+  });
+}
+function addTeamTable(add,columns,rows){
+  const table=add('div','','display:grid;grid-template-columns:repeat('+columns.length+',auto);align-items:baseline;gap:.5em 1.6em;max-width:92%');
+  const cell=(text,css)=>{
+    const el=table.ownerDocument.createElement('span');el.textContent=text;el.style.cssText=css;table.append(el);
+  };
+  columns.forEach((text,i)=>cell(text,'color:#bcfff5aa;font-size:.6em;text-align:'+(i?'right':'left')));
+  for(const {team,cells} of rows){
+    cell(TEAMS[team].name,'text-align:left;font-weight:bold;color:'+TEAMS[team].color);
+    cells.forEach((text,i)=>cell(text,'text-align:right;white-space:nowrap;color:'+(i===cells.length-1?TEAMS[team].color:'#58ffe8')));
+  }
+}
+const teamShare=({correct,total})=>total?'верно '+correct+' из '+total:'нет игроков';
+function presentScore(score){
+  const totals=teamTotals(currentSnapshot.teamResults,score.length);
+  return presentTeamCard('Счёт команд',add=>addTeamTable(add,['','этот вопрос','очки','всего'],
+    score.map((t,team)=>({team,cells:[teamShare(t),'+'+t.points,String(totals[team])]}))),8000);
+}
+function presentTotals(){
+  const {teamResults,teamCount}=currentSnapshot;
+  const totals=teamTotals(teamResults,teamCount);
+  const best=winners(teamResults,teamCount);
+  const sum=(team,field)=>Object.values(teamResults).reduce((n,score)=>n+(score[team]?.[field]||0),0);
+  return presentTeamCard('Итоги команд',add=>{
+    add('div',best.length>1?'Ничья! Победили:':'Победили:','color:#bcfff5');
+    const names=add('div','','font-size:2em;line-height:1.15;font-weight:bold;max-width:92%');
+    best.forEach((team,i)=>{
+      const name=names.ownerDocument.createElement('span');
+      name.textContent=TEAMS[team].name;name.style.color=TEAMS[team].color;
+      names.append(i?(i===best.length-1?' и ':', '):'',name);
+    });
+    addTeamTable(add,['','за всю игру','очки'],totals.map((_,team)=>team).sort((a,b)=>totals[b]-totals[a])
+      .map(team=>({team,cells:[teamShare({correct:sum(team,'correct'),total:sum(team,'total')}),String(totals[team])]})));
+  });
+}
+function presentVerdict({id,rows,title},muted){
+  return new Promise(resolve=>{
+    const doc=chroniclesEmbed.querySelector('iframe')?.contentDocument;
+    if(!doc)return resolve();
+    const {card,stars,add}=createCard(doc);
+    const heading=add('h2','ИИ-ЛОРД',HEADING_CSS);
     const text=add('div',lines[id],'max-width:84%;max-height:59vh;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance;color:#58ffe8;text-shadow:0 0 12px #00f5d477;padding:.3em');
     text.setAttribute('aria-live','polite');
-    const action=add('button','К именам','border:0;border-bottom:1px solid #78e2d788;background:transparent;color:#bcfff5;cursor:pointer;font:inherit;font-size:.68em;padding:.6em 1em');
+    const action=add('button','К именам',ACTION_CSS);
     const audio=new Audio(new URL('../game-portal/assets/verdict/'+id+'.mp3',location.href).href);
     let timer,finished=false,revealed=false;
     const sync=setInterval(()=>{audio.muted=isMuted||muted();if(!card.isConnected)done()},150);

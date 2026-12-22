@@ -10,7 +10,8 @@ export const lines = [
   "Прошу исключить автора верной версии из списка виновных. Попытка спасти экспедицию была пресечена экипажем.",
   "Демократическая процедура прошла успешно. Затем в неё вмешалось командование."
 ];
-const key = s=>String(s).normalize('NFC').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/gu,' ').trim();
+export const key = s=>String(s).normalize('NFC').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/gu,' ').trim();
+export const correctKeys = game=>(game.kind==='choice'?game.options.filter(o=>o.correct).map(o=>o.id):[game.answer,...game.acceptedAnswers||[]]).map(key);
 const records=new WeakMap();
 export function recordDecision({round,raw,result},snap,now=Date.now()){
   const game=round.game;
@@ -26,8 +27,7 @@ export function recordDecision({round,raw,result},snap,now=Date.now()){
   const row=raw.toUpperCase()+' · '+(author?.name||'Ведущий')+(others.length?'   /   Поддержали — '+others.join(', '):'');
   history[good?'good':'bad'].push(row);
   if(!result.final)return;
-  const answers=game.kind==='choice'?game.options.filter(o=>o.correct).map(o=>o.id):[game.answer,...game.acceptedAnswers||[]];
-  const valid=answers.map(key);
+  const valid=correctKeys(game);
   const ignored=[...history.first.values()].find(p=>valid.includes(key(p.text)));
   const override=snap?.embeddedGame?.decidedBy==='host_tiebreak'&&
     proposals.filter(p=>p.active&&valid.includes(key(p.text))).length>proposals.filter(p=>p.active&&key(raw)===key(p.text)).length;

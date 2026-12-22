@@ -1,5 +1,6 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny42';
-import { ENDINGS } from './shared/game_data.mjs?v=ny42';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny43';
+import { ENDINGS } from './shared/game_data.mjs?v=ny43';
+import { TEAMS } from './shared/teams.mjs?v=ny43';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
 const TOKEN_KEY = 'plbx_live_player_token_v1';
@@ -20,6 +21,7 @@ let activeVoteContext = null;
 
 const connBadge = document.getElementById('connBadge');
 const playerIdentity = document.getElementById('playerIdentity');
+const teamBadge = document.getElementById('teamBadge');
 const registerView = document.getElementById('registerView');
 const playView = document.getElementById('playView');
 const registerForm = document.getElementById('registerForm');
@@ -57,6 +59,14 @@ function showRegisterError(msg) {
   }
 }
 
+function renderTeam() {
+  const team = TEAMS[myPlayer?.team];
+  teamBadge.hidden = !team;
+  if (!team) return;
+  teamBadge.textContent = team.name;
+  teamBadge.style.setProperty('--team', team.color);
+}
+
 function setRegisteredPlayer(player, token) {
   myPlayer = player;
   if (token) {
@@ -65,6 +75,7 @@ function setRegisteredPlayer(player, token) {
   }
   localStorage.setItem(PLAYER_KEY, JSON.stringify(player));
   transport.setPresencePlayerId(player.id);
+  renderTeam();
   playerIdentity.textContent = `#${String(player.number).padStart(2, '0')} · ${player.name}`;
   registerView.classList.add('hidden');
   playView.classList.remove('hidden');
@@ -82,6 +93,7 @@ function clearRegisteredPlayer() {
   localStorage.removeItem(PLAYER_KEY);
   transport.setPresencePlayerId('');
   playerIdentity.textContent = 'Не зарегистрирован';
+  renderTeam();
   registerView.classList.remove('hidden');
   playView.classList.add('hidden');
 }
@@ -177,19 +189,22 @@ function renderPlayerScreenBody(snap) {
   // Keep player info fresh
   const serverMe = Array.isArray(snap.players) ? snap.players.find((p) => p.id === myPlayer.id) : null;
   if (serverMe) myPlayer = serverMe;
+  renderTeam();
 
   if (snap.phase === 'lobby') {
     activeVoteContext = null;
     syncCountdown(null);
     const onlineCount = snap.onlineCount ?? (snap.players || []).length;
     const totalCount = (snap.players || []).length;
-    const screenKey = `lobby:${snap.sessionId}:${myPlayer.id}:${myPlayer.number}:${myPlayer.name}`;
+    const screenKey = `lobby:${snap.sessionId}:${myPlayer.id}:${myPlayer.number}:${myPlayer.name}:${myPlayer.team}`;
+    const team = TEAMS[myPlayer.team];
     if (currentScreenKey !== screenKey) {
       currentScreenKey = screenKey;
       playView.innerHTML = `
         <div class="player-card" style="text-align:center;">
           <div class="badge badge-green" style="align-self:center;">✓ ВЫ В ИГРЕ · НОМЕР #${String(myPlayer.number).padStart(2, '0')}</div>
           <h2 style="font-size:20px;">${escapeHtml(myPlayer.name)}</h2>
+          ${team ? `<div class="team-card" style="--team:${team.color}">Ваша команда<strong>${escapeHtml(team.name)}</strong></div>` : ''}
           <div class="player-media-box">
             <img src="../web_assets/images/ship_cistam.png" alt="Ковчег">
           </div>
@@ -575,6 +590,7 @@ function finishLogin(res) {
       myPlayer = null;
       transport.setPresencePlayerId('');
       playerIdentity.textContent = 'Не зарегистрирован';
+      renderTeam();
       registerView.classList.remove('hidden');
       playView.classList.add('hidden');
     }

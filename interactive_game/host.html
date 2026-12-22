@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кибербуллинг · Экран ведущего</title>
-  <link rel="stylesheet" href="shared/styles.css?v=ny39">
+  <link rel="stylesheet" href="shared/styles.css?v=ny43">
 </head>
 <body>
   <div class="crt-scanlines"></div>
@@ -66,10 +66,18 @@
           <div id="expertList" aria-live="polite"></div>
         </section>
         <div>
-          <div class="sidebar-section-title">Участники в игре</div>
-          <div class="player-list" id="playerList">
-            <div style="color:var(--dim); font-size:13px;">Пока никого нет. Отправьте ссылку участникам.</div>
+          <div class="teams-head">
+            <div class="sidebar-section-title">Участники в игре</div>
+            <div class="teams-controls" id="teamControls" role="group" aria-label="Число команд" hidden>
+              <span class="mono">Команд:</span>
+              <button class="btn btn-sm" data-team-count="2" type="button">2</button>
+              <button class="btn btn-sm" data-team-count="3" type="button">3</button>
+              <button class="btn btn-sm" data-team-count="4" type="button">4</button>
+              <button class="btn btn-sm" id="shuffleTeamsBtn" type="button">🔀 Перемешать</button>
+            </div>
+            <span class="teams-hint">Клик по участнику переносит его в другую команду</span>
           </div>
+          <div class="team-columns" id="playerList"></div>
         </div>
 
         <div hidden>
@@ -106,6 +114,7 @@
       <div class="dock-group">
         <span class="mono admin-bar-title">АДМИН</span>
         <button class="btn btn-sm btn-primary" id="adminSolveBtn" type="button">✅ Дать правильный ответ</button>
+        <button class="btn btn-sm" id="teamTotalsBtn" type="button" disabled>🏆 Итоги команд</button>
       </div>
       <div class="dock-group">
         <span class="badge badge-cyan" id="playersBadge">Онлайн: 0</span>
@@ -118,6 +127,6 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=ny42"></script>
+  <script type="module" src="host.mjs?v=ny43"></script>
 </body>
 </html>
