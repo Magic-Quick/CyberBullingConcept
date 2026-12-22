@@ -1,0 +1,842 @@
+{
+ "kind": "film",
+ "label": "film-newyear-cpu1",
+ "patch": null,
+ "url": "/repo/dist-new-year/index.html",
+ "completed": true,
+ "failure": null,
+ "cold": true,
+ "cpu": 1,
+ "viewport": "1280x720@1",
+ "chrome": "159.0.8154.112",
+ "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+ "status": 200,
+ "wallSec": 148,
+ "startup": {
+  "firstPaintMs": 292,
+  "readyMs": 1038,
+  "loadLongTasks": 4,
+  "loadLongestTaskMs": 313
+ },
+ "frames": {
+  "frames": 8539,
+  "p50": 16.7,
+  "p95": 16.8,
+  "p99": 16.8,
+  "max": 116.8,
+  "over50": 6,
+  "over100": 4,
+  "jankMs": 692,
+  "jsP99": 3.5,
+  "jsMax": 115.9,
+  "fps": 59.7,
+  "gapsOver1s": 0
+ },
+ "longTasks": {
+  "count": 5,
+  "totalMs": 513,
+  "worstMs": 118,
+  "over100": 3,
+  "worstSteps": [
+   [
+    "scene:NY-INTRO",
+    2,
+    118
+   ],
+   [
+    "stop:NY-R1",
+    1,
+    117
+   ],
+   [
+    "opening",
+    1,
+    108
+   ],
+   [
+    "stop:NY-R2",
+    1,
+    82
+   ]
+  ]
+ },
+ "loafTop": [
+  {
+   "ms": 131.7,
+   "blockingMs": 69.9,
+   "renderMs": 2.8,
+   "step": "stop:NY-R1",
+   "scripts": [
+    [
+     117,
+     "#document.onkeydown",
+     "",
+     "index.html:2225843"
+    ]
+   ]
+  },
+  {
+   "ms": 131,
+   "blockingMs": 68.4,
+   "renderMs": 118.4,
+   "step": "scene:NY-INTRO",
+   "scripts": [
+    [
+     117.9,
+     "FrameRequestCallback",
+     "",
+     ":-1"
+    ]
+   ]
+  },
+  {
+   "ms": 120.1,
+   "blockingMs": 59.8,
+   "renderMs": 1.5,
+   "step": "opening",
+   "scripts": [
+    [
+     105.9,
+     "#document.onkeydown",
+     "",
+     "index.html:2225843"
+    ]
+   ]
+  },
+  {
+   "ms": 118.9,
+   "blockingMs": 0,
+   "renderMs": 1.9,
+   "step": "scene:NY-END-NEUTRAL",
+   "scripts": []
+  },
+  {
+   "ms": 93.4,
+   "blockingMs": 33.7,
+   "renderMs": 0.8,
+   "step": "stop:NY-R2",
+   "scripts": [
+    [
+     82.9,
+     "#document.onkeydown",
+     "",
+     "index.html:2225843"
+    ]
+   ]
+  },
+  {
+   "ms": 89.6,
+   "blockingMs": 39.3,
+   "renderMs": 1.1,
+   "step": "scene:NY-INTRO",
+   "scripts": [
+    [
+     88,
+     "#document.onkeydown",
+     "",
+     "index.html:2225843"
+    ]
+   ]
+  },
+  {
+   "ms": 74.5,
+   "blockingMs": 14,
+   "renderMs": 35.9,
+   "step": "opening",
+   "scripts": [
+    [
+     23.5,
+     "BUTTON.onclick",
+     "",
+     "index.html:2229477"
+    ]
+   ]
+  },
+  {
+   "ms": 52.4,
+   "blockingMs": 0,
+   "renderMs": 1.3,
+   "step": "stop:NY-R3",
+   "scripts": []
+  }
+ ],
+ "gpu": {
+  "contexts": 6,
+  "programs": 7,
+  "programsAfterReady": 1,
+  "linkMsAfterReady": 0,
+  "texUploads": 68,
+  "texUploadMs": 164.8,
+  "texUploadWorstMs": 36.3,
+  "slowTexUploads": 9,
+  "toDataURL": 4,
+  "toDataURLMs": 371,
+  "toDataURLWorstMs": 111.3,
+  "liveTexMBEnd": 41.6,
+  "peakTexMB": 47.4,
+  "texDeletes": 13
+ },
+ "memory": {
+  "afterReady": {
+   "heapMB": 8.7,
+   "nodes": 743,
+   "listeners": 176,
+   "texMB": 15.2,
+   "glContexts": 5,
+   "audioCreated": 0,
+   "layoutMs": 14,
+   "styleMs": 13,
+   "layouts": 5,
+   "styles": 255
+  },
+  "end": {
+   "heapMB": 12.3,
+   "nodes": 876,
+   "listeners": 246,
+   "texMB": 41.6,
+   "glContexts": 6,
+   "audioCreated": 115,
+   "layoutMs": 902,
+   "styleMs": 1519,
+   "layouts": 7791,
+   "styles": 21122
+  },
+  "heapGrowthMB": 3.6,
+  "nodesGrowth": 133,
+  "listenersGrowth": 70,
+  "texGrowthMB": 26.4,
+  "samples": [
+   [
+    3,
+    "opening",
+    10.4,
+    841,
+    15.2,
+    3
+   ],
+   [
+    6,
+    "opening",
+    13.1,
+    2223,
+    15.2,
+    3
+   ],
+   [
+    9,
+    "opening",
+    12.9,
+    4034,
+    15.5,
+    3
+   ],
+   [
+    12,
+    "opening",
+    13.3,
+    5845,
+    15.7,
+    3
+   ],
+   [
+    15,
+    "opening",
+    13.9,
+    7696,
+    27,
+    7
+   ],
+   [
+    18,
+    "scene:NY-INTRO",
+    11.8,
+    9507,
+    28.7,
+    7
+   ],
+   [
+    21,
+    "scene:NY-INTRO",
+    15,
+    11317,
+    28.7,
+    7
+   ],
+   [
+    24,
+    "scene:NY-LORD",
+    16.3,
+    13064,
+    30.3,
+    11
+   ],
+   [
+    27,
+    "scene:NY-LORD",
+    13.8,
+    15034,
+    30.3,
+    12
+   ],
+   [
+    30,
+    "scene:NY-LORD",
+    18.1,
+    16835,
+    30.3,
+    12
+   ],
+   [
+    33,
+    "stop:NY-R1",
+    16,
+    18722,
+    41.6,
+    18
+   ],
+   [
+    36,
+    "stop:NY-R1",
+    15.7,
+    20548,
+    41.6,
+    20
+   ],
+   [
+    39,
+    "stop:NY-R1",
+    13.8,
+    22370,
+    41.6,
+    24
+   ],
+   [
+    42,
+    "stop:NY-R1",
+    18.9,
+    24203,
+    41.6,
+    26
+   ],
+   [
+    45,
+    "stop:NY-R1",
+    17,
+    25995,
+    41.6,
+    28
+   ],
+   [
+    48,
+    "stop:NY-R1",
+    12.6,
+    1213,
+    41.6,
+    30
+   ],
+   [
+    51,
+    "game:NY-R1",
+    11.9,
+    3068,
+    41.6,
+    31
+   ],
+   [
+    54,
+    "reaction:NY-R1",
+    16.4,
+    854,
+    41.6,
+    36
+   ],
+   [
+    57,
+    "scene:NY-R1-STORY",
+    13.7,
+    757,
+    41.6,
+    39
+   ],
+   [
+    60,
+    "scene:NY-R1-STORY",
+    17.3,
+    2567,
+    41.6,
+    39
+   ],
+   [
+    63,
+    "scene:NY-R1-STORY",
+    20.2,
+    4384,
+    41.6,
+    39
+   ],
+   [
+    66,
+    "stop:NY-R2",
+    13.1,
+    6254,
+    41.6,
+    45
+   ],
+   [
+    69,
+    "stop:NY-R2",
+    19.9,
+    8096,
+    41.6,
+    49
+   ],
+   [
+    72,
+    "stop:NY-R2",
+    13.1,
+    9925,
+    41.6,
+    57
+   ],
+   [
+    75,
+    "game:NY-R2",
+    20,
+    11764,
+    41.6,
+    60
+   ],
+   [
+    78,
+    "scene:NY-R2-STORY",
+    13.7,
+    1288,
+    41.6,
+    69
+   ],
+   [
+    81,
+    "scene:NY-R2-STORY",
+    17.3,
+    3088,
+    41.6,
+    69
+   ],
+   [
+    84,
+    "scene:NY-R2-STORY",
+    20.2,
+    4889,
+    41.6,
+    69
+   ],
+   [
+    87,
+    "stop:NY-R3",
+    24.4,
+    6782,
+    41.6,
+    76
+   ],
+   [
+    90,
+    "stop:NY-R3",
+    16.3,
+    8598,
+    41.6,
+    78
+   ],
+   [
+    93,
+    "stop:NY-R3",
+    21.3,
+    1574,
+    41.6,
+    82
+   ],
+   [
+    96,
+    "stop:NY-R3",
+    15,
+    3414,
+    41.6,
+    84
+   ],
+   [
+    99,
+    "stop:NY-R3",
+    20.1,
+    5231,
+    41.6,
+    86
+   ],
+   [
+    102,
+    "reaction:NY-R3",
+    12.9,
+    7100,
+    41.6,
+    93
+   ],
+   [
+    105,
+    "scene:NY-R3-STORY",
+    17.1,
+    8934,
+    41.6,
+    97
+   ],
+   [
+    108,
+    "scene:NY-R3-STORY",
+    20,
+    10735,
+    41.6,
+    97
+   ],
+   [
+    111,
+    "scene:NY-R3-STORY",
+    22.8,
+    12535,
+    41.6,
+    97
+   ],
+   [
+    114,
+    "scene:NY-END-GOOD",
+    14,
+    14380,
+    41.6,
+    103
+   ],
+   [
+    117,
+    "scene:NY-END-GOOD",
+    17.6,
+    16181,
+    41.6,
+    103
+   ],
+   [
+    120,
+    "scene:NY-END-GOOD",
+    21.3,
+    17981,
+    41.6,
+    103
+   ],
+   [
+    123,
+    "scene:NY-END-NEUTRAL",
+    25.4,
+    19821,
+    41.6,
+    107
+   ],
+   [
+    126,
+    "scene:NY-END-NEUTRAL",
+    14.8,
+    21562,
+    41.6,
+    107
+   ],
+   [
+    129,
+    "scene:NY-END-BAD",
+    18.7,
+    23405,
+    41.6,
+    113
+   ],
+   [
+    132,
+    "scene:NY-END-BAD",
+    22.7,
+    25206,
+    41.6,
+    113
+   ],
+   [
+    135,
+    "scene:NY-END-BAD",
+    13.4,
+    27007,
+    41.6,
+    113
+   ],
+   [
+    138,
+    "tail",
+    17.5,
+    28843,
+    41.6,
+    115
+   ],
+   [
+    141,
+    "tail",
+    21.2,
+    30643,
+    41.6,
+    115
+   ],
+   [
+    144,
+    "tail",
+    24.8,
+    32443,
+    41.6,
+    115
+   ]
+  ]
+ },
+ "sync": {
+  "driftSamples": 1103,
+  "driftMs": {
+   "p50": 3,
+   "p95": 18,
+   "max": 23,
+   "over100": 0
+  },
+  "pictureCuts": 20,
+  "flatCuts": 16,
+  "pictureLagMs": {
+   "n": 4,
+   "p50": 40,
+   "p95": 64,
+   "max": 146,
+   "over250": 0
+  },
+  "captionChanges": 61
+ },
+ "media": {
+  "created": 115,
+  "waiting": 79,
+  "stalled": 0
+ },
+ "coverage": {
+  "project": "chronicles-new-year-2027",
+  "routes": 12,
+  "reached": 12,
+  "emptyRoutes": [],
+  "missingRoutes": [],
+  "games": [
+   {
+    "id": "NY-R1",
+    "kind": "choice",
+    "reachedWait": true,
+    "answered": true,
+    "finished": true,
+    "waitMs": 17435
+   },
+   {
+    "id": "NY-R2",
+    "kind": "word",
+    "reachedWait": true,
+    "answered": true,
+    "finished": true,
+    "waitMs": 10367
+   },
+   {
+    "id": "NY-R3",
+    "kind": "choice",
+    "reachedWait": true,
+    "answered": true,
+    "finished": true,
+    "waitMs": 14583
+   }
+  ],
+  "stopPhases": {
+   "NY-R1": [
+    "host",
+    "game_intro",
+    "game_wait",
+    "reaction"
+   ],
+   "NY-R2": [
+    "host",
+    "game_intro",
+    "game_wait",
+    "reaction"
+   ],
+   "NY-R3": [
+    "host",
+    "game_intro",
+    "game_wait",
+    "reaction"
+   ]
+  }
+ },
+ "errors": {
+  "console": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8891/favicon.ico"
+  ],
+  "http404": [],
+  "unexpected404": [],
+  "failedRequests": [],
+  "warnings": []
+ },
+ "perStep": {
+  "opening": {
+   "frames": 752,
+   "p95": 16.8,
+   "max": 100.1,
+   "over50": 1,
+   "jankMs": 137,
+   "jsMax": 18.1
+  },
+  "scene:NY-INTRO": {
+   "frames": 500,
+   "p95": 16.8,
+   "max": 116.8,
+   "over50": 2,
+   "jankMs": 170,
+   "jsMax": 115.9
+  },
+  "scene:NY-LORD": {
+   "frames": 505,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 2,
+   "jsMax": 9.7
+  },
+  "stop:NY-R1": {
+   "frames": 1039,
+   "p95": 16.8,
+   "max": 116.6,
+   "over50": 1,
+   "jankMs": 124,
+   "jsMax": 7.8
+  },
+  "game:NY-R1": {
+   "frames": 91,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 0,
+   "jsMax": 4.5
+  },
+  "reaction:NY-R1": {
+   "frames": 237,
+   "p95": 16.8,
+   "max": 33.4,
+   "over50": 0,
+   "jankMs": 18,
+   "jsMax": 4.1
+  },
+  "scene:NY-R1-STORY": {
+   "frames": 504,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 2,
+   "jsMax": 3.8
+  },
+  "stop:NY-R2": {
+   "frames": 620,
+   "p95": 16.7,
+   "max": 66.7,
+   "over50": 1,
+   "jankMs": 53,
+   "jsMax": 12.6
+  },
+  "game:NY-R2": {
+   "frames": 144,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 1,
+   "jsMax": 4.8
+  },
+  "reaction:NY-R2": {
+   "frames": 54,
+   "p95": 16.8,
+   "max": 33.5,
+   "over50": 0,
+   "jankMs": 17,
+   "jsMax": 7.6
+  },
+  "scene:NY-R2-STORY": {
+   "frames": 506,
+   "p95": 16.8,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 3,
+   "jsMax": 3.6
+  },
+  "stop:NY-R3": {
+   "frames": 873,
+   "p95": 16.7,
+   "max": 50,
+   "over50": 0,
+   "jankMs": 38,
+   "jsMax": 5
+  },
+  "game:NY-R3": {
+   "frames": 91,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 0,
+   "jsMax": 3.3
+  },
+  "reaction:NY-R3": {
+   "frames": 127,
+   "p95": 16.7,
+   "max": 33.3,
+   "over50": 0,
+   "jankMs": 17,
+   "jsMax": 7.8
+  },
+  "scene:NY-R3-STORY": {
+   "frames": 505,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 2,
+   "jsMax": 3.7
+  },
+  "scene:NY-END-GOOD": {
+   "frames": 505,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 2,
+   "jsMax": 3.7
+  },
+  "scene:NY-END-NEUTRAL": {
+   "frames": 499,
+   "p95": 16.7,
+   "max": 116.7,
+   "over50": 1,
+   "jankMs": 102,
+   "jsMax": 3.6
+  },
+  "scene:NY-END-BAD": {
+   "frames": 505,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 3,
+   "jsMax": 4.2
+  },
+  "tail": {
+   "frames": 482,
+   "p95": 16.7,
+   "max": 16.8,
+   "over50": 0,
+   "jankMs": 2,
+   "jsMax": 3.1
+  }
+ },
+ "invariants": {
+  "completed": true,
+  "noUnexpected404": true,
+  "noPageErrors": true,
+  "allRoutesReached": true,
+  "allGamesFinished": true
+ }
+}

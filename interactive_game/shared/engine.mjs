@@ -1,4 +1,5 @@
-import { GAME_CONFIG, ROUNDS, ENDINGS, pickEndingByScore } from './game_data.mjs?v=ny35';
+import { GAME_CONFIG, ROUNDS, ENDINGS, pickEndingByScore } from './game_data.mjs?v=ny43';
+import { TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny43';
 
 export function normalizeName(name) {
   return String(name || '').trim().replace(/\s+/g, ' ');
@@ -15,7 +16,9 @@ export function createInitialState(whitelistConfig = { strictMode: false, names:
     maxScore: ROUNDS.length,
     strictWhitelist: Boolean(whitelistConfig.strictMode),
     whitelistCount: Array.isArray(whitelistConfig.names) ? whitelistConfig.names.length : 0,
-    players: [], // { id, number, name, joinedAt, correctVotes, totalVotes }
+    players: [], // { id, number, name, team, joinedAt, correctVotes, totalVotes }
+    teamCount: 2,
+    teamResults: {}, // question -> [{ correct, total, points }] per team
     nextPlayerNumber: 1,
     pickedPlayerIds: [],
     selectedPlayer: null, // { id, number, name, reason }
@@ -104,6 +107,8 @@ export function registerPlayer(state, rawName, existingToken, whitelistNames = [
   // A saved browser identity is shared by tabs. Only a free seat can be resumed.
   const key = name.toLowerCase();
   const seat = state.players.find(p => normalizeName(p.name).toLowerCase() === key);
+  // A session saved before teams existed.
+  if (seat) seat.team ??= smallestTeam(state.players, state.teamCount ??= 2, online);
   if (seat && online?.has(seat.id)) return nameInUse(seat.name);
   if (existingToken && seat?.token === existingToken) {
     return { ok: true, player: sanitizePlayer(seat), token: seat.token, reconnected: true };
@@ -137,6 +142,7 @@ export function registerPlayer(state, rawName, existingToken, whitelistNames = [
     token,
     number,
     name,
+    team: smallestTeam(state.players, state.teamCount ??= 2, online),
     joinedAt: Date.now(),
     correctVotes: 0,
     totalVotes: 0,
@@ -155,6 +161,39 @@ export function kickPlayer(state, playerId) {
   if (state.selectedPlayer && state.selectedPlayer.id === playerId) {
     state.selectedPlayer = null;
   }
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function setTeamCount(state, count, online = null) {
+  if (state.phase !== 'lobby') return { ok: false, error: 'Число команд меняется только в лобби.' };
+  if (!Number.isInteger(count) || count < 2 || count > TEAMS.length) return { ok: false, error: 'Некорректное число команд.' };
+  state.teamCount = count;
+  state.teamResults = {};
+  dealTeams(state.players, count, online);
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function shuffleTeams(state, online = null) {
+  if (state.phase !== 'lobby') return { ok: false, error: 'Перемешать команды можно только в лобби.' };
+  dealTeams(state.players, state.teamCount ??= 2, online, Math.random);
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function moveToTeam(state, playerId, team) {
+  const player = state.players.find((p) => p.id === playerId);
+  if (!player || !Number.isInteger(team) || team < 0 || team >= (state.teamCount ??= 2)) {
+    return { ok: false, error: 'Игрок или команда не найдены.' };
+  }
+  player.team = team;
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function saveTeamResult(state, { question, score }) {
+  (state.teamResults ??= {})[question] = score;
   state.updatedAt = Date.now();
   return { ok: true };
 }
@@ -357,7 +396,9 @@ export function syncEmbeddedGame(state, payload) {
     return { ok: true };
   }
 
-  state.proposals = [];
+  // The film closes and reopens the same question around every reaction.
+  if (state.proposalsKey !== key) state.proposals = [];
+  state.proposalsKey = key;
   state.embeddedGame = {
     key,
     attemptSig: nextAttemptSig,
@@ -686,6 +727,7 @@ export function resetSession(state, keepPlayers = true, whitelistConfig = null) 
     names: new Array(state.whitelistCount),
   });
   fresh.players = savedPlayers;
+  if (keepPlayers) fresh.teamCount = state.teamCount ?? 2;
   fresh.nextPlayerNumber = nextNum;
   Object.assign(state, fresh);
   return { ok: true };
@@ -697,6 +739,7 @@ export function sanitizePlayer(p, onlineSet = null) {
     id: p.id,
     number: p.number,
     name: p.name,
+    team: p.team ?? 0,
     joinedAt: p.joinedAt,
     correctVotes: p.correctVotes,
     totalVotes: p.totalVotes,
@@ -721,6 +764,8 @@ export function buildPublicSnapshot(state, onlineSet = null) {
     maxScore: state.maxScore,
     strictWhitelist: state.strictWhitelist,
     players,
+    teamCount: state.teamCount ?? 2,
+    teamResults: state.teamResults || {},
     onlineCount,
     selectedPlayer: state.selectedPlayer,
     voteSummary,

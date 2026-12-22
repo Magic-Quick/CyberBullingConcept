@@ -1,0 +1,14 @@
+{
+  "name": "cyberbulling-perf-review",
+  "private": true,
+  "description": "Repeatable performance review of the film player and the live game (see README.md)",
+  "type": "module",
+  "scripts": {
+    "suite": "node run-suite.mjs",
+    "smoke": "node run-suite.mjs --out results/smoke --quick",
+    "compare": "node compare.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

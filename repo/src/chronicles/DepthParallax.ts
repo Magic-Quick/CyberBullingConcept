@@ -1,5 +1,8 @@
 import type { DepthProfile } from './parallaxAssets';
 import { depthControlBlend, depthViewport, depthFramingZoom, depthEase, depthMotion, depthPointer, shipFlightMotion, type DepthMotion } from './depthGeometry';
+import { DepthPolicy } from './depthPolicy';
+import { FlatPicture, plainView } from './FlatPicture';
+import { PicturePreloader } from './picturePreload';
 
 const vertex=`#version 300 es
 in vec2 aPosition;
@@ -39,9 +42,22 @@ void main(){
 }`;
 type Pair={color:WebGLTexture;depth:WebGLTexture};
 
-/** One context for all film frames. Loading never controls the film clock or reveal time. */
+/** One film frame to have at hand before its cut. */
+export interface UpcomingPicture{url:string;profile?:DepthProfile;}
+
+/**
+ * Draws the film frame: with relief on a GPU canvas, or as an ordinary picture with
+ * the same framing and camera move when relief is unavailable or too slow.
+ * One context for all film frames. Loading never controls the film clock or reveal time:
+ * until the next picture is decoded, the previous one stays on screen.
+ */
 export class DepthParallax {
   readonly canvas=document.createElement('canvas');
+  readonly flat=new FlatPicture();
+  /** The requested picture has just replaced the previous one on screen. */
+  onShown?:()=>void;
+  private shown='';
+  private drewLast=false;
   private gl?:WebGL2RenderingContext;
   private program?:WebGLProgram;
   private buffer?:WebGLBuffer;
@@ -69,7 +85,7 @@ export class DepthParallax {
   private lastFit='';private lastPos='';
   private lastDrawParams?:{w:number;h:number;width:number;height:number;contain:boolean;position:[number,number];isShipFlight:boolean;framing?:DepthProfile;composition?:DepthProfile['portrait'];autoPanRangeX:number};
   private reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  constructor(private image:HTMLImageElement){
+  constructor(private image:HTMLImageElement,private pictures=new PicturePreloader(),private policy=new DepthPolicy()){
     this.canvas.className='chronicles-frame chronicles-depth-frame';this.canvas.hidden=true;
     this.canvas.setAttribute('aria-hidden','true');
     this.canvas.addEventListener('webglcontextlost',this.contextLost);
@@ -85,12 +101,13 @@ export class DepthParallax {
       this.resizeObserver.observe(this.image);
     }
   }
-  private motionChanged=():void=>{const source=this.source,profile=this.profile;this.source='';this.setSource(source,profile);};
-  private contextLost=(event:Event):void=>{event.preventDefault();this.generation++;this.contextEpoch++;this.loading=false;this.failed=true;this.hide();};
+  private motionChanged=():void=>{this.restart();};
+  private contextLost=(event:Event):void=>{event.preventDefault();this.generation++;this.contextEpoch++;this.pair=undefined;this.fgPair=undefined;this.failed=true;this.useFlat();};
   private contextRestored=():void=>{
     this.gl=undefined;this.program=undefined;this.cache.clear();this.pending.clear();this.pair=undefined;this.failed=false;
-    const source=this.source,profile=this.profile;this.source='';this.setSource(source,profile);
+    this.restart();
   };
+  private restart():void{const source=this.source,profile=this.profile;this.source='';this.setSource(source,profile);}
   private pointer=(event:PointerEvent):void=>{
     if(event.pointerType==='touch')return;
     const r=this.image.parentElement?.getBoundingClientRect();if(!r)return;
@@ -106,8 +123,10 @@ export class DepthParallax {
   private init():boolean{
     if(this.gl)return true;if(this.failed||this.destroyed)return false;
     try{
-      const gl=this.canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:false});
-      if(!gl)throw new Error('WebGL2 unavailable');
+      const gl=this.canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,premultipliedAlpha:false,preserveDrawingBuffer:false,
+        // Without a video card the browser refuses here instead of drawing the relief on the processor.
+        failIfMajorPerformanceCaveat:!this.policy.forced});
+      if(!gl){this.policy.turnOff('software');throw new Error('WebGL2 unavailable or drawn without a video card');}
       const compile=(type:number,source:string)=>{
         const shader=gl.createShader(type)!;gl.shaderSource(shader,source);gl.compileShader(shader);
         if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){const log=gl.getShaderInfoLog(shader);gl.deleteShader(shader);throw new Error(log??'Shader compile failed');}
@@ -122,6 +141,7 @@ export class DepthParallax {
       for(const name of ['uColor','uDepth','uCamera','uCover','uStrength','uAspect','uSpan','uCenter','uContain','uForeground'])this.locations.set(name,gl.getUniformLocation(program,name));
       gl.uniform1i(this.locations.get('uColor')!,0);gl.uniform1i(this.locations.get('uDepth')!,1);
       const debug=gl.getExtension('WEBGL_debug_renderer_info');this.canvas.dataset.gpu=String(debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER));
+      this.policy.renderer(this.canvas.dataset.gpu);
       return true;
     }catch(error){this.failed=true;this.canvas.dataset.depthState='unavailable';console.warn('[Depth] Keeping original picture',error);return false;}
   }
@@ -129,9 +149,10 @@ export class DepthParallax {
     this.bindHost();
     const source=url??'';
     if(source===this.source&&profile?.depthUrl===this.profile?.depthUrl&&profile?.foreground?.colorUrl===this.profile?.foreground?.colorUrl){if(profile?.strength!==this.profile?.strength)this.dirty=true;this.profile=profile;return;}
-    const generation=++this.generation;this.source=source;this.profile=profile;this.dirty=true;
+    const generation=++this.generation;this.source=source;this.profile=profile;this.dirty=true;this.drewLast=false;
     this.x=0;this.y=0;this.fgX=0;this.fgY=0;this.last=performance.now();
-    if(!source||!profile||this.reduced.matches||!this.init()){this.loading=false;this.pair=undefined;this.fgPair=undefined;this.hide();return;}
+    if(!source){this.loading=false;this.pair=undefined;this.fgPair=undefined;this.shown='';delete this.image.dataset.shown;this.flat.clear();this.hide();return;}
+    if(!profile||!this.depthReady()){this.pair=undefined;this.fgPair=undefined;this.useFlat();return;}
     const bgColor=profile.background?.colorUrl??source,bgDepth=profile.background?.depthUrl??profile.depthUrl;
     const fgColor=profile.foreground?.colorUrl,fgDepth=profile.foreground?.depthUrl;
     const cachedBg=this.cache.get(this.pairKey(bgColor,bgDepth));
@@ -141,16 +162,30 @@ export class DepthParallax {
       if(fgColor&&fgDepth&&cachedFg)this.touchCache(this.pairKey(fgColor,fgDepth),cachedFg);
       this.pair=cachedBg;this.fgPair=cachedFg;this.loading=false;return;
     }
-    // Keep the last GPU frame until the next pair is ready, then cut once.
-    // Never expose a flat new image followed by its differently framed GPU copy.
-    this.loading=true;this.image.dataset.depthActive='true';
-    this.canvas.dataset.depthState='loading';
+    // Keep the last picture until the next pair is ready, then cut once.
+    // Never expose a flat new image followed by its differently lit GPU copy.
+    this.loading=true;this.canvas.dataset.depthState='loading';
     const bgTask=this.loadPair(bgColor,bgDepth);
     const fgTask=fgColor&&fgDepth?this.loadPair(fgColor,fgDepth):Promise.resolve(undefined);
     void Promise.all([bgTask,fgTask]).then(([pair,fgPair])=>{
       if(this.destroyed||generation!==this.generation)return;
       this.pair=pair;this.fgPair=fgPair;this.loading=false;this.dirty=true;this.prune();
-    }).catch(error=>{if(generation===this.generation){this.loading=false;this.pair=undefined;this.fgPair=undefined;this.canvas.dataset.depthState='fallback';this.hide();console.warn('[Depth] Keeping original picture',error);}});
+    }).catch(error=>{
+      if(this.destroyed||generation!==this.generation)return;
+      this.pair=undefined;this.fgPair=undefined;this.canvas.dataset.depthState='fallback';this.useFlat();
+      console.warn('[Depth] Keeping original picture',error);
+    });
+  }
+  private depthReady():boolean{return this.policy.enabled&&!this.reduced.matches&&this.init()&&this.policy.enabled;}
+  /** Prepare the ordinary picture. Whatever is on screen, relief included, stays there until it is decoded. */
+  private useFlat():void{
+    const source=this.source,generation=this.generation;if(!source)return;
+    const show=(image:HTMLImageElement)=>{this.flat.show(source,image);this.loading=false;};
+    const decoded=this.pictures.ready(source);
+    if(decoded){show(decoded);return;}
+    this.loading=!this.pair;
+    void this.pictures.load(source).then(image=>{if(!this.destroyed&&generation===this.generation)show(image);})
+      .catch(error=>{if(!this.destroyed&&generation===this.generation)console.warn('[Picture] Keeping the previous picture',error);});
   }
   private pairKey(colorUrl:string,depthUrl:string):string{return colorUrl+'|'+depthUrl;}
   private touchCache(key:string,pair:Pair):void{this.cache.delete(key);this.cache.set(key,pair);}
@@ -158,14 +193,13 @@ export class DepthParallax {
     const key=this.pairKey(colorUrl,depthUrl),cached=this.cache.get(key);if(cached)return Promise.resolve(cached);
     const pending=this.pending.get(key);if(pending)return pending;
     const gl=this.gl!,epoch=this.contextEpoch;
-    const color=new Image(),map=new Image();color.decoding='async';map.decoding='async';color.src=colorUrl;map.src=depthUrl;
-    const task=Promise.all([color.decode(),map.decode()]).then(()=>{
+    const task=Promise.all([this.pictures.pixels(colorUrl),this.pictures.pixels(depthUrl)]).then(([color,map])=>{
       if(this.destroyed||epoch!==this.contextEpoch||this.failed||gl!==this.gl)throw new Error('Obsolete GPU request');
-      const upload=(image:HTMLImageElement)=>{
+      const upload=(image:HTMLImageElement|ImageBitmap)=>{
         const texture=gl.createTexture()!;gl.bindTexture(gl.TEXTURE_2D,texture);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);return texture;
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);if('close' in image)image.close();return texture;
       };
       const pair={color:upload(color),depth:upload(map)};this.cache.set(key,pair);this.prune();return pair;
     }).finally(()=>this.pending.delete(key));
@@ -182,14 +216,33 @@ export class DepthParallax {
     }
     this.canvas.dataset.texturePairs=String(this.cache.size);
   }
-  prefetch(sources:{url:string;profile:DepthProfile}[]):void{
-    if(this.reduced.matches||!this.init())return;
-    for(const item of sources.slice(0,2)){
-      const p=item.profile;
-      void this.loadPair(p.background?.colorUrl??item.url,p.background?.depthUrl??p.depthUrl).catch(()=>{});
-      if(p.foreground)void this.loadPair(p.foreground.colorUrl,p.foreground.depthUrl).catch(()=>{});
-    }
+  private files({url,profile}:UpcomingPicture):string[]{
+    if(!profile||!this.depthReady())return [url];
+    const files=[profile.background?.colorUrl??url,profile.background?.depthUrl??profile.depthUrl];
+    if(profile.foreground)files.push(profile.foreground.colorUrl,profile.foreground.depthUrl);
+    return files;
   }
+  /** Download the coming frames in order; put the two nearest relief pairs on the GPU. */
+  prefetch(sources:UpcomingPicture[]):void{
+    const now=this.source?this.files({url:this.source,profile:this.profile}):[];
+    this.pictures.plan(now,sources.flatMap(item=>this.files(item)));
+    const generation=this.generation;
+    void (async()=>{
+      // The picture that should already be on screen gets the whole line first.
+      await Promise.all(now.map(url=>this.pictures.load(url))).catch(()=>{});
+      for(const item of sources.slice(0,2)){
+        if(this.destroyed||generation!==this.generation||!item.profile||!this.depthReady())continue;
+        await this.prepare(item).catch(()=>{});
+      }
+    })();
+  }
+  /** Resolves when the picture could be shown without waiting. */
+  async prepare(item:UpcomingPicture):Promise<void>{
+    const [color,map,frontColor,frontMap]=this.files(item);
+    if(!map){await this.pictures.load(color);return;}
+    await Promise.all([this.loadPair(color,map),frontColor&&frontMap?this.loadPair(frontColor,frontMap):undefined]);
+  }
+  observeIdle(ms:number):void{this.policy.observeIdle(ms);}
   private drawLayer(pair:Pair,camX:number,camY:number,cover:[number,number],strength:number,viewAspect:number,span:number[],center:number[],contain:boolean,foreground:boolean):void{
     const gl=this.gl!;
     gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,pair.color);
@@ -231,14 +284,22 @@ export class DepthParallax {
     const pos=`${position[0]*100}% ${position[1]*100}%`;
     if(this.lastFit!==fit){this.image.style.objectFit=fit;this.lastFit=fit;}
     if(this.lastPos!==pos){this.image.style.objectPosition=pos;this.lastPos=pos;}
-    if(disabled||this.image.hidden||this.image.parentElement?.hidden||document.hidden||this.reduced.matches||this.failed){this.hide();return;}
-    if(this.loading){this.image.dataset.depthActive='true';return;}
-    if(!this.pair||!this.profile||!this.gl){this.hide();return;}
-    if(w<=0||h<=0){this.hide();return;}
+    const drewLast=this.drewLast;this.drewLast=false;
+    // The director edits the source image itself.
+    if(disabled){this.policy.rest();this.hide();this.arrived();return;}
+    if(document.hidden){this.policy.rest();return;}
+    if(this.image.hidden||this.image.parentElement?.hidden||!this.source||w<=0||h<=0){this.policy.rest();this.hide();return;}
+    this.image.dataset.depthActive='true';
+    if(this.loading){this.policy.rest();return;}
+    const flat=this.flat.source===this.source&&(!this.pair||!this.policy.enabled);
+    if(flat&&(!this.profile||this.reduced.matches)){
+      this.showFlat(plainView(this.flat.aspect,viewAspect,position,contain),w,h,false);return;
+    }
+    if(!this.profile||!flat&&(!this.pair||!this.gl)){this.policy.rest();return;}
     const manual=now-this.lastPointer<1300;
     this.manualMix=depthControlBlend(this.manualMix,manual,dt);
     const mix=this.manualMix;
-    const isShipFlight=this.profile.flight==='ship'&&Boolean(this.fgPair&&this.profile.background&&this.profile.foreground);
+    const isShipFlight=this.profile.flight==='ship'&&Boolean((flat||this.fgPair)&&this.profile.background&&this.profile.foreground);
     const framing=contain?undefined:this.profile;
     const newShot=Boolean(motion&&motion.seed!==this.motionSeed);
     const ux=seek||newShot?this.tx:depthEase(this.ux,this.tx,dt);
@@ -256,6 +317,7 @@ export class DepthParallax {
       this.dirty ||= x!==this.x||y!==this.y||zoom!==this.zoom||panX!==this.panX||panY!==this.panY||fgX!==this.fgX||fgY!==this.fgY||fgZoom!==this.fgZoom||fgPanX!==this.fgPanX||fgPanY!==this.fgPanY;
       this.x=x;this.y=y;this.zoom=zoom;this.panX=panX;this.panY=panY;
       this.fgX=fgX;this.fgY=fgY;this.fgZoom=fgZoom;this.fgPanX=fgPanX;this.fgPanY=fgPanY;
+      if(flat){this.showFlat(plainView(this.flat.aspect,viewAspect,position,contain),w,h,contain);return;}
     }else{
       const restingZoom=framing?.motion==='drift'?(framing.zoom??1)*1.02:framing?.zoom??1.025;
       const motionFraming=framing?.motion==='drift'?{...framing,maxZoom:depthFramingZoom(this.profile.width/this.profile.height,viewAspect,this.profile.strength,Infinity,framing.safeY)}:framing;
@@ -270,6 +332,10 @@ export class DepthParallax {
       if(seek||newShot){this.motionSeed=motion?.seed??'';this.dirty=true;}
       this.dirty ||= x!==this.x||y!==this.y||zoom!==this.zoom||panX!==this.panX||panY!==this.panY;
       this.x=x;this.y=y;this.zoom=zoom;this.panX=panX;this.panY=panY;
+      if(flat){
+        this.showFlat(depthViewport(this.profile.width/this.profile.height,viewAspect,this.profile.strength,zoom,panX,panY,position,contain,framing?.safeY,composition,autoPanRangeX),w,h,contain);
+        return;
+      }
     }
     const css=this.image.style.cssText;
     if(this.canvas.style.cssText!==css){this.canvas.style.cssText=css;this.dirty=true;}
@@ -280,15 +346,35 @@ export class DepthParallax {
     this.lastDrawParams=drawParams;
     if(this.dirty||this.canvas.hidden){
       this.drawCurrentFrame(drawParams);
-      this.dirty=false;
-    }
-    this.canvas.hidden=false;this.image.dataset.depthActive='true';this.canvas.dataset.depthState='ready';this.canvas.dataset.depthSource=this.source;
+      this.dirty=false;this.drewLast=true;
+      if(drewLast&&this.policy.enabled){this.policy.frame(dt*1000);if(!this.policy.enabled)this.useFlat();}
+    }else this.policy.rest();
+    this.canvas.hidden=false;this.flat.element.hidden=true;this.canvas.dataset.depthState='ready';this.canvas.dataset.depthMode='depth';this.canvas.dataset.depthSource=this.source;
     this.canvas.dataset.camera=`${this.x.toFixed(3)},${this.y.toFixed(3)}`;
     this.canvas.dataset.motion=manual?'cursor':'automatic';this.canvas.dataset.zoom=this.zoom.toFixed(4);
     this.canvas.dataset.controlBlend=this.manualMix.toFixed(4);
     this.canvas.dataset.fit=contain?'contain':'cover';
+    this.arrived();
   }
-  snapshot():HTMLCanvasElement|undefined{
+  private showFlat(view:Parameters<FlatPicture['place']>[1],w:number,h:number,letterbox:boolean):void{
+    this.flat.place(this.image.style.cssText,view,w,h,letterbox);
+    this.flat.element.hidden=false;this.canvas.hidden=true;
+    if(!this.policy.enabled&&this.cache.size)this.release();
+    this.canvas.dataset.depthMode=this.profile?'flat '+(this.policy.reason||(this.reduced.matches?'reduced-motion':'unavailable')):'flat no-map';
+    this.arrived();
+  }
+  private arrived():void{
+    if(this.shown===this.source)return;
+    this.shown=this.source;this.image.dataset.shown=this.source;this.onShown?.();
+  }
+  /** Relief is off for good: give its video memory back. */
+  private release():void{
+    this.pair=undefined;this.fgPair=undefined;
+    for(const pair of this.cache.values()){this.gl?.deleteTexture(pair.color);this.gl?.deleteTexture(pair.depth);}
+    this.cache.clear();this.canvas.width=1;this.canvas.height=1;this.canvas.dataset.texturePairs='0';
+  }
+  snapshot():HTMLElement|undefined{
+    if(!this.flat.element.hidden)return this.flat.element.cloneNode(true) as HTMLElement;
     if(this.canvas.hidden||!this.pair||!this.lastDrawParams)return undefined;
     try{
       // Re-draw into WebGL canvas in the same frame so preserveDrawingBuffer:false stays valid.
@@ -302,7 +388,7 @@ export class DepthParallax {
       return copy;
     }catch{return undefined;}
   }
-  private hide():void{this.canvas.hidden=true;delete this.image.dataset.depthActive;}
+  private hide():void{this.canvas.hidden=true;this.flat.element.hidden=true;delete this.image.dataset.depthActive;}
   destroy():void{
     this.destroyed=true;this.generation++;this.contextEpoch++;this.loading=false;this.hide();
     this.resizeObserver?.disconnect();
@@ -310,6 +396,6 @@ export class DepthParallax {
     this.canvas.removeEventListener('webglcontextlost',this.contextLost);this.canvas.removeEventListener('webglcontextrestored',this.contextRestored);
     this.reduced.removeEventListener('change',this.motionChanged);
     if(this.gl){for(const pair of this.cache.values()){this.gl.deleteTexture(pair.color);this.gl.deleteTexture(pair.depth);}this.gl.deleteProgram(this.program??null);this.gl.deleteBuffer(this.buffer??null);this.gl.getExtension('WEBGL_lose_context')?.loseContext();}
-    this.cache.clear();this.canvas.remove();
+    this.cache.clear();this.canvas.remove();this.flat.element.remove();
   }
 }
