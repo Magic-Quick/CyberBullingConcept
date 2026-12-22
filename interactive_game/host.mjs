@@ -64,7 +64,7 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny42';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny43';
 const HOST_FILM_POS_KEY = 'plbx_host_film_pos_v1';
 let chroniclesMounted = false;
 let pendingRubric = null;
