@@ -119,6 +119,10 @@ body {
 
 /* Pill Buttons */
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   border-radius: 40px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -128,6 +132,18 @@ body {
   letter-spacing: -0.01em;
   padding: 9px 17px;
   transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+}
+
+.ui-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
 }
 
 .btn-sm {
@@ -154,6 +170,46 @@ body {
   background: linear-gradient(175deg, #ffd836, #ff7314);
   border-color: rgba(255, 230, 160, 0.8);
   box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.65), 0 6px 26px rgba(255, 116, 0, 0.52);
+}
+
+.btn:disabled,
+.btn-primary:disabled {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.36);
+  box-shadow: none;
+  text-shadow: none;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.admin-toggle-label input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border-radius: 4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-toggle-label input[type="checkbox"]:checked {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.admin-toggle-label input[type="checkbox"]:checked::after {
+  content: '';
+  width: 7px;
+  height: 4px;
+  border-left: 1.8px solid #0b0810;
+  border-bottom: 1.8px solid #0b0810;
+  transform: rotate(-45deg) translate(0.5px, -0.5px);
 }
 
 .btn-amber {
@@ -192,9 +248,9 @@ body {
 }
 
 .badge-cyan {
-  background: rgba(255, 182, 38, 0.14);
-  border-color: rgba(255, 182, 38, 0.42);
-  color: #ffd291;
+  background: rgba(20, 16, 32, 0.78);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
 }
 
 .badge-green {
@@ -266,9 +322,9 @@ body {
 
 .lord-banner {
   border-radius: 16px;
-  background: rgba(24, 19, 36, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-left: 4px solid #ffb626;
+  background: linear-gradient(115deg, rgba(28, 22, 42, 0.92), rgba(20, 17, 30, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
 }
 
 .question-box {
@@ -342,18 +398,17 @@ body {
   font-family: Onest, Body, sans-serif;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   text-transform: none;
-  color: #ffd291;
+  color: #ffffff;
   border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
 .team-column {
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-top: 3px solid var(--team);
-  padding: 10px 12px 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--team) 10%, rgba(255, 255, 255, 0.03)), rgba(255, 255, 255, 0.025));
+  border: 1px solid color-mix(in srgb, var(--team) 36%, rgba(255, 255, 255, 0.12));
+  padding: 11px 13px 12px;
 }
 
 .player-row {
@@ -401,26 +456,47 @@ body {
 }
 
 .host-admin-bar {
-  background: linear-gradient(115deg, rgba(28, 21, 40, 0.96), rgba(22, 18, 32, 0.96));
+  background: linear-gradient(115deg, rgba(24, 19, 34, 0.96), rgba(18, 15, 26, 0.96));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-top: 1px solid rgba(255, 182, 38, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding: 10px 24px;
 }
 
 .admin-bar-title {
-  border-radius: 999px;
-  background: rgba(255, 182, 38, 0.14);
-  border: 1px solid rgba(255, 182, 38, 0.42);
-  color: #ffd291;
-  padding: 4px 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 0 4px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.host-admin-bar #playersBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: 0;
+  padding: 0 6px;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 500;
+}
+
+.host-admin-bar #playersBadge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0.85;
 }
 
 .score-control {
-  color: #ffd291;
-  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
 }
 
 .score-control .btn {
@@ -692,11 +768,153 @@ body {
   overflow: hidden;
 }
 
+.pb-cinema:fullscreen .ny-stage-wrap {
+  width: 100%;
+  height: 100%;
+}
+
+.pb-cinema:fullscreen .ny-wing,
+.pb-cinema:fullscreen .ny-frame-overlay,
+.pb-cinema:fullscreen .ny-branch {
+  display: none !important;
+}
+
 .pb-cinema:fullscreen .stage-frame {
   height: 100%;
   max-height: none !important;
   border-radius: 0 !important;
   border: 0;
+}
+
+/* ==================== NEW YEAR GRIMDARK FRAME & WINGS ==================== */
+body {
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 52% 420px at 50% 300px, rgba(64, 42, 34, 0.28), transparent 72%),
+    radial-gradient(ellipse 40% 420px at 26% 320px, rgba(164, 72, 24, 0.16), transparent 65%),
+    radial-gradient(ellipse 40% 420px at 74% 320px, rgba(164, 72, 24, 0.16), transparent 65%),
+    #07070d;
+}
+
+.ny-stage-wrap {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+.ny-stage-wrap .stage-frame {
+  position: relative;
+  z-index: 2;
+  border-radius: 12px;
+  border: 1px solid rgba(110, 128, 158, 0.22);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+}
+
+.ny-stage-wrap .stage-header {
+  padding: 20px 26px 0;
+}
+
+.ny-stage-wrap #phaseBadge {
+  background: rgba(24, 20, 14, 0.84);
+  border-color: rgba(236, 188, 96, 0.42);
+  color: #f6d591;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.ny-stage-wrap .stage-bottom {
+  padding-inline: 24px;
+  padding-bottom: 18px;
+}
+
+.ny-wing {
+  position: absolute;
+  top: -3.5%;
+  bottom: -6.5%;
+  width: clamp(115px, 14.5%, 205px);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  opacity: 0.96;
+}
+
+.ny-wing-left {
+  right: calc(100% - 14px);
+  background-image: url('theme-newyear/wing-left.webp');
+}
+
+.ny-wing-right {
+  left: calc(100% - 14px);
+  background-image: url('theme-newyear/wing-right.webp');
+}
+
+.ny-frame-overlay {
+  position: absolute;
+  inset: -2.6% -1.65% -2.6% -1.65%;
+  pointer-events: none;
+  user-select: none;
+  z-index: 14;
+  background: url('theme-newyear/stage-frame-metal.webp') center / 100% 100% no-repeat;
+}
+
+.ny-branch {
+  position: absolute;
+  top: -1.5%;
+  width: 28.5%;
+  aspect-ratio: 244 / 170;
+  pointer-events: none;
+  user-select: none;
+  z-index: 4;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.ny-branch-left {
+  left: -1.2%;
+  background-image: url('theme-newyear/branch-left.webp');
+}
+
+.ny-branch-right {
+  right: -1.2%;
+  background-image: url('theme-newyear/branch-right.webp');
+}
+
+.host-workspace {
+  width: min(100%, 1180px);
+  padding-top: 18px;
+}
+
+.host-sidebar {
+  position: relative;
+  z-index: 5;
+  margin-top: 6px;
+}
+
+@media (max-width: 1260px) {
+  .ny-wing {
+    width: clamp(72px, 9.5vw, 130px);
+    opacity: 0.85;
+  }
+}
+
+@media (max-width: 980px) {
+  .ny-wing {
+    display: none;
+  }
+  .ny-stage-wrap .stage-header {
+    padding: 14px 16px 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .ny-frame-overlay {
+    inset: -1.8% -1.2%;
+  }
+  .ny-branch {
+    width: 34%;
+    top: -2.2%;
+  }
 }
 
 .pb-cinema:fullscreen #bar {
