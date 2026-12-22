@@ -43,6 +43,16 @@ test('a single letter remembers its chosen cell and overflow is not silently tru
   draft.startAt(2);
   draft.update('л');
   assert.equal(draft.submission(Array(8).fill('')).index, 2);
-  draft.update('демоблил');
+  draft.update('демобли');
   assert.equal(draft.submission(Array(8).fill('')).overflow, true);
+});
+
+test('a full-length word goes in from the first cell whichever cell was chosen', () => {
+  const draft = new WordGuessDraft(8);
+  draft.startAt(2);
+  draft.update('демоблил');
+  const answer = draft.submission(Array(8).fill(''));
+  assert.equal(answer.overflow, false);
+  assert.equal(answer.incomplete, false);
+  assert.equal(answer.value, 'ДЕМОБЛИЛ');
 });
