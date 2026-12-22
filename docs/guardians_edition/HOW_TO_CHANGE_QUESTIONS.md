@@ -41,7 +41,7 @@
    ```bash
    npm --prefix repo run build:new-year:silent
    ```
-4. Сжать картинки:
+4. Сжать картинки и видео (уже сжатые берутся из последней закоммиченной сборки, сжимается только новое):
    ```bash
    node repo/tools/webp_frames.mjs repo/dist-new-year
    ```
