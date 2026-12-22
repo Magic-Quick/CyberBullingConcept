@@ -271,9 +271,10 @@ export class LiveGameTransport {
     });
   }
 
-  async vote({ role, playerId, optionId }) {
-    if(this.room && !this.room.host) return this.room.request({type:'vote',optionId});
+  async vote({ role, playerId, optionId, key }) {
+    if(this.room && !this.room.host) return this.room.request({type:'vote',optionId,key});
     if (this.mode === 'live') {
+      if (role !== 'host' && !this.connectionId) return {ok:false,code:'OFFLINE',error:'Нет связи с игровым сервером.'};
       return this.fetchJson('/api/vote', {
         method: 'POST',
         body: JSON.stringify({ role, playerId, optionId, connectionId:this.connectionId }),
@@ -281,7 +282,7 @@ export class LiveGameTransport {
     }
     const st = this.loadLocalState();
     const voterId = role === 'host' ? 'host' : playerId;
-    const res = submitVote(st, voterId, optionId);
+    const res = submitVote(st, voterId, optionId, key);
     if (res.ok) { resolveEmbeddedWhenReady(st,this.room?.online()); this.saveLocalState(st); }
     return res;
   }

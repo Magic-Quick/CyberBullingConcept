@@ -22,6 +22,7 @@ export function createInitialState(whitelistConfig = { strictMode: false, names:
     nextPlayerNumber: 1,
     pickedPlayerIds: [],
     selectedPlayer: null, // { id, number, name, reason }
+    ask: 0, // grows each time the votes start from zero; see voteKey
     votes: {}, // voterId ('host' or player.id) -> optionId ('A'|'B'|'C'|'D')
     poleState: null, // { word, revealedLetters:[], wrongLetters:[], maxMistakes, solved, failed }
     countdown: {
@@ -223,7 +224,7 @@ export function startRound(state, index) {
   if (round.type==='chgk') return startPrologue(state,'experts');
   state.phase = 'round_active';
   state.roundIndex = index;
-  state.votes = {};
+  askAgain(state);
   state.selectedPlayer = null;
   state.tieBreak = null;
   state.roundResult = null;
@@ -270,11 +271,24 @@ function rememberVote(state,id,text) {
     log.push({id,name,text,at:Date.now()});
 }
 
-export function submitVote(state, voterId, optionId) {
+// Names one opening of one question. A remote sends it back with the answer.
+export function voteKey(state) {
+  return `${state.sessionId}:${state.ask ?? 0}`;
+}
+
+function askAgain(state) {
+  state.votes = {};
+  state.ask = (state.ask ?? 0) + 1;
+}
+
+export function submitVote(state, voterId, optionId, key) {
+  // Remotes before ny45 send no key.
+  if (key !== undefined && key !== voteKey(state))
+    return {ok:false,code:'CLOSED',error:'Вопрос уже закрылся.'};
   const game = state.embeddedGame;
   if (state.phase==='prologue' && game?.kind==='input' && ['chgk','pole_chudes'].includes(game.show)) {
     if (!state.players.some(p=>p.id===voterId) || optionId?.key!==game.key)
-      return {ok:false,error:'Вопрос уже сменился. Обновите пульт.'};
+      return {ok:false,code:'CLOSED',error:'Вопрос уже сменился. Обновите пульт.'};
     const raw=optionId?.text;
     if (typeof raw!=='string' || raw.length>80 || !answerKey(raw))
       return {ok:false,error:'Введите ответ длиной до 80 символов.'};
@@ -292,7 +306,7 @@ export function submitVote(state, voterId, optionId) {
     && !state.embeddedGame.tieBreak;
 
   if (state.phase !== 'round_active' && !isEmbeddedChoices) {
-    return { ok: false, error: 'Голосование сейчас закрыто.' };
+    return { ok: false, code: 'CLOSED', error: 'Голосование сейчас закрыто.' };
   }
   const round = getCurrentRound(state);
   const options = isEmbeddedChoices ? state.embeddedGame.options : (round && round.options);
@@ -386,7 +400,7 @@ export function syncEmbeddedGame(state, payload) {
       state.embeddedGame.tieBreak = null;
       state.embeddedGame.resolvedOptionId = null;
       state.embeddedGame.decidedBy = null;
-      state.votes = {};
+      askAgain(state);
       state.tieBreak = null;
       state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
       state.lordSpeech = 'Неверно! Голосуйте за оставшиеся варианты.';
@@ -412,7 +426,7 @@ export function syncEmbeddedGame(state, payload) {
     resolvedOptionId: null,
     decidedBy: null,
   };
-  state.votes = {};
+  askAgain(state);
   state.tieBreak = null;
   state.selectedPlayer = null;
   state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
@@ -760,6 +774,7 @@ export function buildPublicSnapshot(state, onlineSet = null) {
     phase: state.phase,
     prologueStage: state.prologueStage,
     roundIndex: state.roundIndex,
+    voteKey: voteKey(state),
     totalRounds: ROUNDS.length,
     score: state.score,
     maxScore: state.maxScore,

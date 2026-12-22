@@ -1,6 +1,7 @@
 import { LiveGameTransport } from './shared/transport.mjs?v=ny44';
 import { ENDINGS } from './shared/game_data.mjs?v=ny44';
 import { TEAMS } from './shared/teams.mjs?v=ny44';
+import { createBallot, ballotText } from './shared/ballot.mjs?v=ny44';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 
 const TOKEN_KEY = 'plbx_live_player_token_v1';
@@ -10,7 +11,6 @@ const transport = new LiveGameTransport();
 const depthView = new PlayerDepthParallax();
 let myPlayer = null;
 let myToken = localStorage.getItem(TOKEN_KEY) || '';
-let myLocalChoiceByRound = {};
 let countdownTimer = null;
 let countdownKey = '';
 let lastSnap = null;
@@ -27,18 +27,20 @@ const playView = document.getElementById('playView');
 const registerForm = document.getElementById('registerForm');
 const slackNameInput = document.getElementById('slackNameInput');
 const registerError = document.getElementById('registerError');
+const playerNotice = document.getElementById('playerNotice');
+
+// The answer and its delivery live in ballot.mjs; the screens only show ballot.view().
+const ballot = createBallot({
+  send: (answer, key) => transport.vote({ role: 'player', playerId: myPlayer?.id, optionId: answer, key }),
+  onChange: () => { if (lastSnap) renderPlayerScreen(lastSnap); },
+});
 
 // Issue #6: Persistent delegated click handler so incoming snapshots never drop clicks.
-playView.addEventListener('click', async (event) => {
+playView.addEventListener('click', (event) => {
   const btn = event.target?.closest?.('button[data-opt]');
   if (!btn || btn.disabled || !myPlayer || !activeVoteContext || activeVoteContext.locked) return;
   const optionId = btn.dataset.opt;
-  if (!optionId) return;
-  const { roundKey } = activeVoteContext;
-  myLocalChoiceByRound[roundKey] = optionId;
-  if (lastSnap) renderPlayerScreen(lastSnap);
-  const res = await transport.vote({ role: 'player', playerId: myPlayer.id, optionId });
-  if (res.ok && lastSnap) renderPlayerScreen(lastSnap);
+  if (optionId) ballot.choose(optionId);
 });
 
 function escapeHtml(str) {
@@ -88,6 +90,8 @@ function clearRegisteredPlayer() {
   currentBgLayer = null;
   currentBgSrc = '';
   activeVoteContext = null;
+  ballot.reset();
+  playerNotice.classList.add('hidden');
   syncCountdown(null);
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(PLAYER_KEY);
@@ -192,7 +196,11 @@ function syncContest(snap) {
 
 let contestQuestion = '';
 function renderPlayerScreen(snap) {
+  ballot.sync(snap);
   renderPlayerScreenBody(snap);
+  const { notice } = ballot.view();
+  playerNotice.textContent = notice;
+  playerNotice.classList.toggle('hidden', !notice || !myPlayer);
   syncContest(snap);
   // A new question must be seen even by someone writing in the contest panel.
   const question = snap.embeddedGame?.key || '';
@@ -209,6 +217,17 @@ function renderPlayerScreen(snap) {
     currentBgSrc = src;
     depthView.mount(bgLayer, src);
   }
+}
+
+// The typed text stays in its field; only the status line and the button change.
+function updateExpertForm() {
+  const form = playView.querySelector('#expertForm');
+  const vote = ballot.view();
+  const send = form.querySelector('button'), status = form.querySelector('output');
+  const text = ballotText(vote) || 'Окончательный ответ даёт ведущий';
+  if (status.textContent !== text) status.textContent = text;
+  send.disabled = vote.status === 'sending';
+  send.textContent = vote.status === 'accepted' ? 'Изменить' : 'Отправить';
 }
 
 function renderPlayerScreenBody(snap) {
@@ -276,15 +295,15 @@ function renderPlayerScreenBody(snap) {
 
       if (eg.kind === 'choices' && Array.isArray(eg.options) && eg.options.length > 0) {
         const roundKey = `${snap.sessionId}:emb:${eg.key}:${eg.attemptSig || ''}`;
-        const myChoice = myLocalChoiceByRound[roundKey] || null;
+        const myVote = ballot.view();
         const locked = Boolean(eg.resolvedOptionId || eg.tieBreak);
-        activeVoteContext = { roundKey, locked };
+        activeVoteContext = { locked };
 
         const bannerText = eg.tieBreak
           ? '⚖️ Голоса разделились почти поровну — решающее слово за Ведущим!'
           : (eg.resolvedOptionId
-            ? `✓ Выбран вариант ${eg.resolvedOptionId}`
-            : (myChoice ? `Ваш голос засчитан: вариант ${myChoice}` : (snap.lordSpeech || 'Голосуйте на своём пульте!')));
+            ? `✓ Выбран вариант ${eg.resolvedOptionId}${myVote.status === 'closed' ? '. ' + ballotText(myVote) : ''}`
+            : (ballotText(myVote) || snap.lordSpeech || 'Голосуйте на своём пульте!'));
 
         const optSig = eg.options.map((o) => `${o.id}:${o.label}`).join('|');
         const screenKey = `emb-choices:${roundKey}:${showFormat}:${bgSrc}:${eg.contextImage || ''}:${eg.question || ''}:${optSig}`;
@@ -337,7 +356,7 @@ function renderPlayerScreenBody(snap) {
         playView.querySelectorAll('button[data-opt]').forEach((btn) => {
           const optId = btn.dataset.opt;
           btn.disabled = locked;
-          btn.classList.toggle('selected', myChoice === optId);
+          btn.classList.toggle('selected', myVote.answer === optId && myVote.status !== 'closed');
           btn.classList.toggle('result-correct', eg.resolvedOptionId === optId);
         });
         return;
@@ -349,7 +368,7 @@ function renderPlayerScreenBody(snap) {
         syncCountdown(null);
         const key=JSON.stringify([snap.sessionId,eg.key,myPlayer.id]);
         currentScreenKey = `emb-input:${key}`;
-        if (playView.querySelector('#expertForm')?.dataset.key===key) return;
+        if (playView.querySelector('#expertForm')?.dataset.key===key) return updateExpertForm();
         playView.innerHTML=`
           <section class="player-stage-frame" data-show="${showFormat}">
             <div class="player-bg-layer"><img src="${escapeHtml(bgSrc)}" alt=""></div>
@@ -366,21 +385,13 @@ function renderPlayerScreenBody(snap) {
           </section>`;
         const form=playView.querySelector('#expertForm');
         form.dataset.key=key;
-        const field=form.querySelector('input'), send=form.querySelector('button'), status=form.querySelector('output');
-        form.onsubmit=async event=>{
+        const field=form.querySelector('input'), send=form.querySelector('button');
+        form.onsubmit=event=>{
           event.preventDefault();
           const text=field.value.trim();
-          if(!text||send.disabled)return;
-          send.disabled=true;
-          status.textContent='Отправляем…';
-          try{
-            const result=await transport.vote({role:'player',playerId:myPlayer.id,optionId:{key:eg.key,text}});
-            status.textContent=result.ok?'Ведущий получил вашу версию «'+text+'»':result.error;
-            if(result.ok)send.textContent='Изменить';
-          }catch{status.textContent='Нет связи. Попробуйте ещё раз.'}
-          finally{send.disabled=false;}
+          if(text&&!send.disabled)ballot.choose({key:eg.key,text});
         };
-        return;
+        return updateExpertForm();
       }
 
       // Embedded letter game
@@ -507,11 +518,11 @@ function renderPlayerScreenBody(snap) {
 
     // Vote rounds: same stage view as Host, WITHOUT vote counts or percentage bars
     const roundKey = `${snap.sessionId}:${round.id}`;
-    const myChoice = myLocalChoiceByRound[roundKey] || null;
+    const myVote = ballot.view();
     const locked = snap.phase !== 'round_active';
     const isTie = snap.phase === 'round_tiebreak';
     const isResult = snap.phase === 'round_result';
-    activeVoteContext = { roundKey, locked };
+    activeVoteContext = { locked };
 
     const screenKey = `round-vote:${roundKey}`;
     if (currentScreenKey !== screenKey) {
@@ -564,7 +575,7 @@ function renderPlayerScreenBody(snap) {
 
     playView.querySelectorAll('button[data-opt]').forEach((btn) => {
       const optId = btn.dataset.opt;
-      const isSelected = myChoice === optId;
+      const isSelected = myVote.answer === optId && myVote.status !== 'closed';
       let isCorrect = false;
       let isWrong = false;
       if (isResult && snap.roundResult) {
@@ -585,7 +596,7 @@ function renderPlayerScreenBody(snap) {
         ? '<div class="badge badge-amber" style="justify-content:center; align-self:center;">⚖️ Голоса почти поровну — решает Ведущий!</div>'
         : (isResult
           ? `<div class="badge ${snap.roundResult?.isCorrect ? 'badge-green' : 'badge-red'}" style="justify-content:center; align-self:center;">${snap.roundResult?.isCorrect ? '✅ КОМАНДА УГАДАЛА (+1 БАЛЛ)' : '❌ ПРОМАХ'}</div>`
-          : (myChoice ? `<div class="mono" style="text-align:center; font-size:12px; color:var(--cyan);">Ваш голос засчитан: вариант ${myChoice}</div>` : ''));
+          : (myVote.status ? `<div class="mono" style="text-align:center; font-size:12px; color:var(--cyan);">${escapeHtml(ballotText(myVote))}</div>` : ''));
       if (statusEl.dataset.html !== statusHtml) {
         statusEl.dataset.html = statusHtml;
         statusEl.innerHTML = statusHtml;
@@ -636,6 +647,7 @@ function finishLogin(res) {
   }
   showRegisterError('');
   setRegisteredPlayer(res.player, res.token);
+  ballot.connected(res.vote);
   contest?.reconnected();
   if (lastSnap?.players?.some(p=>p.id===myPlayer.id)) renderPlayerScreen(lastSnap);
 }

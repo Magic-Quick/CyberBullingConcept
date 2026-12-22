@@ -1275,6 +1275,8 @@ html, body {
 #expertForm {display:grid;gap:8px;padding:14px;background:#081615f5;border:1px solid #b59853;color:#fff}
 #expertForm div {display:flex;gap:8px;flex-wrap:wrap}
 #expertText {min-width:0;flex:1 1 145px;font:18px system-ui;background:#060c10;color:#fff;border:1px solid #42746a;padding:10px}
+.player-notice {padding:10px 14px;border:1px solid var(--amber);background:var(--amber-soft);color:#fde68a;font:15px/1.4 system-ui}
+.player-notice.hidden {display:none}
 #expertForm output {color:var(--cyan);font:14px system-ui;overflow-wrap:anywhere}
 
 /* ==================== TEAMS ==================== */

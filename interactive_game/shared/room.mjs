@@ -1,8 +1,9 @@
 import {connectRelay} from './relay.mjs?v=ny44';
 const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
-import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady} from './engine.mjs?v=ny44';
+import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=ny44';
 
 const PING_INTERVAL_MS = 3000;
+const SEAT_WAIT_MS = 15000;
 const ONLINE_FRESH_MS = 10000;
 const LINK_DROP_MS = 35000;
 const PUBLISH_THROTTLE_MS = 220;
@@ -152,7 +153,7 @@ export class BrowserRoom {
       }
       else {
         this.status('LIVE', true);
-        if (this.identity) this.register(this.identity.name,this.identity.token).then(result=>this.transport.onResume?.(result));
+        if (this.identity) this.resume(link);
         this.ready();
       }
     });
@@ -162,7 +163,7 @@ export class BrowserRoom {
         if (link.playerId) this.publish();
       } else if (this.link === link) {
         this.link = null;
-        for (const finish of [...this.pending.values()]) finish({ok:false,error:'Связь прервана'});
+        for (const finish of [...this.pending.values()]) finish({ok:false,code:'OFFLINE',error:'Связь прервана. Повторите попытку.'});
         retry('Переподключение…');
       }
     };
@@ -186,7 +187,8 @@ export class BrowserRoom {
         result = registerPlayer(this.state,current?.name ?? msg.name,current?.token ?? msg.token,[],online);
         if (result.ok) {
           link.playerId = result.player.id;
-          result = {ok:true,player:result.player,token:result.token};
+          result = {ok:true,player:result.player,token:result.token,
+            vote:{key:voteKey(this.state),answer:this.state.votes[link.playerId] ?? null}};
           this.contest?.reconnect(link.playerId);
         }
       } else if (msg.type === 'vote' && link.playerId && msg.optionId?.contest) {
@@ -196,7 +198,7 @@ export class BrowserRoom {
         this.save();
         return link.send({type:'reply',id:msg.id,result});
       } else if (msg.type === 'vote' && link.playerId) {
-        result = submitVote(this.state,link.playerId,msg.optionId);
+        result = submitVote(this.state,link.playerId,msg.optionId,msg.key);
         if (result.ok) resolveEmbeddedWhenReady(this.state,this.online());
       } else return;
       link.send({type:'reply',id:msg.id,result});
@@ -294,8 +296,20 @@ export class BrowserRoom {
     return result;
   }
 
+  // The link is back: take the same seat again. No reply is not a refusal, and
+  // the seat may look busy until the host notices that the old link is dead.
+  async resume(link) {
+    const until = Date.now() + SEAT_WAIT_MS;
+    while (this.link === link && this.identity) {
+      const result = await this.register(this.identity.name,this.identity.token);
+      if (this.link !== link) return;
+      if (result.code === 'NAME_IN_USE' && Date.now() < until) await new Promise(resolve=>setTimeout(resolve,2000));
+      else if (result.code !== 'OFFLINE') return this.transport.onResume?.(result);
+    }
+  }
+
   request(msg) {
-    const error = {ok:false,error:'Нет связи с ведущим. Повторите попытку.'};
+    const error = {ok:false,code:'OFFLINE',error:'Нет связи с ведущим. Повторите попытку.'};
     if (!this.link?.open) return Promise.resolve(error);
     const id = ++this.seq;
     return new Promise(resolve => {
