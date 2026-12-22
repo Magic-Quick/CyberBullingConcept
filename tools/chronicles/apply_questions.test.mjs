@@ -105,6 +105,9 @@ test('плохая таблица не трогает файл, проверка
   const project = path.join(folder, 'project.md'), bad = path.join(folder, 'bad.csv'), good = path.join(folder, 'good.csv');
   fs.writeFileSync(project, markdown); fs.writeFileSync(bad, one(choice({ answer: '' }))); fs.writeFileSync(good, example);
   const cli = (...args) => spawnSync(process.execPath, [script, ...args, '--project', project], { encoding: 'utf8' });
+  const lost = cli(path.join(folder, 'нет.csv'));
+  assert.equal(lost.status, 1);
+  assert.match(lost.stderr, /^Файл не найден: .*нет\.csv\n$/);
   const refused = cli(bad);
   assert.equal(refused.status, 1);
   assert.match(refused.stderr, /ничего не изменено[^]*Строка 2: нет правильного ответа/);

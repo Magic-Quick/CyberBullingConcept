@@ -344,6 +344,11 @@ function main(argv) {
   const projectFile = option('--project') ?? PROJECT, voiceFile = option('--voice');
   const dry = argv.includes('--dry'), table = path.resolve(argv.find(a => !a.startsWith('--')) ?? TABLE);
   const list = voiceFile ?? table.replace(/\.csv$/i, '') + '_VOICE_TODO.csv';
+  for (const file of [table, projectFile]) if (!fs.existsSync(file)) {
+    console.error(`Файл не найден: ${shown(file)}`);
+    process.exitCode = 1;
+    return;
+  }
   const markdown = fs.readFileSync(projectFile, 'utf8');
   const { errors, report, silent, changed, markdown: next } = convert(markdown, decodeTable(fs.readFileSync(table)));
   if (errors.length) {
