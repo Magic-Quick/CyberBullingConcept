@@ -845,3 +845,10 @@ test('the musical finale follows the film automatically and occupies the final s
   assert.ok(activeClips(p,'SONG',1).some(c=>c.kind==='frame'));
   assert.ok(activeClips(p,'SONG',1).some(c=>c.kind==='subtitle'));
 });
+
+test('the last wrong vote of a New Year round keeps the reaction of the chosen option', () => {
+  const reactions={'wrong.B':['R1.ШУТКА_Б'],wrong:['R1.НЕВЕРНО']},last={event:'exhausted',final:true,optionId:'B'};
+  assert.deepEqual(reactionCandidates({id:'NY-R1',reactions},last),['R1.ШУТКА_Б']);
+  assert.deepEqual(reactionCandidates({id:'NY-R1',reactions},{...last,optionId:'C'}),['COMMON.ЛИМИТ']);
+  assert.deepEqual(reactionCandidates({id:'I-03',reactions},last),['COMMON.ЛИМИТ']);
+});
