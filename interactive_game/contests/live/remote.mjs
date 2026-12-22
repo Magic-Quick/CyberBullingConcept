@@ -1,12 +1,12 @@
 // The contest on a player's remote. play.mjs loads this file when the first
 // contest starts and gives it one empty element.
 
-import { createRemoteClient } from '../core/remote-client.mjs?v=ny44';
-import { h } from '../core/dom.mjs?v=ny44';
-import { mountPixelRemote } from '../pixel/remote-view.mjs?v=ny44';
-import { mountStandupRemote } from '../standup/remote-view.mjs?v=ny44';
-import { loadStyles } from './styles.mjs?v=ny44';
-import { theme } from './rules.mjs?v=ny44';
+import { createRemoteClient } from '../core/remote-client.mjs?v=ny46';
+import { h } from '../core/dom.mjs?v=ny46';
+import { mountPixelRemote } from '../pixel/remote-view.mjs?v=ny46';
+import { mountStandupRemote } from '../standup/remote-view.mjs?v=ny46';
+import { loadStyles } from './styles.mjs?v=ny46';
+import { theme } from './rules.mjs?v=ny46';
 
 const MOUNT = { pixel: mountPixelRemote, standup: mountStandupRemote };
 
@@ -23,6 +23,7 @@ export async function joinContest({ root, teams, act }) {
     const fold = on => {
       root.classList.toggle('is-open', on);
       toggle.setAttribute('aria-expanded', String(on));
+      if (!on) document.activeElement?.closest?.('#contestView')?.querySelector('.joke-input')?.blur();   // closes the phone's keyboard
     };
     toggle.addEventListener('click', () => fold(!root.classList.contains('is-open')));
     root.replaceChildren(toggle, screen);

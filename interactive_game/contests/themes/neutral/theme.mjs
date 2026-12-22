@@ -11,7 +11,7 @@ export default {
   id: 'neutral',
   lord: { name: 'ИИ-Лорд', title: 'Ведущий конкурса' },
 
-  // Цвета сцены и пульта: те же, что в shared/styles.css.
+  // Цвета сцены ведущего: те же, что в shared/styles.css. Цвета пульта — в shared/remote-theme.css.
   css: {
     '--contest-bg': '#0A0D14',
     '--contest-fg': '#F1F5F9',

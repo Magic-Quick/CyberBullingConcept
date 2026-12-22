@@ -120,7 +120,7 @@ act(contest, pixel, { role: 'player', id }, { type: 'submit', payload: { px } },
 
 ## Экраны
 
-Экраны тоже не зависят от сеттинга: подписи берутся из `core/messages.ru.mjs` (`UI`, тема может заменить через `theme.ui`), содержание — из пакета темы, оформление — `core/contest.css` и переменные `--contest-*`.
+Экраны тоже не зависят от сеттинга: подписи берутся из `core/messages.ru.mjs` (`UI`, тема может заменить через `theme.ui`), содержание — из пакета темы, оформление сцены — `core/contest.css` и переменные `--contest-*`. Пульт рисуется внутри консоли (`shared/remote.css`), его цвета и шрифты — в `shared/remote-theme.css`.
 
 | Файл | Что это |
 |---|---|

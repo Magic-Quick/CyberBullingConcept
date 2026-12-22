@@ -1,0 +1,61 @@
+/* ПУЛЬТ УЧАСТНИКА: ВЕСЬ ВНЕШНИЙ ВИД. ЭТОТ ФАЙЛ МЕНЯЮТ ДИЗАЙНЕРЫ.
+
+   Что можно менять: только значения справа от двоеточия. Имена слева не трогайте.
+   Слова и картинки экрана (логотип, лобби) лежат рядом, в remote-words.mjs.
+   Слова, рисунки и палитра конкурсов — в contests/themes/neutral/theme.mjs.
+
+   Как проверить:
+     1. node interactive_game/server.mjs
+     2. экран ведущего:  http://127.0.0.1:8890/interactive_game/host.html
+        пульт:           http://127.0.0.1:8890/interactive_game/play.html
+     3. посмотрите пульт на 360×640, 390×844 и повёрнутым набок: вопрос, четыре
+        варианта и кнопки должны быть видны без прокрутки.
+     Конкурсы отдельно, с ботами вместо игроков:
+        http://127.0.0.1:8890/interactive_game/contests/dev/harness.html?theme=neutral&contest=pixel   (или standup)
+
+   Расположение и размеры — в remote.css, туда заходить не нужно. */
+
+/* Шрифт с кириллицей. Чтобы сменить: поставьте другую ссылку и имя в --font-text. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+:root {
+  /* Корпус */
+  --console-color: #33406a;          /* верх корпуса */
+  --console-color-low: #212b49;      /* низ корпуса */
+  --console-text: #f1f5f9;
+  --console-muted: #b9c4dc;
+  --console-image: none;             /* картинка корпуса: url('../../web_assets/images/имя.webp') */
+  --console-radius: 48px;            /* скругление корпуса на ноутбуке; на телефоне корпус во весь экран */
+  --room-color: #05070b;             /* фон вокруг корпуса на ноутбуке */
+
+  /* Экран */
+  --bezel-color: #0a0d14;            /* рамка вокруг стекла */
+  --bezel-radius: 20px;
+  --glass-color: #101521;
+  --glass-radius: 12px;
+  --glass-text: #f1f5f9;
+  --glass-muted: #a7b4c9;
+  --glass-line: #35436a;             /* тонкие линии на экране */
+  --accent: #00f5d4;                 /* буквы вариантов, выбранное, ссылки */
+  --screen-dim: .72;                 /* яркость экрана, пока идёт фильм: 1 — обычная */
+
+  /* Сообщения */
+  --good: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+
+  /* Кнопки */
+  --key-color: #151b2b;
+  --key-side: #070a11;               /* боковина: видна, пока кнопка не нажата */
+  --key-text: #00f5d4;
+  --key-radius: 18px;
+  --key-travel: 7px;                 /* на сколько кнопка утапливается */
+  --key-on: #00f5d4;                 /* нажатая */
+  --key-on-text: #04110f;
+  --key-off: #1d2744;                /* погасшая */
+  --key-off-text: #5d6c94;
+
+  /* Шрифты */
+  --font-text: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-keys: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

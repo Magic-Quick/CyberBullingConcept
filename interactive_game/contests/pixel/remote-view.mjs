@@ -1,19 +1,14 @@
 // Pixel contest on the player's phone. DOM is built once per phase (or duel
 // round) and then updated in place; picks go through one delegated handler.
 
-import { h, setText, applyThemeCss, onPick, countdown, authorLine } from '../core/dom.mjs?v=ny44';
-import { uiText, messageFor } from '../core/messages.ru.mjs?v=ny44';
-import { createPixelCanvas, pixelsToCanvas } from './canvas.mjs?v=ny44';
+import { h, setText, onPick, countdown, authorLine, remoteFrame } from '../core/dom.mjs?v=ny46';
+import { uiText, messageFor } from '../core/messages.ru.mjs?v=ny46';
+import { createPixelCanvas, pixelsToCanvas } from './canvas.mjs?v=ny46';
 
 export function mountPixelRemote(root, { client, theme, teams = [] }) {
   const t = theme.pixel;
   const ui = (key, vars) => uiText(key, theme, vars);
-  applyThemeCss(root, theme);
-  root.classList.add('contest', 'contest-remote');
-  const body = h('div', { class: 'contest-body', style: { display: 'flex', flexDirection: 'column', gap: '12px' } });
-  const status = h('p', { class: 'contest-status', 'aria-live': 'polite' });
-  const error = h('p', { class: 'contest-error', role: 'alert' });
-  root.replaceChildren(body, status, error);
+  const { show, status, error } = remoteFrame(root);
 
   let key = null;
   let stops = [];
@@ -45,13 +40,14 @@ export function mountPixelRemote(root, { client, theme, teams = [] }) {
         const palette = h('div', { class: 'pixel-palette', role: 'radiogroup' },
           t.palette.map((color, i) => h('button', {
             class: 'pixel-swatch', type: 'button', role: 'radio', 'data-color': String(i),
-            style: { background: color }, 'aria-label': color,
+            style: { backgroundColor: color }, 'aria-label': color,
           })));
-        const tools = h('div', { class: 'contest-row' },
-          h('button', { class: 'contest-btn', type: 'button', 'data-tool': 'undo', text: ui('undo') }),
-          h('button', { class: 'contest-btn', type: 'button', 'data-tool': 'clear', text: ui('clear') }),
-          h('button', { class: 'contest-btn', type: 'button', 'data-tool': 'mirror', 'aria-pressed': 'false', text: ui('mirror') }));
-        body.replaceChildren(h('h2', { class: 'contest-title', text: t.prompts[pub.topic ?? 0]?.text ?? '' }), timer, holder, palette, tools);
+        const tools = h('div', { class: 'pixel-tools' },
+          h('button', { class: 'plate', type: 'button', 'data-tool': 'undo', text: ui('undo') }),
+          h('button', { class: 'plate', type: 'button', 'data-tool': 'clear', text: ui('clear') }),
+          h('button', { class: 'plate', type: 'button', 'data-tool': 'mirror', 'aria-pressed': 'false', text: ui('mirror') }));
+        show([h('div', { class: 'pixel-head' }, h('h2', { class: 'screen-title', text: t.prompts[pub.topic ?? 0]?.text ?? '' }), timer),
+          h('div', { class: 'pixel-room' }, holder)], { deck: h('div', { class: 'deck pixel-deck' }, palette, tools) });
         const editor = createPixelCanvas(holder, { palette: t.palette, background: t.background,
           value: v.me.mine?.[0]?.px, onChange: px => client.draft(px) });
         refs = { editor, palette };
@@ -72,14 +68,12 @@ export function mountPixelRemote(root, { client, theme, teams = [] }) {
       case 'review': {
         const pair = v.me.task?.pair || [];
         if (pair.length < 2) {
-          body.replaceChildren(h('p', { class: 'contest-note', text: ui('waitOthers') }));
+          show([h('p', { class: 'screen-title', text: ui('waitOthers') })], { message: true });
           break;
         }
-        const duel = h('div', { class: 'pixel-duel' }, cards(pair, null, 150));
-        body.replaceChildren(
-          h('h2', { class: 'contest-title', text: ui('pick') }),
-          h('p', { class: 'contest-note', text: ui('round', { a: pub.round, b: pub.rounds }) }),
-          duel);
+        const duel = h('div', { class: 'deck pixel-duel' }, cards(pair, null, 150));
+        show([h('h2', { class: 'screen-title', text: ui('pick') }),
+          h('p', { class: 'screen-note', text: ui('round', { a: pub.round, b: pub.rounds }) })], { deck: duel, message: true });
         refs.cards = duel;
         stops.push(onPick(duel, '[data-id]', async btn => {
           const res = await client.duel(btn.dataset.id);
@@ -89,7 +83,7 @@ export function mountPixelRemote(root, { client, theme, teams = [] }) {
       }
       case 'finale': {
         const grid = h('div', { class: 'pixel-grid' }, cards(v.shared.finalists || [], v.own, 110));
-        body.replaceChildren(h('h2', { class: 'contest-title', text: ui('pick') }), grid);
+        show([h('h2', { class: 'screen-title', text: ui('pick') }), grid], { deck: null });
         refs.cards = grid;
         stops.push(onPick(grid, '[data-id]', async btn => {
           if (!client.view().pub?.open) return;
@@ -101,14 +95,13 @@ export function mountPixelRemote(root, { client, theme, teams = [] }) {
       case 'reveal':
       case 'done': {
         const w = v.shared.winner;
-        body.replaceChildren(
-          h('h2', { class: 'contest-title', text: ui(w ? 'winner' : 'noEntries') }),
-          w ? h('div', { class: 'stage-card is-winner' }, pixelsToCanvas(w.px, t.palette, 220)) : null,
-          w?.authorName ? authorLine(w.authorName, teams[w.team]) : null);
+        show([h('h2', { class: 'screen-title', text: ui(w ? 'winner' : 'noEntries') }),
+          w ? h('div', { class: 'pixel-room' }, h('div', { class: 'pixel-holder' }, pixelsToCanvas(w.px, t.palette))) : null,
+          w?.authorName ? authorLine(w.authorName, teams[w.team]) : null], { message: true });
         break;
       }
       default:
-        body.replaceChildren(h('p', { class: 'contest-note', text: ui('waiting') }));
+        show([h('p', { class: 'screen-title', text: ui('waiting') })], { message: true });
     }
   }
 

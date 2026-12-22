@@ -30,6 +30,32 @@ export function applyThemeCss(root, theme) {
   for (const [key, value] of Object.entries(theme.css || {})) root.style.setProperty(key, value);
 }
 
+// A remote screen in the shape of the console (shared/remote.css): `show` puts
+// content on the screen and controls on the deck; the status line stays.
+// Without controls the keys are there, but dead; deck = null gives the whole
+// console to the screen.
+export function remoteFrame(root) {
+  root.classList.add('contest-remote', 'console-body');
+  const body = h('div', {});
+  const status = h('p', { class: 'screen-status', 'aria-live': 'polite' });
+  const error = h('p', { class: 'screen-status is-bad', role: 'alert' });
+  const screen = h('div', { class: 'screen' }, body, h('div', { class: 'screen-foot' }, status, error));
+  return {
+    status,
+    error,
+    show(content, { deck = deadKeys(), form = false, message = false } = {}) {
+      body.className = `screen-body${message ? ' is-message' : ''}`;
+      body.replaceChildren(...content.filter(Boolean));
+      root.classList.toggle('has-form', form);
+      root.classList.toggle('has-duel', Boolean(deck?.classList.contains('pixel-duel')));
+      root.replaceChildren(...[screen, deck].filter(Boolean));
+    },
+  };
+}
+
+const deadKeys = () => h('div', { class: 'deck deck-keys', 'aria-hidden': 'true' },
+  [...'ABCD'].map(id => h('span', { class: 'key' }, h('span', { class: 'cap', text: id }))));
+
 // One delegated handler on a container that is never rebuilt: it fires on
 // the button under the pointer at release, even if a sibling was re-rendered.
 export function onPick(container, selector, handler) {

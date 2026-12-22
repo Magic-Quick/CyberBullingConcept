@@ -23,7 +23,7 @@ import {
   moveToTeam,
   saveTeamResult,
   buildPublicSnapshot,
-} from './engine.mjs?v=ny44';
+} from './engine.mjs?v=ny46';
 
 const LOCAL_STORAGE_KEY = 'plbx_live_game_local_state_v1';
 const BC_CHANNEL_NAME = 'plbx_live_game_channel_v1';
@@ -64,7 +64,7 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io' || params.has('room')){
-      const {BrowserRoom} = await import('./room.mjs?v=ny44');
+      const {BrowserRoom} = await import('./room.mjs?v=ny46');
       // Explicit invitation URLs still work for ongoing games.
       this.roomName = params.get('room')?.match(/^[a-zA-Z0-9-]{1,48}$/)?.[0];
       if (this.roomName === 'main') this.roomName = undefined;
@@ -112,8 +112,10 @@ export class LiveGameTransport {
     }
     if (this.eventSource) this.eventSource.close();
     const stream = this.eventSource = new EventSource(`${this.apiBase}/api/events`);
+    stream.onopen = () => this.onLink?.('online');
     stream.onerror = () => {
       this.connectionId = null;
+      this.onLink?.('restoring');
       // Issue #9: Reconnect if browser closed EventSource permanently (readyState === CLOSED).
       if (stream === this.eventSource && stream.readyState === EventSource.CLOSED) {
         stream.close();
@@ -271,9 +273,10 @@ export class LiveGameTransport {
     });
   }
 
-  async vote({ role, playerId, optionId }) {
-    if(this.room && !this.room.host) return this.room.request({type:'vote',optionId});
+  async vote({ role, playerId, optionId, key }) {
+    if(this.room && !this.room.host) return this.room.request({type:'vote',optionId,key});
     if (this.mode === 'live') {
+      if (role !== 'host' && !this.connectionId) return {ok:false,code:'OFFLINE',error:'Нет связи с игровым сервером.'};
       return this.fetchJson('/api/vote', {
         method: 'POST',
         body: JSON.stringify({ role, playerId, optionId, connectionId:this.connectionId }),
@@ -281,7 +284,7 @@ export class LiveGameTransport {
     }
     const st = this.loadLocalState();
     const voterId = role === 'host' ? 'host' : playerId;
-    const res = submitVote(st, voterId, optionId);
+    const res = submitVote(st, voterId, optionId, key);
     if (res.ok) { resolveEmbeddedWhenReady(st,this.room?.online()); this.saveLocalState(st); }
     return res;
   }
