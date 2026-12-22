@@ -340,7 +340,7 @@ export function validateProject(project: Project): Diagnostic[] {
   }
   for(const cue of project.navigation??[]){const scene=project.scenes.find(s=>s.id===cue.sceneId),at=resolveTime(project,cue.sceneId,cue.at);if(!scene||at===null||!Number.isFinite(at)||at<0||at>sceneDuration(project,cue.sceneId)||cue.at.utteranceId&&!scene.utteranceIds.includes(cue.at.utteranceId))add('invalid_navigation','Не удалось определить адрес наклейки.',cue.id);}
   for (const stop of project.stops) {
-    if (![stop.handoffSceneId,stop.gameSceneId,stop.roomSceneId].every(id=>scenes.has(id))) add('missing_stop_scene','Не найдена сцена остановки.',stop.id);
+    if (![stop.handoffSceneId,stop.gameSceneId,...stop.roomSceneId?[stop.roomSceneId]:[]].every(id=>scenes.has(id))) add('missing_stop_scene','Не найдена сцена остановки.',stop.id);
     const g=stop.game;
     if(g.show&&!['millionaire','pole_chudes','chgk'].includes(g.show))add('invalid_game_show','Неизвестное оформление передачи.',g.id);
     for(const id of Object.values(g.graphics??{}))if(!project.assets.some(a=>a.id===id&&a.kind==='image'))add('missing_game_graphic','Не найдена графика передачи.',g.id);

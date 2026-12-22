@@ -131,7 +131,8 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     }
     for (const c of chapters) {
       add(c.start, c.stopId ? 'Начало вопроса' : c.title, c);
-      if (c.stopId && c.interactiveDuration) {
+      // A question may have no story after it.
+      if (c.stopId && c.interactiveDuration && c.duration > c.interactiveDuration) {
         add(c.start + c.interactiveDuration, 'История', c, true);
       }
     }

@@ -22,13 +22,24 @@ export function stopTimelineDuration(project: Project, stop: Stop): { handoff: n
   return { handoff, game, total: handoff + game };
 }
 
-/** Viewer chapters group a stop, its continuation and its room without changing playback order. */
-export function newYearEnding(score: number) {
-  return 'NY-END-' + (score >= 3 ? 'GOOD' : score === 0 ? 'BAD' : 'NEUTRAL');
+/** The questions of the evening in playing order: their number is the top score. */
+export function questionStops(project: Project): Stop[] {
+  return project.sequence.flatMap(node => node.kind === 'stop' ? project.stops.filter(s => s.id === node.stopId) : []);
 }
+
+/** The share of right answers for the good and the bad ending; anything between is neutral. Change it only here. */
+const ENDING_SHARE = { GOOD: 1, BAD: 0 };
+export function newYearEnding(score: number, total: number) {
+  const share = total ? score / total : 0;
+  return 'NY-END-' + (share >= ENDING_SHARE.GOOD ? 'GOOD' : share <= ENDING_SHARE.BAD ? 'BAD' : 'NEUTRAL');
+}
+export const isEnding = (sceneId?: string) => Boolean(sceneId?.startsWith('NY-END-'));
+
+/** Viewer chapters group a stop, its continuation and its room without changing playback order. */
 
 export function viewerTimeline(project: Project, score = 0, previewEnding?: string) {
   const chapters: ViewerChapter[] = [], routeStarts: number[] = [], routeDurations: number[] = [];
+  const earned = previewEnding ?? newYearEnding(score, questionStops(project).length);
   let cursor = 0, group: ViewerChapter | undefined;
   for (const route of project.sequence) {
     routeStarts.push(cursor);
@@ -37,17 +48,18 @@ export function viewerTimeline(project: Project, score = 0, previewEnding?: stri
       const room = project.scenes.find(s => s.id === stop?.roomSceneId);
       const duration = stop ? stopTimelineDuration(project, stop).total : 0;
       routeDurations.push(duration);
-      if (stop && room) {
-        group = { id: room.id, title: room.title, start: cursor, duration,
+      group = undefined;
+      if (stop) {
+        group = { id: room?.id ?? stop.gameSceneId, title: room?.title ?? stop.label, start: cursor, duration,
           sceneIds: [stop.handoffSceneId, stop.gameSceneId], stopId: stop.id,
-          color: ROOM_COLORS[room.id] ?? NEUTRAL_COLOR, interactiveDuration: duration };
+          color: ROOM_COLORS[room?.id ?? ''] ?? NEUTRAL_COLOR, interactiveDuration: duration };
         chapters.push(group);
       }
       cursor += duration;
       continue;
     }
     // Preserve route indices for seeking, but count only the selected or earned ending.
-    if (project.id === 'chronicles-new-year-2027' && route.sceneId.startsWith('NY-END-') && route.sceneId !== (previewEnding ?? newYearEnding(score))) {
+    if (project.id === 'chronicles-new-year-2027' && isEnding(route.sceneId) && route.sceneId !== earned) {
       routeDurations.push(0);
       continue;
     }

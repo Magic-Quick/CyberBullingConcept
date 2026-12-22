@@ -32,7 +32,7 @@ export interface GameOption { id: string; text: string; correct?: boolean; revea
 export type GameShow = 'millionaire' | 'pole_chudes' | 'chgk';
 export type GameGraphic = 'question' | 'answer' | 'selected' | 'correct' | 'wrong' | 'tile' | 'ring';
 export interface Game { id: string; kind: 'choice' | 'word' | 'free'; show?: GameShow; graphics?: Partial<Record<GameGraphic,string>>; question: string; answer?: string; acceptedAnswers?: string[]; options?: GameOption[]; maxWrong?: number | null; revealAll?: boolean; introIds: string[]; reactions: Record<string, string[]>; contextAssetId?: string; thinkingAssetId?: string; correctAssetId?: string; wrongAssetId?: string; winAssetId?: string; }
-export interface Stop { id: string; label: string; theme: string; handoffSceneId: string; gameSceneId: string; roomSceneId: string; game: Game; }
+export interface Stop { id: string; label: string; theme: string; handoffSceneId: string; gameSceneId: string; /** The story after the question; a question may have none. */ roomSceneId?: string; game: Game; }
 export type RouteNode = { kind: 'scene'; sceneId: string } | { kind: 'stop'; stopId: string };
 export interface NavigationCue {id:string;sceneId:string;title:string;sticker:'logo'|'speech'|'punishment'|'reward';at:TimeRef;}
 export interface Project { schemaVersion: 1; id: string; title: string; sourceScript?: string; subtitleStyle?: 'verse'; tracks: Track[]; assets: Asset[]; utterances: Utterance[]; scenes: Scene[]; clips: Clip[]; stops: Stop[]; sequence: RouteNode[]; extras?: RouteNode[]; navigation?:NavigationCue[]; }

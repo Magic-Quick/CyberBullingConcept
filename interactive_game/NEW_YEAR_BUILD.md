@@ -15,3 +15,5 @@ npm.cmd exec -- vite build --config vite.new-year.config.ts --configLoader nativ
 ```
 
 Если текст изменился, проверка покажет отсутствующие записи. После разрешения на передачу нового текста в ElevenLabs запустите из корня `python interactive_game/record_new_year_voice.py --approved` и повторите сборку. Без флага запись не запускается.
+
+Поменять вопросы без этого сборщика и без новой озвучки: [HOW_TO_CHANGE_QUESTIONS.md](../docs/guardians_edition/HOW_TO_CHANGE_QUESTIONS.md). После каждого запуска `build_chronicles_new_year.mjs` таблицу нужно применить снова.

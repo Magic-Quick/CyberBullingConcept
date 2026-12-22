@@ -2,8 +2,8 @@
 // jokes you are given, vote for the best finalist. Joke text always goes in
 // through textContent.
 
-import { h, setText, onPick, countdown, authorLine, remoteFrame } from '../core/dom.mjs?v=ny46';
-import { uiText, messageFor } from '../core/messages.ru.mjs?v=ny46';
+import { h, setText, onPick, countdown, authorLine, remoteFrame } from '../core/dom.mjs?v=ny50';
+import { uiText, messageFor } from '../core/messages.ru.mjs?v=ny50';
 
 export function mountStandupRemote(root, { client, theme, teams = [] }) {
   const t = theme.standup;

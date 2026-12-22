@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кибербуллинг · Экран ведущего</title>
-  <link rel="stylesheet" href="shared/styles.css?v=ny46">
-  <link rel="stylesheet" href="shared/playbox-host.css?v=ny49">
+  <link rel="stylesheet" href="shared/styles.css?v=ny50">
+  <link rel="stylesheet" href="shared/playbox-host.css?v=ny50">
 </head>
 <body>
   <div class="crt-scanlines"></div>
@@ -102,9 +102,7 @@
           <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
             <button class="btn btn-sm" id="jumpOpeningBtn" type="button">▶ Заставка + Пролог (с начала)</button>
             <button class="btn btn-sm" id="jumpPrologueBtn" type="button">🎙️ Сразу к Прологу (без заставки)</button>
-            <button class="btn btn-sm" id="jumpR1Btn" type="button">1️⃣ Рубрика I · Миллионер</button>
-            <button class="btn btn-sm" id="jumpR2Btn" type="button">2️⃣ Рубрика II · Поле чудес</button>
-            <button class="btn btn-sm" id="jumpR3Btn" type="button">3️⃣ Рубрика III · ЧГК</button>
+            <div id="jumpQuestions" style="display:contents"></div>
 
           </div>
         </div>
@@ -143,14 +141,14 @@
         <span class="badge badge-cyan" id="playersBadge">Онлайн: 0</span>
         <div class="score-control" role="group" aria-label="Очки команды">
           <button class="btn btn-sm" id="scoreMinus" aria-label="Убавить очко" type="button" disabled>−</button>
-          <span id="scoreBadge" class="mono" aria-live="polite">Очки: 0 / 3</span>
+          <span id="scoreBadge" class="mono" aria-live="polite">Очки: 0</span>
           <button class="btn btn-sm" id="scorePlus" aria-label="Добавить очко" type="button" disabled>+</button>
         </div>
       </div>
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=ny46"></script>
-  <script type="module" src="shared/playbox-player.mjs?v=ny49"></script></script>
+  <script type="module" src="host.mjs?v=ny50"></script>
+  <script type="module" src="shared/playbox-player.mjs?v=ny50"></script>
 </body>
 </html>

@@ -34,7 +34,8 @@ def audience_text_errors(project, speech):
         for option in game.get('options',[]):check(game['id']+'.'+option['id'],option.get('text'))
     return errors
 
-def validate(path=PROJECT):
+def validate(path=PROJECT, allow_silent=False):
+    """allow_silent: the New Year film plays lines without a usable recording as subtitles."""
     markdown=path.read_text(encoding='utf-8-sig').replace('\r\n','\n')
     configs=re.findall(r'^```chronicles-config\s*\n([\s\S]*?)^```\s*$',markdown,re.M)
     if len(configs)!=1:raise ValueError('Expected exactly one chronicles-config section')
@@ -54,7 +55,9 @@ def validate(path=PROJECT):
         if u.get('textHash') and u['textHash']!=digest:errors.append('Stale authored text hash: '+uid)
         audio=assets.get(u.get('audioAssetId'))
         if not audio:pending.append(uid+': missing voice');continue
-        if u.get('audioTextHash') and u['audioTextHash']!=digest:pending.append(uid+': stale voice')
+        if u.get('audioTextHash') and u['audioTextHash']!=digest:
+            pending.append(uid+': stale voice')
+            if allow_silent:continue
         duration=u.get('duration',0)
         if not isinstance(duration,(int,float)) or not math.isfinite(duration) or duration<=0:pending.append(uid+': missing real duration')
         words=u.get('words',[])
@@ -128,12 +131,21 @@ def validate(path=PROJECT):
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8');parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--draft',action='store_true')
+    parser.add_argument('--allow-silent',action='store_true',help='New Year film only: lines without a recording go as subtitles; prints their list')
     parser.add_argument('--project',type=Path,default=PROJECT)
     parser.add_argument('--manifest',type=Path,default=ROOT/'repo/src/chronicles/build-manifest.json')
     args=parser.parse_args()
-    info,pending=validate(args.project);print(json.dumps(info,ensure_ascii=False,indent=2))
+    info,pending=validate(args.project,args.allow_silent)
+    if args.allow_silent and pending:info['status']='silent_lines' if not info['errors'] else 'draft'
+    print(json.dumps(info,ensure_ascii=False,indent=2))
     args.manifest.write_text(json.dumps(info,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     if info['errors']:raise SystemExit('Build rejected: invalid project')
+    if pending and args.allow_silent:
+        if info['projectId']!='chronicles-new-year-2027':raise SystemExit('Build rejected: only the New Year film plays silent lines')
+        silent=list(dict.fromkeys(p.split(': ')[0] for p in pending if p.endswith(('voice','duration','alignment'))))
+        print(f'\nРеплики без озвучки пойдут субтитрами ({len(silent)}):')
+        for uid in silent:print('  '+uid)
+        return
     if pending and not args.draft:raise SystemExit(f'Production build rejected: {len(pending)} missing/stale voice or timing dependencies. Use build:candidate for an explicit draft preview.')
 
 if __name__=='__main__':main()

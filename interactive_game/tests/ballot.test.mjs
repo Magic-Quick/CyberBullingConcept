@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createBallot, ballotText } from '../shared/ballot.mjs';
 import {
-  createInitialState, registerPlayer, startPrologue, startRound, syncEmbeddedGame, submitVote,
+  createInitialState, registerPlayer, startPrologue, syncEmbeddedGame, submitVote,
   resolveEmbeddedWhenReady, buildPublicSnapshot, voteKey,
 } from '../shared/engine.mjs';
 import { fakeTime } from '../contests/tests/sim.mjs';
@@ -157,10 +157,9 @@ test('ведущий не принимает голос за прошлый во
   assert.deepEqual([late.ok, late.code], [false, 'CLOSED']);
   assert.deepEqual(g.state.votes, {});
   assert.ok(submitVote(g.state, g.me, 'A').ok);
-  startRound(g.state, 0);
-  const round = voteKey(g.state);
-  startRound(g.state, 0);
-  assert.notEqual(voteKey(g.state), round, 'повтор той же рубрики — другой вопрос');
+  const first = voteKey(g.state);
+  syncEmbeddedGame(g.state, film('q1-again', 'ABC'));   // the film opens a question anew under a new key
+  assert.notEqual(voteKey(g.state), first, 'повтор того же вопроса — другой вопрос');
 });
 
 test('слово и свободный ответ: та же досылка и тот же ключ', async () => {

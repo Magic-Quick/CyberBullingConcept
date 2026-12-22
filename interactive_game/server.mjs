@@ -8,20 +8,13 @@ import {
   registerPlayer,
   kickPlayer,
   startPrologue,
-  startRound,
   submitVote,
   startCountdown,
-  evaluateVoteRound,
-  hostDecideTieBreak,
   syncEmbeddedGame,
   evaluateEmbeddedGame,
   resolveEmbeddedWhenReady,
   hostDecideEmbeddedGame,
   pickFairPlayer,
-  poleGuessLetter,
-  poleGuessWord,
-  advanceAfterResult,
-  setEndingPreview,
   resetSession,
   setTeamCount,
   shuffleTeams,
@@ -88,7 +81,6 @@ function loadPersistedState(wlConfig) {
       nextPlayerNumber: Number.isInteger(saved.nextPlayerNumber)
         ? Math.max(saved.nextPlayerNumber, validPlayers.reduce((m, p) => Math.max(m, Number(p.number) || 0), 0) + 1)
         : validPlayers.length + 1,
-      score: Number.isFinite(saved.score) ? saved.score : fresh.score,
       teamCount: saved.teamCount ?? fresh.teamCount,
       teamResults: saved.teamResults ?? fresh.teamResults,
     };
@@ -168,7 +160,6 @@ function persistDb() {
         sessionId: state.sessionId,
         players: state.players,
         nextPlayerNumber: state.nextPlayerNumber,
-        score: state.score,
         teamCount: state.teamCount,
         teamResults: state.teamResults,
       },
@@ -201,7 +192,6 @@ function broadcastState(force = false) {
   const phaseSig = JSON.stringify([
     state.sessionId,
     state.phase,
-    state.roundIndex,
     state.players.length,
     state.embeddedGame?.key,
     state.embeddedGame?.attemptSig,
@@ -210,7 +200,6 @@ function broadcastState(force = false) {
     state.countdown?.active,
     state.countdown?.endsAt,
     state.selectedPlayer?.id,
-    state.endingId,
   ]);
   const urgent = force || phaseSig !== lastBroadcastPhaseSig;
   lastBroadcastPhaseSig = phaseSig;
@@ -239,10 +228,7 @@ function scheduleCountdownEvaluation() {
   countdownTimer = setTimeout(() => {
     countdownTimer = null;
     if (state.countdown.active) {
-      if (state.phase === 'round_active') {
-        evaluateVoteRound(state);
-        broadcastState();
-      } else if (state.phase === 'prologue' && state.embeddedGame && state.embeddedGame.kind === 'choices') {
+      if (state.phase === 'prologue' && state.embeddedGame && state.embeddedGame.kind === 'choices') {
         evaluateEmbeddedGame(state, getOnlineSet());
         broadcastState();
       }
@@ -442,18 +428,9 @@ const server = http.createServer(async (req, res) => {
         if (action === 'start_prologue') {
           clearCountdownTimer();
           result = startPrologue(state, body.stage || 'opening');
-        } else if (action === 'start_round') {
-          clearCountdownTimer();
-          result = startRound(state, Number(body.roundIndex ?? 0));
         } else if (action === 'start_countdown') {
           result = startCountdown(state, body.seconds);
           if (result.ok) scheduleCountdownEvaluation();
-        } else if (action === 'evaluate_round') {
-          clearCountdownTimer();
-          result = evaluateVoteRound(state);
-        } else if (action === 'host_decide') {
-          clearCountdownTimer();
-          result = hostDecideTieBreak(state, body.optionId);
         } else if (action === 'sync_embedded_game') {
           result = syncEmbeddedGame(state, body.payload);
           if (result.unchanged || result.ignored) {
@@ -467,16 +444,6 @@ const server = http.createServer(async (req, res) => {
           result = hostDecideEmbeddedGame(state, body.optionId);
         } else if (action === 'pick_fair_player') {
           result = pickFairPlayer(state, () => crypto.randomInt(0, 1000000) / 1000000);
-        } else if (action === 'pole_letter') {
-          result = poleGuessLetter(state, body.letter);
-        } else if (action === 'pole_word') {
-          result = poleGuessWord(state, body.word, body.forceResult || null);
-        } else if (action === 'next_step') {
-          clearCountdownTimer();
-          result = advanceAfterResult(state);
-        } else if (action === 'preview_ending') {
-          clearCountdownTimer();
-          result = setEndingPreview(state, body.endingId);
         } else if (action === 'kick_player') {
           result = kickPlayer(state, body.playerId);
         } else if (action === 'set_team_count') {
