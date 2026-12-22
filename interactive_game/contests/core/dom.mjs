@@ -47,6 +47,13 @@ export function secondsLeft(endsAt, now = Date.now()) {
   return endsAt ? Math.max(0, Math.ceil((endsAt - now) / 1000)) : null;
 }
 
+// The winner's name with the name and colour of their team. `team` is known
+// only in the reveal; teams is the game's list of { name, color }.
+export function authorLine(text, team) {
+  return h('p', { class: 'contest-author' }, h('span', { text }),
+    team ? h('span', { class: 'contest-team', style: { background: team.color }, text: team.name }) : null);
+}
+
 // Re-renders a countdown label without touching anything else.
 export function countdown(el, getEndsAt, format = s => (s == null ? '' : `${s}`)) {
   const id = setInterval(() => setText(el, format(secondsLeft(getEndsAt()))), 250);

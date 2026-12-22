@@ -22,7 +22,8 @@ export function jokeKey(text) {
 export default {
   id: 'standup',
   defaults: {
-    collectMs: null,          // collection runs in the background until the host closes it
+    collectMs: null,          // collection runs until the host closes it
+    background: true,         // ... beside the film: the stage is taken only from the review on
     review: 'rate',
     ratePerPlayer: 6,
     rateScale: 3,             // three marks; their names come from the theme

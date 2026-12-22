@@ -1,0 +1,61 @@
+// The contest on a player's remote. play.mjs loads this file when the first
+// contest starts and gives it one empty element.
+
+import { createRemoteClient } from '../core/remote-client.mjs?v=ny44';
+import { h } from '../core/dom.mjs?v=ny44';
+import { mountPixelRemote } from '../pixel/remote-view.mjs?v=ny44';
+import { mountStandupRemote } from '../standup/remote-view.mjs?v=ny44';
+import { loadStyles } from './styles.mjs?v=ny44';
+import { theme } from './rules.mjs?v=ny44';
+
+const MOUNT = { pixel: mountPixelRemote, standup: mountStandupRemote };
+
+export async function joinContest({ root, teams, act }) {
+  await loadStyles();
+  let skew = Infinity;          // this device's clock minus the host's
+  let timer = null;             // { from, at }: the same deadline on both clocks
+  let contest = null;
+
+  function open(pub) {
+    const client = createRemoteClient({ request: msg => act(msg.action) });
+    const toggle = h('button', { class: 'contest-panel-toggle', type: 'button', 'aria-expanded': 'false', text: theme[pub.id].panelTitle });
+    const screen = h('div', {});
+    const fold = on => {
+      root.classList.toggle('is-open', on);
+      toggle.setAttribute('aria-expanded', String(on));
+    };
+    toggle.addEventListener('click', () => fold(!root.classList.contains('is-open')));
+    root.replaceChildren(toggle, screen);
+    contest = { key: pub.key, kind: pub.id, client, screen, fold, view: null };
+  }
+
+  function close() {
+    contest?.view?.destroy();
+    contest?.client.dispose();
+    contest = null;
+    root.replaceChildren();
+    root.className = 'hidden';
+  }
+
+  return {
+    // inbox: the latest contest messages by type, also those that came
+    // before this file was loaded.
+    update(snap, inbox) {
+      const { key, ...pub } = snap.contest;
+      if (contest && contest.key !== key) close();
+      const first = !contest;
+      if (first) open({ ...pub, key });
+      if (first) for (const msg of Object.values(inbox)) this.receive(msg);
+      skew = Math.min(skew, Date.now() - snap.serverNow);
+      if (pub.endsAt !== timer?.from) timer = { from: pub.endsAt, at: pub.endsAt && pub.endsAt + skew };
+      contest.client.setPublic({ ...pub, endsAt: timer.at });
+      contest.view ??= MOUNT[contest.kind](contest.screen, { client: contest.client, theme, teams });
+      root.classList.remove('hidden');
+      root.classList.toggle('contest-panel', Boolean(pub.bg));
+    },
+    receive(msg) { if (msg.key === contest?.key) contest.client.receive(msg); },
+    reconnected() { contest?.client.reconnected(); },
+    fold() { contest?.fold(false); },
+    close,
+  };
+}

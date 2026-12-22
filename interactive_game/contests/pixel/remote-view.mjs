@@ -1,11 +1,11 @@
 // Pixel contest on the player's phone. DOM is built once per phase (or duel
 // round) and then updated in place; picks go through one delegated handler.
 
-import { h, setText, applyThemeCss, onPick, countdown } from '../core/dom.mjs';
-import { uiText, messageFor } from '../core/messages.ru.mjs';
-import { createPixelCanvas, pixelsToCanvas } from './canvas.mjs';
+import { h, setText, applyThemeCss, onPick, countdown, authorLine } from '../core/dom.mjs?v=ny44';
+import { uiText, messageFor } from '../core/messages.ru.mjs?v=ny44';
+import { createPixelCanvas, pixelsToCanvas } from './canvas.mjs?v=ny44';
 
-export function mountPixelRemote(root, { client, theme }) {
+export function mountPixelRemote(root, { client, theme, teams = [] }) {
   const t = theme.pixel;
   const ui = (key, vars) => uiText(key, theme, vars);
   applyThemeCss(root, theme);
@@ -52,7 +52,8 @@ export function mountPixelRemote(root, { client, theme }) {
           h('button', { class: 'contest-btn', type: 'button', 'data-tool': 'clear', text: ui('clear') }),
           h('button', { class: 'contest-btn', type: 'button', 'data-tool': 'mirror', 'aria-pressed': 'false', text: ui('mirror') }));
         body.replaceChildren(h('h2', { class: 'contest-title', text: t.prompts[pub.topic ?? 0]?.text ?? '' }), timer, holder, palette, tools);
-        const editor = createPixelCanvas(holder, { palette: t.palette, background: t.background, onChange: px => client.draft(px) });
+        const editor = createPixelCanvas(holder, { palette: t.palette, background: t.background,
+          value: v.me.mine?.[0]?.px, onChange: px => client.draft(px) });
         refs = { editor, palette };
         markColor(editor.color());
         stops.push(countdown(timer, () => client.view().pub?.endsAt, s => (s == null ? '' : ui('seconds', { s }))));
@@ -101,9 +102,9 @@ export function mountPixelRemote(root, { client, theme }) {
       case 'done': {
         const w = v.shared.winner;
         body.replaceChildren(
-          h('h2', { class: 'contest-title', text: ui('winner') }),
+          h('h2', { class: 'contest-title', text: ui(w ? 'winner' : 'noEntries') }),
           w ? h('div', { class: 'stage-card is-winner' }, pixelsToCanvas(w.px, t.palette, 220)) : null,
-          w?.authorName ? h('p', { class: 'contest-author', text: ui('by', { name: w.authorName }) }) : null);
+          w?.authorName ? authorLine(w.authorName, teams[w.team]) : null);
         break;
       }
       default:

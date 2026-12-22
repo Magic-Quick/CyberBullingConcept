@@ -1,15 +1,15 @@
 // Pixel contest on the host stage — what the whole call sees. Anonymous
 // until the reveal. Reads hostView() locally; no network.
 
-import { h, setText, applyThemeCss, countdown } from '../core/dom.mjs';
-import { uiText } from '../core/messages.ru.mjs';
-import { pickLine } from '../core/theme.mjs';
-import { drawPixels, pixelsToCanvas } from './canvas.mjs';
-import { GRID } from './logic.mjs';
+import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=ny44';
+import { uiText } from '../core/messages.ru.mjs?v=ny44';
+import { pickLine } from '../core/theme.mjs?v=ny44';
+import { drawPixels, pixelsToCanvas } from './canvas.mjs?v=ny44';
+import { GRID } from './logic.mjs?v=ny44';
 
 const LINE_FOR = { collect: 'drawing', review: 'duel', finale: 'finale', reveal: 'winner', done: 'winner' };
 
-export function mountPixelHost(root, { getView, theme, playerCount = () => 0, intervalMs = 250 }) {
+export function mountPixelHost(root, { getView, theme, teams = [], playerCount = () => 0, intervalMs = 250 }) {
   const t = theme.pixel;
   const ui = (key, vars) => uiText(key, theme, vars);
   applyThemeCss(root, theme);
@@ -43,6 +43,7 @@ export function mountPixelHost(root, { getView, theme, playerCount = () => 0, in
     refs = {};
     wallSig = '';
     lordLine(v.phase);
+    setText(kicker, v.phase === 'ready' ? '' : t.rubricTitle);
     switch (v.phase) {
       case 'collect': {
         setText(title, t.prompts[v.topic ?? 0]?.text ?? '');
@@ -74,21 +75,21 @@ export function mountPixelHost(root, { getView, theme, playerCount = () => 0, in
       }
       case 'reveal':
       case 'done': {
-        setText(title, ui('winner'));
         const w = v.winner;
+        setText(title, ui(w ? 'winner' : 'noEntries'));
         const rest = (v.results || []).slice(1);
         const big = fit(1, 84, 320);
         const small = Math.min(big / 2, fit(rest.length + 2, 32, 120));
         main.replaceChildren(
           w ? h('div', { class: 'stage-card is-winner' }, pixelsToCanvas(w.px, t.palette, big),
-            w.authorName ? h('p', { class: 'contest-author', text: ui('by', { name: w.authorName }) }) : null,
+            w.authorName ? authorLine(w.authorName, teams[w.team]) : null,
             h('span', { class: 'contest-note', text: ui('votes', { n: w.votes }) })) : null,
           ...rest.map(r => h('div', { class: 'stage-card' }, pixelsToCanvas(r.px, t.palette, small),
             h('span', { class: 'contest-note', text: ui('votes', { n: r.votes }) }))));
         break;
       }
       default:
-        setText(title, '');
+        setText(title, t.rubricTitle);
         main.replaceChildren();
     }
   }

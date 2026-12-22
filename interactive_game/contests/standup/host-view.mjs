@@ -3,9 +3,9 @@
 // the host steps through the finalists (stage.reading) and the Lord reads
 // each one; then the vote opens.
 
-import { h, setText, applyThemeCss, countdown } from '../core/dom.mjs';
-import { uiText } from '../core/messages.ru.mjs';
-import { pickLine } from '../core/theme.mjs';
+import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=ny44';
+import { uiText } from '../core/messages.ru.mjs?v=ny44';
+import { pickLine } from '../core/theme.mjs?v=ny44';
 
 const LINE_FOR = { ready: 'intro', collect: 'intro', review: 'review', finale: 'finale', reveal: 'winner', done: 'winner' };
 
@@ -13,7 +13,7 @@ export function createStageState() {
   return { reading: 0 };
 }
 
-export function mountStandupHost(root, { getView, theme, stage = createStageState(), playerCount = () => 0, intervalMs = 250 }) {
+export function mountStandupHost(root, { getView, theme, stage = createStageState(), teams = [], playerCount = () => 0, intervalMs = 250 }) {
   const t = theme.standup;
   const ui = (key, vars) => uiText(key, theme, vars);
   applyThemeCss(root, theme);
@@ -73,9 +73,9 @@ export function mountStandupHost(root, { getView, theme, stage = createStageStat
       case 'reveal':
       case 'done': {
         const w = v.winner;
-        // The name sits in the title so it is never pushed off a small stage.
-        setText(title, w?.authorName ? ui('winnerBy', { name: w.authorName }) : ui('winner'));
+        setText(title, ui(w ? 'winner' : 'noEntries'));
         main.replaceChildren(h('div', { style: { display: 'grid', gap: '12px', justifyItems: 'center' } },
+          w?.authorName ? authorLine(w.authorName, teams[w.team]) : null,
           w ? h('p', { class: 'stage-joke is-compact', text: w.text }) : null,
           w ? h('span', { class: 'contest-note', text: ui('votes', { n: w.votes }) }) : null));
         break;

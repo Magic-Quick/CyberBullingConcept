@@ -9,10 +9,10 @@
 // pixel/logic.mjs). No text shown to people lives here: errors are codes,
 // and words come from core/messages.ru.mjs or the theme pack.
 
-import { rngOn } from './rng.mjs';
+import { rngOn } from './rng.mjs?v=ny44';
 import {
   ELO_START, assignRatings, ratingScores, duelRounds, pairRound, eloUpdate,
-} from './scoring.mjs';
+} from './scoring.mjs?v=ny44';
 
 const ok = (extra = {}) => ({ ok: true, changed: true, ...extra });
 const fail = error => ({ ok: false, error });
@@ -141,11 +141,13 @@ function finalVote(c, plugin, playerId, entryId, ctx, now) {
   if (!c.finalists.includes(entryId)) return fail('not_assigned');
   if (!c.config.allowSelfVote && entryOf(c, entryId).authorId === playerId) return fail('own_entry');
   c.finalVotes[playerId] = entryId;
-  const active = activeIds(ctx);
-  if (active.length && active.every(id => c.finalVotes[id] || ownsAllFinalists(c, id))) {
-    startReveal(c, now);
-  }
+  if (finaleDone(c, ctx)) startReveal(c, now);
   return ok();
+}
+
+function finaleDone(c, ctx) {
+  const active = activeIds(ctx);
+  return active.length > 0 && active.every(id => c.finalVotes[id] || ownsAllFinalists(c, id));
 }
 
 function ownsAllFinalists(c, playerId) {
@@ -270,6 +272,16 @@ function startReveal(c, now) {
   return ok();
 }
 
+// A player who joins in the middle of the review gets a task right away
+// instead of waiting for the next stage.
+export function admit(c, playerId) {
+  const r = c.review;
+  if (c.phase !== 'review' || !r || r.tasks[playerId]?.length) return;
+  const list = eligible(c);
+  if (r.mode === 'duel') Object.assign(r.tasks, pairRound(list, [playerId], r, rngOn(c)));
+  else Object.assign(r.tasks, assignRatings(list, [playerId], c.config.ratePerPlayer, rngOn(c)));
+}
+
 // ---------- host actions ----------
 
 function hostAct(c, plugin, action, ctx, now) {
@@ -311,6 +323,9 @@ function next(c, plugin, ctx, now) {
 // The host page calls this a few times a second. Collect gets a short grace
 // period so the last draft sent at the buzzer still counts.
 function tick(c, plugin, ctx, now) {
+  // The last player everyone waited for may have gone offline.
+  if (c.phase === 'review' && c.review && reviewDone(c, ctx)) return advanceReview(c, plugin, ctx, now);
+  if (c.phase === 'finale' && c.finaleOpen && finaleDone(c, ctx)) return startReveal(c, now);
   if (!c.endsAt) return { ok: true, changed: false };
   const grace = c.phase === 'collect' ? (c.config.graceMs ?? 1500) : 0;
   if (now < c.endsAt + grace) return { ok: true, changed: false };
@@ -380,6 +395,8 @@ export function publicView(c) {
     ...(c.phase === 'review' && r?.mode === 'duel' ? { round: r.round, rounds: r.rounds } : {}),
     ...(done !== undefined ? { done } : {}),
     ...(c.finaleOpen ? { open: true } : {}),
+    // The contest runs beside the film and does not take the stage yet.
+    ...(c.config.background && c.phase === 'collect' ? { bg: true } : {}),
   };
 }
 
@@ -403,16 +420,18 @@ export function playerView(c, playerId) {
   return view;
 }
 
-// Same for every player; send once per phase change.
-export function sharedView(c) {
+// Same for every player; send once per phase change. `players` adds the
+// winner's team to the reveal; no earlier phase carries it.
+export function sharedView(c, players = []) {
   if (c.phase === 'finale') {
     return { finalists: c.finalists.map(id => pub(entryOf(c, id))), open: c.finaleOpen };
   }
   if (c.phase === 'reveal' || c.phase === 'done') {
     const w = c.winner && entryOf(c, c.winner.id);
+    const team = c.winner?.authorName ? players.find(p => p.id === w.authorId)?.team : null;
     return {
       results: c.results.map(x => ({ ...pub(entryOf(c, x.id)), votes: x.votes })),
-      winner: w ? { ...pub(w), votes: c.winner.votes, authorName: c.winner.authorName } : null,
+      winner: w ? { ...pub(w), votes: c.winner.votes, authorName: c.winner.authorName, ...(team != null ? { team } : {}) } : null,
     };
   }
   return {};
@@ -420,13 +439,13 @@ export function sharedView(c) {
 
 // For the host page itself (no network). Still anonymous until the reveal,
 // because the host screen is what the call sees.
-export function hostView(c) {
+export function hostView(c, players = []) {
   const ranked = c.review ? rank(c, eligible(c)) : [];
   const counts = {};
   for (const id of Object.values(c.finalVotes)) counts[id] = (counts[id] || 0) + 1;
   return {
     ...publicView(c),
-    ...sharedView(c),
+    ...sharedView(c, players),
     entries: c.entries.filter(e => !e.hidden).map(e => ({ ...pub(e), source: e.source, out: e.out || undefined, meta: e.meta || undefined })),
     ranking: ranked.map(e => ({ id: e.id, score: Math.round(reviewScore(c, e) * 100) / 100 })),
     finalists: c.finalists.map(id => ({ ...pub(entryOf(c, id)), votes: counts[id] || 0 })),

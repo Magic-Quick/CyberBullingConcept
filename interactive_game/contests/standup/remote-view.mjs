@@ -2,10 +2,10 @@
 // jokes you are given, vote for the best finalist. Joke text always goes in
 // through textContent.
 
-import { h, setText, applyThemeCss, onPick, countdown } from '../core/dom.mjs';
-import { uiText, messageFor } from '../core/messages.ru.mjs';
+import { h, setText, applyThemeCss, onPick, countdown, authorLine } from '../core/dom.mjs?v=ny44';
+import { uiText, messageFor } from '../core/messages.ru.mjs?v=ny44';
 
-export function mountStandupRemote(root, { client, theme }) {
+export function mountStandupRemote(root, { client, theme, teams = [] }) {
   const t = theme.standup;
   const ui = (key, vars) => uiText(key, theme, vars);
   applyThemeCss(root, theme);
@@ -101,9 +101,9 @@ export function mountStandupRemote(root, { client, theme }) {
       case 'done': {
         const w = v.shared.winner;
         body.replaceChildren(
-          h('h2', { class: 'contest-title', text: ui('winner') }),
+          h('h2', { class: 'contest-title', text: ui(w ? 'winner' : 'noEntries') }),
           w ? h('p', { class: 'joke-text', text: w.text }) : null,
-          w?.authorName ? h('p', { class: 'contest-author', text: ui('by', { name: w.authorName }) }) : null);
+          w?.authorName ? authorLine(w.authorName, teams[w.team]) : null);
         break;
       }
       default:

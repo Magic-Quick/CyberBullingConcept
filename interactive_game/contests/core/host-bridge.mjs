@@ -8,13 +8,13 @@
 //   - an action's reply carries only that player's progress.
 //
 // Transport callbacks:
-//   players()          → [{ id, name }] registered players
+//   players()          → [{ id, name, team? }] registered players
 //   online()           → Set of connected player ids, or null if unknown
 //   send(id, msg)      → message to one player
 //   broadcast(msg)     → message to every player
 //   publish(pub)       → put pub into the game snapshot and publish it
 
-import { act, publicView, playerView, sharedView } from './contest-core.mjs';
+import { act, admit, publicView, playerView, sharedView } from './contest-core.mjs?v=ny44';
 
 export function createHostBridge({
   plugin, contest, players, online = () => null, send, broadcast, publish,
@@ -60,7 +60,7 @@ export function createHostBridge({
   // Data first (shared view, tasks), then the phase change in the snapshot,
   // so a remote never shows a new phase without its content.
   function flush(force = null) {
-    const shared = sharedView(contest);
+    const shared = sharedView(contest, players());
     const key = JSON.stringify([contest.phase, { ...shared, open: undefined }]);
     if (key !== sharedKey) {
       sharedKey = key;
@@ -108,10 +108,14 @@ export function createHostBridge({
 
     // A player (re)connected: send everything they need, whatever was sent before.
     reconnect(playerId) {
-      const shared = sharedView(contest);
+      admit(contest, playerId);
+      const shared = sharedView(contest, players());
       if (Object.keys(shared).length) send(playerId, { type: 'contest_shared', view: shared });
       flush(playerId);
     },
+
+    // After a host reload nobody has been served by this bridge yet.
+    flush: () => flush(),
 
     start() {
       if (!tickTimer) tickTimer = timers.setInterval(() => this.tick(), tickEveryMs);

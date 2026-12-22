@@ -21,7 +21,8 @@
 .contest-note, .contest-status, .contest-error, .contest-author { margin: 0; font-size: 15px; }
 .contest-note, .contest-status { color: var(--contest-muted); }
 .contest-error { color: #ff6b6b; min-height: 1.2em; }
-.contest-author { color: var(--contest-accent); font-weight: 600; }
+.contest-author { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--contest-accent); font-weight: 600; font-size: 20px; overflow-wrap: anywhere; }
+.contest-team { padding: 3px 10px; color: #0a0d14; font-size: .8em; font-weight: 800; }
 .contest-timer { font-variant-numeric: tabular-nums; color: var(--contest-accent); font-size: 18px; font-weight: 600; min-height: 1.2em; }
 .contest-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .contest-btn {
@@ -40,7 +41,7 @@
 .pixel-holder { width: min(100%, 360px); aspect-ratio: 1; align-self: center; }
 .pixel-editor { width: 100%; height: 100%; border: 1px solid color-mix(in srgb, var(--contest-fg) 25%, transparent); cursor: crosshair; }
 .pixel-palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
-.pixel-swatch { aspect-ratio: 1; min-height: 36px; border-radius: 6px; border: 2px solid transparent; cursor: pointer; }
+.pixel-swatch { aspect-ratio: 1; min-height: 36px; border-radius: 6px; border: 2px solid color-mix(in srgb, var(--contest-fg) 20%, transparent); cursor: pointer; }
 .pixel-swatch[aria-checked="true"] { border-color: var(--contest-fg); outline: 2px solid var(--contest-bg); outline-offset: -4px; }
 .pixel-duel, .pixel-grid { display: grid; gap: 10px; }
 .pixel-duel { grid-template-columns: 1fr 1fr; }
@@ -56,8 +57,8 @@
 .pixel-card:disabled, .joke-card:disabled { cursor: default; opacity: .55; }
 .joke-card { align-items: stretch; text-align: left; cursor: default; }
 button.joke-card { cursor: pointer; }
-.joke-list { display: grid; gap: 10px; }
-.joke-text { margin: 0; white-space: pre-wrap; font-size: 16px; line-height: 1.4; }
+.joke-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.joke-text { margin: 0; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.4; }
 .joke-rate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .joke-input { width: 100%; min-height: 120px; font: inherit; font-size: 16px; padding: 10px; color: var(--contest-fg); background: color-mix(in srgb, var(--contest-fg) 6%, transparent); border: 1px solid color-mix(in srgb, var(--contest-fg) 25%, transparent); border-radius: 8px; resize: vertical; }
 
@@ -65,20 +66,35 @@ button.joke-card { cursor: pointer; }
 .contest-stage { height: 100%; gap: 16px; padding: 28px 36px; }
 .contest-stage .contest-title { font-size: 34px; }
 .contest-stage .contest-timer { font-size: 28px; }
+.contest-stage .contest-author { font-size: 28px; justify-content: center; }
 .contest-kicker { margin: 0; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--contest-muted); }
 .stage-main { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
 .stage-wall { image-rendering: pixelated; display: block; }
 .stage-wall-box { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .stage-card { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.stage-joke { max-width: 900px; font-size: 30px; line-height: 1.4; white-space: pre-wrap; text-align: center; margin: 0; }
+.stage-joke { max-width: min(900px, 100%); overflow-wrap: anywhere; font-size: 30px; line-height: 1.4; white-space: pre-wrap; text-align: center; margin: 0; }
 .stage-joke.is-compact { font-size: 22px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.stage-list { display: grid; gap: 10px; width: min(100%, 900px); }
-.stage-list { gap: 6px; }
+.stage-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: min(100%, 900px); }
 .stage-list .joke-card { flex-direction: row; justify-content: space-between; align-items: center; gap: 16px; padding: 6px 10px; }
 .stage-list .joke-text { font-size: 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .stage-list .contest-note { white-space: nowrap; }
-.stage-meter { height: 8px; width: min(100%, 600px); background: color-mix(in srgb, var(--contest-fg) 12%, transparent); border-radius: 4px; overflow: hidden; }
+.stage-meter { height: 8px; width: min(50vw, 600px); background: color-mix(in srgb, var(--contest-fg) 12%, transparent); border-radius: 4px; overflow: hidden; }
 .stage-meter > i { display: block; height: 100%; width: 0; background: var(--contest-accent); transition: width .25s; }
 
-/* Host controls (only on the host's own screen) */
-.contest-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; }
+/* Host controls: a strip on the game's bottom panel, buttons use the game's .btn */
+.contest-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.contest-controls [hidden] { display: none; }
+.contest-controls .contest-error { min-height: 0; }
+.contest-phase { color: var(--cyan); font-size: 14px; }
+
+/* In the live game: the stage covers the film, the remote screen replaces the
+   game screen, and a background contest is a folded panel under it. */
+#contestStage { position: absolute; inset: 0; z-index: 30; }
+.contest-on #playView { display: none !important; }
+#contestView { width: 100%; max-width: 560px; margin: 0 auto; border: 1px solid var(--border-bright); }
+.contest-panel-toggle { display: none; width: 100%; padding: 12px 16px; min-height: 48px; border: 0; background: var(--bg-panel); color: var(--cyan); font: 600 15px var(--font-sans); text-align: left; cursor: pointer; }
+.contest-panel-toggle::after { content: '＋'; float: right; }
+.is-open > .contest-panel-toggle::after { content: '−'; }
+.contest-panel > .contest-panel-toggle { display: block; }
+.contest-panel:not(.is-open) > .contest { display: none; }
+.contest-panel .contest-title { display: none; }
