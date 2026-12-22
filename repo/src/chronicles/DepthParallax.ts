@@ -193,13 +193,13 @@ export class DepthParallax {
     const key=this.pairKey(colorUrl,depthUrl),cached=this.cache.get(key);if(cached)return Promise.resolve(cached);
     const pending=this.pending.get(key);if(pending)return pending;
     const gl=this.gl!,epoch=this.contextEpoch;
-    const task=Promise.all([this.pictures.load(colorUrl),this.pictures.load(depthUrl)]).then(([color,map])=>{
+    const task=Promise.all([this.pictures.pixels(colorUrl),this.pictures.pixels(depthUrl)]).then(([color,map])=>{
       if(this.destroyed||epoch!==this.contextEpoch||this.failed||gl!==this.gl)throw new Error('Obsolete GPU request');
-      const upload=(image:HTMLImageElement)=>{
+      const upload=(image:HTMLImageElement|ImageBitmap)=>{
         const texture=gl.createTexture()!;gl.bindTexture(gl.TEXTURE_2D,texture);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);return texture;
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);if('close' in image)image.close();return texture;
       };
       const pair={color:upload(color),depth:upload(map)};this.cache.set(key,pair);this.prune();return pair;
     }).finally(()=>this.pending.delete(key));

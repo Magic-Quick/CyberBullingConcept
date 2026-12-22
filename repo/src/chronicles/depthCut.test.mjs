@@ -16,6 +16,8 @@ globalThis.document={createElement:tag=>new Element(tag),hidden:false};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});
 globalThis.devicePixelRatio=1;
 Object.defineProperty(globalThis,'performance',{value:{now:()=>clock},configurable:true});
+// No page cache here: textures take the fallback path, the picture element itself.
+globalThis.fetch=async()=>{throw new Error('offline');};
 const {DepthParallax,PicturePreloader,DepthPolicy}=await loadSources('depthGeometry','depthPolicy','picturePreload','FlatPicture','DepthParallax');
 
 const profile=name=>({depthUrl:name+'-depth.png',strength:.018,width:1536,height:1024});
@@ -93,4 +95,13 @@ test('a chapter wipe takes a copy of the ordinary picture with its placement',as
   const f=film(new DepthPolicy(false));f.image.style.cssText='left:50%;transform:scale(1.1);opacity:.8';
   f.cut('old',profile('old'));await f.load('old');
   const copy=f.depth.snapshot();assert.ok(copy.copied);assert.match(copy.style.cssText,/left:50%;transform:scale\(1\.1\);opacity:\.8/);
+});
+test('textures use pixels unpacked in the background and free them after the upload',async()=>{
+  const f=film(),before={fetch:globalThis.fetch,make:globalThis.createImageBitmap};let closed=0;const asked=[];
+  globalThis.fetch=async(url,options)=>{asked.push([url,options.cache]);return {blob:async()=>url};};
+  globalThis.createImageBitmap=async()=>({close(){closed++;}});
+  try{f.cut('new',profile('new'));await f.load('new','new-depth.png');await tick();f.frame();}
+  finally{globalThis.fetch=before.fetch;globalThis.createImageBitmap=before.make;}
+  assert.equal(f.screen(),'relief new');assert.equal(closed,2);
+  assert.deepEqual(asked.sort(),[['new','force-cache'],['new-depth.png','force-cache']],'nothing is downloaded twice');
 });

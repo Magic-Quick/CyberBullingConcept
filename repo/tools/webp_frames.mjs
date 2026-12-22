@@ -94,7 +94,7 @@ export async function compressFrames(folders, { quality = 82, usedOnly = false, 
     const file = path.join(dir, 'assets', name), bytes = fs.statSync(file).size;
     if (/\.(png|jpe?g)$/i.test(name) && bytes >= MIN_BYTES && !lossless.has(name) && !keepsLossless('', name) && (!used || used.has(name))) jobs.push({ file, name, bytes });
   }
-  const cache = path.join(root, 'scratch', 'webp-cache'), renamed = new Map(), done = [];
+  const cache = process.env.WEBP_CACHE || path.join(root, 'scratch', 'webp-cache'), renamed = new Map(), done = [];
   if (!dry) fs.mkdirSync(cache, { recursive: true });
   let next = 0, before = 0, after = 0, fine = 0;
   const worker = async () => {

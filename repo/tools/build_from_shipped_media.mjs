@@ -81,7 +81,7 @@ if (argv.includes('--project-from')) {
   fs.writeFileSync(path.join(repo, 'src/chronicles/universe-explorer-project.md'), vm.runInNewContext(html.slice(open, end + 1)));
 }
 console.log(`[restore] ${restored} media files${missing.length ? `, ${missing.length} not found: ${missing.slice(0, 5).join(', ')}` : ''}`);
-const run = args => { const r = spawnSync(process.execPath, args, { cwd: repo, stdio: 'inherit', env: { ...process.env, ...(publish ? { FRAME_WEBP: '0' } : {}) } }); if (r.status) process.exit(r.status ?? 1); };
+const run = args => { const r = spawnSync(process.execPath, args, { cwd: repo, stdio: 'inherit', env: { ...process.env, WEBP_CACHE: path.join(root, 'scratch', 'webp-cache'), ...(publish ? { FRAME_WEBP: '0' } : {}) } }); if (r.status) process.exit(r.status ?? 1); };
 if (argv.includes('--typecheck')) run(['node_modules/typescript/bin/tsc', '--noEmit']);
 run(['node_modules/vite/bin/vite.js', 'build', '--config', 'vite.universe-explorer.config.ts', '--configLoader', 'native', '--logLevel', 'warn']);
 run(['tools/patch_html.js', '--candidate', '--dist=dist-universe-explorer']);

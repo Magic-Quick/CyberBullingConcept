@@ -43,6 +43,16 @@ export class PicturePreloader{
   /** The decoded picture, if it can be shown this very frame. */
   ready(url:string):HTMLImageElement|undefined{const entry=this.entries.get(url);return entry?.done?entry.image:undefined;}
   load(url:string):Promise<HTMLImageElement>{return (this.entries.get(url)??this.start(url,true)).promise;}
+  /**
+   * Pixels for a GPU texture, unpacked away from the main thread. Uploading the <img> itself
+   * unpacks it on the spot and stops the film for about 50 ms, longer on a weak processor.
+   * The file comes from the browser cache: `load` has just put it there.
+   */
+  async pixels(url:string):Promise<HTMLImageElement|ImageBitmap>{
+    const image=await this.load(url);
+    try{return await createImageBitmap(await (await fetch(url,{cache:'force-cache'})).blob(),{premultiplyAlpha:'none'});}
+    catch{return image;}
+  }
   /** Files of the picture on screen, then of the next ones. Downloads that left the plan are stopped to free a slow line. */
   plan(current:string[],ahead:string[]):void{
     this.current=current;this.ahead=ahead.filter(url=>!current.includes(url));
