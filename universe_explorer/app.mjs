@@ -6,7 +6,7 @@ const UNIVERSES = [
     label: '0. Сыгравший в ящик',
     shortLabel: '0. Сыгравший в ящик',
     badge: 'СЫГРАВШИЙ В ЯЩИК',
-    url: '../repo/dist-universe-explorer/index.html?v=ue7',
+    url: '../repo/dist-universe-explorer/index.html?v=ue43',
     summary: 'Оригинальный Ковчег «Сыгравший в ящик» · ИИ-Лорд + видео r2',
   },
   {
@@ -14,7 +14,7 @@ const UNIVERSES = [
     label: '1. PlayBox TV',
     shortLabel: '1. PlayBox TV',
     badge: 'PLAYBOX TV',
-    url: '../repo/dist-ue-blue-light/index.html?v=ue14',
+    url: '../repo/dist-ue-blue-light/index.html?v=ue43',
     summary: 'PlayBox TV ~2007 · Geremy · оркестр Огонька · параллакс камеры',
   },
   {
@@ -22,7 +22,7 @@ const UNIVERSES = [
     label: '2. Санитарный корпоратив',
     shortLabel: '2. Ситком',
     badge: 'САНИТАРНЫЙ КОРПОРАТИВ',
-    url: '../repo/dist-ue-office-sitcom/index.html?v=ue23',
+    url: '../repo/dist-ue-office-sitcom/index.html?v=ue43',
     summary: 'Санитарный корпоратив · Geremy · гитарный джингл v3 · смех зала · параллакс камеры',
   },
   {
@@ -30,7 +30,7 @@ const UNIVERSES = [
     label: '3. Игровой ларец',
     shortLabel: '3. Ларец',
     badge: 'ИГРОВОЙ ЛАРЕЦ',
-    url: '../repo/dist-ue-soviet-fairytale/index.html?v=ue23',
+    url: '../repo/dist-ue-soviet-fairytale/index.html?v=ue43',
     summary: 'Игровой ларец · Geremy по строфам · В гостях у сказки + Три орешка · параллакс камеры',
   },
   {
@@ -38,7 +38,7 @@ const UNIVERSES = [
     label: '4. Клод от Антропиков отменяет профессию',
     shortLabel: '4. Клод',
     badge: 'КЛОД ОТ АНТРОПИКОВ',
-    url: '../repo/dist-ue-claude-profession/index.html?v=ue15',
+    url: '../repo/dist-ue-claude-profession/index.html?v=ue43',
     summary: 'Клод от Антропиков отменяет профессию · Geremy · Зацепин (чистый инструментал) · параллакс камеры',
   },
 ];

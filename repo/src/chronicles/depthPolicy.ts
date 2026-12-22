@@ -10,9 +10,10 @@ export function depthOverride(...addresses:(string|undefined)[]):boolean|undefin
 }
 /** The film usually plays inside the game's frame, so testers may put the parameter on the outer page. */
 export function pageDepthOverride():boolean|undefined{
-  let outer:string|undefined;
+  let outer:string|undefined,top:string|undefined;
   try{if(window.parent!==window)outer=window.parent.location.search;}catch{/* Another site's page: its address is private. */}
-  return depthOverride(window.location.search,outer);
+  try{if(window.top&&window.top!==window&&window.top!==window.parent)top=window.top.location.search;}catch{/* Another site's top page: its address is private. */}
+  return depthOverride(window.location.search,outer,top);
 }
 export function softwareRenderer(name:string):boolean{
   return /swiftshader|llvmpipe|softpipe|software|basic render|\bwarp\b/i.test(name);

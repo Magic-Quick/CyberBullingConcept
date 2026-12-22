@@ -1,5 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny49';
-import { TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny49';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny50';
+import { TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny50';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -64,8 +64,8 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny49';
-const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=ny49';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny50';
+const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=ny50';
 const HOST_FILM_POS_KEY = 'plbx_host_film_pos_v1';
 const HOST_FILM_SCORE_KEY = 'plbx_host_film_score_v1';
 let chroniclesMounted = false;
@@ -207,7 +207,7 @@ async function loadContest(kind) {
   if (contest || contestLoading) return;
   contestLoading = true;
   try {
-    const { openContest } = await import('./contests/live/host.mjs?v=ny49');
+    const { openContest } = await import('./contests/live/host.mjs?v=ny50');
     contest = await openContest({
       room: transport.room, kind, teams: TEAMS, isFree: canStageContest,
       stageRoot: contestStage, controlsRoot: document.getElementById('contestControls'),
@@ -1237,7 +1237,7 @@ async function boot() {
 
 boot();
 
-import {lines,recordDecision} from './shared/verdict.mjs?v=ny49';
+import {lines,recordDecision} from './shared/verdict.mjs?v=ny50';
 window.addEventListener('ny-verdict',({detail})=>{
   const result=recordDecision(detail,currentSnapshot);
   const teams=recordTeams(detail,currentSnapshot);

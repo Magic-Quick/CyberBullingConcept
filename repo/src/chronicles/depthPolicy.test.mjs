@@ -44,6 +44,7 @@ test('drawing without a video card is recognised by name',()=>{
 test('the address decides for testers',()=>{
   assert.equal(depthOverride('?depth=0'),false);assert.equal(depthOverride('?v=ny41&depth=1'),true);
   assert.equal(depthOverride('?v=ny41','?depth=0'),false,'the game page passes its own parameter');
+  assert.equal(depthOverride('?v=ue23','?embed=player','?u=blue-light&depth=0'),false,'nested iframe inherits top page parameter');
   assert.equal(depthOverride('?depth=1','?depth=0'),true);assert.equal(depthOverride('?depth=abc'),undefined);assert.equal(depthOverride('',undefined),undefined);
   assert.equal(new DepthPolicy(false).reason,'manual');
   const forced=new DepthPolicy(true);forced.renderer('SwiftShader');run(forced,200,20);assert.equal(forced.enabled,true);

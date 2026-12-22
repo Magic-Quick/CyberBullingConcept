@@ -2,7 +2,7 @@
 // PixelCanvas.svelte (MIT): pointer capture, paint while dragging, a cell
 // painted once per stroke. Palette and background come from the theme.
 
-import { GRID, PIXELS, blankPixels } from './logic.mjs?v=ny49';
+import { GRID, PIXELS, blankPixels } from './logic.mjs?v=ny50';
 
 export function drawPixels(ctx, px, palette, x = 0, y = 0, cell = 1) {
   for (let i = 0; i < PIXELS; i++) {

@@ -14,7 +14,7 @@
 //   broadcast(msg)     → message to every player
 //   publish(pub)       → put pub into the game snapshot and publish it
 
-import { act, admit, publicView, playerView, sharedView } from './contest-core.mjs?v=ny49';
+import { act, admit, publicView, playerView, sharedView } from './contest-core.mjs?v=ny50';
 
 export function createHostBridge({
   plugin, contest, players, online = () => null, send, broadcast, publish,

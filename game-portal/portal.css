@@ -68,8 +68,8 @@ body {
   display: grid;
   grid-template-columns: 1fr 1.08fr;
   align-items: center;
-  gap: clamp(32px, 6vw, 84px);
-  padding: 40px 0 64px;
+  gap: clamp(28px, 5vw, 76px);
+  padding: 20px 0 28px;
 }
 .eyebrow {
   color: var(--gold);

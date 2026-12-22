@@ -2,10 +2,10 @@
 // room.state.contest = { key, data, pub }: it is saved with the game, and the
 // game snapshot carries `pub` (engine.mjs). Removing it ends the contest.
 
-import { createContest, hostView } from '../core/contest-core.mjs?v=ny49';
-import { createHostBridge } from '../core/host-bridge.mjs?v=ny49';
-import { themeConfig } from '../core/theme.mjs?v=ny49';
-import { PLUGINS, theme } from './rules.mjs?v=ny49';
+import { createContest, hostView } from '../core/contest-core.mjs?v=ny50';
+import { createHostBridge } from '../core/host-bridge.mjs?v=ny50';
+import { themeConfig } from '../core/theme.mjs?v=ny50';
+import { PLUGINS, theme } from './rules.mjs?v=ny50';
 
 const RESUME_MS = 8000;       // remotes need a moment to come back after a host reload
 

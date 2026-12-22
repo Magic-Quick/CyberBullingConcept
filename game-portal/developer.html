@@ -219,6 +219,7 @@ function renderGallery(id){
   const fig=el('figure',item.featured?'ue-g-item featured':'ue-g-item');
   const img=document.createElement('img');
   img.loading=item.featured?'eager':'lazy';
+  img.decoding='async';
   img.src=imgSrc(item);
   img.alt=item.caption;
   img.onerror=()=>{

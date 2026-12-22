@@ -1,5 +1,5 @@
-import { GAME_CONFIG } from './game_data.mjs?v=ny49';
-import { TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny49';
+import { GAME_CONFIG } from './game_data.mjs?v=ny50';
+import { TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny50';
 
 export function normalizeName(name) {
   return String(name || '').trim().replace(/\s+/g, ' ');

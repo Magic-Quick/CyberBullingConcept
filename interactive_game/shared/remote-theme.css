@@ -62,8 +62,8 @@
   --key-text: #ffffff;
   --key-radius: 20px;
   --key-travel: 7px;                 /* на сколько кнопка утапливается */
-  --key-on: #ff8a00;                 /* нажатая */
-  --key-on-text: #0b0810;
+  --key-on: #ff7a00;                 /* нажатая */
+  --key-on-text: #ffffff;
   --key-off: #1b1728;                /* погасшая */
   --key-off-text: #655e7a;
 

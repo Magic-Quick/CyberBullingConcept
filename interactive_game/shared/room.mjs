@@ -1,6 +1,6 @@
-import {connectRelay, claimTabId} from './relay.mjs?v=ny49';
+import {connectRelay, claimTabId} from './relay.mjs?v=ny50';
 const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
-import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=ny49';
+import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=ny50';
 
 const PING_INTERVAL_MS = 3000;
 const SEAT_WAIT_MS = 15000;

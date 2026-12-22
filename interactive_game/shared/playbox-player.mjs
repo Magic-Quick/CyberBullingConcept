@@ -207,7 +207,15 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
       }
       w.addEventListener('pointerdown', () => mixer(false));
       markerKey = '';
-      injectStyle(w.document, '.chronicles-transport{display:none!important}');
+      injectStyle(
+        w.document,
+        [
+          '.chronicles-transport{display:none!important}',
+          '.chronicles-overlay{background:radial-gradient(ellipse 60% 60% at 50% 45%,#271e3ecc,#06030df2)!important;backdrop-filter:blur(8px)!important}',
+          '.chronicles-overlay button,.chronicles-start-btn{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.01em!important;border-radius:40px!important;padding:14px 30px!important;background:linear-gradient(175deg,#ffce03,#ff6200)!important;color:#fff!important;border:1px solid rgba(255,210,120,.65)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.55),0 6px 28px rgba(255,116,0,.48)!important;text-shadow:0 1px 2px rgba(0,0,0,.25)!important;text-transform:none!important}',
+          '.chronicles-overlay button:hover:not(:disabled),.chronicles-start-btn:hover:not(:disabled){background:linear-gradient(175deg,#ffd836,#ff7314)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.65),0 8px 34px rgba(255,116,0,.62)!important}',
+        ].join('\n'),
+      );
       wake();
     }
 
