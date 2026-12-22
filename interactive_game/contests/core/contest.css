@@ -85,6 +85,7 @@
 }
 .contest-remote .screen-status:empty { display: none; }
 .contest-remote:not(.has-form, .has-duel, :has(> .pixel-deck)) .screen-foot:not(:has(:not(:empty))) { display: none; }
+.contest-remote .contest-author { justify-content: center; }
 .contest-remote .plate { border-radius: 14px; font-size: 16px; }
 .contest-remote .contest-timer { font-size: 24px; font-weight: 800; }
 
