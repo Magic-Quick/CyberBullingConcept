@@ -1,4 +1,4 @@
-import {connectRelay} from './relay.mjs?v=ny44';
+import {connectRelay, claimTabId} from './relay.mjs?v=ny44';
 const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
 import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=ny44';
 
@@ -13,8 +13,7 @@ export class BrowserRoom {
     this.transport = transport;
     this.host = !!document.querySelector('#modeBadgeText');
 
-    this.badge = document.querySelector('#modeBadgeText,#connBadge');
-    this.button = document.querySelector('#registerForm button');
+    this.badge = document.querySelector('#modeBadgeText');
     this.id = 'plbx-ny27-8139be-' + room;
     this.links = new Set();
     this.pending = new Map();
@@ -25,22 +24,27 @@ export class BrowserRoom {
     this.lastControllerRosterSig = '';
     this.lastControllerPhaseSig = '';
     this.relayBroadcast = null;
+    this.relay = null;
+    this.heardAt = 0; // the last word from the relay, whoever it is about
+    this.linkDropMs = LINK_DROP_MS + (this.host ? 0 : Math.random()*6000); // remotes must not reconnect all at once
     this.contest = null; // host bridge while a contest runs (contests/live/link.mjs)
   }
 
-  status(text, ready = false) {
-    this.badge.textContent = text;
+  // link: 'online' | 'restoring' | 'waiting' (for the host to come back).
+  // The host page shows the text; the remote draws the state itself (play.mjs).
+  status(text, link = 'restoring') {
     if (this.host) {
-      document.getElementById('copyPlayLinkBtn').disabled = !ready;
-    }
-    if (this.button) {
-      this.button.disabled = !ready;
-      this.badge.className = 'badge ' + (ready ? 'badge-green' : 'badge-amber');
+      this.badge.textContent = text;
+      document.getElementById('copyPlayLinkBtn').disabled = link !== 'online';
+    } else if (this.linkState !== link) {
+      this.linkState = link;
+      this.transport.onLink?.(link);
     }
   }
 
   start() {
-    this.status(this.host ? 'Подключаем комнату…' : 'Ожидаем ведущего…');
+    this.tab = claimTabId();
+    this.status(this.host ? 'Подключаем комнату…' : 'Ожидаем ведущего…', this.host ? 'restoring' : 'waiting');
     if (this.host) {
       this.state = createInitialState();
       try {
@@ -51,12 +55,12 @@ export class BrowserRoom {
     }
     const ready = new Promise(resolve => { this.ready = resolve; });
     if (this.host) this.ready(); // Lobby and playback never wait for the signalling service.
-    if (relayUrl && !this.transport.roomName) connectRelay(this,relayUrl);
+    if (relayUrl && !this.transport.roomName) this.relay = connectRelay(this,relayUrl);
     else this.connect();
     this.timer = setInterval(() => {
       const now = Date.now();
       for (const link of this.links) {
-        if (now - link.lastSeen > LINK_DROP_MS) link.close();
+        if (now - link.lastSeen > this.linkDropMs) link.close();
         else if (link.open) link.send({type:'ping'});
       }
       if (this.host) {
@@ -94,11 +98,11 @@ export class BrowserRoom {
     if (this.stopped || this.link?.open || this.peer) return;
     const peer = this.peer = new Peer(this.host ? this.id : crypto.randomUUID());
     let everOpened = false;
-    const retry = (text) => {
+    const retry = (text, link) => {
       if (this.stopped || peer !== this.peer) return;
       clearTimeout(watchdog);
       this.peer = null;
-      this.status(text);
+      this.status(text, link);
       peer.destroy();
       this.retry = setTimeout(() => this.connect(), 3000 + Math.random()*1000);
     };
@@ -108,7 +112,7 @@ export class BrowserRoom {
     peer.on('error', e => {
       if (peer !== this.peer || this.stopped) return;
       if (e.type === 'unavailable-id') return retry('Ведущий уже подключён. Закройте прежнюю вкладку ведущего.');
-      if (!this.host && !this.link?.open) retry('Ожидаем ведущего…');
+      if (!this.host && !this.link?.open) retry('Ожидаем ведущего…','waiting');
       else if (peer.destroyed) retry('Нет связи. Повтор подключения…');
     });
     peer.on('disconnected', () => {
@@ -132,19 +136,19 @@ export class BrowserRoom {
       everOpened = true;
       clearTimeout(watchdog);
       if (this.host) {
-        this.status('LIVE · Не закрывайте вкладку', true);
+        this.status('LIVE · Не закрывайте вкладку', 'online');
         this.ready();
       } else if (!this.link?.open) {
         const link = this.link = peer.connect(this.id, {reliable:true, serialization:'json'});
         this.watch(link, retry);
         setTimeout(() => {
-          if (!link.open && link === this.link) retry('Нет связи с ведущим. Повтор подключения…');
+          if (!link.open && link === this.link) retry('Нет связи с ведущим. Повтор подключения…','waiting');
         }, 16000);
       }
     });
   }
 
-  watch(link, retry) {
+  watch(link, retry = text => this.status(text)) {
     link.on('open', () => {
       link.lastSeen = Date.now();
       this.links.add(link);
@@ -152,9 +156,7 @@ export class BrowserRoom {
         link.send({type:'state', snapshot:this.buildControllerSnapshot(buildPublicSnapshot(this.state,this.online()), true)});
       }
       else {
-        this.status('LIVE', true);
         if (this.identity) this.resume(link);
-        this.ready();
       }
     });
     const close = () => {
@@ -172,6 +174,10 @@ export class BrowserRoom {
     link.on('data', msg => {
       if (!this.links.has(link) || !msg) return;
       link.lastSeen = Date.now();
+      if (!this.host) {
+        this.status('LIVE','online');
+        this.ready();
+      }
       if (msg.type === 'ping') return link.send({type:'pong'});
       if (!this.host) {
         if (msg.type === 'state') this.transport.emit(msg.snapshot);
@@ -181,6 +187,7 @@ export class BrowserRoom {
       }
       let result;
       if (msg.type === 'register' && typeof msg.name === 'string') {
+        this.dropOldLink(link,msg.tab);
         const current = this.state.players.find(p=>p.id===link.playerId);
         const online = this.online();
         if (current) online.delete(current.id);
@@ -206,8 +213,21 @@ export class BrowserRoom {
     });
   }
 
+  // The same tab over a new connection: its old one is dead, though not silent
+  // for long enough yet, and would keep the seat busy.
+  dropOldLink(link, tab) {
+    if (typeof tab !== 'string') return;
+    link.tab = tab;
+    for (const old of [...this.links]) if (old !== link && old.tab === tab) {
+      old.playerId = null;
+      old.close();
+    }
+  }
+
   online() {
-    const now = Date.now();
+    // With a relay, silence is counted up to its last word: when nothing at all
+    // is heard, it is the host who is cut off, not the players.
+    const now = this.heardAt || Date.now();
     return new Set(
       [...this.links]
         .filter(link => link.open && link.playerId && (now - (link.lastSeen || 0) <= ONLINE_FRESH_MS))
@@ -291,7 +311,7 @@ export class BrowserRoom {
   }
 
   async register(name,token) {
-    const result = await this.request({type:'register',name,token});
+    const result = await this.request({type:'register',name,token,tab:this.tab});
     if (result.ok) this.identity = {name,token:result.token};
     return result;
   }
@@ -321,6 +341,7 @@ export class BrowserRoom {
       };
       this.pending.set(id,finish);
       this.link.send({...msg,id});
+      this.relay?.check(); // is the connection alive at all
     });
   }
 }

@@ -8,6 +8,7 @@ const TOKEN_KEY = 'plbx_live_player_token_v1';
 const PLAYER_KEY = 'plbx_live_player_info_v1';
 
 const transport = new LiveGameTransport();
+const LINK_TEXT = { online: 'LIVE', restoring: 'Восстанавливаем связь…', waiting: 'Ожидаем ведущего…' };
 const depthView = new PlayerDepthParallax();
 let myPlayer = null;
 let myToken = localStorage.getItem(TOKEN_KEY) || '';
@@ -34,6 +35,15 @@ const ballot = createBallot({
   send: (answer, key) => transport.vote({ role: 'player', playerId: myPlayer?.id, optionId: answer, key }),
   onChange: () => { if (lastSnap) renderPlayerScreen(lastSnap); },
 });
+
+// state: 'online' | 'restoring' | 'waiting'
+transport.onLink = state => {
+  connBadge.textContent = LINK_TEXT[state];
+  connBadge.className = 'badge ' + (state === 'online' ? 'badge-green' : 'badge-amber');
+  connBadge.dataset.link = state;
+  document.getElementById('startGameBtn').disabled = state !== 'online';
+  ballot.link(state === 'online');
+};
 
 // Issue #6: Persistent delegated click handler so incoming snapshots never drop clicks.
 playView.addEventListener('click', (event) => {
@@ -679,9 +689,11 @@ registerForm.addEventListener('submit', ev => {
 
 async function boot() {
   const mode = await transport.init();
-  document.getElementById('startGameBtn').disabled = false;
-  connBadge.textContent = mode !== 'local' ? 'LIVE' : 'DEMO';
-  connBadge.className = mode !== 'local' ? 'badge badge-green' : 'badge badge-amber';
+  if (mode === 'local') {
+    transport.onLink('online');
+    connBadge.textContent = 'DEMO';
+    connBadge.className = 'badge badge-amber';
+  }
 
   transport.subscribe(renderPlayerScreen);
   // Try silent reconnect if token exists

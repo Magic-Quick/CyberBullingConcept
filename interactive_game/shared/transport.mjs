@@ -112,8 +112,10 @@ export class LiveGameTransport {
     }
     if (this.eventSource) this.eventSource.close();
     const stream = this.eventSource = new EventSource(`${this.apiBase}/api/events`);
+    stream.onopen = () => this.onLink?.('online');
     stream.onerror = () => {
       this.connectionId = null;
+      this.onLink?.('restoring');
       // Issue #9: Reconnect if browser closed EventSource permanently (readyState === CLOSED).
       if (stream === this.eventSource && stream.readyState === EventSource.CLOSED) {
         stream.close();
