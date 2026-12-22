@@ -23,6 +23,10 @@ import {
   advanceAfterResult,
   setEndingPreview,
   resetSession,
+  setTeamCount,
+  shuffleTeams,
+  moveToTeam,
+  saveTeamResult,
   buildPublicSnapshot,
 } from './shared/engine.mjs';
 
@@ -85,6 +89,8 @@ function loadPersistedState(wlConfig) {
         ? Math.max(saved.nextPlayerNumber, validPlayers.reduce((m, p) => Math.max(m, Number(p.number) || 0), 0) + 1)
         : validPlayers.length + 1,
       score: Number.isFinite(saved.score) ? saved.score : fresh.score,
+      teamCount: saved.teamCount ?? fresh.teamCount,
+      teamResults: saved.teamResults ?? fresh.teamResults,
     };
   } catch (err) {
     console.error('[DB] Restore error:', err.message);
@@ -163,6 +169,8 @@ function persistDb() {
         players: state.players,
         nextPlayerNumber: state.nextPlayerNumber,
         score: state.score,
+        teamCount: state.teamCount,
+        teamResults: state.teamResults,
       },
       snapshot: getSnapshot(),
     };
@@ -471,6 +479,14 @@ const server = http.createServer(async (req, res) => {
           result = setEndingPreview(state, body.endingId);
         } else if (action === 'kick_player') {
           result = kickPlayer(state, body.playerId);
+        } else if (action === 'set_team_count') {
+          result = setTeamCount(state, body.count, getOnlineSet());
+        } else if (action === 'shuffle_teams') {
+          result = shuffleTeams(state, getOnlineSet());
+        } else if (action === 'move_to_team') {
+          result = moveToTeam(state, body.playerId, body.team);
+        } else if (action === 'save_team_result') {
+          result = saveTeamResult(state, body);
         } else if (action === 'reset_session') {
           clearCountdownTimer();
           whitelistConfig = loadWhitelist();
