@@ -1,11 +1,11 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny50';
-import { ENDINGS } from './shared/game_data.mjs?v=ny50';
-import { TEAMS } from './shared/teams.mjs?v=ny50';
-import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=ny50';
-import { createWakeLock } from './shared/wake_lock.mjs?v=ny50';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny51';
+import { ENDINGS } from './shared/game_data.mjs?v=ny51';
+import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
+import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=ny51';
+import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
-import { WORDS, PICTURES } from './shared/remote-words.mjs?v=ny50';
-import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny50';
+import { WORDS, PICTURES } from './shared/remote-words.mjs?v=ny51';
+import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny51';
 
 const TOKEN_KEY = 'plbx_live_player_token_v1';
 const PLAYER_KEY = 'plbx_live_player_info_v1';
@@ -115,7 +115,7 @@ function showRegisterError(msg) {
 }
 
 function renderTeam() {
-  const team = TEAMS[myPlayer?.team];
+  const team = teamOf(myPlayer, lastSnap?.teamCount);
   teamBadge.hidden = !team;
   consoleBody.style.setProperty('--team', team ? team.color : '');
   if (team) teamBadge.textContent = team.name;
@@ -280,7 +280,7 @@ function syncContest(snap) {
   if (contest) return contest.update(snap, contestInbox);
   if (contestLoading) return;
   contestLoading = true;
-  import('./contests/live/remote.mjs?v=ny50')
+  import('./contests/live/remote.mjs?v=ny51')
     .then(({ joinContest }) => joinContest({
       root: document.getElementById('contestView'),
       teams: TEAMS,
@@ -347,8 +347,8 @@ function renderPlayerScreenBody(snap) {
     syncCountdown(null);
     const onlineCount = snap.onlineCount ?? (snap.players || []).length;
     const totalCount = (snap.players || []).length;
-    const screenKey = `lobby:${snap.sessionId}:${myPlayer.id}:${myPlayer.number}:${myPlayer.name}:${myPlayer.team}`;
-    const team = TEAMS[myPlayer.team];
+    const team = teamOf(myPlayer, snap.teamCount);
+    const screenKey = `lobby:${snap.sessionId}:${myPlayer.id}:${myPlayer.number}:${myPlayer.name}:${team?.name ?? ''}`;
     if (currentScreenKey !== screenKey) {
       currentScreenKey = screenKey;
       mountScreen({ state: 'lobby', message: true, body: `
@@ -361,6 +361,23 @@ function renderPlayerScreenBody(snap) {
         <p class="screen-note">${escapeHtml(WORDS.lobby)}</p>` });
     }
     setStatus(fill(WORDS.online, { online: onlineCount, total: totalCount }));
+    return;
+  }
+
+  if (snap.phase === 'prologue' && snap.groups) {
+    activeVoteContext = null;
+    syncCountdown(null);
+    // The nickname is here only after the lord has come to this group.
+    const { options, members, shown } = snap.groups;
+    const mine = options.find((o) => members[o.id].includes(myPlayer.id));
+    const nickname = mine && shown[mine.id];
+    const screenKey = `groups:${snap.sessionId}:${snap.groups.gameId}:${mine?.id}:${nickname}`;
+    if (currentScreenKey === screenKey) return;
+    currentScreenKey = screenKey;
+    const body = nickname !== undefined
+      ? `<p class="screen-note">${escapeHtml(WORDS.groupMine)}</p><p class="screen-title">${escapeHtml(nickname || mine.label)}</p>${nickname ? `<p class="screen-note">${escapeHtml(mine.label)}</p>` : ''}`
+      : `<p class="screen-title">${escapeHtml(mine ? WORDS.groupsWait : WORDS.groupsLate)}</p><p class="screen-note">${escapeHtml(mine ? WORDS.groupsWaitHint : WORDS.groupsLateHint)}</p>`;
+    mountScreen({ state: 'group', message: true, foot: false, body });
     return;
   }
 
@@ -380,7 +397,7 @@ function renderPlayerScreenBody(snap) {
         const screenKey = `emb-choices:${roundKey}:${eg.contextImage || ''}:${eg.question || ''}:${optSig}`;
         if (currentScreenKey !== screenKey) {
           currentScreenKey = screenKey;
-          const slots = keySlots(eg.options, seenOptions.key === eg.key ? seenOptions.options : []);
+          const slots = eg.groups ? eg.options : keySlots(eg.options, seenOptions.key === eg.key ? seenOptions.options : []);
           seenOptions = { key: eg.key, options: slots.filter(s => s.label) };
           mountScreen({ state: 'choice', body: `<div id="playerSelectedSlot"></div>${questionHtml}${rowsHtml(slots)}`, deck: keysHtml(slots) });
         }

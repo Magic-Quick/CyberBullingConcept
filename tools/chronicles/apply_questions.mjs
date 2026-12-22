@@ -25,6 +25,7 @@ const RECORDINGS = path.join(root, 'media/interactive/new_year_2027/generated-vo
 const CONFIG = /^```chronicles-config\s*\n([\s\S]*?)^```[ \t]*$/m;
 const VOICE = /^\[ГОЛОС ЛОРДА ([^\]\r\n]+)\][ \t]*\n([\s\S]*?)^\[КОНЕЦ РЕПЛИКИ\][ \t]*$/gm;
 const NAMES = { millionaire: 'Миллионер', pole_chudes: 'Поле чудес', chgk: 'Что? Где? Когда?' };
+const nameOf = q => q.groups ? 'Лорд делит на группы' : NAMES[q.show];
 const INTRO = ['ВХОД', 'КОНТЕКСТ', 'ВОПРОС', 'ВАРИАНТЫ'];
 const SUFFIX = {
   correct: 'ВЕРНО', near_tie: 'РАЗДЕЛЕНИЕ', wrong: 'ОШИБКА', exhausted: 'ЛИМИТ', reveal: 'РАСКРЫТИЕ_ОТВЕТА',
@@ -121,6 +122,8 @@ export function applyQuestions(project, questions, { shows, recordings = [] }) {
   }
 
   // ---- one question
+  /** «Лорд делит на группы»: no right answer, so the film takes any choice and gives no point. */
+  const GROUPS = { groups: true, revealAll: true };
   function newStop(id, item) {
     const number = id.slice(4), show = showOf(item.show), scene = (suffix, title, kind) => {
       const s = { id: `${id}-${suffix}`, title: `${title} ${number}`, kind, utteranceIds: [], duration: kind === 'handoff' ? 2 : 0 };
@@ -128,7 +131,7 @@ export function applyQuestions(project, questions, { shows, recordings = [] }) {
       return s.id;
     };
     const stop = { id, label: 'Рубрика ' + number, theme: item.show, handoffSceneId: scene('HAND', 'Передача слова', 'handoff'), gameSceneId: scene('GAME', 'Рубрика', 'game'), game: {
-      id, kind: item.kind, show: item.show, question: item.question, introIds: [], maxWrong: 1, reactions: {},
+      id, kind: item.kind, show: item.show, question: item.question, ...item.groups && GROUPS, introIds: [], maxWrong: 1, reactions: {},
       thinkingAssetId: addAsset(show.bed), graphics: show.graphics } };
     for (const graphic of Object.values(show.graphics)) addAsset(show.asset(graphic));
     addFrame(stop.handoffSceneId, `ny.frame.${id}.hand`, 'image:ny.throne', { start: sceneStart, duration: 3 });
@@ -167,9 +170,15 @@ export function applyQuestions(project, questions, { shows, recordings = [] }) {
     else addClip(stop.gameSceneId, id, 'image', 'V2', { assetId, start: at('R' + stop.id.slice(4) + '.ВОПРОС'), layout: 'screenshot', transform: { x: .5, y: .44, width: .68 } });
     return true;
   }
-  const answerText = item => item.kind === 'choice' ? item.options.find(o => o.correct).text : item.answer;
+  const choices = options => options.map(o => o.text).join(' / ');
+  const answerText = item => item.groups ? choices(item.options) : item.kind === 'choice' ? item.options.find(o => o.correct).text : item.answer;
   /** The crew always learns whether it was right, even if the author wrote no line for it. */
   function withDefaults(item) {
+    if (item.groups) {
+      const silent = item.options.filter(o => !item.reactions['group.' + o.id]);
+      return { lines: { ...item.reactions, ...Object.fromEntries(silent.map(o => ['group.' + o.id, [`Эта группа выбрала: ${o.text.replace(/[.!?…]+$/, '')}.`]])) },
+        added: silent.map(o => 'group.' + o.id) };
+    }
     const text = answerText(item).replace(/[.!?…]+$/, ''), right = item.kind === 'word' ? text[0] + text.slice(1).toLocaleLowerCase('ru') : text;
     const lines = { ...item.reactions }, added = [];
     const need = (event, text) => { lines[event] = [text]; added.push(event); };
@@ -184,7 +193,7 @@ export function applyQuestions(project, questions, { shows, recordings = [] }) {
     const old = new Set(Object.values(game.reactions).flat());
     for (const event of new Set([...Object.keys(game.reactions), ...Object.keys(lines)])) {
       const texts = lines[event] ?? [], known = game.reactions[event] ?? [];
-      const base = prefix + (event.startsWith('wrong.') ? 'ОШИБКА.' + event.slice(6) : SUFFIX[event]);
+      const base = prefix + (event.startsWith('wrong.') ? 'ОШИБКА.' + event.slice(6) : event.startsWith('group.') ? 'ГРУППА.' + event.slice(6) : SUFFIX[event]);
       next[event] = texts.map((text, i) => {
         let id = known[i];
         if (!id) for (let n = i + 1; !id || utterances.has(id); n++) id = texts.length === 1 && n === 1 ? base : `${base}.${n}`;
@@ -228,7 +237,7 @@ export function applyQuestions(project, questions, { shows, recordings = [] }) {
     const rules = { answer: item.answer, ...item.kind === 'word' && { maxWrong: item.maxWrong }, ...item.kind === 'free' && (item.acceptedAnswers.length || game.acceptedAnswers) && { acceptedAnswers: item.acceptedAnswers } };
     for (const [key, value] of Object.entries(rules)) if (!isDeepStrictEqual(game[key], value)) { game[key] = value; changes.push(key === 'maxWrong' ? 'число ошибок' : 'ответ'); }
     let added = [];
-    if (fresh || Object.keys(item.reactions).length) {
+    if (fresh || item.groups || Object.keys(item.reactions).length) {
       const full = withDefaults(item);
       added = full.added;
       if (setReactions(stop, full.lines)) changes.push('реакции');
@@ -252,12 +261,13 @@ export function applyQuestions(project, questions, { shows, recordings = [] }) {
 
   // ---- which question of the film is which row: by the text first, then by the number with the same answer
   const free = new Map(project.stops.map(s => [s.id, s])), claimed = new Map();
-  const oldAnswer = ({ game }) => game.kind === 'choice' ? game.options.find(o => o.correct)?.text : game.answer;
+  const oldAnswer = ({ game }) => game.groups ? choices(game.options) : game.kind === 'choice' ? game.options.find(o => o.correct)?.text : game.answer;
+  const sameShow = ({ game }, item) => game.show === item.show && Boolean(game.groups) === Boolean(item.groups);
   const claim = (item, stop) => { if (stop) { claimed.set(item, stop); free.delete(stop.id); } };
-  for (const item of questions) claim(item, [...free.values()].find(s => s.game.show === item.show && sameKey(s.game.question) === sameKey(item.question)));
+  for (const item of questions) claim(item, [...free.values()].find(s => sameShow(s, item) && sameKey(s.game.question) === sameKey(item.question)));
   for (const item of questions) if (!claimed.has(item)) {
     const stop = free.get(item.id);
-    if (stop?.game.show === item.show && sameKey(oldAnswer(stop)) === sameKey(answerText(item))) claim(item, stop);
+    if (stop && sameShow(stop, item) && sameKey(oldAnswer(stop)) === sameKey(answerText(item))) claim(item, stop);
   }
 
   // ---- the place of the questions in the film
@@ -272,7 +282,7 @@ export function applyQuestions(project, questions, { shows, recordings = [] }) {
     project.scenes = project.scenes.filter(s => !own.includes(s.id));
     project.clips = project.clips.filter(c => !own.includes(c.sceneId));
     own.forEach(id => scenes.delete(id));
-    report.push({ id: stop.id, show: stop.game.show, state: 'removed' });
+    report.push({ id: stop.id, show: stop.game.show, groups: stop.game.groups, state: 'removed' });
   }
   const used = new Set([...claimed.values()].map(s => s.id));
   const stops = questions.map((item, index) => {
@@ -291,7 +301,7 @@ export function applyQuestions(project, questions, { shows, recordings = [] }) {
       const scene = scenes.get(id);
       if (scene) scene.title = scene.title.replace(/^(Передача слова|Рубрика|Продолжение) \d+$/, '$1 ' + number);
     }
-    report.push({ id: stop.id, number, show: item.show, question: item.question, state: fresh ? 'new' : changes.length ? 'changed' : 'same', changes, added });
+    report.push({ id: stop.id, number, show: item.show, groups: item.groups, question: item.question, state: fresh ? 'new' : changes.length ? 'changed' : 'same', changes, added });
     return stop;
   });
   project.stops = stops;
@@ -358,11 +368,12 @@ function main(argv) {
   }
   const state = { new: 'новый', changed: 'изменён', same: 'без изменений', removed: 'убран из игры' };
   const event = { correct: 'верный ответ', exhausted: 'неверный ответ', reveal: 'раскрытие ответа' };
+  const eventName = e => event[e] ?? 'группа ' + e.slice(6);
   for (const q of report.filter(q => q.state !== 'removed')) {
-    console.log(`${q.number}. ${NAMES[q.show]} · ${state[q.state]}${q.state === 'changed' ? ': ' + q.changes.join(', ') : ''} · ${q.question.slice(0, 70)}${q.question.length > 70 ? '…' : ''} [${q.id}]`);
-    if (q.added.length) console.log(`   в таблице нет реплик, добавлены простые: ${q.added.map(e => event[e]).join(', ')}`);
+    console.log(`${q.number}. ${nameOf(q)} · ${state[q.state]}${q.state === 'changed' ? ': ' + q.changes.join(', ') : ''} · ${q.question.slice(0, 70)}${q.question.length > 70 ? '…' : ''} [${q.id}]`);
+    if (q.added.length) console.log(`   в таблице нет реплик, добавлены простые: ${q.added.map(eventName).join(', ')}`);
   }
-  for (const q of report.filter(q => q.state === 'removed')) console.log(`—  ${NAMES[q.show]} · убран из игры [${q.id}]`);
+  for (const q of report.filter(q => q.state === 'removed')) console.log(`—  ${nameOf(q)} · убран из игры [${q.id}]`);
   console.log(`\nВопросов: ${report.filter(q => q.state !== 'removed').length}. Реплик без озвучки: ${silent.length}` + (silent.length ? ', они пойдут субтитрами' : ''));
   if (dry) { console.log(changed ? 'Это проверка, файл не изменён.' : 'Менять нечего.'); return; }
   if (changed) fs.writeFileSync(projectFile, next);

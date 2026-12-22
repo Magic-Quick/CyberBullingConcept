@@ -16,7 +16,8 @@ const questionList = {
   generateBundle(this: { emitFile(file: { type: 'asset'; fileName: string; source: string }): void }) {
     const { stops, sequence } = JSON.parse(/^```chronicles-config\s*\n([\s\S]*?)^```/m.exec(readFileSync(project, 'utf8'))![1]);
     const list = sequence.filter((n: { kind: string }) => n.kind === 'stop')
-      .map((n: { stopId: string }) => ({ id: n.stopId, show: stops.find((s: { id: string }) => s.id === n.stopId).game.show }));
+      .map((n: { stopId: string }) => stops.find((s: { id: string }) => s.id === n.stopId))
+      .map(({ id, game }: { id: string; game: { show: string; groups?: boolean } }) => ({ id, show: game.show, ...(game.groups && { groups: true }) }));
     this.emitFile({ type: 'asset', fileName: 'questions.json', source: JSON.stringify(list) + '\n' });
   },
 };

@@ -140,6 +140,8 @@
   .deck-keys { grid-template-columns: 1fr 1fr; gap: 12px; }
   .screen-title { font-size: 28px; }
 }
+/* «Лорд делит на группы» shows only the keys it needs: the third of three takes the whole row. */
+@media (min-height: 740px) and (max-width: 899px) { .deck-keys > .key:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 340px) { .deck-keys { gap: 8px; } }
 
 /* A tablet or a narrow window: the console keeps a hand-held size. */

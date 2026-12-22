@@ -1,5 +1,5 @@
-import { GAME_CONFIG } from './game_data.mjs?v=ny50';
-import { TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny50';
+import { GAME_CONFIG } from './game_data.mjs?v=ny51';
+import { TEAMS, DEFAULT_TEAM_COUNT, NO_TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny51';
 
 export function normalizeName(name) {
   return String(name || '').trim().replace(/\s+/g, ' ');
@@ -14,7 +14,7 @@ export function createInitialState(whitelistConfig = { strictMode: false, names:
     strictWhitelist: Boolean(whitelistConfig.strictMode),
     whitelistCount: Array.isArray(whitelistConfig.names) ? whitelistConfig.names.length : 0,
     players: [], // { id, number, name, team, joinedAt, correctVotes, totalVotes }
-    teamCount: 2,
+    teamCount: DEFAULT_TEAM_COUNT, // 1: a game without teams
     teamResults: {}, // question -> [{ correct, total, points }] per team
     nextPlayerNumber: 1,
     pickedPlayerIds: [],
@@ -28,6 +28,7 @@ export function createInitialState(whitelistConfig = { strictMode: false, names:
       lordMessage: '',
     },
     embeddedGame: null, // live bridge from embedded game.html: { key, gameId, kind:'choices'|'input', question, image, options:[{id,label}], tieBreak, resolvedOptionId }
+    groups: null, // «Лорд делит на группы» after the count; see closeGroups
     lordSpeech: 'Ожидание подключения экипажа к бортовому терминалу Ковчега.',
   };
 }
@@ -93,7 +94,7 @@ export function registerPlayer(state, rawName, existingToken, whitelistNames = [
   const key = name.toLowerCase();
   const seat = state.players.find(p => normalizeName(p.name).toLowerCase() === key);
   // A session saved before teams existed.
-  if (seat) seat.team ??= smallestTeam(state.players, state.teamCount ??= 2, online);
+  if (seat) seat.team ??= smallestTeam(state.players, state.teamCount ??= DEFAULT_TEAM_COUNT, online);
   if (seat && online?.has(seat.id)) return nameInUse(seat.name);
   if (existingToken && seat?.token === existingToken) {
     return { ok: true, player: sanitizePlayer(seat), token: seat.token, reconnected: true };
@@ -127,7 +128,7 @@ export function registerPlayer(state, rawName, existingToken, whitelistNames = [
     token,
     number,
     name,
-    team: smallestTeam(state.players, state.teamCount ??= 2, online),
+    team: smallestTeam(state.players, state.teamCount ??= DEFAULT_TEAM_COUNT, online),
     joinedAt: Date.now(),
     correctVotes: 0,
     totalVotes: 0,
@@ -152,7 +153,7 @@ export function kickPlayer(state, playerId) {
 
 export function setTeamCount(state, count, online = null) {
   if (state.phase !== 'lobby') return { ok: false, error: 'Число команд меняется только в лобби.' };
-  if (!Number.isInteger(count) || count < 2 || count > TEAMS.length) return { ok: false, error: 'Некорректное число команд.' };
+  if (!Number.isInteger(count) || count < NO_TEAMS || count > TEAMS.length) return { ok: false, error: 'Некорректное число команд.' };
   state.teamCount = count;
   state.teamResults = {};
   dealTeams(state.players, count, online);
@@ -162,14 +163,14 @@ export function setTeamCount(state, count, online = null) {
 
 export function shuffleTeams(state, online = null) {
   if (state.phase !== 'lobby') return { ok: false, error: 'Перемешать команды можно только в лобби.' };
-  dealTeams(state.players, state.teamCount ??= 2, online, Math.random);
+  dealTeams(state.players, state.teamCount ??= DEFAULT_TEAM_COUNT, online, Math.random);
   state.updatedAt = Date.now();
   return { ok: true };
 }
 
 export function moveToTeam(state, playerId, team) {
   const player = state.players.find((p) => p.id === playerId);
-  if (!player || !Number.isInteger(team) || team < 0 || team >= (state.teamCount ??= 2)) {
+  if (!player || !Number.isInteger(team) || team < 0 || team >= (state.teamCount ??= DEFAULT_TEAM_COUNT)) {
     return { ok: false, error: 'Игрок или команда не найдены.' };
   }
   player.team = team;
@@ -187,6 +188,7 @@ export function startPrologue(state, stage = 'opening') {
   state.phase = 'prologue';
   state.prologueStage = stage;
   state.embeddedGame = null;
+  state.groups = null;
   state.selectedPlayer = null;
   state.votes = {};
   state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
@@ -352,6 +354,7 @@ export function syncEmbeddedGame(state, payload) {
   // The film closes and reopens the same question around every reaction.
   if (state.proposalsKey !== key) state.proposals = [];
   state.proposalsKey = key;
+  if (state.groups?.gameId !== payload.gameId) state.groups = null;
   state.embeddedGame = {
     key,
     gameId: String(payload.gameId || ''),
@@ -362,6 +365,7 @@ export function syncEmbeddedGame(state, payload) {
     image: payload.image || '../web_assets/images/ship_cistam.webp',
     contextImage: payload.contextImage || null,
     options: Array.isArray(payload.options) ? payload.options : [],
+    ...(payload.groups ? { groups: true } : {}),
     tieBreak: null,
     resolvedOptionId: null,
     decidedBy: null,
@@ -369,7 +373,7 @@ export function syncEmbeddedGame(state, payload) {
   askAgain(state);
   state.selectedPlayer = null;
   state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
-  state.lordSpeech = payload.kind === 'choices'
+  state.lordSpeech = payload.groups ? 'Выберите вариант на своём пульте.' : payload.kind === 'choices'
     ? 'Голосуйте на своих пультах! Победивший вариант будет нажат в фильме.'
     : 'ИИ-Лорд может выбрать участника по справедливости для ответа.';
   state.updatedAt = Date.now();
@@ -380,6 +384,8 @@ export function resolveEmbeddedWhenReady(state, onlinePlayerIds = null) {
   const game = state.embeddedGame;
   if (state.phase !== 'prologue' || game?.kind !== 'choices' || game.resolvedOptionId || game.tieBreak)
     return { ok: true, waiting: true };
+  // The host page closes the groups: right after a reload the film is not there yet.
+  if (game.groups) return { ok: true, waiting: true };
   const voters = ['host', ...state.players.filter(p => !onlinePlayerIds || onlinePlayerIds.has(p.id)).map(p => p.id)];
   if (voters.some(id => !state.votes[id])) return { ok: true, waiting: true };
   return evaluateEmbeddedGame(state, onlinePlayerIds);
@@ -392,6 +398,7 @@ export function evaluateEmbeddedGame(state, onlinePlayerIds = null) {
   if (state.embeddedGame.resolvedOptionId || state.embeddedGame.tieBreak) {
     return { ok: false, error: 'Голосование уже завершено.' };
   }
+  if (state.embeddedGame.groups) return closeGroups(state, onlinePlayerIds);
   state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
   const voters = ['host', ...state.players.filter(p => !onlinePlayerIds || onlinePlayerIds.has(p.id)).map(p => p.id)];
   if (voters.some(id => !state.votes[id])) {
@@ -424,6 +431,49 @@ export function evaluateEmbeddedGame(state, onlinePlayerIds = null) {
   state.lordSpeech = `Большинство выбрало вариант ${summary.top1.id} (${summary.top1.count} гол.) — нажимаем в фильме!`;
   state.updatedAt = Date.now();
   return { ok: true, chosenOptionId: summary.top1.id };
+}
+
+// ---------- «Лорд делит на группы» ----------
+// The question has no right answer and gives no points. The count takes the votes
+// as they are: no tie, no word of the host. Then the lord speaks about the groups
+// one by one, and a nickname gets here only when he has come to its group.
+
+/** Everyone online has chosen. The host may vote but nobody waits for them. */
+export function groupsReady(snap) {
+  const online = (snap.players || []).filter((p) => p.online !== false);
+  return online.length > 0 && online.every((p) => snap.votedPlayerIds.includes(p.id));
+}
+
+function closeGroups(state, onlinePlayerIds) {
+  const game = state.embeddedGame;
+  const votes = Object.entries(state.votes);
+  state.groups = {
+    gameId: game.gameId,
+    options: game.options.map(({ id, label }) => ({ id, label })),
+    members: Object.fromEntries(game.options.map(({ id }) => [id, votes.filter(([, vote]) => vote === id).map(([voter]) => voter)])),
+    late: state.players.filter((p) => (!onlinePlayerIds || onlinePlayerIds.has(p.id)) && !state.votes[p.id]).length,
+    current: null, // the group the lord speaks about
+    shown: {}, // group -> nickname, '' without one
+  };
+  game.resolvedOptionId = '*'; // closed for everyone, and no option has won
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+  state.lordSpeech = 'Голоса подсчитаны.';
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function showGroup(state, { id, nickname }) {
+  if (!Object.hasOwn(state.groups?.members ?? {}, id)) return { ok: false, error: 'Такой группы нет.' };
+  state.groups.current = id;
+  state.groups.shown[id] = String(nickname || '');
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function endGroups(state) {
+  state.groups = null;
+  state.updatedAt = Date.now();
+  return { ok: true };
 }
 
 export function hostDecideEmbeddedGame(state, optionId) {
@@ -482,7 +532,7 @@ export function resetSession(state, keepPlayers = true, whitelistConfig = null) 
     names: new Array(state.whitelistCount),
   });
   fresh.players = savedPlayers;
-  if (keepPlayers) fresh.teamCount = state.teamCount ?? 2;
+  if (keepPlayers) fresh.teamCount = state.teamCount ?? DEFAULT_TEAM_COUNT;
   fresh.nextPlayerNumber = nextNum;
   Object.assign(state, fresh);
   delete state.contest;
@@ -516,7 +566,7 @@ export function buildPublicSnapshot(state, onlineSet = null) {
     voteKey: voteKey(state),
     strictWhitelist: state.strictWhitelist,
     players,
-    teamCount: state.teamCount ?? 2,
+    teamCount: state.teamCount ?? DEFAULT_TEAM_COUNT,
     teamResults: state.teamResults || {},
     onlineCount,
     selectedPlayer: state.selectedPlayer,
@@ -528,6 +578,7 @@ export function buildPublicSnapshot(state, onlineSet = null) {
     countdown: state.countdown,
     embeddedGame: state.embeddedGame,
     lordSpeech: state.lordSpeech,
+    ...(state.groups ? { groups: state.groups } : {}),
     // Optional contest (contests/live/link.mjs); absent unless the host started one.
     ...(state.contest?.pub ? { contest: state.contest.pub } : {}),
   };

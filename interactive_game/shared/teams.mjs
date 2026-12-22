@@ -1,4 +1,4 @@
-import {correctKeys,key} from './verdict.mjs?v=ny50';
+import {correctKeys,key} from './verdict.mjs?v=ny51';
 
 // Названия и цвета команд меняются только здесь.
 export const TEAMS = [
@@ -7,6 +7,12 @@ export const TEAMS = [
   {name:'Гирлянды', color:'#6cb8ff'},
   {name:'Хлопушки', color:'#ff7ac0'},
 ];
+
+// Сколько команд стоит в новой игре: 2, 3, 4 или 1. Одна команда — это игра без команд, с общим счётом.
+export const DEFAULT_TEAM_COUNT = 2;
+export const NO_TEAMS = 1;
+/** The player's team to show, or undefined in a game without teams. */
+export const teamOf=(player,teamCount)=>teamCount===NO_TEAMS?undefined:TEAMS[player?.team];
 
 // The smallest team online; equal teams are levelled by everyone ever joined.
 export function smallestTeam(players,teamCount,online=null){
@@ -34,7 +40,7 @@ function scoreQuestion(game,snap){
   const answers=(snap?.proposals||[]).filter(p=>game.kind!=='choice'||p.active);
   const answered=new Set((snap?.proposals||[]).map(p=>p.id));
   const right=new Set(answers.filter(p=>valid.includes(key(p.text))).map(p=>p.id));
-  return Array.from({length:snap?.teamCount||2},(_,team)=>{
+  return Array.from({length:snap?.teamCount||DEFAULT_TEAM_COUNT},(_,team)=>{
     const members=(snap?.players||[]).filter(p=>p.team===team&&(p.online||answered.has(p.id)));
     const correct=members.filter(p=>right.has(p.id)).length;
     return {correct,total:members.length,points:members.length?Math.round(100*correct/members.length):0};
