@@ -1,5 +1,5 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny47';
-import { TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny47';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny49';
+import { TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny49';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -64,8 +64,8 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny47';
-const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=ny47';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny49';
+const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=ny49';
 const HOST_FILM_POS_KEY = 'plbx_host_film_pos_v1';
 const HOST_FILM_SCORE_KEY = 'plbx_host_film_score_v1';
 let chroniclesMounted = false;
@@ -207,7 +207,7 @@ async function loadContest(kind) {
   if (contest || contestLoading) return;
   contestLoading = true;
   try {
-    const { openContest } = await import('./contests/live/host.mjs?v=ny47');
+    const { openContest } = await import('./contests/live/host.mjs?v=ny49');
     contest = await openContest({
       room: transport.room, kind, teams: TEAMS, isFree: canStageContest,
       stageRoot: contestStage, controlsRoot: document.getElementById('contestControls'),
@@ -465,7 +465,7 @@ function inspectEmbeddedChroniclesGame(iframe) {
     const bgSrc = bgEl && !bgEl.hidden && bgEl.getAttribute('src');
     const image = bgSrc
       ? new URL(bgSrc, iframe.contentWindow.location.href).href
-      : '../web_assets/images/ship_cistam.png';
+      : '../web_assets/images/ship_cistam.webp';
 
     const ctxEl = doc.querySelector('.chronicles-game-media img:not([hidden])');
     const ctxSrc = ctxEl && !ctxEl.hidden && ctxEl.getAttribute('src');
@@ -1028,10 +1028,10 @@ function renderStage(snap) {
   if (snap.phase === 'lobby') {
     phaseBadge.textContent = 'ЛОББИ · ОЖИДАНИЕ ЭКИПАЖА';
     voteProgressBadge.style.display = 'none';
-    setStageImage('../web_assets/images/ship_cistam.png');
+    setStageImage('../web_assets/images/ship_cistam.webp');
 
     stageCenter.innerHTML = `
-      <img src="../web_assets/images/gui/series_title_logo.png" alt="Сыгравший в ящик" class="lobby-title-logo">
+      <img src="../web_assets/images/gui/series_title_logo.webp" alt="Сыгравший в ящик" class="lobby-title-logo">
       <div class="lobby-actions">
         <button class="btn btn-primary" id="lobbyStartShowBtn" type="button">
           ▶ НАЧАТЬ ИГРУ (Заставка + Пролог)
@@ -1237,7 +1237,7 @@ async function boot() {
 
 boot();
 
-import {lines,recordDecision} from './shared/verdict.mjs?v=ny47';
+import {lines,recordDecision} from './shared/verdict.mjs?v=ny49';
 window.addEventListener('ny-verdict',({detail})=>{
   const result=recordDecision(detail,currentSnapshot);
   const teams=recordTeams(detail,currentSnapshot);

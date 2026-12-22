@@ -53,25 +53,25 @@ void main() {
 const DEPTH_MAP_LOOKUP = [
   {
     match: 'ship_cistam',
-    depthUrl: 'shared/ship_cistam_depth.png',
+    depthUrl: 'shared/ship_cistam_depth.webp',
     strength: 0.022,
     zoom: 1.06,
   },
   {
     match: 'ai_lord_throne_book_reading_narrator',
-    depthUrl: '../assets/d86fb75d491956edf037-Ch-UPT7N.png',
+    depthUrl: '../assets/d86fb75d491956edf037-Ch-UPT7N.webp',
     strength: 0.026,
     zoom: 1.07,
   },
   {
     match: 'ai_lord_face_closeup_canonical_1080p',
-    depthUrl: '../assets/5d7ef2e1d50f34fb4ac3-BpBJqKKJ.png',
+    depthUrl: '../assets/5d7ef2e1d50f34fb4ac3-BpBJqKKJ.webp',
     strength: 0.024,
     zoom: 1.06,
   },
   {
     match: 'ai_lord_face_extreme_closeup_canonical_1080p',
-    depthUrl: '../assets/c49140c604e7c15294d3-BfroiPKf.png',
+    depthUrl: '../assets/c49140c604e7c15294d3-BfroiPKf.webp',
     strength: 0.022,
     zoom: 1.06,
   },

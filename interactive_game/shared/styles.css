@@ -845,7 +845,7 @@ html, body {
 
 /* Millionaire: approved hexagonal question & answer frames */
 .stage-frame[data-show="millionaire"] .question-box {
-  background: url('../../assets/question_blank_cutout-sj0WKX7M.png') center / 100% 100% no-repeat;
+  background: url('../../assets/question_blank_cutout-sj0WKX7M.webp') center / 100% 100% no-repeat;
   border: 0;
   box-shadow: none;
   filter: drop-shadow(0 3px 8px #000b);
@@ -864,7 +864,7 @@ html, body {
 }
 
 .stage-frame[data-show="millionaire"] .option-btn {
-  background: url('../../assets/answer_blank_cutout-Dx7529fi.png') center / 100% 100% no-repeat;
+  background: url('../../assets/answer_blank_cutout-Dx7529fi.webp') center / 100% 100% no-repeat;
   border: 0;
   border-radius: 0;
   box-shadow: none;
@@ -897,19 +897,19 @@ html, body {
 .stage-frame[data-show="millionaire"] .option-btn:hover:not(:disabled),
 .stage-frame[data-show="millionaire"] .option-btn.host-picked,
 .stage-frame[data-show="millionaire"] .option-btn.tie-candidate {
-  background-image: url('../../assets/answer_selected-DlIlJXfK.png');
+  background-image: url('../../assets/answer_selected-DlIlJXfK.webp');
   box-shadow: none;
   border: 0;
 }
 
 .stage-frame[data-show="millionaire"] .option-btn.result-correct {
-  background-image: url('../../assets/answer_correct-Bsmup6VM.png');
+  background-image: url('../../assets/answer_correct-Bsmup6VM.webp');
   box-shadow: none;
   border: 0;
 }
 
 .stage-frame[data-show="millionaire"] .option-btn.result-wrong {
-  background-image: url('../../assets/answer_wrong-C3Yl02EK.png');
+  background-image: url('../../assets/answer_wrong-C3Yl02EK.webp');
   box-shadow: none;
   border: 0;
 }
@@ -959,7 +959,7 @@ html, body {
 .stage-frame[data-show="pole_chudes"] .pole-cell {
   border: 0;
   border-radius: 0;
-  background: url('../../assets/tile_blank_cutout-B7KbpAMF.png') center / 100% 100% no-repeat;
+  background: url('../../assets/tile_blank_cutout-B7KbpAMF.webp') center / 100% 100% no-repeat;
   box-shadow: 0 2px 5px #0009;
   color: #ffffff;
   font-family: 'Times New Roman', Georgia, serif;

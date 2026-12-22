@@ -70,7 +70,7 @@ export function reactionBucket(score, rateScale = 3) {
 
 export async function loadTheme(id) {
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error(`bad theme id: ${id}`);
-  const mod = await import(`../themes/${id}/theme.mjs?v=ny47`);
+  const mod = await import(`../themes/${id}/theme.mjs?v=ny49`);
   const theme = mod.default;
   const errors = validateTheme(theme);
   if (errors.length) throw new Error(`theme ${id} is incomplete: ${errors.join(', ')}`);

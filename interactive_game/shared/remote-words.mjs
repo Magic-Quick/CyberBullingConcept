@@ -6,8 +6,8 @@
 // живут в ballot.mjs, слова конкурсов — в contests/themes/neutral/theme.mjs.
 
 export const PICTURES = {
-  login: '../web_assets/images/gui/series_title_logo.png',   // '' — без картинки
-  lobby: '../web_assets/images/ship_cistam.png',             // '' — без картинки
+  login: '../web_assets/images/gui/series_title_logo.webp',   // '' — без картинки
+  lobby: '../web_assets/images/ship_cistam.webp',             // '' — без картинки
 };
 
 export const WORDS = {

@@ -1,5 +1,5 @@
-import { GAME_CONFIG } from './game_data.mjs?v=ny47';
-import { TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny47';
+import { GAME_CONFIG } from './game_data.mjs?v=ny49';
+import { TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny49';
 
 export function normalizeName(name) {
   return String(name || '').trim().replace(/\s+/g, ' ');
@@ -359,7 +359,7 @@ export function syncEmbeddedGame(state, payload) {
     kind: payload.kind === 'choices' ? 'choices' : 'input',
     show: payload.show || 'millionaire',
     question: String(payload.question || ''),
-    image: payload.image || '../web_assets/images/ship_cistam.png',
+    image: payload.image || '../web_assets/images/ship_cistam.webp',
     contextImage: payload.contextImage || null,
     options: Array.isArray(payload.options) ? payload.options : [],
     tieBreak: null,

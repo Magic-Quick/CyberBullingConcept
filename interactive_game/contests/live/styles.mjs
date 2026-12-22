@@ -6,7 +6,7 @@ export function loadStyles() {
   return ready ??= new Promise((resolve, reject) => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = new URL('../core/contest.css?v=ny47', import.meta.url).href;
+    link.href = new URL('../core/contest.css?v=ny49', import.meta.url).href;
     link.onload = () => resolve();
     link.onerror = () => { link.remove(); ready = null; reject(new Error('contest.css')); };
     document.head.append(link);
