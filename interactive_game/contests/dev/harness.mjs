@@ -37,7 +37,7 @@ const stage = createStageState();
 const voice = createVoice();
 
 const stageEl = document.getElementById('stage');
-const phoneEl = document.getElementById('phone');
+const phoneEl = document.getElementById('phoneView');
 const controlsEl = document.getElementById('controls');
 
 if (kind === 'pixel') {

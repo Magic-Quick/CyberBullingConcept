@@ -1,6 +1,6 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny45';
-import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny45';
-import { TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny45';
+import { LiveGameTransport } from './shared/transport.mjs?v=ny46';
+import { ENDINGS, ROUNDS } from './shared/game_data.mjs?v=ny46';
+import { TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny46';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -236,7 +236,7 @@ async function loadContest(kind) {
   if (contest || contestLoading) return;
   contestLoading = true;
   try {
-    const { openContest } = await import('./contests/live/host.mjs?v=ny45');
+    const { openContest } = await import('./contests/live/host.mjs?v=ny46');
     contest = await openContest({
       room: transport.room, kind, teams: TEAMS, isFree: canStageContest,
       stageRoot: contestStage, controlsRoot: document.getElementById('contestControls'),
@@ -1499,7 +1499,7 @@ async function boot() {
 
 boot();
 
-import {lines,recordDecision} from './shared/verdict.mjs?v=ny45';
+import {lines,recordDecision} from './shared/verdict.mjs?v=ny46';
 window.addEventListener('ny-verdict',({detail})=>{
   const result=recordDecision(detail,currentSnapshot);
   const teams=recordTeams(detail,currentSnapshot);

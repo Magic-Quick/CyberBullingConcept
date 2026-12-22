@@ -4,18 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Конкурсы — стенд</title>
+  <link rel="stylesheet" href="../../shared/remote-theme.css">
+  <link rel="stylesheet" href="../../shared/remote.css">
   <link rel="stylesheet" href="../core/contest.css">
   <style>
     body { margin: 0; background: #0c0d10; color: #d8d8dc; font: 14px/1.4 system-ui, sans-serif; }
     header { display: flex; gap: 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid #23252b; flex-wrap: wrap; }
     header a { color: #9ab; }
     #stats { margin-left: auto; color: #8e8e93; font-variant-numeric: tabular-nums; }
-    main { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 16px; padding: 16px; align-items: start; }
+    main { display: grid; grid-template-columns: minmax(0, 1000px); gap: 16px; padding: 16px; align-items: start; }
     .label { margin: 0 0 6px; color: #8e8e93; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
     #stage { aspect-ratio: 16 / 9; border: 1px solid #23252b; overflow: hidden; }
-    #phone { height: 760px; overflow: auto; border: 1px solid #23252b; border-radius: 24px; }
+    /* The console looks at the window: wide here, tall when the window is narrower than 900 px. */
+    #phoneBox { height: auto; }
+    #phone { position: relative; width: min(1000px, 100%); height: 600px; margin: 0; }
     #controls { border: 1px solid #23252b; margin-top: 12px; background: #14161a; }
-    @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+    @media (max-width: 899px) { #phone { width: min(390px, 100%); height: 760px; } }
   </style>
 </head>
 <body>
@@ -32,9 +36,9 @@
       <p class="label" style="margin-top:12px">Пульт ведущего — видит только он</p>
       <div id="controls"></div>
     </section>
-    <section>
+    <section id="phoneBox" class="remote-page">
       <p class="label">Ваш пульт (игрок p1), остальные — боты</p>
-      <div id="phone"></div>
+      <div id="phone" class="console"><div id="phoneView"></div></div>
     </section>
   </main>
   <script type="module" src="./harness.mjs"></script>

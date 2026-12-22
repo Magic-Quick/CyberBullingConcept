@@ -2,18 +2,13 @@
 // jokes you are given, vote for the best finalist. Joke text always goes in
 // through textContent.
 
-import { h, setText, applyThemeCss, onPick, countdown, authorLine } from '../core/dom.mjs?v=ny45';
-import { uiText, messageFor } from '../core/messages.ru.mjs?v=ny45';
+import { h, setText, onPick, countdown, authorLine, remoteFrame } from '../core/dom.mjs?v=ny46';
+import { uiText, messageFor } from '../core/messages.ru.mjs?v=ny46';
 
 export function mountStandupRemote(root, { client, theme, teams = [] }) {
   const t = theme.standup;
   const ui = (key, vars) => uiText(key, theme, vars);
-  applyThemeCss(root, theme);
-  root.classList.add('contest', 'contest-remote');
-  const body = h('div', { class: 'contest-body', style: { display: 'flex', flexDirection: 'column', gap: '12px' } });
-  const status = h('p', { class: 'contest-status', 'aria-live': 'polite' });
-  const error = h('p', { class: 'contest-error', role: 'alert' });
-  root.replaceChildren(body, status, error);
+  const { show, status, error } = remoteFrame(root);
 
   let key = null;
   let stops = [];
@@ -32,16 +27,14 @@ export function mountStandupRemote(root, { client, theme, teams = [] }) {
     const pub = v.pub;
     switch (pub?.phase) {
       case 'collect': {
-        const input = h('textarea', { class: 'joke-input', maxlength: '280', rows: '4', 'aria-label': t.panelTitle });
+        const input = h('textarea', { class: 'joke-input field', maxlength: '280', rows: '3', 'aria-label': t.panelTitle });
         const counter = h('span', { class: 'contest-tag', text: ui('chars', { n: 0, max: 280 }) });
-        const send = h('button', { class: 'contest-btn', type: 'button', text: ui('send') });
+        const send = h('button', { class: 'contest-btn plate is-main', type: 'button', text: ui('send') });
         const mine = h('div', { class: 'joke-list' });
-        body.replaceChildren(
-          h('h2', { class: 'contest-title', text: t.panelTitle }),
-          h('p', { class: 'contest-note', text: t.submitHint }),
-          h('p', { class: 'contest-note', text: t.revealNotice }),
-          input, h('div', { class: 'contest-row', style: { justifyContent: 'space-between' } }, counter, send),
-          mine);
+        show([h('p', { text: t.submitHint }), h('p', { class: 'screen-note', text: t.revealNotice }), mine], {
+          form: true,
+          deck: h('div', { class: 'deck deck-form' }, input, h('div', { class: 'contest-row' }, counter, send)),
+        });
         refs = { input, mine };
         const onInput = () => setText(counter, ui('chars', { n: [...input.value].length, max: 280 }));
         input.addEventListener('input', onInput);
@@ -60,16 +53,16 @@ export function mountStandupRemote(root, { client, theme, teams = [] }) {
       case 'review': {
         const items = v.me.task?.items || [];
         if (!items.length) {
-          body.replaceChildren(h('p', { class: 'contest-note', text: ui('waitOthers') }));
+          show([h('p', { class: 'screen-title', text: ui('waitOthers') })], { message: true });
           break;
         }
         const timer = h('span', { class: 'contest-timer' });
         const list = h('div', { class: 'joke-list' }, items.map(item => h('div', { class: 'joke-card', 'data-entry': item.id },
           h('p', { class: 'joke-text', text: item.text }),
           h('div', { class: 'joke-rate' }, t.rateLabels.map((label, score) => h('button', {
-            class: 'contest-btn', type: 'button', 'data-id': item.id, 'data-score': String(score), text: label,
+            class: 'plate', type: 'button', 'data-id': item.id, 'data-score': String(score), text: label,
           }))))));
-        body.replaceChildren(timer, list);
+        show([timer, list], { deck: null });
         refs = { list };
         stops.push(countdown(timer, () => client.view().pub?.endsAt, s => (s == null ? '' : ui('seconds', { s }))));
         stops.push(onPick(list, '[data-score]', async btn => {
@@ -82,13 +75,13 @@ export function mountStandupRemote(root, { client, theme, teams = [] }) {
         // While the Lord reads, the phone stays empty: a joke must not appear
         // before it is spoken (AGENTS.md, Zero-Premature Visual).
         if (!pub.open) {
-          body.replaceChildren(h('h2', { class: 'contest-title', text: ui('listen') }));
+          show([h('h2', { class: 'screen-title', text: ui('listen') })], { message: true });
           break;
         }
         const list = h('div', { class: 'joke-list' }, (v.shared.finalists || []).map(e => h('button', {
           class: 'joke-card', type: 'button', 'data-id': e.id, disabled: v.own.has(e.id),
         }, h('p', { class: 'joke-text', text: e.text }), v.own.has(e.id) ? h('span', { class: 'contest-tag', text: ui('own') }) : null)));
-        body.replaceChildren(h('h2', { class: 'contest-title', text: ui('pick') }), list);
+        show([h('h2', { class: 'screen-title', text: ui('pick') }), list], { deck: null });
         refs = { cards: list };
         stops.push(onPick(list, '[data-id]', async btn => {
           if (!client.view().pub?.open) return;
@@ -100,14 +93,13 @@ export function mountStandupRemote(root, { client, theme, teams = [] }) {
       case 'reveal':
       case 'done': {
         const w = v.shared.winner;
-        body.replaceChildren(
-          h('h2', { class: 'contest-title', text: ui(w ? 'winner' : 'noEntries') }),
+        show([h('h2', { class: 'screen-title', text: ui(w ? 'winner' : 'noEntries') }),
           w ? h('p', { class: 'joke-text', text: w.text }) : null,
-          w?.authorName ? authorLine(w.authorName, teams[w.team]) : null);
+          w?.authorName ? authorLine(w.authorName, teams[w.team]) : null], { message: true });
         break;
       }
       default:
-        body.replaceChildren(h('p', { class: 'contest-note', text: ui('waiting') }));
+        show([h('p', { class: 'screen-title', text: ui('waiting') })], { message: true });
     }
   }
 
