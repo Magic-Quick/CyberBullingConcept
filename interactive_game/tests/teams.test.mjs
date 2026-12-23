@@ -157,9 +157,9 @@ test('переигровка заменяет результат вопроса,
   assert.deepEqual(teamTotals(state.teamResults, 2), [100, 100]);
 });
 
-test('новая игра начинается с двух команд', () => {
-  assert.equal(DEFAULT_TEAM_COUNT, 2);
-  assert.equal(createInitialState().teamCount, 2);
+test('новая игра начинается с общего счёта', () => {
+  assert.equal(DEFAULT_TEAM_COUNT, NO_TEAMS);
+  assert.equal(createInitialState().teamCount, NO_TEAMS);
 });
 
 test('без команд: один общий результат, команды нигде не видно', () => {

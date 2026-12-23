@@ -10,7 +10,7 @@
 .chronicles-shell button{font-family:'Share Tech Mono',monospace;font-size:12px;font-weight:bold;letter-spacing:1px;border:1.5px solid #3a3f5a;border-radius:8px;background:#141622f2;color:#fff;min-height:36px}
 .chronicles-shell button:hover{background:#242838;border-color:#00d2ff}
 .chronicles-overlay{gap:0;padding:0}
-.chronicles-overlay .primary,.chronicles-game>.primary{width:136px;min-width:136px;height:36px;min-height:36px;padding:0;background:#ff5e1af2;color:#050508;border:1.5px solid #ffa800;border-radius:8px;font-size:12px;font-weight:bold;letter-spacing:1px}
+.chronicles-overlay .primary,.chronicles-game>.primary{width:auto;min-width:180px;height:auto;min-height:52px;padding:12px 32px;background:#ff5e1af2;color:#050508;border:1.5px solid #ffa800;border-radius:10px;font-size:clamp(18px,2.2vw,25px);font-weight:bold;letter-spacing:1px}
 .chronicles-overlay .primary:hover,.chronicles-game>.primary:hover{background:#ff7b3af2}
 .chronicles-captions{max-width:var(--caption-max,90%);min-width:var(--caption-minWidth,200px);min-height:var(--caption-minHeight,38px);bottom:max(var(--caption-clearance,24px),calc(var(--caption-hud,0px) + var(--caption-gap,20px)));padding:var(--caption-py,14px) var(--caption-px,26px);font-size:var(--caption-font,21px);line-height:var(--caption-line,28px);letter-spacing:.6px;background:#000e;overflow:visible;max-height:none}
 .chronicles-captions:empty{display:none}
@@ -31,3 +31,73 @@
 .chronicles-screen-text.chronicles-title-card{background:transparent;border:0;padding:0;width:max-content!important;max-width:84vw;text-align:center;white-space:pre-line;text-wrap:balance;text-transform:uppercase;overflow:visible;line-height:1.25;font-family:'Share Tech Mono',monospace;font-weight:bold;letter-spacing:.08em;font-size:clamp(26px,4.7vw,84px);color:#00f5d4;text-shadow:0 0 22px #00f5d4e6,0 0 8px #00f5d499;-webkit-mask-image:repeating-linear-gradient(to bottom,#000 0,#000 2px,rgba(0,0,0,.78) 2px,rgba(0,0,0,.78) 3px);mask-image:repeating-linear-gradient(to bottom,#000 0,#000 2px,rgba(0,0,0,.78) 2px,rgba(0,0,0,.78) 3px)}
 .chronicles-screen-text.chronicles-trailer-card{background:transparent;border:0;padding:0;width:auto!important;max-width:none;max-height:none;overflow:visible;text-align:center;white-space:nowrap;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1;color:#f4f4f4;font-size:3.3vw}
 .chronicles-screen-text.chronicles-trailer-line{background:transparent;border:0;padding:0;width:max-content!important;max-width:90vw;max-height:none;overflow:visible;text-align:center;white-space:normal;text-wrap:balance;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-style:italic;font-weight:400;letter-spacing:.01em;line-height:1.1;color:#d8d8d8;font-size:2.4vw}
+
+.chronicles-overlay.host-frame {
+  justify-content: flex-end;
+  padding: 0 0 2%;
+  box-sizing: border-box;
+}
+.chronicles-overlay.host-frame .host-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.chronicles-overlay.host-frame .primary { position: relative; z-index: 1; }
+.chronicles-overlay.intro-sleigh {
+  background: #091321;
+  overflow: hidden;
+}
+.chronicles-overlay.intro-sleigh .intro-sleigh-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.chronicles-shell .chronicles-overlay.intro-sleigh .primary {
+  position: absolute;
+  top: 16%;
+  left: 68.5%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: auto;
+  min-width: 172px;
+  height: auto;
+  min-height: 52px;
+  padding: 12px 36px;
+  font-family: Onest, Body, 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(18px, 3vw, 25px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  border-radius: 10px;
+  border: 1px solid #ffcb75;
+  background: linear-gradient(#ffb32a, #f56808);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(245, 104, 8, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+.chronicles-shell .chronicles-overlay.intro-sleigh .primary:hover {
+  transform: translateX(-50%) translateY(-1px);
+  filter: brightness(1.07);
+  background: linear-gradient(#ffb32a, #f56808);
+}
+.chronicles-shell .chronicles-overlay.intro-sleigh .primary:active {
+  transform: translateX(-50%);
+}
+.chronicles-shell .chronicles-overlay.intro-sleigh .primary:focus {
+  outline: none;
+}
+.chronicles-shell .chronicles-overlay.intro-sleigh .primary:focus-visible {
+  outline: 2px solid #ffe08a;
+  outline-offset: 4px;
+}

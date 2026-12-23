@@ -7,9 +7,69 @@ const stageFrame = $('stageFrame');
 const chroniclesEmbed = $('chroniclesEmbed');
 const bar = $('bar');
 const seek = $('seek');
+const rail = $('rail');
 const levels = $('levels');
 
 if (cinema && bar && seek && levels && chroniclesEmbed) {
+  // Decorative 3D glass progress fill & glowing diamond thumb inside #rail (hidden in fullscreen via CSS)
+  let railFill = $('railFill');
+  let railThumb = $('railThumb');
+  if (rail && !railFill) {
+    railFill = document.createElement('span');
+    railFill.id = 'railFill';
+    railFill.className = 'rail-fill';
+    railFill.setAttribute('aria-hidden', 'true');
+    rail.insertBefore(railFill, seek);
+  }
+  if (rail && !railThumb) {
+    railThumb = document.createElement('span');
+    railThumb.id = 'railThumb';
+    railThumb.className = 'rail-thumb';
+    railThumb.setAttribute('aria-hidden', 'true');
+    rail.insertBefore(railThumb, seek);
+  }
+
+  // Smooth gradient palette matching sketch v04 timeline (left purple -> coral -> right gold)
+  const MARKER_STOPS = [
+    [0.0, [132, 134, 255]],
+    [0.25, [198, 126, 255]],
+    [0.55, [255, 132, 134]],
+    [0.80, [255, 190, 92]],
+    [1.0, [255, 224, 130]],
+  ];
+  const markerColor = (t) => {
+    const x = Math.max(0, Math.min(1, t));
+    for (let i = 1; i < MARKER_STOPS.length; i++) {
+      const [t0, c0] = MARKER_STOPS[i - 1];
+      const [t1, c1] = MARKER_STOPS[i];
+      if (x <= t1) {
+        const k = (x - t0) / (t1 - t0);
+        const rgb = c0.map((v, j) => Math.round(v + (c1[j] - v) * k));
+        return `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+      }
+    }
+    return 'rgb(255, 224, 130)';
+  };
+
+  // Each programme diamond opens either a live handoff or the first question of a block.
+  const programme = {
+    'NY-OPENING': [{title:'Открытие церемонии'}],
+    'NY-R1': [{title:'Презентация Толи',tolya:true}, {title:'Новогоднее настроение',game:true}],
+    'NY-R5': [{title:'Праздничный стол',game:true}],
+    'NY-R9': [{title:'Рисование и голосование · Конкурсы → Пиксель-арт'}, {title:'Будни Playbox',game:true}],
+    'NY-R10': [{title:'Толя · Результаты и ролики',tolya:true}],
+    'NY-R13': [{title:'Большое кино Playbox',game:true}],
+    'NY-R17': [{title:'Киноакадемия',game:true}],
+    'NY-R20': [{title:'Итоги года',game:true}],
+    'NY-PORTRAIT': [{title:'Коллективный портрет Playbox'}],
+    'NY-R21': [{title:'Толя · А давайте вспомним',tolya:true}, {title:'Финальный игровой блок',game:true}],
+    'NY-TOAST': [{title:'Слово Лорда'}],
+    'NY-TOLYA': [{title:'Толя · Новогодний тост',tolya:true}],
+  };
+  const eventsOf = chapter => chapter.id.startsWith('NY-SCORE-')
+    ? [{title:'Подсчёт очков и вручение Оскара'}]
+    : programme[chapter.stopId ?? chapter.id] ?? [];
+
   let movie = null;
   let drag = false;
   let until = 0;
@@ -28,6 +88,22 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     s.textContent = css;
     doc.head.append(s);
   };
+
+  // The host monitor is a scaled 16:9 film, even in a narrow browser.
+  // Keep the film's media queries, line breaks and controls at one design size.
+  const fitMonitor = () => {
+    const frame = chroniclesEmbed.querySelector('iframe');
+    const { width, height } = chroniclesEmbed.getBoundingClientRect();
+    if (!frame || !width || !height) return;
+    const scale = Math.min(width / 1280, height / 720);
+    Object.assign(frame.style, {
+      position: 'absolute', left: '50%', top: '50%', width: '1280px', height: '720px',
+      maxWidth: 'none', maxHeight: 'none', transformOrigin: 'center',
+      transform: `translate(-50%, -50%) scale(${scale})`,
+    });
+  };
+  new ResizeObserver(fitMonitor).observe(chroniclesEmbed);
+  new MutationObserver(fitMonitor).observe(chroniclesEmbed, { childList: true });
 
   function wake() {
     until = performance.now() + 2500;
@@ -112,6 +188,31 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     wake();
   }
 
+  function openEvent(event, chapter) {
+    const stop = event.game && movie?.project?.stops.find(s => s.id === chapter.stopId);
+    if (!stop) { jump(chapter); return; }
+    if (!begin()) return;
+    movie.startStop(stop, true);
+    wake();
+  }
+
+  // The playhead and the seek control use the same stage boundaries in both directions.
+  let stageTimes = [], stagePositions = [];
+  function railPosition(time) {
+    if (!stageTimes.length) return time;
+    const i = stageTimes.findIndex(end=>end>time);
+    if (i<1) return time;
+    const start = stageTimes[i-1];
+    return stagePositions[i-1]+(time-start)/(stageTimes[i]-start)*(stagePositions[i]-stagePositions[i-1]);
+  }
+  function timePosition(position) {
+    if (!stageTimes.length || position>=1) return position;
+    const i = stagePositions.findIndex(end=>end>position);
+    if(i<1)return position;
+    const local=(position-stagePositions[i-1])/(stagePositions[i]-stagePositions[i-1]);
+    return stageTimes[i-1]+local*(stageTimes[i]-stageTimes[i-1]);
+  }
+
   function marks() {
     const chapters = movie.transportChapters;
     const total = movie.totalDuration?.() || 0;
@@ -119,27 +220,108 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     if (signature === markerKey) return;
     markerKey = signature;
     $('markers').replaceChildren();
+    stageTimes = [];
     if (!total || !Array.isArray(chapters) || movie.extra) return;
+    const oscar = movie.project?.title === 'Новогодний Оскар Playbox';
+    $('markers').classList.toggle('oscar', oscar);
+    const points = [];
+    function addEvent(event, chapter) {
+      const mark = document.createElement('button');
+      mark.type = 'button';
+      mark.className = 'question event' + (event.tolya ? ' tolya' : '');
+      const time = event.game ? chapter.gameStart ?? chapter.start : chapter.start;
+      const stamp = clock(Math.round(time));
+      mark.setAttribute('aria-label', event.title + ' · ' + stamp);
+      const tick = document.createElement('span');
+      tick.className = 'mark-tick';
+      tick.setAttribute('aria-hidden', 'true');
+      const tip = document.createElement('span');
+      tip.className = 'question-tip';
+      tip.setAttribute('aria-hidden', 'true');
+      const meta = document.createElement('span');
+      meta.textContent = stamp;
+      tip.append(meta, event.title);
+      if (event.game && chapter.topic) {
+        tip.append(document.createElement('br'),chapter.title);
+        mark.setAttribute('aria-label',event.title+' · '+chapter.title+' · '+stamp);
+      }
+      mark.append(tick, tip);
+      points.push({ mark, at: time / total * 100, diamond: true, talk: event.tolya });
+      mark.onclick = () => openEvent(event, chapter);
+      $('markers').append(mark);
+    }
     function add(time, label, chapter, story = false) {
       const mark = document.createElement('button');
       mark.type = 'button';
-      mark.className = chapter.stopId && !story ? 'question' : 'chapter';
-      mark.style.left = (time / total * 100) + '%';
-      mark.setAttribute('aria-label', label + ' · ' + clock(Math.round(time)));
-      mark.onclick = () => jump(chapter, story);
+      const isRound = Boolean(chapter.stopId && !story);
+      const isPoll = isRound && (oscar || /опрос/i.test(String(chapter.title || label || '')));
+      mark.className = isRound ? (isPoll ? 'question poll' : 'question') : 'chapter';
+      const frac = Math.max(0, Math.min(1, time / total));
+      const stamp = clock(Math.round(time));
+      mark.setAttribute('aria-label', label + ' · ' + stamp);
+      if (isRound && !isPoll) {
+        const tick = document.createElement('span');
+        tick.className = 'mark-tick';
+        tick.setAttribute('aria-hidden', 'true');
+        mark.append(tick);
+      }
+      if (chapter.topic && !story) {
+        const tip = document.createElement('span');
+        tip.className = 'question-tip';
+        tip.setAttribute('aria-hidden', 'true');
+        const meta = document.createElement('span');
+        meta.textContent = label.slice(0, -chapter.topic.length) + stamp;
+        tip.append(meta, chapter.topic);
+        mark.append(tip);
+      }
+      points.push({ mark, at: frac * 100, diamond: isRound && !isPoll });
+      mark.onclick = () => oscar && isRound ? openEvent({game:true}, chapter) : jump(chapter, story);
       $('markers').append(mark);
     }
     for (const c of chapters) {
-      add(c.start, c.stopId ? 'Начало вопроса' : c.title, c);
+      if (oscar) {
+        for (const event of eventsOf(c)) addEvent(event, c);
+        if (c.stopId && !eventsOf(c).some(event=>event.game)) add(c.gameStart ?? c.start, c.title, c);
+        else if (!eventsOf(c).length) add(c.start, c.title, c);
+      } else add(c.start, c.stopId && !c.topic ? 'Начало вопроса' : c.title, c);
       // A question may have no story after it.
       if (c.stopId && c.interactiveDuration && c.duration > c.interactiveDuration) {
         add(c.start + c.interactiveDuration, 'История', c, true);
       }
     }
+    if (oscar) {
+      const events=points.filter(p=>p.diamond);
+      stageTimes=events.map(p=>p.at/100).concat(1);
+      const talks=events.flatMap((p,i)=>p.talk?[i]:[]);
+      stagePositions=stageTimes.map((_,i)=>i/events.length);
+      // Space the programme sections evenly between the four live appearances.
+      if(talks.length===4){
+        const anchors=[0,...talks,events.length], positions=[0,.05,.35,.65,.95,1];
+        for(let k=1;k<anchors.length;k++){
+          const a=anchors[k-1], b=anchors[k];
+          for(let i=a+1;i<=b;i++)stagePositions[i]=positions[k-1]+(positions[k]-positions[k-1])*(i-a)/(b-a);
+        }
+      }
+      for (const point of points) point.at=100*railPosition(point.at/100);
+    }
+    const sorted=points.sort((a,b)=>a.at-b.at);
+    sorted.forEach(({mark,at,diamond},i)=>{
+        mark.style.left=at+'%';
+        mark.style.setProperty('--mc',markerColor(at/100));
+        const gap=Math.min(at-(sorted[i-1]?.at??-100),(sorted[i+1]?.at??200)-at);
+        mark.style.width='clamp('+(diamond?8:1)+'px, '+gap+'%, 22px)';
+        const fitTip=()=>{
+          const tip=mark.querySelector('.question-tip');
+          if (!tip) return;
+          tip.style.marginLeft='0px';
+          const box=tip.getBoundingClientRect();
+          tip.style.marginLeft=(Math.max(0,8-box.left)+Math.min(0,innerWidth-8-box.right))+'px';
+        };
+        mark.onpointerenter=mark.onfocus=fitTip;
+    });
   }
 
   function updatePanel(playing) {
-    marks();
     const directed = movie.panel?.isVisible;
     const hide =
       playing &&
@@ -170,7 +352,7 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
   };
   seek.oninput = () => { drag = true; sync(); };
   seek.onchange = () => {
-    if (begin()) movie?.seekGlobal?.(seek.value / 10000);
+    if (begin()) movie?.seekGlobal?.(timePosition(seek.value / 10000));
     drag = false;
   };
 
@@ -211,20 +393,32 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
         w.document,
         [
           '.chronicles-transport{display:none!important}',
-          '.chronicles-overlay{background:radial-gradient(ellipse 60% 60% at 50% 45%,#271e3ecc,#06030df2)!important;backdrop-filter:blur(8px)!important}',
-          '.chronicles-overlay button,.chronicles-start-btn{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.01em!important;border-radius:40px!important;padding:14px 30px!important;background:linear-gradient(175deg,#ffce03,#ff6200)!important;color:#fff!important;border:1px solid rgba(255,210,120,.65)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.55),0 6px 28px rgba(255,116,0,.48)!important;text-shadow:0 1px 2px rgba(0,0,0,.25)!important;text-transform:none!important}',
-          '.chronicles-overlay button:hover:not(:disabled),.chronicles-start-btn:hover:not(:disabled){background:linear-gradient(175deg,#ffd836,#ff7314)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.65),0 8px 34px rgba(255,116,0,.62)!important}',
+          '.chronicles-game[data-phase="game_wait"]{padding-bottom:4vh}',
+          '.chronicles-game[data-show="pole_chudes"] h2{font:700 32px/1.2 "Segoe UI",sans-serif;text-wrap:balance}',
+          '.chronicles-game[data-show="pole_chudes"] .chronicles-answerline .chronicles-action{font-size:23px;padding:12px 24px}',
+          '.chronicles-overlay{background:radial-gradient(ellipse 65% 65% at 50% 45%,rgba(16,18,34,.82),rgba(6,6,13,.95))!important;backdrop-filter:blur(8px)!important}',
+          '.chronicles-overlay button,.chronicles-start-btn,.chronicles-game>.primary,.chronicles-game button.primary{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.01em!important;border-radius:40px!important;width:auto!important;min-width:168px!important;height:auto!important;padding:13px 28px!important;background:linear-gradient(175deg,#ffba18,#ff6200)!important;color:#fff!important;border:1.5px solid rgba(255,218,140,.72)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 6px 26px rgba(255,116,0,.46)!important;text-shadow:0 1px 2px rgba(0,0,0,.28)!important;text-transform:none!important;transition:transform .09s ease,filter .14s ease,box-shadow .16s ease!important}',
+          '.chronicles-overlay button:hover:not(:disabled),.chronicles-start-btn:hover:not(:disabled),.chronicles-game>.primary:hover:not(:disabled),.chronicles-game button.primary:hover:not(:disabled){background:linear-gradient(175deg,#ffca3a,#ff7314)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.65),0 8px 32px rgba(255,126,18,.62)!important}',
+          '.chronicles-overlay button:active:not(:disabled),.chronicles-start-btn:active:not(:disabled),.chronicles-game>.primary:active:not(:disabled),.chronicles-game button.primary:active:not(:disabled){transform:scale(0.95)!important}',
+          '.chronicles-captions{background:rgba(4,9,18,.86)!important;border:1px solid rgba(64,178,255,.32)!important;border-radius:10px!important;box-shadow:inset 0 0 18px rgba(24,128,255,.12),0 8px 24px rgba(0,0,0,.65)!important;color:#f2f7ff!important;text-shadow:0 1px 4px rgba(0,0,0,.85)!important}',
         ].join('\n'),
       );
       wake();
     }
 
     const total = movie.totalDuration?.() || 0;
+    marks();
     if (!drag) {
-      seek.value = total ? Math.round((10000 * (movie.globalTime?.() || 0)) / total) : 0;
+      seek.value = total ? Math.round(10000 * railPosition((movie.globalTime?.() || 0) / total)) : 0;
     }
-    seek.style.setProperty('--pos', seek.value / 100 + '%');
-    $('elapsed').textContent = clock((total * seek.value) / 10000);
+    const pos = seek.value / 100;
+    const p = seek.value / 10000;
+    seek.style.setProperty('--pos', pos + '%');
+    if (rail) {
+      rail.style.setProperty('--pos', pos + '%');
+      rail.style.setProperty('--p', String(p));
+    }
+    $('elapsed').textContent = clock(drag ? total*timePosition(p) : movie.globalTime?.() || 0);
     $('duration').textContent = clock(total);
 
     const playing = Boolean(movie.isPlaying);

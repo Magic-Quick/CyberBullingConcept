@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <linearGradient id="edge" ><stop offset="0" stop-color="#43faff"/><stop offset="0.5" stop-color="#476aff"/><stop offset="1" stop-color="#f554ff"/></linearGradient>
+    <linearGradient id="face" ><stop offset="0" stop-color="#042740"/><stop offset="0.5" stop-color="#101936"/><stop offset="1" stop-color="#211138"/></linearGradient>
+  </defs>
+  <rect width="100%" height="100%" rx="14" fill="url(#face)" fill-opacity=".95" stroke="url(#edge)" stroke-width="4"/>
+</svg>

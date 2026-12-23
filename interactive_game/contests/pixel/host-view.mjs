@@ -26,10 +26,13 @@ export function mountPixelHost(root, { getView, theme, teams = [], playerCount =
   let wallSig = '';
   const stopTimer = countdown(timer, () => getView().endsAt, s => (s == null ? '' : ui('seconds', { s })));
 
-  function lordLine(phase) {
-    const lines = t.lines[LINE_FOR[phase] || 'intro'];
+  function lordLine(phase, winner) {
+    const result = phase === 'done' || phase === 'reveal';
+    const group = result && !winner ? 'empty' : result && !winner.authorName ? 'anonymous' : LINE_FOR[phase];
+    const lines = t.lines[group] ?? t.lines[LINE_FOR[phase] ?? 'intro'];
     const line = pickLine(lines, () => 0);
-    subtitle.replaceChildren(h('b', { text: `${theme.lord.name}: ` }), line.text);
+    const text = line.text.replace('{author}', () => winner?.authorName ?? '');
+    subtitle.replaceChildren(h('b', { text: `${theme.lord.name}: ` }), text);
   }
 
   // Size of a drawing that fits `count` of them in one row of the free space.
@@ -42,7 +45,7 @@ export function mountPixelHost(root, { getView, theme, teams = [], playerCount =
   function build(v) {
     refs = {};
     wallSig = '';
-    lordLine(v.phase);
+    lordLine(v.phase, v.winner);
     setText(kicker, v.phase === 'ready' ? '' : t.rubricTitle);
     switch (v.phase) {
       case 'collect': {

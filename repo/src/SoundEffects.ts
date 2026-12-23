@@ -273,6 +273,23 @@ class SoundEffectsController {
     } catch {}
   }
 
+  // Original two-tone message cue, following the film's mute and effects volume.
+  public playNotification(): void {
+    if(this._isMuted || this._volume<=0)return;
+    const ctx=this._ensureContext();
+    if(!ctx)return;
+    [659,988].forEach((frequency,i)=>{
+      const start=ctx.currentTime+i*.14;
+      const tone=ctx.createOscillator(), gain=ctx.createGain();
+      tone.frequency.value=frequency;
+      gain.gain.setValueAtTime(0,start);
+      gain.gain.linearRampToValueAtTime(.14*this._volume,start+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,start+.54);
+      tone.connect(gain);gain.connect(ctx.destination);
+      tone.start(start);tone.stop(start+.56);
+    });
+  }
+
   public playPreview(): void {
     if (this._isMuted || this._volume <= 0) return;
     const ctx = this._ensureContext();

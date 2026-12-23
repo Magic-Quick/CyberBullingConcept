@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кибербуллинг · Экран ведущего</title>
   <link rel="stylesheet" href="shared/styles.css?v=ny51">
-  <link rel="stylesheet" href="shared/playbox-host.css?v=ny53">
+  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar78">
 </head>
 <body>
   <div class="crt-scanlines"></div>
@@ -17,7 +17,7 @@
         <a href="../game-portal/index.html" class="btn btn-sm" title="На сайт игры">← Сайт игры</a>
         <img class="host-brand-logo" src="../game-portal/playbox/logo.svg" alt="Playbox">
         <div>
-          <div class="host-brand-title">Экран ведущего</div>
+          <div class="host-brand-title">Новогодний Оскар Playbox</div>
           <div id="modeBadgeText" class="host-brand-status">Подключение...</div>
         </div>
       </div>
@@ -62,8 +62,8 @@
             <div class="stage-bottom" id="stageBottom"></div>
           </div>
         </section>
-        <div class="ny-frame-overlay" aria-hidden="true"></div>
       </div>
+      <div class="ny-frame-overlay" aria-hidden="true"></div>
       <div id="bar" hidden>
         <button id="play" type="button" aria-label="Воспроизвести"></button>
         <button id="prev" type="button" title="Предыдущая реплика"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 4v16L8 12zM7 4H4v16h3z"/></svg></button>
@@ -104,8 +104,8 @@
         <div hidden>
           <div class="sidebar-section-title">Быстрые переходы (Тест)</div>
           <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
-            <button class="btn btn-sm" id="jumpOpeningBtn" type="button">▶ Заставка + Пролог (с начала)</button>
-            <button class="btn btn-sm" id="jumpPrologueBtn" type="button">🎙️ Сразу к Прологу (без заставки)</button>
+            <button class="btn btn-sm" id="jumpOpeningBtn" type="button">▶ Заставка и церемония (с начала)</button>
+            <button class="btn btn-sm" id="jumpPrologueBtn" type="button">🎙️ К церемонии (без заставки)</button>
             <div id="jumpQuestions" style="display:contents"></div>
 
           </div>
@@ -134,16 +134,17 @@
         <span class="mono admin-bar-title">АДМИН</span>
         <button class="btn btn-sm btn-primary" id="adminSolveBtn" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="btn-label">Дать правильный ответ</span></button>
         <button class="btn btn-sm" id="teamTotalsBtn" type="button" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span class="btn-label">Итоги команд</span></button>
+        <button class="btn btn-sm" id="historyBtn" type="button" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="btn-label">История</span></button>
         <button class="btn btn-sm" id="contestBtn" type="button" aria-expanded="false" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span class="btn-label">Конкурсы</span></button>
         <span class="dock-group" id="contestMenu" hidden>
           <button class="btn btn-sm" data-contest="pixel" type="button">Пиксель-арт</button>
-          <button class="btn btn-sm" data-contest="standup" type="button">Стендап</button>
+          <button class="btn btn-sm" hidden data-contest="standup" type="button">Стендап</button>
         </span>
         <div class="dock-group" id="contestControls"></div>
       </div>
       <div class="dock-group">
         <span class="badge badge-cyan" id="playersBadge">Онлайн: 0</span>
-        <div class="score-control" role="group" aria-label="Очки команды">
+        <div class="score-control" role="group" aria-label="Общий счёт">
           <button class="btn btn-sm" id="scoreMinus" aria-label="Убавить очко" type="button" disabled>−</button>
           <span id="scoreBadge" class="mono" aria-live="polite">Очки: 0</span>
           <button class="btn btn-sm" id="scorePlus" aria-label="Добавить очко" type="button" disabled>+</button>
@@ -152,7 +153,7 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=ny52"></script>
-  <script type="module" src="shared/playbox-player.mjs?v=ny51"></script>
+  <script type="module" src="host.mjs?v=oscar79"></script>
+  <script type="module" src="shared/playbox-player.mjs?v=oscar72"></script>
 </body>
 </html>

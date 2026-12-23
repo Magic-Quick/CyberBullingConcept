@@ -1,10 +1,10 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny51';
+import { LiveGameTransport } from './shared/transport.mjs?v=save1';
 import { ENDINGS } from './shared/game_data.mjs?v=ny51';
 import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
 import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=ny51';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
-import { WORDS, PICTURES } from './shared/remote-words.mjs?v=ny51';
+import { WORDS, PICTURES } from './shared/remote-words.mjs?v=ny71';
 import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny51';
 
 const TOKEN_KEY = 'plbx_live_player_token_v1';
@@ -24,10 +24,8 @@ let activeVoteContext = null;
 let seenOptions = { key: '', options: [] };   // to keep a crossed-out option on its place
 
 const consoleBody = document.getElementById('console');
-const zoomView = document.getElementById('zoomView');
 const linkNotice = document.getElementById('linkNotice');
 const connBadge = document.getElementById('connBadge');
-const playerIdentity = document.getElementById('playerIdentity');
 const teamBadge = document.getElementById('teamBadge');
 const registerView = document.getElementById('registerView');
 const playView = document.getElementById('playView');
@@ -42,14 +40,18 @@ document.getElementById('loginLogo').hidden = !PICTURES.login;
 if (PICTURES.login) document.getElementById('loginLogo').src = PICTURES.login;
 slackNameInput.placeholder = WORDS.loginField;
 slackNameInput.setAttribute('aria-label', WORDS.loginField);
-playerIdentity.textContent = WORDS.guest;
-zoomView.querySelector('button').textContent = WORDS.pictureClose;
-zoomView.addEventListener('click', () => zoomView.close());
 showPress(document);
+// Scale the complete remote together, including the screen and input deck.
+function fitRemote() {
+  const scale = Math.min(window.innerWidth / 450, window.innerHeight / 800, 480 / 450);
+  consoleBody.style.setProperty('--remote-scale', String(scale));
+}
+fitRemote();
+window.addEventListener('resize', fitRemote);
 watchKeyboard(consoleBody);
 
 const pulse = createPulse({ quiet: () => matchMedia('(prefers-reduced-motion: reduce)').matches });
-const fitObserver = new ResizeObserver(entries => entries.forEach(e => fitText(e.target)));
+const fitObserver = new ResizeObserver(entries => entries.forEach(e => fitText(e.target, e.target.closest('[data-state=poll], [data-state=choice]') ? [16, 15, 14, 13] : undefined)));
 
 // The answer and its delivery live in ballot.mjs; the screens only show ballot.view().
 const ballot = createBallot({
@@ -59,7 +61,7 @@ const ballot = createBallot({
 
 // state: 'online' | 'restoring' | 'waiting'
 transport.onLink = state => {
-  connBadge.textContent = WORDS.badge[state];
+  connBadge.setAttribute('aria-label', WORDS.badge[state]);
   connBadge.dataset.link = state;
   linkNotice.hidden = state === 'online';
   linkNotice.textContent = WORDS.link[state] || '';
@@ -76,19 +78,13 @@ function pick(optionId) {
 
 // Issue #6: Persistent delegated click handler so incoming snapshots never drop clicks.
 playView.addEventListener('click', (event) => {
-  const thumb = event.target?.closest?.('.thumb');
-  if (thumb) {
-    zoomView.querySelector('img').src = thumb.querySelector('img').src;
-    zoomView.showModal();
-    return;
-  }
-  const el = event.target?.closest?.('button[data-opt], [data-row]');
-  if (el) pick(el.dataset.opt || el.dataset.row);
+  const el = event.target?.closest?.('button[data-opt]');
+  if (el) pick(el.dataset.opt);
 });
 
 document.addEventListener('keydown', (event) => {
   // Only while the question itself is on the screen.
-  if (!activeVoteContext || zoomView.open || document.body.classList.contains('contest-on')
+  if (!activeVoteContext || document.body.classList.contains('contest-on')
     || document.querySelector('.contest-panel.is-open')) return;
   const optionId = answerKey(event, [...playView.querySelectorAll('button[data-opt]')].map(b => b.dataset.opt));
   if (!optionId) return;
@@ -121,7 +117,6 @@ function renderTeam() {
   if (team) teamBadge.textContent = team.name;
 }
 
-const playerLabel = player => fill(WORDS.player, { number: String(player.number).padStart(2, '0'), name: player.name });
 
 function setRegisteredPlayer(player, token) {
   myPlayer = player;
@@ -133,7 +128,6 @@ function setRegisteredPlayer(player, token) {
   localStorage.setItem(PLAYER_KEY, JSON.stringify(player));
   transport.setPresencePlayerId(player.id);
   renderTeam();
-  playerIdentity.textContent = playerLabel(player);
   slackNameInput.blur();
   registerView.classList.add('hidden');
   playView.classList.remove('hidden');
@@ -152,7 +146,6 @@ function clearRegisteredPlayer() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(PLAYER_KEY);
   transport.setPresencePlayerId('');
-  playerIdentity.textContent = WORDS.guest;
   renderTeam();
   registerView.classList.remove('hidden');
   playView.classList.add('hidden');
@@ -192,7 +185,7 @@ function syncCountdown(countdown) {
 function buildSelectedBannerHtml(snap) {
   if (!snap.selectedPlayer) return '';
   if (snap.selectedPlayer.id === myPlayer?.id) return `<p class="picked is-me">${escapeHtml(WORDS.selectedMe)}</p>`;
-  return `<p class="picked">${escapeHtml(fill(WORDS.selected, { player: playerLabel(snap.selectedPlayer) }))}</p>`;
+  return `<p class="picked">${escapeHtml(fill(WORDS.selected, { player: snap.selectedPlayer.name }))}</p>`;
 }
 
 function updateSelectedSlot(snap) {
@@ -209,11 +202,8 @@ function updateSelectedSlot(snap) {
 
 // Without a deck there is nothing to press, and the screen takes the whole console.
 function mountScreen({ state, body, message = false, foot = true, deck = '' }) {
-  if (zoomView.open) zoomView.close();
   fitObserver.disconnect();
   playView.classList.toggle('has-form', deck.includes('<form'));
-  playView.classList.toggle('keys-enter', deck.includes('deck-keys') && !playView.querySelector('.deck-keys'));
-  playView.classList.remove('keys-off');
   playView.innerHTML = `
     <div class="screen" data-state="${state}">
       <div class="screen-body${message ? ' is-message' : ''}">${body}</div>
@@ -230,39 +220,35 @@ function setStatus(text, tone = '') {
   el.className = `screen-status${tone ? ` is-${tone}` : ''}`;
 }
 
-function askHtml(question, picture) {
-  const thumb = picture ? `<button type="button" class="thumb" aria-label="${escapeHtml(WORDS.picture)}"><img src="${escapeHtml(picture)}" alt=""></button>` : '';
-  return `<div class="ask"><p class="ask-text">${escapeHtml(question)}</p>${thumb}</div>`;
+function askHtml(question) {
+  return `<div class="ask"><p class="ask-text">${escapeHtml(question)}</p></div>`;
 }
 
-function keysHtml(slots) {
-  const keys = slots.map(({ id, label, off }, i) => {
-    const cap = `<span class="cap">${escapeHtml(id)}</span>`;
-    return label || !off
-      ? `<button type="button" class="key" data-opt="${escapeHtml(id)}" data-n="${i + 1}"${off ? ' data-off' : ''} aria-label="${escapeHtml(`${id}. ${label}`)}">${cap}</button>`
-      : `<span class="key" aria-hidden="true">${cap}</span>`;
-  }).join('');
-  return `<div class="deck deck-keys" style="--key-rows:${Math.ceil(slots.length / 2)}">${keys}</div>`;
+function identityDeck(status = '') {
+  return `<div class="deck identity-deck">
+    <strong class="display-name${myPlayer.name.length > 20 ? ' long' : ''}">${escapeHtml(myPlayer.name)}</strong>
+    <div class="identity-status"><span class="screen-status" role="status">${escapeHtml(status)}</span><div id="playerCountdownSlot"></div></div>
+  </div>`;
 }
 
-function rowsHtml(slots) {
-  return `<ul class="rows">${slots.filter(s => s.label || !s.off).map(({ id, label, off }) =>
-    `<li class="row${off ? ' is-off' : ''}" data-row="${escapeHtml(id)}"><b>${escapeHtml(id)}</b><span>${escapeHtml(label)}</span></li>`).join('')}</ul>`;
+function mountChoices(question, slots, boxy) {
+  const answers = slots.filter(s => s.label || !s.off).map(({ id, label, off }) =>
+    `<button type="button" class="${boxy ? 'poll-answer' : 'row'}${off ? ' is-off' : ''}" data-opt="${escapeHtml(id)}"${off ? ' data-off disabled' : ''}><b>${escapeHtml(id)}</b><span>${escapeHtml(label)}</span></button>`
+  ).join('');
+  mountScreen({
+    state: boxy ? 'poll' : 'choice', foot: false,
+    body: `<div id="playerSelectedSlot"></div>${question}${answers}`,
+    deck: identityDeck(),
+  });
 }
 
-// marks(id) → class names for the key and its line on the screen.
 function updateKeys(locked, marks) {
-  let shown = !locked;   // closed keys stay only while they show a choice
   for (const btn of playView.querySelectorAll('button[data-opt]')) {
     btn.disabled = locked || 'off' in btn.dataset;
     const on = marks(btn.dataset.opt);
     btn.setAttribute('aria-pressed', String(Boolean(on.selected)));
-    shown ||= Object.values(on).some(Boolean);
-    for (const el of [btn, playView.querySelector(`[data-row="${CSS.escape(btn.dataset.opt)}"]`)]) {
-      for (const [name, value] of Object.entries(on)) el?.classList.toggle(name, Boolean(value));
-    }
+    for (const [name, value] of Object.entries(on)) btn.classList.toggle(name, Boolean(value));
   }
-  playView.classList.toggle('keys-off', !shown);
 }
 
 // Contests (contests/live/remote.mjs) load only when the host starts one.
@@ -362,12 +348,9 @@ function renderPlayerScreenBody(snap) {
       currentScreenKey = screenKey;
       mountScreen({ state: 'lobby', message: true, foot: false, body: `
         ${PICTURES.lobby ? `<div class="player-media-box"><img src="${escapeHtml(PICTURES.lobby)}" alt=""></div>` : ''}
-        <p class="screen-title">${escapeHtml(WORDS.lobby)}</p>
-        <p class="screen-note" id="lobbyOnlineNote"></p>`,
-        deck: `<div class="deck"><div class="deck-status-pill"><span class="dot"></span>${team ? escapeHtml(team.name) : escapeHtml(myPlayer.name)}</div></div>` });
+        <p class="screen-title">${escapeHtml(WORDS.lobby)}</p>`,
+        deck: identityDeck() });
     }
-    const lobbyOnline = document.getElementById('lobbyOnlineNote');
-    if (lobbyOnline) lobbyOnline.textContent = fill(WORDS.online, { online: onlineCount, total: totalCount });
     setStatus(fill(WORDS.online, { online: onlineCount, total: totalCount }));
     return;
   }
@@ -375,6 +358,7 @@ function renderPlayerScreenBody(snap) {
   if (snap.phase === 'prologue' && snap.groups) {
     activeVoteContext = null;
     syncCountdown(null);
+    setShowTheme('boxy');
     // The nickname is here only after the lord has come to this group.
     const { options, members, shown } = snap.groups;
     const mine = options.find((o) => members[o.id].includes(myPlayer.id));
@@ -385,7 +369,7 @@ function renderPlayerScreenBody(snap) {
     const body = nickname !== undefined
       ? `<p class="screen-note">${escapeHtml(WORDS.groupMine)}</p><p class="screen-title">${escapeHtml(nickname || mine.label)}</p>${nickname ? `<p class="screen-note">${escapeHtml(mine.label)}</p>` : ''}`
       : `<p class="screen-title">${escapeHtml(mine ? WORDS.groupsWait : WORDS.groupsLate)}</p><p class="screen-note">${escapeHtml(mine ? WORDS.groupsWaitHint : WORDS.groupsLateHint)}</p>`;
-    mountScreen({ state: 'group', message: true, foot: false, body });
+    mountScreen({ state: 'group', message: true, foot: false, body, deck: identityDeck('Голосование завершено') });
     return;
   }
 
@@ -393,8 +377,8 @@ function renderPlayerScreenBody(snap) {
     const eg = snap.embeddedGame;
     if (eg) {
       const showFormat = eg.show || (eg.kind === 'choices' ? 'millionaire' : 'pole_chudes');
-      setShowTheme(showFormat);
-      const questionHtml = askHtml(eg.question, eg.contextImage);
+      setShowTheme(eg.groups || eg.lord ? 'boxy' : showFormat);
+      const questionHtml = askHtml(eg.question);
 
       if (eg.kind === 'choices' && Array.isArray(eg.options) && eg.options.length > 0) {
         const roundKey = `${snap.sessionId}:emb:${eg.key}:${eg.attemptSig || ''}`;
@@ -403,19 +387,23 @@ function renderPlayerScreenBody(snap) {
         activeVoteContext = { locked };
 
         const optSig = eg.options.map((o) => `${o.id}:${o.label}`).join('|');
-        const screenKey = `emb-choices:${roundKey}:${eg.contextImage || ''}:${eg.question || ''}:${optSig}`;
+        const screenKey = `emb-choices:${eg.groups || eg.lord ? 'boxy' : showFormat}:${roundKey}:${eg.question || ''}:${optSig}`;
         if (currentScreenKey !== screenKey) {
           currentScreenKey = screenKey;
           const slots = eg.groups ? eg.options : keySlots(eg.options, seenOptions.key === eg.key ? seenOptions.options : []);
           seenOptions = { key: eg.key, options: slots.filter(s => s.label) };
-          mountScreen({ state: 'choice', body: `<div id="playerSelectedSlot"></div>${questionHtml}${rowsHtml(slots)}`, deck: keysHtml(slots) });
+          mountChoices(questionHtml, slots, eg.groups || eg.lord || showFormat === 'boxy');
         }
 
         // Update dynamic state in-place without rebuilding buttons
         updateSelectedSlot(snap);
         syncCountdown(snap.countdown);
         const decided = eg.tieBreak ? WORDS.tie : eg.resolvedOptionId ? fill(WORDS.chosen, { id: eg.resolvedOptionId }) : '';
-        setStatus([decided, ballotText(myVote)].filter(Boolean).join(' ') || snap.lordSpeech,
+        if (eg.groups) {
+          const status = { accepted: 'Голос принят', sending: 'Отправляем…', waiting: 'Ждём связи', closed: 'Голосование завершено' };
+          setStatus(status[myVote.status] || myVote.error || 'Выберите ответ',
+            { accepted: 'good', waiting: 'alert', closed: 'alert', rejected: 'bad' }[myVote.status]);
+        } else setStatus([decided, ballotText(myVote)].filter(Boolean).join(' ') || 'Голосуйте на своих пультах! Победивший вариант будет нажат в фильме.',
           eg.tieBreak || ['waiting', 'closed'].includes(myVote.status) ? 'alert' : myVote.status === 'rejected' ? 'bad' : '');
         updateKeys(locked, id => ({
           selected: myVote.answer === id && myVote.status !== 'closed',
@@ -451,7 +439,7 @@ function renderPlayerScreenBody(snap) {
 
       // Embedded letter game
       activeVoteContext = null;
-      const screenKey = `emb-info:${snap.sessionId}:${eg.key}:${eg.contextImage || ''}:${eg.question || ''}`;
+      const screenKey = `emb-info:${snap.sessionId}:${eg.key}:${eg.question || ''}`;
       if (currentScreenKey !== screenKey) {
         currentScreenKey = screenKey;
         mountScreen({ state: 'info', body: `<div id="playerSelectedSlot"></div>${questionHtml}` });
@@ -471,7 +459,7 @@ function renderPlayerScreenBody(snap) {
       mountScreen({ state: 'film', message: true, foot: false, body: `
         <p class="screen-title">${escapeHtml(WORDS.film)}</p>
         <p class="screen-note">${escapeHtml(WORDS.filmHint)}</p>`,
-        deck: `<div class="deck"><div class="deck-status-pill"><span class="dot"></span>${escapeHtml(WORDS.badge.online)}</div></div>` });
+        deck: identityDeck() });
     }
     return;
   }
@@ -517,7 +505,8 @@ function renderPlayerScreenBody(snap) {
     }
 
     // Vote rounds: same stage view as Host, WITHOUT vote counts or percentage bars
-    setShowTheme(round.show || 'millionaire');
+    const theme = round.lord ? 'boxy' : round.show || 'millionaire';
+    setShowTheme(theme);
     const roundKey = `${snap.sessionId}:${round.id}`;
     const myVote = ballot.view();
     const locked = snap.phase !== 'round_active';
@@ -525,11 +514,11 @@ function renderPlayerScreenBody(snap) {
     const isResult = snap.phase === 'round_result';
     activeVoteContext = { locked };
 
-    const screenKey = `round-vote:${roundKey}`;
+    const screenKey = `round-vote:${theme}:${roundKey}`;
     if (currentScreenKey !== screenKey) {
       currentScreenKey = screenKey;
       const slots = keySlots(round.options);
-      mountScreen({ state: 'choice', body: `<div id="playerSelectedSlot"></div>${askHtml(round.question)}${rowsHtml(slots)}`, deck: keysHtml(slots) });
+      mountChoices(askHtml(round.question), slots, theme === 'boxy');
     }
 
     updateSelectedSlot(snap);
@@ -538,7 +527,7 @@ function renderPlayerScreenBody(snap) {
     const res = isResult ? snap.roundResult : null;
     if (isTie) setStatus([WORDS.tie, ballotText(myVote)].filter(Boolean).join(' '), 'alert');
     else if (isResult) setStatus(`${res?.isCorrect ? WORDS.right : WORDS.wrong} ${snap.lordSpeech}`, res?.isCorrect ? 'good' : 'bad');
-    else setStatus(ballotText(myVote) || snap.lordSpeech, { waiting: 'alert', closed: 'alert', rejected: 'bad' }[myVote.status]);
+    else setStatus(ballotText(myVote) || 'Голосуйте на своих пультах!', { waiting: 'alert', closed: 'alert', rejected: 'bad' }[myVote.status]);
     updateKeys(locked, id => ({
       selected: !isResult && myVote.answer === id && myVote.status !== 'closed',
       'result-correct': res && id === res.correctOptionId,
@@ -571,7 +560,6 @@ function finishLogin(res) {
     if (myPlayer) {
       myPlayer = null;
       transport.setPresencePlayerId('');
-      playerIdentity.textContent = WORDS.guest;
       renderTeam();
       registerView.classList.remove('hidden');
       playView.classList.add('hidden');
@@ -617,7 +605,6 @@ async function boot() {
   const mode = await transport.init();
   if (mode === 'local') {
     transport.onLink('online');
-    connBadge.textContent = 'DEMO';
   }
 
   transport.subscribe(renderPlayerScreen);

@@ -12,7 +12,7 @@ export const PICTURES = {
 
 export const WORDS = {
   // Верхняя панель
-  guest: 'Вход в игру',
+  guest: 'Playbox',
   player: '#{number} {name}',
   badge: { online: 'На связи', restoring: 'Восстанавливаем связь…', waiting: 'Ждём ведущего…' },
   // Полоса под ней, пока связи нет
@@ -22,11 +22,11 @@ export const WORDS = {
   },
 
   // Вход
-  loginHint: 'Введите имя точно как в Slack.',
-  loginField: 'Имя из Slack',
-  loginButton: 'Начать игру',
+  loginHint: 'Введите имя или ник точно как в Slack',
+  loginField: 'Имя или ник из Slack',
+  loginButton: 'Войти в игру',
   loginReset: 'Ведущий начал игру заново. Введите имя ещё раз.',
-  loginFailed: 'Не удалось подключиться. Нажмите «Начать игру» ещё раз.',
+  loginFailed: 'Не удалось подключиться. Нажмите «Войти в игру» ещё раз.',
 
   // Лобби
   team: 'Ваша команда',

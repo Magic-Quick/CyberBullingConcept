@@ -18,7 +18,7 @@ import {
   showGroup,
   endGroups,
   buildPublicSnapshot,
-} from './engine.mjs?v=ny51';
+} from './engine.mjs?v=save1';
 
 const LOCAL_STORAGE_KEY = 'plbx_live_game_local_state_v1';
 const BC_CHANNEL_NAME = 'plbx_live_game_channel_v1';
@@ -59,7 +59,7 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io' || params.has('room')){
-      const {BrowserRoom} = await import('./room.mjs?v=ny51');
+      const {BrowserRoom} = await import('./room.mjs?v=save1');
       // Explicit invitation URLs still work for ongoing games.
       this.roomName = params.get('room')?.match(/^[a-zA-Z0-9-]{1,48}$/)?.[0];
       if (this.roomName === 'main') this.roomName = undefined;
@@ -309,7 +309,13 @@ export class LiveGameTransport {
     else if (action === 'save_team_result') res = saveTeamResult(st, payload);
     else if (action === 'show_group') res = showGroup(st, payload);
     else if (action === 'end_groups') res = endGroups(st);
-    else if (action === 'reset_session') res = resetSession(st, payload.keepPlayers !== false);
+    else if (action === 'reset_session') {
+      res = resetSession(st, payload.keepPlayers !== false);
+      if (this.room && payload.connectedOnly) {
+        const here = new Set([...this.room.links].map(link => link.playerId));
+        st.players = st.players.filter(p => here.has(p.id));
+      }
+    }
     if (res.ok) this.saveLocalState(st);
     return res;
   }

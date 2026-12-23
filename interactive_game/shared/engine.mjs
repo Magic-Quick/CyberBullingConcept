@@ -1,4 +1,5 @@
 import { GAME_CONFIG } from './game_data.mjs?v=ny51';
+import { recordGroups, recordNickname } from './history.mjs?v=save1';
 import { TEAMS, DEFAULT_TEAM_COUNT, NO_TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny51';
 
 export function normalizeName(name) {
@@ -29,6 +30,7 @@ export function createInitialState(whitelistConfig = { strictMode: false, names:
     },
     embeddedGame: null, // live bridge from embedded game.html: { key, gameId, kind:'choices'|'input', question, image, options:[{id,label}], tieBreak, resolvedOptionId }
     groups: null, // «Лорд делит на группы» after the count; see closeGroups
+    history: [], // groups and contest winners for the host; see history.mjs
     lordSpeech: 'Ожидание подключения экипажа к бортовому терминалу Ковчега.',
   };
 }
@@ -366,6 +368,7 @@ export function syncEmbeddedGame(state, payload) {
     contextImage: payload.contextImage || null,
     options: Array.isArray(payload.options) ? payload.options : [],
     ...(payload.groups ? { groups: true } : {}),
+    ...(payload.lord ? { lord: true } : {}),
     tieBreak: null,
     resolvedOptionId: null,
     decidedBy: null,
@@ -438,10 +441,10 @@ export function evaluateEmbeddedGame(state, onlinePlayerIds = null) {
 // as they are: no tie, no word of the host. Then the lord speaks about the groups
 // one by one, and a nickname gets here only when he has come to its group.
 
-/** Everyone online has chosen. The host may vote but nobody waits for them. */
+/** Everyone online and the host have chosen. Without the host's vote only the countdown ends it. */
 export function groupsReady(snap) {
   const online = (snap.players || []).filter((p) => p.online !== false);
-  return online.length > 0 && online.every((p) => snap.votedPlayerIds.includes(p.id));
+  return online.length > 0 && Boolean(snap.voteSummary?.hostVote) && online.every((p) => snap.votedPlayerIds.includes(p.id));
 }
 
 function closeGroups(state, onlinePlayerIds) {
@@ -455,6 +458,7 @@ function closeGroups(state, onlinePlayerIds) {
     current: null, // the group the lord speaks about
     shown: {}, // group -> nickname, '' without one
   };
+  recordGroups(state);
   game.resolvedOptionId = '*'; // closed for everyone, and no option has won
   state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
   state.lordSpeech = 'Голоса подсчитаны.';
@@ -466,6 +470,7 @@ export function showGroup(state, { id, nickname }) {
   if (!Object.hasOwn(state.groups?.members ?? {}, id)) return { ok: false, error: 'Такой группы нет.' };
   state.groups.current = id;
   state.groups.shown[id] = String(nickname || '');
+  recordNickname(state, id, state.groups.shown[id]);
   state.updatedAt = Date.now();
   return { ok: true };
 }

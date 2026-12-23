@@ -173,8 +173,10 @@ export class ChroniclesTransport {
     if (!this.app.ticker.started) this.app.render();
   }
 
-  get height(): number { return this.barHeight; }
-  get bottomOffset():number{return Math.max(0,(this.barHeight+this.shadeHeight)*this.revealState.p-this.shadeHeight);}
+  /** The host page draws its own player and hides this one with CSS: then it must not reserve any space. */
+  private get rendered():boolean{return this.element.getClientRects().length>0;}
+  get height(): number { return this.rendered?this.barHeight:0; }
+  get bottomOffset():number{if(!this.rendered)return 0;return Math.max(0,(this.barHeight+this.shadeHeight)*this.revealState.p-this.shadeHeight);}
   setRevealed(show:boolean):void{if(this.revealed===show)return;this.revealed=show;cancelTween(this.revealState);tween(this.revealState,{p:show?1:0},show?.45:.55,show?ease.outBack:ease.inBack);this.wakeAnimation(650);}
   private texture(key: string): Texture { return this.textures.get(key) || Texture.WHITE; }
   private click(): void { ClickTracker.exclude(); SFX.playClick(); }

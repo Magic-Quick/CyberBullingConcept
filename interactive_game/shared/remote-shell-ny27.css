@@ -9,32 +9,22 @@
 .console {
   position: fixed;
   inset: 0;
-  width: min(100vw, 490px);
-  height: 100vh;
-  height: var(--view-height, 100dvh);
-  top: var(--view-top, 0px);
-  margin: 0 auto;
+  /* The chassis and its foreground layers share a 900 × 1600 canvas. */
+  width: 450px;
+  height: 800px;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  margin: 0;
+  transform: translate(-50%, -50%) scale(var(--remote-scale, 1));
   padding: 0;
   display: block;
   border-radius: 0;
   box-shadow: none;
   background:
-    url('remote-shell-ny27.webp') center / 100% 100% no-repeat,
+    url('remote-shell-ny27.webp?v=ny84') center / 100% 100% no-repeat,
     #06030d;
-}
-
-@media (min-width: 520px) and (min-height: 560px) {
-  .console {
-    width: min(480px, calc((var(--view-height, 100dvh) - 16px) * 0.5625));
-    height: min(854px, var(--view-height, 100dvh) - 16px);
-    top: 50%;
-    left: 50%;
-    right: auto;
-    bottom: auto;
-    transform: translate(-50%, -50%);
-    border-radius: 0;
-    box-shadow: none;
-  }
 }
 
 /* Slot 1: Top status strip inside the upper dark bar */
@@ -408,6 +398,10 @@
 
 /* On-screen keyboard open on phones: drop decorative margins so input stays visible */
 .console.has-keyboard {
+  inset: var(--view-top, 0px) 0 auto;
+  width: 100%;
+  height: var(--view-height, 100dvh);
+  transform: none;
   background: #06030d;
   padding: 8px 10px;
   display: flex;
@@ -477,55 +471,58 @@
   box-shadow: inset 0 0 28px rgba(56, 152, 255, 0.24);
 }
 
+.console[data-show="millionaire"] .screen[data-state=choice] .screen-body {
+  padding:9px 10px 8px;
+  gap:2px;
+}
+.console[data-show="millionaire"] .screen[data-state=choice] .ask {
+  flex:1.4 0 auto;
+  min-height:4em;
+  margin-bottom:10px;
+}
+.console[data-show="millionaire"] .screen[data-state=choice] .row {
+  flex:1 0 auto;
+}
+.console[data-show="millionaire"] .ask {
+  align-items:center;
+  padding:.65em 8%;
+  background:url('../../media/interactive/millionaire/graphics/question_blank.svg') center/100% 100% no-repeat;
+}
+.console[data-show="millionaire"] .ask:has(.thumb) {
+  flex-direction:column;
+  gap:4px;
+}
+.console[data-show="millionaire"] .screen button.row:focus-visible {
+  outline:none;
+  filter:drop-shadow(0 0 3px #79e7ff) brightness(1.3);
+}
 .console[data-show="millionaire"] .ask-text {
-  color: #f4f8ff;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+  color:#fff;
+  text-align:center;
+  text-wrap:balance;
+  font:700 1em/1.16 "Segoe UI",sans-serif;
 }
-
 .console[data-show="millionaire"] .row {
-  border: 1.5px solid rgba(135, 198, 255, 0.55);
-  border-radius: 6px;
-  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
-  padding: 5px 12px 5px 10px;
-  background: linear-gradient(180deg, rgba(16, 46, 114, 0.92), rgba(7, 22, 62, 0.96));
-  box-shadow: inset 0 1px 0 rgba(190, 225, 255, 0.3);
+  border:none;
+  border-radius:0;
+  padding:.52em 8%;
+  gap:.45em;
+  color:#fff;
+  background:url('../../media/interactive/millionaire/graphics/answer_blank.svg') center/100% 100% no-repeat;
+  text-shadow:0 1px 3px #000;
 }
-
-.console[data-show="millionaire"] .row b {
-  width: auto;
-  min-width: 2.1em;
-  white-space: nowrap;
-  color: #ffbd3b;
+.console[data-show="millionaire"] .row b { width:auto; color:#f4bd69; font-size:1em; }
+.console[data-show="millionaire"] .row b::after { content:":"; }
+.console[data-show="millionaire"] .row:is(.selected,.result-final,:enabled:active) {
+  background-image:url('../../media/interactive/millionaire/graphics/answer_selected.svg');
+  box-shadow:none;
 }
-
-.console[data-show="millionaire"] .row b::before {
-  content: '◆ ';
-  font-size: 0.72em;
-  vertical-align: 1px;
-}
-
-.console[data-show="millionaire"] .row.selected {
-  background: linear-gradient(180deg, #ffae19, #d96b00);
-  border-color: #ffe399;
-  color: #0e0a04;
-  font-weight: 700;
-}
-
-.console[data-show="millionaire"] .row.selected b {
-  color: #ffffff;
-}
-
+.console[data-show="millionaire"] .row:is(.selected,.result-final) b { color:white; }
 .console[data-show="millionaire"] .row.result-correct {
-  background: linear-gradient(180deg, #22c55e, #0f7642);
-  border-color: #a7f3d0;
-  color: #ffffff;
-  font-weight: 700;
+  background-image:url('../../media/interactive/millionaire/graphics/answer_correct.svg');
 }
-
 .console[data-show="millionaire"] .row.result-wrong {
-  background: linear-gradient(180deg, #ef4444, #991b1b);
-  border-color: #fecaca;
-  color: #ffffff;
+  background-image:url('../../media/interactive/millionaire/graphics/answer_wrong.svg');
 }
 
 .console[data-show="millionaire"] .screen-foot {

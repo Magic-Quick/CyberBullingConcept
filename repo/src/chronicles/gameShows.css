@@ -4,6 +4,9 @@
 .chronicles-game-mark{flex:none;display:grid;place-items:center;width:36px;height:36px;font-size:32px;color:#e9c986}
 .chronicles-game-rule{margin-left:auto;flex:none;padding:5px 10px;background:#060912e8;border:1px solid #b4b9c25c;color:#ddd9cd;font-size:max(11px,calc(var(--scene-font,21px)*.65));white-space:nowrap;letter-spacing:.4px}
 .chronicles-game[data-show] h2{filter:drop-shadow(0 3px 8px #000b)}
+/* The shows cover the middle of the frame, so the whole scene is dimmed evenly. Polls have their own scrim. */
+.chronicles-game:is([data-show="millionaire"],[data-show="pole_chudes"],[data-show="chgk"]):not([data-groups])::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(10,6,8,.65);animation:show-scrim-in .35s ease-out}
+@keyframes show-scrim-in{from{opacity:0}}
 
 /* Millionaire: original long question frame, four answer frames and verdicts. */
 .chronicles-game[data-show="millionaire"] h2{background:var(--show-question,linear-gradient(#22134b,#080c30));background-size:100% 100%;border:0;border-radius:0;min-height:calc(var(--scene-font,21px)*3.7);padding:18px 8%;display:grid;place-items:center}
@@ -20,8 +23,8 @@
 .chronicles-game[data-show="millionaire"] .chronicles-choices button.is-correct,
 .chronicles-game[data-show="millionaire"] .chronicles-choices button.removed{background-image:var(--show-correct);color:#fff}
 .chronicles-game[data-show="millionaire"] .chronicles-choices button.is-wrong{background-image:var(--show-wrong);color:#eee}
-.chronicles-game[data-show="millionaire"] .chronicles-choices button:disabled:not(.chosen):not(.removed):not(.is-wrong){opacity:.7}
-.chronicles-game[data-show="millionaire"] .chronicles-choices button.is-wrong:not(.chosen){opacity:.55}
+.chronicles-game[data-show="millionaire"] .chronicles-choices button:disabled:not(.chosen):not(.removed):not(.is-wrong){opacity:1;filter:brightness(.8)}
+.chronicles-game[data-show="millionaire"] .chronicles-choices button.is-wrong:not(.chosen){opacity:1;filter:brightness(.55)}
 .chronicles-game[data-show="millionaire"] .chronicles-choices .removed:after{content:'✓';color:#fff;margin-left:auto}
 .chronicles-game[data-show="millionaire"] .is-correct .chronicles-option-letter,
 .chronicles-game[data-show="millionaire"] .removed .chronicles-option-letter{color:#f4eec1}

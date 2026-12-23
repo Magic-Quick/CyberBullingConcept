@@ -161,7 +161,7 @@ test('ушедший со связи не держит этап', async () => {
 });
 
 test('команда автора видна только в итоге, очки команд не меняются', () => {
-  const room = openRoom();
+  const room = openRoom({ ...createInitialState(), teamCount: 2 });
   const people = crowd(room, 4);
   const results = JSON.stringify(room.state.teamResults);
   const { link } = start(room, 'pixel');

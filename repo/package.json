@@ -10,6 +10,7 @@
     "build:trailer": "python ../tools/chronicles/validate_project.py --project src/chronicles/trailer-project.md --manifest src/chronicles/trailer-build-manifest.json && vite build --config vite.trailer.config.ts --configLoader native && node tools/patch_html.js --candidate --dist=dist-trailer",
     "build:trailer-animatic": "python ../tools/chronicles/validate_project.py --project src/chronicles/trailer-animatic-project.md --manifest src/chronicles/trailer-animatic-build-manifest.json && vite build --config vite.trailer-animatic.config.ts --configLoader native && node tools/patch_html.js --candidate --dist=dist-trailer-animatic",
     "build:new-year": "python ../tools/chronicles/validate_project.py --project src/chronicles/new-year-project.md --manifest src/chronicles/new-year-build-manifest.json && vite build --config vite.new-year.config.ts --configLoader native",
+    "build:oscar": "node ../tools/chronicles/build_oscar.mjs && python ../tools/chronicles/validate_project.py --allow-silent --project src/chronicles/oscar-project.md --manifest src/chronicles/oscar-manifest.json && vite build --config vite.new-year.config.ts --configLoader native --mode oscar",
     "build:new-year:silent": "python ../tools/chronicles/validate_project.py --allow-silent --project src/chronicles/new-year-project.md --manifest src/chronicles/new-year-build-manifest.json && vite build --config vite.new-year.config.ts --configLoader native",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit"

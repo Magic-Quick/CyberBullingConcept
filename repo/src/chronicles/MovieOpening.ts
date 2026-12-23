@@ -1,20 +1,23 @@
-import { Application, Assets, Container, Graphics, Sprite, Text, TextStyle, CanvasTextMetrics, Texture } from 'pixi.js';
+import '../../../interactive_game/shared/notice.css';
+import { Application, Assets, Container, Sprite, Text, TextStyle, Texture } from 'pixi.js';
 import { getImageUrl, getIntroVideoUrl } from '../assetsManager';
 import { SFX } from '../SoundEffects';
 import type { OpeningConfig } from './model';
 import { openingSourceTime } from './openingTiming';
-/** Original MovieApp opening artwork, typography, layout and animation, reused verbatim.
- * Only playback ownership moved to the same project clock as narration. */
 export class MovieOpening {
   readonly element=document.createElement('div');
   private _introContainer=new Container();
-  private _introDisclaimerContainer!:Container;private _introDisclaimerBg!:Graphics;private _introDisclaimerCorners!:Graphics;private _introDisclaimerBadge!:Text;private _introDisclaimerLinesContainer!:Container;
+  private notice = document.createElement('div');
+  private noticeText = document.createElement('span');
+  private typed = document.createTextNode('');
+  private pending = document.createElement('span');
+  private lastTyped = -1;
   private _introLogoSprite!:Sprite;private _introRealLogoSprite!:Sprite;private _introStudiosText!:Text;private _introPresentsText!:Text;private _introSeriesContainer!:Container;private _introSeriesLogoSprite!:Sprite;private _introSeriesSubtitle!:Text;private _introCycleSubtitle!:Text;
   private _introLogoBaseScale=.2;private _introLogoBaseY=0;private _introFontScale=1;
-  private _disclaimerLineTexts:Text[]=[];private _disclaimerLines:{text:string;width:number}[]=[];private _lastDisclaimerCharCount=-1;private _lastSeriesSubCharCount=-1;private _lastPresentsCharCount=-1;
+  private _lastSeriesSubCharCount=-1;private _lastPresentsCharCount=-1;
   private _introGlitchSoundPlayed1=false;private _introGlitchSoundPlayed2=false;private _introAmbientStarted=false;
   private _videoElement=document.createElement('video');private _videoPlayPending=false;
-  private _introProfile:OpeningConfig;private _isPlaying=false;private _currentActIndex=0;private _actTime=0;private suppressSound=false;
+  private _introProfile:OpeningConfig;private _isPlaying=false;private suppressSound=false;
   private phaseLabel=document.createElement('div');
   static async create(settings:OpeningConfig):Promise<MovieOpening>{
     await document.fonts.load('20px "Share Tech Mono"');
@@ -30,28 +33,16 @@ export class MovieOpening {
     this._videoElement.src=getIntroVideoUrl();this._videoElement.loop=true;this._videoElement.muted=true;this._videoElement.playsInline=true;this._videoElement.preload='auto';
     this.phaseLabel.className='movie-opening-access';this.phaseLabel.setAttribute('role','img');
     this.element.append(this._videoElement,app.canvas,this.phaseLabel);app.stage.addChild(this._introContainer);
-    // 0. Disclaimer HUD Card (Cyberpunk Corporate Warning)
-    this._introDisclaimerContainer = new Container();
-    this._introDisclaimerContainer.alpha = 0;
-    this._introContainer.addChild(this._introDisclaimerContainer);
-    this._introDisclaimerBg = new Graphics();
-    this._introDisclaimerContainer.addChild(this._introDisclaimerBg);
-    this._introDisclaimerCorners = new Graphics();
-    this._introDisclaimerContainer.addChild(this._introDisclaimerCorners);
-    const discBadgeStyle = new TextStyle({
-      fontFamily: ['Share Tech Mono', 'monospace'],
-      fontSize: 16,
-      fontWeight: 'bold',
-      fill: '#00f5d4',
-      align: 'center',
-      letterSpacing: 3,
-      dropShadow: { alpha: 0.85, blur: 10, color: '#00f5d4', distance: 0 },
-    });
-    this._introDisclaimerBadge = new Text({ text: '[ ДИСКЛЕЙМЕР ]', style: discBadgeStyle });
-    this._introDisclaimerBadge.anchor.set(0.5, 0);
-    this._introDisclaimerContainer.addChild(this._introDisclaimerBadge);
-    this._introDisclaimerLinesContainer = new Container();
-    this._introDisclaimerContainer.addChild(this._introDisclaimerLinesContainer);
+    this.notice.className = 'playbox-notice';
+    this.notice.setAttribute('aria-hidden', 'true');
+    const heading = document.createElement('strong');
+    heading.textContent = 'Дисклеймер';
+    // Preserve the full paragraph's balanced line breaks while revealing its prefix.
+    this.pending.style.visibility = 'hidden';
+    this.pending.textContent = settings.disclaimerText;
+    this.noticeText.append(this.typed, this.pending);
+    this.notice.append(heading, this.noticeText);
+    this.element.append(this.notice);
     // 1. Skull Logo sprite
     this._introLogoSprite = new Sprite(this.texture(settings.skullLogoKey));
     this._introLogoSprite.anchor.set(0.5);
@@ -118,12 +109,10 @@ export class MovieOpening {
     this._introCycleSubtitle.alpha = 0;
     this._introContainer.addChild(this._introCycleSubtitle);
   }
-  setConfig(settings:OpeningConfig):void{if(this.settings===settings)return;this.settings=settings;this._introProfile=settings;this._introLogoSprite.texture=this.texture(settings.skullLogoKey);this._introRealLogoSprite.texture=this.texture(settings.studioLogoKey);this._introSeriesLogoSprite.texture=this.texture(settings.seriesLogoKey);this._introStudiosText.text=settings.studiosText;this._introCycleSubtitle.text=settings.cycleText;this.resize(this.app.renderer.width,this.app.renderer.height);for(const key of [settings.skullLogoKey,settings.studioLogoKey,settings.seriesLogoKey]){const url=getImageUrl(key);if(url&&!this.textures.has(key))void Assets.load<Texture>(url).then(texture=>{this.textures.set(key,texture);if(this.settings===settings){this._introLogoSprite.texture=this.texture(settings.skullLogoKey);this._introRealLogoSprite.texture=this.texture(settings.studioLogoKey);this._introSeriesLogoSprite.texture=this.texture(settings.seriesLogoKey);this.resize(this.app.renderer.width,this.app.renderer.height);}}).catch(()=>{});}}
-  render(time:number,playing:boolean,seek=false):void{time=openingSourceTime(this.settings,time);this._isPlaying=playing;this.suppressSound=seek;this._actTime=time;this._introRealLogoSprite.alpha=0;this._updateIntroTimeline(time);const phase=time<this.settings.disclaimerFadeEnd?'disclaimer':time<9?'stars':time<13?'skull':time<this.settings.logoFadeOutTime?'studios':time<this.settings.titleDropTime?'stars':time<this.settings.cycleStartTime?'series':'cycle';this.element.dataset.openingPhase=phase;this.phaseLabel.setAttribute('aria-label',phase==='disclaimer'?this.settings.disclaimerText:phase==='skull'||phase==='studios'?'PLAYBOX STUDIOS PRESENTS':phase==='series'?this.settings.seriesSubtitle:phase==='cycle'?this.settings.cycleText:'Космическая заставка');if(!playing)this._videoElement.pause();if(!this.element.hidden)this.app.render();}
+  setConfig(settings:OpeningConfig):void{if(this.settings===settings)return;this.settings=settings;this.lastTyped=-1;this._introProfile=settings;this._introLogoSprite.texture=this.texture(settings.skullLogoKey);this._introRealLogoSprite.texture=this.texture(settings.studioLogoKey);this._introSeriesLogoSprite.texture=this.texture(settings.seriesLogoKey);this._introStudiosText.text=settings.studiosText;this._introCycleSubtitle.text=settings.cycleText;this.resize(this.app.renderer.width,this.app.renderer.height);for(const key of [settings.skullLogoKey,settings.studioLogoKey,settings.seriesLogoKey]){const url=getImageUrl(key);if(url&&!this.textures.has(key))void Assets.load<Texture>(url).then(texture=>{this.textures.set(key,texture);if(this.settings===settings){this._introLogoSprite.texture=this.texture(settings.skullLogoKey);this._introRealLogoSprite.texture=this.texture(settings.studioLogoKey);this._introSeriesLogoSprite.texture=this.texture(settings.seriesLogoKey);this.resize(this.app.renderer.width,this.app.renderer.height);}}).catch(()=>{});}}
+  render(time:number,playing:boolean,seek=false):void{time=openingSourceTime(this.settings,time);this._isPlaying=playing;this.suppressSound=seek;this._introRealLogoSprite.alpha=0;this._updateIntroTimeline(time);const phase=time<this.settings.disclaimerFadeEnd?'disclaimer':time<9?'stars':time<13?'skull':time<this.settings.logoFadeOutTime?'studios':time<this.settings.titleDropTime?'stars':time<this.settings.cycleStartTime?'series':'cycle';this.element.dataset.openingPhase=phase;this.phaseLabel.setAttribute('aria-label',phase==='disclaimer'?this.settings.disclaimerText:phase==='skull'||phase==='studios'?'PLAYBOX STUDIOS PRESENTS':phase==='series'?this.settings.seriesSubtitle:phase==='cycle'?this.settings.cycleText:'Космическая заставка');if(!playing)this._videoElement.pause();if(!this.element.hidden)this.app.render();}
   resize(w:number,h:number):void{if(w<=0||h<=0)return;this.app.renderer.resize(w,h);const isPortrait=h>w;
     this._introContainer.position.set(w / 2, h / 2);
-    // 0. Disclaimer Layout (NO FRAME / BORDER, pure green terminal text, stationary pre-centered lines!)
-    this._layoutIntroDisclaimer(w, h, isPortrait);
     const refDim = isPortrait ? Math.min(w / 414, h / 736) : Math.min(w / 1280, h / 720);
     const fontScale = Math.max(0.35, Math.min(1.25, refDim));
     this._introFontScale = fontScale;
@@ -171,141 +160,6 @@ export class MovieOpening {
   }
   stop():void{this.element.hidden=true;this._videoElement.pause();this._isPlaying=false;this.app.ticker.stop();}
   destroy():void{this.stop();this._videoElement.removeAttribute('src');this._videoElement.load();this.app.destroy(true,{children:true});this.element.remove();}
-  private _clearDisclaimerLines(): void {
-    for (const lineText of this._disclaimerLineTexts) {
-      lineText.text = '';
-    }
-  }
-  private _showFullDisclaimerWithCursor(cursor: string): void {
-    const totalLines = this._disclaimerLines.length;
-    for (let i = 0; i < totalLines; i++) {
-      const lineText = this._disclaimerLineTexts[i];
-      if (!lineText) continue;
-      if (i === totalLines - 1) {
-        lineText.text = this._disclaimerLines[i].text + cursor;
-      } else {
-        lineText.text = this._disclaimerLines[i].text;
-      }
-    }
-  }
-  private _showFullDisclaimerWithoutCursor(): void {
-    for (let i = 0; i < this._disclaimerLines.length; i++) {
-      const lineText = this._disclaimerLineTexts[i];
-      if (!lineText) continue;
-      lineText.text = this._disclaimerLines[i].text;
-    }
-  }
-  private _getDisclaimerCharAt(charIndex: number): string {
-    let count = 0;
-    for (const l of this._disclaimerLines) {
-      if (charIndex <= count + l.text.length) {
-        const offset = charIndex - count - 1;
-        return l.text[Math.max(0, offset)] || '';
-      }
-      count += l.text.length;
-    }
-    return '';
-  }
-  private _updateDisclaimerTyping(p: number, cursor: string): void {
-    const totalChars = this._disclaimerLines.reduce((sum, l) => sum + l.text.length, 0);
-    if (totalChars <= 0) return;
-    const chars = Math.max(1, Math.min(totalChars, Math.floor(p * totalChars)));
-    if (chars !== this._lastDisclaimerCharCount) {
-      const activeLineChar = this._getDisclaimerCharAt(chars);
-      if (chars % 2 === 0 || activeLineChar === ' ' || activeLineChar === '.' || activeLineChar === ',' || activeLineChar === ':') {
-        if(this._isPlaying&&!this.suppressSound)SFX.playTypewriterTick();
-      }
-      this._lastDisclaimerCharCount = chars;
-    }
-    let remaining = chars;
-    const totalLines = this._disclaimerLines.length;
-    for (let i = 0; i < totalLines; i++) {
-      const lineText = this._disclaimerLineTexts[i];
-      if (!lineText) continue;
-      const lineStr = this._disclaimerLines[i].text;
-      const lineLen = lineStr.length;
-      if (remaining <= 0) {
-        lineText.text = '';
-      } else if (remaining < lineLen) {
-        lineText.text = lineStr.substring(0, remaining) + cursor;
-        remaining = 0;
-      } else {
-        remaining -= lineLen;
-        if (remaining === 0) {
-          lineText.text = lineStr + cursor;
-        } else {
-          lineText.text = lineStr;
-        }
-      }
-    }
-  }
-  private _layoutIntroDisclaimer(w: number, h: number, isPortrait: boolean): void {
-    if (!this._introDisclaimerContainer) return;
-    // Responsive reference scaling: depends directly on viewport dimensions
-    const refDim = isPortrait ? Math.min(w / 414, h / 736) : Math.min(w / 1280, h / 720);
-    const fontScale = Math.max(0.35, Math.min(1.25, refDim));
-    this._introFontScale = fontScale;
-    const contentW = Math.min(w * 0.88, isPortrait ? 560 * fontScale : 1000 * fontScale);
-    // Completely clear borders, corners and backgrounds
-    this._introDisclaimerBg.clear();
-    this._introDisclaimerCorners.clear();
-    // Balanced typography: less disparity between badge and content text
-    const badgeFontSize = Math.round((isPortrait ? 20 : 26) * fontScale);
-    this._introDisclaimerBadge.style.fontFamily = ['Share Tech Mono', 'monospace'];
-    this._introDisclaimerBadge.style.fontSize = badgeFontSize;
-    this._introDisclaimerBadge.style.fill = '#00f5d4';
-    this._introDisclaimerBadge.style.letterSpacing = Math.round((isPortrait ? 2 : 4) * fontScale);
-    this._introDisclaimerBadge.style.align = 'center';
-    this._introDisclaimerBadge.anchor.set(0.5, 0);
-    this._introDisclaimerBadge.position.set(0, 0);
-    const textFontSize = Math.round((isPortrait ? 22 : 28) * fontScale);
-    const textLineHeight = Math.round(textFontSize * 1.55);
-    const startY = Math.round(badgeFontSize * 1.8);
-    const measureStyle = new TextStyle({
-      fontFamily: ['Share Tech Mono', 'monospace'],
-      fontSize: textFontSize,
-      fontWeight: 'bold',
-      letterSpacing: 0.6,
-      wordWrap: true,
-      wordWrapWidth: contentW,
-    });
-    const metrics = CanvasTextMetrics.measureText(this.settings.disclaimerText, measureStyle);
-    const rawLines = metrics.lines;
-    const rawWidths = metrics.lineWidths;
-    // Destroy existing line sprites
-    for (const t of this._disclaimerLineTexts) {
-      t.destroy();
-    }
-    this._disclaimerLineTexts = [];
-    this._disclaimerLines = [];
-    const lineStyle = new TextStyle({
-      fontFamily: ['Share Tech Mono', 'monospace'],
-      fontSize: textFontSize,
-      fontWeight: 'bold',
-      fill: '#00f5d4',
-      letterSpacing: 0.6,
-      align: 'left',
-      dropShadow: { alpha: 0.85, blur: 8, color: '#00f5d4', distance: 0 },
-    });
-    for (let i = 0; i < rawLines.length; i++) {
-      const lineStr = rawLines[i];
-      // Create line text initially with full text to obtain exact Pixi bounds
-      const lineText = new Text({ text: lineStr, style: lineStyle });
-      const measuredW = lineText.width || rawWidths[i] || 0;
-      lineText.anchor.set(0, 0);
-      lineText.position.set(-measuredW / 2, startY + i * textLineHeight);
-      lineText.text = ''; // Clear for typing playback
-      this._introDisclaimerLinesContainer.addChild(lineText);
-      this._disclaimerLineTexts.push(lineText);
-      this._disclaimerLines.push({ text: lineStr, width: measuredW });
-    }
-    const totalH = startY + rawLines.length * textLineHeight;
-    this._introDisclaimerContainer.position.set(0, -Math.round(totalH / 2));
-    // If currently during disclaimer, re-render for current time
-    if (this._currentActIndex === 0 && this._actTime < this.settings.disclaimerFadeEnd) {
-      this._updateIntroTimeline(this._actTime);
-    }
-  }
   private _updateIntroTimeline(currentTime: number): void {
     const t = currentTime;
     const currentTrackKey = this.settings.trackKey;
@@ -314,7 +168,6 @@ export class MovieOpening {
     }
     const profile = this._introProfile;
     const discStart = this.settings.disclaimerStart;
-    const discTypeEnd = this.settings.disclaimerTypeEnd;
     const discHoldEnd = this.settings.disclaimerHoldEnd;
     const discFadeEnd = this.settings.disclaimerFadeEnd;
     // Ensure initial music is ignited once from second 0.0
@@ -323,76 +176,55 @@ export class MovieOpening {
       this._introAmbientStarted = true;
       // Music is owned by the project mixer.
     }
-    // Phase A: 0.0s - 0.6s: Pure black screen, disclaimer ambient drone hums
-    if (t < discStart) {
-      if (this._videoElement) {
-        this._videoElement.style.opacity = '0';
-        this._videoElement.pause();
+    // Derive the fade from the film clock so pause and seek are frame accurate.
+    if (t < discFadeEnd) {
+      this._videoElement.style.opacity = '0';
+      this._videoElement.pause();
+      const text = this.settings.disclaimerText;
+      const duration = Math.max(0.01, this.settings.disclaimerTypeEnd - discStart);
+      const count = Math.floor(text.length * Math.min(1, Math.max(0, (t - discStart) / duration)));
+      if (count !== this.lastTyped) {
+        this.typed.data = text.slice(0, count);
+        this.pending.textContent = text.slice(count);
+        // One recorded key per pair, never replay missed clicks after seeking.
+        if (this._isPlaying && !this.suppressSound && this.lastTyped >= 0 &&
+            Math.floor(count / 2) > Math.floor(this.lastTyped / 2)) {
+          SFX.playTypewriterTick();
+        }
+        this.lastTyped = count;
       }
-      this._introDisclaimerContainer.alpha = 0;
-      this._clearDisclaimerLines();
+      const p = Math.max(0, Math.min(1, (t - discStart) / 0.7,
+        (discFadeEnd - t) / Math.max(0.01, discFadeEnd - discHoldEnd)));
+      this.notice.style.opacity = String(p * p * (3 - 2 * p));
       this._introLogoSprite.alpha = 0;
       this._introStudiosText.alpha = 0;
       this._introPresentsText.alpha = 0;
       this._introSeriesContainer.alpha = 0;
       this._introCycleSubtitle.alpha = 0;
     }
-    // Phase B: 0.6s - 8.8s: Pure black screen, disclaimer typing out with real keyboard sounds
-    else if (t >= discStart && t < discTypeEnd) {
-      if (this._videoElement) {
-        this._videoElement.style.opacity = '0';
-        this._videoElement.pause();
-      }
-      const p = (t - discStart) / (discTypeEnd - discStart);
-      const cursor = Math.floor(t * 5) % 2 === 0 ? ' ▌' : '  ';
-      this._introDisclaimerContainer.alpha = Math.min(1, (t - discStart) / 0.4);
-      this._updateDisclaimerTyping(p, cursor);
-      this._introLogoSprite.alpha = 0;
-      this._introStudiosText.alpha = 0;
-      this._introPresentsText.alpha = 0;
-      this._introSeriesContainer.alpha = 0;
-      this._introCycleSubtitle.alpha = 0;
-    }
-    // Phase C: 8.8s - 11.6s: Pure black screen, disclaimer holds with blinking cursor
-    else if (t >= discTypeEnd && t < discHoldEnd) {
-      if (this._videoElement) {
-        this._videoElement.style.opacity = '0';
-        this._videoElement.pause();
-      }
-      const cursor = Math.floor(t * 3.5) % 2 === 0 ? ' ▌' : '  ';
-      this._introDisclaimerContainer.alpha = 1;
-      this._showFullDisclaimerWithCursor(cursor);
-      this._introLogoSprite.alpha = 0;
-      this._introStudiosText.alpha = 0;
-      this._introPresentsText.alpha = 0;
-      this._introSeriesContainer.alpha = 0;
-      this._introCycleSubtitle.alpha = 0;
-    }
-    // Phase D: 11.6s - 12.8s: Pure black screen, disclaimer dissolves into void
-    else if (t >= discHoldEnd && t < discFadeEnd) {
-      if (this._videoElement) {
-        this._videoElement.style.opacity = '0';
-        this._videoElement.pause();
-      }
-      const fade = Math.max(0, 1 - (t - discHoldEnd) / (discFadeEnd - discHoldEnd));
-      this._introDisclaimerContainer.alpha = fade;
-      this._showFullDisclaimerWithoutCursor();
-      this._introLogoSprite.alpha = 0;
-      this._introStudiosText.alpha = 0;
-      this._introPresentsText.alpha = 0;
-      this._introSeriesContainer.alpha = 0;
-      this._introCycleSubtitle.alpha = 0;
-    }
-    // =========================================================================
     // AFTER DISCLAIMER: MUSIC BEGINS AND STARS APPEAR! (t >= discFadeEnd)
     // All intro music cues and animations are based on mt = (t - discFadeEnd)
     // =========================================================================
+    else if (profile.introEndTime <= discFadeEnd) {
+      if (this._videoElement) {
+        this._videoElement.style.opacity = '0';
+        this._videoElement.pause();
+      }
+      this.notice.style.opacity = '0';
+      this._introLogoSprite.alpha = 0;
+      this._introRealLogoSprite.alpha = 0;
+      this._introStudiosText.alpha = 0;
+      this._introPresentsText.alpha = 0;
+      this._introSeriesContainer.alpha = 0;
+      this._introCycleSubtitle.alpha = 0;
+    }
     else {
-      this._introDisclaimerContainer.alpha = 0;
-      this._clearDisclaimerLines();
+      this.notice.style.opacity = '0';
       const mt = t; // Continuous music timeline from 0.0s!
       // Stars & Cosmic video ignite!
-      const starsFadeIn = Math.min(1, Math.max(0, (t - discFadeEnd) / 1.5));
+      const postDisclaimerPoint = this.settings.timeMap?.find((p, i, arr) => i > 0 && arr[i - 1].sourceTime <= discFadeEnd && p.sourceTime > discFadeEnd && p.time - arr[i - 1].time <= 0.05);
+      const starsStart = postDisclaimerPoint ? postDisclaimerPoint.sourceTime : discFadeEnd;
+      const starsFadeIn = Math.min(1, Math.max(0, (t - starsStart) / 1.5));
       if (this._videoElement) {
         this._videoElement.style.opacity = String(starsFadeIn);
         if (this._isPlaying && this._videoElement.paused && !this._videoPlayPending) {
@@ -561,7 +393,7 @@ export class MovieOpening {
         this._introSeriesContainer.alpha = p;
         this._introSeriesContainer.scale.set(punchScale);
         this._introCycleSubtitle.alpha = 0;
-        // Subtitle typing letter-by-letter with typewriter tick sound, exactly like disclaimer
+        // Subtitle typing letter-by-letter with typewriter tick sound
         const fullSubText = this.settings.seriesSubtitle;
         const typeStart = 28.0;
         const typeDuration = isDesolate ? 1.8 : 1.5;

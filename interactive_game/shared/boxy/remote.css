@@ -1,0 +1,92 @@
+/* The controller is drawn at 450 × 800 and scaled as one piece. */
+.console-top { justify-content:center; padding:0 20px; }
+.console-top .team-badge { font-size:14px; color:white; }
+.console-top:has(.team-badge[hidden]) { display:none; }
+/* The green bulb on the upper right rail is the connection light. */
+#connBadge {
+  position:absolute; z-index:41; left:93.4%; top:20.6%; transform:translate(-50%,-50%) rotate(-32deg);
+  width:18px; height:11px; border-radius:60%; pointer-events:none; color:#ffb437;
+  background:radial-gradient(ellipse,#fff 6%,currentColor 58%,#231508 98%);
+  box-shadow:0 0 5px currentColor,0 0 13px currentColor;
+}
+#connBadge[data-link=online] { color:#38ff99; }
+#connBadge[data-link=restoring] { color:#ff4936; }
+#linkNotice:not([hidden]) {
+  top:73.1%; left:18.4%; right:18.4%; height:13.1%; padding:10px 20px;
+  display:grid; place-items:center; background:#081427; color:#ffcf80;
+  text-align:center; font:600 15px/1.22 "Segoe UI",sans-serif;
+}
+#linkNotice:not([hidden]) ~ #playerNotice:not(.hidden) { top:22%; }
+.has-keyboard #connBadge { display:none; }
+.console.has-keyboard #linkNotice:not([hidden]) { position:static; height:auto; padding:5px; }
+#registerView .screen, .console[data-show=boxy] #playView .screen {
+  background:radial-gradient(ellipse at 50% 24%,#192447,#070e23 52%,#050917 83%);
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+#registerView .screen-body { gap:14px; padding:16px }
+#registerView .login-logo { width:91%; max-width:100%; max-height:40%; object-fit:contain; margin:0 0 12px }
+.slack { display:flex; align-items:center; gap:7px; font:700 23px "Segoe UI",sans-serif }
+#loginHint { font:400 16px/1.4 "Segoe UI",sans-serif; text-wrap:balance; color:#d9e7ff }
+#registerError { font-size:14px; white-space:normal; overflow:visible }
+#registerForm { gap:6px; padding:8px 9px; background:#051222 }
+#registerForm .field,#registerForm .plate { width:100%; height:41px; min-height:0; border-radius:8px; text-align:center; font-size:16px }
+#registerForm .field { background:#071931; color:white; border:1px solid #339af9 }
+#registerForm .field:focus { outline:none; border-color:#78daff; box-shadow:0 0 7px #2292fa85 }
+#registerForm .plate:enabled { font-weight:700; background:linear-gradient(#ffb32a,#f56808); border:1px solid #ffcb75 }
+.console.has-keyboard .console-body.hidden { display:none!important }
+.console.has-keyboard #registerForm { flex:none }
+.console.has-keyboard #registerView .login-logo { display:none }
+.console-body > .deck.identity-deck {
+  display:flex; flex-direction:column;
+  align-items:center; text-align:center; gap:5px; padding:10px 20px;
+  background:repeating-linear-gradient(0deg,#02091333 0 1px,transparent 1px 3px),radial-gradient(ellipse,#0c253a,#040b15);
+  color:#e3f6ff; font:15px/1.15 Consolas,monospace;
+}
+.display-name { font-size:19px; text-transform:uppercase; letter-spacing:.04em; overflow-wrap:anywhere; text-shadow:0 0 9px #67caff80 }
+.display-name.long { font-size:14px; letter-spacing:0 }
+.identity-status { display:flex; align-items:center; max-width:100%; max-height:54px; overflow:auto }
+.identity-status .screen-status.is-good { color:#69f2c5 }
+.identity-status .is-good:before { content:''; display:inline-block; width:7px; height:7px; background:currentColor; border-radius:50%; margin-right:7px; box-shadow:0 0 7px currentColor }
+.screen[data-state=poll] .screen-body { gap:.7em; justify-content:safe center; padding:16px 13px }
+.screen[data-state=poll] .screen-body > * { flex:none }
+.screen[data-state=poll] #playerSelectedSlot:empty { display:none }
+.screen[data-state=poll] .ask {
+  background:url(question.svg) center/100% 100% no-repeat; padding:.85em .65em; color:white;
+  border-radius:14px; text-align:center; align-items:center; margin-bottom:.3em;
+  box-shadow:-2px 0 8px #0df4,2px 0 8px #d0f4;
+}
+.screen[data-state=poll] .ask-text { font:700 1.1em/1.22 "Segoe UI",Arial,sans-serif; text-wrap:balance }
+.screen[data-state=poll] .poll-answer {
+  background:url(answer.svg) center/100% 100% no-repeat; border:0; border-radius:10px; cursor:pointer;
+  font:600 1em/1.2 "Segoe UI",Arial,sans-serif; text-align:left; color:white; min-height:3.45em;
+  display:flex; align-items:center; padding:.55em .65em; gap:.6em; box-shadow:inset 0 0 10px #248aff66;
+}
+.poll-answer span { overflow-wrap:anywhere }
+.poll-answer b { flex:none; width:1.9em; line-height:1.9em; text-align:center; border-radius:7px; background:url(key.svg) center/100% 100% }
+.screen[data-state=poll] .poll-answer.selected {
+  outline:1px solid #90efff; box-shadow:inset 0 0 22px #168dff90,0 0 12px #158fff85;
+}
+.poll-answer.selected:after { content:'✓'; margin-left:auto; color:#9cf4ff; font-size:1.2em }
+.poll-answer.selected b,.poll-answer:active b { filter:brightness(1.45) }
+.shell-overlays .cable-tip { pointer-events:none; filter:drop-shadow(-1px -1px 2px #090415aa) }
+
+.screen[data-state=choice] .screen-body { justify-content:safe center; gap:.4em }
+.screen[data-state=choice] .screen-body > * { flex:none }
+.screen[data-state=choice] #playerSelectedSlot:empty { display:none }
+.screen[data-state=choice] .row {
+  text-align:left; color:inherit; font:600 1em/1.16 "Segoe UI",Arial,sans-serif;
+  min-height:3em; width:100%;
+}
+.screen button[data-opt]:disabled { cursor:default }
+.screen button[data-opt].is-off { opacity:.55; text-decoration:line-through }
+.screen button[data-opt]:focus-visible { outline:2px solid white; outline-offset:-4px }
+.screen[data-state=poll] .poll-answer.result-final { outline:2px solid var(--warn) }
+.screen[data-state=poll] .poll-answer.result-correct { outline:2px solid var(--good) }
+.screen[data-state=poll] .poll-answer.result-wrong { outline:2px solid var(--bad) }
+
+.screen[data-state=poll] .screen-body:has(.poll-answer:nth-of-type(4)) {
+  gap:.35em; padding:10px;
+}
+.screen[data-state=poll] .screen-body:has(.poll-answer:nth-of-type(4)) .poll-answer {
+  padding:.38em .6em; min-height:3em;
+}

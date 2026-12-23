@@ -76,8 +76,8 @@ export class AudioMixer {
   }
 
   /** Transfer the running BASE sample into the live handoff, without restarting it. */
-  holdAmbience(project: Project, sceneId?:string): void {
-    const clip=sceneId?project.clips.find(c=>c.sceneId===sceneId&&c.kind==='audio'&&c.assetId&&c.loop&&c.enabled!==false&&channel(project,c)==='BASE'):undefined;
+  holdAmbience(project: Project, sceneId?:string, assetPrefix=''): void {
+    const clip=sceneId?project.clips.find(c=>c.sceneId===sceneId&&c.kind==='audio'&&c.assetId?.startsWith(assetPrefix)&&c.loop&&c.enabled!==false&&channel(project,c)==='BASE'):undefined;
     if(sceneId&&!clip){this.clearAmbience();return;}
     const source=[...this.sounds.entries()].find(([,s])=>s.clip.kind==='audio'&&s.clip.loop&&channel(project,s.clip)==='BASE'&&!s.failed&&(!clip||s.clip.assetId===clip.assetId));
     if(source){const [key,sound]=source;this.sounds.delete(key);this.clearAmbience();this.ambience={sound,project};return;}

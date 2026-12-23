@@ -172,6 +172,13 @@ body {
   box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.65), 0 6px 26px rgba(255, 116, 0, 0.52);
 }
 
+.stage-frame .btn-primary:not(.intro-splash-continue) {
+  font-size: clamp(16px, 1.45vw, 22px);
+  padding: clamp(11px, 1.1vw, 15px) clamp(24px, 2.6vw, 38px);
+  min-height: 50px;
+  border-radius: 10px;
+}
+
 .btn:disabled,
 .btn-primary:disabled {
   background: rgba(255, 255, 255, 0.05);
@@ -702,7 +709,7 @@ body {
   z-index: 2;
 }
 
-#markers button:is(:hover, :focus-visible)::after {
+#markers button:empty:is(:hover, :focus-visible)::after {
   content: attr(aria-label);
   position: absolute;
   bottom: 100%;
@@ -714,6 +721,37 @@ body {
   font: 13px Body, Onest, Arial, sans-serif;
   white-space: nowrap;
   pointer-events: none;
+}
+
+#markers .question-tip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(250px, 70vw);
+  padding: 10px 13px;
+  pointer-events: none;
+  background: #101725;
+  border: 1px solid #495569;
+  box-shadow: 0 6px 20px #0009;
+  border-radius: 9px;
+  color: #fff;
+  text-align: left;
+  white-space: normal;
+  font: 600 14px/1.35 Body, Onest, Arial, sans-serif;
+}
+
+#markers button:is(:hover, :focus-visible) .question-tip {
+  display: block;
+}
+
+#markers .question-tip span {
+  display: block;
+  margin-bottom: 4px;
+  color: #ffc568;
+  font-size: 12px;
 }
 
 #markers button:first-child::after {
@@ -786,210 +824,670 @@ body {
   border: 0;
 }
 
-/* ==================== NEW YEAR CYBER-DUNGEON FRAME & CAVERN ==================== */
+/* ==================== UNIFIED 16:9 CYBER-DUNGEON v04 RIG + PSD BUTTONS ==================== */
 body {
   overflow-x: clip;
-  background:
-    url('theme-newyear/dungeon-bg.webp?v=ny53') center top / cover no-repeat fixed,
-    #07060d;
-}
-
-.ny-stage-wrap {
-  position: relative;
-  width: 100%;
-  z-index: 2;
-}
-
-.ny-stage-wrap .stage-frame {
-  position: relative;
-  z-index: 2;
-  border-radius: 6px !important;
-  border: 0;
-  box-shadow: 0 26px 76px rgba(0, 0, 0, 0.8);
-}
-
-.ny-stage-wrap .stage-header {
-  padding: 18px 22px 0;
-}
-
-.ny-stage-wrap #phaseBadge {
-  background: rgba(20, 14, 24, 0.86);
-  border-color: rgba(255, 190, 92, 0.45);
-  color: #ffd996;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-}
-
-.ny-stage-wrap .stage-bottom {
-  padding-inline: 22px;
-  padding-bottom: 16px;
-}
-
-.ny-frame-overlay {
-  position: absolute;
-  inset: -14.48% -8.64% -9.29% -8.72%;
-  pointer-events: none;
-  user-select: none;
-  z-index: 28;
-  background: url('theme-newyear/dungeon-frame.webp') center / 100% 100% no-repeat;
+  background: #08070d;
 }
 
 .host-workspace {
-  width: min(100%, 1180px);
-  padding-top: 42px;
-  padding-bottom: 24px;
+  width: 100%;
+  max-width: 1620px;
+  padding: 0 12px 24px;
+  gap: 0;
 }
 
-.pb-cinema.has-bar {
-  width: min(100%, max(640px, calc((100dvh - 300px) * 1.7778)));
+.host-workspace:has(.lobby-actions) .stage-frame {
+  min-height: 0 !important;
 }
 
 .host-topbar {
-  background: rgba(10, 11, 20, 0.82);
-  border-bottom: 1px solid rgba(154, 176, 208, 0.16);
-}
-
-.host-sidebar {
+  background: rgba(8, 7, 13, 0.92);
+  border-bottom: 1px solid rgba(72, 168, 255, 0.16);
   position: relative;
-  z-index: 5;
-  margin-top: 18px;
-  background: linear-gradient(180deg, rgba(18, 22, 34, 0.9), rgba(11, 14, 22, 0.94)) !important;
-  border: 1px solid rgba(154, 176, 208, 0.22) !important;
-  box-shadow: inset 0 1px 0 rgba(200, 220, 245, 0.1), 0 14px 36px rgba(0, 0, 0, 0.58);
-  backdrop-filter: blur(8px);
+  z-index: 40;
 }
 
-.host-admin-bar {
-  background: rgba(10, 11, 20, 0.9) !important;
-  border-top: 1px solid rgba(154, 176, 208, 0.16) !important;
+/* Single unified 16:9 coordinate system matching v04 (2688x1512) 1:1 */
+.pb-cinema:not(:fullscreen),
+.pb-cinema.has-bar:not(:fullscreen) {
+  position: relative;
+  width: min(100%, 1540px, calc((100dvh - 140px) * 1.7778));
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Live 16:9 stage sits strictly inside the chroma-keyed monitor aperture */
+.pb-cinema:not(:fullscreen) .ny-stage-wrap {
+  position: absolute;
+  left: 24.777%;
+  top: 15.741%;
+  width: 50.446%;
+  height: 50.331%;
+  z-index: 2;
+}
+
+.pb-cinema:not(:fullscreen) .ny-stage-wrap .stage-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  max-height: none;
+  z-index: 2;
+  border-radius: 4px !important;
+  border: 0;
+  box-shadow: none;
+}
+
+.ny-stage-wrap .stage-header {
+  padding: 14px 18px 0;
+}
+
+.ny-stage-wrap #phaseBadge {
+  background: rgba(6, 12, 24, 0.88);
+  border-color: rgba(64, 178, 255, 0.45);
+  color: #8fd4ff;
+  font-family: 'Share Tech Mono', Consolas, monospace;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 12px rgba(40, 150, 255, 0.22);
+}
+
+.ny-stage-wrap .stage-bottom {
+  padding-inline: 18px;
+  padding-bottom: 14px;
 }
 
 .subtitle-box {
-  background: rgba(11, 14, 22, 0.88);
-  border-color: rgba(154, 176, 208, 0.24);
+  background: rgba(4, 9, 18, 0.9);
+  border-color: rgba(64, 178, 255, 0.34);
+  box-shadow: inset 0 0 18px rgba(32, 130, 255, 0.12);
 }
 
-/* ==================== PLAYBOX × DUNGEON PLAYER BAR (#bar) ==================== */
-.pb-cinema:not(:fullscreen) #bar {
-  position: relative;
-  z-index: 30;
-  margin-top: 34px;
-  height: 66px;
-  padding: 0 22px;
+/* Unified scene overlay: cavern + aerial perspective + frame + pine tips + mounted natural-glow console */
+.pb-cinema:not(:fullscreen) .ny-frame-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 28;
+  background: url('theme-newyear/dungeon-v04-scene.webp?v=ny68') center / 100% 100% no-repeat;
+}
+
+/* ==================== PSD BUTTONS OVERLAY ON MOUNTED CONSOLE (#bar) ==================== */
+.pb-cinema:not(:fullscreen) #bar,
+.pb-cinema:not(:fullscreen) #bar[hidden] {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
   background: transparent;
   border: 0;
   border-radius: 0;
-  isolation: isolate;
+  z-index: 32;
+  pointer-events: none;
+  opacity: 1 !important;
+  transform: none !important;
 }
 
+.pb-cinema:not(:fullscreen) #bar[hidden] > * {
+  opacity: 0.45;
+  pointer-events: none !important;
+  filter: saturate(0.7);
+}
+
+.pb-cinema:not(:fullscreen) #bar[hidden] #play {
+  opacity: 0.62;
+}
+
+/* Hide vector SVGs inside sprite buttons outside fullscreen */
+.pb-cinema:not(:fullscreen) #bar button svg,
+.pb-cinema:not(:fullscreen) #bar #play::before {
+  display: none !important;
+}
+
+.pb-cinema:not(:fullscreen) #bar button:not(#markers button) {
+  position: absolute;
+  pointer-events: auto;
+  border: 0;
+  padding: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  color: transparent;
+  font-size: 0;
+  box-shadow: none;
+  transition: transform 0.09s ease, filter 0.14s ease, opacity 0.16s ease;
+  transform-origin: center;
+}
+
+.pb-cinema:not(:fullscreen) #bar button:not(#markers button):hover {
+  filter: brightness(1.13);
+}
+
+.pb-cinema:not(:fullscreen) #bar button:not(#markers button):active {
+  transform: scale(0.92);
+  filter: brightness(0.94);
+}
+
+/* Exact pixel-measured dark-groove coordinates for every button (2688x1512 percentages) */
+.pb-cinema:not(:fullscreen) #bar #prev {
+  left: 22.768%;
+  top: 76.984%;
+  width: 2.753%;
+  height: 4.101%;
+  z-index: 2;
+  background-image: url('theme-newyear/buttons/btn_prev.webp?v=ny68');
+}
+
+.pb-cinema:not(:fullscreen) #bar #play {
+  left: 25.409%;
+  top: 75.132%;
+  width: 4.315%;
+  height: 7.540%;
+  z-index: 4;
+  border-radius: 50%;
+  background-image: url('theme-newyear/buttons/btn_play.webp?v=ny68');
+}
+
+.pb-cinema:not(:fullscreen) #bar #play.pause {
+  background-image: url('theme-newyear/buttons/btn_pause.webp?v=ny68');
+}
+
+.pb-cinema:not(:fullscreen) #bar #next {
+  left: 29.613%;
+  top: 76.984%;
+  width: 2.790%;
+  height: 4.101%;
+  z-index: 2;
+  background-image: url('theme-newyear/buttons/btn_next.webp?v=ny68');
+}
+
+.pb-cinema:not(:fullscreen) #bar #sound {
+  left: 66.481%;
+  top: 76.984%;
+  width: 2.307%;
+  height: 4.101%;
+  background-image: url('theme-newyear/buttons/btn_sound.webp?v=ny68');
+}
+
+.pb-cinema:not(:fullscreen) #bar #mix {
+  left: 69.308%;
+  top: 76.984%;
+  width: 2.307%;
+  height: 4.101%;
+  background-image: url('theme-newyear/buttons/btn_mix.webp?v=ny68');
+}
+
+.pb-cinema:not(:fullscreen) #bar #cc {
+  left: 72.098%;
+  top: 76.984%;
+  width: 2.307%;
+  height: 4.101%;
+  background-image: url('theme-newyear/buttons/btn_cc.webp?v=ny68');
+}
+
+.pb-cinema:not(:fullscreen) #bar #cc.off,
+.pb-cinema:not(:fullscreen) #bar #sound.off {
+  opacity: 0.45;
+  filter: saturate(0.35);
+}
+
+.pb-cinema:not(:fullscreen) #bar #full {
+  left: 74.888%;
+  top: 76.984%;
+  width: 2.307%;
+  height: 4.101%;
+  background-image: url('theme-newyear/buttons/btn_full.webp?v=ny68');
+}
+
+/* Recessed dark glass depth shadow inside timeline window (2688x1512 slot coords) */
 .pb-cinema:not(:fullscreen) #bar::before {
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(circle at 12px 12px, rgba(190, 210, 238, 0.45) 0 2px, rgba(8, 10, 14, 0.92) 2.5px 4px, transparent 4.5px),
-    radial-gradient(circle at calc(100% - 12px) 12px, rgba(190, 210, 238, 0.45) 0 2px, rgba(8, 10, 14, 0.92) 2.5px 4px, transparent 4.5px),
-    radial-gradient(circle at 12px calc(100% - 12px), rgba(190, 210, 238, 0.36) 0 2px, rgba(8, 10, 14, 0.92) 2.5px 4px, transparent 4.5px),
-    radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), rgba(190, 210, 238, 0.36) 0 2px, rgba(8, 10, 14, 0.92) 2.5px 4px, transparent 4.5px),
-    linear-gradient(180deg, #242b3a 0%, #171c28 46%, #0f121b 100%);
-  border: 1px solid rgba(164, 186, 220, 0.32);
-  border-radius: 10px;
-  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  left: 33.110%;
+  top: 75.992%;
+  width: 32.589%;
+  height: 5.820%;
+  border-radius: 6px;
   box-shadow:
-    inset 0 1px 0 rgba(215, 232, 255, 0.28),
-    inset 0 -2px 8px rgba(0, 0, 0, 0.75),
-    0 14px 36px rgba(0, 0, 0, 0.65);
+    inset 0 3px 8px rgba(0, 0, 0, 0.72),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  z-index: 1;
 }
 
-#bar button {
-  color: #c2d0e4;
-  transition: color 0.15s ease, filter 0.15s ease, transform 0.12s ease;
-}
+.pb-cinema:not(:fullscreen) #bar { container-type: inline-size; }
 
-#bar button:hover {
-  color: #ffd37a;
-  filter: drop-shadow(0 0 7px rgba(255, 178, 64, 0.55));
-}
-
-#bar #play {
-  width: 44px;
-  height: 44px;
-  background: linear-gradient(175deg, #ffd44d 0%, #ff8c00 54%, #cf4a00 100%);
-  border: 1px solid rgba(255, 226, 150, 0.65);
-  box-shadow:
-    0 0 0 3px #0c0f15,
-    0 0 0 4.5px rgba(164, 186, 220, 0.42),
-    inset 0 1.5px 2.5px rgba(255, 248, 220, 0.65),
-    0 4px 18px rgba(255, 128, 0, 0.48);
-}
-
-#bar #play:hover {
-  filter: none;
-  background: linear-gradient(175deg, #ffe072 0%, #ff9b1c 54%, #e05608 100%);
-  box-shadow:
-    0 0 0 3px #0c0f15,
-    0 0 0 4.5px rgba(255, 198, 96, 0.62),
-    inset 0 1.5px 3px rgba(255, 252, 230, 0.78),
-    0 0 24px rgba(255, 148, 24, 0.68);
-}
-
-#bar time {
-  color: #cbd8ea;
-  font-size: 13px;
+/* Live timecodes and Playbox 3D glass capsule timeline track symmetrically aligned inside slot */
+.pb-cinema:not(:fullscreen) #bar #elapsed,
+.pb-cinema:not(:fullscreen) #bar #duration {
+  position: absolute;
+  top: 76.190%;
+  height: 5.423%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  font-family: Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.08cqw;
   letter-spacing: 0.03em;
+  color: #ead7aa;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  -webkit-font-smoothing: antialiased;
+  pointer-events: auto;
 }
 
-#bar #cc {
-  border-color: rgba(178, 198, 226, 0.55);
-  color: #d1ddf0;
+.pb-cinema:not(:fullscreen) #bar #elapsed {
+  left: 33.9%;
+  width: 3.9%;
+  justify-content: flex-start;
 }
 
-#seek {
+.pb-cinema:not(:fullscreen) #bar #duration {
+  left: 61.1%;
+  width: 3.9%;
+  justify-content: flex-end;
+}
+
+.pb-cinema:not(:fullscreen) #bar #rail {
+  position: absolute;
+  left: 38.2%;
+  top: 76.190%;
+  width: 22.5%;
+  height: 5.423%;
+  z-index: 3;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* Outer dual-color glass capsule matching sketch v04 */
+.pb-cinema:not(:fullscreen) #bar #rail::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 11px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  border: 1px solid transparent;
   background:
-    linear-gradient(90deg, #7c2aff, #d936c6 38%, #ff8c1a 72%, #ffd966) 0 center / var(--pos, 0%) 6px no-repeat,
-    linear-gradient(#0b0e16, #1b2232) center / 100% 6px no-repeat;
+    linear-gradient(180deg, #090b12 0%, #101421 62%, #141826 100%) padding-box,
+    linear-gradient(90deg, #7f6aff 0%, #c864e8 28%, #d67e68 58%, #b87c42 100%) border-box;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.88),
+    0 0 8px rgba(124, 68, 255, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  z-index: 1;
 }
 
-#seek::-webkit-slider-thumb {
-  width: 14px;
-  height: 14px;
-  background: #fff2cc;
-  border: 2px solid #ff941a;
-  box-shadow: 0 0 12px rgba(255, 158, 36, 0.88);
+.pb-cinema:not(:fullscreen) #bar #rail:has(#seek:focus-visible)::before {
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.88),
+    0 0 0 2px rgba(255, 200, 100, 0.45),
+    0 0 12px rgba(255, 168, 72, 0.35);
 }
 
-#markers button::before {
-  background: #92a4c0;
+/* Inner 3D glossy glass progress fill inset 2.5px inside capsule */
+.pb-cinema:not(:fullscreen) #bar .rail-fill {
+  position: absolute;
+  left: 2.5px;
+  top: 50%;
+  height: 6px;
+  width: calc((100% - 5px) * var(--p, 0));
+  max-width: calc(100% - 5px);
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.10) 42%, rgba(0, 0, 0, 0.12) 72%, rgba(0, 0, 0, 0.32) 100%),
+    linear-gradient(90deg, #6b7bff 0%, #b962ff 34%, #f874a8 64%, #ffaa48 86%, #fff092 100%);
+  box-shadow:
+    0 0 8px rgba(212, 118, 255, 0.42),
+    0 0 12px rgba(255, 168, 72, 0.28);
+  pointer-events: none;
+  z-index: 2;
 }
 
-#markers .question::before {
-  background: linear-gradient(175deg, #ffd466, #ff7b00 86%);
-  box-shadow: 0 0 6px rgba(255, 148, 20, 0.6);
+/* Luminous crystal diamond thumb + 4px bottom tick */
+.pb-cinema:not(:fullscreen) #bar .rail-thumb {
+  position: absolute;
+  left: calc(5px + (100% - 10px) * var(--p, 0));
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 6;
 }
 
-#bar #levels {
-  background: rgba(18, 22, 33, 0.98);
-  border: 1px solid rgba(164, 186, 220, 0.3);
+.pb-cinema:not(:fullscreen) #bar .rail-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  background: linear-gradient(135deg, #ffffff 0%, #fff7c2 38%, #ffd25a 78%, #ff9d2e 100%);
+  filter: drop-shadow(0 0 4px rgba(255, 232, 130, 0.95)) drop-shadow(0 0 10px rgba(255, 168, 56, 0.72));
 }
 
-@media (max-width: 1120px) {
-  .host-workspace {
-    padding-top: 28px;
-  }
-  .pb-cinema:not(:fullscreen) #bar {
-    margin-top: 24px;
-  }
+.pb-cinema:not(:fullscreen) #bar .rail-thumb::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2.5px);
+  width: 1.5px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: #ffd978;
+  box-shadow: 0 0 5px rgba(255, 200, 90, 0.8);
 }
 
-@media (max-width: 760px) {
-  .host-workspace {
-    padding-top: 16px;
-  }
-  .ny-frame-overlay {
-    inset: -8% -4% -6% -4%;
-  }
-  .pb-cinema:not(:fullscreen) #bar {
-    margin-top: 14px;
+.pb-cinema:fullscreen .rail-fill,
+.pb-cinema:fullscreen .rail-thumb {
+  display: none !important;
+}
+
+/* Transparent native range input keeps 100% click, drag, keyboard & accessibility */
+.pb-cinema:not(:fullscreen) #bar #seek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: 5;
+  background: transparent !important;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Sketch v04 markers: translucent hairlines inside tube + colored floating diamonds on main rounds */
+.pb-cinema:not(:fullscreen) #bar #markers {
+  position: absolute;
+  inset: 0 5px;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.pb-cinema:not(:fullscreen) #bar #markers button {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  transform: translateX(-50%);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  display: block;
+  pointer-events: auto;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* Chapters & compact polls: hidden at rest so glass tube stays silky-smooth like sketch, revealed on hover */
+.pb-cinema:not(:fullscreen) #bar #markers button.chapter,
+.pb-cinema:not(:fullscreen) #bar #markers button.poll {
+  top: 50%;
+  bottom: auto;
+  height: 13px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  background: linear-gradient(rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.36)) center / 1px 9px no-repeat;
+}
+
+.pb-cinema:not(:fullscreen) #bar #markers button.poll {
+  background: linear-gradient(rgba(255, 218, 172, 0.48), rgba(255, 218, 172, 0.48)) center / 1px 9px no-repeat;
+}
+
+.pb-cinema:not(:fullscreen) #bar #rail:is(:hover, :focus-within) #markers button.chapter,
+.pb-cinema:not(:fullscreen) #bar #rail:is(:hover, :focus-within) #markers button.poll {
+  opacity: 1;
+}
+
+.pb-cinema:not(:fullscreen) #bar #markers button.chapter::before,
+.pb-cinema:not(:fullscreen) #bar #markers button.poll::before {
+  display: none;
+}
+
+.pb-cinema:not(:fullscreen) #bar #markers button.poll:is(:hover, :focus-visible)::before {
+  display: block;
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  width: 6px;
+  height: 6px;
+  border-radius: 0;
+  transform: translateX(-50%);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  background: var(--mc, #ffc266);
+  filter: drop-shadow(0 0 4px var(--mc, #ffc266));
+}
+
+/* Main scored rounds (Миллионер, Поле чудес, ЧГК): sharp colored diamond above tube + hairline inside + tick below */
+.pb-cinema:not(:fullscreen) #bar #markers button.question:not(.poll) {
+  background: linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.62)) center / 1px 11px no-repeat;
+  z-index: 2;
+}
+
+.pb-cinema:not(:fullscreen) #bar #markers button.question:not(.poll)::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 17.5px);
+  width: 8px;
+  height: 8px;
+  border-radius: 0;
+  transform: translateX(-50%);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, transparent 48%),
+    var(--mc, #ffc266);
+  filter: drop-shadow(0 0 4px var(--mc, #ffc266));
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.pb-cinema:not(:fullscreen) #bar #markers button.question:not(.poll):is(:hover, :focus-visible)::before {
+  transform: translateX(-50%) scale(1.22);
+  filter: drop-shadow(0 0 7px var(--mc, #ffc266));
+}
+
+.pb-cinema:not(:fullscreen) #bar #markers button.question .mark-tick {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 9px);
+  width: 1.5px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: var(--mc, #ffc266);
+  opacity: 0.9;
+  box-shadow: 0 0 4px var(--mc, #ffc266);
+  pointer-events: none;
+}
+
+.pb-cinema:not(:fullscreen) #bar #markers button.chapter:is(:hover, :focus-visible) {
+  background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)) center / 1.5px 11px no-repeat;
+}
+
+.pb-cinema:not(:fullscreen) #bar #markers button:is(:hover, :focus-visible) {
+  z-index: 9;
+}
+
+.pb-cinema:not(:fullscreen) #bar #markers .question-tip {
+  bottom: calc(100% - 2px);
+}
+
+.pb-cinema:not(:fullscreen) #bar #levels {
+  bottom: 24.5%;
+  right: 24.5%;
+  pointer-events: auto;
+  background: rgba(4, 9, 18, 0.97);
+  border: 1px solid rgba(56, 174, 255, 0.42);
+  border-radius: 8px;
+  box-shadow: inset 0 0 20px rgba(24, 128, 255, 0.14), 0 14px 36px rgba(0, 0, 0, 0.75);
+  font-family: 'Share Tech Mono', Consolas, monospace;
+}
+
+/* ==================== BLUE-CODE TECHNICAL CONSOLE (TEAMS, ANSWERS, ADMIN) ==================== */
+.host-sidebar {
+  position: relative;
+  z-index: 35;
+  width: min(100%, 860px);
+  margin: -50px auto 0;
+  padding: 16px 18px !important;
+  border-radius: 8px !important;
+  background:
+    repeating-linear-gradient(0deg, rgba(64, 182, 255, 0.04) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, rgba(4, 10, 20, 0.95), rgba(2, 6, 13, 0.97)) !important;
+  border: 1px solid rgba(56, 174, 255, 0.38) !important;
+  box-shadow:
+    inset 0 0 28px rgba(24, 128, 255, 0.14),
+    0 0 18px rgba(20, 110, 255, 0.12),
+    0 14px 36px rgba(0, 0, 0, 0.72) !important;
+  font-family: 'Share Tech Mono', Consolas, 'Courier New', monospace;
+}
+
+.host-sidebar .sidebar-section-title {
+  color: #5ec6ff !important;
+  font-family: 'Share Tech Mono', Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(56, 174, 255, 0.45);
+}
+
+.host-sidebar .sidebar-section-title::before {
+  content: '> ';
+  color: #2f9bff;
+}
+
+.host-sidebar .teams-hint,
+.host-sidebar .teams-controls .mono {
+  color: #6da5d4 !important;
+  font-family: 'Share Tech Mono', Consolas, monospace;
+  font-size: 12px;
+}
+
+.host-sidebar .btn {
+  border-radius: 4px !important;
+  background: rgba(14, 34, 62, 0.65) !important;
+  border: 1px solid rgba(64, 178, 255, 0.35) !important;
+  color: #bfe6ff !important;
+  font-family: 'Share Tech Mono', Consolas, monospace;
+}
+
+.host-sidebar .btn:hover:not(:disabled) {
+  background: rgba(24, 62, 112, 0.8) !important;
+  border-color: #66c8ff !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 12px rgba(56, 174, 255, 0.35);
+}
+
+.host-sidebar .btn[aria-pressed="true"],
+.host-sidebar .btn.active {
+  background: #2b95ff !important;
+  border-color: #8fd4ff !important;
+  color: #020812 !important;
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(56, 174, 255, 0.55);
+}
+
+.host-sidebar .team-column,
+.host-sidebar .team-card {
+  border-radius: 6px !important;
+  background: rgba(5, 13, 26, 0.88) !important;
+  border-color: rgba(64, 178, 255, 0.28);
+  box-shadow: inset 0 0 14px rgba(24, 128, 255, 0.08);
+}
+
+.host-sidebar .player-chip,
+.host-sidebar .team-player {
+  border-radius: 4px !important;
+  background: rgba(12, 28, 52, 0.72) !important;
+  border: 1px solid rgba(64, 178, 255, 0.32) !important;
+  color: #d6f0ff !important;
+  font-family: 'Share Tech Mono', Consolas, monospace;
+}
+
+#expertPanel {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(64, 178, 255, 0.28);
+}
+
+#expertList > * {
+  border-radius: 4px !important;
+  background: rgba(6, 18, 36, 0.85) !important;
+  border: 1px solid rgba(64, 178, 255, 0.34) !important;
+  color: #bfe6ff !important;
+  font-family: 'Share Tech Mono', Consolas, monospace;
+}
+
+.host-admin-bar {
+  background:
+    repeating-linear-gradient(0deg, rgba(64, 182, 255, 0.035) 0 1px, transparent 1px 3px),
+    #03060d !important;
+  border-top: 1px solid rgba(56, 174, 255, 0.38) !important;
+  box-shadow: 0 -4px 20px rgba(20, 110, 255, 0.14);
+  font-family: 'Share Tech Mono', Consolas, monospace;
+}
+
+.host-admin-bar .admin-bar-title {
+  color: #5ec6ff !important;
+  border: 1px solid rgba(56, 174, 255, 0.42);
+  background: rgba(10, 28, 54, 0.7);
+  padding: 4px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 8px rgba(56, 174, 255, 0.45);
+}
+
+.host-admin-bar .btn:not(.btn-primary) {
+  border-radius: 4px !important;
+  background: rgba(10, 26, 48, 0.72) !important;
+  border: 1px solid rgba(64, 178, 255, 0.34) !important;
+  color: #bfe6ff !important;
+  font-family: 'Share Tech Mono', Consolas, monospace;
+}
+
+.host-admin-bar .btn:not(.btn-primary):hover:not(:disabled) {
+  background: rgba(20, 52, 94, 0.85) !important;
+  border-color: #66c8ff !important;
+  color: #ffffff !important;
+}
+
+.host-admin-bar .btn-primary {
+  border-radius: 6px !important;
+}
+
+.host-admin-bar .badge,
+.host-admin-bar #scoreBadge {
+  font-family: 'Share Tech Mono', Consolas, monospace;
+  color: #8fd4ff;
+}
+
+.host-admin-bar .badge {
+  border-radius: 4px !important;
+  background: rgba(8, 24, 46, 0.8) !important;
+  border-color: rgba(64, 178, 255, 0.36) !important;
+}
+
+@media (max-width: 900px) {
+  .host-sidebar {
+    margin-top: 8px;
   }
 }
 
@@ -1018,3 +1516,142 @@ body {
   #bar #play { width: 38px; height: 38px; }
 }
 
+
+
+/* ==================== PRE-GAME LOOPING INTRO INSIDE MONITOR ==================== */
+.pb-cinema:not(:fullscreen) .ny-stage-wrap .stage-frame.is-lobby-sleigh {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  aspect-ratio: auto !important;
+  border: 0 !important;
+}
+
+.stage-frame.is-lobby-sleigh .stage-vignette {
+  display: none;
+}
+
+.stage-frame.is-lobby-sleigh .stage-layer {
+  padding: 0;
+}
+
+.stage-frame.is-lobby-sleigh .stage-center {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-splash {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  background: #091321;
+  opacity: 1;
+  transition: opacity 0.38s ease, visibility 0.38s ease;
+}
+
+.intro-splash[hidden] {
+  display: none !important;
+}
+
+.intro-splash.is-hiding {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-splash-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Congruently centered in the open sky between AI Lord (~37%), right edge (100%),
+   top monitor bezel / pine branches, and the 4 mascots' antlers (~36% y).
+   Styled 1:1 with Boxy primary buttons (remote.css #registerForm .plate). */
+.intro-splash-continue {
+  position: absolute;
+  top: 16%;
+  left: 68.5%;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: clamp(9px, 1.17vw, 14px) clamp(26px, 2.86vw, 42px) !important;
+  font-family: Onest, Body, 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(17px, 1.43vw, 22px) !important;
+  font-weight: 700 !important;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  border-radius: 10px !important;
+  border: 1px solid #ffcb75 !important;
+  background: linear-gradient(#ffb32a, #f56808) !important;
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(245, 104, 8, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.intro-splash-continue:hover {
+  transform: translateX(-50%) translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.52),
+    0 0 24px rgba(255, 140, 26, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48) !important;
+}
+
+.btn.intro-splash-continue:active:not(:disabled) {
+  transform: translateX(-50%);
+}
+
+.intro-splash-continue:focus-visible {
+  outline: 2px solid #ffe08a;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-splash-video {
+    visibility: hidden;
+  }
+  .intro-splash {
+    background: #091321 url('theme-newyear/intro-sleigh-poster.jpg?v=ny83') center / cover no-repeat;
+  }
+}
+
+/* Only the three live appearances by Tolya carry a letter. */
+#bar #markers.oscar button.tolya::after {
+  content: 'Т';
+  position: absolute;
+  top: calc(50% - 13.5px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 900 7px/1 Arial, sans-serif;
+  color: #141221;
+  pointer-events: none;
+}
+#cinema:fullscreen #bar #markers.oscar button.tolya::after { top: 50%; }
+
+/* A saved game was found; the history of groups and contests. */
+.host-dialog { box-sizing: border-box; margin: auto; width: min(720px, 94vw); max-height: 88vh; overflow: auto; padding: 26px; color: #fff; background: #10111f; border: 1px solid #ffffff2e; border-radius: 16px; }
+.host-dialog.is-short { width: min(500px, 94vw); text-align: center; }
+.host-dialog::backdrop { background: #000c; }
+.host-dialog h2 { margin: 0 0 12px; font-size: 22px; }
+.host-dialog h3 { margin: 0 0 10px; font-size: 15px; }
+.host-dialog p { margin: 4px 0 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.host-dialog section { padding: 14px 0; border-top: 1px solid #ffffff24; }
+.host-dialog .btn { margin: 4px; }
+.host-dialog .history-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.host-dialog .history-groups em { display: block; opacity: .75; }
+.host-dialog .history-winner { display: flex; gap: 16px; align-items: center; }

@@ -103,6 +103,7 @@ export function connectRelay(room,base){
           ? (data=>{ if(current.readyState===1)current.send(JSON.stringify({type:'data',to:'*',data})); })
           : null;
         wasLive=true;
+        if(room.rival){ room.rival=false; room.transport.onTakeover?.(); }
         room.returned();
         room.status('LIVE · Игра открыта для участников','online');
       }else attach('host');
@@ -128,10 +129,11 @@ export function connectRelay(room,base){
     if(room.stopped)return;
     if(code===4003){
       // Another tab with this tab's id. Coming back would throw it out in turn.
-      replaced=true;
+      replaced=room.rival=true;
       room.status('Игра открыта в другой вкладке. Чтобы вести отсюда, закройте её и обновите эту страницу.','waiting');
       return;
     }
+    if(code===4001 && !wasLive)room.rival=true;
     room.status(code!==4001?'Восстанавливаем связь…'
       :wasLive?'Восстанавливаем связь… Сервер ещё держит прежнее соединение, не закрывайте страницу.'
       :'Ведущий уже подключён. Закройте прежнюю вкладку ведущего.','restoring');

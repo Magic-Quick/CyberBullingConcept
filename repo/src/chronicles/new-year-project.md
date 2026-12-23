@@ -11988,7 +11988,7 @@
       "title": "Заставка",
       "kind": "intro",
       "utteranceIds": [],
-      "duration": 45.5,
+      "duration": 7.8,
       "opening": {
         "trackKey": "titan_forge",
         "logoDisperseTime": 18,
@@ -11997,12 +11997,12 @@
         "titleFadeOutTime": 33.5,
         "cycleStartTime": 35.5,
         "cycleFadeOutTime": 40.5,
-        "introEndTime": 45.5,
+        "introEndTime": 7.8,
         "disclaimerStart": 0.4,
         "disclaimerTypeEnd": 5.4,
         "disclaimerHoldEnd": 6.8,
         "disclaimerFadeEnd": 7.8,
-        "disclaimerText": "Настоящий материал создан с применением генеративного ИИ и не отражает точку зрения компании либо её представителей. Содержание основано на анализе реальных рабочих данных.",
+        "disclaimerText": "Мы создали фильм с помощью генеративного ИИ на основе реальных рабочих данных. Фильм не отражает точку зрения компании или её представителей.",
         "skullLogoKey": "playbox_skull_logo",
         "studioLogoKey": "playbox_real_logo",
         "seriesLogoKey": "series_title_logo",
@@ -17362,21 +17362,6 @@
         "edge": "start",
         "offset": 67.929
       }
-    },
-    {
-      "id": "opening.music",
-      "sceneId": "NY-OPENING",
-      "kind": "audio",
-      "trackId": "A2",
-      "assetId": "audio:titan_forge",
-      "start": {
-        "type": "scene",
-        "offset": 0
-      },
-      "duration": 45.5,
-      "gain": 1,
-      "fadeIn": 1.5,
-      "fadeOut": 0.4
     },
     {
       "id": "ny.music.NY-INTRO",

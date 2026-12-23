@@ -5,6 +5,7 @@
 import { createContest, hostView } from '../core/contest-core.mjs?v=ny51';
 import { createHostBridge } from '../core/host-bridge.mjs?v=ny51';
 import { themeConfig } from '../core/theme.mjs?v=ny51';
+import { recordContest } from '../../shared/history.mjs?v=save1';
 import { PLUGINS, theme } from './rules.mjs?v=ny51';
 
 const RESUME_MS = 8000;       // remotes need a moment to come back after a host reload
@@ -30,7 +31,11 @@ export function connectContest(room, kind = null, { clock = Date.now, timers = g
     online: () => (resumed && clock() < now + RESUME_MS ? null : room.online()),
     send: (id, msg) => room.sendTo(id, { ...msg, key }),
     broadcast: msg => room.sendAll({ ...msg, key }),
-    publish: pub => { saved.pub = { ...pub, key }; room.publish(); },
+    publish: pub => {
+      saved.pub = { ...pub, key };
+      if (pub.phase === 'reveal') recordContest(room.state, key, hostView(data, players()), theme[data.id].prompts?.[data.config.topic]?.text);
+      room.publish();
+    },
     publishEveryMs: 1000,       // counters only; stages and rounds are published at once
     clock,
     timers,

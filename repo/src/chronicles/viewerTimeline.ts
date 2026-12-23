@@ -4,7 +4,7 @@ import { sceneDuration, utteranceRanges } from './timeline';
 export interface ViewerChapter {
   id: string; title: string; start: number; duration: number;
   sceneId?: string; sceneTime?: number; sceneIds?: string[]; stopId?: string;
-  color?: number; interactiveDuration?: number;
+  gameStart?: number; topic?: string; color?: number; interactiveDuration?: number;
   sticker?: 'logo' | 'speech' | 'punishment' | 'reward' | 'song';
 }
 
@@ -37,29 +37,44 @@ export function newYearEnding(score: number, total: number, shares = ENDING_SHAR
   const share = total ? score / total : 0;
   return 'NY-END-' + (share >= shares.GOOD ? 'GOOD' : share <= shares.BAD ? 'BAD' : 'NEUTRAL');
 }
+export function projectEnding(project: Project, score: number, total: number) {
+  if (score === project.nearMissScore) return 'NY-END-NEUTRAL';
+  const target = project.awardShare;
+  return newYearEnding(score, total, target === undefined ? undefined : { GOOD: target, BAD: target });
+}
 export const isEnding = (sceneId?: string) => Boolean(sceneId?.startsWith('NY-END-'));
 
 /** Viewer chapters group a stop, its continuation and its room without changing playback order. */
 
 export function viewerTimeline(project: Project, score = 0, previewEnding?: string) {
   const chapters: ViewerChapter[] = [], routeStarts: number[] = [], routeDurations: number[] = [];
-  const earned = previewEnding ?? newYearEnding(score, scoredStops(project).length);
+  const earned = previewEnding ?? projectEnding(project, score, scoredStops(project).length);
+  let questionNumber = 0;
   let cursor = 0, group: ViewerChapter | undefined;
   for (const route of project.sequence) {
     routeStarts.push(cursor);
     if (route.kind === 'stop') {
       const stop = project.stops.find(s => s.id === route.stopId);
       const room = project.scenes.find(s => s.id === stop?.roomSceneId);
-      const duration = stop ? stopTimelineDuration(project, stop).total : 0;
+      const timing = stop && stopTimelineDuration(project, stop);
+      const duration = timing?.total ?? 0;
       routeDurations.push(duration);
       group = undefined;
       if (stop) {
-        group = { id: room?.id ?? stop.gameSceneId, title: room?.title ?? stop.label, start: cursor, duration,
+        questionNumber++;
+        const format = stop.game.groups ? 'Опрос' : stop.game.lordFormat ? stop.game.lordFormat : stop.game.kind === 'choice' ? 'Миллионер'
+          : stop.game.kind === 'word' ? 'Поле чудес' : 'Что? Где? Когда?';
+        const title = stop.topic ? '№' + questionNumber + ' · ' + format + ' · ' + stop.topic : room?.title ?? stop.label;
+        group = { id: room?.id ?? stop.gameSceneId, title, topic: stop.topic, start: cursor, gameStart: cursor + (timing?.handoff ?? 0), duration,
           sceneIds: [stop.handoffSceneId, stop.gameSceneId], stopId: stop.id,
           color: ROOM_COLORS[room?.id ?? ''] ?? NEUTRAL_COLOR, interactiveDuration: duration };
         chapters.push(group);
       }
       cursor += duration;
+      continue;
+    }
+    if (route.scoreFor !== undefined && route.scoreFor !== score) {
+      routeDurations.push(0);
       continue;
     }
     // Preserve route indices for seeking, but count only the selected or earned ending.

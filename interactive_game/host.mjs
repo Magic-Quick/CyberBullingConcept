@@ -1,7 +1,9 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=ny51';
+import { recordPoll, portrait, awardText } from './shared/oscar-polls.mjs?v=oscar65';
+import { LiveGameTransport } from './shared/transport.mjs?v=save1';
 import { TEAMS, NO_TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny51';
-import { groupsReady } from './shared/engine.mjs?v=ny51';
-import { drawGroups } from './shared/groups_card.mjs?v=ny51';
+import { showHistory } from './shared/history.mjs?v=save1';
+import { groupsReady } from './shared/engine.mjs?v=save1';
+import { drawGroups } from './shared/groups_card.mjs?v=oscar70';
 
 const transport = new LiveGameTransport();
 let manifest = null;
@@ -66,8 +68,19 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=ny51';
-const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=ny51';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar79';
+const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=oscar79';
+const POLLS_KEY = 'plbx_oscar_votes_2027';
+let pollSession, polls = {};
+function syncPortrait(doc, reset = false) {
+  const session = currentSnapshot?.sessionId;
+  if (reset || session !== pollSession) {
+    pollSession = session;
+    polls = reset ? {} : loadFilm(POLLS_KEY, session)?.polls ?? {};
+  }
+  saveFilm(POLLS_KEY, {polls});
+  if (doc) doc.documentElement.dataset.oscarPortrait = JSON.stringify(portrait(polls));
+}
 const HOST_FILM_POS_KEY = 'plbx_host_film_pos_v1';
 const HOST_FILM_SCORE_KEY = 'plbx_host_film_score_v1';
 let chroniclesMounted = false;
@@ -75,6 +88,7 @@ let questionList = []; // the film's questions in playing order: [{ id, show }]
 let pendingQuestion = null; // id of the film's question to open
 let pendingScore = null;
 let pendingSceneJump = null;
+let pendingAutoStart = false;
 let restoringFilmUntil = 0;
 
 // The film knows its questions; until it is on the stage, the list from its build serves.
@@ -89,32 +103,96 @@ const scoredQuestions = () => filmList().filter((q) => !q.groups).length;
 function saveFilm(key, data) {
   try {
     const sid = currentSnapshot?.sessionId || '';
-    sessionStorage.setItem(key, JSON.stringify({ ...data, sessionId: sid, savedAt: Date.now() }));
+    const json = JSON.stringify({ ...data, sessionId: sid, savedAt: Date.now() });
+    sessionStorage.setItem(key, json);
+    if (!transport.room?.rival) localStorage.setItem(key, json); // outlives the tab
   } catch {}
 }
 const saveFilmPosition = (pos) => saveFilm(HOST_FILM_POS_KEY, pos);
 
 function loadFilm(key, sessionId) {
-  try {
-    const raw = sessionStorage.getItem(key);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (sessionId && parsed.sessionId && parsed.sessionId !== sessionId) return null;
-    return parsed;
-  } catch {
-    return null;
+  for (const storage of ['sessionStorage', 'localStorage']) {
+    try {
+      const parsed = JSON.parse(window[storage].getItem(key));
+      if (parsed && !(sessionId && parsed.sessionId && parsed.sessionId !== sessionId)) return parsed;
+    } catch {}
   }
+  return null;
+}
+
+// The film tells its exact place; it is saved as soon as it changes.
+let pendingProgress = null;
+let lastProgress = '';
+function saveFilmProgress() {
+  if (awaitingResume || pendingProgress || pendingScore || pendingQuestion !== null || pendingSceneJump !== null) return;
+  const doc = chroniclesEmbed.querySelector('iframe')?.contentDocument;
+  if (!doc?.defaultView) return;
+  const detail = {};
+  doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-read-progress', { detail }));
+  const sig = JSON.stringify([currentSnapshot?.sessionId, detail.progress]);
+  if (!detail.progress || sig === lastProgress) return;
+  lastProgress = sig;
+  saveFilmPosition({ progress: detail.progress });
+}
+
+function applySavedProgress() {
+  if (!pendingProgress || pendingScore) return;
+  const doc = chroniclesEmbed.querySelector('iframe')?.contentDocument;
+  if (!doc?.querySelector('.chronicles-game')) return; // Player still loading.
+  const detail = pendingProgress;
+  pendingProgress = null;
+  doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-restore-progress', { detail }));
+}
+
+// The game of a closed tab may be left from a rehearsal, so the host chooses.
+let awaitingResume = false;
+function offerResume(snap) {
+  if (!transport.room?.restored) return;
+  awaitingResume = true;
+  const saved = loadFilm(HOST_FILM_SCORE_KEY, snap.sessionId);
+  const score = saved ? Math.max(0, saved.solved.length + saved.extra) : 0;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'host-dialog is-short';
+  dialog.addEventListener('cancel', (event) => event.preventDefault());
+  const add = (tag, textContent, props = {}) => dialog.appendChild(Object.assign(document.createElement(tag), { textContent, ...props }));
+  add('h2', 'Найдена сохранённая игра');
+  const when = new Date(snap.updatedAt).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  add('p', `${when} · Очки: ${score} · Игроков: ${snap.players.length}`);
+  const close = () => {
+    awaitingResume = false;
+    dialog.remove();
+    renderSnapshot(currentSnapshot);
+  };
+  add('button', 'Продолжить игру', { type: 'button', className: 'btn btn-primary', onclick: close });
+  add('button', 'Начать заново', { type: 'button', className: 'btn', async onclick() {
+    if (!confirm('Начать заново? Сохранённые очки, группы и победители будут удалены.')) return;
+    clearFilmPosition();
+    await transport.hostAction('reset_session', { keepPlayers: true, connectedOnly: true });
+    close();
+  } });
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
+function renderSnapshot(snap) {
+  renderPlayers(snap);
+  renderStage(snap);
+  renderDock(snap);
+  if (!awaitingResume) syncContest(snap);
+  updateAdminBar(snap);
 }
 
 function clearFilmPosition() {
-  pendingScore = null;
-  try {
-    sessionStorage.removeItem(HOST_FILM_POS_KEY);
-    sessionStorage.removeItem(HOST_FILM_SCORE_KEY);
+  pendingScore = pendingProgress = null;
+  lastProgress = '';
+  for (const key of [HOST_FILM_POS_KEY, HOST_FILM_SCORE_KEY]) try {
+    sessionStorage.removeItem(key);
+    localStorage.removeItem(key);
   } catch {}
 }
 
 function clearNavigation() {
+  pendingProgress = null;
   pendingSceneJump = null;
   pendingQuestion = null;
   pendingHostChoice = null;
@@ -131,6 +209,7 @@ function clearNavigation() {
 function restartShow() {
   clearNavigation();
   clearFilmPosition();
+  syncPortrait(null, true);
   unmountChroniclesPlayer();
   transport.hostAction('start_prologue', { stage: 'opening' });
 }
@@ -212,7 +291,7 @@ async function loadContest(kind) {
   if (contest || contestLoading) return;
   contestLoading = true;
   try {
-    const { openContest } = await import('./contests/live/host.mjs?v=ny51');
+    const { openContest } = await import('./contests/live/host.mjs?v=save1');
     contest = await openContest({
       room: transport.room, kind, teams: TEAMS, isFree: canStageContest,
       stageRoot: contestStage, controlsRoot: document.getElementById('contestControls'),
@@ -308,6 +387,8 @@ function parseChoiceButtonText(raw, idx) {
 }
 
 function readButtonOption(btn, idx) {
+  const label = btn.querySelector?.('.chronicles-option-text');
+  if (label && btn.dataset.option) return { id: btn.dataset.option, label: label.textContent.trim() };
   const clone = btn.cloneNode(true);
   clone.querySelectorAll('.plbx-live-vote-badge').forEach((el) => el.remove());
   return parseChoiceButtonText(clone.textContent, idx);
@@ -360,7 +441,7 @@ function updateGroupsVote(snap, doc, view) {
   const left = countdown?.active ? Math.max(0, Math.ceil((countdown.endsAt - Date.now()) / 1000)) : null;
   doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-vote-state', { detail: {
     runId: view.dataset.runId, closing: left !== null,
-    text: `Проголосовали: ${online.filter((p) => snap.votedPlayerIds.includes(p.id)).length} из ${online.length}` + (left === null ? '' : ` · Осталось ${left} с`),
+    text: `Проголосовали: ${online.filter((p) => snap.votedPlayerIds.includes(p.id)).length} из ${online.length}` + (left !== null ? ` · Осталось ${left} с` : snap.voteSummary?.hostVote ? '' : ' · Ведущий, выберите свою группу'),
   } }));
 }
 
@@ -498,7 +579,7 @@ function inspectEmbeddedChroniclesGame(iframe) {
       ? new URL(ctxSrc, iframe.contentWindow.location.href).href
       : null;
 
-    const show = gameEl.dataset.show || 'millionaire';
+    const show = gameEl.dataset.mechanic || gameEl.dataset.show || 'millionaire';
     const gameId = gameEl.dataset.gameId;
     const choicesEl = doc.querySelector('.chronicles-choices');
     const choicesVisible = Boolean(choicesEl && !choicesEl.hidden && doc.defaultView?.getComputedStyle(choicesEl).display !== 'none');
@@ -525,7 +606,7 @@ function inspectEmbeddedChroniclesGame(iframe) {
       lastEmbeddedSig = sig;
       if (typeof saveFilmPosition === 'function') saveFilmPosition({ questionId: gameId });
       transport.hostAction('sync_embedded_game', {
-        payload: { active: true, key, gameId, kind, show, question, image, contextImage, options, attemptSig, ...('groups' in gameEl.dataset && { groups: true }) },
+        payload: { active: true, key, gameId, kind, show, question, image, contextImage, options, attemptSig, ...(gameEl.dataset.show==='lord' && { lord: true }), ...('groups' in gameEl.dataset && { groups: true }) },
       });
     }
   } catch {}
@@ -566,7 +647,7 @@ function mountChroniclesPlayer() {
   chroniclesEmbed.innerHTML = '';
 
   const iframe = document.createElement('iframe');
-  iframe.title = 'Хроники Продакшен-Ковчега — Новогодний спецвыпуск';
+  iframe.title = 'Новогодний Оскар Playbox';
   iframe.allow = 'fullscreen; autoplay; clipboard-write; display-capture';
   iframe.allowFullscreen = true;
   iframe.scrolling = 'no';
@@ -580,6 +661,9 @@ function mountChroniclesPlayer() {
     const questionId = openId || savedPos?.questionId;
     if (openId) {
       pendingQuestion = questionId;
+      restoringFilmUntil = Date.now() + 12000;
+    } else if (savedPos?.progress) {
+      pendingProgress = savedPos.progress;
       restoringFilmUntil = Date.now() + 12000;
     } else if (savedPos?.sceneId) {
       pendingSceneJump = savedPos.sceneId;
@@ -597,6 +681,8 @@ function mountChroniclesPlayer() {
     if (isMuted) syncIframeMute(true);
 
     const doc = iframe.contentDocument;
+    syncPortrait(doc);
+    doc?.addEventListener('oscar-restart', () => syncPortrait(doc, true));
     doc?.addEventListener('chronicles-score', () => {
       if (!pendingScore) saveFilm(HOST_FILM_SCORE_KEY, JSON.parse(doc.documentElement.dataset.scoreState));
       renderScore(currentSnapshot);
@@ -633,7 +719,15 @@ function mountChroniclesPlayer() {
         chroniclesWatchTimer = null;
         return;
       }
+      if (pendingAutoStart) {
+        const startBtn = iframe.contentDocument?.querySelector('.chronicles-overlay.intro-sleigh .primary:not(:disabled)');
+        if (startBtn) {
+          pendingAutoStart = false;
+          startBtn.click();
+        }
+      }
       applySavedScore();
+      applySavedProgress();
       applyQuestionJump();
       applySceneJump();
       inspectEmbeddedChroniclesGame(iframe);
@@ -647,6 +741,7 @@ function mountChroniclesPlayer() {
         updateAdminBar(currentSnapshot);
         updateIframeVoteBadges(currentSnapshot);
         syncGroups(iframe.contentDocument);
+        saveFilmProgress();
         const doc=iframe.contentDocument;
         const picked=currentSnapshot.selectedPlayer;
         if (doc) doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-player-state', {
@@ -993,7 +1088,8 @@ function renderPlayers(snap) {
 
   const lobby = snap.phase === 'lobby';
   const alone = snap.teamCount === NO_TEAMS;
-  document.getElementById('teamControls').hidden = !lobby;
+  document.getElementById('teamControls').hidden = true;
+  if (lobby && !alone) queueMicrotask(() => transport.hostAction('set_team_count', {count:NO_TEAMS}));
   document.getElementById('shuffleTeamsBtn').hidden = alone;
   document.getElementById('teamsHint').hidden = alone;
   document.getElementById('teamTotalsBtn').textContent = alone ? '🏆 Общий счёт' : '🏆 Итоги команд';
@@ -1052,38 +1148,42 @@ function renderStage(snap) {
   }
 
   stageFrame.classList.toggle('is-embed', snap.phase === 'prologue');
+  stageFrame.classList.toggle('is-lobby-sleigh', snap.phase === 'lobby');
 
   updateCountdownUI(snap);
 
   const stageHeader = document.querySelector('.stage-header');
-  if (stageHeader) stageHeader.style.display = '';
-  phaseBadge.style.display = '';
+  if (stageHeader) stageHeader.style.display = snap.phase === 'lobby' ? 'none' : '';
+  phaseBadge.style.display = snap.phase === 'lobby' ? 'none' : '';
 
   if (snap.phase === 'lobby') {
-    phaseBadge.textContent = 'ЛОББИ · ОЖИДАНИЕ ЭКИПАЖА';
     voteProgressBadge.style.display = 'none';
-    setStageImage('../web_assets/images/ship_cistam.webp');
+    setStageImage('');
+    stageBottom.innerHTML = '';
 
-    stageCenter.innerHTML = `
-      <img src="../web_assets/images/gui/series_title_logo.webp" alt="Сыгравший в ящик" class="lobby-title-logo">
-      <div class="lobby-actions">
-        <button class="btn btn-primary" id="lobbyStartShowBtn" type="button">
-          ▶ НАЧАТЬ ИГРУ (Заставка + Пролог)
-        </button>
-        <button class="btn" id="lobbySkipToR1Btn" type="button">
-          ⏭ Сразу к Рубрике I
-        </button>
-      </div>
-    `;
-    document.getElementById('lobbyStartShowBtn')?.addEventListener('click', () => {
-      restartShow();
-    });
-    document.getElementById('lobbySkipToR1Btn')?.addEventListener('click', () => {
-      jumpToQuestion(filmQuestions()[0]);
-    });
-    stageBottom.innerHTML = `
-      <div class="lord-banner"><strong>ИИ-ЛОРД:</strong> ${escapeHtml(snap.lordSpeech)}</div>
-    `;
+    // Mount once so player joins/updates never flicker or restart the looping video.
+    if (!document.getElementById('lobbyStartShowBtn')) {
+      stageCenter.innerHTML = `
+        <div class="intro-splash lobby-sleigh-splash">
+          <video
+            class="intro-splash-video"
+            id="lobbySleighVideo"
+            src="shared/theme-newyear/intro-sleigh-loop.mp4?v=ny83"
+            poster="shared/theme-newyear/intro-sleigh-poster.jpg?v=ny83"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+          ></video>
+          <button class="btn btn-primary intro-splash-continue" id="lobbyStartShowBtn" type="button">Начать</button>
+        </div>
+      `;
+      document.getElementById('lobbyStartShowBtn')?.addEventListener('click', () => {
+        pendingAutoStart = true;
+        restartShow();
+      });
+    }
     if (phaseChanged) clearNavigation();
     return;
   }
@@ -1098,7 +1198,7 @@ function renderStage(snap) {
       voteProgressBadge.textContent = `Голосов: ${vs.totalVotes} / ${snap.players.length + 1} (Ведущий = 1)`;
     }
     // After a reload in the middle of a contest the film waits for its end.
-    if (chroniclesMounted || !contestOnStage(snap)) mountChroniclesPlayer();
+    if (!awaitingResume && (chroniclesMounted || !contestOnStage(snap))) mountChroniclesPlayer();
     updateIframeVoteBadges(snap);
     return;
   }
@@ -1163,12 +1263,12 @@ function renderDock(snap) {
 
 const SHOW_NAMES = { millionaire: 'Миллионер', pole_chudes: 'Поле чудес', chgk: 'ЧГК' };
 function renderQuestionJumps() {
-  document.getElementById('jumpQuestions').replaceChildren(...questionList.map(({ id, show, groups }, i) => {
+  document.getElementById('jumpQuestions').replaceChildren(...questionList.map(({ id, show, groups, lordFormat }, i) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn btn-sm';
     btn.id = `jumpR${i + 1}Btn`;
-    btn.textContent = `${i + 1}. ${groups ? 'Группы' : SHOW_NAMES[show]}`;
+    btn.textContent = `${i + 1}. ${groups ? 'Группы' : lordFormat || SHOW_NAMES[show]}`;
     btn.addEventListener('click', () => jumpToQuestion(id));
     return btn;
   }));
@@ -1196,12 +1296,22 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
   const list = options.map((o) => ({ ...o, names: members[o.id].map((id) => names.get(id)).filter(Boolean) }));
   const order = list.filter((g) => g.names.length).map((g) => g.id);
   const parts = createCard(doc);
-  const { card, stars, stage, add } = parts;
-  Object.assign(stage.style, { boxSizing: 'border-box', padding: '2.5vh 2.5vw', gap: '1.6vh' });
-  add('h2', 'Лорд делит на группы', HEADING_CSS);
-  const drawing = drawGroups(parts, { groups: list, late });
-  const buttons = add('div', '', 'flex:none;display:flex;gap:1.5em');
-  const button = (text, onclick) => Object.assign(buttons.appendChild(doc.createElement('button')), { textContent: text, onclick, style: ACTION_CSS });
+  const { card, stars } = parts;
+  const drawing = drawGroups(parts, { groups: list });
+  const result = recordPoll(polls, { gameId, members, options });
+  syncPortrait(doc);
+  // Keep the host controls outside the audience's film iframe.
+  const buttons = document.createElement('div');
+  buttons.className = 'dock-group';
+  buttons.id = 'groupPlaybackControls';
+  document.getElementById('hostAdminBar').prepend(buttons);
+  const button = (text, onclick) => Object.assign(buttons.appendChild(document.createElement('button')),
+    { type:'button', textContent:text, onclick, className:'btn btn-sm' });
+  if (late) {
+    const count=document.createElement('span');
+    count.textContent='Не успели выбрать: '+late;
+    buttons.append(count);
+  }
   const nextBtn = button('Следующая группа', () => talk.next());
   const finishBtn = button('Закончить рубрику', finish);
 
@@ -1217,8 +1327,10 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
   function close() {
     clearInterval(watchdog);
     clearTimeout(timer);
+    release?.();
     subtitles.disconnect();
     drawing.close();
+    buttons.remove();
     stars.pause();
     card.remove();
     groupsCard = null;
@@ -1233,7 +1345,7 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
     runId,
     ids: current ? order.slice(order.indexOf(current)) : order,
     onGroup(id, nickname) {
-      if (order.at(-1) === id) nextBtn.hidden = true;
+      if (order.at(-1) === id) nextBtn.remove();
       drawing.speakAbout(id);
       drawing.name(id, nickname);
       transport.hostAction('show_group', { id, nickname });
@@ -1241,11 +1353,11 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
     async onEnd() {
       subtitles.disconnect();
       drawing.speakAbout(null);
-      drawing.say('');
+      drawing.say(awardText(gameId, result));
       if (!finished) {
-        nextBtn.hidden = true;
+        nextBtn.remove();
         finishBtn.textContent = 'Продолжить';
-        await new Promise((resolve) => { release = resolve; timer = setTimeout(resolve, 8000); });
+        await new Promise((resolve) => { release = resolve; timer = setTimeout(resolve, Math.max(8000, drawing.remaining())); });
       }
       finished = true;
       if (!groupsCard) return;
@@ -1286,19 +1398,32 @@ async function boot() {
     ? 'LIVE-СЕРВЕР АКТИВЕН (30–50+ игроков в реальном времени)'
     : 'ЛОКАЛЬНЫЙ ДЕМО-РЕЖИМ (синхронизация между вкладками браузера)';
 
+  if (transport.lastSnapshot) offerResume(transport.lastSnapshot);
+  // The tab that ran the game was closed while this one waited: take its latest save.
+  transport.onTakeover = () => {
+    awaitingResume = true;
+    for (const key of [transport.room.id, HOST_FILM_POS_KEY, HOST_FILM_SCORE_KEY, POLLS_KEY]) sessionStorage.removeItem(key);
+    location.reload();
+  };
+  window.addEventListener('pagehide', saveFilmProgress);
+  window.addEventListener('beforeunload', (event) => {
+    if (awaitingResume || transport.room?.rival || !currentSnapshot || currentSnapshot.phase === 'lobby') return;
+    event.preventDefault();
+    event.returnValue = '';
+  });
+  const historyBtn = document.getElementById('historyBtn');
+  historyBtn.hidden = !transport.room;
+  historyBtn.addEventListener('click', () => showHistory(transport.room.state.history || []));
   transport.subscribe((snap) => {
     currentSnapshot = snap;
-    renderPlayers(snap);
-    renderStage(snap);
-    renderDock(snap);
-    syncContest(snap);
-    updateAdminBar(snap);
+    renderSnapshot(snap);
   });
 
   // Topbar actions
   document.getElementById('muteBtn').addEventListener('click', () => setMute(!isMuted));
   document.getElementById('copyPlayLinkBtn').addEventListener('click', async () => {
     const playUrl = new URL('play.html', window.location.href);
+    if (new URLSearchParams(location.search).get('room') === 'main') playUrl.searchParams.set('room','main');
     if (transport.roomName) playUrl.searchParams.set('room',transport.roomName);
     if (transport.apiBase) playUrl.searchParams.set('api', transport.apiBase);
     try {
@@ -1314,6 +1439,7 @@ async function boot() {
   });
 
   const openPlayLink = document.getElementById('openPlayerTabLink');
+  if (new URLSearchParams(location.search).get('room') === 'main') openPlayLink.href = 'play.html?room=main';
   if (transport.roomName) openPlayLink.href = 'play.html?room='+transport.roomName;
   if (transport.apiBase) {
     openPlayLink.href = `play.html?api=${encodeURIComponent(transport.apiBase)}`;
@@ -1381,7 +1507,7 @@ window.addEventListener('ny-solved',({detail})=>{
   if(teams)transport.hostAction('save_team_result',teams);
 });
 const HEADING_CSS='margin:0;color:#ff9058;text-transform:uppercase;letter-spacing:.13em;font:bold .96em monospace;text-shadow:0 0 18px #ff5e1aaa';
-const ACTION_CSS='border:0;border-bottom:1px solid #78e2d788;background:transparent;color:#bcfff5;cursor:pointer;font:inherit;font-size:.68em;padding:.6em 1em';
+const ACTION_CSS='border:1.5px solid rgba(255,218,140,.72);border-radius:40px;background:linear-gradient(175deg,#ffba18,#ff6200);color:#ffffff;cursor:pointer;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-weight:600;font-size:.66em;padding:.55em 1.5em;box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 6px 24px rgba(255,116,0,.45);text-shadow:0 1px 2px rgba(0,0,0,.28)';
 function createCard(doc){
     const card=doc.createElement('dialog');
     card.className='lord-verdict';

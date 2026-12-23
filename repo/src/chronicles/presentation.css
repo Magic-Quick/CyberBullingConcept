@@ -28,11 +28,11 @@
 .chronicles-game .chronicles-choices button{font-size:calc(var(--scene-font,21px)*.9);min-height:44px;line-height:1.25;padding:8px 12px;letter-spacing:.3px}
 .chronicles-game .chronicles-wordboard{gap:4px;max-width:900px}
 .chronicles-game .chronicles-wordboard button{flex:1 1 0;min-width:0;max-width:calc(var(--scene-font,21px)*3.7);width:auto;height:calc(var(--scene-font,21px)*3.3);font-size:calc(var(--scene-font,21px)*2.2);border-width:3px}
-.chronicles-game .chronicles-game-actions{justify-content:center;gap:8px}
-.chronicles-game .chronicles-game-actions button{font-size:max(12px,calc(var(--scene-font,21px)*.7));min-height:34px;padding:6px 10px}
-.chronicles-game .chronicles-answerline{justify-content:center;gap:8px;max-width:720px}
-.chronicles-game .chronicles-answerline input,.chronicles-game .chronicles-answerline button{font-size:calc(var(--scene-font,21px)*.85);min-height:38px;padding:8px 12px}
-.chronicles-game .chronicles-answerline button{min-width:110px}
+.chronicles-game .chronicles-game-actions{justify-content:center;gap:10px}
+.chronicles-game .chronicles-game-actions button{font-size:max(15px,calc(var(--scene-font,21px)*.95));min-height:44px;padding:10px 18px}
+.chronicles-game .chronicles-answerline{justify-content:center;gap:10px;max-width:760px}
+.chronicles-game .chronicles-answerline input,.chronicles-game .chronicles-answerline button{font-size:calc(var(--scene-font,21px)*1.05);min-height:48px;padding:10px 18px}
+.chronicles-game .chronicles-answerline button{min-width:150px}
 .chronicles-portrait .chronicles-game{gap:8px;padding-top:12px}
 .chronicles-portrait .chronicles-game .chronicles-wordboard button{height:calc(var(--scene-font,17px)*2.8);font-size:calc(var(--scene-font,17px)*1.8)}
 @media(max-height:500px) and (orientation:landscape){.chronicles-game{gap:5px;padding-top:6px}.chronicles-game h2{font-size:14px;padding:4px 8px}.chronicles-game .chronicles-choices button{min-height:28px;padding:4px 8px;font-size:12px}}

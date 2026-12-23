@@ -17,11 +17,13 @@ function party(count) {
 }
 const vote = (state, id, option) => assert.ok(submitVote(state, id, option).ok);
 
-test('подсчёт готов, когда выбрали все на связи; ведущего не ждут', () => {
+test('подсчёт готов, когда выбрали ведущий и все на связи', () => {
   const { state, online, ids, snap } = party(3);
   vote(state, ids[0], 'A'); vote(state, ids[1], 'B');
   assert.equal(groupsReady(snap()), false);
   online.delete(ids[2]);
+  assert.equal(groupsReady(snap()), false, 'ждём ведущего');
+  vote(state, 'host', 'C');
   assert.equal(groupsReady(snap()), true);
   online.clear();
   assert.equal(groupsReady(snap()), false, 'в пустой комнате считать нечего');
@@ -49,7 +51,7 @@ test('поровну: спора нет, у каждого своя группа
   assert.equal(evaluateEmbeddedGame(state, online).ok, false, 'второй подсчёт ничего не меняет');
 });
 
-test('голос ведущего не обязателен, но считается; никто не выбрал — группы пустые', () => {
+test('отсчёт закрывает и без ведущего, его голос считается; никто не выбрал — группы пустые', () => {
   const one = party(1);
   vote(one.state, 'host', 'B'); vote(one.state, one.ids[0], 'B');
   evaluateEmbeddedGame(one.state, one.online);

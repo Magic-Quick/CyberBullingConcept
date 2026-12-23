@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="bgRad" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#1a2538"/>
+      <stop offset="62%" stop-color="#0f1622"/>
+      <stop offset="100%" stop-color="#070a11"/>
+    </radialGradient>
+    <linearGradient id="coneGold" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#f6c84c" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#f6c84c" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="coneCyan" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#06d6a0" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#06d6a0" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="coneRed" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ff5c6c" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#ff5c6c" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="coneBlue" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#56b4e9" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#56b4e9" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="floorFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b2638" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#070a11" stop-opacity="0.98"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <clipPath id="cineFrame">
+      <rect x="0" y="40" width="1280" height="640"/>
+    </clipPath>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f6c84c"/>
+    </marker>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#06d6a0"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ff5c6c"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#05070c"/>
+  <g clip-path="url(#cineFrame)">
+    <rect width="1280" height="720" fill="url(#bgRad)"/>
+    <!-- Subtle rule-of-thirds guides -->
+    <g stroke="#ffffff0c" stroke-width="1" stroke-dasharray="5 9">
+      <line x1="426" y1="40" x2="426" y2="680"/>
+      <line x1="854" y1="40" x2="854" y2="680"/>
+      <line x1="0" y1="260" x2="1280" y2="260"/>
+      <line x1="0" y1="460" x2="1280" y2="460"/>
+    </g>
+    <!-- Main cinematic scene artwork -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      
+    <rect x="0" y="360" width="1280" height="320" fill="url(#floorFade)"/>
+    <line x1="0" y1="360" x2="1280" y2="360" stroke="#ffffff26" stroke-width="2"/>
+    <line x1="535" y1="360" x2="-158" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="580" y1="360" x2="184" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="617.5" y1="360" x2="469" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="662.5" y1="360" x2="811" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="700" y1="360" x2="1096" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="745" y1="360" x2="1438" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="470" y1="360" x2="-652" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="810" y1="360" x2="1932" y2="680" stroke="#ffffff16" stroke-width="1.5"/>
+    <polygon points="624,40 656,40 940,600 340,600" fill="url(#coneCyan)"/>
+    <!-- Gallery easels receding toward vanishing point -->
+    
+      <g transform="translate(260,370) scale(1)">
+        <rect x="-105" y="-105" width="210" height="210" rx="8" fill="#101826" stroke="#06d6a0" stroke-width="4"/>
+        <line x1="0" y1="105" x2="-40" y2="215" stroke="#94a3b8" stroke-width="4"/>
+        <line x1="0" y1="105" x2="40" y2="215" stroke="#94a3b8" stroke-width="4"/>
+      </g>
+    
+      <g transform="translate(640,325) scale(0.85)">
+        <rect x="-105" y="-105" width="210" height="210" rx="8" fill="#101826" stroke="#f6c84c" stroke-width="4"/>
+        <line x1="0" y1="105" x2="-40" y2="215" stroke="#94a3b8" stroke-width="4"/>
+        <line x1="0" y1="105" x2="40" y2="215" stroke="#94a3b8" stroke-width="4"/>
+      </g>
+    
+      <g transform="translate(1020,370) scale(1)">
+        <rect x="-105" y="-105" width="210" height="210" rx="8" fill="#101826" stroke="#f472b6" stroke-width="4"/>
+        <line x1="0" y1="105" x2="-40" y2="215" stroke="#94a3b8" stroke-width="4"/>
+        <line x1="0" y1="105" x2="40" y2="215" stroke="#94a3b8" stroke-width="4"/>
+      </g>
+    
+    <g transform="translate(460,465) scale(0.88,0.88)"><ellipse cx="0" cy="52" rx="34" ry="8" fill="#00000066"/><path d="M-26 -58 Q0 -76 26 -58 L20 -6 L28 50 L10 50 L4 6 L-4 6 L-10 50 L-28 50 L-20 -6 Z" fill="#080c14" stroke="#ffffff40" stroke-width="3.2"/><path d="M-22 -48 L-34 -8 M22 -48 L34 -8" fill="none" stroke="#ffffff40" stroke-width="4.5"/><rect x="-8" y="-79" width="16" height="14" fill="#080c14"/><circle cx="0" cy="-98" r="22" fill="#080c14" stroke="#ffffff40" stroke-width="3.5"/><path d="M-20 -106 Q0 -128 20 -104" fill="none" stroke="#ffffff40" stroke-width="3" opacity="0.7"/></g><g font-family="Arial, 'Segoe UI', sans-serif">
+    <rect x="431.0" y="321.1" width="58.0" height="26" rx="6" fill="#080c14e8" stroke="#ecf2f8" stroke-width="2"/>
+    <polygon points="454,347.08 466,347.08 460,354.08" fill="#ecf2f8"/>
+    <text x="460" y="339.1" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="0.6" fill="#ecf2f8">ЗАЛ</text>
+    
+  </g>
+    <g transform="translate(815,465) scale(0.88,0.88)"><ellipse cx="0" cy="52" rx="34" ry="8" fill="#00000066"/><path d="M-26 -58 Q0 -76 26 -58 L20 -6 L28 50 L10 50 L4 6 L-4 6 L-10 50 L-28 50 L-20 -6 Z" fill="#080c14" stroke="#ffffff40" stroke-width="3.2"/><path d="M-22 -48 L-34 -8 M22 -48 L34 -8" fill="none" stroke="#ffffff40" stroke-width="4.5"/><rect x="-8" y="-79" width="16" height="14" fill="#080c14"/><circle cx="0" cy="-98" r="22" fill="#080c14" stroke="#ffffff40" stroke-width="3.5"/><path d="M-20 -106 Q0 -128 20 -104" fill="none" stroke="#ffffff40" stroke-width="3" opacity="0.7"/></g>
+    <text x="640" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#f6c84c">64 ПИКСЕЛЯ · 1 МИНУТА · БЕЗ ПРАВОК</text>
+  
+    </g>
+    <!-- Subtle atmospheric bottom vignette for subtitle readability -->
+    <rect x="0" y="535" width="1280" height="145" fill="url(#floorFade)" opacity="0.58"/>
+  </g>
+  <!-- Cinematic 2.1:1 letterbox bars with slate info -->
+  <rect x="0" y="0" width="1280" height="40" fill="#05070c"/>
+  <line x1="0" y1="40" x2="1280" y2="40" stroke="#ffffff22" stroke-width="1.5"/>
+  <rect x="0" y="680" width="1280" height="40" fill="#05070c"/>
+  <line x1="0" y1="680" x2="1280" y2="680" stroke="#ffffff1a" stroke-width="1.5"/>
+  <g font-family="Consolas, 'Courier New', monospace">
+    <text x="26" y="25" fill="#f6c84c" font-size="14" font-weight="700" letter-spacing="1.4">SB-H3 · ПАУЗА</text>
+    <text x="640" y="25" text-anchor="middle" fill="#cbd5e1" font-size="13" letter-spacing="1.2">ПЕРСПЕКТИВА · ВЫСТАВКА ПИКСЕЛЬ-АРТА</text>
+    <text x="1254" y="25" text-anchor="end" fill="#06d6a0" font-size="13" letter-spacing="1">DOLLY →</text>
+  </g>
+</svg>

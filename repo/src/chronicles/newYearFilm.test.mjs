@@ -13,6 +13,79 @@ const six=()=>film.parseProject(convert(markdown,example).markdown).project;
 const questions=n=>film.parseProject(convert(markdown,'Тип,Вопрос,Ответ\n'+Array.from({length:n},(_,i)=>`ЧГК,Вопрос ${i+1}?,ответ`).join('\n')).markdown).project;
 const errors=p=>film.validateProject(p).filter(d=>d.severity==='error');
 
+test('Oscar retains the three original TV rounds and twenty polls',async()=>{
+  const p=film.parseProject(await read('repo/src/chronicles/oscar-project.md')).project;
+  assert.deepEqual(film.scoredStops(p).map(s=>s.game.kind),['choice','word','free']);
+  for (const s of p.stops) {
+    const clips=p.clips.filter(c=>c.sceneId===s.gameSceneId);
+    const tv=clips.some(c=>/millionaire|pole_chudes|chgk/.test(c.assetId));
+    if (s.game.groups) continue;
+    assert.ok(tv && s.game.graphics);
+    assert.doesNotMatch(s.game.question,/семья Кевина|попытка снять тот же кадр|список имён в конце/i);
+  }
+});
+
+test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
+  const p=film.parseProject(await read('repo/src/chronicles/oscar-project.md')).project;
+  prepareSilentLines(p);
+  assert.deepEqual(errors(p),[]);
+  assert.equal(film.scoredStops(p).length,3);
+  const groups=p.stops.filter(s=>s.game.groups);
+  assert.equal(groups.length,20);
+  assert.deepEqual(p.stops.slice(-3).map(s=>s.game.kind),['choice','word','free']);
+  for (const [round, cue] of [[4,/за стол/],[8,/визуальные эффекты/],[20,/портрет/],[23,/оглашайте результат/]]) {
+    assert.match(p.utterances.find(u=>u.id==='R'+round+'.ИСТОРИЯ').text,cue);
+  }
+  const links=film.viewerTimeline(p).chapters.filter(c=>c.stopId);
+  assert.equal(new Set(links.map(c=>c.topic)).size,23);
+  assert.ok(links.every(c=>c.gameStart > c.start && c.gameStart < c.start+c.duration));
+  const finalIntros = new Set(p.stops.slice(-3).flatMap(s=>s.game.introIds));
+  for (const u of p.utterances.filter(u=>finalIntros.has(u.id))) {
+    assert.doesNotMatch(u.text,/кто хочет стать миллионером|поле чудес|что\? где\? когда/i);
+  }
+  links.forEach((c,i)=>{
+    const stop=p.stops[i];
+    assert.ok(c.topic && c.title.startsWith('№'+(i+1)+' · ') && c.title.endsWith(c.topic));
+    assert.ok(!c.title.includes(stop.game.question));
+    if(stop.game.answer) assert.ok(!c.topic.toLowerCase().includes(stop.game.answer.toLowerCase()));
+  });
+  assert.equal(new Set(groups.map(s=>s.game.question)).size,20);
+  const responses=new Set();
+  for(const {game} of groups){
+    assert.equal(game.options.length,3);
+    for(const option of game.options){
+      assert.ok(option.nickname);
+      const ids=game.reactions['group.'+option.id];
+      assert.equal(ids.length,1);
+      responses.add(p.utterances.find(u=>u.id===ids[0]).text);
+    }
+  }
+  assert.equal(responses.size,60);
+  assert.deepEqual(film.scoredStops(p).map(s=>s.id),[21,22,23].map(n=>'NY-R'+n));
+  assert.deepEqual(p.stops.filter(s=>s.game.kind==='word').map(s=>s.game.maxWrong),[4]);
+  assert.deepEqual(p.stops.filter(s=>s.holdHandoffFrame).map(s=>s.id),['NY-R1','NY-R10','NY-R21']);
+  for(const s of p.stops.filter(s=>s.holdHandoffFrame)){
+    const frame=p.clips.find(c=>c.sceneId===s.handoffSceneId&&c.kind==='frame');
+    assert.match(frame.assetId,/sb_hand_tolya_/);
+  }
+  assert.match(p.stops[9].hostCue,/ролики/);
+  assert.match(p.stops[8].hostCue,/Пиксель-арт/);
+  assert.match(p.stops[20].hostCue,/вспомним/);
+  for(const [n,pattern] of [[1,/слово Толе/],[10,/открывай дашборд/],[21,/Толя, а давай вспомним/]]){
+    const scene=p.scenes.find(s=>s.id===p.stops[n-1].handoffSceneId);
+    assert.match(p.utterances.find(u=>u.id===scene.utteranceIds[0]).text,pattern);
+  }
+  assert.ok(p.utterances.every(u=>(!u.audioAssetId || (hasVoice(p,u) && u.audioTextHash===u.textHash)) && u.text.trim() && u.words.length && u.duration>0));
+  for(const score of [0,1,2,3]){
+    const ending=score>=2?'NY-END-GOOD':score===1?'NY-END-NEUTRAL':'NY-END-BAD';
+    const timeline=film.viewerTimeline(p,score);
+    assert.deepEqual(timeline.chapters.slice(-12).map(c=>c.stopId??c.id),['NY-PORTRAIT','NY-R21','NY-PERSONAL-21','NY-R22','NY-R23','NY-SCORE-'+score,ending,'NY-TOAST','NY-TOLYA','NY-WISH','NY-CREDITS','NY-POST']);
+    assert.deepEqual(p.sequence.filter((n,i)=>n.scoreFor!==undefined&&timeline.routeDurations[i]>0).map(n=>n.scoreFor),[score]);
+    assert.equal(film.projectEnding(p,score,3),ending);
+    assert.deepEqual(film.viewerTimeline(p,score).chapters.filter(c=>film.isEnding(c.id)).map(c=>c.id),[ending]);
+  }
+});
+
 test('three questions keep their endings: all right, none, anything between',()=>{
   assert.deepEqual([0,1,2,3].map(n=>film.newYearEnding(n,3)),['NY-END-BAD','NY-END-NEUTRAL','NY-END-NEUTRAL','NY-END-GOOD']);
 });

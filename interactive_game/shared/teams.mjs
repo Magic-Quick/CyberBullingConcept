@@ -9,7 +9,7 @@ export const TEAMS = [
 ];
 
 // Сколько команд стоит в новой игре: 2, 3, 4 или 1. Одна команда — это игра без команд, с общим счётом.
-export const DEFAULT_TEAM_COUNT = 2;
+export const DEFAULT_TEAM_COUNT = 1;
 export const NO_TEAMS = 1;
 /** The player's team to show, or undefined in a game without teams. */
 export const teamOf=(player,teamCount)=>teamCount===NO_TEAMS?undefined:TEAMS[player?.team];

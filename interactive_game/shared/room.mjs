@@ -1,6 +1,6 @@
-import {connectRelay, claimTabId} from './relay.mjs?v=ny51';
+import {connectRelay, claimTabId} from './relay.mjs?v=save1';
 const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
-import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=ny51';
+import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=save1';
 
 const PING_INTERVAL_MS = 3000;
 const SEAT_WAIT_MS = 15000;
@@ -30,6 +30,8 @@ export class BrowserRoom {
     this.heardAt = 0; // the last word from the relay, whoever it is about
     this.held = null; // players who were here when the host's own link broke
     this.linkDropMs = LINK_DROP_MS + (this.host ? 0 : Math.random()*6000); // remotes must not reconnect all at once
+    this.rival = false; // another host tab runs the game: its save must not be overwritten
+    this.restored = false; // the game comes from a tab that was closed
     this.contest = null; // host bridge while a contest runs (contests/live/link.mjs)
   }
 
@@ -50,15 +52,25 @@ export class BrowserRoom {
     this.status(this.host ? 'Подключаем комнату…' : 'Ожидаем ведущего…', this.host ? 'restoring' : 'waiting');
     if (this.host) {
       this.state = createInitialState();
-      try {
-        this.state = JSON.parse(sessionStorage.getItem(this.id)) || this.state;
-      } catch {}
+      // sessionStorage: this tab was reloaded. localStorage: the tab was closed.
+      const read = storage => { try { return JSON.parse(storage().getItem(this.id)); } catch { return null; } };
+      const here = read(() => sessionStorage);
+      const closed = here ? null : read(() => localStorage);
+      if (here) this.state = here;
+      else if (Array.isArray(closed?.players)) {
+        this.state = {...this.state, ...closed};
+        this.restored = closed.phase !== 'lobby' || closed.players.length > 0 || Boolean(closed.history?.length || closed.contest);
+      }
+      this.rival = true; // the first publish has nothing new to save
       this.publish();
+      this.rival = false;
       this.transport.scheduleLocalCountdown(this.state);
     }
     const ready = new Promise(resolve => { this.ready = resolve; });
     if (this.host) this.ready(); // Lobby and playback never wait for the signalling service.
-    if (relayUrl && !this.transport.roomName) this.relay = connectRelay(this,relayUrl);
+    if (this.transport.roomName === 'oscar-local') {
+      import('./rehearsal.mjs').then(({rehearse})=>rehearse(this));
+    } else if (relayUrl && !this.transport.roomName) this.relay = connectRelay(this,relayUrl);
     else this.connect();
     this.timer = setInterval(() => {
       const now = Date.now();
@@ -119,6 +131,7 @@ export class BrowserRoom {
     },20000);
     peer.on('error', e => {
       if (peer !== this.peer || this.stopped) return;
+      if (e.type === 'unavailable-id') this.rival = this.host && !everOpened;
       if (e.type === 'unavailable-id') return retry('Ведущий уже подключён. Закройте прежнюю вкладку ведущего.');
       if (!this.host && !this.link?.open) retry('Ожидаем ведущего…','waiting');
       else if (peer.destroyed) retry('Нет связи. Повтор подключения…');
@@ -295,7 +308,9 @@ export class BrowserRoom {
   }
 
   save() {
-    try { sessionStorage.setItem(this.id,JSON.stringify(this.state)); } catch {}
+    const json = JSON.stringify(this.state);
+    try { sessionStorage.setItem(this.id,json); } catch {}
+    if (!this.rival) try { localStorage.setItem(this.id,json); } catch {}
   }
 
   publish() {

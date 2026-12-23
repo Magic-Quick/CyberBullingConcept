@@ -21,7 +21,7 @@ ENTRIES = (
     'game-portal/index.html',
     'universe_explorer/index.html',
 )
-LIVE_GAME_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json', '.png', '.webp'}
+LIVE_GAME_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json', '.png', '.webp', '.svg', '.jpg', '.mp4', '.woff2'}
 LIVE_GAME_EXCLUDED = {'server.mjs', 'session_db.json'}
 UNIVERSE_EXPLORER_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json', '.png', '.webp', '.svg'}
 UNIVERSE_EXPLORER_EXCLUDED = {'build_universe_explorer.mjs', 'build_scripts_data.mjs'}
