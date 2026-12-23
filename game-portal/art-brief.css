@@ -1,0 +1,67 @@
+[hidden] { display: none !important; }
+.brief { width: min(1240px, calc(100% - 48px)); margin: auto; padding-bottom: 90px; }
+.masthead a { color: inherit; text-decoration: none; }
+.masthead .edition { color: var(--gold); }
+.brief h1 { font-size: clamp(38px, 5vw, 64px); margin: 36px 0 10px; }
+.brief .lead { max-width: 640px; margin: 0 0 26px; font-size: 18px; line-height: 1.5; color: var(--muted); font-weight: 400; }
+.brief button { font: 500 15px/1.3 Body, Onest, Arial, sans-serif; color: #fff; cursor: pointer; border: var(--edge); background: rgba(255, 255, 255, .08); border-radius: 40px; padding: 11px 18px; }
+.brief button:hover { background: rgba(255, 255, 255, .18); }
+.brief :is(button, a, textarea):focus-visible, .who input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.filters { position: sticky; top: 10px; z-index: 5; display: flex; gap: 6px; width: fit-content; max-width: 100%; overflow: auto; scrollbar-width: none; padding: 6px; border-radius: 40px; background: #15111f; border: var(--edge); }
+.filters button { border: 0; white-space: nowrap; }
+.filters b { font-weight: 500; opacity: .65; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.filters button[aria-pressed=true] { background: #fff; color: #0b0810; }
+.notice { margin: 18px 0 0; padding: 14px 18px; border-radius: 16px; background: #3a2110; border: 1px solid #ffb62666; line-height: 1.5; }
+.empty, .hint { color: var(--muted); }
+.empty { padding: 40px 0; }
+
+.scene > h2, #orphans h2 { font: 500 clamp(22px, 2.4vw, 30px)/1.2 Onest, Body, Arial, sans-serif; letter-spacing: -.03em; margin: 56px 0 18px; text-wrap: balance; }
+.shot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px 32px; padding: 24px 0; border-top: 1px solid rgba(255, 255, 255, .14); scroll-margin-top: 80px; }
+.picture { margin: 0; min-width: 0; align-self: start; position: sticky; top: 80px; }
+.frame { display: block; border-radius: 16px; overflow: hidden; background: #0d0a15; border: var(--edge); aspect-ratio: 16 / 9; }
+.frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.frame.black { display: grid; place-items: center; background: #000; color: var(--muted); }
+.shot.sketch .frame { border: 2px dashed var(--accent); }
+.picture figcaption { padding: 10px 2px 0; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; }
+.num { color: #fff; text-decoration: none; font-variant-numeric: tabular-nums; }
+.num:hover { text-decoration: underline; }
+.badge { color: #1b1000; background: var(--accent); border-radius: 20px; padding: 3px 10px; font-weight: 600; font-size: 13px; }
+
+.speech { font-size: 18px; line-height: 1.55; overflow-wrap: anywhere; }
+.speech p { margin: 0 0 14px; }
+.speech small { display: block; color: var(--gold); font-size: 14px; }
+.speech .silent { color: var(--muted); }
+.comment { background: #1e1b2a; border-radius: 14px; padding: 12px 16px; margin: 0 0 10px; }
+.comment header { display: flex; gap: 10px; align-items: baseline; font-size: 14px; }
+.comment time { color: var(--muted); font-size: 13px; }
+.comment p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.5; }
+.comment .about { color: var(--muted); font-size: 14px; }
+.talk { margin-top: 18px; }
+.talk form { background: #1e1b2a; border-radius: 18px; padding: 16px; }
+.who { border: 0; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.who legend { padding: 0; margin-bottom: 8px; font-size: 14px; color: var(--muted); }
+.who label { position: relative; cursor: pointer; }
+.who input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.who span { display: block; padding: 8px 14px; border-radius: 30px; background: rgba(255, 255, 255, .08); font-size: 15px; }
+.who input:checked + span { background: #fff; color: #0b0810; }
+.talk textarea { display: block; width: 100%; min-height: 96px; resize: vertical; border-radius: 12px; border: var(--edge); background: #0d0a15; color: #fff; padding: 12px; font: 16px/1.5 Body, Onest, Arial, sans-serif; }
+.talk textarea::placeholder { color: #9893a6; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.brief .send { background: linear-gradient(175deg, #ffce03, #ff8a00); color: #1b1000; border-color: transparent; font-weight: 600; }
+.brief .send:hover { background: linear-gradient(175deg, #ffd836, #ff9a1f); }
+.brief .send:disabled { opacity: .55; cursor: default; }
+.error { color: #ff9d9d; margin: 10px 0 0; font-size: 15px; }
+
+@media (max-width: 760px) {
+  .brief { width: calc(100% - 32px); }
+  .brief .edition { display: block; }
+  .brief .party-title { display: none; }
+  .shot { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .picture { position: static; }
+  .filters { padding: 5px; gap: 2px; }
+  .filters button { padding: 11px 9px; font-size: 13px; }
+}
+
+/* Onest carries both alphabets; Body draws Latin letters visibly thinner. */
+.brief, .brief button, .talk textarea { font-family: Onest, Arial, sans-serif; }

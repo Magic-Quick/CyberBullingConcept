@@ -1,0 +1,135 @@
+// «ТЗ на арт»: what the Lord says and the picture on screen at that moment,
+// taken from the built Oscar project. Run: node tools/art_brief/build.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { parseMarkdown } from '../chronicles/apply_questions.mjs';
+
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const out = path.join(root, 'game-portal/art-brief');
+const EPS = .05;
+
+export function buildSections(p) {
+  const assets = new Map(p.assets.map(a => [a.id, a]));
+  const utterances = new Map(p.utterances.map(u => [u.id, u]));
+  const scenes = new Map(p.scenes.map(s => [s.id, s]));
+  const stops = new Map(p.stops.map(s => [s.id, s]));
+
+  function shots(sceneId, game) {
+    const clips = p.clips.filter(c => c.sceneId === sceneId);
+    const voice = new Map(clips.filter(c => c.kind === 'voice').map(c => [c.utteranceId, c]));
+    const words = id => utterances.get(id).text.match(/\S+/g) ?? [];
+    const time = at => {
+      if (at.type === 'scene') return at.offset;
+      const v = voice.get(at.utteranceId);
+      if (!v) throw Error('Нет реплики для кадра: ' + at.utteranceId);
+      const base = v.start.offset;
+      const share = at.type === 'word' ? at.wordIndex / words(at.utteranceId).length : at.edge === 'end' ? 1 : 0;
+      return base + v.duration * share + (at.offset ?? 0);
+    };
+    const pictures = clips.filter(c => ['frame', 'image', 'video'].includes(c.kind))
+      .map(c => ({ clip: c, from: time(c.start), to: c.end ? time(c.end) : c.duration ? time(c.start) + c.duration : Infinity }))
+      .sort((a, b) => a.from - b.from);
+    const at = (t, overlay) => pictures.filter(x => (x.clip.kind === 'image') === overlay && x.from <= t + EPS && x.to > t + EPS).at(-1);
+
+    const result = [];
+    const push = (t, line) => {
+      const base = at(t, false), over = at(t, true), top = over ?? base;
+      const id = top?.clip.id ?? sceneId + '.black';
+      if (result.at(-1)?.id !== id) {
+        const asset = top && assets.get(top.clip.assetId);
+        if (top && !asset?.path) throw Error('Нет файла картинки: ' + top.clip.assetId);
+        const status = !top ? 'none' : asset.path.includes('/storyboards/') ? 'sketch' : over ? 'overlay' : 'ready';
+        result.push({ id, status, source: asset?.path ?? '', label: status === 'sketch' || status === 'overlay' ? '' : asset?.label ?? '',
+          under: over && base ? assets.get(base.clip.assetId).label : undefined, lines: [] });
+      }
+      if (line) result.at(-1).lines.push(line);
+    };
+    const said = scenes.get(sceneId).utteranceIds.filter(id => voice.has(id))
+      .sort((a, b) => voice.get(a).start.offset - voice.get(b).start.offset);
+    for (const id of said) {
+      const v = voice.get(id), all = words(id), from = v.start.offset;
+      const cuts = pictures.filter(x => x.clip.start.type === 'word' && x.clip.start.utteranceId === id && x.clip.start.wordIndex > 0);
+      const bounds = [0, ...cuts.map(x => x.clip.start.wordIndex), all.length];
+      bounds.slice(0, -1).forEach((first, i) => push(from + v.duration * first / all.length,
+        { note: note(id, game), text: cuts.length ? all.slice(first, bounds[i + 1]).join(' ') : utterances.get(id).text }));
+    }
+    // A silent scene matters to the artist only while its picture is a sketch.
+    if (!said.length && pictures.length) { push(pictures[0].from); return result.filter(s => s.status === 'sketch'); }
+    return result;
+  }
+
+  const sections = [];
+  const add = (id, title, ids, game) => {
+    const list = ids.filter(Boolean).flatMap(x => shots(x, game));
+    if (list.length) sections.push({ id, title, shots: list });
+  };
+  for (const node of p.sequence) {
+    if (node.kind === 'stop') {
+      const stop = stops.get(node.stopId);
+      add(stop.id, stop.label + ' · ' + stop.topic, [stop.handoffSceneId, stop.gameSceneId], stop.game);
+    } else add(node.sceneId, sceneTitle(node, scenes.get(node.sceneId), p.stops), [node.sceneId]);
+  }
+  let n = 0;
+  const seen = new Set();
+  for (const shot of sections.flatMap(s => s.shots)) {
+    if (seen.has(shot.id)) throw Error('Повтор кадра: ' + shot.id);
+    seen.add(shot.id);
+    shot.n = ++n;
+  }
+  return sections;
+}
+
+function note(id, game) {
+  const [, kind, option] = id.match(/^R\d+\.([^.]+)(?:\.(.+))?$/) ?? [];
+  const label = game?.options?.find(o => o.id === option)?.text;
+  if (kind === 'ВОПРОС') return 'Вопрос';
+  if (kind === 'ВАРИАНТЫ') return 'Варианты';
+  if (kind === 'ГРУППА') return 'Группа ' + option + (label ? ' · ' + label : '');
+  if (kind === 'ВЕРНО') return 'Если ответ верный';
+  if (kind === 'ОШИБКА') return 'Если ошиблись' + (option ? ' · ' + option : '');
+  return '';
+}
+
+function sceneTitle(node, scene, stops) {
+  const fixed = { 'NY-END-GOOD': 'Вручение · если счёт высокий', 'NY-END-NEUTRAL': 'Вручение · если счёт средний', 'NY-END-BAD': 'Вручение · если счёт низкий' };
+  if (fixed[scene.id]) return fixed[scene.id];
+  if (node.scoreFor !== undefined) return 'Итоги · если правильных ответов ' + node.scoreFor;
+  if (scene.id.startsWith('NY-PERSONAL-')) return 'Персональный Оскар';
+  const stop = stops.find(s => scene.id === s.id + '-STORY');
+  if (stop) return 'После рубрики · ' + stop.topic;
+  if (scene.id === 'NY-INTRO') return 'Вступление';
+  return scene.title;
+}
+
+async function main() {
+  const sharp = createRequire(path.join(root, 'repo/package.json'))('sharp');
+  const file = path.join(root, 'repo/src/chronicles/oscar-project.md');
+  const { project } = parseMarkdown(fs.readFileSync(file, 'utf8'));
+  const sections = buildSections(project);
+  fs.mkdirSync(out, { recursive: true });
+  const made = new Map();
+  for (const shot of sections.flatMap(s => s.shots)) {
+    if (!shot.source) continue;
+    if (!made.has(shot.source)) {
+      const input = fs.readFileSync(path.join(root, shot.source));
+      const svg = shot.source.endsWith('.svg');
+      const data = svg ? input : await sharp(input).resize({ width: 1280, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+      const name = path.parse(shot.source).name + '-' + createHash('sha256').update(input).digest('hex').slice(0, 8) + (svg ? '.svg' : '.webp');
+      const { width, height } = await sharp(data).metadata();
+      fs.writeFileSync(path.join(out, name), data);
+      made.set(shot.source, { file: 'art-brief/' + name, width, height });
+    }
+    shot.image = made.get(shot.source);
+    shot.source = path.basename(shot.source);
+  }
+  fs.writeFileSync(path.join(out, 'script.json'), JSON.stringify({ title: project.title, sections }, null, 1) + '\n');
+  // Only this generator writes here; drop pictures the script no longer uses.
+  const keep = new Set(['script.json', ...[...made.values()].map(x => path.basename(x.file))]);
+  for (const name of fs.readdirSync(out)) if (/-[0-9a-f]{8}\.(svg|webp)$/.test(name) && !keep.has(name)) fs.unlinkSync(path.join(out, name));
+  const all = sections.flatMap(s => s.shots);
+  console.log('ТЗ на арт:', sections.length, 'сцен,', all.length, 'кадров, набросков —', all.filter(s => s.status === 'sketch').length);
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

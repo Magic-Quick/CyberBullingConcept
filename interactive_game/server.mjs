@@ -24,12 +24,14 @@ import {
   endGroups,
   buildPublicSnapshot,
 } from './shared/engine.mjs';
+import { createStore } from '../tools/art_brief/store.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 const pagesOnly = process.env.PAGES_ONLY === '1';
-const DB_PATH = path.join(__dirname, 'data', pagesOnly ? 'pages_session_db.json' : 'session_db.json');
+const DB_PATH = process.env.GAME_DB || path.join(__dirname, 'data', pagesOnly ? 'pages_session_db.json' : 'session_db.json');
+const artComments = createStore(process.env.ART_COMMENTS || path.join(PROJECT_ROOT, 'docs/guardians_edition/comments/art_brief.comments.json'));
 const WHITELIST_PATH = path.join(__dirname, 'config', 'slack_whitelist.json');
 
 const PORT = Number(process.env.PORT || 8890);
@@ -358,6 +360,14 @@ const server = http.createServer(async (req, res) => {
     });
   }
 
+  if (pathname === '/api/art-comments' && req.method === 'GET') {
+    try {
+      return sendJson(res, 200, { ok: true, comments: artComments.list() });
+    } catch (err) {
+      return sendJson(res, 500, { ok: false, error: err.message });
+    }
+  }
+
   if (pathname === '/api/state' && req.method === 'GET') {
     return sendJson(res, 200, getSnapshot());
   }
@@ -395,6 +405,10 @@ const server = http.createServer(async (req, res) => {
   if (pathname.startsWith('/api/') && req.method === 'POST') {
     try {
       const body = await readJsonBody(req);
+
+      if (pathname === '/api/art-comments') {
+        return sendJson(res, 200, { ok: true, comment: artComments.add(body) });
+      }
 
       if (pathname === '/api/register') {
         whitelistConfig = loadWhitelist();

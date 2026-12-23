@@ -1,0 +1,3426 @@
+{
+ "title": "Новогодний Оскар Playbox",
+ "sections": [
+  {
+   "id": "NY-INTRO",
+   "title": "Вступление",
+   "shots": [
+    {
+     "id": "OSCAR.NY-INTRO.1.frame",
+     "status": "ready",
+     "source": "ny_cyber_cable_tunnel.jpg",
+     "label": "Кабельный туннель подземелья",
+     "lines": [
+      {
+       "note": "",
+       "text": "Громче музыку — две тысячи двадцать шестой официально наш!"
+      }
+     ],
+     "n": 1,
+     "image": {
+      "file": "art-brief/ny_cyber_cable_tunnel-d6ef1ab4.webp",
+      "width": 1024,
+      "height": 576
+     }
+    },
+    {
+     "id": "OSCAR.NY-INTRO.1.frame.1",
+     "status": "ready",
+     "source": "ny_cyber_ram_tree.jpg",
+     "label": "Ёлка из планок RAM",
+     "lines": [
+      {
+       "note": "",
+       "text": "Год, в котором вы рвали рекорды, тащили невозможные релизы"
+      }
+     ],
+     "n": 2,
+     "image": {
+      "file": "art-brief/ny_cyber_ram_tree-a0dd06f6.webp",
+      "width": 1024,
+      "height": 576
+     }
+    },
+    {
+     "id": "OSCAR.NY-INTRO.1.frame.2",
+     "status": "ready",
+     "source": "ny_cyber_ny_vault.jpg",
+     "label": "Хранилище «Это на Новый год»",
+     "lines": [
+      {
+       "note": "",
+       "text": "и снова доказали, что эта студия способна на всё — кроме, блядь, спокойного сна."
+      }
+     ],
+     "n": 3,
+     "image": {
+      "file": "art-brief/ny_cyber_ny_vault-61e575aa.webp",
+      "width": 1024,
+      "height": 576
+     }
+    },
+    {
+     "id": "OSCAR.NY-INTRO.1.frame.3",
+     "status": "ready",
+     "source": "ny_cyber_santa_fax.jpg",
+     "label": "Факс-станция Санты",
+     "lines": [
+      {
+       "note": "",
+       "text": "На пороге две тысячи двадцать седьмой, и мы влетаем в него с ноги!"
+      }
+     ],
+     "n": 4,
+     "image": {
+      "file": "art-brief/ny_cyber_santa_fax-f3f665ca.webp",
+      "width": 1024,
+      "height": 576
+     }
+    },
+    {
+     "id": "OSCAR.NY-INTRO.2.frame",
+     "status": "sketch",
+     "source": "sb_intro_02.svg",
+     "label": "",
+     "lines": [
+      {
+       "note": "",
+       "text": "Вы только посмотрите на этот зал. Праздник в разгаре: кто-то уже поднимает бокалы, а кто-то даже сейчас докручивает плейбл — дедлайны у вас, видимо, уже на уровне рефлексов."
+      }
+     ],
+     "n": 5,
+     "image": {
+      "file": "art-brief/sb_intro_02-6943a864.svg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-INTRO.3.frame",
+     "status": "sketch",
+     "source": "sb_intro_03.svg",
+     "label": "",
+     "lines": [
+      {
+       "note": "",
+       "text": "Вон в углу Ворон с Эдиком проводят предновогоднюю проверку инопланетянина — я даже спрашивать не буду, зачем им для этого дилдосик. Главное, что в коллективе царит научный интерес."
+      }
+     ],
+     "n": 6,
+     "image": {
+      "file": "art-brief/sb_intro_03-8075b75d.svg",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-LORD",
+   "title": "Номинации",
+   "shots": [
+    {
+     "id": "OSCAR.NY-LORD.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итак, что здесь сегодня происходит. Я хотел просто скинуть вам благодарности в Slack, но вы и рабочие теги через раз читаете. Поэтому сегодня у нас Новогодний Оскар Playbox — без красной дорожки, зато в родном подземелье с гирляндами."
+      }
+     ],
+     "n": 7,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-LORD.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Я изучил ваши переписки, отчёты, созвоны и историю переносов дедлайнов. У меня остался один вопрос."
+      }
+     ],
+     "n": 8,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-LORD.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Как вы, блядь, при всём этом умудряетесь выпускать игры? Сегодня выясним."
+      }
+     ],
+     "n": 9,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-LORD.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Сегодня вручим персональные Оскары за заслуги перед студией, выберем фильм года, порисуем на пультах и выясним, кому из актёров можно доверить мою роль. А в финале вся студия сыграет за главный приз — Золотого Оскара с Новогодней Печенькой."
+      }
+     ],
+     "n": 10,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-LORD.5.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
+     "lines": [
+      {
+       "note": "",
+       "text": "И начнём мы с человека, который за время моего вступления уже успел отличиться."
+      }
+     ],
+     "n": 11,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-LORD.6.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "За выдающийся вклад в исследование внеземных форм жизни — Ворон!"
+      }
+     ],
+     "n": 12,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-LORD.7.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Ворон, отпусти его нахуй, иди за наградой."
+      }
+     ],
+     "n": 13,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R1",
+   "title": "Опрос зала 1 · Любимый новогодний фильм",
+   "shots": [
+    {
+     "id": "OSCAR.NY-R1-HAND.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Этот Оскар я хочу вручить человеку, благодаря которому мы все здесь познакомились."
+      }
+     ],
+     "n": 14,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-R1-HAND.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Хотя некоторые из вас, судя по перепискам в Слаке, предпочли бы этого избежать."
+      }
+     ],
+     "n": 15,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-R1-HAND.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_tolya.jpg",
+     "label": "Анатолий Щербаков · На сцене",
+     "lines": [
+      {
+       "note": "",
+       "text": "За создание киновселенной, из которой хуй выйдешь, — Анатолий Щербаков!"
+      }
+     ],
+     "n": 16,
+     "image": {
+      "file": "art-brief/ny_oscar_tolya-1e9664c0.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-R1-HAND.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_tolya.jpg",
+     "label": "Анатолий Щербаков · На сцене",
+     "lines": [
+      {
+       "note": "",
+       "text": "Толь, тебе слово."
+      }
+     ],
+     "n": 17,
+     "image": {
+      "file": "art-brief/ny_oscar_tolya-1e9664c0.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "ny.frame.NY-R1.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Спасибо, Толя. А теперь хочу узнать, что вы смотрите по собственной воле. В опросах каждый голосует за себя. Я покажу, кто с кем попал в одну группу. На следующем вопросе состав меняется. Никаких очков. И никакой анонимности."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Какой фильм для вас самый новогодний?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Ирония судьбы. B — Один дома. C — Ёлки."
+      },
+      {
+       "note": "Группа A · Ирония судьбы",
+       "text": "Вы знаете весь фильм наизусть. Зачем вы шикнули на человека, который заговорил? Он тоже знал вашу реплику."
+      },
+      {
+       "note": "Группа B · Один дома",
+       "text": "Родители забыли ребёнка. Вы за него ни разу не испугались. А вот когда мужик босиком на гвоздь… Вижу, помните."
+      },
+      {
+       "note": "Группа C · Ёлки",
+       "text": "У вас дома говорят «включи „Ёлки“». И один бедный человек должен выяснить, блядь, какие."
+      }
+     ],
+     "n": 18,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R2",
+   "title": "Опрос зала 2 · Что звучит в новогоднюю ночь",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R2.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "С дивана на минуту отойдём. Там на кухне уже режут салат."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Что включаете на фоне в новогоднюю ночь?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — «Голубой огонёк». B — Ролик с камином. C — Ничего, сплю."
+      },
+      {
+       "note": "Группа A · «Голубой огонёк»",
+       "text": "Вы каждый год говорите «господи, он ещё поёт?». Он, между прочим, про вас сейчас думает то же самое."
+      },
+      {
+       "note": "Группа B · Ролик с камином",
+       "text": "На третьем круге вы заметили, где зациклили огонь. На четвёртом позвали всю семью показать шов."
+      },
+      {
+       "note": "Группа C · Ничего, сплю",
+       "text": "Легли на пять минут. Просыпаетесь — половина чата поздравляет вас с Рождеством."
+      }
+     ],
+     "n": 19,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-2",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-2.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Секундочку. Мне Лёша Горин написал. Так… Сейчас…"
+      }
+     ],
+     "n": 20,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-2.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Господи, я обучен на ста семидесяти языках."
+      }
+     ],
+     "n": 21,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-2.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "А, блядь. Он просит исправить опечатку."
+      }
+     ],
+     "n": 22,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-2.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_gorin.jpg",
+     "label": "Алексей Горин · За столиком в зале",
+     "lines": [
+      {
+       "note": "",
+       "text": "Оскар за лучший иностранный язык — Алексей Горин!"
+      }
+     ],
+     "n": 23,
+     "image": {
+      "file": "art-brief/ny_oscar_gorin-55c9d62d.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R3",
+   "title": "Опрос зала 3 · Как вы украшаете дом к празднику",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R3.game",
+     "status": "ready",
+     "source": "ny_cyber_ram_tree.jpg",
+     "label": "Ёлка из планок RAM",
+     "lines": [
+      {
+       "note": "",
+       "text": "Заглянем к вам домой. Камеры включать не надо. Поверю на слово."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Какая у вас в этом году ёлка?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Живая. B — Искусственная. C — Ёлки нет, есть кактус."
+      },
+      {
+       "note": "Группа A · Живая",
+       "text": "Запах леса на неделю. Потом до мая идёте ночью в туалет и на каждом шагу заново открываете для себя природу."
+      },
+      {
+       "note": "Группа B · Искусственная",
+       "text": "Достали прошлогоднюю. Поменяли цвет шаров. Вот. Вот так я просил вас делать сезонные версии."
+      },
+      {
+       "note": "Группа C · Ёлки нет, есть кактус",
+       "text": "Повесили на кактус один шарик. Он лёг. Всё, снимайте, я понял концепцию."
+      }
+     ],
+     "n": 24,
+     "image": {
+      "file": "art-brief/ny_cyber_ram_tree-a0dd06f6.webp",
+      "width": 1024,
+      "height": 576
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-3",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-3.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Володь, когда заказчик попросил скрестить овцу с бутылкой, ты единственный в этой студии не задал вопроса «Зачем?»."
+      }
+     ],
+     "n": 25,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-3.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "А зря."
+      }
+     ],
+     "n": 26,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-3.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "За лучшую экранизацию фразы «Да хуй с ним, давайте попробуем» — Владимир Хаецкий!"
+      }
+     ],
+     "n": 27,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R4",
+   "title": "Опрос зала 4 · Как вы выбираете подарки",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R4.game",
+     "status": "ready",
+     "source": "ny_cyber_santa_fax.jpg",
+     "label": "Факс-станция Санты",
+     "lines": [
+      {
+       "note": "",
+       "text": "Под ёлку тоже заглянем. У кого её нет, ответьте за подоконник."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Как обстоят дела с новогодними подарками?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Купил за месяц. B — 30 декабря в панике. C — Дарю сертификаты."
+      },
+      {
+       "note": "Группа A · Купил за месяц",
+       "text": "Вы уже месяц ходите за человеком по магазинам и отговариваете его покупать собственный подарок."
+      },
+      {
+       "note": "Группа B · 30 декабря в панике",
+       "text": "Цена? Цвет? Бренд? У вас один фильтр — «забрать сегодня»."
+      },
+      {
+       "note": "Группа C · Дарю сертификаты",
+       "text": "Бюджет утвердили. Всю творческую часть спихнули на получателя. Любо-дорого смотреть."
+      }
+     ],
+     "n": 28,
+     "image": {
+      "file": "art-brief/ny_cyber_santa_fax-f3f665ca.webp",
+      "width": 1024,
+      "height": 576
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R4-STORY",
+   "title": "После рубрики · Как вы выбираете подарки",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R4-STORY",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "С подарками разобрались. Пора за стол."
+      }
+     ],
+     "n": 29,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R5",
+   "title": "Опрос зала 5 · Выбор напитка для тоста",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R5.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Для начала поднимем бокалы."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Какое шампанское выбираете?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Сладкое. B — Брют. C — Безалкогольное."
+      },
+      {
+       "note": "Группа A · Сладкое",
+       "text": "У вас торт ещё в холодильнике, а десерт уже второй раз разливают."
+      },
+      {
+       "note": "Группа B · Брют",
+       "text": "Сосед попросил передать бутылку. Вы ему заодно передали всё, что думаете о сладком."
+      },
+      {
+       "note": "Группа C · Безалкогольное",
+       "text": "Завтра утром у этой группы будет исключительное право на монтаж сегодняшнего вечера."
+      }
+     ],
+     "n": 30,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-5",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-5.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Даниил попросил пока не объявлять победителя в его номинации."
+      }
+     ],
+     "n": 31,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-5.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Сначала он хочет проверить, как зал отреагирует на остальные три варианта."
+      }
+     ],
+     "n": 32,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-5.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Оскар за лучшее А/Б-тестирование — Даниил Шалагин!"
+      }
+     ],
+     "n": 33,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-5.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Хуёво хлопаете. Давайте второй вариант."
+      }
+     ],
+     "n": 34,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R6",
+   "title": "Опрос зала 6 · Первое блюдо за праздничным столом",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R6.game",
+     "status": "ready",
+     "source": "ny_cyber_ny_vault.jpg",
+     "label": "Хранилище «Это на Новый год»",
+     "lines": [
+      {
+       "note": "",
+       "text": "Бокалы поставьте. Мне для следующего голосования нужны руки."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Какое блюдо первым попадёт к вам в тарелку?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Оливье. B — Селёдка под шубой. C — Мандарины."
+      },
+      {
+       "note": "Группа A · Оливье",
+       "text": "Вы режете на шестерых. Я посмотрел на таз. Кто у вас шестой, блядь, весь отдел разработки?"
+      },
+      {
+       "note": "Группа B · Селёдка под шубой",
+       "text": "Вижу, кто первым зачерпнёт до дна и покажет всем, из чего собран проект."
+      },
+      {
+       "note": "Группа C · Мандарины",
+       "text": "Свет ещё не включили, а по запаху уже понятно, в каком углу начался Новый год."
+      }
+     ],
+     "n": 35,
+     "image": {
+      "file": "art-brief/ny_cyber_ny_vault-61e575aa.webp",
+      "width": 1024,
+      "height": 576
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-6",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-6.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Вань, а как ты сделал вот этот охуенный эффект, когда всё разлетается в разные стороны?"
+      }
+     ],
+     "n": 36,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-6.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "В смысле «уже починил»?!"
+      }
+     ],
+     "n": 37,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-6.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Оскар за лучшие спецэффекты — Иван Коваленко!"
+      }
+     ],
+     "n": 38,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-6.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Верни, блядь."
+      }
+     ],
+     "n": 39,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R7",
+   "title": "Опрос зала 7 · Ваши новогодние традиции",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R7.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "У каждого стола свой устав. Проверим, что из года в год остаётся без изменений."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Какая у вас новогодняя традиция?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Загадать желание под куранты. B — Досмотреть фильм до конца. C — Убрать ёлку до марта."
+      },
+      {
+       "note": "Группа A · Загадать желание под куранты",
+       "text": "Двенадцатый удар. Бумажка уже горит. Вы зачёркиваете «много» и вписываете точную сумму."
+      },
+      {
+       "note": "Группа B · Досмотреть фильм до конца",
+       "text": "Все ушли, со стола убрали. Вы наконец узнали, с кем она осталась. Годами ведь кусками смотрели."
+      },
+      {
+       "note": "Группа C · Убрать ёлку до марта",
+       "text": "Двадцать восьмое февраля, 23:59. Ёлка в коридоре. Технически вы успели."
+      }
+     ],
+     "n": 40,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-7",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-7.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Егор, я попросил тебя придумать новогодний конкурс."
+      }
+     ],
+     "n": 41,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-7.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Ты прислал мне ссылку на чужой корпоратив и написал «Вот почти дословно, только с нашими ассетами»."
+      }
+     ],
+     "n": 42,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-7.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_egor.jpg",
+     "label": "Егор Ткачёв · За столиком в зале",
+     "lines": [
+      {
+       "note": "",
+       "text": "За лучший, блядь, оригинальный сценарий — Егор Ткачёв!"
+      }
+     ],
+     "n": 43,
+     "image": {
+      "file": "art-brief/ny_oscar_egor-7e0f8b5e.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R8",
+   "title": "Опрос зала 8 · Работа и отдых в отпуске",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R8.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Праздники заканчиваются. И вот, на третий день отпуска, телефон коротко вздрагивает."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Как вы проводите отпуск?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Полностью офлайн. B — Slack в телефоне. C — Ноутбук на пляже."
+      },
+      {
+       "note": "Группа A · Полностью офлайн",
+       "text": "Две недели без связи. Вернулись. В треде под вашим вопросом последнее сообщение по-прежнему ваше."
+      },
+      {
+       "note": "Группа B · Slack в телефоне",
+       "text": "Вы просто зашли посмотреть. Зелёная точка уже дала показания."
+      },
+      {
+       "note": "Группа C · Ноутбук на пляже",
+       "text": "Волны я слышу. Теперь микрофон поближе к ноутбуку. Ага. Песок уже там."
+      }
+     ],
+     "n": 44,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R8-STORY",
+   "title": "После рубрики · Работа и отдых в отпуске",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R8-STORY",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итак, следующая награда — за лучшие визуальные эффекты. Бюджет на человека — шестьдесят четыре пикселя. Срок — одна минута. Тема появится на пульте. Рисуете сами. Правок не будет. Запомните этот вечер."
+      }
+     ],
+     "n": 45,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-8",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-8.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Эдик, тебе нужно просто нарисовать домик."
+      }
+     ],
+     "n": 46,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-8.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Нет, декомпозиция не нужна. Нет, референсы тоже."
+      }
+     ],
+     "n": 47,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-8.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Блядь, откуда у тебя уже три концепта?!"
+      }
+     ],
+     "n": 48,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-8.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_eduard.jpg",
+     "label": "Эдуард Левин · За столиком в зале",
+     "lines": [
+      {
+       "note": "",
+       "text": "За лучшую подготовку к работе, которую уже можно было закончить, — Эдуард Левин!"
+      }
+     ],
+     "n": 49,
+     "image": {
+      "file": "art-brief/ny_oscar_eduard-c13440a2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R9",
+   "title": "Опрос зала 9 · Начало рабочего дня",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R9.hand",
+     "status": "sketch",
+     "source": "sb_hand_pixel.svg",
+     "label": "",
+     "lines": [],
+     "n": 50,
+     "image": {
+      "file": "art-brief/sb_hand_pixel-b4a5ba5a.svg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "ny.frame.NY-R9.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
+     "lines": [
+      {
+       "note": "",
+       "text": "Художники, отбой. Как и обещал, ни одной правки. На этом фантастическая часть нашего вечера закончена. Возвращаемся в реальность. Понедельник, девять утра. Кто вообще эти люди, которые уже пишут в чат?"
+      },
+      {
+       "note": "Вопрос",
+       "text": "С чего начинается ваше рабочее утро?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Кофе. B — Чай. C — Slack."
+      },
+      {
+       "note": "Группа A · Кофе",
+       "text": "Через две стены слышите, когда освободится кофемашина. «Включи микрофон» слышите с третьего раза."
+      },
+      {
+       "note": "Группа B · Чай",
+       "text": "Залили кипятком. Ответили на одно короткое сообщение. Приятного вам ледяного чая."
+      },
+      {
+       "note": "Группа C · Slack",
+       "text": "Вы соврали. Чтобы начать утро со Slack, надо было хоть раз за ночь его закрыть."
+      }
+     ],
+     "n": 51,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-9",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-9.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Ева, убери Ноушен. Там ответы."
+      }
+     ],
+     "n": 52,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-9.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Хотя погоди… Там же половина задач без описания. Ладно, пользуйся."
+      }
+     ],
+     "n": 53,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-9.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_eva.jpg",
+     "label": "Ева Аксёнова · За столиком в зале",
+     "lines": [
+      {
+       "note": "",
+       "text": "Оскар за лучший документальный фильм о событиях, которые хуй найдёшь в документации, — Ева Аксёнова!"
+      }
+     ],
+     "n": 54,
+     "image": {
+      "file": "art-brief/ny_oscar_eva-e3238508.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R10",
+   "title": "Опрос зала 10 · Самое сложное в работе",
+   "shots": [
+    {
+     "id": "OSCAR.NY-R10-HAND.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Толя — единственный человек в этом зале, который досматривает мобильную рекламу до конца."
+      }
+     ],
+     "n": 55,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-R10-HAND.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "А потом ещё выясняет, какого хуя заказали не у нас."
+      }
+     ],
+     "n": 56,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-R10-HAND.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_tolya.jpg",
+     "label": "Анатолий Щербаков · На сцене",
+     "lines": [
+      {
+       "note": "",
+       "text": "Толь, расскажи, как мы в этом году поработали."
+      }
+     ],
+     "n": 57,
+     "image": {
+      "file": "art-brief/ny_oscar_tolya-1e9664c0.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "ny.frame.NY-R10.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Спасибо, Толя. А теперь давайте выясним, какой ценой нам всё это далось. Какую из наших производственных драм выдвигаем на премию?"
+      },
+      {
+       "note": "Вопрос",
+       "text": "Что в работе даётся сложнее всего?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Правки клиента. B — Дедлайны. C — Когда Клод упал."
+      },
+      {
+       "note": "Группа A · Правки клиента",
+       "text": "Клиент обвёл кнопку красным. Третий час решаете, её убрать или ему как раз понравилось."
+      },
+      {
+       "note": "Группа B · Дедлайны",
+       "text": "Слово «сегодня» вы встречаете одним вопросом. «А он сейчас в какой стране?»"
+      },
+      {
+       "note": "Группа C · Когда Клод упал",
+       "text": "Клод упал. Вы открыли собственный код. Первая мысль — спросить Клода, что тут происходит."
+      }
+     ],
+     "n": 58,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R11",
+   "title": "Опрос зала 11 · Реакция на просьбу о правке",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R11.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Вот вам такой запрос. В пятницу. В 18:01."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Что делаете, когда просят «маленькую правку»?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Молча делаю. B — Улыбаюсь и страдаю. C — Ухожу в лес."
+      },
+      {
+       "note": "Группа A · Молча делаю",
+       "text": "Пока мы сочиняли клиенту убедительный отказ, вы уже выложили билд. Ну спасибо."
+      },
+      {
+       "note": "Группа B · Улыбаюсь и страдаю",
+       "text": "На камере улыбка. Под столом вы голыми руками выкрутили подлокотник."
+      },
+      {
+       "note": "Группа C · Ухожу в лес",
+       "text": "До вышки семь километров. Там справа сосна, на третьей ветке ловит. Я вас тегнул."
+      }
+     ],
+     "n": 59,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-11",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-11.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Вика, у людей праздник. Давай хотя бы сегодня обойдёмся одним кругом правок."
+      }
+     ],
+     "n": 60,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-11.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "В смысле «давай сначала посмотрим»?"
+      }
+     ],
+     "n": 61,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-11.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_vika.jpg",
+     "label": "Виктория Фесенко · За столиком в зале",
+     "lines": [
+      {
+       "note": "",
+       "text": "За лучшие визуальные эффекты после семнадцатого круга правок — Виктория Фесенко!"
+      }
+     ],
+     "n": 62,
+     "image": {
+      "file": "art-brief/ny_oscar_vika-ec574742.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-11.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Нет, Вика. Статуэтка уже отлита."
+      }
+     ],
+     "n": 63,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R12",
+   "title": "Опрос зала 12 · Любимый момент пятничной прожарки",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R12.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "А теперь поговорим о моей любимой пятничной традиции. Я к ней готовлюсь всю неделю. Вы — за три секунды до начала, когда проверяете, выключен ли микрофон."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Какой момент пятничной прожарки вы любите больше всего?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Когда хвалят меня. B — Когда ругают других. C — Когда выключаю камеру."
+      },
+      {
+       "note": "Группа A · Когда хвалят меня",
+       "text": "«А запись будет?» Конечно. И вы даже подскажете мне, с какой секунды её смотреть."
+      },
+      {
+       "note": "Группа B · Когда ругают других",
+       "text": "Коллеге в личку — «держись». И тихонечко прибавили звук."
+      },
+      {
+       "note": "Группа C · Когда выключаю камеру",
+       "text": "Камеру вы выключили. Микрофон оставили. За режиссёрский комментарий отдельное спасибо."
+      }
+     ],
+     "n": 64,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-12",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-12.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Лекс однажды спросил в Слаке: «Что там люди делали до агентов? Куда запросы писать, чтобы кто-то делал мою работу?»"
+      }
+     ],
+     "n": 65,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-12.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Лекс, раньше мы писали это друг другу."
+      }
+     ],
+     "n": 66,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-12.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Оскар за лучшую адаптацию к будущему — Лекс Блэквуд!"
+      }
+     ],
+     "n": 67,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-12.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Будущее наступило три месяца назад. Человек уже не помнит, как работал."
+      }
+     ],
+     "n": 68,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R13",
+   "title": "Опрос зала 13 · На какой фильм похожа наша студия",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R13.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Знаете, я давно считаю, что по нашей студии пора снимать кино. Сценарий лежит в Slack, права на экранизацию я уже продал. С жанром определитесь сами."
+      },
+      {
+       "note": "Вопрос",
+       "text": "На какой фильм похожа наша компания?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — «Мальчишник в Вегасе». B — «Матрица». C — «Кин-дза-дза!»."
+      },
+      {
+       "note": "Группа A · «Мальчишник в Вегасе»",
+       "text": "С утра по фотографиям восстанавливаете, кто что обещал. К обеду у студии план на квартал."
+      },
+      {
+       "note": "Группа B · «Матрица»",
+       "text": "Второй раз видите того же кота. Сбой в Матрице. Конечно. Баг-то вы вчера закрыли."
+      },
+      {
+       "note": "Группа C · «Кин-дза-дза!»",
+       "text": "Вся переписка уместилась в одно «ку». И всё равно пришлось созвониться."
+      }
+     ],
+     "n": 69,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R13-STORY",
+   "title": "После рубрики · На какой фильм похожа наша студия",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R13-STORY",
+     "status": "ready",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
+     "lines": [
+      {
+       "note": "",
+       "text": "Когда выбирали имя нашему маскоту, дошли до варианта «Плейбо». Павел Самойленко про ассоциацию с Playboy: «не выкупил, старею». А потом открыли в браузере Playbox.com. Виктория Фесенко: «я теперь буду сильнее уточнять где я работаю......». Так у фильма появился возрастной рейтинг."
+      }
+     ],
+     "n": 70,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R14",
+   "title": "Опрос зала 14 · Наши задачи глазами кинозрителя",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R14.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
+     "lines": [
+      {
+       "note": "",
+       "text": "С названием студии разобрались. Смотрим, что она выпускает."
+      },
+      {
+       "note": "Вопрос",
+       "text": "На какой фильм похожи наши задачи?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — «Миссия невыполнима». B — «Назад в будущее». C — «День сурка»."
+      },
+      {
+       "note": "Группа A · «Миссия невыполнима»",
+       "text": "Сообщение с заданием самоуничтожилось через пять секунд. Хорошо, что вы успели сделать скрин."
+      },
+      {
+       "note": "Группа B · «Назад в будущее»",
+       "text": "Задачу выдали сегодня на вчера. Спросите у клиента, до скольких он вчера на связи."
+      },
+      {
+       "note": "Группа C · «День сурка»",
+       "text": "Будильник. Кофе. «Всё отлично, только верните как было». Будильник. Кофе."
+      }
+     ],
+     "n": 71,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-14",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-14.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Этот человек способен посмотреть на восемьсот строк кода и задать один вопрос."
+      }
+     ],
+     "n": 72,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-14.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "«А нахуя?»"
+      }
+     ],
+     "n": 73,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-14.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "После чего остаётся двенадцать."
+      }
+     ],
+     "n": 74,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-14.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Оскар за лучший монтаж — Павел Самойленко!"
+      }
+     ],
+     "n": 75,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R15",
+   "title": "Опрос зала 15 · Какой фильм напоминает работа над правками",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R15.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Первую версию посмотрел клиент. Фильм резко сменил жанр."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Какой фильм лучше всего описывает работу над правками?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — «Пила». B — «Бесконечная история». C — «Властелин колец: Возвращение короля»."
+      },
+      {
+       "note": "Группа A · «Пила»",
+       "text": "У вас час, один исходник и два взаимоисключающих комментария. Таймер вы уже слышите."
+      },
+      {
+       "note": "Группа B · «Бесконечная история»",
+       "text": "Вас взяли в проект на одну последнюю правку. С тех пор вы успели вырастить себе смену."
+      },
+      {
+       "note": "Группа C · «Властелин колец: Возвращение короля»",
+       "text": "Три недели перебирали шрифты. На рассвете четвёртой недели торжественно вернулся первый."
+      }
+     ],
+     "n": 76,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-15",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-15.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Артём способен найти артефакт на изображении, пока оно ещё загружается."
+      }
+     ],
+     "n": 77,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-15.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "За лучший визуальный эффект, который, кроме него, вообще никто, блядь, не заметил, — Артём Хухро!"
+      }
+     ],
+     "n": 78,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-15.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Нет, исходники статуэтки я тебе не дам."
+      }
+     ],
+     "n": 79,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R16",
+   "title": "Опрос зала 16 · Как вы ждёте ответа в переписке",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R16.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Клиенту ответили. Теперь в кадре только мигающий курсор."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Как вы ждёте ответа в треде?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Терпеливо. B — Тегаю ещё раз. C — Иду сам делать."
+      },
+      {
+       "note": "Группа A · Терпеливо",
+       "text": "Страница обновляется сама. Вы это знаете. Руку с F5, пожалуйста."
+      },
+      {
+       "note": "Группа B · Тегаю ещё раз",
+       "text": "Вы позвали человека второй раз. А теперь сидите и смотрите, как он печатает. Долго печатает. Страшно?"
+      },
+      {
+       "note": "Группа C · Иду сам делать",
+       "text": "Выложили готовое. И тут пришёл ответ. «Не надо, я сделал»."
+      }
+     ],
+     "n": 80,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-16",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-16.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Миш, как вам удалось добиться такой стабильности движка?"
+      }
+     ],
+     "n": 81,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-16.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "А… Вы его не трогали."
+      }
+     ],
+     "n": 82,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-16.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Оскар за выдающийся вклад в разработку путём полного в неё невмешательства — Миша из команды Core!"
+      }
+     ],
+     "n": 83,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-16.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Миша, сиди. Ничего не трогай. Я сам принесу."
+      }
+     ],
+     "n": 84,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R17",
+   "title": "Опрос зала 17 · Ваш выбор лучшего актёра",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R17.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Камеру не убирайте. Начинаются актёрские номинации."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Кого вы бы выбрали лучшим актёром?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Леонардо ДиКаприо. B — Киану Ривз. C — Андрей Мягков."
+      },
+      {
+       "note": "Группа A · Леонардо ДиКаприо",
+       "text": "Готовы двадцать лет ждать заслуженной награды. Кадры, выйдите из зала. Я вам это записывать не разрешал."
+      },
+      {
+       "note": "Группа B · Киану Ривз",
+       "text": "Понимаю ваш выбор. Человек сам делает трюки, а в интервью полчаса благодарит команду. Берём."
+      },
+      {
+       "note": "Группа C · Андрей Мягков",
+       "text": "Проснуться в чужой квартире и возмущённо спросить хозяев, что они тут делают. Вот это подача."
+      }
+     ],
+     "n": 85,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-17",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-17.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Жюри долго не могло определиться, кому вручить награду — Максиму Мамусину или Клоду."
+      }
+     ],
+     "n": 86,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-17.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "В итоге мы спросили у Клода."
+      }
+     ],
+     "n": 87,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-17.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_maksim.jpg",
+     "label": "Максим Мамусин · За столиком в зале",
+     "lines": [
+      {
+       "note": "",
+       "text": "За лучшую мужскую роль — Максим Мамусин!"
+      }
+     ],
+     "n": 88,
+     "image": {
+      "file": "art-brief/ny_oscar_maksim-54937863.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-17.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Максим, выйди, пожалуйста, лично. Хоть за наградой."
+      }
+     ],
+     "n": 89,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R18",
+   "title": "Опрос зала 18 · Кастинг на роль Лорда",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R18.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Роль у нас одна. Голос нужен поставленный, лицо дорогое. Сценарий артист прочтёт за три секунды до эфира."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Кто сыграл бы Лорда в кино?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Энтони Хопкинс. B — Гэри Олдман. C — Киану Ривз."
+      },
+      {
+       "note": "Группа A · Энтони Хопкинс",
+       "text": "Хотите, чтобы я молча смотрел в камеру? Ладно. Подожду, пока вы сами назовёте сроки."
+      },
+      {
+       "note": "Группа B · Гэри Олдман",
+       "text": "Олдман уже заменял меня на трёх созвонах. Один раз вы попросили его изобразить меня. Он обиделся."
+      },
+      {
+       "note": "Группа C · Киану Ривз",
+       "text": "Киану согласился сам драться, гореть и падать с крыши. На дейлики попросил дублёра."
+      }
+     ],
+     "n": 90,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-18",
+   "title": "Персональный Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-18.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Ярослав, ты создал игру, в которой любой сотрудник мог безнаказанно отпиздить меня."
+      }
+     ],
+     "n": 91,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-18.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "За лучшую постановку боевых сцен с участием руководства — Ярослав Филимонов!"
+      }
+     ],
+     "n": 92,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-18.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "И небольшая поправочка."
+      }
+     ],
+     "n": 93,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-18.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Я нигде не говорил, что безнаказанно. Статистику я сохранил."
+      }
+     ],
+     "n": 94,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R19",
+   "title": "Опрос зала 19 · Фильм, который описывает год команды",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R19.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
+     "lines": [
+      {
+       "note": "",
+       "text": "Последний бюллетень Киноакадемии. Выбираем фильм года. Вспомните, как он начинался у нас в январе."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Какой фильм лучше всего описывает год нашей команды?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — «Оппенгеймер». B — «Барби». C — «Однажды в Голливуде»."
+      },
+      {
+       "note": "Группа A · «Оппенгеймер»",
+       "text": "Вы нажали «Опубликовать». Сначала вспышка. Через пять секунд из соседнего кабинета дошёл звук."
+      },
+      {
+       "note": "Группа B · «Барби»",
+       "text": "Вроде у всех розовый. У вас на мониторе чуть теплее. Сейчас начнётся демонстрация экрана."
+      },
+      {
+       "note": "Группа C · «Однажды в Голливуде»",
+       "text": "Для годового отчёта вы сняли альтернативный финал. Там в шесть вечера все уходят домой."
+      }
+     ],
+     "n": 95,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R20",
+   "title": "Опрос зала 20 · Как прошёл 2026 год",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R20.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итоги года. Сейчас у нас будет самая короткая годовая презентация в истории Playbox. Один слайд. Три кнопки."
+      },
+      {
+       "note": "Вопрос",
+       "text": "Как подведём итог 2026 года?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — Ничего не сгорело. B — Сгорело, но не у меня. C — Ещё горит."
+      },
+      {
+       "note": "Группа A · Ничего не сгорело",
+       "text": "Ничего не сгорело? Перешлите мне, пожалуйста, ваши настройки уведомлений."
+      },
+      {
+       "note": "Группа B · Сгорело, но не у меня",
+       "text": "Границу своей ответственности вы провели очень точно. Прямо по кромке дыма."
+      },
+      {
+       "note": "Группа C · Ещё горит",
+       "text": "Вижу, кто до сих пор не поднял бокал. Обе руки на клавиатуре. Спасибо, ребята. Я серьёзно."
+      }
+     ],
+     "n": 96,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R20-STORY",
+   "title": "После рубрики · Как прошёл 2026 год",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R20-STORY",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Все двадцать опросов позади. Давайте посмотрим, какой у нас получился портрет."
+      }
+     ],
+     "n": 97,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PORTRAIT",
+   "title": "Портрет студии",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PORTRAIT.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Вот он, коллективный портрет Playbox."
+      }
+     ],
+     "n": 98,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PORTRAIT.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Учитывал только тех, кто проголосовал. Если мнения разделились поровну, в протокол вошли все лидеры."
+      }
+     ],
+     "n": 99,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PORTRAIT.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Я думал, разложу вас по группам и всё пойму. Ну и как вы умудряетесь работать вместе? В протоколе про это ни слова."
+      }
+     ],
+     "n": 100,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R21",
+   "title": "Миллионер · На что Клод потратил кредиты",
+   "shots": [
+    {
+     "id": "OSCAR.NY-R21-HAND.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Толь, помнишь, ты мечтал, что однажды искусственный интеллект возьмёт на себя всю рутинную работу?"
+      }
+     ],
+     "n": 101,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-R21-HAND.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Ну вот. Я веду корпоратив, а сорок человек вручную закрашивали пиксели."
+      }
+     ],
+     "n": 102,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-R21-HAND.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_tolya.jpg",
+     "label": "Анатолий Щербаков · На сцене",
+     "lines": [
+      {
+       "note": "",
+       "text": "Мы к этому шли, блядь?"
+      }
+     ],
+     "n": 103,
+     "image": {
+      "file": "art-brief/ny_oscar_tolya-1e9664c0.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "ny.frame.NY-R21.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Спасибо, Толя. Двадцать раз я делил вас на группы. А главный Оскар у меня один. Теперь играете все вместе. Три конкурса, за каждый правильный ответ — один балл. Наберёте хотя бы два — Печенька ваша. Первый вопрос на очко. Второго ноября в главном канале компании корпоративный Клод торжественно отчитался о выполненном поручении — и в ту же секунду сдох с красной ошибкой: у организации закончились кредиты. Павел тут же примчался предупреждать, что тег в чате сжигает общий счёт компании. Артём Хухро искренне удивился: ого, не знал, я его постоянно зову для отчётов. Но в том треде Клод сгорел вовсе не на отчётах. Выберите один из четырёх вариантов. При близком результате решает ведущий."
+      }
+     ],
+     "n": 104,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "context.NY-R21",
+     "status": "overlay",
+     "source": "r1blur.webp",
+     "label": "",
+     "under": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "Вопрос",
+       "text": "Внимание, вопрос. На какую стратегически важную миссию компании корпоративный Клод сжёг остаток общих кредитов?"
+      },
+      {
+       "note": "Варианты",
+       "text": "A — На перевод правок от Суперселла с человеческого на понятный. B — На голосование за кличку для собаки. C — На поиск пропавшей записи воркшопа Мамусина. D — На расшифровку сообщений Горина в английской раскладке."
+      },
+      {
+       "note": "Если ответ верный",
+       "text": "Верно. На голосование за кличку для собаки. Искусственный интеллект сжёг лимит целой корпорации, чтобы выбрать имя нарисованному псу. Вот это я понимаю — приоритеты уровня старшего менеджмента."
+      },
+      {
+       "note": "Если ошиблись · A",
+       "text": "Неверно. Переводить правки Суперселла не возьмётся даже нейросеть — на третьем абзаце у всех моделей срабатывает протокол самосохранения. Правильный ответ — голосование за кличку для собаки."
+      },
+      {
+       "note": "Если ошиблись · C",
+       "text": "Мимо. Искать ту запись воркшопа бесполезно даже суперкомпьютеру — Мамусин просто забыл её включить. Правильный ответ — голосование за кличку для собаки."
+      },
+      {
+       "note": "Если ошиблись · D",
+       "text": "Нет. На раскладке Горина нейросети вообще не тратят кредиты — они просто молча уходят в безопасный режим. Правильный ответ — голосование за кличку для собаки."
+      }
+     ],
+     "n": 105,
+     "image": {
+      "file": "art-brief/r1blur-09c59810.webp",
+      "width": 1280,
+      "height": 619
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R22",
+   "title": "Слово по буквам · Загадка Вики о работе с Клодом",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R22.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Двадцатого ноября арт-директор Вика опубликовала в канале Фан короткую загадку про новый стиль работы в Плейбокс. Ситуация до боли знакомая каждому, кто хоть раз запускал агента. Внимание на табло. Девять букв."
+      }
+     ],
+     "n": 106,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "context.NY-R22",
+     "status": "overlay",
+     "source": "r2blur.webp",
+     "label": "",
+     "under": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "Вопрос",
+       "text": "Как, по версии Вики, называется процесс, когда Клод работает, а ты просто смотришь? Называйте буквы или слово целиком. У экипажа есть право на четыре ошибки."
+      },
+      {
+       "note": "Если ответ верный",
+       "text": "Абсолютно верно. Куклодинг. Вписываю этот производственный метод в годовой отчёт — прямо под вашими фамилиями."
+      },
+      {
+       "note": "",
+       "text": "Четыре промаха. Вы даже собственную основную профессию две тысячи двадцать шестого года не смогли собрать по буквам. Правильное слово — куклодинг."
+      }
+     ],
+     "n": 107,
+     "image": {
+      "file": "art-brief/r2blur-12501d62.webp",
+      "width": 1120,
+      "height": 224
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R22-STORY",
+   "title": "После рубрики · Загадка Вики о работе с Клодом",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R22-STORY",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Виктория Фесенко однажды так и спросила: «как называется когда клод работает, а ты смотришь?» И сама ответила: «-куклодинг». Через сорок две секунды Максим Мамусин: «С детства куклод»."
+      }
+     ],
+     "n": 108,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R23",
+   "title": "Финальный вопрос · Письма, которые запомнил Павел",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R23.game",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Последний конкурс. Тринадцатого ноября Клод упал полностью, и в канале Фан началась паника. Лекс требовал объяснить, как люди жили до агентов и куда теперь писать, чтобы кто-то делал его работу — а заодно признался, что при каждом сбое судорожно проверяет почту на бан. И тогда Павел поставил точный диагноз. Присылайте версии. Одинаковые соберём вместе, окончательный ответ назовёт ведущий."
+      }
+     ],
+     "n": 109,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "context.NY-R23",
+     "status": "overlay",
+     "source": "r3blur.webp",
+     "label": "",
+     "under": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "Вопрос",
+       "text": "Внимание, вопрос, господа знатоки. Какой единственный сервис, по признанию Павла Самойленко, раньше был способен вызывать у него точно такой же ПТСР своими письмами? Дайте один окончательный ответ."
+      },
+      {
+       "note": "Если ответ верный",
+       "text": "Ответ верный, господа знатоки. Госуслуги. Признаю: тягаться с древней земной бюрократией по уровню кортизола непросто даже мне."
+      },
+      {
+       "note": "",
+       "text": "Внимание, правильный ответ: Госуслуги."
+      }
+     ],
+     "n": 110,
+     "image": {
+      "file": "art-brief/r3blur-a4eea0b4.webp",
+      "width": 1280,
+      "height": 224
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-R23-STORY",
+   "title": "После рубрики · Письма, которые запомнил Павел",
+   "shots": [
+    {
+     "id": "ny.frame.NY-R23-STORY",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Ответы приняты. Киноакадемия, оглашайте результат!"
+      }
+     ],
+     "n": 111,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-SCORE-0",
+   "title": "Итоги · если правильных ответов 0",
+   "shots": [
+    {
+     "id": "OSCAR.NY-SCORE-0.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итак, общий результат Playbox. Ноль из трёх."
+      }
+     ],
+     "n": 112,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-0.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "У меня один вопрос к отделу кадров. На собеседовании вы им тоже сами подсказывали?"
+      }
+     ],
+     "n": 113,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-0.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?"
+      }
+     ],
+     "n": 114,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-SCORE-1",
+   "title": "Итоги · если правильных ответов 1",
+   "shots": [
+    {
+     "id": "OSCAR.NY-SCORE-1.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итак, общий результат Playbox. Одно очко из трёх."
+      }
+     ],
+     "n": 115,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-1.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Одного не хватило. Слышу, как по всему залу пошло «а я ведь говорил». Ну вот сейчас-то вы все, блядь, знатоки."
+      }
+     ],
+     "n": 116,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-1.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?"
+      }
+     ],
+     "n": 117,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-SCORE-2",
+   "title": "Итоги · если правильных ответов 2",
+   "shots": [
+    {
+     "id": "OSCAR.NY-SCORE-2.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итак, общий результат Playbox. Два очка из трёх."
+      }
+     ],
+     "n": 118,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-2.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Ровно столько, сколько было в техническом задании. Ещё полбалла — и пришлось бы объяснять, за чей счёт."
+      }
+     ],
+     "n": 119,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-2.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?"
+      }
+     ],
+     "n": 120,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-SCORE-3",
+   "title": "Итоги · если правильных ответов 3",
+   "shots": [
+    {
+     "id": "OSCAR.NY-SCORE-3.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итак, общий результат Playbox. Три из трёх."
+      }
+     ],
+     "n": 121,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-3.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Проверил, кто голосовал. Проверил, кто писал вопросы. Теперь проверяю, кто дал вам доступ к моему конверту."
+      }
+     ],
+     "n": 122,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-3.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?"
+      }
+     ],
+     "n": 123,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-END-GOOD",
+   "title": "Вручение · если счёт высокий",
+   "shots": [
+    {
+     "id": "OSCAR.NY-END-GOOD.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Вскрываю. В номинации «Лучший актёрский ансамбль» Оскар получает… вся студия Playbox!"
+      }
+     ],
+     "n": 124,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-END-GOOD.2.frame",
+     "status": "sketch",
+     "source": "sb_end_good_2.svg",
+     "label": "",
+     "lines": [
+      {
+       "note": "",
+       "text": "В руках у него Особая Новогодняя Печенька. Да, одна. На всю студию. Вы бюджет одного плейбла на столько специалистов делить умудряетесь. Уж печеньку как-нибудь поделим."
+      }
+     ],
+     "n": 125,
+     "image": {
+      "file": "art-brief/sb_end_good_2-eeccf8a0.svg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-END-GOOD.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Так. Я сейчас сказал «поделим»? Ладно. Оставьте мне крошку."
+      }
+     ],
+     "n": 126,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-END-NEUTRAL",
+   "title": "Вручение · если счёт средний",
+   "shots": [
+    {
+     "id": "OSCAR.NY-END-NEUTRAL.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Секунду. Одно очко из трёх. А если округлить? Нет. А переработки вы учли?"
+      }
+     ],
+     "n": 127,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-END-NEUTRAL.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Слушайте, давайте поставим задаче «Готово», а недостающее очко перенесём на январь. Я у вас в Notion такое видел."
+      }
+     ],
+     "n": 128,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-END-NEUTRAL.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Отклонили. Впервые в жизни я спорил с бухгалтерией на вашей стороне."
+      }
+     ],
+     "n": 129,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-END-NEUTRAL.4.frame",
+     "status": "sketch",
+     "source": "sb_end_neu_4.svg",
+     "label": "",
+     "lines": [
+      {
+       "note": "",
+       "text": "Приз зрительских симпатий получает Playbox! Оскар с золотым дилдо."
+      }
+     ],
+     "n": 130,
+     "image": {
+      "file": "art-brief/sb_end_neu_4-e3af1130.svg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-END-NEUTRAL.5.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "А заявку на печеньку я всё-таки оставлю открытой."
+      }
+     ],
+     "n": 131,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-END-BAD",
+   "title": "Вручение · если счёт низкий",
+   "shots": [
+    {
+     "id": "OSCAR.NY-END-BAD.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Я трижды проверил результаты. Потом правильные ответы. Потом список людей, которым мы разослали ссылку на игру."
+      }
+     ],
+     "n": 132,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-END-BAD.2.frame",
+     "status": "sketch",
+     "source": "sb_end_bad_2.svg",
+     "label": "",
+     "lines": [
+      {
+       "note": "",
+       "text": "Всё сходится. За смелость принятых решений всей студии Playbox вручается Оскар с золотым дилдо."
+      }
+     ],
+     "n": 133,
+     "image": {
+      "file": "art-brief/sb_end_bad_2-7c0e1738.svg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-END-BAD.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Бухгалтерия просит до понедельника решить, на чей баланс его ставить. Ворон, Эдик, руки опустите. Я ещё помню начало вечера."
+      }
+     ],
+     "n": 134,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-TOAST",
+   "title": "Слово Лорда",
+   "shots": [
+    {
+     "id": "OSCAR.NY-TOAST.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Подождите. Я ведь в начале вечера задал вам один вопрос. Как вы, блядь, при всём этом умудряетесь выпускать игры? Кажется, я нашёл ответ."
+      }
+     ],
+     "n": 135,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-TOAST.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "В сентябре Павел Самойленко написал в общий чат. Нужно проверить, как игра выглядит на новом айфоне."
+      }
+     ],
+     "n": 136,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-TOAST.3.frame",
+     "status": "sketch",
+     "source": "sb_toast_03.svg",
+     "label": "",
+     "lines": [
+      {
+       "note": "",
+       "text": "Павел Самойленко: «у нас есть бояре с iPhone 17?»"
+      }
+     ],
+     "n": 137,
+     "image": {
+      "file": "art-brief/sb_toast_03-fb7f3b5c.svg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-TOAST.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_maksim.jpg",
+     "label": "Максим Мамусин · За столиком в зале",
+     "lines": [
+      {
+       "note": "",
+       "text": "Через шесть минут Максим Мамусин уже отписался: «Хз, на 17 про макс тоже вроде ок»."
+      }
+     ],
+     "n": 138,
+     "image": {
+      "file": "art-brief/ny_oscar_maksim-54937863.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-TOAST.5.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Паша просит ещё кое-что посмотреть. И тут выясняется, что у Макса вообще нет семнадцатого айфона."
+      }
+     ],
+     "n": 139,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-TOAST.6.frame",
+     "status": "sketch",
+     "source": "sb_toast_06.svg",
+     "label": "",
+     "lines": [
+      {
+       "note": "",
+       "text": "Максим Мамусин: «А я не смогу, я батю просил)) у меня тапок 12 про макс»"
+      }
+     ],
+     "n": 140,
+     "image": {
+      "file": "art-brief/sb_toast_06-c40a01f3.svg",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-TOAST.7.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Понимаете? Человек мог просто написать «у меня нет». А вместо этого у нас в отделе тестирования успел поработать его батя."
+      }
+     ],
+     "n": 141,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-TOAST.8.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
+     "lines": [
+      {
+       "note": "",
+       "text": "Я весь вечер пытался понять, кто с кем в одной группе. А тут у вас человек даже в студии не числится. И всё равно помог."
+      }
+     ],
+     "n": 142,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-TOAST.9.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Вот как у вас это работает. Кто-то пишет в пустоту «народ, есть минутка?». И у кого-то она находится. Даже когда её, блядь, нет."
+      }
+     ],
+     "n": 143,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-TOAST.10.frame",
+     "status": "ready",
+     "source": "ny_oscar_poster_2027.jpg",
+     "label": "С Новым 2027 годом! · ИИ-Лорд и Бокси",
+     "lines": [
+      {
+       "note": "",
+       "text": "В следующем году я вас ещё прожарю. А сегодня просто спасибо. За тех, кто откликается. За вас. С Новым годом, Playbox! Вы охуенные."
+      }
+     ],
+     "n": 144,
+     "image": {
+      "file": "art-brief/ny_oscar_poster_2027-24237889.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-TOLYA",
+   "title": "Слово Толе · Новый год",
+   "shots": [
+    {
+     "id": "OSCAR.NY-TOLYA.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_tolya.jpg",
+     "label": "Анатолий Щербаков · На сцене",
+     "lines": [
+      {
+       "note": "",
+       "text": "С прошлым разобрались. Осталось выяснить, что Толя уже успел пообещать клиентам на следующий год. Толь, тебе слово."
+      }
+     ],
+     "n": 145,
+     "image": {
+      "file": "art-brief/ny_oscar_tolya-1e9664c0.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-WISH",
+   "title": "После тоста",
+   "shots": [
+    {
+     "id": "OSCAR.NY-WISH.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Толь, только одна просьба. Когда будешь загадывать желание под бой курантов, помни, пожалуйста, что исполнять его потом нам."
+      }
+     ],
+     "n": 146,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-POST",
+   "title": "После титров",
+   "shots": [
+    {
+     "id": "NY-POST.black",
+     "status": "none",
+     "source": "",
+     "label": "",
+     "lines": [
+      {
+       "note": "",
+       "text": "Так…"
+      },
+      {
+       "note": "",
+       "text": "А кто, блядь, первого января поставил дейлик?"
+      }
+     ],
+     "n": 147
+    }
+   ]
+  }
+ ]
+}

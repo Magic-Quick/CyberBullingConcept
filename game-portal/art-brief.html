@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06030d">
+  <title>Playbox · ТЗ на арт</title>
+  <link rel="stylesheet" href="portal.css?v=art1">
+  <link rel="stylesheet" href="art-brief.css?v=art1">
+</head>
+<body>
+  <main class="brief">
+    <header class="masthead">
+      <a href="./index.html"><img class="brand-logo" src="playbox/logo.svg" alt="Playbox"></a>
+      <span class="party-title">Новогодний Оскар Playbox</span>
+      <a class="edition" href="./index.html">На главную</a>
+    </header>
+    <h1>ТЗ на арт</h1>
+    <p class="lead">Весь сценарий по порядку: что говорит Лорд и какой кадр в этот момент на экране</p>
+    <div class="filters" role="group" aria-label="Какие кадры показать">
+      <button type="button" data-filter="all" aria-pressed="true">Все <b></b></button>
+      <button type="button" data-filter="sketch" aria-pressed="false">Нужен арт <b></b></button>
+      <button type="button" data-filter="commented" aria-pressed="false">Комментарии <b></b></button>
+    </div>
+    <p class="notice" id="notice" role="status" hidden></p>
+    <div id="strip"><p class="empty">Загружаю сценарий…</p></div>
+    <section id="orphans" hidden>
+      <h2>Комментарии к прежним кадрам</h2>
+      <p class="hint">Этих кадров в сценарии уже нет, комментарии сохранены.</p>
+      <div class="comments"></div>
+    </section>
+  </main>
+  <script type="module" src="art-brief.mjs?v=art1"></script>
+</body>
+</html>
