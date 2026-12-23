@@ -1,7 +1,7 @@
 import { recordPoll, portrait, awardText } from './shared/oscar-polls.mjs?v=oscar65';
 import { LiveGameTransport } from './shared/transport.mjs?v=save1';
 import { TEAMS, NO_TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny51';
-import { showHistory } from './shared/history.mjs?v=save1';
+import { showHistory } from './shared/history.mjs?v=replay1';
 import { groupsReady } from './shared/engine.mjs?v=save1';
 import { drawGroups } from './shared/groups_card.mjs?v=oscar70';
 
@@ -165,8 +165,8 @@ function offerResume(snap) {
     dialog.remove();
     renderSnapshot(currentSnapshot);
   };
-  add('button', 'Продолжить игру', { type: 'button', className: 'btn btn-primary', onclick: close });
-  add('button', 'Начать заново', { type: 'button', className: 'btn', async onclick() {
+  add('button', 'Продолжить игру', { type: 'button', title: 'Вернуться на то же место с очками и игроками', className: 'btn btn-primary', onclick: close });
+  add('button', 'Начать заново', { type: 'button', title: 'Стереть очки, группы и победителей', className: 'btn', async onclick() {
     if (!confirm('Начать заново? Сохранённые очки, группы и победители будут удалены.')) return;
     clearFilmPosition();
     await transport.hostAction('reset_session', { keepPlayers: true, connectedOnly: true });
@@ -293,7 +293,7 @@ async function loadContest(kind) {
   if (contest || contestLoading) return;
   contestLoading = true;
   try {
-    const { openContest } = await import('./contests/live/host.mjs?v=save1');
+    const { openContest } = await import('./contests/live/host.mjs?v=replay1');
     contest = await openContest({
       room: transport.room, kind, teams: TEAMS, isFree: canStageContest,
       stageRoot: contestStage, controlsRoot: document.getElementById('contestControls'),
@@ -1178,7 +1178,7 @@ function renderStage(snap) {
             playsinline
             preload="auto"
           ></video>
-          <button class="btn btn-primary intro-splash-continue" id="lobbyStartShowBtn" type="button">Начать</button>
+          <button class="btn btn-primary intro-splash-continue" id="lobbyStartShowBtn" type="button" title="Начать церемонию для всех участников">Начать</button>
         </div>
       `;
       document.getElementById('lobbyStartShowBtn')?.addEventListener('click', () => {
@@ -1307,15 +1307,15 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
   buttons.className = 'dock-group';
   buttons.id = 'groupPlaybackControls';
   document.getElementById('hostAdminBar').prepend(buttons);
-  const button = (text, onclick) => Object.assign(buttons.appendChild(document.createElement('button')),
-    { type:'button', textContent:text, onclick, className:'btn btn-sm' });
+  const button = (text, title, onclick) => Object.assign(buttons.appendChild(document.createElement('button')),
+    { type:'button', textContent:text, title, onclick, className:'btn btn-sm' });
   if (late) {
     const count=document.createElement('span');
     count.textContent='Не успели выбрать: '+late;
     buttons.append(count);
   }
-  const nextBtn = button('Следующая группа', () => talk.next());
-  const finishBtn = button('Закончить рубрику', finish);
+  const nextBtn = button('Следующая группа', 'Перейти дальше, не дослушивая Лорда', () => talk.next());
+  const finishBtn = button('Закончить рубрику', 'Пропустить оставшиеся группы и вернуться к фильму', finish);
 
   const captions = doc.querySelector('.chronicles-captions');
   const subtitles = new MutationObserver(() => drawing.say(captions.textContent));
@@ -1359,6 +1359,7 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
       if (!finished) {
         nextBtn.remove();
         finishBtn.textContent = 'Продолжить';
+        finishBtn.title = 'Закрыть итоги и вернуться к фильму';
         await new Promise((resolve) => { release = resolve; timer = setTimeout(resolve, Math.max(8000, drawing.remaining())); });
       }
       finished = true;

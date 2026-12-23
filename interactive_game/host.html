@@ -23,7 +23,7 @@
       </div>
 
       <div class="host-meta">
-        <button class="btn btn-sm" id="copyPlayLinkBtn" disabled type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="btn-label">Ссылка для участников</span></button>
+        <button class="btn btn-sm" id="copyPlayLinkBtn" title="Скопировать ссылку для входа участников" disabled type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="btn-label">Ссылка для участников</span></button>
         <button class="btn btn-sm" id="muteBtn" type="button" hidden>Звук: ВКЛ</button>
         <label class="btn btn-sm admin-toggle-label" title="Показать или скрыть нижнюю панель администратора">
           <input type="checkbox" id="adminPanelToggle" checked>
@@ -65,7 +65,7 @@
       </div>
       <div class="ny-frame-overlay" aria-hidden="true"></div>
       <div id="bar" hidden>
-        <button id="play" type="button" aria-label="Воспроизвести"></button>
+        <button id="play" type="button" title="Воспроизвести" aria-label="Воспроизвести"></button>
         <button id="prev" type="button" title="Предыдущая реплика"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 4v16L8 12zM7 4H4v16h3z"/></svg></button>
         <button id="next" type="button" title="Следующая реплика"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 4v16l13-8zM17 4h3v16h-3z"/></svg></button>
         <time id="elapsed">00:00</time>
@@ -90,11 +90,11 @@
             <div class="sidebar-section-title">Участники в игре</div>
             <div class="teams-controls" id="teamControls" role="group" aria-label="Число команд" hidden>
               <span class="mono">Команд:</span>
-              <button class="btn btn-sm" data-team-count="2" type="button">2</button>
-              <button class="btn btn-sm" data-team-count="3" type="button">3</button>
-              <button class="btn btn-sm" data-team-count="4" type="button">4</button>
-              <button class="btn btn-sm" data-team-count="1" type="button">Без команд</button>
-              <button class="btn btn-sm" id="shuffleTeamsBtn" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span class="btn-label">Перемешать</span></button>
+              <button class="btn btn-sm" data-team-count="2" title="Разделить участников на 2 команды" type="button">2</button>
+              <button class="btn btn-sm" data-team-count="3" title="Разделить участников на 3 команды" type="button">3</button>
+              <button class="btn btn-sm" data-team-count="4" title="Разделить участников на 4 команды" type="button">4</button>
+              <button class="btn btn-sm" data-team-count="1" title="Все играют вместе, без командного счёта" type="button">Без команд</button>
+              <button class="btn btn-sm" id="shuffleTeamsBtn" title="Распределить участников по командам случайно" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span class="btn-label">Перемешать</span></button>
             </div>
             <span class="teams-hint" id="teamsHint">Клик по участнику переносит его в другую команду</span>
           </div>
@@ -132,28 +132,28 @@
     <aside class="host-admin-bar" id="hostAdminBar" aria-label="Панель администратора">
       <div class="dock-group">
         <span class="mono admin-bar-title">АДМИН</span>
-        <button class="btn btn-sm btn-primary" id="adminSolveBtn" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="btn-label">Дать правильный ответ</span></button>
-        <button class="btn btn-sm" id="teamTotalsBtn" type="button" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span class="btn-label">Итоги команд</span></button>
-        <button class="btn btn-sm" id="historyBtn" type="button" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="btn-label">История</span></button>
-        <button class="btn btn-sm" id="contestBtn" type="button" aria-expanded="false" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span class="btn-label">Конкурсы</span></button>
+        <button class="btn btn-sm btn-primary" id="adminSolveBtn" title="Засчитать верный ответ и продолжить фильм" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="btn-label">Дать правильный ответ</span></button>
+        <button class="btn btn-sm" id="teamTotalsBtn" title="Показать залу счёт команд. Доступно между вопросами" type="button" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span class="btn-label">Итоги команд</span></button>
+        <button class="btn btn-sm" id="historyBtn" title="Группы и победители конкурсов за эту игру" type="button" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="btn-label">История</span></button>
+        <button class="btn btn-sm" id="contestBtn" title="Запустить конкурс вручную. Доступно между вопросами" type="button" aria-expanded="false" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span class="btn-label">Конкурсы</span></button>
         <span class="dock-group" id="contestMenu" hidden>
-          <button class="btn btn-sm" data-contest="pixel" type="button">Пиксель-арт</button>
-          <button class="btn btn-sm" hidden data-contest="standup" type="button">Стендап</button>
+          <button class="btn btn-sm" data-contest="pixel" title="Участники рисуют на пультах, потом выбирают лучший рисунок" type="button">Пиксель-арт</button>
+          <button class="btn btn-sm" hidden data-contest="standup" title="Участники присылают шутки, потом выбирают лучшую" type="button">Стендап</button>
         </span>
         <div class="dock-group" id="contestControls"></div>
       </div>
       <div class="dock-group">
         <span class="badge badge-cyan" id="playersBadge">Онлайн: 0</span>
         <div class="score-control" role="group" aria-label="Общий счёт">
-          <button class="btn btn-sm" id="scoreMinus" aria-label="Убавить очко" type="button" disabled>−</button>
+          <button class="btn btn-sm" id="scoreMinus" title="Убрать очко из общего счёта" aria-label="Убавить очко" type="button" disabled>−</button>
           <span id="scoreBadge" class="mono" aria-live="polite">Очки: 0</span>
-          <button class="btn btn-sm" id="scorePlus" aria-label="Добавить очко" type="button" disabled>+</button>
+          <button class="btn btn-sm" id="scorePlus" title="Добавить очко в общий счёт" aria-label="Добавить очко" type="button" disabled>+</button>
         </div>
       </div>
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=oscar118"></script>
-  <script type="module" src="shared/playbox-player.mjs?v=oscar118"></script>
+  <script type="module" src="host.mjs?v=replay1"></script>
+  <script type="module" src="shared/playbox-player.mjs?v=replay1"></script>
 </body>
 </html>

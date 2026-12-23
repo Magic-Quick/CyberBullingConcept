@@ -5,7 +5,7 @@
 import { createContest, hostView } from '../core/contest-core.mjs?v=ny51';
 import { createHostBridge } from '../core/host-bridge.mjs?v=ny51';
 import { themeConfig } from '../core/theme.mjs?v=ny51';
-import { recordContest } from '../../shared/history.mjs?v=save1';
+import { forgetContest, recordContest } from '../../shared/history.mjs?v=replay1';
 import { PLUGINS, theme } from './rules.mjs?v=ny51';
 
 const RESUME_MS = 8000;       // remotes need a moment to come back after a host reload
@@ -55,6 +55,15 @@ export function connectContest(room, kind = null, { clock = Date.now, timers = g
       if (room.state.contest !== saved) return;
       delete room.state.contest;
       room.publish();
+    },
+    // The same contest from the start, on the same topic. The caller connects
+    // again; the new key makes every remote drop its old work.
+    restart() {
+      this.detach();
+      if (room.state.contest !== saved) return;
+      forgetContest(room.state, key);
+      const at = clock();
+      room.state.contest = { key: at.toString(36), data: createContest(PLUGINS[data.id], { seed: at, now: at, config: data.config }), pub: null };
     },
     detach() {
       bridge.stop();

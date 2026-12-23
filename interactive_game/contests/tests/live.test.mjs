@@ -214,3 +214,28 @@ test('нейтральная тема полная и без скобок-заг
     return value;
   });
 });
+
+test('переиграть: та же тема, чистый холст, прежний победитель уходит из истории', () => {
+  const room = openRoom();
+  startPrologue(room.state);
+  const people = crowd(room, 3);
+  const { link, time } = start(room, 'pixel');
+  people.forEach((p, i) => assert.ok(p.contest({ type: 'submit', payload: { px: px(i) } }).ok));
+  while (link.bridge.contest.phase !== 'reveal') assert.ok(link.bridge.hostAction({ type: 'next' }).ok);
+  assert.equal(room.state.history.length, 1);
+  const { topic } = link.bridge.contest.config;
+
+  link.restart();
+  const again = connectContest(room, null, { clock: () => time.now() + 1, timers: time.timers });
+  assert.equal(again.bridge.contest.phase, 'ready');
+  assert.equal(room.last.contest.phase, 'ready', 'сцена занята, фильм ждёт');
+  assert.equal(again.bridge.contest.config.topic, topic);
+  assert.deepEqual(again.bridge.contest.entries, []);
+  assert.equal(room.state.history.length, 0);
+
+  again.bridge.hostAction({ type: 'open' });
+  assert.deepEqual(people[0].task().mine, []);
+  assert.ok(people[0].contest({ type: 'submit', payload: { px: px(5) } }).ok);
+  again.end();
+  assert.ok(!('contest' in room.publish()));
+});

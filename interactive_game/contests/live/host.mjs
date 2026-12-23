@@ -1,11 +1,11 @@
 // The contest on the host page. host.mjs loads this file on the first start
 // only and gives it two empty elements: the stage and a strip on the panel.
 
-import { mountHostControls } from '../core/host-controls.mjs?v=ny51';
+import { mountHostControls } from '../core/host-controls.mjs?v=replay1';
 import { mountPixelHost } from '../pixel/host-view.mjs?v=ny62';
 import { mountStandupHost, createStageState } from '../standup/host-view.mjs?v=ny51';
 import { createVoice } from '../standup/voice.mjs?v=ny51';
-import { connectContest } from './link.mjs?v=save1';
+import { connectContest } from './link.mjs?v=replay1';
 import { loadStyles } from './styles.mjs?v=ny51';
 import { theme } from './rules.mjs?v=ny62';
 
@@ -14,40 +14,46 @@ import { theme } from './rules.mjs?v=ny62';
 export async function openContest({ room, kind, stageRoot, controlsRoot, teams, isFree }) {
   await loadStyles();
   if (kind && !isFree()) return null;             // a question began while the files were loading
-  const link = connectContest(room, kind);
-  const { bridge, view } = link;
-  const standup = link.kind === 'standup';
-  const reading = standup ? createStageState() : null;
-  const voice = standup ? createVoice() : null;
-  const options = { getView: view, theme, teams, playerCount: () => room.online().size };
+  let unmount = mount(connectContest(room, kind));
+  return { destroy: () => unmount() };
 
-  const stage = standup
-    ? mountStandupHost(stageRoot, { ...options, stage: reading })
-    : mountPixelHost(stageRoot, options);
-  const controls = mountHostControls(controlsRoot, {
-    getView: view, theme, stage: reading,
-    bridge: {
-      contest: bridge.contest,
-      hostAction(action) {
-        if (action.type !== 'finish') voice?.stop();
-        const res = bridge.hostAction(action);
-        if (bridge.contest.phase === 'done') link.end();
-        return res;
+  function mount(link) {
+    const { bridge, view } = link;
+    const standup = link.kind === 'standup';
+    const reading = standup ? createStageState() : null;
+    const voice = standup ? createVoice() : null;
+    const options = { getView: view, theme, teams, playerCount: () => room.online().size };
+
+    const stage = standup
+      ? mountStandupHost(stageRoot, { ...options, stage: reading })
+      : mountPixelHost(stageRoot, options);
+    const controls = mountHostControls(controlsRoot, {
+      getView: view, theme, stage: reading,
+      bridge: {
+        contest: bridge.contest,
+        hostAction(action) {
+          if (action.type !== 'finish') voice?.stop();
+          const res = bridge.hostAction(action);
+          if (bridge.contest.phase === 'done') link.end();
+          return res;
+        },
       },
-    },
-    onRead: voice && (entry => voice.speak(entry)),
-    topics: standup ? null : theme.pixel.prompts,
-    canAdvance: () => !view().bg || isFree(),
-  });
-  if (standup && bridge.contest.phase === 'ready') bridge.hostAction({ type: 'open' });
+      onReplay() {
+        link.restart();
+        unmount();
+        unmount = mount(connectContest(room));
+      },
+      onRead: voice && (entry => voice.speak(entry)),
+      topics: standup ? null : theme.pixel.prompts,
+      canAdvance: () => !view().bg || isFree(),
+    });
+    if (standup && bridge.contest.phase === 'ready') bridge.hostAction({ type: 'open' });
 
-  return {
-    key: link.key,
-    destroy() {
+    return () => {
       voice?.dispose();
       controls.destroy();
       stage.destroy();
       link.detach();
-    },
-  };
+    };
+  }
 }

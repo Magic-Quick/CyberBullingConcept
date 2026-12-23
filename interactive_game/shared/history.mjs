@@ -25,13 +25,15 @@ export function recordNickname(state, id, nickname) {
 /** `view` is hostView of a contest in its reveal: the author's name is there only if it may be shown. */
 export function recordContest(state, key, view, topic = '') {
   const id = 'contest:' + key;
-  if (!view.winner) {
-    state.history = (state.history || []).filter((e) => e.id !== id); // the only work was hidden by the host
-    return;
-  }
+  if (!view.winner) return forgetContest(state, key); // the only work was hidden by the host
   const { authorName, votes, px, text } = view.winner;
   const at = state.history?.find((e) => e.id === id)?.at ?? Date.now();
   keep(state, { id, type: 'contest', at, title: topic, winner: { authorName, votes, px, text } });
+}
+
+/** The host plays the contest again: its first winner no longer counts. */
+export function forgetContest(state, key) {
+  state.history = (state.history || []).filter((e) => e.id !== 'contest:' + key);
 }
 
 export async function showHistory(entries) {

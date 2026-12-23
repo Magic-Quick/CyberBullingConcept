@@ -429,7 +429,8 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
 
     const playing = Boolean(movie.isPlaying);
     $('play').classList.toggle('pause', playing);
-    $('play').setAttribute('aria-label', playing ? 'Пауза' : 'Воспроизвести');
+    $('play').title = playing ? 'Пауза' : 'Воспроизвести';
+    $('play').setAttribute('aria-label', $('play').title);
     $('sound').classList.toggle('off', Boolean(movie.audio?.muted));
     $('cc').classList.toggle('off', !movie.cc);
     updatePanel(playing);
