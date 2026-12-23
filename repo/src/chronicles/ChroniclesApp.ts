@@ -409,7 +409,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V109':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V111':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -491,26 +491,36 @@ export class ChroniclesApp {
     const label=this.project.id==='chronicles-new-year-2027'?'Начать':'Начать просмотр';
     this.showOverlay(label,()=>this.start());
     if(this.project.id!=='chronicles-new-year-2027')return;
+    this.showSleighVideo();
+    // The host page looks for this class to press the very first button by itself.
+    this.overlay.classList.add('intro-sleigh');
+  }
+  /** Looping Lord-on-a-sleigh splash behind the overlay button. */
+  private showSleighVideo():void{
     const video=document.createElement('video');
     video.className='intro-sleigh-video';
     video.src='../../interactive_game/shared/theme-newyear/intro-sleigh-loop.mp4?v=ny83';
     video.poster='../../interactive_game/shared/theme-newyear/intro-sleigh-poster.jpg?v=ny83';
     video.autoplay=true;video.loop=true;video.muted=true;video.playsInline=true;video.preload='auto';
     this.overlay.prepend(video);
-    this.overlay.classList.add('intro-sleigh');
+    this.overlay.classList.add('sleigh-splash');
     void video.play().catch(()=>{});
   }
+  private clearSleighVideo():void{
+    this.overlay.classList.remove('intro-sleigh','sleigh-splash');
+    const video=this.overlay.querySelector<HTMLVideoElement>('.intro-sleigh-video');
+    video?.pause();video?.remove();
+  }
   private showOverlay(label:string,action:()=>void):void{
-    this.overlay.classList.remove('host-frame','intro-sleigh');
+    this.overlay.classList.remove('host-frame');
+    this.clearSleighVideo();
     this.overlay.querySelector('.host-picture')?.remove();
-    this.overlay.querySelector<HTMLVideoElement>('.intro-sleigh-video')?.pause();
-    this.overlay.querySelector('.intro-sleigh-video')?.remove();
     this.overlayButton.removeAttribute('title');
     this.overlayButton.textContent=label;this.overlayButton.onclick=action;
     this.overlayButton.disabled=false;this.overlay.hidden=false;
   }
   private message(text:string):void{this.status.textContent=text;}
-  private cancel(preserveJingles=false,preserveAmbience=false):void{if(this.stop&&this.stopState.has(this.stop.id)&&this.stopState.get(this.stop.id)!=='Пройдено')this.stopState.set(this.stop.id,'Пропущено');this.epoch++;this.audio.stop(preserveJingles,preserveAmbience);this.queue=[];this.queueDone=undefined;this.segmentId=undefined;this.segmentEnd=undefined;this.manualDone=undefined;this.missing.hidden=true;this.manual=false;this.gameView.hidden=true;this.overlay.classList.remove('intro-sleigh');this.overlay.querySelector<HTMLVideoElement>('.intro-sleigh-video')?.pause();this.overlay.querySelector('.intro-sleigh-video')?.remove();this.overlay.hidden=true;this.captions.textContent='';this.layers.forEach(n=>n.remove());this.layers.clear();}
+  private cancel(preserveJingles=false,preserveAmbience=false):void{if(this.stop&&this.stopState.has(this.stop.id)&&this.stopState.get(this.stop.id)!=='Пройдено')this.stopState.set(this.stop.id,'Пропущено');this.epoch++;this.audio.stop(preserveJingles,preserveAmbience);this.queue=[];this.queueDone=undefined;this.segmentId=undefined;this.segmentEnd=undefined;this.manualDone=undefined;this.missing.hidden=true;this.manual=false;this.gameView.hidden=true;this.clearSleighVideo();this.overlay.hidden=true;this.captions.textContent='';this.layers.forEach(n=>n.remove());this.layers.clear();}
   private start():void{this.previewEnding=undefined;if(this.phase!=='idle'){document.dispatchEvent(new Event('oscar-restart'));this.solved.clear();this.extraScore=0;this.lastAnswered=undefined;}this.refreshTimeline();this.stopState.clear();this.preview=false;this.playing=true;this.last=performance.now();this.route=0;this.enterRoute(0);}
   private enterRoute(index:number,preserveJingles=false):void{
     this.wakeHud();this.transitionSound=undefined;
@@ -556,6 +566,7 @@ export class ChroniclesApp {
         picture.alt=stop.hostCue?.split(' · Продолжить')[0]??'';
         picture.src=url;
         this.overlay.prepend(picture);
+        this.clearSleighVideo();
         this.overlay.classList.add('host-frame');
       }
     }
@@ -570,10 +581,12 @@ export class ChroniclesApp {
         }
         this.playing=true;this.last=performance.now();next();
       }
-    });this.render();
+    });
+    if(this.project.id==='chronicles-new-year-2027')this.showSleighVideo();
+    this.render();
   }
   private beginGame(preserveJingles=false):void{
-    if(!this.stop)return;this.playing=true;this.last=performance.now();this.overlay.hidden=true;this.audio.stop(preserveJingles,true);this.phase='game_intro';this.sceneId=this.stop.gameSceneId;this.round=new GameRound(this.stop.game);this.gameResult=undefined;this.stopState.set(this.stop.id,'В игре');this.answer.value='';
+    if(!this.stop)return;this.playing=true;this.last=performance.now();this.clearSleighVideo();this.overlay.hidden=true;this.audio.stop(preserveJingles,true);this.phase='game_intro';this.sceneId=this.stop.gameSceneId;this.round=new GameRound(this.stop.game);this.gameResult=undefined;this.stopState.set(this.stop.id,'В игре');this.answer.value='';
     this.gameView.dataset.runId=globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random()}`;
     this.gameView.dataset.gameId=this.stop.id;this.gameView.toggleAttribute('data-groups',Boolean(this.stop.game.groups));this.voteBar.hidden=true;
     this.tieLeaders=[];this.tieAnnounced=false;
@@ -604,6 +617,8 @@ export class ChroniclesApp {
     if(!this.stop||!this.round||!['game_intro','game_wait','reaction'].includes(this.phase))return;
     const intro=this.phase==='game_intro',reveal=gamePresentation(this.project,this.stop,this.time),waiting=this.phase==='game_wait';
     this.gameView.hidden=intro&&!reveal.visible;
+    // The darkening behind the answers waits for the first of them.
+    this.gameView.dataset.answers=intro&&this.stop.game.kind==='choice'&&!reveal.options.some(Boolean)?'pending':'shown';
     this.choices.querySelectorAll('button').forEach((b,i)=>{
       const visible=!intro||reveal.options[i]===true;
       b.classList.toggle('is-unrevealed',!visible);b.setAttribute('aria-hidden',String(!visible));
