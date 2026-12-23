@@ -74,7 +74,7 @@ test('pixel: full show with 40 players, Elo duels and a 60 s buzzer', () => {
 
   assert.equal(c.phase, 'finale');
   assert.equal(c.finaleOpen, true);
-  assert.equal(c.finalists.length, 4, 'top 10% of 40, at least 3');
+  assert.equal(c.finalists.length, 6, 'top 10% of 40, at least 6');
   assert.equal(c.finalists[0], star);
   for (const p of players) {
     const pick = p.id === 'p7' ? c.finalists[1] : star;
@@ -83,7 +83,7 @@ test('pixel: full show with 40 players, Elo duels and a 60 s buzzer', () => {
   assert.equal(c.phase, 'reveal');
   assert.equal(c.winner.id, star);
   assert.equal(c.winner.authorName, 'Игрок 7');
-  assert.equal(sharedView(c).results.length, 4);
+  assert.equal(sharedView(c).results.length, 6);
 });
 
 test('pixel: timers alone carry a small game to the end', () => {

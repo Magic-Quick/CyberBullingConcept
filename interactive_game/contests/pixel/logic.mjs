@@ -58,7 +58,8 @@ export default {
     return paintedCount(entry.payload.px, config.backgroundIndex) >= config.minPixels;
   },
 
+  // Six at least: the duels rank roughly, and with three the best drawing often missed the final.
   finalistCount(entryCount, playerCount) {
-    return Math.min(entryCount, Math.min(10, Math.max(3, Math.ceil(playerCount * 0.1))));
+    return Math.min(entryCount, Math.min(10, Math.max(6, Math.ceil(playerCount * 0.1))));
   },
 };

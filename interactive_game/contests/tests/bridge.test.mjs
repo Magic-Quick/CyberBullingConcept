@@ -58,7 +58,7 @@ test('bridge + 40 remotes: pixel contest end to end, drafts throttled, budget ke
   for (const p of players) {
     const c = sim.clients.get(p.id);
     const finalists = c.view().shared.finalists;
-    assert.equal(finalists.length, 4, 'finalists arrive once, to everyone');
+    assert.equal(finalists.length, 6, 'finalists arrive once, to everyone');
     c.finalVote(p.id === 'p7' ? finalists[1].id : star);
   }
   await settle();
