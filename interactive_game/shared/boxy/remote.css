@@ -23,20 +23,29 @@
   background:radial-gradient(ellipse at 50% 24%,#192447,#070e23 52%,#050917 83%);
   font-family:"Segoe UI",Arial,sans-serif;
 }
-#registerView .screen-body, .screen[data-state=lobby] .screen-body { gap:14px; padding:16px }
-/* The sleigh fills the screen from edge to edge; its lower sky melts into the glass. */
-#registerView .login-logo, .screen[data-state=lobby] .login-logo {
-  flex:none; width:calc(100% + 32px); max-width:none; margin:-16px -16px 0; filter:none;
-  -webkit-mask-image:linear-gradient(#000 76%,transparent); mask-image:linear-gradient(#000 76%,transparent);
+/* A message screen: a large picture under the whole glass, the words in its empty sky.
+   The picture is taller than the glass: longer words show more sky and push the hero down. */
+.scene { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 100% }
+.scene + .screen-body.is-message {
+  position:relative; justify-content:flex-start; gap:5px; padding:20px 14px 14px;
+  text-shadow:0 1px 3px #030a1ccc,0 0 14px #030a1c99;
+  background:linear-gradient(#050d22b3,#050d2266 26%,transparent 44%);
 }
-#registerView .slack, .screen[data-state=lobby] .screen-title { margin-top:auto }
-#registerView .screen-body::after, .screen[data-state=lobby] .screen-body::after { content:""; margin-bottom:auto }
+.scene + .is-message .screen-title { font-size:33px!important; line-height:1.1; font-weight:800 }
+.scene + .is-message .screen-note { font:500 17px/1.3 "Segoe UI",Arial,sans-serif; color:#d3e2fb }
+.screen[data-state=film] .scene + .is-message .screen-title { font-size:26px!important }
+.screen[data-state=group] .scene { object-position:50% 0 }
+.screen[data-state=group] .scene + .is-message .screen-title { font-size:23px!important }
+.screen[data-state=group] .scene + .is-message .screen-note { font-size:15px }
+#registerView .scene { object-position:50% 40% }
+#registerView .screen-body { gap:8px }
 /* Tolya has the floor: his picture is the whole screen. */
 .screen[data-state=speaker] .screen-body { padding:0 }
 .speaker-photo { width:100%; height:100%; object-fit:cover; object-position:50% 20% }
 .slack { display:flex; align-items:center; gap:7px; font:700 23px "Segoe UI",sans-serif }
-#loginHint { font:400 16px/1.4 "Segoe UI",sans-serif; text-wrap:balance; color:#d9e7ff }
-#registerError { font-size:14px; white-space:normal; overflow:visible }
+#registerView #loginHint { font:500 17px/1.3 "Segoe UI",sans-serif!important; letter-spacing:0; color:#d3e2fb }
+/* What went wrong stands next to the name field, not over the lord's face. */
+#registerError { margin-top:auto; padding:8px 10px; border-radius:9px; background:#050d22e0; font-size:14px; white-space:normal; overflow:visible }
 #registerForm { gap:6px; padding:8px 9px; background:#051222 }
 #registerForm .field,#registerForm .plate { width:100%; height:41px; min-height:0; border-radius:8px; text-align:center; font-size:16px }
 #registerForm .field { background:#071931; color:white; border:1px solid #339af9 }
@@ -44,7 +53,6 @@
 #registerForm .plate:enabled { font-weight:700; background:linear-gradient(#ffb32a,#f56808); border:1px solid #ffcb75 }
 .console.has-keyboard .console-body.hidden { display:none!important }
 .console.has-keyboard #registerForm { flex:none }
-.console.has-keyboard #registerView .login-logo { display:none }
 .console-body > .deck.identity-deck {
   display:flex; flex-direction:column;
   align-items:center; text-align:center; gap:5px; padding:10px 20px;

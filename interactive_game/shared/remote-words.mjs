@@ -6,8 +6,11 @@
 // живут в ballot.mjs, слова конкурсов — в contests/themes/neutral/theme.mjs.
 
 export const PICTURES = {
-  login: 'shared/theme-newyear/party-logo.webp?v=2',   // '' — без картинки
-  lobby: 'shared/theme-newyear/party-logo.webp?v=2',   // '' — без картинки
+  // Во весь экран пульта, под надписью. Верх картинки — пустое небо для текста. '' — без картинки
+  login: 'shared/theme-newyear/remote-lord.webp?v=1',
+  lobby: 'shared/theme-newyear/remote-lord.webp?v=1',
+  film: 'shared/theme-newyear/remote-reindeer.webp?v=1',
+  groups: 'shared/theme-newyear/remote-lord.webp?v=1',
   speaker: 'shared/theme-newyear/tolya.webp',          // пока говорит Толя
 };
 
@@ -31,12 +34,13 @@ export const WORDS = {
 
   // Лобби
   team: 'Ваша команда',
-  lobby: 'Вы в игре. Ждём начала.',
+  lobby: 'Вы в игре',
+  lobbyHint: 'Ждём начала',
   online: 'На связи: {online} из {total}',
 
   // Идёт фильм
   film: 'Смотрите экран ведущего',
-  filmHint: 'Вопрос появится здесь сам.',
+  filmHint: 'Вопрос появится здесь сам',
 
   // Говорит Толя: на всех пультах, даже у тех, кто ещё не вошёл
   speaker: 'Анатолий Щербаков',

@@ -88,7 +88,6 @@
 .me h2 { font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; }
 .team-card { font-size: 14px; color: var(--glass-muted); }
 .team-card strong { display: block; font-size: 24px; font-weight: 800; line-height: 1.2; color: var(--team); }
-.login-logo { display: block; flex: 0 1 auto; min-height: 0; width: 260px; max-width: 85%; object-fit: contain; }
 
 /* ---------- Keys ---------- */
 .deck { flex: none; }
@@ -185,7 +184,7 @@
 
 /* ---------- On-screen keyboard: only the question and the field stay ---------- */
 .has-keyboard { padding-bottom: 8px; }
-.has-keyboard .console-top, .has-keyboard .login-logo { display: none; }
+.has-keyboard .console-top, .has-keyboard .scene { display: none; }
 .has-keyboard .console-body { gap: 8px; }
 .has-keyboard .screen-foot { min-height: 32px; padding-block: 3px; }
 .has-keyboard .screen-body { padding-block: 6px; }

@@ -2,7 +2,7 @@ import { LiveGameTransport } from './shared/transport.mjs?v=oscar136';
 import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
 import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=oscar136';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
-import { WORDS, PICTURES } from './shared/remote-words.mjs?v=oscar136';
+import { WORDS, PICTURES } from './shared/remote-words.mjs?v=oscar141';
 import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny51';
 
 // The test page (split_test.html) must not touch the login of the real game.
@@ -18,6 +18,7 @@ let countdownTimer = null;
 let countdownKey = '';
 let lastSnap = null;
 let currentScreenKey = '';
+let rosterSize = 0;   // the roster comes only when it changes, so keep its last size
 let activeVoteContext = null;
 let seenOptions = { key: '', options: [] };   // to keep a crossed-out option on its place
 
@@ -198,11 +199,12 @@ function updateSelectedSlot(snap) {
 // ---------- The console: a screen and a deck. Built once per screenKey, then updated in place. ----------
 
 // Without a deck there is nothing to press, and the screen takes the whole console.
-function mountScreen({ state, body, message = false, foot = true, deck = '' }) {
+function mountScreen({ state, body, message = false, foot = true, deck = '', scene = '' }) {
   fitObserver.disconnect();
   playView.classList.toggle('has-form', deck.includes('<form'));
   playView.innerHTML = `
     <div class="screen" data-state="${state}">
+      ${scene ? `<img class="scene" src="${escapeHtml(scene)}" alt="">` : ''}
       <div class="screen-body${message ? ' is-message' : ''}">${body}</div>
       ${foot ? '<div class="screen-foot"><p class="screen-status" aria-live="polite"></p><div id="playerCountdownSlot"></div></div>' : ''}
     </div>
@@ -323,6 +325,7 @@ function setShowTheme(show = '') {
 
 function renderPlayerScreenBody(snap) {
   lastSnap = snap;
+  if (Array.isArray(snap.players)) rosterSize = snap.players.length;
 
   // If server was wiped and our player no longer exists in roster -> show registration again
   if (myPlayer && Array.isArray(snap.players) && !snap.players.some((p) => p.id === myPlayer.id)) {
@@ -350,18 +353,17 @@ function renderPlayerScreenBody(snap) {
     setShowTheme('');
     activeVoteContext = null;
     syncCountdown(null);
-    const onlineCount = snap.onlineCount ?? (snap.players || []).length;
-    const totalCount = (snap.players || []).length;
+    const onlineCount = snap.onlineCount ?? rosterSize;
     const team = teamOf(myPlayer, snap.teamCount);
     const screenKey = `lobby:${snap.sessionId}:${myPlayer.id}:${myPlayer.number}:${myPlayer.name}:${team?.name ?? ''}`;
     if (currentScreenKey !== screenKey) {
       currentScreenKey = screenKey;
-      mountScreen({ state: 'lobby', message: true, foot: false, body: `
-        ${PICTURES.lobby ? `<img class="login-logo" src="${escapeHtml(PICTURES.lobby)}" alt="">` : ''}
-        <p class="screen-title">${escapeHtml(WORDS.lobby)}</p>`,
+      mountScreen({ state: 'lobby', message: true, foot: false, scene: PICTURES.lobby, body: `
+        <p class="screen-title">${escapeHtml(WORDS.lobby)}</p>
+        <p class="screen-note">${escapeHtml(WORDS.lobbyHint)}</p>`,
         deck: identityDeck() });
     }
-    setStatus(fill(WORDS.online, { online: onlineCount, total: totalCount }));
+    setStatus(fill(WORDS.online, { online: onlineCount, total: Math.max(rosterSize, onlineCount) }));
     return;
   }
 
@@ -386,7 +388,7 @@ function renderPlayerScreenBody(snap) {
     const body = nickname !== undefined
       ? `<p class="screen-note">${escapeHtml(WORDS.groupMine)}</p><p class="screen-title">${escapeHtml(nickname || mine.label)}</p>${nickname ? `<p class="screen-note">${escapeHtml(mine.label)}</p>` : ''}`
       : `<p class="screen-title">${escapeHtml(mine ? WORDS.groupsWait : WORDS.groupsLate)}</p><p class="screen-note">${escapeHtml(mine ? WORDS.groupsWaitHint : WORDS.groupsLateHint)}</p>`;
-    mountScreen({ state: 'group', message: true, foot: false, body, deck: identityDeck('Голосование завершено') });
+    mountScreen({ state: 'group', message: true, foot: false, scene: PICTURES.groups, body, deck: identityDeck('Голосование завершено') });
     return;
   }
 
@@ -473,7 +475,7 @@ function renderPlayerScreenBody(snap) {
     const screenKey = `prologue-wait:${snap.sessionId}`;
     if (currentScreenKey !== screenKey) {
       currentScreenKey = screenKey;
-      mountScreen({ state: 'film', message: true, foot: false, body: `
+      mountScreen({ state: 'film', message: true, foot: false, scene: PICTURES.film, body: `
         <p class="screen-title">${escapeHtml(WORDS.film)}</p>
         <p class="screen-note">${escapeHtml(WORDS.filmHint)}</p>`,
         deck: identityDeck() });
