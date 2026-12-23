@@ -24,10 +24,11 @@ for (const {game} of p.stops) {
 }
 const panel = read('game-portal/scenarios.html').split('id="panel-oscar"')[1].split('</section>')[0];
 const speech = [...panel.matchAll(/<p>(.*?)<\/p>/gs)].map(m=>m[1].replace(/<[^>]*>/g,'').trim());
-const applause = {short:2.43,warm:4.05};
+const applause = {short:2.43,warm:4.05,chuckle_full:4.15,chuckle_short:3.05,smirk:3.29,ooh:3.58};
 for (const [take,duration] of Object.entries(applause)) {
   const path = 'media/interactive/new_year_2027/sfx/blue_light_applause_'+take+'.mp3';
-  p.assets.push({id:'audio:oscar.applause.'+take,kind:'audio',path,duration,label:'Огонёк · Аплодисменты '+take,
+  const isLaugh = take !== 'short' && take !== 'warm';
+  p.assets.push({id:'audio:oscar.applause.'+take,kind:'audio',path,duration,label:(isLaugh?'Огонёк · Смех и аплодисменты ':'Огонёк · Аплодисменты ')+take,
     sha256:createHash('sha256').update(readFileSync(new URL(path,root))).digest('hex')});
 }
 const scenes = new Map(p.scenes.map(s=>[s.id,s]));
@@ -51,8 +52,11 @@ function scene(sceneId, title, lines) {
     const clip = (kind,trackId,props)=>p.clips.push({id:id+'.'+kind,sceneId,kind,trackId,...props});
     const hold = take ? applause[take] + .15 : 0;
     clip('frame','V1',{assetId:image.includes(':')?image:'image:'+image,start:{type:'scene',offset},duration:duration+hold});
-    if (take) clip('sfx','A6',{label:'Аплодисменты · Огонёк',assetId:'audio:oscar.applause.'+take,
-      start:edge('end'),duration:applause[take],sourceIn:0,sourceOut:applause[take],gain:.55,fadeOut:.12});
+    if (take) {
+      const isLaugh = take !== 'short' && take !== 'warm';
+      clip('sfx','A6',{label:isLaugh?'Смех и аплодисменты · Огонёк':'Аплодисменты · Огонёк',assetId:'audio:oscar.applause.'+take,
+        start:edge('end'),duration:applause[take],sourceIn:0,sourceOut:applause[take],gain:isLaugh?.46:.55,fadeOut:.12});
+    }
     clip('voice','A1',{utteranceId:id,start:{type:'scene',offset},duration});
     clip('subtitle','T1',{utteranceId:id,start:edge('start'),end:edge('end'),duration});
     offset += duration + hold;
@@ -99,6 +103,11 @@ const egorTable = cyberArt('oscar_egor', 'ny_oscar_egor.jpg', 'Егор Ткач
 const eduardTable = cyberArt('oscar_eduard', 'ny_oscar_eduard.jpg', 'Эдуард Левин · За столиком в зале');
 const vikaTable = cyberArt('oscar_vika', 'ny_oscar_vika.jpg', 'Виктория Фесенко · За столиком в зале');
 const maksimTable = cyberArt('oscar_maksim', 'ny_oscar_maksim.jpg', 'Максим Мамусин · За столиком в зале');
+const voronTable = cyberArt('oscar_voron', 'ny_oscar_voron.jpg', 'Александр Ворон · За столиком в зале');
+const vladimirTable = cyberArt('oscar_vladimir', 'ny_oscar_vladimir.jpg', 'Владимир Хаецкий · За столиком в зале');
+const ivanTable = cyberArt('oscar_ivan', 'ny_oscar_ivan.jpg', 'Иван Коваленко · За столиком в зале');
+const pavelTable = cyberArt('oscar_pavel', 'ny_oscar_pavel.jpg', 'Павел Самойленко · За столиком в зале');
+const artemTable = cyberArt('oscar_artem', 'ny_oscar_artem.jpg', 'Артём Хухро · За столиком в зале');
 const poster2027 = cyberArt('oscar_poster_2027', 'ny_oscar_poster_2027.jpg', 'С Новым 2027 годом! · ИИ-Лорд и Бокси');
 const lordArenaBeating = cyberArt('oscar_lord_arena_beating', 'ny_oscar_lord_arena_beating.jpg', 'Файтинг Ярослава · ИИ-Лорд, Мамусин и Горин на арене');
 const cyberVideo = (name, file, label, poster) => {
@@ -108,7 +117,7 @@ const cyberVideo = (name, file, label, poster) => {
   }
   return fullId;
 };
-const lordArenaBeatingVideo = cyberVideo('oscar_lord_arena_beating', 'lord-arena-beating-oscar-silent.mp4', 'Файтинг Ярослава · Видео арены (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_lord_arena_beating.jpg');
+const lordArenaBeatingVideo = cyberVideo('oscar_lord_arena_beating', 'lord-arena-beating-oscar.mp4', 'Файтинг Ярослава · Видео арены (Veo 3, без искр, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_lord_arena_beating.jpg');
 const lordPainting = cyberArt('oscar_lord_painting', 'ny_oscar_lord_painting.jpg', 'ИИ-Лорд · Пишет горящий домик за мольбертом');
 const lordCanvas = cyberArt('oscar_lord_canvas', 'ny_oscar_lord_canvas.jpg', 'ИИ-Лорд · У большого холста для рисунков зала');
 
@@ -137,11 +146,11 @@ p.clips.splice(firstFrame,1,...openingShots.map(([image],i)=>({
 scene('NY-LORD','Номинации',[
   [lordWide,speech.find(line=>line.includes('Новогодний Оскар Playbox'))],
   [lordCards,'Я изучил ваши переписки, отчёты, созвоны и историю переносов дедлайнов. У меня остался один вопрос.'],
-  [lordEyes,'Как вы, блядь, при всём этом умудряетесь выпускать игры? Сегодня выясним.'],
-  [lordMedium,'Сегодня вручим персональные Оскары за заслуги перед студией, выберем фильм года, порисуем на пультах и выясним, кому из актёров можно доверить мою роль. А в финале вся студия сыграет за главный приз — Золотого Оскара с Новогодней Печенькой.'],
+  [lordEyes,'Как вы, блядь, при всём этом умудряетесь выпускать игры? Сегодня выясним.','smirk'],
+  [lordMedium,'Сегодня вручим персональные премии Киноакадемии Playbox за заслуги перед студией, выберем фильм года, порисуем на пультах и выясним, кому из актёров можно доверить мою роль.'],
   [lordWide,'И начнём мы с человека, который за время моего вступления уже успел отличиться.'],
-  [sb('sb_personal_voron',lordCards),'За выдающийся вклад в исследование внеземных форм жизни — Ворон!','short'],
-  [lordEyes,'Ворон, отпусти его нахуй, иди за наградой.'],
+  [voronTable,'За выдающийся вклад в исследование внеземных форм жизни — Ворон!','short'],
+  [lordEyes,'Ворон, отпусти его нахуй, иди за наградой.','chuckle_short'],
 ]);
 
 // Keep all score readings in the source. Playback and seeking select exactly one.
@@ -190,20 +199,20 @@ function appendScene(id,title,lines) {
 }
 
 scene('NY-END-GOOD','Вручение награды',[
-  [lordCards,'Вскрываю. В номинации «Лучший актёрский ансамбль» Оскар получает… вся студия Playbox!','warm'],
-  [sb('sb_end_good_2',lordWide),'В руках у него Особая Новогодняя Печенька. Да, одна. На всю студию. Вы бюджет одного плейбла на столько специалистов делить умудряетесь. Уж печеньку как-нибудь поделим.'],
+  [lordCards,'Вскрываю. В номинации «Лучший актёрский ансамбль» Золотой Оскар получает… вся студия Playbox!','warm'],
+  [sb('sb_end_good_2',lordWide),'В руках у него Особая Новогодняя Печенька. Да, одна. На всю студию. Вы бюджет одного плейбла на столько специалистов делить умудряетесь. Уж печеньку как-нибудь поделим.','chuckle_short'],
   [lordCloseup,'Так. Я сейчас сказал «поделим»? Ладно. Оставьте мне крошку.'],
 ]);
 scene('NY-END-NEUTRAL','Вручение награды',[
   [lordEyes,'Секунду. Одно очко из трёх. А если округлить? Нет. А переработки вы учли?'],
   [lordCards,'Слушайте, давайте поставим задаче «Готово», а недостающее очко перенесём на январь. Я у вас в Notion такое видел.'],
   [lordCloseup,'Отклонили. Впервые в жизни я спорил с бухгалтерией на вашей стороне.'],
-  [sb('sb_end_neu_4',lordWide),'Приз зрительских симпатий получает Playbox! Оскар с золотым дилдо.','warm'],
-  [lordCloseup,'А заявку на печеньку я всё-таки оставлю открытой.'],
+  [sb('sb_end_neu_4',lordWide),'Утешительный приз студии Playbox — Золотое Дилдо!','warm'],
+  [lordCloseup,'А заявку на Оскар я всё-таки оставлю открытой.'],
 ]);
 scene('NY-END-BAD','Вручение награды',[
   [lordCards,'Я трижды проверил результаты. Потом правильные ответы. Потом список людей, которым мы разослали ссылку на игру.'],
-  [sb('sb_end_bad_2',lordWide),'Всё сходится. За смелость принятых решений всей студии Playbox вручается Оскар с золотым дилдо.','warm'],
+  [sb('sb_end_bad_2',lordWide),'Всё сходится. За выдающиеся достижения в области провала студии Playbox вручается Золотое Дилдо!','warm'],
   [lordEyes,'Бухгалтерия просит до понедельника решить, на чей баланс его ставить. Ворон, Эдик, руки опустите. Я ещё помню начало вечера.'],
 ]);
 
@@ -214,7 +223,7 @@ appendScene('NY-TOAST','Слово Лорда',[
   [maksimTable,'Через шесть минут Максим Мамусин уже отписался: «Хз, на 17 про макс тоже вроде ок».'],
   [lordCloseup,'Паша просит ещё кое-что посмотреть. И тут выясняется, что у Макса вообще нет семнадцатого айфона.'],
   [sb('sb_toast_06',maksimTable),'Максим Мамусин: «А я не смогу, я батю просил)) у меня тапок 12 про макс»'],
-  [lordEyes,'Понимаете? Человек мог просто написать «у меня нет». А вместо этого у нас в отделе тестирования успел поработать его батя.'],
+  [lordEyes,'Понимаете? Человек мог просто написать «у меня нет». А вместо этого у нас в отделе тестирования успел поработать его батя.','chuckle_full'],
   [lordMedium,'Я весь вечер пытался понять, кто с кем в одной группе. А тут у вас человек даже в студии не числится. И всё равно помог.'],
   [lordCloseup,'Вот как у вас это работает. Кто-то пишет в пустоту «народ, есть минутка?». И у кого-то она находится. Даже когда её, блядь, нет.'],
   [poster2027,'В следующем году я вас ещё прожарю. А сегодня просто спасибо. За тех, кто откликается. За вас. С Новым годом, Playbox! Вы охуенные.'],
@@ -245,7 +254,7 @@ function addHostContinueApplause(sceneId, take = 'short') {
 }
 addHostContinueApplause('NY-TOLYA');
 appendScene('NY-WISH','После тоста',[
-  [lordCloseup,'Толь, только одна просьба. Когда будешь загадывать желание под бой курантов, помни, пожалуйста, что исполнять его потом нам.'],
+  [lordCloseup,'Толь, только одна просьба. Когда будешь загадывать желание под бой курантов, помни, пожалуйста, что исполнять его потом нам.','smirk'],
 ]);
 const credits=appendScene('NY-CREDITS','Титры',[]);
 credits.duration=20;
@@ -270,79 +279,79 @@ const interludes = new Map([
     [lordCards,'Секундочку. Мне Лёша Горин написал. Так… Сейчас…'],
     [lordCloseup,'Господи, я обучен на ста семидесяти языках.'],
     [lordEyes,'А, блядь. Он просит исправить опечатку.'],
-    [gorinTable,'Оскар за лучший иностранный язык — Алексей Горин!','short'],
+    [gorinTable,'Премия за лучший иностранный язык — Алексей Горин!','chuckle_short'],
   ]],
   [3,[
     [lordMedium,'Володь, когда заказчик попросил скрестить овцу с бутылкой, ты единственный в этой студии не задал вопроса «Зачем?».'],
     [lordCloseup,'А зря.'],
-    [sb('sb_personal_vladimir',lordCards),'За лучшую экранизацию фразы «Да хуй с ним, давайте попробуем» — Владимир Хаецкий!','short'],
+    [vladimirTable,'За лучшую экранизацию фразы «Да хуй с ним, давайте попробуем» — Владимир Хаецкий!','chuckle_full'],
   ]],
   [5,[
     [lordMedium,'Даниил попросил пока не объявлять победителя в его номинации.'],
     [lordCloseup,'Сначала он хочет проверить, как зал отреагирует на остальные три варианта.'],
-    [sb('sb_personal_daniil',lordCards),'Оскар за лучшее А/Б-тестирование — Даниил Шалагин!','warm'],
-    [lordEyes,'Хуёво хлопаете. Давайте второй вариант.'],
+    [sb('sb_personal_daniil',lordCards),'Премия за лучшее А/Б-тестирование — Даниил Шалагин!','warm'],
+    [lordEyes,'Хуёво хлопаете. Давайте второй вариант.','smirk'],
   ]],
   [6,[
     [lordMedium,'Вань, а как ты сделал вот этот охуенный эффект, когда всё разлетается в разные стороны?'],
     [lordEyes,'В смысле «уже починил»?!'],
-    [sb('sb_personal_ivan',lordCards),'Оскар за лучшие спецэффекты — Иван Коваленко!','short'],
+    [ivanTable,'Премия за лучшие спецэффекты — Иван Коваленко!','short'],
     [lordCloseup,'Верни, блядь.'],
   ]],
   [7,[
     [lordMedium,'Егор, я попросил тебя придумать новогодний конкурс.'],
     [lordCloseup,'Ты прислал мне ссылку на чужой корпоратив и написал «Вот почти дословно, только с нашими ассетами».'],
-    [egorTable,'За лучший, блядь, оригинальный сценарий — Егор Ткачёв!','short'],
+    [egorTable,'За лучший, блядь, оригинальный сценарий — Егор Ткачёв!','ooh'],
   ]],
   [8,[
     [lordMedium,'Эдик, тебе нужно просто нарисовать домик.'],
     [lordCloseup,'Нет, декомпозиция не нужна. Нет, референсы тоже.'],
     [lordEyes,'Блядь, откуда у тебя уже три концепта?!'],
-    [eduardTable,'За лучшую подготовку к работе, которую уже можно было закончить, — Эдуард Левин!','short'],
+    [eduardTable,'За лучшую подготовку к работе, которую уже можно было закончить, — Эдуард Левин!','smirk'],
   ]],
   [9,[
     [lordMedium,'Ева, убери Ноушен. Там ответы.'],
     [lordEyes,'Хотя погоди… Там же половина задач без описания. Ладно, пользуйся.'],
-    [evaTable,'Оскар за лучший документальный фильм о событиях, которые хуй найдёшь в документации, — Ева Аксёнова!','short'],
+    [evaTable,'Премия за лучший документальный фильм о событиях, которые хуй найдёшь в документации, — Ева Аксёнова!','chuckle_short'],
   ]],
   [11,[
     [lordMedium,'Вика, у людей праздник. Давай хотя бы сегодня обойдёмся одним кругом правок.'],
     [lordCloseup,'В смысле «давай сначала посмотрим»?'],
-    [vikaTable,'За лучшие визуальные эффекты после семнадцатого круга правок — Виктория Фесенко!','short'],
+    [vikaTable,'За лучшие визуальные эффекты после семнадцатого круга правок — Виктория Фесенко!','chuckle_full'],
     [lordEyes,'Нет, Вика. Статуэтка уже отлита.'],
   ]],
   [12,[
     [lordMedium,'Лекс однажды спросил в Слаке: «Что там люди делали до агентов? Куда запросы писать, чтобы кто-то делал мою работу?»'],
     [lordEyes,'Лекс, раньше мы писали это друг другу.'],
-    [sb('sb_personal_lex',lordCards),'Оскар за лучшую адаптацию к будущему — Лекс Блэквуд!','short'],
+    [sb('sb_personal_lex',lordCards),'Премия за лучшую адаптацию к будущему — Лекс Блэквуд!','short'],
     [lordCloseup,'Будущее наступило три месяца назад. Человек уже не помнит, как работал.'],
   ]],
   [14,[
     [lordMedium,'Этот человек способен посмотреть на восемьсот строк кода и задать один вопрос.'],
     [lordEyes,'«А нахуя?»'],
     [lordCloseup,'После чего остаётся двенадцать.'],
-    [sb('sb_personal_pavel',lordCards),'Оскар за лучший монтаж — Павел Самойленко!','short'],
+    [pavelTable,'Премия за лучший монтаж — Павел Самойленко!','smirk'],
   ]],
   [15,[
     [lordMedium,'Артём способен найти артефакт на изображении, пока оно ещё загружается.'],
-    [sb('sb_personal_artem',lordCards),'За лучший визуальный эффект, который, кроме него, вообще никто, блядь, не заметил, — Артём Хухро!','short'],
+    [artemTable,'За лучший визуальный эффект, который, кроме него, вообще никто, блядь, не заметил, — Артём Хухро!','short'],
     [lordEyes,'Нет, исходники статуэтки я тебе не дам.'],
   ]],
   [16,[
     [lordMedium,'Миш, как вам удалось добиться такой стабильности движка?'],
     [lordEyes,'А… Вы его не трогали.'],
-    [sb('sb_personal_misha',lordCards),'Оскар за выдающийся вклад в разработку путём полного в неё невмешательства — Миша из команды Core!','short'],
+    [sb('sb_personal_misha',lordCards),'Премия за выдающийся вклад в разработку путём полного в неё невмешательства — Миша из команды Core!','chuckle_short'],
     [lordCloseup,'Миша, сиди. Ничего не трогай. Я сам принесу.'],
   ]],
   [17,[
     [lordMedium,'Жюри долго не могло определиться, кому вручить награду — Максиму Мамусину или Клоду.'],
     [lordCloseup,'В итоге мы спросили у Клода.'],
-    [maksimTable,'За лучшую мужскую роль — Максим Мамусин!','short'],
+    [maksimTable,'За лучшую мужскую роль — Максим Мамусин!','smirk'],
     [lordEyes,'Максим, выйди, пожалуйста, лично. Хоть за наградой.'],
   ]],
   [18,[
     [lordArenaBeatingVideo,'Ярослав, ты создал игру, в которой любой сотрудник мог безнаказанно отпиздить меня.'],
-    [sb('sb_personal_yaroslav',lordCards),'За лучшую постановку боевых сцен с участием руководства — Ярослав Филимонов!','short'],
+    [sb('sb_personal_yaroslav',lordCards),'За лучшую постановку боевых сцен с участием руководства — Ярослав Филимонов!','ooh'],
     [lordCloseup,'И небольшая поправочка.'],
     [lordEyes,'Я нигде не говорил, что безнаказанно. Статистику я сохранил.'],
   ]],
@@ -369,9 +378,9 @@ const handStoryboards = new Map([[1,'sb_hand_tolya_intro'],[10,'sb_hand_tolya_ad
 
 const handLines = new Map([
   [1,[
-    [lordMedium,'Этот Оскар я хочу вручить человеку, благодаря которому мы все здесь познакомились.'],
+    [lordMedium,'Эту премию я хочу вручить человеку, благодаря которому мы все здесь познакомились.'],
     [lordCloseup,'Хотя некоторые из вас, судя по перепискам в Слаке, предпочли бы этого избежать.'],
-    [tolyaTable,'За создание киновселенной, из которой хуй выйдешь, — Анатолий Щербаков!','short'],
+    [tolyaTable,'За создание киновселенной, из которой хуй выйдешь, — Анатолий Щербаков!','chuckle_full'],
     [tolyaHost,'Толь, тебе слово.','short'],
   ]],
   [10,[
@@ -382,7 +391,7 @@ const handLines = new Map([
   [21,[
     [lordMedium,'Толь, помнишь, ты мечтал, что однажды искусственный интеллект возьмёт на себя всю рутинную работу?'],
     [lordCloseup,'Ну вот. Я веду корпоратив, а сорок человек вручную закрашивали пиксели.'],
-    [tolyaHost,'Мы к этому шли, блядь?','short'],
+    [tolyaHost,'Мы к этому шли, блядь?','smirk'],
   ]],
 ]);
 const breath = 1.5; // seconds between the last joke and the next question
@@ -391,7 +400,7 @@ p.stops.forEach((s,i)=>{
   const lordShot = s.game.groups ? lordCycle[surveyed++ % lordCycle.length] : scoredLordFrames[scored++ % scoredLordFrames.length];
   s.label = s.game.groups ? 'Опрос зала '+surveyed : n===p.stops.length ? 'Финальный вопрос' : shows[s.game.show];
   // The film waits for «Продолжить» only where a living person speaks or acts; other questions start after a short breath.
-  if (breaks.has(n)) s.hostCue = n===9 ? 'Конкурсы → Пиксель-арт · Продолжить после голосования' : breaks.get(n)+' · Продолжить';
+  if (breaks.has(n)) s.hostCue = n===9 ? 'Пиксель-арт · Продолжить после голосования' : breaks.get(n)+' · Продолжить';
   else { s.autoStart = true; delete s.hostCue; }
   const frame = p.clips.find(c=>c.id==='ny.frame.'+s.id+'.game');
   if (frame) {

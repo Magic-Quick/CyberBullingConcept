@@ -96,7 +96,9 @@ export class ChroniclesApp {
   private voteButton=button('Закончить голосование',()=>this.tellHost('ny-close-vote',{}),'chronicles-action');
   private onVoteState=(event:Event):void=>{
     const {runId,text,closing}=(event as CustomEvent<{runId:string;text:string;closing:boolean}>).detail;
-    this.voteBar.hidden=runId!==this.gameView.dataset.runId||this.phase!=='game_wait';
+    if(runId!==this.gameView.dataset.runId)return;
+    this.voteBar.hidden=this.phase!=='game_wait';
+    this.audio.setVoteCountdown(closing&&!this.voteBar.hidden);
     this.voteText.textContent=text;this.voteButton.disabled=closing;
   };
   private onGroups=(event:Event):void=>{
@@ -435,7 +437,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V126':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V128':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -562,14 +564,30 @@ export class ChroniclesApp {
     if(scene.utteranceIds.length){this.playQueue(scene.utteranceIds,()=>this.finishRecordedScene(index),true);return;}
     this.render();
   }
-  private startStop(stop:Stop,directGame:boolean,preserveJingles=false):void{
+  // Programme diamonds enter the live step. Normal playback keeps its recorded introduction.
+  openProgrammeEvent(id:string, target:'speaker'|'drawing'|'question'):void{
+    if(id==='NY-TOLYA'){
+      const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
+      if(route<0)return;
+      this.cancel();this.preview=false;this.extra=false;this.stop=undefined;this.round=undefined;
+      this.route=route;this.sceneId=id;this.phase='scene';this.time=sceneDuration(this.project,id);
+      this.playing=true;this.advanceScene(route);
+      return;
+    }
+    const stop=this.project.stops.find(s=>s.id===id);
+    if(!stop)return;
+    this.startStop(stop,target==='question',false,true);
+    if(target==='drawing')document.dispatchEvent(new Event('oscar-drawing'));
+  }
+  private startStop(stop:Stop,directGame:boolean,preserveJingles=false,skipIntro=false):void{
     if(this.previewEnding){this.previewEnding=undefined;this.refreshTimeline();}
     this.wakeHud();
     if(this.project.id!=='chronicles-new-year-2027')this.audio.holdAmbience(this.project,stop.roomSceneId);this.cancel(preserveJingles,this.project.id!=='chronicles-new-year-2027'||!directGame);this.stop=stop;this.preview=false;this.route=this.project.sequence.findIndex(n=>n.kind==='stop'&&n.stopId===stop.id);this.playing=true;
     if(this.project.id==='chronicles-new-year-2027'&&!directGame)this.audio.holdAmbience(this.project,stop.handoffSceneId);
     this.stopState.set(stop.id,directGame?'В игре':'Передача');
-    if(directGame){this.beginGame();return;}
+    if(directGame){this.beginGame(false,skipIntro);return;}
     this.phase='handoff';this.sceneId=stop.handoffSceneId;this.time=0;
+    if(skipIntro){this.time=sceneDuration(this.project,this.sceneId);this.waitForHost();return;}
     this.showOverlay(this.project.id==='chronicles-new-year-2027'?'▶ Продолжить':'Продолжить',()=>{if(this.phase==='host')this.beginGame()});this.overlayButton.disabled=true;
     // The handoff voice plays over its clean frame; the host UI appears only afterwards.
     this.overlay.hidden=true;
@@ -616,13 +634,18 @@ export class ChroniclesApp {
     if(this.project.id==='chronicles-new-year-2027')this.showSleighVideo();
     this.render();
   }
-  private beginGame(preserveJingles=false):void{
+  private beginGame(preserveJingles=false,skipIntro=false):void{
     if(!this.stop)return;this.playing=true;this.last=performance.now();this.clearSleighVideo();this.overlay.hidden=true;this.audio.stop(preserveJingles,true);this.phase='game_intro';this.sceneId=this.stop.gameSceneId;this.round=new GameRound(this.stop.game);this.gameResult=undefined;this.stopState.set(this.stop.id,'В игре');this.answer.value='';
     this.commented=this.voted=0;if(this.comments.delete(this.stop.id))this.refreshTimeline();
     this.gameView.dataset.runId=globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random()}`;
     this.gameView.dataset.gameId=this.stop.id;this.gameView.toggleAttribute('data-groups',Boolean(this.stop.game.groups));this.voteBar.hidden=true;
     this.tieLeaders=[];this.tieAnnounced=false;
     if(!this.stop.game.groups&&!this.stop.game.lordFormat)this.audio.clearAmbience();
+    if(skipIntro){
+      this.branchIds=[...this.stop.game.introIds];
+      this.time=stopTimelineDuration(this.project,this.stop).game;
+      this.waitForAnswer();return;
+    }
     this.prepareGameView();
     this.playQueue(this.stop.game.introIds,()=>this.waitForAnswer(),true);
   }
@@ -918,6 +941,8 @@ export class ChroniclesApp {
   private render(seek=false):void{
     const waitingForContinue=this.phase==='host'||this.phase==='game_done';
     const audiblePlayback=this.playing&&this.missing.hidden;
+    // Live speech: the introduction hands its loop to the pause, so the music plays until the presenter stops it.
+    if(this.project.id==='chronicles-new-year-2027'&&!this.preview&&(this.phase==='handoff'||this.phase==='host'||this.phase==='scene'&&this.sceneId==='NY-TOLYA'))this.audio.holdAmbience(this.project,this.sceneId);
     this.audio.syncOneShots(audiblePlayback);
     // Keep the speech-level mix until the presenter continues. Master faders remain live.
     this.audio.syncAmbience(audiblePlayback,waitingForContinue?true:undefined);
