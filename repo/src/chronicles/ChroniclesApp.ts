@@ -31,7 +31,7 @@ import { ViewerHud } from './ViewerHud';
 import { createCharacterBadge, updateCharacterBadge } from './CharacterBadge';
 import { createLocationBadge, updateLocationBadge } from './LocationBadge';
 import { fitPicture } from './presentation';
-import { stopTimelineDuration, stopTimelineTime, viewerTimeline, projectEnding, questionStops, scoredStops, isEnding } from './viewerTimeline';
+import { stopTimelineDuration, stopTimelineTime, viewerTimeline, plannedComments, groupTalkSeconds, spokenSeconds, HOST_CARDS, projectEnding, questionStops, scoredStops, isEnding } from './viewerTimeline';
 import { prepareSilentLines } from './voiceLayout.mjs';
 
 interface SavedPlace{id:string;after:boolean;time:number;game:boolean;ending?:string}
@@ -116,7 +116,11 @@ export class ChroniclesApp {
       line=()=>talk.onLine(id,game.options?.find(o=>o.id===id)?.nickname??'');
       this.wait(talk.onGroup(id),()=>{
         startLine();
-        this.playQueue(this.nextVariant(groupLines(game,id)),()=>this.wait(talk.rest(),speak));
+        this.playQueue(this.nextVariant(groupLines(game,id)),()=>{
+          const rest=talk.rest();
+          this.planComments(rest+groupTalkSeconds(this.project,game,left,true));
+          this.wait(rest,speak);
+        });
       });
     };
     const skip=():void=>{
@@ -130,6 +134,7 @@ export class ChroniclesApp {
     };
     skip();round.finished=true;this.audio.clearBed();
     this.phase='reaction';this.gameView.dataset.phase=this.phase;this.gameView.dataset.result='reveal_all';
+    this.planComments(groupTalkSeconds(this.project,game,left,true));
     this.playing=true;this.last=performance.now();
     speak();
   };
@@ -252,6 +257,12 @@ export class ChroniclesApp {
   private layers=new Map<string,HTMLElement>();
   private audio:AudioMixer;
   private phase:Phase='idle';
+  /** Seconds of the lord's comments after a vote: planned or real for every stop, and passed in the current one. */
+  private comments=new Map<string,number>();
+  private commented=0;
+  private voted=0;
+  /** Seconds the audience has been choosing; undefined when nobody votes. */
+  get votingSeconds():number|undefined{return this.phase==='game_wait'&&!this.preview?this.voted:undefined;}
   private sceneId='';
   private time=0;
   private playing=false;
@@ -424,7 +435,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V124':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V125':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -490,7 +501,7 @@ export class ChroniclesApp {
     if(errors.length)throw new Error(errors.slice(0,3).map(e=>e.message).join(' '));
     this.replace(text);this.version=undefined;this.dirty=true;this.editGeneration++;this.seekScene(this.project.scenes[0].id,0);this.panel.refresh();this.message('Проект импортирован. Сохраните файл после проверки.');
   }
-  private replace(text:string):void{const d=parseProject(text);this.cancel();this.documentGeneration++;this.project=d.project;this.markdown=d.markdown;this.prepareVoices();this.rememberBaseline();this.stopState.clear();this.phase='idle';this.buildMarkers();this.render();}
+  private replace(text:string):void{const d=parseProject(text);this.cancel();this.documentGeneration++;this.project=d.project;this.markdown=d.markdown;this.prepareVoices();this.rememberBaseline();this.stopState.clear();this.comments.clear();this.phase='idle';this.buildMarkers();this.render();}
   private async editSpeech(id:string,text:string):Promise<void>{
     const u=this.project.utterances.find(u=>u.id===id);if(!u||u.text===text)return;
     u.text=text;u.textHash=await sha256(text);u.words=[];this.prepareVoices();invalidateTimelineCache(this.project);this.dirty=true;this.editGeneration++;this.audio.stop();this.panel.refresh();this.render();this.message('Текст изменён: запись и привязки к словам требуют обновления.');
@@ -536,7 +547,7 @@ export class ChroniclesApp {
   }
   private message(text:string):void{this.status.textContent=text;}
   private cancel(preserveJingles=false,preserveAmbience=false):void{if(this.stop&&this.stopState.has(this.stop.id)&&this.stopState.get(this.stop.id)!=='Пройдено')this.stopState.set(this.stop.id,'Пропущено');this.epoch++;this.hold=undefined;this.audio.stop(preserveJingles,preserveAmbience);this.queue=[];this.queueDone=undefined;this.segmentId=undefined;this.segmentEnd=undefined;this.manualDone=undefined;this.missing.hidden=true;this.manual=false;this.gameView.hidden=true;this.clearSleighVideo();this.overlay.hidden=true;this.captions.textContent='';this.layers.forEach(n=>n.remove());this.layers.clear();}
-  private start():void{this.previewEnding=undefined;if(this.phase!=='idle'){document.dispatchEvent(new Event('oscar-restart'));this.solved.clear();this.extraScore=0;this.lastAnswered=undefined;}this.refreshTimeline();this.stopState.clear();this.preview=false;this.playing=true;this.last=performance.now();this.route=0;this.enterRoute(0);}
+  private start():void{this.previewEnding=undefined;this.comments.clear();if(this.phase!=='idle'){document.dispatchEvent(new Event('oscar-restart'));this.solved.clear();this.extraScore=0;this.lastAnswered=undefined;}this.refreshTimeline();this.stopState.clear();this.preview=false;this.playing=true;this.last=performance.now();this.route=0;this.enterRoute(0);}
   private enterRoute(index:number,preserveJingles=false):void{
     this.wakeHud();this.transitionSound=undefined;
     const target=this.project.sequence[index];
@@ -605,6 +616,7 @@ export class ChroniclesApp {
   }
   private beginGame(preserveJingles=false):void{
     if(!this.stop)return;this.playing=true;this.last=performance.now();this.clearSleighVideo();this.overlay.hidden=true;this.audio.stop(preserveJingles,true);this.phase='game_intro';this.sceneId=this.stop.gameSceneId;this.round=new GameRound(this.stop.game);this.gameResult=undefined;this.stopState.set(this.stop.id,'В игре');this.answer.value='';
+    this.commented=this.voted=0;if(this.comments.delete(this.stop.id))this.refreshTimeline();
     this.gameView.dataset.runId=globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random()}`;
     this.gameView.dataset.gameId=this.stop.id;this.gameView.toggleAttribute('data-groups',Boolean(this.stop.game.groups));this.voteBar.hidden=true;
     this.tieLeaders=[];this.tieAnnounced=false;
@@ -689,6 +701,7 @@ export class ChroniclesApp {
     const ids=this.nextVariant(reactionCandidates(game,result));
     if(result.event==='reveal_all'||game.kind==='free'&&result.event==='wrong'||this.project.id==='chronicles-new-year-2027'&&result.event==='exhausted')ids.push(...game.reactions.reveal??[]);
     if(result.final)this.audio.clearBed();
+    this.planComments(spokenSeconds(this.project,ids)+(result.final?verdict?HOST_CARDS.verdict+HOST_CARDS.names+HOST_CARDS.score:0:plannedComments(this.project,this.stop,this.hosted)));
     this.playQueue(ids,()=>{
       if(result.event==='reveal_all'&&!game.groups)this.choices.querySelectorAll('button').forEach(b=>b.classList.add('removed'));
       if(result.final){
@@ -704,8 +717,14 @@ export class ChroniclesApp {
     const key=candidates.join('|'),count=this.reactionCount.get(key)??0;this.reactionCount.set(key,count+1);
     return candidates.length?[candidates[count%candidates.length]]:[];
   }
-  private prompt(kind:string):void{if(this.phase!=='game_wait'||!this.stop)return;const ids=this.stop.game.reactions[kind]??[];this.phase='reaction';this.playQueue(ids,()=>this.waitForAnswer());}
-  private finishGame():void{if(!this.stop)return;this.stopState.set(this.stop.id,'Пройдено');this.advanceScene(this.route);}
+  private prompt(kind:string):void{if(this.phase!=='game_wait'||!this.stop)return;const ids=this.stop.game.reactions[kind]??[];this.phase='reaction';this.planComments(spokenSeconds(this.project,ids)+plannedComments(this.project,this.stop,this.hosted));this.playQueue(ids,()=>this.waitForAnswer());}
+  /** The timeline of this question: the comments heard so far and `left` seconds still to come. */
+  private planComments(left:number):void{if(!this.stop)return;this.comments.set(this.stop.id,this.commented+left);this.refreshTimeline();}
+  /** The clock of the comments never runs past their plan: the last card may wait for the host. */
+  private passComments(seconds:number):void{if(this.stop)this.commented=Math.min(this.commented+Math.max(0,seconds),Math.max(this.commented,this.comments.get(this.stop.id)??0));}
+  /** The game page adds its cards with names and scores to the comments. */
+  private get hosted():boolean{return this.project.id==='chronicles-new-year-2027'&&Boolean(window.frameElement?.closest('#chroniclesEmbed'));}
+  private finishGame():void{if(!this.stop)return;this.planComments(0);this.stopState.set(this.stop.id,'Пройдено');this.advanceScene(this.route);}
   private finishRecordedScene(route:number):void{
     if(sceneDuration(this.project,this.sceneId)>this.time+.001){this.phase='scene';this.segmentId=undefined;this.segmentEnd=undefined;this.render();return;}
     this.advanceScene(route);
@@ -825,7 +844,7 @@ export class ChroniclesApp {
       const time=Math.max(this.phase==='game_intro'||this.phase==='handoff'?0:ranges[0].start,Math.min(ranges[ranges.length-1].end,at));
       const r=ranges.find(r=>r.end>time);
       if(!r){this.time=time;this.endQueue();this.render(true);return;}
-      this.audio.stop();if(this.project.id!=='chronicles-new-year-2027'&&(this.phase==='handoff'||this.phase==='game_intro'))this.audio.holdAmbience(this.project,this.stop.roomSceneId);this.time=time;this.segmentId=r.id;this.segmentEnd=r.end;this.event=r.id;this.queue=this.branchIds.slice(this.branchIds.indexOf(r.id)+1);this.missing.hidden=true;
+      this.audio.stop();if(this.project.id!=='chronicles-new-year-2027'&&(this.phase==='handoff'||this.phase==='game_intro'))this.audio.holdAmbience(this.project,this.stop.roomSceneId);if(this.phase==='reaction')this.commented=Math.max(0,this.commented+time-this.time);this.time=time;this.segmentId=r.id;this.segmentEnd=r.end;this.event=r.id;this.queue=this.branchIds.slice(this.branchIds.indexOf(r.id)+1);this.missing.hidden=true;
     }else{this.time=at;this.audio.stop();}
     this.last=performance.now();this.audio.resetSfx();this.render(true);
   }
@@ -875,7 +894,7 @@ export class ChroniclesApp {
   }
   testStarWarsTransition(soundKey?:string):void{const key=soundKey==='random'?this.getRandomFinTransitionSound():soundKey??this.getLockedTransitionSound();const url=getAudioUrl(key);if(!url)return;this.transitionPreview?.pause();const audio=new Audio(url);audio.muted=this.audio.muted;audio.volume=Math.max(0,Math.min(1,this.audio.effectsVolume*(MovieApp.TRANSITION_SOUNDS_METADATA.find(o=>o.key===key)?.gain??.7)));this.transitionPreview=audio;void audio.play().catch(()=>{});}
   private totalDuration():number{if(this.extra)return sceneDuration(this.project,this.sceneId);return this.recordedDuration;}
-  private globalTime():number{if(this.extra)return this.time;return(this.routeRecordedStarts[this.route]??(this.route>=this.project.sequence.length?this.recordedDuration:0))+(this.stop&&!this.preview?stopTimelineTime(this.project,this.stop,this.phase,this.time):(this.phase==='scene'||this.phase==='host')&&!this.preview?this.time:0);}
+  private globalTime():number{if(this.extra)return this.time;return(this.routeRecordedStarts[this.route]??(this.route>=this.project.sequence.length?this.recordedDuration:0))+(this.stop&&!this.preview?stopTimelineTime(this.project,this.stop,this.phase,this.time,this.commented):(this.phase==='scene'||this.phase==='host')&&!this.preview?this.time:0);}
   private playExtra():void{const entry=this.project.extras?.find(n=>n.kind==='scene');if(!entry||entry.kind!=='scene')return;this.cancel();this.extra=true;this.preview=false;this.stop=undefined;this.round=undefined;this.route=this.project.sequence.length;this.phase='scene';this.sceneId=entry.sceneId;this.time=0;this.playing=true;this.render();}
   private playingOrder():Stop[]{const played=questionStops(this.project);return [...played,...this.project.stops.filter(s=>!played.includes(s))];}
   private buildMarkers():void{
@@ -890,7 +909,7 @@ export class ChroniclesApp {
       document.documentElement.dataset.teamScore=String(this.newYearScore);
       document.dispatchEvent(new Event('chronicles-score'));
     }
-    const timeline=viewerTimeline(this.project,this.newYearScore,this.previewEnding);this.transportChapters=timeline.chapters;this.routeRecordedStarts=timeline.routeStarts;this.routeDurations=timeline.routeDurations;this.recordedDuration=timeline.total;
+    const timeline=viewerTimeline(this.project,this.newYearScore,this.previewEnding,stop=>this.comments.get(stop.id)??plannedComments(this.project,stop,this.hosted));this.transportChapters=timeline.chapters;this.routeRecordedStarts=timeline.routeStarts;this.routeDurations=timeline.routeDurations;this.recordedDuration=timeline.total;
     this.transportStopPositions=this.project.sequence.flatMap((route,i)=>route.kind==='stop'?[{id:route.stopId,label:route.stopId.replace('STOP-',''),time:timeline.routeStarts[i]}]:[]);
     this.transportStickers=navigationRanges(this.project).flatMap(cue=>{const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===cue.sceneId);return route<0||!this.routeDurations[route]?[]:[{id:cue.id,sceneId:cue.sceneId,sceneTime:cue.time,title:cue.title,sticker:cue.sticker,start:(this.routeRecordedStarts[route]??0)+cue.time,duration:Math.max(0,cue.end-cue.time)}];});
   }
@@ -906,8 +925,8 @@ export class ChroniclesApp {
     this.title.textContent=(this.phase==='reaction'&&this.stop&&!this.preview?this.stop.label:scene?.title??'Хроники Продакшен-Ковчега')+(this.dirty?' · есть несохранённые правки':'');
     this.playButton.textContent=this.playing?'Ⅱ':'▶';this.playButton.setAttribute('aria-pressed',String(this.playing));this.ccButton.setAttribute('aria-pressed',String(this.cc));
     this.previewPlay.textContent=this.playing?'Ⅱ Пауза':'▶ Воспроизвести';
-    const waiting=this.phase==='host'?'Ожидание':this.phase.startsWith('game')||this.phase==='reaction'?'Интерактив':clock(this.globalTime());
-    if(this.transport){const markers=this.transportStopPositions.map(p=>({...p,state:this.stopState.get(p.id)??'Впереди'}));const hud=this.hud.state(this.phase,this.playing,this.panel.isVisible,this.hudHovered,performance.now());this.transport.element.hidden=hud.hidden;this.shell.style.paddingBottom='0px';this.transport.setRevealed(hud.revealed);this.transport.update({playing:this.playing,time:this.globalTime(),total:this.totalDuration(),cc:this.cc,muted:this.audio.muted,voiceVolume:this.audio.voiceVolume,musicVolume:this.audio.musicVolume,sfxVolume:this.audio.effectsVolume,currentSceneId:this.sceneId,currentStopId:this.stop?.id,chapters:this.transportChapters,stickers:this.transportStickers,markers,statusLabel:waiting==='Ожидание'||waiting==='Интерактив'?waiting:undefined});}
+    const waiting=this.phase==='host'?'Ожидание':this.votingSeconds!==undefined?'Голосование '+clock(this.votingSeconds):undefined;
+    if(this.transport){const markers=this.transportStopPositions.map(p=>({...p,state:this.stopState.get(p.id)??'Впереди'}));const hud=this.hud.state(this.phase,this.playing,this.panel.isVisible,this.hudHovered,performance.now());this.transport.element.hidden=hud.hidden;this.shell.style.paddingBottom='0px';this.transport.setRevealed(hud.revealed);this.transport.update({playing:this.playing,time:this.globalTime(),total:this.totalDuration(),cc:this.cc,muted:this.audio.muted,voiceVolume:this.audio.voiceVolume,musicVolume:this.audio.musicVolume,sfxVolume:this.audio.effectsVolume,currentSceneId:this.sceneId,currentStopId:this.stop?.id,chapters:this.transportChapters,stickers:this.transportStickers,markers,statusLabel:waiting});}
     this.layoutStage();
     this.updateGameReveal();
     this.oscarFinale?.render(this.phase==='scene'?this.sceneId:'',this.time,this.playing&&!seek);
@@ -916,7 +935,7 @@ export class ChroniclesApp {
     this.frame.hidden=this.phase==='idle'||inOpening;this.picture.element.hidden=this.frame.hidden;if(inOpening)this.picture.cancel();this.captions.hidden=inOpening;
     if(!inOpening)this.opening?.stop();
     if(scene?.kind!=='song'||this.phase==='idle')this.karaoke?.hide();
-    this.timeLabel.textContent=`${waiting} / ${this.totalDuration()?clock(this.totalDuration()):'—'}`;this.progress.value=String(this.totalDuration()?10000*this.globalTime()/this.totalDuration():0);
+    this.timeLabel.textContent=`${waiting??clock(this.globalTime())} / ${this.totalDuration()?clock(this.totalDuration()):'—'}`;this.progress.value=String(this.totalDuration()?10000*this.globalTime()/this.totalDuration():0);
     for(const [id,m]of this.markers){const state=this.stopState.get(id);for(const b of [m.host,m.game]){const game=b===m.game,hostPhase=['handoff','host'].includes(this.phase),current=this.stop?.id===id&&(game?!hostPhase:hostPhase),done=state==='Пройдено'||!game&&state==='В игре';b.classList.toggle('current',current);const base=game?'◇ Интерактив ':'□ Слово Толе ';b.textContent=base+id.replace('STOP-','')+(done?' ✓':state==='Пропущено'?' ↷':'');const description=current?(game?'В игре':state??'Передача'):done?'Пройдено':state==='Пропущено'?'Пропущено':'Впереди';b.setAttribute('aria-label',base+id.replace('STOP-','')+'. '+description);}}
     if(this.phase==='host'||this.phase==='game_done'){this.overlayButton.disabled=false;this.captions.textContent='';return;}
     if(!scene)return;
@@ -1092,6 +1111,8 @@ export class ChroniclesApp {
   private tick=(now:number):void=>{
     if(this.disposed)return;const dt=Math.max(0,(now-this.last)/1000);this.last=now;
     if(this.phase==='idle')this.picture.observeIdle(dt*1000);
+    if(this.playing&&this.phase==='game_wait')this.voted+=dt;
+    if(this.playing&&(this.phase==='game_done'||this.phase==='reaction'&&this.hold))this.passComments(dt);
     if(this.hold){
       if(this.playing&&(this.hold.left-=dt)<=0){const {done}=this.hold;this.hold=undefined;done();}
     }else if(this.playing&&this.missing.hidden&&!this.audio.buffering&&!['host','game_wait','game_done','idle','end'].includes(this.phase)){
@@ -1104,7 +1125,9 @@ export class ChroniclesApp {
       const sampleTime=speechTime??musicTime??(!this.segmentId&&scene?.opening?this.audio.clipTime('opening.music'):null);
       // A silent line waits for the opening jingle just as a recorded one does.
       const held=this.audio.speechBlocked&&this.project.utterances.some(u=>u.id===this.segmentId&&!u.audioAssetId);
+      const before=this.time;
       this.time=musicTime!==null?Math.max(this.time,musicTime):sampleTime??this.time+(held?0:dt);
+      if(this.phase==='reaction')this.passComments(this.time-before);
       if(this.segmentEnd!==undefined&&this.time>=this.segmentEnd)this.endSegment();
       else if(this.segmentEnd===undefined&&(this.phase==='scene'||this.phase==='handoff')&&this.time>=sceneDuration(this.project,this.sceneId)){
         if(this.phase==='handoff')this.waitForHost();

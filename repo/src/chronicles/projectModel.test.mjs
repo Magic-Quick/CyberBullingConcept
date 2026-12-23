@@ -822,14 +822,17 @@ test('each viewer room is one chapter including its stop and shared continuation
   assert.equal(timeline.chapters.find(c=>c.id==='ROOM-IV').color,0x56e38b);
 });
 
-test('interactive time counts only recorded introductions and holds through live waits and alternate reactions',()=>{
+test('interactive time counts the introduction and one comment, and stands only during the vote',()=>{
   const p=defaultProject;
   for(const stop of p.stops){
     const span=stopTimelineDuration(p,stop),question=utteranceRanges(p,stop.gameSceneId).find(r=>r.id===stop.game.introIds.at(-1));
     assert.equal(span.game,question.end);assert.equal(stopTimelineTime(p,stop,'handoff',2),Math.min(2,span.handoff));
     assert.equal(stopTimelineTime(p,stop,'host',3600),span.handoff);
     assert.equal(stopTimelineTime(p,stop,'game_intro',2),span.handoff+Math.min(2,span.game));
-    for(const phase of ['game_wait','reaction','game_done'])assert.equal(stopTimelineTime(p,stop,phase,3600),span.total);
+    assert.ok(span.comments>0);assert.equal(span.total,span.handoff+span.game+span.comments);
+    assert.equal(stopTimelineTime(p,stop,'game_wait',3600),span.handoff+span.game);
+    for(const phase of ['reaction','game_done'])assert.equal(stopTimelineTime(p,stop,phase,3600,2),span.handoff+span.game+2);
+    assert.equal(stopTimelineTime(p,stop,'game_done',3600,span.comments),span.total);
   }
   const timeline=viewerTimeline(p);
   assert.ok(timeline.routeStarts.every((start,i)=>i===0?start===0:start===timeline.routeStarts[i-1]+timeline.routeDurations[i-1]));

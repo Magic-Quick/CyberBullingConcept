@@ -183,6 +183,19 @@ test('a shorter text leaves no word anchor hanging and keeps the endings with th
   assert.ok(Math.abs(tail('NY-END-GOOD')-before)<1e-6);
 });
 
+test('the lord’s comments and the cards of the game page are part of the timeline',async()=>{
+  const p=film.parseProject(await read('repo/src/chronicles/oscar-project.md')).project;prepareSilentLines(p);
+  const hosted=stop=>film.plannedComments(p,stop,true);
+  const {chapters,total}=film.viewerTimeline(p,0,undefined,hosted);
+  const poll=p.stops.find(s=>s.game.groups),jokes=poll.game.options.map(o=>film.spokenSeconds(p,film.groupLines(poll.game,o.id)));
+  assert.ok(Math.abs(hosted(poll)-(jokes.reduce((a,b)=>a+b)+3*3.7+8))<1e-6);
+  // A group nobody chose is neither named nor counted.
+  assert.ok(Math.abs(hosted(poll)-film.groupTalkSeconds(p,poll.game,poll.game.options.slice(1).map(o=>o.id),true)-jokes[0]-3.7)<1e-6);
+  for(const c of chapters.filter(c=>c.stopId))assert.ok(c.gameStart<c.voteStart&&c.voteStart<c.start+c.interactiveDuration);
+  const exact=film.viewerTimeline(p,0,undefined,stop=>stop===poll?0:hosted(stop));
+  assert.ok(Math.abs(total-exact.total-hosted(poll))<1e-6);
+});
+
 test('the sleigh button is the same in the lobby and in the film, and a press cannot shift it',async()=>{
   const film=await read('repo/src/chronicles/chronicles.css'),host=await read('interactive_game/shared/playbox-host.css');
   const player=await read('interactive_game/shared/playbox-player.mjs');

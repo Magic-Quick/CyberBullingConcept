@@ -1,10 +1,11 @@
-import type { Project, Stop } from './model';
+import type { Game, Project, Stop } from './model';
+import { groupLines, reactionCandidates } from './gameRound';
 import { sceneDuration, utteranceRanges } from './timeline';
 
 export interface ViewerChapter {
   id: string; title: string; start: number; duration: number;
   sceneId?: string; sceneTime?: number; sceneIds?: string[]; stopId?: string;
-  gameStart?: number; topic?: string; color?: number; interactiveDuration?: number;
+  gameStart?: number; /** The question has been read, the answers are open. */ voteStart?: number; topic?: string; color?: number; interactiveDuration?: number;
   sticker?: 'logo' | 'speech' | 'punishment' | 'reward' | 'song';
 }
 
@@ -14,12 +15,37 @@ export const ROOM_COLORS: Record<string, number> = {
 };
 export const NEUTRAL_COLOR = 0xffffff;
 
-/** Count the recorded introduction, never alternate answers or live waiting time. */
-export function stopTimelineDuration(project: Project, stop: Stop): { handoff: number; game: number; total: number } {
+/** Seconds the game page (interactive_game/host.mjs, groups_card.mjs) adds around the lord's comments. */
+export const HOST_CARDS = { groupLead: 2.5, groupTail: 1.2, groupsSummary: 8, verdict: 8.7, names: 6.5, score: 8 };
+
+export const spokenSeconds = (project: Project, ids: string[]): number =>
+  ids.reduce((sum, id) => sum + Math.max(0, project.utterances.find(u => u.id === id)?.duration ?? 0), 0);
+
+/** The comments on the named groups, with the names and the summary on the game page. */
+export function groupTalkSeconds(project: Project, game: Game, groups: string[], hosted: boolean): number {
+  const cards = hosted ? groups.length * (HOST_CARDS.groupLead + HOST_CARDS.groupTail) + HOST_CARDS.groupsSummary : 0;
+  return cards + groups.reduce((sum, id) => sum + spokenSeconds(project, groupLines(game, id).slice(0, 1)), 0);
+}
+
+/** What the lord is expected to say after the vote; the player replaces it by the real answer. */
+export function plannedComments(project: Project, stop: Stop, hosted = false): number {
+  const { game } = stop;
+  if (game.groups) {
+    const all = (game.options ?? []).map(o => o.id);
+    return groupTalkSeconds(project, game, hosted ? all : all.slice(0, 1), hosted);
+  }
+  const event = game.revealAll ? 'reveal_all' : 'correct';
+  const ids = reactionCandidates(game, { event, final: true }).slice(0, 1);
+  if (game.revealAll) ids.push(...game.reactions.reveal ?? []);
+  return spokenSeconds(project, ids) + (hosted ? HOST_CARDS.verdict + HOST_CARDS.names + HOST_CARDS.score : 0);
+}
+
+/** The introduction and the lord's comments count; the vote and live speeches cannot be known in advance. */
+export function stopTimelineDuration(project: Project, stop: Stop, comments = plannedComments(project, stop)): { handoff: number; game: number; comments: number; total: number } {
   const handoff = sceneDuration(project, stop.handoffSceneId);
   const intro = new Set(stop.game.introIds);
   const game = Math.max(0, ...utteranceRanges(project, stop.gameSceneId).filter(r => intro.has(r.id)).map(r => r.end));
-  return { handoff, game, total: handoff + game };
+  return { handoff, game, comments, total: handoff + game + comments };
 }
 
 /** The questions of the evening in playing order. */
@@ -46,7 +72,7 @@ export const isEnding = (sceneId?: string) => Boolean(sceneId?.startsWith('NY-EN
 
 /** Viewer chapters group a stop, its continuation and its room without changing playback order. */
 
-export function viewerTimeline(project: Project, score = 0, previewEnding?: string) {
+export function viewerTimeline(project: Project, score = 0, previewEnding?: string, comments = (stop: Stop) => plannedComments(project, stop)) {
   const chapters: ViewerChapter[] = [], routeStarts: number[] = [], routeDurations: number[] = [];
   const earned = previewEnding ?? projectEnding(project, score, scoredStops(project).length);
   let questionNumber = 0;
@@ -56,7 +82,7 @@ export function viewerTimeline(project: Project, score = 0, previewEnding?: stri
     if (route.kind === 'stop') {
       const stop = project.stops.find(s => s.id === route.stopId);
       const room = project.scenes.find(s => s.id === stop?.roomSceneId);
-      const timing = stop && stopTimelineDuration(project, stop);
+      const timing = stop && stopTimelineDuration(project, stop, comments(stop));
       const duration = timing?.total ?? 0;
       routeDurations.push(duration);
       group = undefined;
@@ -65,7 +91,8 @@ export function viewerTimeline(project: Project, score = 0, previewEnding?: stri
         const format = stop.game.groups ? 'Опрос' : stop.game.lordFormat ? stop.game.lordFormat : stop.game.kind === 'choice' ? 'Миллионер'
           : stop.game.kind === 'word' ? 'Поле чудес' : 'Что? Где? Когда?';
         const title = stop.topic ? '№' + questionNumber + ' · ' + format + ' · ' + stop.topic : room?.title ?? stop.label;
-        group = { id: room?.id ?? stop.gameSceneId, title, topic: stop.topic, start: cursor, gameStart: cursor + (timing?.handoff ?? 0), duration,
+        group = { id: room?.id ?? stop.gameSceneId, title, topic: stop.topic, start: cursor, gameStart: cursor + (timing?.handoff ?? 0),
+          voteStart: cursor + (timing?.handoff ?? 0) + (timing?.game ?? 0), duration,
           sceneIds: [stop.handoffSceneId, stop.gameSceneId], stopId: stop.id,
           color: ROOM_COLORS[room?.id ?? ''] ?? NEUTRAL_COLOR, interactiveDuration: duration };
         chapters.push(group);
@@ -101,10 +128,11 @@ export function viewerTimeline(project: Project, score = 0, previewEnding?: stri
   return { chapters, routeStarts, routeDurations, total: cursor };
 }
 
-export function stopTimelineTime(project: Project, stop: Stop, phase: string, time: number): number {
+/** The clock stands during the vote and goes on with the comments: `commented` seconds of them have passed. */
+export function stopTimelineTime(project: Project, stop: Stop, phase: string, time: number, commented = 0): number {
   const span = stopTimelineDuration(project, stop);
   if (phase === 'handoff') return Math.min(span.handoff, Math.max(0, time));
   if (phase === 'host') return span.handoff;
   if (phase === 'game_intro') return span.handoff + Math.min(span.game, Math.max(0, time));
-  return span.total;
+  return span.handoff + span.game + commented;
 }

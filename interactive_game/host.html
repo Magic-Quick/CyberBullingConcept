@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кибербуллинг · Экран ведущего</title>
   <link rel="stylesheet" href="shared/styles.css?v=ny51">
-  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar118">
+  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar125">
 </head>
 <body>
   <div class="crt-scanlines"></div>
@@ -69,6 +69,7 @@
         <button id="prev" type="button" title="Предыдущая реплика"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 4v16L8 12zM7 4H4v16h3z"/></svg></button>
         <button id="next" type="button" title="Следующая реплика"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 4v16l13-8zM17 4h3v16h-3z"/></svg></button>
         <time id="elapsed">00:00</time>
+        <span id="voteClock" title="Сколько идёт голосование. В общее время не входит" hidden></span>
         <div id="rail"><div id="markers"></div><input type="range" min="0" max="10000" value="0" aria-label="Перемотка" id="seek"></div>
         <time id="duration">–:–</time>
         <button id="sound" type="button" title="Общая громкость" aria-label="Общая громкость" aria-controls="levels" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
@@ -153,7 +154,7 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=oscar125"></script>
-  <script type="module" src="shared/playbox-player.mjs?v=replay1"></script>
+  <script type="module" src="host.mjs?v=oscar126"></script>
+  <script type="module" src="shared/playbox-player.mjs?v=oscar125"></script>
 </body>
 </html>

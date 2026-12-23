@@ -199,6 +199,23 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     wake();
   }
 
+  // The rail is true to time. Only events closer than this share of it are moved apart, to stay clickable;
+  // the playhead and the seek control follow the same scale, so a diamond is reached exactly at its event.
+  const EVENT_GAP = 0.03;
+  function spreadEvents(times) {
+    const lengths = times.slice(1).map((t, i) => t - times[i]);
+    const narrow = new Set();
+    for (;;) {
+      const free = lengths.reduce((sum, d, i) => narrow.has(i) ? sum : sum + d, 0);
+      const scale = free ? (1 - EVENT_GAP * narrow.size) / free : 0;
+      const more = lengths.flatMap((d, i) => !narrow.has(i) && d * scale < EVENT_GAP ? [i] : []);
+      if (!more.length || !free) {
+        let at = 0;
+        return [0, ...lengths.map((d, i) => at += narrow.has(i) ? EVENT_GAP : d * scale)];
+      }
+      for (const i of more) narrow.add(i);
+    }
+  }
   // The playhead and the seek control use the same stage boundaries in both directions.
   let stageTimes = [], stagePositions = [];
   function railPosition(time) {
@@ -233,7 +250,7 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
       mark.type = 'button';
       mark.className = 'question event' + (event.tolya ? ' tolya' : '');
       const time = event.game ? chapter.gameStart ?? chapter.start : chapter.start;
-      const stamp = clock(Math.round(time));
+      const stamp = clock(time + 1e-6);
       mark.setAttribute('aria-label', event.title + ' · ' + stamp);
       const tick = document.createElement('span');
       tick.className = 'mark-tick';
@@ -249,7 +266,7 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
         mark.setAttribute('aria-label',event.title+' · '+chapter.title+' · '+stamp);
       }
       mark.append(tick, tip);
-      points.push({ mark, at: time / total * 100, diamond: true, talk: event.tolya });
+      points.push({ mark, at: time / total * 100, diamond: true });
       mark.onclick = () => openEvent(event, chapter);
       $('markers').append(mark);
     }
@@ -260,7 +277,7 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
       const isPoll = isRound && (oscar || /опрос/i.test(String(chapter.title || label || '')));
       mark.className = isRound ? (isPoll ? 'question poll' : 'question') : 'chapter';
       const frac = Math.max(0, Math.min(1, time / total));
-      const stamp = clock(Math.round(time));
+      const stamp = clock(time + 1e-6);
       mark.setAttribute('aria-label', label + ' · ' + stamp);
       if (isRound && !isPoll) {
         const tick = document.createElement('span');
@@ -294,17 +311,8 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     }
     if (oscar) {
       const events=points.filter(p=>p.diamond);
-      stageTimes=events.map(p=>p.at/100).concat(1);
-      const talks=events.flatMap((p,i)=>p.talk?[i]:[]);
-      stagePositions=stageTimes.map((_,i)=>i/events.length);
-      // Space the programme sections evenly between the four live appearances.
-      if(talks.length===4){
-        const anchors=[0,...talks,events.length], positions=[0,.05,.35,.65,.95,1];
-        for(let k=1;k<anchors.length;k++){
-          const a=anchors[k-1], b=anchors[k];
-          for(let i=a+1;i<=b;i++)stagePositions[i]=positions[k-1]+(positions[k]-positions[k-1])*(i-a)/(b-a);
-        }
-      }
+      stageTimes=[...new Set([0,...events.map(p=>p.at/100),1])].sort((a,b)=>a-b);
+      stagePositions=spreadEvents(stageTimes);
       for (const point of points) point.at=100*railPosition(point.at/100);
     }
     const sorted=points.sort((a,b)=>a.at-b.at);
@@ -426,6 +434,9 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     }
     $('elapsed').textContent = clock(drag ? total*timePosition(p) : movie.globalTime?.() || 0);
     $('duration').textContent = clock(total);
+    const voting = movie.votingSeconds;
+    $('voteClock').hidden = voting === undefined;
+    if (voting !== undefined) $('voteClock').textContent = 'Голосование ' + Math.floor(voting / 60) + ':' + String(Math.floor(voting % 60)).padStart(2, '0');
 
     const playing = Boolean(movie.isPlaying);
     $('play').classList.toggle('pause', playing);

@@ -1064,6 +1064,25 @@ body {
 
 .pb-cinema:not(:fullscreen) #bar { container-type: inline-size; }
 
+/* How long the audience has been voting: the film clock stands meanwhile. */
+#bar #voteClock { color: #ffd98a; white-space: nowrap; }
+#bar #voteClock[hidden] { display: none; }
+.pb-cinema:not(:fullscreen) #bar #voteClock {
+  position: absolute;
+  left: 50%;
+  top: 84.6%;
+  bottom: auto;
+  z-index: 8;
+  transform: translateX(-50%);
+  padding: .45em 1em;
+  border: 1px solid rgba(255, 190, 92, 0.5);
+  border-radius: 999px;
+  background: rgba(9, 11, 18, 0.88);
+  font: 600 max(1cqw, 10px)/1 Inter, 'Segoe UI', sans-serif;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
 /* Live timecodes and Playbox 3D glass capsule timeline track symmetrically aligned inside slot */
 .pb-cinema:not(:fullscreen) #bar #elapsed,
 .pb-cinema:not(:fullscreen) #bar #duration {
@@ -1511,6 +1530,7 @@ body {
     border-radius: 0 0 16px 16px;
   }
   #elapsed { grid-area: 1 / 1; }
+  #bar #voteClock { position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, -4px); }
   #rail { grid-area: 1 / 2 / 2 / 7; width: 100%; }
   #duration { grid-area: 1 / 7; }
   #bar #play { width: 38px; height: 38px; }
