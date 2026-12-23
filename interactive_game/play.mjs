@@ -1,10 +1,10 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=save1';
+import { LiveGameTransport } from './shared/transport.mjs?v=tolya1';
 import { ENDINGS } from './shared/game_data.mjs?v=ny51';
 import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
 import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=ny51';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
-import { WORDS, PICTURES } from './shared/remote-words.mjs?v=ny87';
+import { WORDS, PICTURES } from './shared/remote-words.mjs?v=ny88';
 import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny51';
 
 // The test page (split_test.html) must not touch the login of the real game.
@@ -233,6 +233,16 @@ function identityDeck(status = '') {
   </div>`;
 }
 
+function mountSpeaker(snap) {
+  const screenKey = `speaker:${snap.sessionId}`;
+  if (currentScreenKey === screenKey) return;
+  currentScreenKey = screenKey;
+  mountScreen({ state: 'speaker', message: true, foot: false,
+    body: `<img class="speaker-photo" src="${escapeHtml(PICTURES.speaker)}" alt="${escapeHtml(WORDS.speaker)}">`,
+    deck: `<div class="deck identity-deck"><strong class="display-name">${escapeHtml(WORDS.speaker)}</strong>
+      <div class="identity-status"><span class="screen-status">${escapeHtml(WORDS.speakerHint)}</span></div></div>` });
+}
+
 function mountChoices(question, slots, boxy) {
   const answers = slots.filter(s => s.label || !s.off).map(({ id, label, off }) =>
     `<button type="button" class="${boxy ? 'poll-answer' : 'row'}${off ? ' is-off' : ''}" data-opt="${escapeHtml(id)}"${off ? ' data-off disabled' : ''}><b>${escapeHtml(id)}</b><span>${escapeHtml(label)}</span></button>`
@@ -328,10 +338,17 @@ function renderPlayerScreenBody(snap) {
     clearRegisteredPlayer();
     setShowTheme('');
     showRegisterError(WORDS.loginReset);
-    return;
   }
 
-  if (!myPlayer) { setShowTheme(''); return; }
+  // Tolya speaks to everyone: nobody is asked to sign in over him.
+  const speaker = Boolean(snap.phase === 'prologue' && snap.speaker && !snap.embeddedGame);
+  if (!myPlayer) {
+    setShowTheme('');
+    registerView.classList.toggle('hidden', speaker);
+    playView.classList.toggle('hidden', !speaker);
+    if (speaker) mountSpeaker(snap);
+    return;
+  }
 
   // Keep player info fresh
   const serverMe = Array.isArray(snap.players) ? snap.players.find((p) => p.id === myPlayer.id) : null;
@@ -355,6 +372,13 @@ function renderPlayerScreenBody(snap) {
     }
     setStatus(fill(WORDS.online, { online: onlineCount, total: totalCount }));
     return;
+  }
+
+  if (speaker) {
+    activeVoteContext = null;
+    syncCountdown(null);
+    setShowTheme('');
+    return mountSpeaker(snap);
   }
 
   if (snap.phase === 'prologue' && snap.groups) {
@@ -567,6 +591,7 @@ function finishLogin(res) {
       playView.classList.add('hidden');
     }
     showRegisterError(res.error || 'Ошибка регистрации.');
+    if (lastSnap) renderPlayerScreen(lastSnap);
     return;
   }
   showRegisterError('');

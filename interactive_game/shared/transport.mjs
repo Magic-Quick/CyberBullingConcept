@@ -6,6 +6,7 @@ import {
   submitVote,
   startCountdown,
   syncEmbeddedGame,
+  setSpeaker,
   evaluateEmbeddedGame,
   resolveEmbeddedWhenReady,
   hostDecideEmbeddedGame,
@@ -18,7 +19,7 @@ import {
   showGroup,
   endGroups,
   buildPublicSnapshot,
-} from './engine.mjs?v=save1';
+} from './engine.mjs?v=tolya1';
 
 const LOCAL_STORAGE_KEY = 'plbx_live_game_local_state_v1';
 const BC_CHANNEL_NAME = 'plbx_live_game_channel_v1';
@@ -59,7 +60,7 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io' || params.has('room')){
-      const {BrowserRoom} = await import('./room.mjs?v=save1');
+      const {BrowserRoom} = await import('./room.mjs?v=tolya1');
       // Explicit invitation URLs still work for ongoing games.
       this.roomName = params.get('room')?.match(/^[a-zA-Z0-9-]{1,48}$/)?.[0];
       if (this.roomName === 'main') this.roomName = undefined;
@@ -298,6 +299,10 @@ export class LiveGameTransport {
     else if (action === 'sync_embedded_game') {
       res = syncEmbeddedGame(st, payload.payload);
       if (res.unchanged || res.ignored) return res;
+    }
+    else if (action === 'set_speaker') {
+      res = setSpeaker(st, payload.on);
+      if (res.unchanged) return res;
     }
     else if (action === 'evaluate_embedded') res = evaluateEmbeddedGame(st,this.room?.online());
     else if (action === 'host_decide_embedded') res = hostDecideEmbeddedGame(st, payload.optionId);

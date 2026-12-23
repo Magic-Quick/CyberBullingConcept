@@ -29,6 +29,7 @@ export function createInitialState(whitelistConfig = { strictMode: false, names:
       lordMessage: '',
     },
     embeddedGame: null, // live bridge from embedded game.html: { key, gameId, kind:'choices'|'input', question, image, options:[{id,label}], tieBreak, resolvedOptionId }
+    speaker: false, // Tolya speaks live: every remote shows him; see oscar-speaker.mjs
     groups: null, // «Лорд делит на группы» after the count; see closeGroups
     history: [], // groups and contest winners for the host; see history.mjs
     lordSpeech: 'Ожидание подключения экипажа к бортовому терминалу Ковчега.',
@@ -288,6 +289,14 @@ export function startCountdown(state, seconds = GAME_CONFIG.countdownSeconds) {
     lordMessage: 'Слишком долго думаете, мясные слейвы. Считаю до десяти — и подсчитываю голоса!',
   };
   state.lordSpeech = state.countdown.lordMessage;
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+export function setSpeaker(state, on) {
+  const speaker = Boolean(on) && state.phase === 'prologue';
+  if (Boolean(state.speaker) === speaker) return { ok: true, unchanged: true };
+  state.speaker = speaker;
   state.updatedAt = Date.now();
   return { ok: true };
 }
@@ -583,6 +592,7 @@ export function buildPublicSnapshot(state, onlineSet = null) {
     countdown: state.countdown,
     embeddedGame: state.embeddedGame,
     lordSpeech: state.lordSpeech,
+    ...(state.speaker ? { speaker: true } : {}),
     ...(state.groups ? { groups: state.groups } : {}),
     // Optional contest (contests/live/link.mjs); absent unless the host started one.
     ...(state.contest?.pub ? { contest: state.contest.pub } : {}),

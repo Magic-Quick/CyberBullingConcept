@@ -8,6 +8,7 @@
 export const PICTURES = {
   login: 'shared/theme-newyear/party-logo.webp?v=2',   // '' — без картинки
   lobby: 'shared/theme-newyear/party-logo.webp?v=2',   // '' — без картинки
+  speaker: 'shared/theme-newyear/tolya.webp',          // пока говорит Толя
 };
 
 export const WORDS = {
@@ -36,6 +37,10 @@ export const WORDS = {
   // Идёт фильм
   film: 'Смотрите экран ведущего',
   filmHint: 'Вопрос появится здесь сам.',
+
+  // Говорит Толя: на всех пультах, даже у тех, кто ещё не вошёл
+  speaker: 'Анатолий Щербаков',
+  speakerHint: 'Слово Толе',
 
   // Вопрос
   picture: 'Открыть картинку',

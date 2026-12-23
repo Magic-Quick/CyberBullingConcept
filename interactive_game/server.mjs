@@ -11,6 +11,7 @@ import {
   submitVote,
   startCountdown,
   syncEmbeddedGame,
+  setSpeaker,
   evaluateEmbeddedGame,
   resolveEmbeddedWhenReady,
   hostDecideEmbeddedGame,
@@ -452,6 +453,8 @@ const server = http.createServer(async (req, res) => {
           if (result.unchanged || result.ignored) {
             return sendJson(res, 200, { ...result, snapshot: getSnapshot() });
           }
+        } else if (action === 'set_speaker') {
+          result = setSpeaker(state, body.on);
         } else if (action === 'evaluate_embedded') {
           clearCountdownTimer();
           result = evaluateEmbeddedGame(state, getOnlineSet());

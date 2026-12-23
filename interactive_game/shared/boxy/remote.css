@@ -31,6 +31,9 @@
 }
 #registerView .slack, .screen[data-state=lobby] .screen-title { margin-top:auto }
 #registerView .screen-body::after, .screen[data-state=lobby] .screen-body::after { content:""; margin-bottom:auto }
+/* Tolya has the floor: his picture is the whole screen. */
+.screen[data-state=speaker] .screen-body { padding:0 }
+.speaker-photo { width:100%; height:100%; object-fit:cover; object-position:50% 20% }
 .slack { display:flex; align-items:center; gap:7px; font:700 23px "Segoe UI",sans-serif }
 #loginHint { font:400 16px/1.4 "Segoe UI",sans-serif; text-wrap:balance; color:#d9e7ff }
 #registerError { font-size:14px; white-space:normal; overflow:visible }

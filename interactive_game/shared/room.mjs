@@ -1,6 +1,6 @@
 import {connectRelay, claimTabId} from './relay.mjs?v=save1';
 const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
-import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=save1';
+import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=tolya1';
 
 const PING_INTERVAL_MS = 3000;
 const SEAT_WAIT_MS = 15000;
@@ -324,6 +324,7 @@ export class BrowserRoom {
     const phaseSig = JSON.stringify([
       snapshot.sessionId,
       snapshot.phase,
+      snapshot.speaker,
       snapshot.roundIndex,
       snapshot.embeddedGame?.key,
       snapshot.embeddedGame?.attemptSig,

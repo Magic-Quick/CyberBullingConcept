@@ -1,8 +1,9 @@
 import { recordPoll, portrait, awardText } from './shared/oscar-polls.mjs?v=oscar65';
-import { LiveGameTransport } from './shared/transport.mjs?v=save1';
+import { LiveGameTransport } from './shared/transport.mjs?v=tolya1';
 import { TEAMS, NO_TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny51';
 import { showHistory } from './shared/history.mjs?v=replay1';
-import { groupsReady } from './shared/engine.mjs?v=save1';
+import { groupsReady } from './shared/engine.mjs?v=tolya1';
+import { tolyaOnStage } from './shared/oscar-speaker.mjs';
 import { drawGroups } from './shared/groups_card.mjs?v=oscar70';
 
 const transport = new LiveGameTransport();
@@ -634,6 +635,15 @@ function syncIframeMute(muted) {
   } catch {}
 }
 
+// The remotes show Tolya for as long as the film does.
+function syncSpeaker(doc) {
+  if (awaitingResume || currentSnapshot?.phase !== 'prologue') return;
+  const on = tolyaOnStage(doc) && !contestOnStage(currentSnapshot);
+  // After a reload the film needs a moment to return to its place.
+  if (on === Boolean(currentSnapshot.speaker) || !on && Date.now() < restoringFilmUntil) return;
+  transport.hostAction('set_speaker', { on });
+}
+
 function mountChroniclesPlayer() {
   if (chroniclesMounted) return;
   chroniclesMounted = true;
@@ -733,6 +743,7 @@ function mountChroniclesPlayer() {
       applyQuestionJump();
       applySceneJump();
       inspectEmbeddedChroniclesGame(iframe);
+      syncSpeaker(iframe.contentDocument);
       if (pendingHostChoice) {
         const doc=iframe.contentDocument;
         const key=doc && embeddedRunKey(doc,'choices');
