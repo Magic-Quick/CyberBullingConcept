@@ -409,7 +409,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V79':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V108':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -532,15 +532,20 @@ export class ChroniclesApp {
     this.stopState.set(stop.id,directGame?'В игре':'Передача');
     if(directGame){this.beginGame();return;}
     this.phase='handoff';this.sceneId=stop.handoffSceneId;this.time=0;
-    this.showOverlay('Продолжить',()=>{if(this.phase==='host')this.beginGame()});this.overlayButton.disabled=true;
+    this.showOverlay(this.project.id==='chronicles-new-year-2027'?'▶ Продолжить':'Продолжить',()=>{if(this.phase==='host')this.beginGame()});this.overlayButton.disabled=true;
     // The handoff voice plays over its clean frame; the host UI appears only afterwards.
     this.overlay.hidden=true;
     const ids=this.project.scenes.find(s=>s.id===this.sceneId)?.utteranceIds??[];
-    this.playQueue(ids,()=>this.waitForHost(),true);
+    this.playQueue(ids,()=>this.finishHandoff(),true);
+  }
+  private finishHandoff():void{
+    if(sceneDuration(this.project,this.sceneId)>this.time+.001){this.phase='handoff';this.segmentId=undefined;this.segmentEnd=undefined;this.render();return;}
+    this.waitForHost();
   }
   private waitForHost():void{
-    if(!this.stop)return;this.stopState.set(this.stop.id,'Ожидание');this.waitForContinuation('host',()=>this.beginGame());
+    if(!this.stop)return;this.stopState.set(this.stop.id,'Ожидание');this.waitForContinuation('host',()=>this.beginGame(true));
     const stop=this.stop;
+    if(stop.hostCue)this.overlayButton.title=stop.hostCue;
     // Silent handoffs have no active timeline layers while the presenter speaks.
     if(stop.holdHandoffFrame){
       const frame=this.project.clips.find(c=>c.sceneId===stop.handoffSceneId&&c.kind==='frame'&&c.enabled!==false);
@@ -552,18 +557,23 @@ export class ChroniclesApp {
         picture.src=url;
         this.overlay.prepend(picture);
         this.overlay.classList.add('host-frame');
-        if(stop.hostCue)this.overlayButton.title=stop.hostCue;
-        return;
       }
     }
-    if(stop.hostCue)this.overlayButton.textContent=stop.hostCue;
   }
   private waitForContinuation(phase:'host'|'game_done',next:()=>void):void{
     this.feedbackAnimations.forEach(a=>a.cancel());this.feedbackAnimations=[];this.centerRipple.textContent='';this.sideRipple.textContent='';this.audio.stop(true,true);this.phase=phase;this.segmentId=undefined;this.segmentEnd=undefined;this.gameView.hidden=true;this.captions.textContent='';this.layers.forEach(layer=>layer.remove());this.layers.clear();this.message('');
-    this.showOverlay('Продолжить',()=>{if(this.phase===phase){this.playing=true;this.last=performance.now();next();}});this.render();
+    this.showOverlay(this.project.id==='chronicles-new-year-2027'?'▶ Продолжить':'Продолжить',()=>{
+      if(this.phase===phase){
+        if(phase==='host'){
+          const cues=this.project.clips.filter(c=>c.sceneId===this.sceneId&&c.kind==='sfx'&&c.enabled!==false&&c.event==='HOST_CONTINUE');
+          for(const cue of cues)this.audio.playOneShot(this.project,cue,`host:${this.epoch}:${cue.id}`);
+        }
+        this.playing=true;this.last=performance.now();next();
+      }
+    });this.render();
   }
-  private beginGame():void{
-    if(!this.stop)return;this.playing=true;this.last=performance.now();this.overlay.hidden=true;this.audio.stop(false,true);this.phase='game_intro';this.sceneId=this.stop.gameSceneId;this.round=new GameRound(this.stop.game);this.gameResult=undefined;this.stopState.set(this.stop.id,'В игре');this.answer.value='';
+  private beginGame(preserveJingles=false):void{
+    if(!this.stop)return;this.playing=true;this.last=performance.now();this.overlay.hidden=true;this.audio.stop(preserveJingles,true);this.phase='game_intro';this.sceneId=this.stop.gameSceneId;this.round=new GameRound(this.stop.game);this.gameResult=undefined;this.stopState.set(this.stop.id,'В игре');this.answer.value='';
     this.gameView.dataset.runId=globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random()}`;
     this.gameView.dataset.gameId=this.stop.id;this.gameView.toggleAttribute('data-groups',Boolean(this.stop.game.groups));this.voteBar.hidden=true;
     this.tieLeaders=[];this.tieAnnounced=false;
@@ -669,7 +679,7 @@ export class ChroniclesApp {
   }
   private advanceScene(route:number):void{
     if(this.phase==='scene' && this.sceneId==='NY-TOLYA'){
-      this.waitForContinuation('host',()=>this.enterRoute(route+1));
+      this.waitForContinuation('host',()=>this.enterRoute(route+1,true));
       this.overlayButton.textContent='Толя · После тоста продолжить';
       return;
     }
@@ -1061,8 +1071,9 @@ export class ChroniclesApp {
       const held=this.audio.speechBlocked&&this.project.utterances.some(u=>u.id===this.segmentId&&!u.audioAssetId);
       this.time=musicTime!==null?Math.max(this.time,musicTime):sampleTime??this.time+(held?0:dt);
       if(this.segmentEnd!==undefined&&this.time>=this.segmentEnd)this.endSegment();
-      else if(this.segmentEnd===undefined&&this.phase==='scene'&&this.time>=sceneDuration(this.project,this.sceneId)){
-        if(this.preview){this.playing=false;this.time=sceneDuration(this.project,this.sceneId);}else this.advanceScene(this.route);
+      else if(this.segmentEnd===undefined&&(this.phase==='scene'||this.phase==='handoff')&&this.time>=sceneDuration(this.project,this.sceneId)){
+        if(this.phase==='handoff')this.waitForHost();
+        else if(this.preview){this.playing=false;this.time=sceneDuration(this.project,this.sceneId);}else this.advanceScene(this.route);
       }
     }
     this.render();this.animation=requestAnimationFrame(this.tick);
