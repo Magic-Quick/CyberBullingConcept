@@ -4,7 +4,7 @@ import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
 import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=ny51';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
 import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
-import { WORDS, PICTURES } from './shared/remote-words.mjs?v=ny71';
+import { WORDS, PICTURES } from './shared/remote-words.mjs?v=ny87';
 import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny51';
 
 // The test page (split_test.html) must not touch the login of the real game.
@@ -349,7 +349,7 @@ function renderPlayerScreenBody(snap) {
     if (currentScreenKey !== screenKey) {
       currentScreenKey = screenKey;
       mountScreen({ state: 'lobby', message: true, foot: false, body: `
-        ${PICTURES.lobby ? `<div class="player-media-box"><img src="${escapeHtml(PICTURES.lobby)}" alt=""></div>` : ''}
+        ${PICTURES.lobby ? `<img class="login-logo" src="${escapeHtml(PICTURES.lobby)}" alt="">` : ''}
         <p class="screen-title">${escapeHtml(WORDS.lobby)}</p>`,
         deck: identityDeck() });
     }

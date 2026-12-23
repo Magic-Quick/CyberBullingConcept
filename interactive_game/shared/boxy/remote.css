@@ -19,12 +19,18 @@
 #linkNotice:not([hidden]) ~ #playerNotice:not(.hidden) { top:22%; }
 .has-keyboard #connBadge { display:none; }
 .console.has-keyboard #linkNotice:not([hidden]) { position:static; height:auto; padding:5px; }
-#registerView .screen, .console[data-show=boxy] #playView .screen {
+#registerView .screen, .screen[data-state=lobby], .console[data-show=boxy] #playView .screen {
   background:radial-gradient(ellipse at 50% 24%,#192447,#070e23 52%,#050917 83%);
   font-family:"Segoe UI",Arial,sans-serif;
 }
-#registerView .screen-body { gap:14px; padding:16px }
-#registerView .login-logo { width:91%; max-width:100%; max-height:40%; object-fit:contain; margin:0 0 12px }
+#registerView .screen-body, .screen[data-state=lobby] .screen-body { gap:14px; padding:16px }
+/* The sleigh fills the screen from edge to edge; its lower sky melts into the glass. */
+#registerView .login-logo, .screen[data-state=lobby] .login-logo {
+  flex:none; width:calc(100% + 32px); max-width:none; margin:-16px -16px 0; filter:none;
+  -webkit-mask-image:linear-gradient(#000 76%,transparent); mask-image:linear-gradient(#000 76%,transparent);
+}
+#registerView .slack, .screen[data-state=lobby] .screen-title { margin-top:auto }
+#registerView .screen-body::after, .screen[data-state=lobby] .screen-body::after { content:""; margin-bottom:auto }
 .slack { display:flex; align-items:center; gap:7px; font:700 23px "Segoe UI",sans-serif }
 #loginHint { font:400 16px/1.4 "Segoe UI",sans-serif; text-wrap:balance; color:#d9e7ff }
 #registerError { font-size:14px; white-space:normal; overflow:visible }
