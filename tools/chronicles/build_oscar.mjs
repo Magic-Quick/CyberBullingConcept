@@ -50,7 +50,7 @@ function scene(sceneId, title, lines) {
     const edge = edge=>({type:'utterance',utteranceId:id,edge,offset:0});
     const clip = (kind,trackId,props)=>p.clips.push({id:id+'.'+kind,sceneId,kind,trackId,...props});
     const hold = take ? applause[take] + .15 : 0;
-    clip('frame','V1',{assetId:'image:'+image,start:{type:'scene',offset},duration:duration+hold});
+    clip('frame','V1',{assetId:image.includes(':')?image:'image:'+image,start:{type:'scene',offset},duration:duration+hold});
     if (take) clip('sfx','A6',{label:'Аплодисменты · Огонёк',assetId:'audio:oscar.applause.'+take,
       start:edge('end'),duration:applause[take],sourceIn:0,sourceOut:applause[take],gain:.55,fadeOut:.12});
     clip('voice','A1',{utteranceId:id,start:{type:'scene',offset},duration});
@@ -101,6 +101,14 @@ const vikaTable = cyberArt('oscar_vika', 'ny_oscar_vika.jpg', 'Виктория 
 const maksimTable = cyberArt('oscar_maksim', 'ny_oscar_maksim.jpg', 'Максим Мамусин · За столиком в зале');
 const poster2027 = cyberArt('oscar_poster_2027', 'ny_oscar_poster_2027.jpg', 'С Новым 2027 годом! · ИИ-Лорд и Бокси');
 const lordArenaBeating = cyberArt('oscar_lord_arena_beating', 'ny_oscar_lord_arena_beating.jpg', 'Файтинг Ярослава · ИИ-Лорд, Мамусин и Горин на арене');
+const cyberVideo = (name, file, label, poster) => {
+  const fullId = 'video:ny.' + name;
+  if (!p.assets.some(a => a.id === fullId)) {
+    p.assets.push({ id: fullId, kind: 'video', path: 'media/interactive/new_year_2027/video/' + file, label, ...(poster ? { poster } : {}) });
+  }
+  return fullId;
+};
+const lordArenaBeatingVideo = cyberVideo('oscar_lord_arena_beating', 'lord-arena-beating-oscar-silent.mp4', 'Файтинг Ярослава · Видео арены (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_lord_arena_beating.jpg');
 const lordPainting = cyberArt('oscar_lord_painting', 'ny_oscar_lord_painting.jpg', 'ИИ-Лорд · Пишет автопортрет за мольбертом');
 
 scene('NY-INTRO','Церемония',[
@@ -332,7 +340,7 @@ const interludes = new Map([
     [lordEyes,'Максим, выйди, пожалуйста, лично. Хоть за наградой.'],
   ]],
   [18,[
-    [lordArenaBeating,'Ярослав, ты создал игру, в которой любой сотрудник мог безнаказанно отпиздить меня.'],
+    [lordArenaBeatingVideo,'Ярослав, ты создал игру, в которой любой сотрудник мог безнаказанно отпиздить меня.'],
     [sb('sb_personal_yaroslav',lordCards),'За лучшую постановку боевых сцен с участием руководства — Ярослав Филимонов!','short'],
     [lordCloseup,'И небольшая поправочка.'],
     [lordEyes,'Я нигде не говорил, что безнаказанно. Статистику я сохранил.'],

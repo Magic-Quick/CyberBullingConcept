@@ -50,8 +50,9 @@ export function buildSections(p) {
       if (result.at(-1)?.id !== id) {
         const asset = assets.get(top.clip.assetId);
         if (!asset?.path) throw Error('Нет файла картинки: ' + top.clip.assetId);
-        const status = asset.path.includes('/storyboards/') ? 'sketch' : over ? 'overlay' : 'ready';
-        result.push({ id, status, source: asset.path, label: status === 'sketch' || status === 'overlay' ? '' : asset.label ?? '',
+        const sourcePath = asset.kind === 'video' && asset.poster ? asset.poster : asset.path;
+        const status = sourcePath.includes('/storyboards/') ? 'sketch' : over ? 'overlay' : 'ready';
+        result.push({ id, status, source: sourcePath, label: status === 'sketch' || status === 'overlay' ? '' : asset.label ?? '',
           under: over && base ? assets.get(base.clip.assetId).label : undefined, lines: [] });
       }
       if (line) result.at(-1).lines.push(line);

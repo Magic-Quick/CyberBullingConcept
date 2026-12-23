@@ -45,7 +45,12 @@ interface GroupTalk {
   runId:string;
   /** The groups to speak about, in this order. */
   ids:string[];
-  onGroup:(id:string,nickname:string)=>void;
+  /** The group comes on; returns the seconds its names have the screen before the line. */
+  onGroup:(id:string)=>number;
+  /** The line about the group starts. */
+  onLine:(id:string,nickname:string)=>void;
+  /** After the line: the seconds until all the names have passed. */
+  rest:()=>number;
   /** After the last group; the film goes on when it resolves. */
   onEnd:()=>Promise<void>;
   /** Set by the film once it has taken the talk: go to the next group, or past all of them. */
@@ -99,6 +104,8 @@ export class ChroniclesApp {
     // During the introduction only after the game page was reloaded in the middle of the talk.
     if(!round||!game?.groups||this.preview||talk.runId!==this.gameView.dataset.runId||!['game_intro','game_wait'].includes(this.phase))return;
     const left=[...talk.ids];
+    let line:(()=>void)|undefined; // tells the nickname once, also when the host skips the group before its line
+    const startLine=():void=>{line?.();line=undefined;};
     const speak=():void=>{
       const id=left.shift();
       if(id===undefined){
@@ -106,16 +113,20 @@ export class ChroniclesApp {
         void talk.onEnd().finally(()=>{if(this.round===round&&this.phase==='game_done')this.finishGame();});
         return;
       }
-      talk.onGroup(id,game.options?.find(o=>o.id===id)?.nickname??'');
-      this.playQueue(this.nextVariant(groupLines(game,id)),speak);
+      line=()=>talk.onLine(id,game.options?.find(o=>o.id===id)?.nickname??'');
+      this.wait(talk.onGroup(id),()=>{
+        startLine();
+        this.playQueue(this.nextVariant(groupLines(game,id)),()=>this.wait(talk.rest(),speak));
+      });
     };
     const skip=():void=>{
+      this.hold=undefined;
       this.audio.stop(false,true);this.epoch++;this.manualDone=undefined;this.queue=[];this.queueDone=undefined;this.missing.hidden=true;
     };
     talk.next=all=>{
       if(this.round!==round||this.phase!=='reaction')return;
       if(all)left.length=0;
-      skip();speak();
+      skip();startLine();speak();
     };
     skip();round.finished=true;this.audio.clearBed();
     this.phase='reaction';this.gameView.dataset.phase=this.phase;this.gameView.dataset.result='reveal_all';
@@ -247,6 +258,9 @@ export class ChroniclesApp {
   private cc=true;
   private route=0;
   private epoch=0;
+  /** The film stands still between the lines about the groups; the time runs only while it plays. */
+  private hold:{left:number;done:()=>void}|undefined;
+  private wait(seconds:number,done:()=>void):void{this.hold={left:seconds,done};}
   private event:string|undefined;
   private stop:Stop|undefined;
   private round:GameRound|undefined;
@@ -379,6 +393,7 @@ export class ChroniclesApp {
     }
   }
   get isPlaying():boolean{return this.playing;}
+  pictureUrl(assetId:string):string|undefined{return assetUrl(this.project,assetId);}
   get currentActIndex():number{return this.route;}
   get actTime():number{return this.time;}
   get voiceVolume():number{return this.audio.voiceVolume;}
@@ -409,7 +424,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V112':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V115':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -520,7 +535,7 @@ export class ChroniclesApp {
     this.overlayButton.disabled=false;this.overlay.hidden=false;
   }
   private message(text:string):void{this.status.textContent=text;}
-  private cancel(preserveJingles=false,preserveAmbience=false):void{if(this.stop&&this.stopState.has(this.stop.id)&&this.stopState.get(this.stop.id)!=='Пройдено')this.stopState.set(this.stop.id,'Пропущено');this.epoch++;this.audio.stop(preserveJingles,preserveAmbience);this.queue=[];this.queueDone=undefined;this.segmentId=undefined;this.segmentEnd=undefined;this.manualDone=undefined;this.missing.hidden=true;this.manual=false;this.gameView.hidden=true;this.clearSleighVideo();this.overlay.hidden=true;this.captions.textContent='';this.layers.forEach(n=>n.remove());this.layers.clear();}
+  private cancel(preserveJingles=false,preserveAmbience=false):void{if(this.stop&&this.stopState.has(this.stop.id)&&this.stopState.get(this.stop.id)!=='Пройдено')this.stopState.set(this.stop.id,'Пропущено');this.epoch++;this.hold=undefined;this.audio.stop(preserveJingles,preserveAmbience);this.queue=[];this.queueDone=undefined;this.segmentId=undefined;this.segmentEnd=undefined;this.manualDone=undefined;this.missing.hidden=true;this.manual=false;this.gameView.hidden=true;this.clearSleighVideo();this.overlay.hidden=true;this.captions.textContent='';this.layers.forEach(n=>n.remove());this.layers.clear();}
   private start():void{this.previewEnding=undefined;if(this.phase!=='idle'){document.dispatchEvent(new Event('oscar-restart'));this.solved.clear();this.extraScore=0;this.lastAnswered=undefined;}this.refreshTimeline();this.stopState.clear();this.preview=false;this.playing=true;this.last=performance.now();this.route=0;this.enterRoute(0);}
   private enterRoute(index:number,preserveJingles=false):void{
     this.wakeHud();this.transitionSound=undefined;
@@ -556,20 +571,21 @@ export class ChroniclesApp {
     if(!this.stop)return;this.stopState.set(this.stop.id,'Ожидание');this.waitForContinuation('host',()=>this.beginGame(true));
     const stop=this.stop;
     if(stop.hostCue)this.overlayButton.title=stop.hostCue;
-    // Silent handoffs have no active timeline layers while the presenter speaks.
-    if(stop.holdHandoffFrame){
-      const frame=this.project.clips.find(c=>c.sceneId===stop.handoffSceneId&&c.kind==='frame'&&c.enabled!==false);
-      const url=frame?.assetId&&assetUrl(this.project,frame.assetId);
-      if(url){
-        const picture=new Image();
-        picture.className='host-picture';
-        picture.alt=stop.hostCue?.split(' · Продолжить')[0]??'';
-        picture.src=url;
-        this.overlay.prepend(picture);
-        this.clearSleighVideo();
-        this.overlay.classList.add('host-frame');
-      }
-    }
+    if(stop.holdHandoffFrame)this.holdSpeakerFrame(stop.handoffSceneId,stop.hostCue?.split(' · Продолжить')[0]??'');
+  }
+  /** While the presenter speaks live, keep the frame the scene ended on: it shows the person who took the floor. */
+  private holdSpeakerFrame(sceneId:string,alt:string):void{
+    const start=(c:Clip)=>clipRange(this.project,c)?.start??0;
+    const frame=this.project.clips.filter(c=>c.sceneId===sceneId&&c.kind==='frame'&&c.enabled!==false).sort((a,b)=>start(b)-start(a))[0];
+    const url=frame?.assetId&&assetUrl(this.project,frame.assetId);
+    if(!url)return;
+    const picture=new Image();
+    picture.className='host-picture';
+    picture.alt=alt;
+    picture.src=url;
+    this.clearSleighVideo();
+    this.overlay.prepend(picture);
+    this.overlay.classList.add('host-frame');
   }
   private waitForContinuation(phase:'host'|'game_done',next:()=>void):void{
     this.feedbackAnimations.forEach(a=>a.cancel());this.feedbackAnimations=[];this.centerRipple.textContent='';this.sideRipple.textContent='';this.audio.stop(true,true);this.phase=phase;this.segmentId=undefined;this.segmentEnd=undefined;this.gameView.hidden=true;this.captions.textContent='';this.layers.forEach(layer=>layer.remove());this.layers.clear();this.message('');
@@ -695,7 +711,7 @@ export class ChroniclesApp {
   private advanceScene(route:number):void{
     if(this.phase==='scene' && this.sceneId==='NY-TOLYA'){
       this.waitForContinuation('host',()=>this.enterRoute(route+1,true));
-      this.overlayButton.textContent='Толя · После тоста продолжить';
+      this.holdSpeakerFrame('NY-TOLYA','Толя · Новогодний тост');
       return;
     }
     const sequence=this.project.sequence,ending=(index:number)=>{const n=sequence[index];return n?.kind==='scene'&&isEnding(n.sceneId);};
@@ -798,7 +814,7 @@ export class ChroniclesApp {
   }
   /** Seeking rebuilds only the active path; unchosen game reactions are never auditioned. */
   seekAudio(targetSeconds:number):void{
-    if(!Number.isFinite(targetSeconds)||['host','game_wait','game_done','end'].includes(this.phase))return;
+    if(this.hold||!Number.isFinite(targetSeconds)||['host','game_wait','game_done','end'].includes(this.phase))return;
     if(this.phase==='idle')this.enterRoute(0);
     const duration=sceneDuration(this.project,this.sceneId),at=Math.max(0,Math.min(duration,targetSeconds));
     if(this.phase==='scene'&&!this.preview&&!this.extra){this.seekRecorded(this.route,at);return;}
@@ -969,10 +985,10 @@ export class ChroniclesApp {
     if(sub?.transform){this.captions.style.right='auto';this.captions.style.bottom='auto';this.transform(this.captions,sub);}else for(const prop of ['right','bottom','left','top','width','height','transform','opacity','clip-path'])this.captions.style.removeProperty(prop);
     this.captions.style.color=sub?.color??'';
     const layout=this.getCaptionLayout();
-    const caption=!isKaraoke&&this.cc&&!hideCC&&this.missing.hidden?(wasJingleBlocking?captionBeforeMix:u&&voice?spokenCaption(u,this.time-voice.start+sourceIn,isVerse?undefined:layout):this.clipCaption(sub,layout)):'';if(this.captions.textContent!==caption)this.captions.textContent=caption;
+    const caption=!isKaraoke&&!this.hold&&this.cc&&!hideCC&&this.missing.hidden?(wasJingleBlocking?captionBeforeMix:u&&voice?spokenCaption(u,this.time-voice.start+sourceIn,isVerse?undefined:layout):this.clipCaption(sub,layout)):'';if(this.captions.textContent!==caption)this.captions.textContent=caption;
     if(!isVerse)this.fitCaptionBox();this.layoutPictures(clips);
     this.captions.style.zIndex='15';this.gameView.style.zIndex='12';this.overlay.style.zIndex='20';this.missing.style.zIndex='25';
-    const audible=clips.filter(c=>!(this.project.id==='chronicles-new-year-2027'&&scene.kind==='game'&&c.kind==='audio'&&c.trackId==='A2'&&(this.phase==='game_wait'||this.phase==='reaction'&&!this.round?.finished))).filter(c=>!(c.kind==='voice'&&this.project.utterances.some(u=>u.id===c.utteranceId&&u.textHash&&u.audioTextHash&&u.textHash!==u.audioTextHash))).map(c=>{if(c.id===`transition.${scene.id}`&&scene.transition?.randomSound){this.transitionSound??=this.getRandomFinTransitionSound();return {...c,assetId:this.project.assets.find(a=>a.key===this.transitionSound)?.id??c.assetId};}return c;});
+    const audible=clips.filter(c=>!(this.project.id==='chronicles-new-year-2027'&&scene.kind==='game'&&c.kind==='audio'&&c.trackId==='A2'&&(this.phase==='game_wait'||this.phase==='reaction'&&!this.round?.finished))).filter(c=>!(c.kind==='voice'&&(this.hold||this.project.utterances.some(u=>u.id===c.utteranceId&&u.textHash&&u.audioTextHash&&u.textHash!==u.audioTextHash)))).map(c=>{if(c.id===`transition.${scene.id}`&&scene.transition?.randomSound){this.transitionSound??=this.getRandomFinTransitionSound();return {...c,assetId:this.project.assets.find(a=>a.key===this.transitionSound)?.id??c.assetId};}return c;});
     if(!lordMusic&&this.stop&&this.round&&!this.round.finished&&['game_wait','reaction'].includes(this.phase)){
       const bed=this.project.clips.find(c=>c.sceneId===this.stop!.gameSceneId&&c.trackId==='A5'&&c.assetId&&c.enabled!==false&&c.event==='WAIT_'+this.stop!.game.id);
       this.audio.setGameBed(bed?.assetId??this.stop.game.thinkingAssetId,bed?.gain??.2,bed?bed.loop===false:this.stop.game.kind==='free',bed,this.project);
@@ -1074,7 +1090,9 @@ export class ChroniclesApp {
   private tick=(now:number):void=>{
     if(this.disposed)return;const dt=Math.max(0,(now-this.last)/1000);this.last=now;
     if(this.phase==='idle')this.picture.observeIdle(dt*1000);
-    if(this.playing&&this.missing.hidden&&!this.audio.buffering&&!['host','game_wait','game_done','idle','end'].includes(this.phase)){
+    if(this.hold){
+      if(this.playing&&(this.hold.left-=dt)<=0){const {done}=this.hold;this.hold=undefined;done();}
+    }else if(this.playing&&this.missing.hidden&&!this.audio.buffering&&!['host','game_wait','game_done','idle','end'].includes(this.phase)){
       const scene=this.project.scenes.find(s=>s.id===this.sceneId);
       const speechTime=this.segmentId?this.audio.voiceTime(this.segmentId):null;
       const musicTime=scene?.clockTrackId&&speechTime===null?activeClips(this.project,this.sceneId,this.time,this.event)
