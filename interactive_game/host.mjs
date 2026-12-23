@@ -1240,17 +1240,30 @@ window.addEventListener('ny-solved',({detail})=>{
 });
 const HEADING_CSS='margin:0;color:#ff9058;text-transform:uppercase;letter-spacing:.13em;font:bold .96em monospace;text-shadow:0 0 18px #ff5e1aaa';
 const ACTION_CSS='border:1.5px solid rgba(255,218,140,.72);border-radius:40px;background:linear-gradient(175deg,#ffba18,#ff6200);color:#ffffff;cursor:pointer;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-weight:600;font-size:.66em;padding:.55em 1.5em;box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 6px 24px rgba(255,116,0,.45);text-shadow:0 1px 2px rgba(0,0,0,.28)';
-function createCard(doc){
+const VERDICT_BOARD_URL=new URL('./shared/theme-newyear/verdict-board.webp',import.meta.url).href;
+function createCard(doc,{board=false}={}){
     const card=doc.createElement('dialog');
     card.className='lord-verdict';
     card.style.cssText='position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#010309;color:white;text-align:center;overflow:hidden;font:clamp(15px,3.8vmin,44px)/1.4 "Share Tech Mono",monospace';
-    const stars=doc.createElement('video');
-    stars.src=doc.querySelector('.movie-opening video')?.src||new URL('assets/gemini_generated_video_42e28e3d-BbInPJLm.mp4',doc.baseURI).href;
-    stars.muted=true;stars.loop=true;stars.playsInline=true;
-    stars.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.76;pointer-events:none';
+    let bg,stars;
+    if(board){
+      bg=doc.createElement('img');
+      bg.src=VERDICT_BOARD_URL;
+      bg.alt='';
+      bg.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none';
+      stars={play:()=>Promise.resolve(),pause:()=>{}};
+    }else{
+      const video=doc.createElement('video');
+      video.src=doc.querySelector('.movie-opening video')?.src||new URL('assets/gemini_generated_video_42e28e3d-BbInPJLm.mp4',doc.baseURI).href;
+      video.muted=true;video.loop=true;video.playsInline=true;
+      video.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.76;pointer-events:none';
+      bg=video;stars=video;
+    }
     const stage=doc.createElement('div');
-    stage.style.cssText='position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:3vh;background:radial-gradient(ellipse,#000a,transparent 85%)';
-    card.append(stars,stage);
+    stage.style.cssText=board
+      ?'position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:100%;padding:14% 15.5%;gap:2.2vh'
+      :'position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:3vh;background:radial-gradient(ellipse,#000a,transparent 85%)';
+    card.append(bg,stage);
     function add(tag,text,css){
       const el=doc.createElement(tag);el.textContent=text;el.style.cssText=css;stage.append(el);return el;
     }
@@ -1322,9 +1335,9 @@ function presentVerdict({id,rows,title},muted){
   return new Promise(resolve=>{
     const doc=chroniclesEmbed.querySelector('iframe')?.contentDocument;
     if(!doc)return resolve();
-    const {card,stars,add}=createCard(doc);
+    const {card,stars,add}=createCard(doc,{board:true});
     const heading=add('h2','ИИ-ЛОРД',HEADING_CSS);
-    const text=add('div',lines[id],'max-width:84%;max-height:59vh;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance;color:#58ffe8;text-shadow:0 0 12px #00f5d477;padding:.3em');
+    const text=add('div',lines[id],'max-width:96%;max-height:44vh;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance;color:#58ffe8;text-shadow:0 0 12px #00f5d477;padding:.3em');
     text.setAttribute('aria-live','polite');
     const action=add('button','К именам',ACTION_CSS);
     const audio=new Audio(new URL('../game-portal/assets/verdict/'+id+'.mp3',location.href).href);
