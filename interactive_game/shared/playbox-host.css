@@ -790,7 +790,7 @@ body {
 body {
   overflow-x: clip;
   background:
-    url('theme-newyear/dungeon-bg.webp') center top / cover no-repeat fixed,
+    url('theme-newyear/dungeon-bg.webp?v=ny53') center top / cover no-repeat fixed,
     #07060d;
 }
 
@@ -834,9 +834,13 @@ body {
 }
 
 .host-workspace {
-  width: min(100%, 1020px);
-  padding-top: 46px;
+  width: min(100%, 1180px);
+  padding-top: 42px;
   padding-bottom: 24px;
+}
+
+.pb-cinema.has-bar {
+  width: min(100%, max(640px, calc((100dvh - 300px) * 1.7778)));
 }
 
 .host-topbar {
