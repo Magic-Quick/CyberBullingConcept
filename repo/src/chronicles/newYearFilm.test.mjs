@@ -63,26 +63,44 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   assert.equal(responses.size,60);
   assert.deepEqual(film.scoredStops(p).map(s=>s.id),[21,22,23].map(n=>'NY-R'+n));
   assert.deepEqual(p.stops.filter(s=>s.game.kind==='word').map(s=>s.game.maxWrong),[4]);
-  assert.deepEqual(p.stops.filter(s=>s.holdHandoffFrame).map(s=>s.id),['NY-R1','NY-R10','NY-R21']);
+  assert.deepEqual(p.stops.filter(s=>s.holdHandoffFrame).map(s=>s.id),['NY-R1','NY-R9','NY-R10','NY-R21']);
   // «Продолжить» waits only for living people; the other questions start by themselves after a breath.
-  assert.deepEqual(p.stops.filter(s=>!s.autoStart).map(s=>s.id),['NY-R1','NY-R9','NY-R10','NY-R21']);
-  for(const s of p.stops) if(s.autoStart) assert.equal(film.sceneDuration(p,s.handoffSceneId),1.5);
-  for(const s of p.stops.filter(s=>s.holdHandoffFrame)){
-    const frame=p.clips.find(c=>c.sceneId===s.handoffSceneId&&c.kind==='frame');
-    assert.match(frame.assetId,/sb_hand_tolya_/);
+  for(const s of p.stops){
+    assert.equal(Boolean(s.autoStart),!s.holdHandoffFrame);
+    if(s.autoStart) assert.equal(film.sceneDuration(p,s.handoffSceneId),1.5);
   }
-  assert.match(p.stops[9].hostCue,/ролики/);
+  for(const [n,pattern] of [[1,/Толь, тебе слово/],[10,/как мы в этом году поработали/],[21,/Мы к этому шли/]]){
+    const scene=p.scenes.find(s=>s.id===p.stops[n-1].handoffSceneId);
+    const frame=p.clips.filter(c=>c.sceneId===scene.id&&c.kind==='frame').at(-1);
+    assert.equal(frame.assetId,'image:ny.oscar_tolya');
+    assert.match(p.utterances.find(u=>u.id===scene.utteranceIds.at(-1)).text,pattern);
+  }
+  assert.match(p.stops[9].hostCue,/Итоги года/);
   assert.match(p.stops[8].hostCue,/Пиксель-арт/);
   assert.match(p.stops[20].hostCue,/вспомним/);
-  for(const [n,pattern] of [[1,/слово Толе/],[10,/открывай дашборд/],[21,/Толя, а давай вспомним/]]){
-    const scene=p.scenes.find(s=>s.id===p.stops[n-1].handoffSceneId);
-    assert.match(p.utterances.find(u=>u.id===scene.utteranceIds[0]).text,pattern);
+  const rounds=[2,3,5,6,7,8,9,11,12,14,15,16,17,18];
+  const personal=p.sequence.filter(n=>n.sceneId?.startsWith('NY-PERSONAL-'));
+  assert.deepEqual(personal.map(n=>n.sceneId),rounds.map(n=>'NY-PERSONAL-'+n));
+  for (const [i,node] of personal.entries()){
+    const at=p.sequence.indexOf(node);
+    assert.equal(p.sequence.slice(0,at).filter(n=>n.stopId).at(-1).stopId,'NY-R'+rounds[i]);
+    assert.equal(p.clips.filter(c=>c.sceneId===node.sceneId&&c.assetId?.startsWith('audio:oscar.applause.')).length,1);
   }
+  const shots=p.clips.filter(c=>c.kind==='frame'&&c.start.utteranceId==='OSCAR.NY-INTRO.1');
+  assert.deepEqual(shots.map(c=>c.assetId),['cable_tunnel','ram_tree','ny_vault','santa_fax'].map(k=>'image:ny.cyber_'+k));
+  let end=0;
+  for(const shot of shots){
+    const r=film.clipRange(p,shot);
+    assert.equal(r.start,end);
+    assert.ok(r.end-r.start>=3);
+    end=r.end;
+  }
+  assert.equal(end,film.utteranceRanges(p,'NY-INTRO')[0].end);
   assert.ok(p.utterances.every(u=>(!u.audioAssetId || (hasVoice(p,u) && u.audioTextHash===u.textHash)) && u.text.trim() && u.words.length && u.duration>0));
   for(const score of [0,1,2,3]){
     const ending=score>=2?'NY-END-GOOD':score===1?'NY-END-NEUTRAL':'NY-END-BAD';
     const timeline=film.viewerTimeline(p,score);
-    assert.deepEqual(timeline.chapters.slice(-12).map(c=>c.stopId??c.id),['NY-PORTRAIT','NY-R21','NY-PERSONAL-21','NY-R22','NY-R23','NY-SCORE-'+score,ending,'NY-TOAST','NY-TOLYA','NY-WISH','NY-CREDITS','NY-POST']);
+    assert.deepEqual(timeline.chapters.slice(-11).map(c=>c.stopId??c.id),['NY-PORTRAIT','NY-R21','NY-R22','NY-R23','NY-SCORE-'+score,ending,'NY-TOAST','NY-TOLYA','NY-WISH','NY-CREDITS','NY-POST']);
     assert.deepEqual(p.sequence.filter((n,i)=>n.scoreFor!==undefined&&timeline.routeDurations[i]>0).map(n=>n.scoreFor),[score]);
     assert.equal(film.projectEnding(p,score,3),ending);
     assert.deepEqual(film.viewerTimeline(p,score).chapters.filter(c=>film.isEnding(c.id)).map(c=>c.id),[ending]);

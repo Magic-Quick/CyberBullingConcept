@@ -115,6 +115,52 @@ test('each authored question starts after the sting attack while its tail contin
  }
 });
 
+test('host music controls own the only audible loop throughout a handoff', async () => {
+  const base = audioClip({ id: 'handoff', trackId: 'A2', kind: 'audio', loop: true });
+  const { p } = fixture(base, { channel: 'BASE' });
+  const mixer = new AudioMixer(id => '/' + id);
+  mixer.holdAmbience(p, base.sceneId);
+  const active = () => FakeAudio.instances.filter(a => !a.paused).map(a => a.src);
+  mixer.syncAmbience(true);
+  await flush();
+  for (const [track, expected] of [['next', ['/next']], [undefined, []], [undefined, ['/next']], ['prev', ['/prev']]]) {
+    mixer.controlMusic(track);
+    mixer.sync(p, [base], 1, true, 'handoff');
+    await flush();
+    assert.deepEqual(active(), expected);
+  }
+  mixer.stop();
+  assert.deepEqual(active(), []);
+});
+
+test('vote countdown suspends held music and respects manual pause',async()=>{
+ const base=audioClip({id:'base',trackId:'A2',kind:'audio',loop:true}),f=fixture(base,{channel:'BASE'});
+ f.mixer.sync(f.p,[base],0,true,'room');await flush();const audio=f.audio;audio.currentTime=42;
+ f.mixer.holdAmbience(f.p);f.mixer.setVoteCountdown(true);
+ assert.equal(audio.paused,true);
+ f.mixer.syncAmbience(true);f.mixer.sync(f.p,[],0,true,'vote');await flush();
+ assert.equal(audio.paused,true);
+ f.mixer.setVoteCountdown(false);await flush();
+ assert.equal(audio.paused,false);assert.equal(audio.currentTime,42);
+ f.mixer.controlMusic();f.mixer.setVoteCountdown(true);f.mixer.setVoteCountdown(false);
+ assert.equal(audio.paused,true);
+ f.mixer.controlMusic();await flush();f.mixer.setVoteCountdown(true);f.mixer.stop(false,true);
+ f.mixer.syncAmbience(true);await flush();assert.equal(audio.paused,false);
+});
+
+test('live speech keeps the introduction loop until the presenter pauses it',async()=>{
+ const base=audioClip({id:'tolya',trackId:'A2',kind:'audio',loop:true,gain:.3,fadeOut:1}),f=fixture(base,{channel:'BASE'});
+ f.mixer.sync(f.p,[base],0,true,'speech');await flush();const audio=f.audio;audio.currentTime=42;
+ // Every frame of the introduction and of the pause asks for the same loop; the pause then clears the scene sounds.
+ f.mixer.holdAmbience(f.p,base.sceneId);f.mixer.stop(true,true);
+ for(let i=0;i<3;i++){f.mixer.holdAmbience(f.p,base.sceneId);f.mixer.syncAmbience(true,true);await flush();}
+ assert.equal(audio.paused,false);assert.equal(audio.currentTime,42);assert.ok(audio.volume>0);
+ f.mixer.controlMusic();
+ f.mixer.holdAmbience(f.p,base.sceneId);f.mixer.syncAmbience(true,true);await flush();
+ assert.equal(audio.paused,true);
+ f.mixer.controlMusic();await flush();assert.equal(audio.paused,false);
+});
+
 test('BASE ambience transfers into handoff and live host without restarting its sample',async()=>{
  const base=audioClip({id:'base',trackId:'A2',kind:'audio',loop:true,gain:.3}),f=fixture(base,{channel:'BASE'});
  f.mixer.sync(f.p,[base],0,true,'room');await flush();const audio=f.audio;audio.currentTime=42;

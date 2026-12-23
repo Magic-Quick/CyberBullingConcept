@@ -239,3 +239,29 @@ test('переиграть: та же тема, чистый холст, пре�
   again.end();
   assert.ok(!('contest' in room.publish()));
 });
+
+test('Оскар открывает холст на пультах один раз за сцену, включая перемотку', async () => {
+  const { createPixelCue } = await import('../../shared/oscar-pixel.mjs');
+  const cue = createPixelCue();
+  const film = { project: { title: 'Новогодний Оскар Playbox' }, sceneId: 'NY-R8-STORY', isPlaying: true };
+  assert.equal(cue(film, false, true), false);
+  film.sceneId = 'NY-PERSONAL-8';
+  assert.equal(cue({ ...film, isPlaying: false }, false, true), false);
+  assert.equal(cue(film, false, true), true);
+  const room = openRoom();
+  startPrologue(room.state);
+  const players = crowd(room, 3);
+  const time = fakeTime(1000);
+  const link = connectContest(room, 'pixel', { autoPixel: true, clock: time.now, timers: time.timers });
+  assert.equal(room.last.contest.phase, 'collect');
+  assert.equal(room.last.contest.endsAt, 61000);
+  players.forEach((p, i) => assert.ok(p.contest({ type: 'submit', payload: { px: px(i) } }).ok));
+  assert.equal(cue(film, true, true), false);
+  link.end();
+  film.sceneId = 'NY-R9-HAND';
+  assert.equal(cue(film, false, true), false);
+  film.sceneId = 'NY-R9-GAME';
+  assert.equal(cue(film, false, true), false);
+  film.sceneId = 'NY-R9-HAND';
+  assert.equal(cue(film, false, true), true);
+});

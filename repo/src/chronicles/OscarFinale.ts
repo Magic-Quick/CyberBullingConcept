@@ -1,4 +1,4 @@
-import { getImageUrl } from '../assetsManager';
+import posterUrl from './oscar-poster.webp?url';
 import { SFX } from '../SoundEffects';
 
 interface ResultRow { topic:string; choice:string; share:string; votes:string }
@@ -39,7 +39,7 @@ export class OscarFinale {
     }
     const report=scene==='NY-PORTRAIT' ? document.documentElement.dataset.oscarPortrait : '';
     const phase=scene==='NY-PORTRAIT' ? (time<2?'':time<16?'report':'summary')
-      :scene==='NY-CREDITS' ? (time<7?'crew':time<14?'cast':'logo')
+      :scene==='NY-CREDITS' ? 'poster'
       :scene==='NY-POST' ? (time>=2&&time<12?'notice':'black') : '';
     const key=phase+(report||'');
     if(this.last===key)return;
@@ -71,24 +71,10 @@ export class OscarFinale {
         table.style.fontSize=(parseFloat(table.style.fontSize)-.15)+'cqh';
       return;
     }
-    const body=this.page('Новогодний Оскар  ·  Playbox');
-    body.style.bottom='5%';
-    if(phase==='logo'){
-      const logo=getImageUrl('playbox_real_logo');
-      if(logo){
-        const image=new Image();
-        image.src=logo;image.alt='Playbox';
-        image.style.cssText='max-width:48%;max-height:28cqh;object-fit:contain';
-        body.append(image);
-      }
-      this.add('С Новым 2027 годом!','font-size:6cqh;font-weight:700',body);
-      return;
-    }
-    const lines=phase==='crew' ? [['В главных ролях','Вся студия Playbox'],['Ведущие','Толя Щербаков и ИИ-Лорд'],['Авторы историй','Участники рабочего чата'],['Визуальные эффекты','Художники зала']]
-      : [['В переписке и историях','Виктория Фесенко · Максим Мамусин'],['','Павел Самойленко · Ярослав Филимонов'],['','Lex Blackwood'],['Особая благодарность','Всем, кто подхватил чужую задачу']];
-    for(const [role,name] of lines){
-      if(role)this.add(role,'color:#c4cce1;font-size:3.1cqh;margin-top:1.5cqh',body);
-      this.add(name,'font-weight:600;font-size:4.6cqh',body);
-    }
+    const image=new Image();
+    image.src=posterUrl;
+    image.alt='С Новым 2027 годом!';
+    image.style.cssText='display:block;width:100%;height:100%;object-fit:cover';
+    this.layer.append(image);
   }
 }

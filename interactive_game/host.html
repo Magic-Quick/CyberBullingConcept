@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кибербуллинг · Экран ведущего</title>
   <link rel="stylesheet" href="shared/styles.css?v=ny51">
-  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar125">
+  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar130">
 </head>
 <body>
   <div class="crt-scanlines"></div>
@@ -17,7 +17,7 @@
         <a href="../game-portal/index.html" class="btn btn-sm" title="На сайт игры">← Сайт игры</a>
         <img class="host-brand-logo" src="../game-portal/playbox/logo.svg" alt="Playbox">
         <div>
-          <div class="host-brand-title">Новогодний Оскар Playbox</div>
+          <div class="host-brand-title">Новогодний корпоратив в Плейбокс</div>
           <div id="modeBadgeText" class="host-brand-status">Подключение...</div>
         </div>
       </div>
@@ -144,6 +144,14 @@
         <div class="dock-group" id="contestControls"></div>
       </div>
       <div class="dock-group">
+        <div id="adminMusic" role="group" aria-label="Музыка фильма">
+          <button type="button" class="btn btn-sm" disabled id="musicPrev" aria-label="Предыдущий трек" title="Предыдущий трек">⏮︎</button>
+          <button type="button" class="btn btn-sm" disabled id="musicToggle" title="Пауза музыки" aria-label="Пауза музыки">Ⅱ</button>
+          <button type="button" class="btn btn-sm" disabled id="musicNext" aria-label="Следующий трек" title="Следующий трек">⏭︎</button>
+          <div><small id="musicState">Музыка</small><span id="musicName" aria-live="polite">Нет трека</span></div>
+        </div>
+      </div>
+      <div class="dock-group">
         <span class="badge badge-cyan" id="playersBadge">Онлайн: 0</span>
         <div class="score-control" role="group" aria-label="Общий счёт">
           <button class="btn btn-sm" id="scoreMinus" title="Убрать очко из общего счёта" aria-label="Убавить очко" type="button" disabled>−</button>
@@ -154,7 +162,7 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=sleigh1"></script>
-  <script type="module" src="shared/playbox-player.mjs?v=oscar125"></script>
+  <script type="module" src="host.mjs?v=oscar127"></script>
+  <script type="module" src="shared/playbox-player.mjs?v=oscar127"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@ import { PLUGINS, theme } from './rules.mjs?v=ny51';
 
 const RESUME_MS = 8000;       // remotes need a moment to come back after a host reload
 
-export function connectContest(room, kind = null, { clock = Date.now, timers = globalThis } = {}) {
+export function connectContest(room, kind = null, { clock = Date.now, timers = globalThis, autoPixel = false } = {}) {
   const resumed = Boolean(room.state.contest);
   const now = clock();
   if (!resumed) {
@@ -41,6 +41,10 @@ export function connectContest(room, kind = null, { clock = Date.now, timers = g
     timers,
   });
   room.contest = bridge;
+  if (!resumed && autoPixel && kind === 'pixel') {
+    saved.autoPixel = true;
+    bridge.hostAction({ type: 'open' });
+  }
   if (resumed) bridge.flush();
   bridge.start();
 

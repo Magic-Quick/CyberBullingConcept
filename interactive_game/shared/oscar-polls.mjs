@@ -30,6 +30,10 @@ export function groupComment(result, size) {
   return '';
 }
 
+export function hasAward(gameId, result) {
+  return Boolean(result?.total && awards[gameId.slice(4)]);
+}
+
 export function awardText(gameId, result) {
   if (!result) return 'Бюллетеней нет. Конверт оставляю запечатанным.';
   const award = awards[gameId.slice(4)];

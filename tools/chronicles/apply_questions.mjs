@@ -47,7 +47,7 @@ export function parseMarkdown(markdown) {
 }
 
 /** Rewrites only the changed voice blocks and the config; every other character stays. */
-function writeMarkdown(original, text, project) {
+export function writeMarkdown(original, text, project) {
   const wanted = new Map(project.utterances.map(u => [u.id, u.text]));
   const config = '```chronicles-config\n' + JSON.stringify({ ...project, utterances: project.utterances.map(({ text: _, ...u }) => u) }, null, 2) + '\n```';
   const block = (id, body) => `[ГОЛОС ЛОРДА ${id}]\n${body}\n[КОНЕЦ РЕПЛИКИ]`;
@@ -65,7 +65,7 @@ function writeMarkdown(original, text, project) {
 }
 
 /** Changes `project` in place; returns what was done, question by question. */
-export function applyQuestions(project, questions, { shows, recordings = [] }) {
+export function applyQuestions(project, questions, { shows, recordings = [], reuseStops = true }) {
   const errors = [], report = [];
   const scenes = new Map(project.scenes.map(s => [s.id, s])), utterances = new Map(project.utterances.map(u => [u.id, u]));
   const voices = new Map(recordings.map(r => [r.textHash, r]));
@@ -264,8 +264,8 @@ export function applyQuestions(project, questions, { shows, recordings = [] }) {
   const oldAnswer = ({ game }) => game.groups ? choices(game.options) : game.kind === 'choice' ? game.options.find(o => o.correct)?.text : game.answer;
   const sameShow = ({ game }, item) => game.show === item.show && Boolean(game.groups) === Boolean(item.groups);
   const claim = (item, stop) => { if (stop) { claimed.set(item, stop); free.delete(stop.id); } };
-  for (const item of questions) claim(item, [...free.values()].find(s => sameShow(s, item) && sameKey(s.game.question) === sameKey(item.question)));
-  for (const item of questions) if (!claimed.has(item)) {
+  if (reuseStops) for (const item of questions) claim(item, [...free.values()].find(s => sameShow(s, item) && sameKey(s.game.question) === sameKey(item.question)));
+  for (const item of questions) if (reuseStops && !claimed.has(item)) {
     const stop = free.get(item.id);
     if (stop && sameShow(stop, item) && sameKey(oldAnswer(stop)) === sameKey(answerText(item))) claim(item, stop);
   }
@@ -295,6 +295,10 @@ export function applyQuestions(project, questions, { shows, recordings = [] }) {
       stop = newStop(id, item);
     }
     const { changes, added } = fillStop(stop, item, fresh);
+    if (item.topic && stop.topic !== item.topic) {
+      stop.topic = item.topic;
+      changes.push('тема');
+    }
     const number = String(index + 1);
     if (/^Рубрика \d+$/.test(stop.label)) stop.label = 'Рубрика ' + number;
     for (const id of [stop.handoffSceneId, stop.gameSceneId, stop.roomSceneId]) {
@@ -337,11 +341,11 @@ function readRecordings() {
 }
 
 /** Everything but the files: markdown and table in, new markdown and a report out. */
-export function convert(markdown, table, { shows = parseMarkdown(fs.readFileSync(SHOWS, 'utf8')).project, recordings = readRecordings() } = {}) {
+export function convert(markdown, table, { shows = parseMarkdown(fs.readFileSync(SHOWS, 'utf8')).project, recordings = readRecordings(), reuseStops = true } = {}) {
   const { questions, errors } = readQuestions(table);
   if (errors.length) return { errors, report: [] };
   const { project, text } = parseMarkdown(markdown), before = structuredClone(project);
-  const result = applyQuestions(project, questions, { shows, recordings });
+  const result = applyQuestions(project, questions, { shows, recordings, reuseStops });
   if (result.errors.length) return { errors: result.errors, report: [] };
   const changed = !isDeepStrictEqual(project, before);
   return { errors: [], report: result.report, silent: silentLines(project), changed, project, markdown: changed ? writeMarkdown(markdown, text, project) : markdown };

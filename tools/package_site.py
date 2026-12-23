@@ -72,6 +72,11 @@ def build_package(output: Path) -> dict:
         if not voice.is_file():
             raise FileNotFoundError(voice)
         selected.add(voice)
+    # The host page plays the award applause itself, outside the film's hashed assets.
+    applause = ROOT / 'media' / 'interactive' / 'new_year_2027' / 'sfx' / 'blue_light_applause_short.mp3'
+    if not applause.is_file():
+        raise FileNotFoundError(applause)
+    selected.add(applause)
     queue = [ROOT / name for name in ENTRIES]
     inspected = set()
     while queue:

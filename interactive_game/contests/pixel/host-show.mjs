@@ -72,20 +72,20 @@ export function mountWinner(root, { v, theme, lord, teams }) {
   const ui = (key, values) => uiText(key, theme, values);
   const w = v.winner;
   const rest = (v.results || []).filter(r => r.id !== w?.id);
-  const small = gridFor(rest.length, { width: 740, height: 128, gap: 24, max: 128 }).side;
+  const small = gridFor(rest.length, { width: 520, height: 96, gap: 16, max: 96 }).side;
   const name = w ? w.authorName || ui('winner') : ui('noEntries');
-  // One line for a usual name; a very long one becomes smaller, then wraps.
-  const room = 1620 - (rest.length ? rest.length * (small + 24) + 40 : 0);
-  const size = Math.round(Math.max(46, Math.min(92, room / (name.length * .6))));
+  // Fit a usual name on one line inside the left exhibition plaque; long names scale down, then wrap.
+  const size = Math.round(Math.max(36, Math.min(64, 500 / (name.length * .6))));
   const note = w ? [t.rubricTitle, ui('votes', { n: w.votes }), rest.some(r => r.votes === w.votes) ? ui('tie') : null] : [t.rubricTitle];
   const el = mount(root, 'winner', t.show.winner,
-    w ? h('div', { class: 'show-gold' }, pixelsToCanvas(w.px, t.palette)) : null,
-    h('div', { class: 'neon show-win' },
-      h('div', { class: 'show-name', style: vars({ size }) },
-        h('small', { text: note.filter(Boolean).join(' · ') }),
-        w?.authorName ? authorLine(w.authorName, teams[w.team]) : h('p', { class: 'contest-author', text: name }),
-        h('p', {}, h('b', { text: `${theme.lord.name}: ` }), lord)),
+    h('div', { class: 'show-col' },
+      w ? h('div', { class: 'show-gold' }, pixelsToCanvas(w.px, t.palette)) : null,
+      h('div', { class: 'neon show-win' },
+        h('div', { class: 'show-name', style: vars({ size }) },
+          h('small', { text: note.filter(Boolean).join(' · ') }),
+          w?.authorName ? authorLine(w.authorName, teams[w.team]) : h('p', { class: 'contest-author', text: name }))),
       rest.length ? h('div', { class: 'show-rest', style: vars({ side: small }) },
-        rest.map(r => h('div', {}, pixelsToCanvas(r.px, t.palette), String(r.votes)))) : null));
+        rest.map(r => h('div', {}, pixelsToCanvas(r.px, t.palette), String(r.votes)))) : null),
+    lord ? h('p', { class: 'show-sub' }, h('b', { text: `${theme.lord.name}: ` }), lord) : null);
   return { update() {}, destroy() { el.remove(); } };
 }

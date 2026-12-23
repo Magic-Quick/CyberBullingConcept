@@ -14,7 +14,7 @@
 .show-ui { position: absolute; inset: 0; animation: show-in .6s 2s both; }
 @keyframes show-in { from { opacity: 0; } }
 .show-ui::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #070a18e0 0, #070a18b0 46%, #070a1800 62%), linear-gradient(0deg, #070a18b0, #070a1800 32%); }
-.is-winner > .show-ui::before { background: linear-gradient(0deg, #070a18d0, #070a1800 45%), linear-gradient(90deg, #070a18b8, #070a1800 34%); }
+.is-winner > .show-ui::before { background: linear-gradient(0deg, #070a18cc, #070a1800 28%), linear-gradient(90deg, #070a18c8 0, #070a1880 34%, #070a1800 46%); }
 
 .show .neon { position: absolute; isolation: isolate; border-radius: calc(var(--u) * 30); background: linear-gradient(120deg, #43faff, #476aff 42%, #f554ff 80%, #60dbff); box-shadow: 0 0 calc(var(--u) * 26) #3a7bff66; }
 .show .neon::before { content: ''; position: absolute; inset: calc(var(--u) * 4.5); z-index: -1; border-radius: calc(var(--u) * 26); background: linear-gradient(125deg, #042740f5 0%, #080d20f5 26%, #09091af5 68%, #21102ef5); }
@@ -35,14 +35,15 @@
 .show-say { position: absolute; right: calc(var(--u) * 70); bottom: calc(var(--u) * 86); width: calc(var(--u) * 750); padding: calc(var(--u) * 22) calc(var(--u) * 30); border: calc(var(--u) * 2.5) solid #38aeff77; border-radius: calc(var(--u) * 22); background: #040912e6; line-height: 1.25; text-wrap: pretty; }
 .show b { color: #ffcd80; }
 
-.show-gold { position: absolute; left: calc(var(--u) * 84); top: calc(var(--u) * 104); width: calc(var(--u) * 540); height: calc(var(--u) * 540); padding: calc(var(--u) * 30); border-radius: calc(var(--u) * 8); background: linear-gradient(135deg, #ffe9a8, #c98a2b 22%, #7a4a10 48%, #f3c765 74%, #8a5716); box-shadow: 0 calc(var(--u) * 14) calc(var(--u) * 50) #000c, 0 0 calc(var(--u) * 70) #ffb54766, inset 0 0 0 calc(var(--u) * 4) #fff3c480; }
+.show-col { position: absolute; left: calc(var(--u) * 68); top: calc(var(--u) * 52); width: calc(var(--u) * 580); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 22); }
+.show-gold { position: relative; width: calc(var(--u) * 430); height: calc(var(--u) * 430); padding: calc(var(--u) * 24); border-radius: calc(var(--u) * 8); background: linear-gradient(135deg, #ffe9a8, #c98a2b 22%, #7a4a10 48%, #f3c765 74%, #8a5716); box-shadow: 0 calc(var(--u) * 14) calc(var(--u) * 50) #000c, 0 0 calc(var(--u) * 70) #ffb54766, inset 0 0 0 calc(var(--u) * 4) #fff3c480; }
 .show-gold canvas { box-shadow: 0 0 0 calc(var(--u) * 5) #2b1705; }
-.show-win { left: calc(var(--u) * 90); right: calc(var(--u) * 90); bottom: calc(var(--u) * 84); min-height: calc(var(--u) * 262); display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 40); padding: calc(var(--u) * 20) calc(var(--u) * 50); }
-.show-name { min-width: 0; }
-.show-name small { display: block; font-size: calc(var(--u) * 36); font-weight: 700; color: #ffcd80; }
-.show-name > p { font-size: calc(var(--u) * 38); font-weight: 600; color: #c9d8ff; text-wrap: pretty; }
-.show .contest-author { justify-content: flex-start; gap: 0 calc(var(--u) * 24); font-size: calc(var(--u) * var(--size)); line-height: 1.12; font-weight: 800; color: #fff; text-shadow: 0 0 calc(var(--u) * 30) #43faff70; }
-.show .contest-team { padding: calc(var(--u) * 4) calc(var(--u) * 16); border-radius: calc(var(--u) * 12); font-size: calc(var(--u) * 34); text-shadow: none; }
-.show-rest { flex: none; display: flex; gap: calc(var(--u) * 24); }
-.show-rest div { width: calc(var(--u) * var(--side)); font-size: calc(var(--u) * 36); text-align: center; color: #c9d8ff; }
-.show-rest canvas { height: calc(var(--u) * var(--side)) !important; margin-bottom: calc(var(--u) * 6); border-radius: calc(var(--u) * 8); box-shadow: 0 0 0 calc(var(--u) * 2.5) #5f86d670; }
+.show .show-win { position: relative; width: 100%; padding: calc(var(--u) * 22) calc(var(--u) * 32); text-align: center; }
+.show-name { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 10); }
+.show-name small { display: block; font-size: calc(var(--u) * 26); font-weight: 700; color: #ffcd80; letter-spacing: .02em; }
+.show .contest-author { justify-content: center; gap: calc(var(--u) * 8) calc(var(--u) * 18); font-size: calc(var(--u) * var(--size)); line-height: 1.12; font-weight: 800; color: #fff; text-shadow: 0 0 calc(var(--u) * 30) #43faff70; }
+.show .contest-team { padding: calc(var(--u) * 4) calc(var(--u) * 14); border-radius: calc(var(--u) * 10); font-size: calc(var(--u) * 28); text-shadow: none; }
+.show-rest { flex: none; display: flex; justify-content: center; flex-wrap: wrap; gap: calc(var(--u) * 16); }
+.show-rest div { width: calc(var(--u) * var(--side)); font-size: calc(var(--u) * 28); text-align: center; color: #c9d8ff; }
+.show-rest canvas { height: calc(var(--u) * var(--side)) !important; margin-bottom: calc(var(--u) * 4); border-radius: calc(var(--u) * 8); box-shadow: 0 0 0 calc(var(--u) * 2.5) #5f86d670; }
+.show-sub { position: absolute; left: calc(var(--u) * 140); right: calc(var(--u) * 140); bottom: calc(var(--u) * 32); width: fit-content; max-width: calc(var(--u) * 1480); margin: 0 auto; padding: calc(var(--u) * 16) calc(var(--u) * 34); border: calc(var(--u) * 2) solid #38aeff66; border-radius: calc(var(--u) * 18); background: #040912eb; box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 28) #000b; font-size: calc(var(--u) * 38); line-height: 1.28; text-align: center; text-wrap: pretty; animation: show-in .5s 2.8s both; }

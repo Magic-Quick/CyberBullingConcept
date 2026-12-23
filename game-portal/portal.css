@@ -149,7 +149,7 @@ figcaption {
 @media (max-width: 760px) {
   .portal { width: min(100% - 32px, 540px); }
   .masthead { min-height: 64px; font-size: 13px; gap: 8px; }
-  .edition { font-size: 11px; padding: 5px 10px; }
+  .edition { display: none; }
   .hero { display: flex; flex-direction: column; align-items: stretch; min-height: auto; padding: 24px 0 36px; gap: 24px; }
   .art { order: -1; }
   .art-window { aspect-ratio: 1.65; border-radius: 20px; }

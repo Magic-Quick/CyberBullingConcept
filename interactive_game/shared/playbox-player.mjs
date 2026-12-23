@@ -51,23 +51,24 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     return 'rgb(255, 224, 130)';
   };
 
+  // Titles are the whole tooltip: one or two words, readable at a glance.
   // Each programme diamond opens either a live handoff or the first question of a block.
   const programme = {
-    'NY-OPENING': [{title:'Открытие церемонии'}],
+    'NY-OPENING': [{title:'Открытие'}],
     'NY-R1': [{title:'Презентация Толи',tolya:true}, {title:'Новогоднее настроение',game:true}],
     'NY-R5': [{title:'Праздничный стол',game:true}],
-    'NY-R9': [{title:'Рисование и голосование · Конкурсы → Пиксель-арт'}, {title:'Будни Playbox',game:true}],
-    'NY-R10': [{title:'Толя · Результаты и ролики',tolya:true}],
-    'NY-R13': [{title:'Большое кино Playbox',game:true}],
+    'NY-R9': [{title:'Рисование',drawing:true}, {title:'Будни Playbox',game:true}],
+    'NY-R10': [{title:'Ролики Толи',tolya:true}],
+    'NY-R13': [{title:'Большое кино',game:true}],
     'NY-R17': [{title:'Киноакадемия',game:true}],
     'NY-R20': [{title:'Итоги года',game:true}],
-    'NY-PORTRAIT': [{title:'Коллективный портрет Playbox'}],
-    'NY-R21': [{title:'Толя · А давайте вспомним',tolya:true}, {title:'Финальный игровой блок',game:true}],
+    'NY-PORTRAIT': [{title:'Общий портрет'}],
+    'NY-R21': [{title:'Воспоминания Толи',tolya:true}, {title:'Финальная игра',game:true}],
     'NY-TOAST': [{title:'Слово Лорда'}],
-    'NY-TOLYA': [{title:'Толя · Новогодний тост',tolya:true}],
+    'NY-TOLYA': [{title:'Тост Толи',tolya:true}],
   };
   const eventsOf = chapter => chapter.id.startsWith('NY-SCORE-')
-    ? [{title:'Подсчёт очков и вручение Оскара'}]
+    ? [{title:'Вручение Оскара'}]
     : programme[chapter.stopId ?? chapter.id] ?? [];
 
   let movie = null;
@@ -199,6 +200,13 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     wake();
   }
 
+  // Where the event really happens, which is also where a click on its diamond leads.
+  const eventTime = (event, chapter) =>
+    event.game ? chapter.voteStart ?? chapter.gameStart ?? chapter.start
+      : chapter.id === 'NY-TOLYA' ? chapter.start + chapter.duration
+      : event.tolya || event.drawing ? chapter.gameStart ?? chapter.start
+      : chapter.start;
+
   // The rail is true to time. Only events closer than this share of it are moved apart, to stay clickable;
   // the playhead and the seek control follow the same scale, so a diamond is reached exactly at its event.
   const EVENT_GAP = 0.03;
@@ -249,7 +257,7 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
       const mark = document.createElement('button');
       mark.type = 'button';
       mark.className = 'question event' + (event.tolya ? ' tolya' : '');
-      const time = event.game ? chapter.gameStart ?? chapter.start : chapter.start;
+      const time = eventTime(event, chapter);
       const stamp = clock(time + 1e-6);
       mark.setAttribute('aria-label', event.title + ' · ' + stamp);
       const tick = document.createElement('span');
@@ -260,14 +268,18 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
       tip.setAttribute('aria-hidden', 'true');
       const meta = document.createElement('span');
       meta.textContent = stamp;
-      tip.append(meta, event.title);
-      if (event.game && chapter.topic) {
-        tip.append(document.createElement('br'),chapter.title);
-        mark.setAttribute('aria-label',event.title+' · '+chapter.title+' · '+stamp);
-      }
+      tip.append(event.title, meta);
+      if (event.game && chapter.topic) mark.setAttribute('aria-label',event.title+' · '+chapter.title+' · '+stamp);
       mark.append(tick, tip);
       points.push({ mark, at: time / total * 100, diamond: true });
-      mark.onclick = () => openEvent(event, chapter);
+      mark.onclick = () => {
+        if (!begin()) return;
+        if (event.drawing) movie.openProgrammeEvent('NY-R9', 'drawing');
+        else if (event.tolya) movie.openProgrammeEvent(chapter.stopId ?? chapter.id, 'speaker');
+        else if (event.game) movie.openProgrammeEvent(chapter.stopId, 'question');
+        else movie.transport.options.onChapter(chapter.id);
+        wake();
+      };
       $('markers').append(mark);
     }
     function add(time, label, chapter, story = false) {
@@ -290,8 +302,8 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
         tip.className = 'question-tip';
         tip.setAttribute('aria-hidden', 'true');
         const meta = document.createElement('span');
-        meta.textContent = label.slice(0, -chapter.topic.length) + stamp;
-        tip.append(meta, chapter.topic);
+        meta.textContent = stamp;
+        tip.append(chapter.topic, meta);
         mark.append(tip);
       }
       points.push({ mark, at: frac * 100, diamond: isRound && !isPoll });
@@ -301,7 +313,7 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     for (const c of chapters) {
       if (oscar) {
         for (const event of eventsOf(c)) addEvent(event, c);
-        if (c.stopId && !eventsOf(c).some(event=>event.game)) add(c.gameStart ?? c.start, c.title, c);
+        if (c.stopId && !eventsOf(c).some(event=>event.game)) add(c.voteStart ?? c.gameStart ?? c.start, c.title, c);
         else if (!eventsOf(c).length) add(c.start, c.title, c);
       } else add(c.start, c.stopId && !c.topic ? 'Начало вопроса' : c.title, c);
       // A question may have no story after it.
@@ -367,6 +379,42 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     drag = false;
   };
 
+  let tracks = [];
+  function showMusic(app) {
+    const status = app?.audio?.musicStatus;
+    const asset = status && app.project.assets.find(a => a.id === status.id);
+    const label = asset?.label || asset?.path.split('/').pop() || 'Нет трека';
+    const title = label.replace(/^Jingle Bells \((.+)\)$/, '$1');
+    const state = !status ? 'Музыка' : status.failed ? 'Ошибка звука' : status.paused ? 'Пауза музыки'
+      : status.silent ? 'Без звука' : !status.playing ? 'Ожидание' : label.startsWith('Jingle Bells') ? '♪ Jingle Bells' : '♪ Играет';
+    if ($('musicName').textContent !== title) {
+      $('musicName').textContent = title;
+      $('musicName').title = label;
+    }
+    if ($('musicState').textContent !== state) $('musicState').textContent = state;
+    const toggle = $('musicToggle');
+    const action = status?.paused ? 'Продолжить музыку' : 'Пауза музыки';
+    if (toggle.title !== action) {
+      toggle.title = action;
+      toggle.setAttribute('aria-label', action);
+      toggle.textContent = status?.paused ? '▶' : 'Ⅱ';
+    }
+    toggle.disabled = !status || status.failed;
+    $('musicPrev').disabled = $('musicNext').disabled = !status || tracks.length < 2;
+  }
+
+  function changeMusic(step) {
+    const current = movie?.audio?.musicStatus;
+    if (!current) return;
+    const index = tracks.findIndex(a => a.id === current.id);
+    const start = index < 0 && step < 0 ? 0 : index;
+    movie.audio.controlMusic(step ? tracks[(start + step + tracks.length) % tracks.length].id : undefined);
+    showMusic(movie);
+  }
+  $('musicPrev').onclick = () => changeMusic(-1);
+  $('musicNext').onclick = () => changeMusic(1);
+  $('musicToggle').onclick = () => changeMusic(0);
+
   function sync() {
     const embedVisible =
       !chroniclesEmbed.classList.contains('hidden') &&
@@ -374,6 +422,8 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     const iframe = embedVisible ? chroniclesEmbed.querySelector('iframe') : null;
     const w = iframe?.contentWindow;
     const app = w?.__chroniclesApp || null;
+    if (app && app !== movie) tracks = app.project.assets.filter(a => a.id.startsWith('audio:ny.jingle-melodic-'));
+    showMusic(app);
 
     if (!embedVisible || !app) {
       bar.hidden = true;

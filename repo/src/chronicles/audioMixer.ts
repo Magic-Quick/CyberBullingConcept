@@ -5,6 +5,9 @@ interface Sound {
   audio: HTMLAudioElement; clip: Clip; url: string; failed: boolean; target: number;
   pendingPlay: boolean; audible: boolean; metadata: () => void; error: () => void; timelineStart:number; timelineEnd:number;
   smoothedVolume?: number;
+  selectedTrack?: string;
+  musicPaused?: boolean;
+  wantsPlayback?: boolean;
 }
 interface Bed extends Sound {
   identity: string; gain: number; once: boolean; project?: Project; ownedClip?: Clip;
@@ -66,6 +69,44 @@ export class AudioMixer {
   onAudioError: (id: string, kind?: Clip['kind']) => void = () => {};
   constructor(private readonly url: (id: string) => string | undefined) {}
 
+  private voteCountdown = false;
+  setVoteCountdown(active: boolean): void {
+    if (this.voteCountdown === active) return;
+    this.voteCountdown = active;
+    const sound = this.ambience?.sound;
+    if (sound) this.transport(sound, !!sound.wantsPlayback, () => this.ambience?.sound === sound);
+  }
+
+  private currentMusic(): Sound | undefined {
+    return this.ambience?.sound ?? this.bed ??
+      [...this.sounds.values()].find(s => s.clip.kind === 'audio' && s.clip.trackId === 'A2');
+  }
+
+  get musicStatus() {
+    const sound = this.currentMusic();
+    if (!sound) return null;
+    return { id: sound.selectedTrack ?? sound.clip.assetId, paused: !!sound.musicPaused,
+      playing: !sound.audio.paused && !sound.audio.ended && sound.audio.readyState >= 3,
+      silent: this.muted || sound.audio.volume === 0, failed: sound.failed };
+  }
+
+  // Keep the original cue as owner so transitions, ducking and fades still follow the film.
+  controlMusic(trackId?: string): void {
+    const sound = this.currentMusic();
+    if (!sound) return;
+    if (trackId) {
+      const url = this.url(trackId);
+      if (!url) return;
+      sound.selectedTrack = trackId;
+      sound.musicPaused = false;
+      sound.audio.src = url;
+      sound.audio.loop = true;
+    } else {
+      sound.musicPaused = !sound.musicPaused;
+    }
+    this.transport(sound, !!sound.wantsPlayback, () => this.currentMusic() === sound);
+  }
+
   private blocksSpeech(sound:Sound):boolean {
     return Boolean(sound.clip.pauseSpeech && !sound.failed && !sound.audio.ended &&
       (sound.clip.speechResumeAfter===undefined || sound.audio.currentTime<sound.clip.speechResumeAfter));
@@ -112,6 +153,7 @@ export class AudioMixer {
     sound.audio.pause(); sound.audio.removeAttribute('src'); sound.audio.load();
   }
   private seek(sound: Sound): void {
+    if (sound.selectedTrack) return;
     if (sound.audio.readyState < 1) return;
     try { sound.audio.currentTime = Math.max(0, sound.target); } catch { /* The sole metadata listener retries the latest target. */ }
   }
@@ -130,7 +172,8 @@ export class AudioMixer {
     return sound;
   }
   private transport(sound: Sound, playing: boolean, current: () => boolean): void {
-    if (!playing) { sound.audio.pause(); return; }
+    sound.wantsPlayback = playing;
+    if (!playing || sound.musicPaused || (this.voteCountdown && sound === this.ambience?.sound)) { sound.audio.pause(); return; }
     if (sound.failed || sound.pendingPlay || !sound.audio.paused || sound.audio.ended) return;
     sound.pendingPlay = true;
     void sound.audio.play().catch((error: unknown) => {
@@ -196,7 +239,11 @@ export class AudioMixer {
     }
     this.preloadUpcoming(project, clips, time);
     const keep = new Set<string>();
-    const eligible = clips.filter(c => AUDIO_KINDS.has(c.kind) && trackAllowed(project, c));
+    // The handoff can still list the loop already owned by holdAmbience.
+    // Compare the authored asset even when the host has switched its playback source.
+    const heldAsset = this.ambience?.sound.clip.assetId;
+    const eligible = clips.filter(c => AUDIO_KINDS.has(c.kind) && trackAllowed(project, c) &&
+      !(heldAsset && c.kind === 'audio' && c.loop && c.assetId === heldAsset && channel(project, c) === 'BASE'));
     this.controlTime = time;
     this.controls = eligible.flatMap(clip => {
       if (clip.kind !== 'audio' || clip.assetId || !clip.audioCommand || !['silence', 'duck'].includes(clip.audioCommand.action)) return [];
@@ -267,7 +314,7 @@ export class AudioMixer {
         this.sounds.set(key, sound); if (clip.kind === 'sfx') this.playedSfx.add(key);
       }
       keep.add(key); sound.clip = clip; sound.audible = true; sound.timelineStart=range.start;sound.timelineEnd=end;
-      const audio = sound.audio; audio.loop = Boolean(clip.loop);
+      const audio = sound.audio; audio.loop = Boolean(sound.selectedTrack || clip.loop);
       sound.target = source + (clip.loop && length && length > 0 ? local % length : local);
       const outsideSource = audio.currentTime < source - .02 || length !== undefined && audio.currentTime >= source + length;
       // A delayed animation frame must not rewind speech repeatedly. Explicit
@@ -293,6 +340,17 @@ export class AudioMixer {
     if(this.speechBlocked)for(const sound of this.sounds.values())if(sound.clip.kind==='voice')this.transport(sound,false,()=>true);
     this.syncAmbience(playing,voiceActive);
     this.syncBed(playing, voiceActive);
+  }
+
+  /** Trigger a scene-attached one-shot SFX (e.g. applause on host continue) that survives scene transitions. */
+  playOneShot(project: Project, clip: Clip, key: string): void {
+    const url = clip.assetId ? this.url(clip.assetId) : undefined;
+    if (!url || this.oneShots.has(key)) return;
+    const sound = this.createSound(clip, url, candidate => this.oneShots.get(key)?.sound === candidate);
+    sound.target = clip.sourceIn || 0;
+    sound.audio.loop = false;
+    this.oneShots.set(key, { sound, project });
+    this.syncOneShots(true, this.voiceActive);
   }
 
   /** Complete jingles in event order, even after the game advances to narration. */
@@ -322,7 +380,7 @@ export class AudioMixer {
     }
     const bed = this.bed;
     bed.clip = clip || bed.clip; bed.ownedClip = clip; bed.project = project; bed.gain = gain; bed.once = once;
-    bed.audio.loop = once ? false : clip?.loop ?? true;
+    bed.audio.loop = bed.selectedTrack ? true : once ? false : clip?.loop ?? true;
     this.syncBed(!this.paused, this.voiceActive);
   }
   private syncBed(playing: boolean, voiceActive: boolean): void {
@@ -358,6 +416,7 @@ export class AudioMixer {
     this.paused = true; this.playedSfx.clear(); this.missingVoice.clear(); this.failedKeys.clear(); this.epoch = '';
     this.controls = []; this.controlTime = 0; this.voiceActive = false;
     if (!preserveJingles) { const tails = [...this.oneShots.values()]; this.oneShots.clear(); tails.forEach(entry => this.release(entry.sound)); }
+    this.voteCountdown = false;
     if(!preserveAmbience)this.clearAmbience();
   }
   resetSfx(): void { this.playedSfx.clear(); }

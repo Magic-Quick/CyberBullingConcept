@@ -9,11 +9,11 @@ import { uiText } from '../core/messages.ru.mjs?v=px3';
 import { pickLine } from '../core/theme.mjs?v=ny51';
 import { drawPixels, pixelsToCanvas } from './canvas.mjs?v=ny51';
 import { GRID } from './logic.mjs?v=ny51';
-import { mountFinale, mountWinner } from './host-show.mjs?v=px3';
+import { mountFinale, mountWinner } from './host-show.mjs?v=px4';
 
 const LINE_FOR = { collect: 'drawing', review: 'duel', finale: 'finale', reveal: 'winner', done: 'winner' };
 
-export function mountPixelHost(root, { getView, theme, teams = [], playerCount = () => 0, intervalMs = 250 }) {
+export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [], playerCount = () => 0, intervalMs = 250 }) {
   const t = theme.pixel;
   const ui = (key, vars) => uiText(key, theme, vars);
   applyThemeCss(root, theme);
@@ -81,7 +81,13 @@ export function mountPixelHost(root, { getView, theme, teams = [], playerCount =
     return wall;
   }
 
+  let announced = false;
   function build(v) {
+    if (v.phase === 'collect') announced = false;
+    if (!announced && v.winner && ['reveal','done'].includes(v.phase)) {
+      announced = true;
+      onPixelAward?.();
+    }
     refs = {};
     wallSig = '';
     show?.destroy();

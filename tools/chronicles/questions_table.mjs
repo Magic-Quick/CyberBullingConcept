@@ -1,7 +1,7 @@
 // The questions table as people really send it: Google Sheets or Excel, «;» or «,», BOM, Windows-1251,
 // line breaks inside cells. Returns clean rows, or errors a person can act on, never both.
 
-export const MAX_QUESTIONS = 15;
+export const MAX_QUESTIONS = 32;
 // Longer texts do not fit a 360×640 remote without scrolling.
 export const MAX_QUESTION = 220;
 export const MAX_OPTION = 80;
@@ -19,7 +19,7 @@ const SHOWS = [
 const COLUMNS = {
   round: 'Раунд', type: 'Тип', question: 'Вопрос', options: 'Варианты', answer: 'Ответ', reactions: 'Реакции ИИ-Лорда',
   // Optional
-  intro: 'Подводка', context: 'Контекст', story: 'История', picture: 'Картинка',
+  topic: 'Тема', intro: 'Подводка', context: 'Контекст', story: 'История', picture: 'Картинка',
 };
 /** Caption in the table → event of the film. */
 const REACTIONS = {
@@ -134,7 +134,7 @@ export function readQuestions(text) {
     }
     const item = {
       row: number, id: /NY-R\d+/i.exec(line('round'))?.[0].toUpperCase(), show: show?.show, kind: show?.kind, ...show?.groups && { groups: true }, question,
-      intro: line('intro'), context: line('context'), story: line('story'), picture: line('picture'),
+      topic: line('topic'), intro: line('intro'), context: line('context'), story: line('story'), picture: line('picture'),
     };
     const answer = line('answer');
     if (show?.groups) {

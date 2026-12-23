@@ -119,7 +119,7 @@ function sceneTitle(node, scene, stops) {
   const fixed = { 'NY-END-GOOD': 'Вручение · если счёт высокий', 'NY-END-NEUTRAL': 'Вручение · если счёт средний', 'NY-END-BAD': 'Вручение · если счёт низкий' };
   if (fixed[scene.id]) return fixed[scene.id];
   if (node.scoreFor !== undefined) return 'Итоги · если правильных ответов ' + node.scoreFor;
-  if (scene.id.startsWith('NY-PERSONAL-')) return 'Персональный Оскар';
+  if (scene.id.startsWith('NY-PERSONAL-')) return 'Персональная премия Киноакадемии Playbox';
   const stop = stops.find(s => scene.id === s.id + '-STORY');
   if (stop) return 'После рубрики · ' + stop.topic;
   if (scene.id === 'NY-INTRO') return 'Вступление';

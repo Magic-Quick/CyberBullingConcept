@@ -92,7 +92,7 @@ for (const [name, [item, message]] of Object.entries(BAD)) test('ошибка в
 test('ошибки всей таблицы: повтор вопроса, лишние вопросы, нет столбца, кавычка, пусто, нет картинки', () => {
   const errors = source => readQuestions(source).errors;
   assert.deepEqual(errors(one(choice(), choice({ question: 'сколько будет  два плюс два' }))), ['Строка 3: такой же вопрос уже есть в строке 2']);
-  assert.match(errors(many(16))[0], /^В таблице вопросов: 16\. Игра рассчитана не больше чем на 15$/);
+  assert.match(errors(many(33))[0], /^В таблице вопросов: 33\. Игра рассчитана не больше чем на 32$/);
   assert.match(errors('Тип,Вопрос\nЧГК,Где?')[0], /^Строка 1: нет столбца «Ответ»/);
   assert.match(errors('Тип,Вопрос,Ответ\nЧГК,"Где?,тут')[0], /^Строка 2: кавычка открыта/);
   assert.deepEqual(errors('\n\n'), ['Таблица пустая']);
@@ -121,7 +121,7 @@ test('плохая таблица не трогает файл, проверка
   fs.rmSync(folder, { recursive: true });
 });
 
-for (const count of [1, 3, 6, 15]) test(`вопросов в таблице: ${count}; повторный запуск ничего не меняет`, () => {
+for (const count of [1, 3, 6, 15, 26, 32]) test(`вопросов в таблице: ${count}; повторный запуск ничего не меняет`, () => {
   const source = count === 6 ? example : many(count), first = run(source), p = first.project;
   const played = p.sequence.filter(n => n.kind === 'stop').map(n => n.stopId);
   assert.equal(played.length, count);
@@ -172,9 +172,9 @@ test('другой вопрос под старым номером не полу
 });
 
 test('файл с переводами строк Windows остаётся таким же', () => {
-  const windows = markdown.replace(/\n/g, '\r\n');
+  const windows = markdown.replace(/\r?\n/g, '\r\n');
   assert.equal(run(table, windows).markdown, windows);
-  assert.equal(run(example, windows).markdown, run(example).markdown.replace(/\n/g, '\r\n'));
+  assert.equal(run(example, windows).markdown, run(example).markdown.replace(/\r?\n/g, '\r\n'));
 });
 
 // ---- «Лорд делит на группы»
