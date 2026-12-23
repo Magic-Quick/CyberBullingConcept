@@ -104,6 +104,9 @@ function sceneTitle(node, scene, stops) {
   return scene.title;
 }
 
+export const pictureName = (source, bytes) => path.parse(source).name + '-' +
+  createHash('sha256').update(bytes).digest('hex').slice(0, 8) + (source.endsWith('.svg') ? '.svg' : '.webp');
+
 async function main() {
   const sharp = createRequire(path.join(root, 'repo/package.json'))('sharp');
   const file = path.join(root, 'repo/src/chronicles/oscar-project.md');
@@ -117,7 +120,7 @@ async function main() {
       const input = fs.readFileSync(path.join(root, shot.source));
       const svg = shot.source.endsWith('.svg');
       const data = svg ? input : await sharp(input).resize({ width: 1280, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
-      const name = path.parse(shot.source).name + '-' + createHash('sha256').update(input).digest('hex').slice(0, 8) + (svg ? '.svg' : '.webp');
+      const name = pictureName(shot.source, input);
       const { width, height } = await sharp(data).metadata();
       fs.writeFileSync(path.join(out, name), data);
       made.set(shot.source, { file: 'art-brief/' + name, width, height });

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { parseMarkdown } from '../chronicles/apply_questions.mjs';
-import { buildSections } from './build.mjs';
+import { buildSections, pictureName } from './build.mjs';
 import { AUTHORS, makeComment } from './comments.mjs';
 import { createStore } from './store.mjs';
 
@@ -17,6 +17,21 @@ test('every line of the script is on the strip once', { skip: !fs.existsSync(sou
   const flat = text => text.replace(/\s+/g, ' ').trim();
   assert.equal(flat(lines.join(' ')).length, flat(project.utterances.map(u => flat(u.text)).join(' ')).length);
   for (const u of project.utterances) assert.ok(flat(lines.join(' ')).includes(flat(u.text)), u.id);
+});
+
+test('the art brief shows the art and lines of the current game', { skip: !fs.existsSync(source) && 'oscar-project.md is not built here' }, () => {
+  const { project } = parseMarkdown(fs.readFileSync(source, 'utf8'));
+  const names = new Map();
+  const picture = file => {
+    if (!file) return '';
+    if (!names.has(file)) names.set(file, 'art-brief/' + pictureName(file, fs.readFileSync(new URL('../../' + file, import.meta.url))));
+    return names.get(file);
+  };
+  const view = (sections, image) => sections.flatMap(s => s.shots.map(x => ({ id: x.id, status: x.status, image: image(x), text: x.lines.map(l => l.text) })));
+  const page = JSON.parse(read('game-portal/art-brief/script.json')).sections;
+  assert.deepEqual(view(page, x => x.image?.file ?? ''), view(buildSections(project), x => picture(x.source)),
+    'ТЗ на арт отстало от игры. Запустите: node tools/art_brief/build.mjs');
+  for (const file of names.values()) assert.ok(fs.existsSync(new URL('../../game-portal/' + file, import.meta.url)), file);
 });
 
 test('the page offers exactly the authors the server accepts', () => {
