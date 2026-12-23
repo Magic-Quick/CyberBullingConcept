@@ -79,9 +79,9 @@
     },
     {
      "id": "OSCAR.NY-INTRO.2.frame",
-     "status": "sketch",
-     "source": "sb_intro_02.svg",
-     "label": "",
+     "status": "ready",
+     "source": "ny_oscar_intro_02.jpg",
+     "label": "Вступление · Панорама зала и дедлайн",
      "lines": [
       {
        "note": "",
@@ -90,16 +90,16 @@
      ],
      "n": 5,
      "image": {
-      "file": "art-brief/sb_intro_02-6943a864.svg",
+      "file": "art-brief/ny_oscar_intro_02-0e04226d.webp",
       "width": 1280,
       "height": 720
      }
     },
     {
      "id": "OSCAR.NY-INTRO.3.frame",
-     "status": "sketch",
-     "source": "sb_intro_03.svg",
-     "label": "",
+     "status": "ready",
+     "source": "ny_oscar_intro_03.jpg",
+     "label": "Вступление · Ворон, Эдик и инопланетянин",
      "lines": [
       {
        "note": "",
@@ -108,7 +108,7 @@
      ],
      "n": 6,
      "image": {
-      "file": "art-brief/sb_intro_03-8075b75d.svg",
+      "file": "art-brief/ny_oscar_intro_03-1418bd38.webp",
       "width": 1280,
       "height": 720
      }
@@ -833,9 +833,9 @@
     },
     {
      "id": "OSCAR.NY-PERSONAL-5.3.frame",
-     "status": "sketch",
-     "source": "sb_personal_daniil.svg",
-     "label": "",
+     "status": "ready",
+     "source": "ny_oscar_daniil.jpg",
+     "label": "Даниил Шалагин · За столиком в зале",
      "lines": [
       {
        "note": "",
@@ -844,7 +844,7 @@
      ],
      "n": 33,
      "image": {
-      "file": "art-brief/sb_personal_daniil-9f3ff5a4.svg",
+      "file": "art-brief/ny_oscar_daniil-88d4ff33.webp",
       "width": 1280,
       "height": 720
      }
@@ -1790,9 +1790,9 @@
     },
     {
      "id": "OSCAR.NY-PERSONAL-12.3.frame",
-     "status": "sketch",
-     "source": "sb_personal_lex.svg",
-     "label": "",
+     "status": "ready",
+     "source": "ny_oscar_lex.jpg",
+     "label": "Лекс Блэквуд · За столиком в зале",
      "lines": [
       {
        "note": "",
@@ -1801,7 +1801,7 @@
      ],
      "n": 67,
      "image": {
-      "file": "art-brief/sb_personal_lex-62f09843.svg",
+      "file": "art-brief/ny_oscar_lex-c23aa49e.webp",
       "width": 1280,
       "height": 720
      }
@@ -2278,9 +2278,9 @@
     },
     {
      "id": "OSCAR.NY-PERSONAL-16.3.frame",
-     "status": "sketch",
-     "source": "sb_personal_misha.svg",
-     "label": "",
+     "status": "ready",
+     "source": "ny_oscar_misha.jpg",
+     "label": "Миша (Core) · За столиком в зале",
      "lines": [
       {
        "note": "",
@@ -2289,7 +2289,7 @@
      ],
      "n": 83,
      "image": {
-      "file": "art-brief/sb_personal_misha-2e562bc2.svg",
+      "file": "art-brief/ny_oscar_misha-13bb1afa.webp",
       "width": 1280,
       "height": 720
      }
@@ -2540,9 +2540,9 @@
     },
     {
      "id": "OSCAR.NY-PERSONAL-18.2.frame",
-     "status": "sketch",
-     "source": "sb_personal_yaroslav.svg",
-     "label": "",
+     "status": "ready",
+     "source": "ny_oscar_yaroslav.jpg",
+     "label": "Ярослав Филимонов · За столиком в зале",
      "lines": [
       {
        "note": "",
@@ -2551,7 +2551,7 @@
      ],
      "n": 92,
      "image": {
-      "file": "art-brief/sb_personal_yaroslav-db5d4973.svg",
+      "file": "art-brief/ny_oscar_yaroslav-55f0f407.webp",
       "width": 1280,
       "height": 720
      }
@@ -3342,9 +3342,9 @@
     },
     {
      "id": "OSCAR.NY-END-GOOD.2.frame",
-     "status": "sketch",
-     "source": "sb_end_good_2.svg",
-     "label": "",
+     "status": "ready",
+     "source": "ny_oscar_end_good_2.jpg",
+     "label": "Хорошая концовка · Золотой Оскар с Печенькой",
      "lines": [
       {
        "note": "",
@@ -3353,7 +3353,7 @@
      ],
      "n": 122,
      "image": {
-      "file": "art-brief/sb_end_good_2-eeccf8a0.svg",
+      "file": "art-brief/ny_oscar_end_good_2-ee207ff6.webp",
       "width": 1280,
       "height": 720
      }
@@ -3438,9 +3438,9 @@
     },
     {
      "id": "OSCAR.NY-END-NEUTRAL.4.frame",
-     "status": "sketch",
-     "source": "sb_end_neu_4.svg",
-     "label": "",
+     "status": "ready",
+     "source": "ny_oscar_end_neu_4.jpg",
+     "label": "Нейтральная концовка · Утешительный приз",
      "lines": [
       {
        "note": "",
@@ -3449,7 +3449,7 @@
      ],
      "n": 127,
      "image": {
-      "file": "art-brief/sb_end_neu_4-e6bb7310.svg",
+      "file": "art-brief/ny_oscar_end_neu_4-247b9f22.webp",
       "width": 1280,
       "height": 720
      }
@@ -3498,9 +3498,9 @@
     },
     {
      "id": "OSCAR.NY-END-BAD.2.frame",
-     "status": "sketch",
-     "source": "sb_end_bad_2.svg",
-     "label": "",
+     "status": "ready",
+     "source": "ny_oscar_end_bad_2.jpg",
+     "label": "Плохая концовка · Приз за провал",
      "lines": [
       {
        "note": "",
@@ -3509,7 +3509,7 @@
      ],
      "n": 130,
      "image": {
-      "file": "art-brief/sb_end_bad_2-ca017d9b.svg",
+      "file": "art-brief/ny_oscar_end_bad_2-0feaddde.webp",
       "width": 1280,
       "height": 720
      }
@@ -3576,9 +3576,9 @@
     },
     {
      "id": "OSCAR.NY-TOAST.3.frame",
-     "status": "sketch",
-     "source": "sb_toast_03.svg",
-     "label": "",
+     "status": "ready",
+     "source": "ny_oscar_toast_03.jpg",
+     "label": "Тост · Павел пишет в чат про iPhone 17",
      "lines": [
       {
        "note": "",
@@ -3587,7 +3587,7 @@
      ],
      "n": 134,
      "image": {
-      "file": "art-brief/sb_toast_03-fb7f3b5c.svg",
+      "file": "art-brief/ny_oscar_toast_03-50655964.webp",
       "width": 1280,
       "height": 720
      }
@@ -3630,9 +3630,9 @@
     },
     {
      "id": "OSCAR.NY-TOAST.6.frame",
-     "status": "sketch",
-     "source": "sb_toast_06.svg",
-     "label": "",
+     "status": "ready",
+     "source": "ny_oscar_toast_06.jpg",
+     "label": "Тост · Максим и батя с 17 Pro Max",
      "lines": [
       {
        "note": "",
@@ -3641,7 +3641,7 @@
      ],
      "n": 137,
      "image": {
-      "file": "art-brief/sb_toast_06-c40a01f3.svg",
+      "file": "art-brief/ny_oscar_toast_06-c0997dc0.webp",
       "width": 1280,
       "height": 720
      }
