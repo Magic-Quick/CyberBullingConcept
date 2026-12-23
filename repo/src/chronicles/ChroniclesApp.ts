@@ -409,7 +409,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V112':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V113':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -556,20 +556,21 @@ export class ChroniclesApp {
     if(!this.stop)return;this.stopState.set(this.stop.id,'Ожидание');this.waitForContinuation('host',()=>this.beginGame(true));
     const stop=this.stop;
     if(stop.hostCue)this.overlayButton.title=stop.hostCue;
-    // Silent handoffs have no active timeline layers while the presenter speaks.
-    if(stop.holdHandoffFrame){
-      const frame=this.project.clips.find(c=>c.sceneId===stop.handoffSceneId&&c.kind==='frame'&&c.enabled!==false);
-      const url=frame?.assetId&&assetUrl(this.project,frame.assetId);
-      if(url){
-        const picture=new Image();
-        picture.className='host-picture';
-        picture.alt=stop.hostCue?.split(' · Продолжить')[0]??'';
-        picture.src=url;
-        this.overlay.prepend(picture);
-        this.clearSleighVideo();
-        this.overlay.classList.add('host-frame');
-      }
-    }
+    if(stop.holdHandoffFrame)this.holdSpeakerFrame(stop.handoffSceneId,stop.hostCue?.split(' · Продолжить')[0]??'');
+  }
+  /** While the presenter speaks live, keep the frame the scene ended on: it shows the person who took the floor. */
+  private holdSpeakerFrame(sceneId:string,alt:string):void{
+    const start=(c:Clip)=>clipRange(this.project,c)?.start??0;
+    const frame=this.project.clips.filter(c=>c.sceneId===sceneId&&c.kind==='frame'&&c.enabled!==false).sort((a,b)=>start(b)-start(a))[0];
+    const url=frame?.assetId&&assetUrl(this.project,frame.assetId);
+    if(!url)return;
+    const picture=new Image();
+    picture.className='host-picture';
+    picture.alt=alt;
+    picture.src=url;
+    this.clearSleighVideo();
+    this.overlay.prepend(picture);
+    this.overlay.classList.add('host-frame');
   }
   private waitForContinuation(phase:'host'|'game_done',next:()=>void):void{
     this.feedbackAnimations.forEach(a=>a.cancel());this.feedbackAnimations=[];this.centerRipple.textContent='';this.sideRipple.textContent='';this.audio.stop(true,true);this.phase=phase;this.segmentId=undefined;this.segmentEnd=undefined;this.gameView.hidden=true;this.captions.textContent='';this.layers.forEach(layer=>layer.remove());this.layers.clear();this.message('');
@@ -695,7 +696,7 @@ export class ChroniclesApp {
   private advanceScene(route:number):void{
     if(this.phase==='scene' && this.sceneId==='NY-TOLYA'){
       this.waitForContinuation('host',()=>this.enterRoute(route+1,true));
-      this.overlayButton.textContent='Толя · После тоста продолжить';
+      this.holdSpeakerFrame('NY-TOLYA','Толя · Новогодний тост');
       return;
     }
     const sequence=this.project.sequence,ending=(index:number)=>{const n=sequence[index];return n?.kind==='scene'&&isEnding(n.sceneId);};
