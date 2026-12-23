@@ -1,13 +1,25 @@
 // Rebuild the rehearsal without overwriting the voiced New Year source.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { oscarScript } from './oscar_script.mjs';
 import { createHash } from 'node:crypto';
 import { convert, writeMarkdown } from './apply_questions.mjs';
-import { readingSeconds, prepareSilentLines } from '../../repo/src/chronicles/voiceLayout.mjs';
+import { hasVoice, layoutScene, readingSeconds, prepareSilentLines } from '../../repo/src/chronicles/voiceLayout.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
 const base = 'repo/src/chronicles/';
+// Recordings of record_oscar_voice.py, by the hash of the text they say.
+const VOICE = 'media/interactive/new_year_2027/oscar-voice.json';
+const voices = new Map(Object.values(existsSync(new URL(VOICE, root)) ? JSON.parse(read(VOICE)).clips : {})
+  .filter(r => r.words?.length && existsSync(new URL(r.file, root)))
+  .map(r => [r.text_sha256, { words: r.words, asset: { id: 'audio:ny.'+r.text_sha256.slice(0,24), kind: 'audio', path: r.file, duration: r.duration, sha256: r.audio_sha256 } }]));
+/** Give the line its recording, if there is one; every change of its length is laid out by the caller. */
+function speak(u) {
+  const voice = !hasVoice(p, { ...u, duration: 1 }) && voices.get(u.textHash);
+  if (!voice) return;
+  if (!p.assets.some(a => a.id === voice.asset.id)) p.assets.push(voice.asset);
+  Object.assign(u, { audioAssetId: voice.asset.id, audioTextHash: u.textHash, words: voice.words, duration: voice.asset.duration });
+}
 // Matching questions must not import old story cues or change the Oscar round IDs.
 const result = convert(read(base+'new-year-project.md'), read('docs/guardians_edition/OSCAR_2027.csv'), { recordings: [], reuseStops: false });
 if (result.errors.length) throw Error(JSON.stringify(result.errors));
@@ -15,7 +27,7 @@ const p = result.project;
 p.title = 'Новогодний Оскар Playbox';
 p.awardShare = 2/3;
 p.nearMissScore = 1;
-// In the rehearsal the audience reads the button labels rather than a TTS pronunciation.
+// The audience reads the button labels; record_oscar_voice.py knows how they are pronounced.
 for (const {game} of p.stops) {
   const options = p.utterances.find(u=>game.introIds.includes(u.id) && u.id.endsWith('.ВАРИАНТЫ'));
   if (!options) continue;
@@ -45,9 +57,11 @@ function scene(sceneId, title, lines) {
   let offset = 0;
   for (const [image,text,take] of lines) {
     const id = 'OSCAR.'+sceneId+'.'+(s.utteranceIds.length+1);
-    const duration = readingSeconds(text);
+    const u = {id,text,speakerId:'lord',duration:readingSeconds(text),textHash:createHash('sha256').update(text).digest('hex')};
+    speak(u);
+    const { duration } = u;
     s.utteranceIds.push(id);
-    p.utterances.push({id,text,speakerId:'lord',duration,textHash:createHash('sha256').update(text).digest('hex')});
+    p.utterances.push(u);
     const edge = edge=>({type:'utterance',utteranceId:id,edge,offset:0});
     const clip = (kind,trackId,props)=>p.clips.push({id:id+'.'+kind,sceneId,kind,trackId,...props});
     const hold = take ? applause[take] + .15 : 0;
@@ -57,7 +71,7 @@ function scene(sceneId, title, lines) {
       clip('sfx','A6',{label:isLaugh?'Смех и аплодисменты · Огонёк':'Аплодисменты · Огонёк',assetId:'audio:oscar.applause.'+take,
         start:edge('end'),duration:applause[take],sourceIn:0,sourceOut:applause[take],gain:isLaugh?.46:.55,fadeOut:.12});
     }
-    clip('voice','A1',{utteranceId:id,start:{type:'scene',offset},duration});
+    clip('voice','A1',{utteranceId:id,...(u.audioAssetId&&{assetId:u.audioAssetId}),start:{type:'scene',offset},duration});
     clip('subtitle','T1',{utteranceId:id,start:edge('start'),end:edge('end'),duration});
     offset += duration + hold;
   }
@@ -148,6 +162,7 @@ const openingShots = [
 const cuts = openingShots.map(([,phrase])=>{
   const index = speech[0].indexOf(phrase);
   if (index<0) throw Error('Нет фразы для смены кадра: '+phrase);
+  if (index===0) return {type:'utterance',utteranceId:greeting,edge:'start',offset:0};   // the first word may begin after a breath
   return {type:'word',utteranceId:greeting,wordIndex:(speech[0].slice(0,index).match(/\S+/g)??[]).length,edge:'start',offset:0};
 });
 p.clips.splice(firstFrame,1,...openingShots.map(([image],i)=>({
@@ -495,6 +510,15 @@ for (const clip of p.clips) {
   clip.voiceDuck = .35;
   clip.fadeIn = .5;
   clip.fadeOut = 1;
+}
+// Lines of the questions: they come from the table, so their scenes are laid out again around the recordings.
+for (const { gameSceneId, roomSceneId } of p.stops) for (const sceneId of [gameSceneId, roomSceneId].filter(Boolean)) {
+  for (const id of scenes.get(sceneId).utteranceIds) {
+    const u = p.utterances.find(x => x.id === id);
+    speak(u);
+    if (u.audioAssetId) p.clips.find(c => c.sceneId === sceneId && c.kind === 'voice' && c.utteranceId === id).assetId = u.audioAssetId;
+  }
+  layoutScene(p, sceneId);
 }
 prepareSilentLines(p);
 const skeleton = '# '+p.title+'\n\n```chronicles-config\n{}\n```\n';
