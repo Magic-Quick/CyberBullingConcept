@@ -63,17 +63,12 @@
     <line x1="535" y1="475" x2="-158" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="580" y1="475" x2="184" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="617.5" y1="475" x2="469" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="662.5" y1="475" x2="811" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="700" y1="475" x2="1096" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="745" y1="475" x2="1438" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="470" y1="475" x2="-652" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="810" y1="475" x2="1932" y2="680" stroke="#ffffff16" stroke-width="1.5"/>
     <polygon points="624,40 656,40 850,620 430,620" fill="url(#coneRed)"/>
     <g transform="translate(640,440) scale(1.85)">
-    <rect x="-36" y="45" width="72" height="26" rx="4" fill="#1d2638" stroke="#f6c84c" stroke-width="3"/>
-    <rect x="-24" y="34" width="48" height="12" fill="#29354d" stroke="#f6c84c" stroke-width="2.5"/>
-    <path d="M-16 34 L-12 -32 L-24 -74 L24 -74 L12 -32 L16 34 Z" fill="#f6c84c30" stroke="#f6c84c" stroke-width="3.5"/>
-    <circle cx="0" cy="-98" r="18" fill="#f6c84c44" stroke="#f6c84c" stroke-width="3.5"/>
-    <g transform="translate(0,-66) rotate(-18)">
-      <rect x="-9" y="-36" width="18" height="50" rx="9" fill="#f6c84c" stroke="#fff" stroke-width="2.5" filter="url(#glow)"/>
-      <circle cx="-9" cy="14" r="9" fill="#f6c84c" stroke="#fff" stroke-width="2"/>
-      <circle cx="9" cy="14" r="9" fill="#f6c84c" stroke="#fff" stroke-width="2"/>
-    </g>
+    <rect x="-18" y="-98" width="36" height="123" rx="18" fill="#f6c84c" stroke="#fff" stroke-width="2" filter="url(#glow)"/>
+    <circle cx="-17" cy="18" r="17" fill="#f6c84c" stroke="#fff" stroke-width="2"/>
+    <circle cx="17" cy="18" r="17" fill="#f6c84c" stroke="#fff" stroke-width="2"/>
+    <rect x="-46" y="35" width="92" height="20" rx="5" fill="#1d2638" stroke="#f6c84c" stroke-width="3"/>
   </g>
-    <text x="640" y="588" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="800" fill="#f6c84c">ЗА СМЕЛОСТЬ ПРИНЯТЫХ РЕШЕНИЙ</text>
+    <text x="640" y="588" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="800" fill="#f6c84c">ЗА ВЫДАЮЩИЕСЯ ДОСТИЖЕНИЯ В ОБЛАСТИ ПРОВАЛА</text>
   
     </g>
     <!-- Subtle atmospheric bottom vignette for subtitle readability -->
@@ -86,7 +81,7 @@
   <line x1="0" y1="680" x2="1280" y2="680" stroke="#ffffff1a" stroke-width="1.5"/>
   <g font-family="Consolas, 'Courier New', monospace">
     <text x="26" y="25" fill="#f6c84c" font-size="14" font-weight="700" letter-spacing="1.4">SB-END-B2</text>
-    <text x="640" y="25" text-anchor="middle" fill="#cbd5e1" font-size="13" letter-spacing="1.2">ОДИНОКИЙ СВЕТ · ЗА СМЕЛОСТЬ РЕШЕНИЙ</text>
+    <text x="640" y="25" text-anchor="middle" fill="#cbd5e1" font-size="13" letter-spacing="1.2">ОДИНОКИЙ СВЕТ · ВРУЧЕНИЕ ПРИЗА</text>
     <text x="1254" y="25" text-anchor="end" fill="#06d6a0" font-size="13" letter-spacing="1">SOLO SPOT</text>
   </g>
 </svg>

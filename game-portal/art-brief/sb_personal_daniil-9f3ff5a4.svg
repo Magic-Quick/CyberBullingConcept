@@ -61,47 +61,68 @@
     <rect x="0" y="485" width="1280" height="195" fill="url(#floorFade)"/>
     <line x1="0" y1="485" x2="1280" y2="485" stroke="#ffffff26" stroke-width="2"/>
     <line x1="535" y1="485" x2="-158" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="580" y1="485" x2="184" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="617.5" y1="485" x2="469" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="662.5" y1="485" x2="811" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="700" y1="485" x2="1096" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="745" y1="485" x2="1438" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="470" y1="485" x2="-652" y2="680" stroke="#ffffff16" stroke-width="1.5"/><line x1="810" y1="485" x2="1932" y2="680" stroke="#ffffff16" stroke-width="1.5"/>
-    <line x1="820" y1="360" x2="1260" y2="360" stroke="#f6c84c33" stroke-width="2"/><line x1="811" y1="397" x2="1230" y2="490" stroke="#f6c84c33" stroke-width="2"/><line x1="786" y1="431" x2="1142" y2="607" stroke="#f6c84c33" stroke-width="2"/><line x1="746" y1="457" x2="1004" y2="700" stroke="#f6c84c33" stroke-width="2"/><line x1="696" y1="474" x2="832" y2="759" stroke="#f6c84c33" stroke-width="2"/><line x1="640" y1="480" x2="640" y2="780" stroke="#f6c84c33" stroke-width="2"/><line x1="584" y1="474" x2="448" y2="759" stroke="#f6c84c33" stroke-width="2"/><line x1="534" y1="457" x2="276" y2="700" stroke="#f6c84c33" stroke-width="2"/><line x1="494" y1="431" x2="138" y2="607" stroke="#f6c84c33" stroke-width="2"/><line x1="469" y1="397" x2="50" y2="490" stroke="#f6c84c33" stroke-width="2"/><line x1="460" y1="360" x2="20" y2="360" stroke="#f6c84c33" stroke-width="2"/><line x1="469" y1="323" x2="50" y2="230" stroke="#f6c84c33" stroke-width="2"/><line x1="494" y1="289" x2="138" y2="113" stroke="#f6c84c33" stroke-width="2"/><line x1="534" y1="263" x2="276" y2="20" stroke="#f6c84c33" stroke-width="2"/><line x1="584" y1="246" x2="448" y2="-39" stroke="#f6c84c33" stroke-width="2"/><line x1="640" y1="240" x2="640" y2="-60" stroke="#f6c84c33" stroke-width="2"/><line x1="696" y1="246" x2="832" y2="-39" stroke="#f6c84c33" stroke-width="2"/><line x1="746" y1="263" x2="1004" y2="20" stroke="#f6c84c33" stroke-width="2"/><line x1="786" y1="289" x2="1142" y2="113" stroke="#f6c84c33" stroke-width="2"/><line x1="811" y1="323" x2="1230" y2="230" stroke="#f6c84c33" stroke-width="2"/>
-    <polygon points="624,40 656,40 950,610 330,610" fill="url(#coneGold)"/>
+    <polygon points="414,40 446,40 690,610 190,610" fill="url(#coneGold)"/>
     <path d="M40 64 Q240 98.8 440 64 T840 64 T1240 64" fill="none" stroke="#94a3b866" stroke-width="2"/><circle cx="40.0" cy="72.0" r="5.5" fill="#f6c84c" filter="url(#glow)" opacity="0.92"/><circle cx="125.7" cy="87.0" r="5.5" fill="#06d6a0" filter="url(#glow)" opacity="0.92"/><circle cx="211.4" cy="95.4" r="5.5" fill="#ff5c6c" filter="url(#glow)" opacity="0.92"/><circle cx="297.1" cy="93.6" r="5.5" fill="#56b4e9" filter="url(#glow)" opacity="0.92"/><circle cx="382.9" cy="82.4" r="5.5" fill="#f472b6" filter="url(#glow)" opacity="0.92"/><circle cx="468.6" cy="66.7" r="5.5" fill="#f6c84c" filter="url(#glow)" opacity="0.92"/><circle cx="554.3" cy="53.2" r="5.5" fill="#06d6a0" filter="url(#glow)" opacity="0.92"/><circle cx="640.0" cy="48.0" r="5.5" fill="#ff5c6c" filter="url(#glow)" opacity="0.92"/><circle cx="725.7" cy="53.2" r="5.5" fill="#56b4e9" filter="url(#glow)" opacity="0.92"/><circle cx="811.4" cy="66.7" r="5.5" fill="#f472b6" filter="url(#glow)" opacity="0.92"/><circle cx="897.1" cy="82.4" r="5.5" fill="#f6c84c" filter="url(#glow)" opacity="0.92"/><circle cx="982.9" cy="93.6" r="5.5" fill="#06d6a0" filter="url(#glow)" opacity="0.92"/><circle cx="1068.6" cy="95.4" r="5.5" fill="#ff5c6c" filter="url(#glow)" opacity="0.92"/><circle cx="1154.3" cy="87.0" r="5.5" fill="#56b4e9" filter="url(#glow)" opacity="0.92"/><circle cx="1240.0" cy="72.0" r="5.5" fill="#f472b6" filter="url(#glow)" opacity="0.92"/>
-    <ellipse cx="640" cy="510" rx="220" ry="48" fill="#182235" stroke="#f6c84c88" stroke-width="3"/>
-    <!-- Спокойный Иван в эпицентре разлёта -->
-    <g transform="translate(640,465) scale(1.28,1.28)"><ellipse cx="0" cy="52" rx="34" ry="8" fill="#00000066"/><path d="M-24 -62 Q0 -76 24 -62 L22 -14 L52 -8 L54 46 L36 46 L32 6 L-18 8 L-26 -14 Z" fill="#1a2333" stroke="#f6c84c" stroke-width="3.2"/><path d="M12 -46 L48 -28 L66 -32" fill="none" stroke="#f6c84c" stroke-width="4"/><rect x="-8" y="-79" width="16" height="14" fill="#1a2333"/><circle cx="0" cy="-98" r="22" fill="#1a2333" stroke="#f6c84c" stroke-width="3.5"/><path d="M-20 -106 Q0 -128 20 -104" fill="none" stroke="#f6c84c" stroke-width="3" opacity="0.7"/></g><g font-family="Arial, 'Segoe UI', sans-serif">
-    <rect x="566.4" y="255.5" width="147.2" height="38" rx="6" fill="#080c14e8" stroke="#f6c84c" stroke-width="2"/>
-    <polygon points="634,293.48 646,293.48 640,300.48" fill="#f6c84c"/>
-    <text x="640" y="273.5" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="0.6" fill="#f6c84c">ИВАН КОВАЛЕНКО</text>
-    <text x="640" y="287.5" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8">ОСКАР ЗА СПЕЦЭФФЕКТЫ</text>
+    <ellipse cx="765" cy="495" rx="250" ry="54" fill="#182235" stroke="#f6c84c88" stroke-width="3"/>
+    <path d="M515 495 L535 640 L995 640 L1015 495" fill="#121a29" stroke="#f6c84c44" stroke-width="2.5"/>
+    <!-- Даниил в сплит-очках A | B -->
+    <g transform="translate(415,470) scale(1.28,1.28)"><ellipse cx="0" cy="52" rx="34" ry="8" fill="#00000066"/><path d="M-24 -62 Q0 -76 24 -62 L22 -14 L52 -8 L54 46 L36 46 L32 6 L-18 8 L-26 -14 Z" fill="#1a2333" stroke="#f6c84c" stroke-width="3.2"/><path d="M12 -46 L48 -28 L66 -32" fill="none" stroke="#f6c84c" stroke-width="4"/><rect x="-8" y="-79" width="16" height="14" fill="#1a2333"/><circle cx="0" cy="-98" r="22" fill="#1a2333" stroke="#f6c84c" stroke-width="3.5"/><path d="M-20 -106 Q0 -128 20 -104" fill="none" stroke="#f6c84c" stroke-width="3" opacity="0.7"/><rect x="-20" y="-105" width="17" height="11" rx="2" fill="#06d6a055" stroke="#06d6a0" stroke-width="2"/>
+             <rect x="3" y="-105" width="17" height="11" rx="2" fill="#f472b655" stroke="#f472b6" stroke-width="2"/></g><g font-family="Arial, 'Segoe UI', sans-serif">
+    <rect x="341.4" y="260.5" width="147.2" height="38" rx="6" fill="#080c14e8" stroke="#f6c84c" stroke-width="2"/>
+    <polygon points="409,298.48 421,298.48 415,305.48" fill="#f6c84c"/>
+    <text x="415" y="278.5" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="0.6" fill="#f6c84c">ДАНИИЛ ШАЛАГИН</text>
+    <text x="415" y="292.5" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8">ПРЕМИЯ ЗА А/Б-ТЕСТИРОВАНИЕ</text>
   </g>
-    <!-- Разлетающиеся в слоу-мо мандарины, бокалы и частицы -->
+    <!-- 4 одинаковых бокала с бирками A / B / C / D -->
     
-      <circle cx="310" cy="250" r="12" fill="#06d6a0" stroke="#fff" stroke-width="2" filter="url(#glow)"/>
-      <line x1="355" y1="270" x2="310" y2="250" stroke="#f6c84c" stroke-width="3" marker-end="url(#arr)"/>
-    
-      <circle cx="970" cy="245" r="17" fill="#fb923c" stroke="#fff" stroke-width="2" filter="url(#glow)"/>
-      <line x1="925" y1="265" x2="970" y2="245" stroke="#f6c84c" stroke-width="3" marker-end="url(#arr)"/>
-    
-      <circle cx="255" cy="410" r="22" fill="#06d6a0" stroke="#fff" stroke-width="2" filter="url(#glow)"/>
-      <line x1="300" y1="430" x2="255" y2="410" stroke="#f6c84c" stroke-width="3" marker-end="url(#arr)"/>
-    
-      <circle cx="1025" cy="400" r="12" fill="#fb923c" stroke="#fff" stroke-width="2" filter="url(#glow)"/>
-      <line x1="980" y1="420" x2="1025" y2="400" stroke="#f6c84c" stroke-width="3" marker-end="url(#arr)"/>
-    
-      <circle cx="380" cy="175" r="17" fill="#06d6a0" stroke="#fff" stroke-width="2" filter="url(#glow)"/>
-      <line x1="425" y1="195" x2="380" y2="175" stroke="#f6c84c" stroke-width="3" marker-end="url(#arr)"/>
-    
-      <circle cx="900" cy="170" r="22" fill="#fb923c" stroke="#fff" stroke-width="2" filter="url(#glow)"/>
-      <line x1="855" y1="190" x2="900" y2="170" stroke="#f6c84c" stroke-width="3" marker-end="url(#arr)"/>
-    
-    <g transform="translate(350,330) scale(1.25)">
-    <path d="M-12 -32 H12 L8 0 Q0 12 -8 0 Z" fill="#f6c84c44" stroke="#f6c84c" stroke-width="2.5"/>
-    <line x1="0" y1="7" x2="0" y2="28" stroke="#f6c84c" stroke-width="2.5"/>
-    <line x1="-12" y1="28" x2="12" y2="28" stroke="#f6c84c" stroke-width="2.5"/>
-  </g><g transform="translate(930,335) scale(1.25)">
+      <g transform="translate(620,452) scale(1.15)">
     <path d="M-12 -32 H12 L8 0 Q0 12 -8 0 Z" fill="#f6c84c44" stroke="#f6c84c" stroke-width="2.5"/>
     <line x1="0" y1="7" x2="0" y2="28" stroke="#f6c84c" stroke-width="2.5"/>
     <line x1="-12" y1="28" x2="12" y2="28" stroke="#f6c84c" stroke-width="2.5"/>
   </g>
-    <rect x="770" y="487" width="320" height="66" rx="12" fill="#0d1420f2" stroke="#34d399" stroke-width="2.8"/><text x="930" y="514" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ecf2f8">ПРИКОЛ: ВЗРЫВ ВОКРУГ СТОЛА,</text><text x="930" y="536" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#ecf2f8">ТАБЛИЧКА «УЖЕ ПОЧИНИЛ ✓»</text>
+      <rect x="605" y="482" width="30" height="22" rx="4" fill="#0a101b" stroke="#06d6a0" stroke-width="2"/>
+      <text x="620" y="498" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="800" fill="#06d6a0">A</text>
+    
+      <g transform="translate(710,452) scale(1.15)">
+    <path d="M-12 -32 H12 L8 0 Q0 12 -8 0 Z" fill="#f6c84c44" stroke="#f6c84c" stroke-width="2.5"/>
+    <line x1="0" y1="7" x2="0" y2="28" stroke="#f6c84c" stroke-width="2.5"/>
+    <line x1="-12" y1="28" x2="12" y2="28" stroke="#f6c84c" stroke-width="2.5"/>
+  </g>
+      <rect x="695" y="482" width="30" height="22" rx="4" fill="#0a101b" stroke="#f6c84c" stroke-width="2"/>
+      <text x="710" y="498" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="800" fill="#f6c84c">B</text>
+    
+      <g transform="translate(800,452) scale(1.15)">
+    <path d="M-12 -32 H12 L8 0 Q0 12 -8 0 Z" fill="#f6c84c44" stroke="#f6c84c" stroke-width="2.5"/>
+    <line x1="0" y1="7" x2="0" y2="28" stroke="#f6c84c" stroke-width="2.5"/>
+    <line x1="-12" y1="28" x2="12" y2="28" stroke="#f6c84c" stroke-width="2.5"/>
+  </g>
+      <rect x="785" y="482" width="30" height="22" rx="4" fill="#0a101b" stroke="#f472b6" stroke-width="2"/>
+      <text x="800" y="498" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="800" fill="#f472b6">C</text>
+    
+      <g transform="translate(890,452) scale(1.15)">
+    <path d="M-12 -32 H12 L8 0 Q0 12 -8 0 Z" fill="#f6c84c44" stroke="#f6c84c" stroke-width="2.5"/>
+    <line x1="0" y1="7" x2="0" y2="28" stroke="#f6c84c" stroke-width="2.5"/>
+    <line x1="-12" y1="28" x2="12" y2="28" stroke="#f6c84c" stroke-width="2.5"/>
+  </g>
+      <rect x="875" y="482" width="30" height="22" rx="4" fill="#0a101b" stroke="#a78bfa" stroke-width="2"/>
+      <text x="890" y="498" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="800" fill="#a78bfa">D</text>
+    
+    <!-- Табло конверсии хлопания -->
+    <g transform="translate(870,260)">
+    <rect x="-195" y="-74" width="390" height="148" rx="10" fill="#101826ee" stroke="#f6c84c" stroke-width="3.5"/>
+    <line x1="-195" y1="-46" x2="195" y2="-46" stroke="#f6c84c" stroke-width="1.8" opacity="0.55"/>
+    <circle cx="-179" cy="-60" r="4" fill="#ff5c6c"/>
+    <circle cx="-165" cy="-60" r="4" fill="#f6c84c"/>
+    <circle cx="-151" cy="-60" r="4" fill="#34d399"/>
+    <text x="0" y="-54" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#94a3b8">А/Б-ТЕСТ АПЛОДИСМЕНТОВ</text>
+    
+      <rect x="-155" y="-26" width="135" height="24" rx="4" fill="#06d6a044" stroke="#06d6a0" stroke-width="2"/>
+      <text x="-88" y="-9" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#06d6a0">ВАРИАНТ A · 42%</text>
+      <rect x="-155" y="10" width="215" height="24" rx="4" fill="#f6c84c44" stroke="#f6c84c" stroke-width="2"/>
+      <text x="-48" y="27" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#f6c84c">ВАРИАНТ B · 58% ★</text>
+      <text x="0" y="56" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="800" fill="#94a3b8">ПРИКОЛ: 4 БОКАЛА A/B/C/D + СПЛИТ-ОЧКИ</text>
+    
+  </g>
   
     </g>
     <!-- Subtle atmospheric bottom vignette for subtitle readability -->
@@ -113,8 +134,8 @@
   <rect x="0" y="680" width="1280" height="40" fill="#05070c"/>
   <line x1="0" y1="680" x2="1280" y2="680" stroke="#ffffff1a" stroke-width="1.5"/>
   <g font-family="Consolas, 'Courier New', monospace">
-    <text x="26" y="25" fill="#f6c84c" font-size="14" font-weight="700" letter-spacing="1.4">SB-PERS-07 · ИВАН КОВАЛЕНКО</text>
-    <text x="640" y="25" text-anchor="middle" fill="#cbd5e1" font-size="13" letter-spacing="1.2">СТОЛИК В ЗАЛЕ · ВСЁ РАЗЛЕТАЕТСЯ, НО «УЖЕ ПОЧИНИЛ»</text>
-    <text x="1254" y="25" text-anchor="end" fill="#06d6a0" font-size="13" letter-spacing="1">SLOW-MO BOOM</text>
+    <text x="26" y="25" fill="#f6c84c" font-size="14" font-weight="700" letter-spacing="1.4">SB-PERS-02 · ДАНИИЛ</text>
+    <text x="640" y="25" text-anchor="middle" fill="#cbd5e1" font-size="13" letter-spacing="1.2">СТОЛИК В ЗАЛЕ · А/Б-ТЕСТ АПЛОДИСМЕНТОВ</text>
+    <text x="1254" y="25" text-anchor="end" fill="#06d6a0" font-size="13" letter-spacing="1">PERSONAL AWARD</text>
   </g>
 </svg>
