@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playbox Live · Тест: ведущий и игрок</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: #06030d;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+    }
+    .split-shell {
+      display: grid;
+      grid-template-rows: 38px minmax(0, 1fr);
+      height: 100vh;
+      width: 100vw;
+    }
+    .split-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 14px;
+      background: linear-gradient(115deg, #231d29, #1c182c);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+    }
+    .split-bar-left, .split-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .split-title {
+      font-weight: 700;
+      color: #ffd291;
+      letter-spacing: 0.02em;
+    }
+    .split-btn {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font: 500 12px/1.2 system-ui, sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .split-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+    .split-panes {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 6px minmax(340px, 410px);
+      height: 100%;
+      min-height: 0;
+    }
+    .pane {
+      position: relative;
+      height: 100%;
+      min-height: 0;
+      min-width: 0;
+      background: #06030d;
+    }
+    .pane iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .divider {
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: col-resize;
+      transition: background 0.15s;
+    }
+    .divider:hover, .divider.dragging {
+      background: linear-gradient(180deg, #7204ff, #ff28cc, #ffab09);
+    }
+    @media (max-width: 800px) {
+      .split-shell { grid-template-rows: auto minmax(0, 1fr); }
+      .split-bar { flex-wrap: wrap; padding: 6px 10px; }
+      .split-panes { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: 1fr 1fr; }
+      .divider { display: none; }
+    }
+    body.resizing iframe {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="split-shell">
+    <header class="split-bar">
+      <div class="split-bar-left">
+        <span class="split-title">ТЕСТОВАЯ ИГРА</span>
+        <span style="color:#b9b5c6;">Слева — ведущий, справа — игрок. С настоящей игрой не связана</span>
+      </div>
+      <div class="split-bar-right">
+        <button class="split-btn" id="reloadHost" type="button">↺ Ведущий</button>
+        <button class="split-btn" id="reloadRemote" type="button">↺ Пульт</button>
+        <a class="split-btn" href="host.html?room=oscar-local" target="_blank" rel="noopener">↗ Ведущий</a>
+        <a class="split-btn" href="play.html?room=oscar-local" target="_blank" rel="noopener">↗ Пульт</a>
+      </div>
+    </header>
+    <main class="split-panes" id="panes">
+      <section class="pane">
+        <iframe id="hostFrame" src="host.html?room=oscar-local" title="Экран ведущего" allow="autoplay; fullscreen"></iframe>
+      </section>
+      <div class="divider" id="divider" title="Потяните, чтобы изменить ширину пульта"></div>
+      <section class="pane">
+        <iframe id="remoteFrame" src="play.html?room=oscar-local" title="Пульт участника"></iframe>
+      </section>
+    </main>
+  </div>
+  <script>
+    const hostFrame = document.getElementById('hostFrame');
+    const remoteFrame = document.getElementById('remoteFrame');
+    const panes = document.getElementById('panes');
+    const divider = document.getElementById('divider');
+
+    document.getElementById('reloadHost').onclick = () => { hostFrame.src = 'host.html?room=oscar-local&t=' + Date.now(); };
+    document.getElementById('reloadRemote').onclick = () => { remoteFrame.src = 'play.html?room=oscar-local&t=' + Date.now(); };
+
+    let dragging = false;
+    divider.addEventListener('pointerdown', e => {
+      dragging = true;
+      divider.classList.add('dragging');
+      document.body.classList.add('resizing');
+      divider.setPointerCapture(e.pointerId);
+    });
+    divider.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const remoteWidth = Math.max(320, Math.min(window.innerWidth - 480, window.innerWidth - e.clientX));
+      panes.style.gridTemplateColumns = `minmax(0, 1fr) 6px ${remoteWidth}px`;
+    });
+    const stopDrag = () => {
+      dragging = false;
+      divider.classList.remove('dragging');
+      document.body.classList.remove('resizing');
+    };
+    divider.addEventListener('pointerup', stopDrag);
+    divider.addEventListener('pointercancel', stopDrag);
+  </script>
+</body>
+</html>

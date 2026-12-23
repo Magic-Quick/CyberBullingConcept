@@ -7,8 +7,10 @@ import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
 import { WORDS, PICTURES } from './shared/remote-words.mjs?v=ny71';
 import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny51';
 
-const TOKEN_KEY = 'plbx_live_player_token_v1';
-const PLAYER_KEY = 'plbx_live_player_info_v1';
+// The test page (split_test.html) must not touch the login of the real game.
+const TEST = new URLSearchParams(location.search).get('room') === 'oscar-local' ? '_test' : '';
+const TOKEN_KEY = 'plbx_live_player_token_v1' + TEST;
+const PLAYER_KEY = 'plbx_live_player_info_v1' + TEST;
 
 const transport = new LiveGameTransport();
 const depthView = new PlayerDepthParallax();

@@ -70,7 +70,9 @@ const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
 const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar79';
 const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=oscar79';
-const POLLS_KEY = 'plbx_oscar_votes_2027';
+// The test page (split_test.html) must not touch the save of the real game.
+const TEST = new URLSearchParams(location.search).get('room') === 'oscar-local' ? '_test' : '';
+const POLLS_KEY = 'plbx_oscar_votes_2027' + TEST;
 let pollSession, polls = {};
 function syncPortrait(doc, reset = false) {
   const session = currentSnapshot?.sessionId;
@@ -81,8 +83,8 @@ function syncPortrait(doc, reset = false) {
   saveFilm(POLLS_KEY, {polls});
   if (doc) doc.documentElement.dataset.oscarPortrait = JSON.stringify(portrait(polls));
 }
-const HOST_FILM_POS_KEY = 'plbx_host_film_pos_v1';
-const HOST_FILM_SCORE_KEY = 'plbx_host_film_score_v1';
+const HOST_FILM_POS_KEY = 'plbx_host_film_pos_v1' + TEST;
+const HOST_FILM_SCORE_KEY = 'plbx_host_film_score_v1' + TEST;
 let chroniclesMounted = false;
 let questionList = []; // the film's questions in playing order: [{ id, show }]
 let pendingQuestion = null; // id of the film's question to open
