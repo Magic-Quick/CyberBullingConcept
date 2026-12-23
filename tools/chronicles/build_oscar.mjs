@@ -109,7 +109,8 @@ const cyberVideo = (name, file, label, poster) => {
   return fullId;
 };
 const lordArenaBeatingVideo = cyberVideo('oscar_lord_arena_beating', 'lord-arena-beating-oscar-silent.mp4', 'Файтинг Ярослава · Видео арены (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_lord_arena_beating.jpg');
-const lordPainting = cyberArt('oscar_lord_painting', 'ny_oscar_lord_painting.jpg', 'ИИ-Лорд · Пишет автопортрет за мольбертом');
+const lordPainting = cyberArt('oscar_lord_painting', 'ny_oscar_lord_painting.jpg', 'ИИ-Лорд · Пишет горящий домик за мольбертом');
+const lordCanvas = cyberArt('oscar_lord_canvas', 'ny_oscar_lord_canvas.jpg', 'ИИ-Лорд · У большого холста для рисунков зала');
 
 scene('NY-INTRO','Церемония',[
   [artTunnel,speech[0]],[sb('sb_intro_02',artTunnel),speech[1]],
@@ -423,7 +424,7 @@ p.stops.forEach((s,i)=>{
   }
   const handFrame = p.clips.find(c=>c.id==='ny.frame.'+s.id+'.hand');
   if (handFrame && handStoryboards.has(n)) handFrame.assetId = 'image:' + sb(handStoryboards.get(n), lordWide);
-  if (handFrame && n === 9) { handFrame.assetId = 'image:' + lordPainting; s.holdHandoffFrame = true; }
+  if (handFrame && n === 9) { handFrame.assetId = 'image:' + lordCanvas; s.holdHandoffFrame = true; }
   if (s.autoStart) {
     if (scenes.get(s.handoffSceneId).utteranceIds.length || !handFrame) throw Error('Передача слова не пуста: '+s.id);
     scenes.get(s.handoffSceneId).duration = handFrame.duration = breath;
@@ -432,6 +433,8 @@ p.stops.forEach((s,i)=>{
   const storyFrame = p.clips.find(c=>c.id==='ny.frame.'+s.id+'-STORY');
   if (storyFrame) {
     storyFrame.assetId = 'image:' + lordCycle[(storyShotIdx++ + 1) % lordCycle.length];
+    // The Lord paints while he announces the drawing contest; its stage then opens on his big canvas.
+    if (n === 8) storyFrame.assetId = 'image:' + lordPainting;
   }
 });
 // Replace any remaining legacy dark New Year Lord frames with the unified Oscar Lord host shots.

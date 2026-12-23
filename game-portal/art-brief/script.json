@@ -1200,8 +1200,8 @@
     {
      "id": "ny.frame.NY-R8-STORY",
      "status": "ready",
-     "source": "ny_oscar_lord_closeup.jpg",
-     "label": "ИИ-Лорд · Крупный портрет",
+     "source": "ny_oscar_lord_painting.jpg",
+     "label": "ИИ-Лорд · Пишет горящий домик за мольбертом",
      "lines": [
       {
        "note": "",
@@ -1210,7 +1210,7 @@
      ],
      "n": 45,
      "image": {
-      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "file": "art-brief/ny_oscar_lord_painting-4384e400.webp",
       "width": 1280,
       "height": 720
      }
@@ -1302,12 +1302,12 @@
     {
      "id": "ny.frame.NY-R9.hand",
      "status": "ready",
-     "source": "ny_oscar_lord_painting.jpg",
-     "label": "ИИ-Лорд · Пишет автопортрет за мольбертом",
+     "source": "ny_oscar_lord_canvas.jpg",
+     "label": "ИИ-Лорд · У большого холста для рисунков зала",
      "lines": [],
      "n": 50,
      "image": {
-      "file": "art-brief/ny_oscar_lord_painting-adb400d6.webp",
+      "file": "art-brief/ny_oscar_lord_canvas-1494f673.webp",
       "width": 1280,
       "height": 720
      }
