@@ -17,7 +17,8 @@ export function buildSections(p) {
   const scenes = new Map(p.scenes.map(s => [s.id, s]));
   const stops = new Map(p.stops.map(s => [s.id, s]));
 
-  function shots(sceneId, game) {
+  function shots(sceneId, stop) {
+    const game = stop?.game;
     const clips = p.clips.filter(c => c.sceneId === sceneId);
     const voice = new Map(clips.filter(c => c.kind === 'voice').map(c => [c.utteranceId, c]));
     const words = id => utterances.get(id).text.match(/\S+/g) ?? [];
@@ -35,14 +36,22 @@ export function buildSections(p) {
     const at = (t, overlay) => pictures.filter(x => (x.clip.kind === 'image') === overlay && x.from <= t + EPS && x.to > t + EPS).at(-1);
 
     const result = [];
-    const push = (t, line) => {
+    const push = (t, line, screen) => {
       const base = at(t, false), over = at(t, true), top = over ?? base;
-      const id = top?.clip.id ?? sceneId + '.black';
+      // Game moments: the question, the groups or the answer cover the picture, so no art is needed.
+      if (!screen && !top) screen = 'black';
+      if (screen) {
+        const id = screen === 'drawing' ? top.clip.id : sceneId + '.' + screen;
+        if (result.at(-1)?.id !== id) result.push({ id, status: 'none', screen, source: '', label: '', lines: [] });
+        if (line) result.at(-1).lines.push(line);
+        return;
+      }
+      const id = top.clip.id;
       if (result.at(-1)?.id !== id) {
-        const asset = top && assets.get(top.clip.assetId);
-        if (top && !asset?.path) throw Error('Нет файла картинки: ' + top.clip.assetId);
-        const status = !top ? 'none' : asset.path.includes('/storyboards/') ? 'sketch' : over ? 'overlay' : 'ready';
-        result.push({ id, status, source: asset?.path ?? '', label: status === 'sketch' || status === 'overlay' ? '' : asset?.label ?? '',
+        const asset = assets.get(top.clip.assetId);
+        if (!asset?.path) throw Error('Нет файла картинки: ' + top.clip.assetId);
+        const status = asset.path.includes('/storyboards/') ? 'sketch' : over ? 'overlay' : 'ready';
+        result.push({ id, status, source: asset.path, label: status === 'sketch' || status === 'overlay' ? '' : asset.label ?? '',
           under: over && base ? assets.get(base.clip.assetId).label : undefined, lines: [] });
       }
       if (line) result.at(-1).lines.push(line);
@@ -54,22 +63,22 @@ export function buildSections(p) {
       const cuts = pictures.filter(x => x.clip.start.type === 'word' && x.clip.start.utteranceId === id && x.clip.start.wordIndex > 0);
       const bounds = [0, ...cuts.map(x => x.clip.start.wordIndex), all.length];
       bounds.slice(0, -1).forEach((first, i) => push(from + v.duration * first / all.length,
-        { note: note(id, game), text: cuts.length ? all.slice(first, bounds[i + 1]).join(' ') : utterances.get(id).text }));
+        { note: note(id, game), text: cuts.length ? all.slice(first, bounds[i + 1]).join(' ') : utterances.get(id).text }, screenOf(id)));
     }
-    // A silent scene matters to the artist only while its picture is a sketch.
-    if (!said.length && pictures.length) { push(pictures[0].from); return result.filter(s => s.status === 'sketch'); }
+    // Without words nothing is being told. The only silent moment worth a note is the drawing contest.
+    if (!said.length && pictures.length && /Пиксель-арт/.test(stop?.hostCue ?? '')) push(pictures[0].from, undefined, 'drawing');
     return result;
   }
 
   const sections = [];
-  const add = (id, title, ids, game) => {
-    const list = ids.filter(Boolean).flatMap(x => shots(x, game));
+  const add = (id, title, ids, stop) => {
+    const list = ids.filter(Boolean).flatMap(x => shots(x, stop));
     if (list.length) sections.push({ id, title, shots: list });
   };
   for (const node of p.sequence) {
     if (node.kind === 'stop') {
       const stop = stops.get(node.stopId);
-      add(stop.id, stop.label + ' · ' + stop.topic, [stop.handoffSceneId, stop.gameSceneId], stop.game);
+      add(stop.id, stop.label + ' · ' + stop.topic, [stop.handoffSceneId, stop.gameSceneId], stop);
     } else add(node.sceneId, sceneTitle(node, scenes.get(node.sceneId), p.stops), [node.sceneId]);
   }
   let n = 0;
@@ -77,9 +86,17 @@ export function buildSections(p) {
   for (const shot of sections.flatMap(s => s.shots)) {
     if (seen.has(shot.id)) throw Error('Повтор кадра: ' + shot.id);
     seen.add(shot.id);
-    shot.n = ++n;
+    if (!shot.screen) shot.n = ++n;
   }
   return sections;
+}
+
+// What the players see instead of a picture while this line is spoken.
+function screenOf(id) {
+  const kind = id.match(/^R\d+\.([^.]+)/)?.[1];
+  if (['ВОПРОС', 'ВАРИАНТЫ'].includes(kind)) return 'question';
+  if (kind === 'ГРУППА') return 'groups';
+  if (['ВЕРНО', 'ОШИБКА', 'ЛИМИТ', 'РАСКРЫТИЕ_ОТВЕТА'].includes(kind)) return 'answer';
 }
 
 function note(id, game) {
@@ -90,6 +107,8 @@ function note(id, game) {
   if (kind === 'ГРУППА') return 'Группа ' + option + (label ? ' · ' + label : '');
   if (kind === 'ВЕРНО') return 'Если ответ верный';
   if (kind === 'ОШИБКА') return 'Если ошиблись' + (option ? ' · ' + option : '');
+  if (kind === 'ЛИМИТ') return 'Если попытки кончились';
+  if (kind === 'РАСКРЫТИЕ_ОТВЕТА') return 'Если открыли ответ';
   return '';
 }
 
@@ -133,6 +152,6 @@ async function main() {
   const keep = new Set(['script.json', ...[...made.values()].map(x => path.basename(x.file))]);
   for (const name of fs.readdirSync(out)) if (/-[0-9a-f]{8}\.(svg|webp)$/.test(name) && !keep.has(name)) fs.unlinkSync(path.join(out, name));
   const all = sections.flatMap(s => s.shots);
-  console.log('ТЗ на арт:', sections.length, 'сцен,', all.length, 'кадров, набросков —', all.filter(s => s.status === 'sketch').length);
+  console.log('ТЗ на арт:', sections.length, 'сцен,', all.filter(s => !s.screen).length, 'кадров, без арта —', all.filter(s => s.screen).length + ', набросков —', all.filter(s => s.status === 'sketch').length);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

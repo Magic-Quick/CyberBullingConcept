@@ -28,11 +28,23 @@ test('the art brief shows the art and lines of the current game', { skip: !fs.ex
     if (!names.has(file)) names.set(file, 'art-brief/' + pictureName(file, fs.readFileSync(new URL('../../' + file, import.meta.url))));
     return names.get(file);
   };
-  const view = (sections, image) => sections.flatMap(s => s.shots.map(x => ({ id: x.id, status: x.status, image: image(x), text: x.lines.map(l => l.text) })));
+  const view = (sections, image) => sections.flatMap(s => s.shots.map(x => ({ id: x.id, status: x.status, screen: x.screen, image: image(x), text: x.lines.map(l => l.text) })));
   const page = JSON.parse(read('game-portal/art-brief/script.json')).sections;
   assert.deepEqual(view(page, x => x.image?.file ?? ''), view(buildSections(project), x => picture(x.source)),
     'ТЗ на арт отстало от игры. Запустите: node tools/art_brief/build.mjs');
   for (const file of names.values()) assert.ok(fs.existsSync(new URL('../../game-portal/' + file, import.meta.url)), file);
+});
+
+test('questions, groups, answers and drawing ask for no art', { skip: !fs.existsSync(source) && 'oscar-project.md is not built here' }, () => {
+  const { project } = parseMarkdown(fs.readFileSync(source, 'utf8'));
+  const shots = buildSections(project).flatMap(s => s.shots);
+  for (const shot of shots) {
+    const game = shot.lines.some(l => /^(Вопрос|Варианты|Группа|Если)/.test(l.note));
+    assert.equal(Boolean(shot.screen), game || !shot.lines.length || shot.screen === 'black', shot.id);
+    if (shot.screen) assert.equal(shot.source, '');
+  }
+  assert.equal(shots.filter(s => s.screen === 'drawing').length, 1);
+  assert.equal(shots.filter(s => s.screen === 'question').length, project.stops.length);
 });
 
 test('the page offers exactly the authors the server accepts', () => {

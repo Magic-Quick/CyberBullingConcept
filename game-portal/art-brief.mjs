@@ -26,22 +26,30 @@ let comments = [];
 let variants = [];
 let filter = 'all';
 
+const NO_ART = {
+  question: ['Здесь арт не нужен', 'На экране вопрос и варианты ответа'],
+  groups: ['Здесь арт не нужен', 'Зал делится на группы, на экране итоги голосования'],
+  answer: ['Здесь арт не нужен', 'На экране вопрос и результат ответа'],
+  drawing: ['Здесь арт не нужен', 'Люди рисуют пиксель-арт на своих пультах'],
+  black: ['Здесь арт не нужен', 'Чёрный экран'],
+};
 const url = v => VARIANTS + '/' + v.id;
 
 // The frame, the arrows over it and the form for one's own picture.
 function picture(shot) {
   const figure = el('figure', 'picture');
+  if (shot.screen) {
+    const panel = el('div', 'no-art');
+    panel.append(el('strong', '', NO_ART[shot.screen][0]), el('span', '', NO_ART[shot.screen][1]));
+    figure.append(panel);
+    return { figure, setVariants() {} };
+  }
   const caption = el('figcaption');
   const num = el('a', 'num', 'Кадр ' + shot.n);
   num.href = '#' + encodeURIComponent(shot.id);
   num.title = 'Ссылка на этот кадр';
   const about = el('span', 'about');
   caption.append(num, about);
-  if (!shot.image) {
-    figure.append(el('div', 'frame black', 'Чёрный экран'), caption);
-    return { figure, setVariants() {} };
-  }
-
   const viewer = el('div', 'viewer');
   const link = el('a', 'frame');
   link.target = '_blank';
@@ -203,8 +211,8 @@ function talk(shot) {
   form.hidden = true;
   const who = authorPicker();
   const text = el('textarea');
-  Object.assign(text, { required: true, maxLength: 2000, placeholder: 'Что поменять или нарисовать в этом кадре' });
-  text.setAttribute('aria-label', 'Комментарий к кадру ' + shot.n);
+  Object.assign(text, { required: true, maxLength: 2000, placeholder: shot.n ? 'Что поменять или нарисовать в этом кадре' : 'Что поменять в этом месте' });
+  text.setAttribute('aria-label', shot.n ? 'Комментарий к кадру ' + shot.n : 'Комментарий к этому месту');
   const actions = el('div', 'actions');
   const send = el('button', 'send', 'Отправить');
   const cancel = el('button', '', 'Отмена');
@@ -286,7 +294,7 @@ function applyFilter() {
   };
   for (const button of document.querySelectorAll('[data-filter]')) {
     button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
-    button.querySelector('b').textContent = all.filter(match[button.dataset.filter]).length;
+    button.querySelector('b').textContent = all.filter(s => match[button.dataset.filter](s) && (button.dataset.filter !== 'all' || !s.shot.screen)).length;
   }
   // Never hide a comment that is being written.
   for (const s of all) s.row.hidden = !match[filter](s) && [...s.row.querySelectorAll('form')].every(f => f.hidden);
@@ -327,7 +335,7 @@ async function start() {
         p.append(line.text);
         speech.append(p);
       }
-      if (!shot.lines.length) speech.append(el('p', 'silent', 'Без слов. Кадр держится на экране.'));
+      if (!shot.lines.length) speech.append(el('p', 'silent', 'Лорд молчит.'));
       const { box, list } = talk(shot);
       speech.append(box);
       const { figure, setVariants } = picture(shot);
