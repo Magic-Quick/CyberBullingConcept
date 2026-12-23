@@ -40,7 +40,19 @@ export default {
   },
 
   pixel: {
-    rubricTitle: 'Лучшие визуальные эффекты',
+    rubricTitle: 'Лучшие визуальные эффекты',  // премия: видна только при вручении
+    drawTitle: 'Рисуем',                       // над темой, пока идёт минута
+    countText: 'Рисуют {n} из {total}',        // сколько человек уже начали
+    // Кадр, на холсте которого идут рисование и отбор. area — чистая часть холста
+    // в процентах кадра: слева, сверху, ширина, высота.
+    board: { src: new URL('./board.webp', import.meta.url).href, area: [8.8, 14.6, 50.8, 66.4] },
+    // Кадры финала и победителя: крупный план Лорда и Лорд с горящим домом на
+    // мольберте. Копии ny_oscar_lord_closeup и ny_oscar_lord_painting из фильма:
+    // на сайт попадают только файлы из interactive_game.
+    show: {
+      finale: new URL('./finale.webp', import.meta.url).href,
+      winner: new URL('./winner.webp', import.meta.url).href,
+    },
     // 16 цветов рисунка, первый — фон. Порядок = порядок кнопок на пульте.
     palette: [
       '#1B2439', '#F1F5F9', '#94A3B8', '#05070B', '#EF4444', '#FF9F45', '#FACC15', '#7BE36A',

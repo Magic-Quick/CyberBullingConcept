@@ -294,7 +294,7 @@ async function loadContest(kind) {
   if (contest || contestLoading) return;
   contestLoading = true;
   try {
-    const { openContest } = await import('./contests/live/host.mjs?v=replay1');
+    const { openContest } = await import('./contests/live/host.mjs?v=px3');
     contest = await openContest({
       room: transport.room, kind, teams: TEAMS, isFree: canStageContest,
       stageRoot: contestStage, controlsRoot: document.getElementById('contestControls'),

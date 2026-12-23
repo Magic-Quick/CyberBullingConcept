@@ -42,10 +42,16 @@
 .contest-stage .contest-timer { font-size: 28px; }
 .contest-stage .contest-author { font-size: 28px; justify-content: center; }
 .contest-kicker { margin: 0; font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--contest-muted); }
+.stage-canvas { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.stage-head { display: flex; flex-direction: column; gap: 16px; }
 .stage-main { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
 .stage-wall { image-rendering: pixelated; display: block; }
 .stage-wall-box { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .stage-card { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.stage-podium { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.stage-rest { display: grid; grid-auto-flow: row; grid-template-columns: auto; gap: 12px 20px; }
+.stage-podium .is-winner { max-width: 60%; }
+.stage-podium .contest-note { white-space: nowrap; }
 .stage-joke { max-width: min(900px, 100%); overflow-wrap: anywhere; font-size: 30px; line-height: 1.4; white-space: pre-wrap; text-align: center; margin: 0; }
 .stage-joke.is-compact { font-size: 22px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .stage-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: min(100%, 900px); }
@@ -54,6 +60,27 @@
 .stage-list .contest-note { white-space: nowrap; }
 .stage-meter { height: 8px; width: min(50vw, 600px); background: color-mix(in srgb, var(--contest-fg) 12%, transparent); border-radius: 4px; overflow: hidden; }
 .stage-meter > i { display: block; height: 100%; width: 0; background: var(--contest-accent); transition: width .25s; }
+
+/* The contest on the canvas painted in the picture (theme: pixel.board).
+   The picture opens clean, the interface comes a moment later. */
+.contest-stage.has-board { position: relative; padding: 0; overflow: hidden; container-type: size; }
+#contestStage.has-board { position: absolute; }
+.has-board .stage-board { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.has-board .stage-canvas {
+  --contest-fg: #1b1420; --contest-muted: #5b4f58; --contest-accent: #9b1c22;
+  position: absolute; gap: 1.6cqh; padding: 2cqh 1.6cqw; color: var(--contest-fg);
+}
+.has-board .stage-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 2cqw; }
+.has-board .contest-kicker { grid-column: 1; font-size: 2.4cqh; font-weight: 600; }
+.has-board .contest-kicker:empty { display: none; }
+.has-board .contest-title { grid-column: 1; font-size: 5cqh; line-height: 1.1; }
+.has-board .contest-timer { grid-column: 2; grid-row: 1 / span 2; font-size: 6cqh; line-height: 1; }
+.has-board .contest-note { font-size: 2.8cqh; }
+.has-board .contest-author { font-size: 4cqh; }
+.has-board .stage-meter { width: 40cqw; }
+.has-board .contest-subtitle { position: absolute; inset: auto 0 0; padding: 6cqh 4cqw 3cqh; font-size: 3.2cqh; text-align: center; color: #fff; background: linear-gradient(transparent, rgba(5, 4, 10, .88) 55%); }
+.has-board .stage-canvas, .has-board .contest-subtitle { animation: board-in .6s 2.5s both; }
+@keyframes board-in { from { opacity: 0; } }
 
 /* Host controls: a strip on the game's bottom panel, buttons use the game's .btn */
 .contest-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }

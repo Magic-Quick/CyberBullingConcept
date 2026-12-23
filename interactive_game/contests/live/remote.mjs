@@ -3,15 +3,25 @@
 
 import { createRemoteClient } from '../core/remote-client.mjs?v=ny51';
 import { h } from '../core/dom.mjs?v=ny51';
-import { mountPixelRemote } from '../pixel/remote-view.mjs?v=ny51';
+import { mountPixelRemote } from '../pixel/remote-view.mjs?v=px2';
 import { mountStandupRemote } from '../standup/remote-view.mjs?v=ny51';
-import { loadStyles } from './styles.mjs?v=ny51';
+import { loadStyles } from './styles.mjs?v=px3';
 import { theme } from './rules.mjs?v=ny51';
+
+// After contest.css, whose rules it narrows. Without it the contest still works.
+const loadPixelStyles = () => new Promise(resolve => {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = new URL('../pixel/remote.css?v=px2', import.meta.url).href;
+  link.onload = link.onerror = () => resolve();
+  document.head.append(link);
+});
 
 const MOUNT = { pixel: mountPixelRemote, standup: mountStandupRemote };
 
-export async function joinContest({ root, teams, act }) {
+export async function joinContest({ root, teams, act, playerName }) {
   await loadStyles();
+  await loadPixelStyles();
   let skew = Infinity;          // this device's clock minus the host's
   let timer = null;             // { from, at }: the same deadline on both clocks
   let contest = null;
@@ -50,7 +60,7 @@ export async function joinContest({ root, teams, act }) {
       skew = Math.min(skew, Date.now() - snap.serverNow);
       if (pub.endsAt !== timer?.from) timer = { from: pub.endsAt, at: pub.endsAt && pub.endsAt + skew };
       contest.client.setPublic({ ...pub, endsAt: timer.at });
-      contest.view ??= MOUNT[contest.kind](contest.screen, { client: contest.client, theme, teams });
+      contest.view ??= MOUNT[contest.kind](contest.screen, { client: contest.client, theme, teams, playerName: playerName?.() });
       root.classList.remove('hidden');
       root.classList.toggle('contest-panel', Boolean(pub.bg));
     },

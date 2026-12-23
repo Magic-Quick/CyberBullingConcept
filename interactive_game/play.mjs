@@ -278,10 +278,11 @@ function syncContest(snap) {
   if (contest) return contest.update(snap, contestInbox);
   if (contestLoading) return;
   contestLoading = true;
-  import('./contests/live/remote.mjs?v=ny51')
+  import('./contests/live/remote.mjs?v=px3')
     .then(({ joinContest }) => joinContest({
       root: document.getElementById('contestView'),
       teams: TEAMS,
+      playerName: () => myPlayer?.name,
       act: action => transport.vote({ role: 'player', playerId: myPlayer?.id, optionId: { contest: action } }),
     }))
     .then(joined => { contest = joined; }, error => console.error('Contest', error))

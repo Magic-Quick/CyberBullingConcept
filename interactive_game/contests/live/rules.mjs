@@ -1,6 +1,6 @@
 // What the live game can run, and which theme pack it uses.
 // Designers' pack goes here: replace the import with ../themes/<id>/theme.mjs.
-import theme from '../themes/neutral/theme.mjs?v=ny62';
+import theme from '../themes/neutral/theme.mjs?v=px3';
 import pixel from '../pixel/logic.mjs?v=ny51';
 import standup from '../standup/logic.mjs?v=ny51';
 
