@@ -35,15 +35,18 @@ test('the art brief shows the art and lines of the current game', { skip: !fs.ex
   for (const file of names.values()) assert.ok(fs.existsSync(new URL('../../game-portal/' + file, import.meta.url)), file);
 });
 
-test('questions, groups, answers and drawing ask for no art', { skip: !fs.existsSync(source) && 'oscar-project.md is not built here' }, () => {
+test('questions, groups and answers ask for no art', { skip: !fs.existsSync(source) && 'oscar-project.md is not built here' }, () => {
   const { project } = parseMarkdown(fs.readFileSync(source, 'utf8'));
   const shots = buildSections(project).flatMap(s => s.shots);
   for (const shot of shots) {
     const game = shot.lines.some(l => /^(Вопрос|Варианты|Группа|Если)/.test(l.note));
-    assert.equal(Boolean(shot.screen), game || !shot.lines.length || shot.screen === 'black', shot.id);
+    assert.equal(Boolean(shot.screen), game || ['black', 'drawing'].includes(shot.screen), shot.id);
     if (shot.screen) assert.equal(shot.source, '');
   }
-  assert.equal(shots.filter(s => s.screen === 'drawing').length, 1);
+  // The drawing contest is the only silent moment: a finished picture or a note, never a sketch.
+  const silent = shots.filter(s => !s.lines.length);
+  assert.equal(silent.length, 1);
+  assert.notEqual(silent[0].status, 'sketch');
   assert.equal(shots.filter(s => s.screen === 'question').length, project.stops.length);
 });
 

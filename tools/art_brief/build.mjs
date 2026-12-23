@@ -65,8 +65,10 @@ export function buildSections(p) {
       bounds.slice(0, -1).forEach((first, i) => push(from + v.duration * first / all.length,
         { note: note(id, game), text: cuts.length ? all.slice(first, bounds[i + 1]).join(' ') : utterances.get(id).text }, screenOf(id)));
     }
-    // Without words nothing is being told. The only silent moment worth a note is the drawing contest.
-    if (!said.length && pictures.length && /Пиксель-арт/.test(stop?.hostCue ?? '')) push(pictures[0].from, undefined, 'drawing');
+    // Without words nothing is being told. The only silent moment to show is the drawing contest:
+    // its finished picture, or a note that no art is needed.
+    if (!said.length && pictures.length && /Пиксель-арт/.test(stop?.hostCue ?? ''))
+      push(pictures[0].from, undefined, assets.get(pictures[0].clip.assetId)?.path.includes('/storyboards/') ? 'drawing' : undefined);
     return result;
   }
 
