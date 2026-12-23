@@ -424,7 +424,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V118':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V123':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -568,7 +568,9 @@ export class ChroniclesApp {
     this.waitForHost();
   }
   private waitForHost():void{
-    if(!this.stop)return;this.stopState.set(this.stop.id,'Ожидание');this.waitForContinuation('host',()=>this.beginGame(true));
+    if(!this.stop)return;
+    if(this.stop.autoStart){this.beginGame(true);return;}
+    this.stopState.set(this.stop.id,'Ожидание');this.waitForContinuation('host',()=>this.beginGame(true));
     const stop=this.stop;
     if(stop.hostCue)this.overlayButton.title=stop.hostCue;
     if(stop.holdHandoffFrame)this.holdSpeakerFrame(stop.handoffSceneId,stop.hostCue?.split(' · Продолжить')[0]??'');

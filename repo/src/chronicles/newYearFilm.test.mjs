@@ -64,6 +64,9 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   assert.deepEqual(film.scoredStops(p).map(s=>s.id),[21,22,23].map(n=>'NY-R'+n));
   assert.deepEqual(p.stops.filter(s=>s.game.kind==='word').map(s=>s.game.maxWrong),[4]);
   assert.deepEqual(p.stops.filter(s=>s.holdHandoffFrame).map(s=>s.id),['NY-R1','NY-R10','NY-R21']);
+  // «Продолжить» waits only for living people; the other questions start by themselves after a breath.
+  assert.deepEqual(p.stops.filter(s=>!s.autoStart).map(s=>s.id),['NY-R1','NY-R9','NY-R10','NY-R21']);
+  for(const s of p.stops) if(s.autoStart) assert.equal(film.sceneDuration(p,s.handoffSceneId),1.5);
   for(const s of p.stops.filter(s=>s.holdHandoffFrame)){
     const frame=p.clips.find(c=>c.sceneId===s.handoffSceneId&&c.kind==='frame');
     assert.match(frame.assetId,/sb_hand_tolya_/);

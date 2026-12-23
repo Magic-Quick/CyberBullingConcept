@@ -384,11 +384,14 @@ const handLines = new Map([
     [tolyaHost,'Мы к этому шли, блядь?','short'],
   ]],
 ]);
+const breath = 1.5; // seconds between the last joke and the next question
 p.stops.forEach((s,i)=>{
   const n = i+1;
   const lordShot = s.game.groups ? lordCycle[surveyed++ % lordCycle.length] : scoredLordFrames[scored++ % scoredLordFrames.length];
   s.label = s.game.groups ? 'Опрос зала '+surveyed : n===p.stops.length ? 'Финальный вопрос' : shows[s.game.show];
-  s.hostCue = n===9 ? 'Конкурсы → Пиксель-арт · Продолжить после голосования' : (breaks.get(n) ?? s.label)+' · Продолжить';
+  // The film waits for «Продолжить» only where a living person speaks or acts; other questions start after a short breath.
+  if (breaks.has(n)) s.hostCue = n===9 ? 'Конкурсы → Пиксель-арт · Продолжить после голосования' : breaks.get(n)+' · Продолжить';
+  else { s.autoStart = true; delete s.hostCue; }
   const frame = p.clips.find(c=>c.id==='ny.frame.'+s.id+'.game');
   if (frame) {
     const customFrame = roundCyberFrames.get(n);
@@ -421,6 +424,11 @@ p.stops.forEach((s,i)=>{
   const handFrame = p.clips.find(c=>c.id==='ny.frame.'+s.id+'.hand');
   if (handFrame && handStoryboards.has(n)) handFrame.assetId = 'image:' + sb(handStoryboards.get(n), lordWide);
   if (handFrame && n === 9) { handFrame.assetId = 'image:' + lordPainting; s.holdHandoffFrame = true; }
+  if (s.autoStart) {
+    if (scenes.get(s.handoffSceneId).utteranceIds.length || !handFrame) throw Error('Передача слова не пуста: '+s.id);
+    scenes.get(s.handoffSceneId).duration = handFrame.duration = breath;
+    for (const c of p.clips) if (c.sceneId===s.handoffSceneId && c.end) c.end = {type:'scene',offset:breath};
+  }
   const storyFrame = p.clips.find(c=>c.id==='ny.frame.'+s.id+'-STORY');
   if (storyFrame) {
     storyFrame.assetId = 'image:' + lordCycle[(storyShotIdx++ + 1) % lordCycle.length];
