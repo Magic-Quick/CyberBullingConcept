@@ -101,6 +101,9 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
       maxWidth: 'none', maxHeight: 'none', transformOrigin: 'center',
       transform: `translate(-50%, -50%) scale(${scale})`,
     });
+    // The film's own buttons shrink with it; give them back the size of the lobby's «Начать» (.intro-splash-continue).
+    const buttonFont = Math.min(22, Math.max(17, innerWidth * 0.0143)) / scale;
+    frame.contentDocument?.documentElement?.style.setProperty('--overlay-button-font', `${buttonFont}px`);
   };
   new ResizeObserver(fitMonitor).observe(chroniclesEmbed);
   new MutationObserver(fitMonitor).observe(chroniclesEmbed, { childList: true });
@@ -397,12 +400,15 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
           '.chronicles-game[data-show="pole_chudes"] h2{font:700 32px/1.2 "Segoe UI",sans-serif;text-wrap:balance}',
           '.chronicles-game[data-show="pole_chudes"] .chronicles-answerline .chronicles-action{font-size:23px;padding:12px 24px}',
           '.chronicles-overlay{background:radial-gradient(ellipse 65% 65% at 50% 45%,rgba(16,18,34,.82),rgba(6,6,13,.95))!important;backdrop-filter:blur(8px)!important}',
-          '.chronicles-overlay button,.chronicles-start-btn,.chronicles-game>.primary,.chronicles-game button.primary{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.01em!important;border-radius:40px!important;width:auto!important;min-width:168px!important;height:auto!important;padding:13px 28px!important;background:linear-gradient(175deg,#ffba18,#ff6200)!important;color:#fff!important;border:1.5px solid rgba(255,218,140,.72)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 6px 26px rgba(255,116,0,.46)!important;text-shadow:0 1px 2px rgba(0,0,0,.28)!important;text-transform:none!important;transition:transform .09s ease,filter .14s ease,box-shadow .16s ease!important}',
-          '.chronicles-overlay button:hover:not(:disabled),.chronicles-start-btn:hover:not(:disabled),.chronicles-game>.primary:hover:not(:disabled),.chronicles-game button.primary:hover:not(:disabled){background:linear-gradient(175deg,#ffca3a,#ff7314)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.65),0 8px 32px rgba(255,126,18,.62)!important}',
-          '.chronicles-overlay button:active:not(:disabled),.chronicles-start-btn:active:not(:disabled),.chronicles-game>.primary:active:not(:disabled),.chronicles-game button.primary:active:not(:disabled){transform:scale(0.95)!important}',
+          // The sleigh splash has its own button, the same as in the lobby (chronicles.css).
+          '.chronicles-shell .chronicles-overlay:not(.sleigh-splash) button{font-size:var(--overlay-button-font,25px)!important;padding:.64em 1.9em!important}',
+          '.chronicles-overlay:not(.sleigh-splash) button,.chronicles-start-btn,.chronicles-game>.primary,.chronicles-game button.primary{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.01em!important;border-radius:40px!important;width:auto!important;min-width:168px!important;height:auto!important;padding:13px 28px!important;background:linear-gradient(175deg,#ffba18,#ff6200)!important;color:#fff!important;border:1.5px solid rgba(255,218,140,.72)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 6px 26px rgba(255,116,0,.46)!important;text-shadow:0 1px 2px rgba(0,0,0,.28)!important;text-transform:none!important;transition:transform .09s ease,filter .14s ease,box-shadow .16s ease!important}',
+          '.chronicles-overlay:not(.sleigh-splash) button:hover:not(:disabled),.chronicles-start-btn:hover:not(:disabled),.chronicles-game>.primary:hover:not(:disabled),.chronicles-game button.primary:hover:not(:disabled){background:linear-gradient(175deg,#ffca3a,#ff7314)!important;box-shadow:inset 0 1px 2px rgba(255,255,255,.65),0 8px 32px rgba(255,126,18,.62)!important}',
+          '.chronicles-overlay:not(.sleigh-splash) button:active:not(:disabled),.chronicles-start-btn:active:not(:disabled),.chronicles-game>.primary:active:not(:disabled),.chronicles-game button.primary:active:not(:disabled){transform:scale(0.95)!important}',
           '.chronicles-captions{background:rgba(4,9,18,.86)!important;border:1px solid rgba(64,178,255,.32)!important;border-radius:10px!important;box-shadow:inset 0 0 18px rgba(24,128,255,.12),0 8px 24px rgba(0,0,0,.65)!important;color:#f2f7ff!important;text-shadow:0 1px 4px rgba(0,0,0,.85)!important}',
         ].join('\n'),
       );
+      fitMonitor(); // the film's document has just been loaded
       wake();
     }
 

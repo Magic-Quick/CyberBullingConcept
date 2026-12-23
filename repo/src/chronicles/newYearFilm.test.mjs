@@ -179,3 +179,15 @@ test('a shorter text leaves no word anchor hanging and keeps the endings with th
   assert.deepEqual(errors(p),[]);
   assert.ok(Math.abs(tail('NY-END-GOOD')-before)<1e-6);
 });
+
+test('the sleigh button is the same in the lobby and in the film, and a press cannot shift it',async()=>{
+  const film=await read('repo/src/chronicles/chronicles.css'),host=await read('interactive_game/shared/playbox-host.css');
+  const player=await read('interactive_game/shared/playbox-player.mjs');
+  for(const [css,button] of [[film,'.chronicles-shell .chronicles-overlay.sleigh-splash .primary'],[host,'.intro-splash-continue']]){
+    const rule=css.replaceAll('\r\n','\n').split('\n'+button+' {')[1].split('}')[0];
+    assert.match(rule,/translate: -50% 0;/);
+    assert.doesNotMatch(rule,/\n\s*transform:/);
+  }
+  // The host's own look for film buttons must leave the splash alone.
+  assert.doesNotMatch(player,/\.chronicles-overlay button/);
+});

@@ -1581,7 +1581,8 @@ body {
   position: absolute;
   top: 16%;
   left: 68.5%;
-  transform: translateX(-50%);
+  /* Centred apart from transform, so that no hover or press effect can shift the button. */
+  translate: -50% 0;
   z-index: 2;
   padding: clamp(9px, 1.17vw, 14px) clamp(26px, 2.86vw, 42px) !important;
   font-family: Onest, Body, 'Segoe UI', Arial, sans-serif;
@@ -1604,7 +1605,7 @@ body {
 }
 
 .intro-splash-continue:hover {
-  transform: translateX(-50%) translateY(-1px);
+  transform: translateY(-1px);
   filter: brightness(1.07);
   box-shadow:
     0 10px 26px rgba(0, 0, 0, 0.52),
@@ -1613,7 +1614,7 @@ body {
 }
 
 .btn.intro-splash-continue:active:not(:disabled) {
-  transform: translateX(-50%);
+  transform: none;
 }
 
 .intro-splash-continue:focus-visible {
