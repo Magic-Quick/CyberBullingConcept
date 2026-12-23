@@ -19,7 +19,7 @@ import {
   showGroup,
   endGroups,
   buildPublicSnapshot,
-} from './engine.mjs?v=tolya1';
+} from './engine.mjs?v=oscar136';
 
 const LOCAL_STORAGE_KEY = 'plbx_live_game_local_state_v1';
 const BC_CHANNEL_NAME = 'plbx_live_game_channel_v1';
@@ -60,7 +60,7 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io' || params.has('room')){
-      const {BrowserRoom} = await import('./room.mjs?v=tolya1');
+      const {BrowserRoom} = await import('./room.mjs?v=oscar136');
       // Explicit invitation URLs still work for ongoing games.
       this.roomName = params.get('room')?.match(/^[a-zA-Z0-9-]{1,48}$/)?.[0];
       if (this.roomName === 'main') this.roomName = undefined;

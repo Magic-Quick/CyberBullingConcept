@@ -1,39 +1,24 @@
 import { recordPoll, portrait, awardText, hasAward } from './shared/oscar-polls.mjs?v=oscar81';
-import { LiveGameTransport } from './shared/transport.mjs?v=tolya1';
+import { LiveGameTransport } from './shared/transport.mjs?v=oscar136';
 import { TEAMS, NO_TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny51';
 import { showHistory } from './shared/history.mjs?v=replay1';
-import { groupsReady } from './shared/engine.mjs?v=tolya1';
+import { groupsReady } from './shared/engine.mjs?v=oscar136';
 import { drawGroups } from './shared/groups_card.mjs?v=oscar116';
 
 import { createPixelCue, pixelCue } from './shared/oscar-pixel.mjs';
 import { tolyaOnStage } from './shared/oscar-speaker.mjs';
 const shouldStartPixel = createPixelCue();
 const transport = new LiveGameTransport();
-let manifest = null;
 let currentSnapshot = null;
 let isMuted = false;
 
 // Audio channels
-const musicAudio = new Audio();
-musicAudio.loop = true;
-musicAudio.volume = 0.28;
-
-const voiceAudio = new Audio();
-voiceAudio.volume = 0.95;
-
 const sfxAudio = new Audio();
 sfxAudio.volume = 0.85;
 
-// Prologue playback controller
-const prologueCtrl = {
-  active: false,
-  paused: false,
-  mode: 'idle', // 'opening' | 'prologue'
-  openingTimer: null,
-  openingElapsed: 0,
-  openingTick: null,
-  segmentIndex: 0,
-  arkMusicStarted: false,
+const SOUNDS = {
+  countdown: '../assets/34_phone_countdown_khsm_phone_countdown-n0Pkcc7X.mp3',
+  timeUp: '../assets/36_time_up_74-clock-time-out-DQv3DDL4.mp3',
 };
 
 let countdownInterval = null;
@@ -62,16 +47,11 @@ function adjustScore(delta) {
   const doc = chroniclesEmbed.querySelector('iframe')?.contentDocument;
   if (doc) doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-adjust-score', {detail:delta}));
 }
-const phaseBadge = document.getElementById('phaseBadge');
-const voteProgressBadge = document.getElementById('voteProgressBadge');
-const countdownBanner = document.getElementById('countdownBanner');
-const countdownNum = document.getElementById('countdownNum');
 const stageFrame = document.getElementById('stageFrame');
-const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar127';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar136';
 const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=oscar81';
 // The test page (split_test.html) must not touch the save of the real game.
 const TEST = new URLSearchParams(location.search).get('room') === 'oscar-local' ? '_test' : '';
@@ -182,7 +162,6 @@ function offerResume(snap) {
 function renderSnapshot(snap) {
   renderPlayers(snap);
   renderStage(snap);
-  renderDock(snap);
   if (!awaitingResume) syncContest(snap);
   updateAdminBar(snap);
 }
@@ -205,7 +184,6 @@ function clearNavigation() {
   lastEmbeddedSig = '';
   lastClickedEmbeddedKey = '';
   lastEvaluatedEmbeddedKey = '';
-  stopProloguePlayback();
   sfxAudio.pause();
   sfxAudio.currentTime = 0;
   updateCountdownUI(null);
@@ -582,7 +560,7 @@ function inspectEmbeddedChroniclesGame(iframe) {
     const bgSrc = bgEl && !bgEl.hidden && bgEl.getAttribute('src');
     const image = bgSrc
       ? new URL(bgSrc, iframe.contentWindow.location.href).href
-      : '../web_assets/images/ship_cistam.webp';
+      : null;
 
     const ctxEl = doc.querySelector('.chronicles-game-media img:not([hidden])');
     const ctxSrc = ctxEl && !ctxEl.hidden && ctxEl.getAttribute('src');
@@ -655,13 +633,10 @@ function syncSpeaker(doc) {
 function mountChroniclesPlayer() {
   if (chroniclesMounted) return;
   chroniclesMounted = true;
-  stopMusic();
-  voiceAudio.pause();
   sfxAudio.pause();
   sfxAudio.currentTime = 0;
   // Clear and hide stage overlay so Lobby controls can never overlap the embedded player
   stageCenter.innerHTML = '';
-  stageBottom.innerHTML = '';
   if (stageLayer) stageLayer.classList.add('hidden');
   chroniclesEmbed.classList.remove('hidden');
   chroniclesEmbed.innerHTML = '';
@@ -800,9 +775,6 @@ function unmountChroniclesPlayer() {
   chroniclesEmbed.classList.add('hidden');
   if (stageLayer) stageLayer.classList.remove('hidden');
 }
-const stageBottom = document.getElementById('stageBottom');
-const dockPrimary = document.getElementById('dockPrimary');
-const dockSecondary = document.getElementById('dockSecondary');
 const playerListEl = document.getElementById('playerList');
 let playerListHtml = '';
 playerListEl.addEventListener('click', (event) => {
@@ -814,28 +786,9 @@ playerListEl.addEventListener('click', (event) => {
 
 function setMute(muted) {
   isMuted = muted;
-  musicAudio.muted = muted;
-  voiceAudio.muted = muted;
   sfxAudio.muted = muted;
   syncIframeMute(muted);
   document.getElementById('muteBtn').textContent = muted ? 'Звук: ВЫКЛ' : 'Звук: ВКЛ';
-}
-
-function playMusic(src, volume = 0.28, loop = true) {
-  if (!src) return;
-  if (musicAudio.dataset.src === src && !musicAudio.paused) return;
-  musicAudio.dataset.src = src;
-  musicAudio.src = src;
-  musicAudio.loop = loop;
-  musicAudio.volume = volume;
-  musicAudio.muted = isMuted;
-  musicAudio.play().catch(() => {});
-}
-
-function stopMusic() {
-  musicAudio.pause();
-  musicAudio.currentTime = 0;
-  musicAudio.dataset.src = '';
 }
 
 function playAwardApplause() {
@@ -852,216 +805,29 @@ function playSfx(src, volume = 0.85) {
   sfxAudio.play().catch(() => {});
 }
 
-function setStageImage(src) {
-  if (!src) {
-    stageBg.classList.remove('visible');
-    stageBg.removeAttribute('src');
-    return;
-  }
-  if (stageBg.getAttribute('src') !== src) {
-    stageBg.classList.remove('visible');
-    stageBg.src = src;
-    requestAnimationFrame(() => stageBg.classList.add('visible'));
-  } else {
-    stageBg.classList.add('visible');
-  }
-}
-
-function stopProloguePlayback() {
-  prologueCtrl.active = false;
-  prologueCtrl.paused = false;
-  prologueCtrl.mode = 'idle';
-  prologueCtrl.arkMusicStarted = false;
-  if (prologueCtrl.openingTick) {
-    clearInterval(prologueCtrl.openingTick);
-    prologueCtrl.openingTick = null;
-  }
-  voiceAudio.onended = null;
-  voiceAudio.pause();
-  voiceAudio.currentTime = 0;
-  stopMusic();
-}
-
-function startOpeningSequence() {
-  if (!manifest) return;
-  stopProloguePlayback();
-  prologueCtrl.active = true;
-  prologueCtrl.mode = 'opening';
-  prologueCtrl.openingElapsed = 0;
-
-  setStageImage(null);
-  playMusic(manifest.opening.music, 0.55, false);
-
-  const renderOpeningTick = () => {
-    if (!prologueCtrl.active || prologueCtrl.mode !== 'opening') return;
-    if (prologueCtrl.paused) return;
-    prologueCtrl.openingElapsed += 0.1;
-    const t = prologueCtrl.openingElapsed;
-    const op = manifest.opening;
-    const timing = op.timing || {};
-    const discStart = timing.disclaimerStart ?? 0.4;
-    const discTypeEnd = timing.disclaimerTypeEnd ?? 5.4;
-    const discFadeEnd = timing.disclaimerFadeEnd ?? 7.8;
-    const logoFadeOut = timing.logoFadeOutTime ?? 21;
-    const titleDrop = timing.titleDropTime ?? 24;
-    const titleFadeOut = timing.titleFadeOutTime ?? 33.5;
-    const cycleStart = timing.cycleStartTime ?? 35.5;
-    const cycleFadeOut = timing.cycleFadeOutTime ?? 40.5;
-    const introEnd = op.duration || timing.introEndTime || 45.5;
-
-    if (t < discStart) {
-      stageCenter.innerHTML = '';
-    } else if (t < discFadeEnd) {
-      const fullText = op.disclaimer || '';
-      const ratio = Math.min(1, Math.max(0, (t - discStart) / Math.max(0.1, discTypeEnd - discStart)));
-      const visibleText = fullText.slice(0, Math.floor(fullText.length * ratio));
-      stageCenter.innerHTML = `<div class="opening-disclaimer">${escapeHtml(visibleText)}</div>`;
-    } else if (t < logoFadeOut) {
-      stageCenter.innerHTML = `
-        <img src="${op.skullLogo}" alt="Playbox" class="opening-logo">
-        ${op.studioLogo ? `<img src="${op.studioLogo}" alt="Playbox Studios" style="max-width:260px; margin-top:8px; filter:drop-shadow(0 0 18px rgba(0,245,212,0.35));">` : ''}
-        <div class="mono" style="color:var(--cyan); letter-spacing:0.3em; font-size:16px;">${escapeHtml(op.studiosText || 'STUDIOS')}</div>
-        <div class="mono" style="color:var(--muted); letter-spacing:0.25em; font-size:13px;">${escapeHtml(op.presentsText || 'PRESENTS')}</div>
-      `;
-    } else if (t < titleDrop) {
-      stageCenter.innerHTML = '';
-    } else if (t < titleFadeOut) {
-      stageCenter.innerHTML = `
-        <img src="${op.titleLogo}" alt="Сыгравший в ящик" class="opening-series-title">
-        <div class="mono" style="color:var(--cyan); letter-spacing:0.22em; font-size:18px; margin-top:6px;">${escapeHtml(op.seriesSubtitle || '[ ХРОНИКИ ПРОДАКШН-КОВЧЕГА ]')}</div>
-      `;
-    } else if (t < cycleStart) {
-      stageCenter.innerHTML = '';
-    } else if (t < cycleFadeOut) {
-      stageCenter.innerHTML = `
-        <div class="opening-cycle">${escapeHtml(op.cycleText || '[ ЧЕТЫРНАДЦАТЫЙ ЦИКЛ ]')}</div>
-      `;
-    } else if (t < introEnd) {
-      stageCenter.innerHTML = '';
-    } else {
-      clearInterval(prologueCtrl.openingTick);
-      prologueCtrl.openingTick = null;
-      startPrologueNarration(0);
-      return;
-    }
-
-    stageBottom.innerHTML = `
-      <div class="subtitle-box" style="font-size:14px; color:var(--cyan);">
-        ЗАСТАВКА ВСЕЛЕННОЙ · ${Math.min(Math.floor(t), Math.floor(introEnd))} / ${Math.floor(introEnd)} СЕК
-      </div>
-    `;
-  };
-
-  renderOpeningTick();
-  prologueCtrl.openingTick = setInterval(renderOpeningTick, 100);
-}
-
-function startPrologueNarration(index = 0) {
-  if (!manifest) return;
-  if (prologueCtrl.openingTick) {
-    clearInterval(prologueCtrl.openingTick);
-    prologueCtrl.openingTick = null;
-  }
-  prologueCtrl.active = true;
-  prologueCtrl.paused = false;
-  prologueCtrl.mode = 'prologue';
-  prologueCtrl.segmentIndex = index;
-
-  const segments = manifest.prologue.segments;
-  if (index >= segments.length) {
-    stopProloguePlayback();
-    stageCenter.innerHTML = `
-      <div class="question-box" style="max-width:740px;">
-        ПРОЛОГ ЗАВЕРШЁН. ЭКИПАЖ ГОТОВ К ТРЁМ РУБРИКАМ ИИ-ЛОРДА.
-      </div>
-      <button class="btn btn-primary" id="autoStartR1Btn" type="button">▶ Запустить Рубрику I · Миллионер Ковчега</button>
-    `;
-    stageBottom.innerHTML = '';
-    document.getElementById('autoStartR1Btn')?.addEventListener('click', () => {
-      jumpToQuestion(filmQuestions()[0]);
-    });
-    return;
-  }
-
-  const seg = segments[index];
-  setStageImage(seg.image);
-
-  if (seg.id === manifest.prologue.arkMusicStartSegment && !prologueCtrl.arkMusicStarted) {
-    prologueCtrl.arkMusicStarted = true;
-    playMusic(manifest.prologue.arkMusic, 0.24, true);
-  }
-  if (seg.sfx && seg.sfx.audio) {
-    playSfx(seg.sfx.audio, 0.72);
-  }
-
-  stageCenter.innerHTML = '';
-  stageBottom.innerHTML = `
-    <div class="subtitle-box">${escapeHtml(seg.text)}</div>
-    <div class="mono" style="text-align:center; font-size:12px; color:var(--muted);">
-      ПРОЛОГ · КАДР ${index + 1} / ${segments.length} ${seg.label ? '· ' + escapeHtml(seg.label) : ''}
-    </div>
-  `;
-
-  voiceAudio.pause();
-  voiceAudio.src = seg.audio;
-  voiceAudio.muted = isMuted;
-  voiceAudio.onended = () => {
-    if (prologueCtrl.active && prologueCtrl.mode === 'prologue') {
-      startPrologueNarration(index + 1);
-    }
-  };
-  voiceAudio.play().catch(() => {
-    // Autoplay blocked fallback: show play prompt button
-    stageCenter.innerHTML = `
-      <button class="btn btn-primary" id="resumeAudioBtn" type="button">🔊 Включить звук и продолжить пролог</button>
-    `;
-    document.getElementById('resumeAudioBtn')?.addEventListener('click', () => {
-      voiceAudio.play().catch(() => {});
-      musicAudio.play().catch(() => {});
-      stageCenter.innerHTML = '';
-    });
-  });
-}
-
-function toggleProloguePause() {
-  if (!prologueCtrl.active) return;
-  prologueCtrl.paused = !prologueCtrl.paused;
-  if (prologueCtrl.paused) {
-    voiceAudio.pause();
-    musicAudio.pause();
-  } else {
-    if (prologueCtrl.mode === 'prologue') voiceAudio.play().catch(() => {});
-    musicAudio.play().catch(() => {});
-  }
-  renderDock(currentSnapshot);
-}
-
 function updateCountdownUI(snap) {
   if (countdownInterval) {
     clearInterval(countdownInterval);
     countdownInterval = null;
   }
   if (!snap || !snap.countdown || !snap.countdown.active || !snap.countdown.endsAt) {
-    countdownBanner.classList.add('hidden');
     if (lastCountdownActive) {
-      if (manifest && sfxAudio.getAttribute('src') === manifest.showAssets.countdown) sfxAudio.pause();
+      if (sfxAudio.getAttribute('src') === SOUNDS.countdown) sfxAudio.pause();
       lastCountdownActive = false;
     }
     return;
   }
-  if (!lastCountdownActive && manifest) {
+  if (!lastCountdownActive) {
     lastCountdownActive = true;
-    playSfx(manifest.showAssets.countdown, 0.7);
+    playSfx(SOUNDS.countdown, 0.7);
   }
-  countdownBanner.classList.remove('hidden');
   const tick = () => {
     const leftMs = snap.countdown.endsAt - Date.now();
     const leftSec = Math.max(0, Math.ceil(leftMs / 1000));
-    countdownNum.textContent = String(leftSec);
     if (leftSec <= 0 && countdownInterval) {
       clearInterval(countdownInterval);
       countdownInterval = null;
-      if (manifest) playSfx(manifest.showAssets.timeUp, 0.8);
+      playSfx(SOUNDS.timeUp, 0.8);
     }
   };
   tick();
@@ -1182,7 +948,6 @@ function renderStage(snap) {
 
   if (snap.phase !== 'prologue') {
     unmountChroniclesPlayer();
-    if (prologueCtrl.active) stopProloguePlayback();
   }
 
   stageFrame.classList.toggle('is-embed', snap.phase === 'prologue');
@@ -1192,15 +957,7 @@ function renderStage(snap) {
   if (snap.phase === 'prologue' && snap.embeddedGame?.groups) updateIframeVoteBadges(snap);
   updateCountdownUI(snap);
 
-  const stageHeader = document.querySelector('.stage-header');
-  if (stageHeader) stageHeader.style.display = snap.phase === 'lobby' ? 'none' : '';
-  phaseBadge.style.display = snap.phase === 'lobby' ? 'none' : '';
-
   if (snap.phase === 'lobby') {
-    voteProgressBadge.style.display = 'none';
-    setStageImage('');
-    stageBottom.innerHTML = '';
-
     // Mount once so player joins/updates never flicker or restart the looping video.
     if (!document.getElementById('lobbyStartShowBtn')) {
       stageCenter.innerHTML = `
@@ -1229,74 +986,9 @@ function renderStage(snap) {
   }
 
   if (snap.phase === 'prologue') {
-    phaseBadge.textContent = snap.embeddedGame
-      ? 'ХРОНИКИ · АКТИВНОЕ ГОЛОСОВАНИЕ'
-      : 'ХРОНИКИ · ЗАСТАВКА И ПРОЛОГ (ОРИГИНАЛ)';
-    voteProgressBadge.style.display = snap.embeddedGame?.kind === 'choices' ? 'inline-flex' : 'none';
-    if (snap.embeddedGame?.kind === 'choices') {
-      const vs = snap.voteSummary;
-      voteProgressBadge.textContent = `Голосов: ${vs.totalVotes} / ${snap.players.length + 1} (Ведущий = 1)`;
-    }
     // After a reload in the middle of a contest the film waits for its end.
     if (!awaitingResume && (chroniclesMounted || !contestOnStage(snap))) mountChroniclesPlayer();
     if (!snap.embeddedGame?.groups) updateIframeVoteBadges(snap);
-    return;
-  }
-}
-
-function renderDock(snap) {
-  if (!snap) return;
-  document.querySelector('.host-dock').style.display = snap.phase === 'prologue' ? 'none' : '';
-  dockPrimary.innerHTML = '';
-  dockSecondary.innerHTML = '';
-
-  const addBtn = (container, label, cls, onClick) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = `btn ${cls}`;
-    b.textContent = label;
-    b.addEventListener('click', onClick);
-    container.appendChild(b);
-  };
-
-  if (snap.phase === 'lobby') {
-    return;
-  }
-
-  if (snap.phase === 'prologue') {
-    const eg = snap.embeddedGame;
-    if (eg && eg.kind === 'choices') {
-      const vs = snap.voteSummary || { counts: {}, hostVote: null, totalVotes: 0 };
-      if (eg.tieBreak) {
-        const lbl = document.createElement('span');
-        lbl.className = 'mono';
-        lbl.style.color = 'var(--amber)';
-        lbl.textContent = 'Решающее слово ведущего. Нажмите выделенный вариант на экране.';
-        dockPrimary.appendChild(lbl);
-      } else if (!eg.resolvedOptionId) {
-        const waiting=document.createElement('span');
-        waiting.className='mono';
-        waiting.textContent=vs.hostVote?'Ждём остальные голоса':'Голос ведущего — нажмите вариант на экране';
-        dockPrimary.appendChild(waiting);
-      } else {
-        const done = document.createElement('span');
-        done.className = 'mono';
-        done.style.color = 'var(--green)';
-        done.textContent = `✅ Выбран вариант ${eg.resolvedOptionId} — отправлено в плеер.`;
-        dockPrimary.appendChild(done);
-      }
-    } else if (eg && eg.kind === 'input' && eg.show!=='chgk') {
-      addBtn(dockPrimary, '🎲 ИИ-Лорд выбирает участника по справедливости', 'btn-primary btn-sm', () => {
-        transport.hostAction('pick_fair_player');
-      });
-      if (snap.selectedPlayer) {
-        const sp = document.createElement('span');
-        sp.className = 'mono';
-        sp.style.color = 'var(--cyan)';
-        sp.textContent = `★ Выбран: #${String(snap.selectedPlayer.number).padStart(2, '0')} ${snap.selectedPlayer.name}`;
-        dockPrimary.appendChild(sp);
-      }
-    }
     return;
   }
 }
@@ -1425,13 +1117,6 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
 window.addEventListener('ny-close-vote', () => transport.hostAction('start_countdown'));
 
 async function boot() {
-  try {
-    const resp = await fetch('data/prologue_manifest.json');
-    manifest = await resp.json();
-  } catch (err) {
-    console.error('Failed to load prologue_manifest.json', err);
-  }
-
   try {
     questionList = await (await fetch(FILM_QUESTIONS_URL, { cache: 'no-cache' })).json();
   } catch (err) {

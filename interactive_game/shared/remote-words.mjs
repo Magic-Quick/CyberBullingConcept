@@ -55,9 +55,6 @@ export const WORDS = {
   selectedMe: 'Отвечаете вы! Назовите ответ ведущему голосом.',
   selected: 'Отвечает {player}',
   countdown: 'Осталось секунд',
-  mistakes: 'Ошибок: {n} из {max}',
-  right: 'Верно!',
-  wrong: 'Неверно.',
 
   // «Лорд делит на группы»
   groupsWait: 'Голоса подсчитаны',
@@ -65,9 +62,4 @@ export const WORDS = {
   groupsLate: 'Вы не успели выбрать',
   groupsLateHint: 'Смотрите экран ведущего.',
   groupMine: 'Ваша группа',
-
-  // Концовка
-  ending: 'Смотрите финал на экране ведущего',
-  score: 'Счёт {score} из {max}',
-  myScore: 'Ваших верных голосов: {n}',
 };

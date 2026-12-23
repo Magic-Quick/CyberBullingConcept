@@ -3,13 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Кибербуллинг · Экран ведущего</title>
-  <link rel="stylesheet" href="shared/styles.css?v=ny51">
-  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar130">
+  <title>Новогодний Оскар Playbox · Экран ведущего</title>
+  <link rel="stylesheet" href="shared/styles.css?v=oscar136">
+  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar136">
 </head>
 <body>
-  <div class="crt-scanlines"></div>
-
   <div class="host-shell">
     <!-- Top Bar -->
     <header class="host-topbar">
@@ -38,28 +36,13 @@
       <div class="pb-cinema" id="cinema">
       <div class="ny-stage-wrap">
         <section class="stage-frame" id="stageFrame">
-          <img id="stageBg" class="stage-bg-img" alt="">
           <div class="stage-vignette"></div>
           <div id="chroniclesEmbed" class="chronicles-embed hidden"></div>
           <div id="contestStage" class="hidden"></div>
 
           <div class="stage-layer" id="stageLayer">
-            <!-- Stage Header -->
-            <div class="stage-header">
-              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-                <span class="badge badge-cyan" id="phaseBadge">ЛОББИ</span>
-                <span class="badge" id="voteProgressBadge" style="display:none;">Голосов: 0</span>
-              </div>
-              <div id="countdownBanner" class="countdown-banner hidden">
-                ОТСЧЁТ ЛОРДА: <span id="countdownNum">10</span>
-              </div>
-            </div>
-
             <!-- Stage Center Dynamic Content -->
             <div class="stage-center" id="stageCenter"></div>
-
-            <!-- Stage Bottom: Subtitles / Options / Pole Keyboard -->
-            <div class="stage-bottom" id="stageBottom"></div>
           </div>
         </section>
       </div>
@@ -123,12 +106,6 @@
       </aside>
     </main>
 
-    <!-- Host Control Dock -->
-    <footer class="host-dock">
-      <div class="dock-group" id="dockPrimary"></div>
-      <div class="dock-group" id="dockSecondary"></div>
-    </footer>
-
     <!-- Admin Panel (toggled by checkbox) -->
     <aside class="host-admin-bar" id="hostAdminBar" aria-label="Панель администратора">
       <div class="dock-group">
@@ -162,7 +139,7 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=oscar127"></script>
-  <script type="module" src="shared/playbox-player.mjs?v=oscar127"></script>
+  <script type="module" src="host.mjs?v=oscar136"></script>
+  <script type="module" src="shared/playbox-player.mjs?v=oscar136"></script>
 </body>
 </html>

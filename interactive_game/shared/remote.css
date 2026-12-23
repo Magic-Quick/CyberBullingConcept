@@ -78,16 +78,11 @@
 .row.result-correct { border-color: var(--good); background: color-mix(in srgb, var(--good) 18%, transparent); }
 .row.result-wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, transparent); }
 
-.pole-board { display: flex; flex-wrap: wrap; gap: 4px; }
-.pole-cell { width: 1.7em; height: 2em; display: grid; place-items: center; border: 1px solid var(--glass-line); border-radius: 5px; font-weight: 800; }
-.pole-cell.revealed { background: var(--glass-text); color: var(--glass-color); }
-.pole-mistakes { font-size: .9em; color: var(--warn); }
 .picked { padding: 6px 10px; border-radius: 9px; border: 1px solid var(--glass-line); font-size: 15px; }
 .picked.is-me { border-color: var(--warn); color: var(--warn); font-weight: 600; }
 
 /* Lobby and ending */
-.player-media-box { position: relative; flex: 1 1 0; min-height: 0; align-self: stretch; overflow: hidden; border-radius: 8px; }
-.player-media-box img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
 .me { flex: none; display: flex; align-items: center; justify-content: center; gap: 16px; text-align: left; max-width: 100%; }
 .me-number { font: 800 52px/1 var(--font-keys); font-variant-numeric: tabular-nums; }
 .me h2 { font-size: 20px; line-height: 1.2; overflow-wrap: anywhere; }

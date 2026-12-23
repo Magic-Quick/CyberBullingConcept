@@ -1,4 +1,4 @@
-import { GAME_CONFIG } from './game_data.mjs?v=ny51';
+import { GAME_CONFIG } from './game_data.mjs?v=oscar136';
 import { recordGroups, recordNickname } from './history.mjs?v=save1';
 import { TEAMS, DEFAULT_TEAM_COUNT, NO_TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny51';
 
@@ -26,13 +26,11 @@ export function createInitialState(whitelistConfig = { strictMode: false, names:
       active: false,
       endsAt: null,
       seconds: GAME_CONFIG.countdownSeconds,
-      lordMessage: '',
     },
     embeddedGame: null, // live bridge from embedded game.html: { key, gameId, kind:'choices'|'input', question, image, options:[{id,label}], tieBreak, resolvedOptionId }
     speaker: false, // Tolya speaks live: every remote shows him; see oscar-speaker.mjs
     groups: null, // «Лорд делит на группы» after the count; see closeGroups
     history: [], // groups and contest winners for the host; see history.mjs
-    lordSpeech: 'Ожидание подключения экипажа к бортовому терминалу Ковчега.',
   };
 }
 
@@ -194,8 +192,7 @@ export function startPrologue(state, stage = 'opening') {
   state.groups = null;
   state.selectedPlayer = null;
   state.votes = {};
-  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
-  state.lordSpeech = 'Запуск Хроник Офлайн Продакшен-Ковчега «Сыгравший в Ящик»…';
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds };
   state.updatedAt = Date.now();
   return { ok: true };
 }
@@ -286,9 +283,7 @@ export function startCountdown(state, seconds = GAME_CONFIG.countdownSeconds) {
     active: true,
     seconds: sec,
     endsAt: Date.now() + sec * 1000,
-    lordMessage: 'Слишком долго думаете, мясные слейвы. Считаю до десяти — и подсчитываю голоса!',
   };
-  state.lordSpeech = state.countdown.lordMessage;
   state.updatedAt = Date.now();
   return { ok: true };
 }
@@ -308,7 +303,7 @@ export function syncEmbeddedGame(state, payload) {
     state.embeddedGame = null;
     state.votes = {};
     state.selectedPlayer = null;
-    state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+    state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds };
     state.updatedAt = Date.now();
     return { ok: true };
   }
@@ -354,8 +349,7 @@ export function syncEmbeddedGame(state, payload) {
       state.embeddedGame.resolvedOptionId = null;
       state.embeddedGame.decidedBy = null;
       askAgain(state);
-      state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
-      state.lordSpeech = 'Неверно! Голосуйте за оставшиеся варианты.';
+      state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds };
     }
 
     state.updatedAt = Date.now();
@@ -373,7 +367,7 @@ export function syncEmbeddedGame(state, payload) {
     kind: payload.kind === 'choices' ? 'choices' : 'input',
     show: payload.show || 'millionaire',
     question: String(payload.question || ''),
-    image: payload.image || '../web_assets/images/ship_cistam.webp',
+    image: payload.image || null,
     contextImage: payload.contextImage || null,
     options: Array.isArray(payload.options) ? payload.options : [],
     ...(payload.groups ? { groups: true } : {}),
@@ -384,10 +378,7 @@ export function syncEmbeddedGame(state, payload) {
   };
   askAgain(state);
   state.selectedPlayer = null;
-  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
-  state.lordSpeech = payload.groups ? 'Выберите вариант на своём пульте.' : payload.kind === 'choices'
-    ? 'Голосуйте на своих пультах! Победивший вариант будет нажат в фильме.'
-    : 'ИИ-Лорд может выбрать участника по справедливости для ответа.';
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds };
   state.updatedAt = Date.now();
   return { ok: true };
 }
@@ -411,10 +402,9 @@ export function evaluateEmbeddedGame(state, onlinePlayerIds = null) {
     return { ok: false, error: 'Голосование уже завершено.' };
   }
   if (state.embeddedGame.groups) return closeGroups(state, onlinePlayerIds);
-  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds };
   const voters = ['host', ...state.players.filter(p => !onlinePlayerIds || onlinePlayerIds.has(p.id)).map(p => p.id)];
   if (voters.some(id => !state.votes[id])) {
-    state.lordSpeech = 'Ждём голоса ведущего и подключённых игроков.';
     state.updatedAt = Date.now();
     return { ok: true, waiting: true };
   }
@@ -433,14 +423,12 @@ export function evaluateEmbeddedGame(state, onlinePlayerIds = null) {
       margin: summary.margin,
       message: msg,
     };
-    state.lordSpeech = msg;
     state.updatedAt = Date.now();
     return { ok: true, tieBreak: true };
   }
   state.embeddedGame.tieBreak = null;
   state.embeddedGame.resolvedOptionId = summary.top1.id;
   state.embeddedGame.decidedBy = 'majority';
-  state.lordSpeech = `Большинство выбрало вариант ${summary.top1.id} (${summary.top1.count} гол.) — нажимаем в фильме!`;
   state.updatedAt = Date.now();
   return { ok: true, chosenOptionId: summary.top1.id };
 }
@@ -469,8 +457,7 @@ function closeGroups(state, onlinePlayerIds) {
   };
   recordGroups(state);
   game.resolvedOptionId = '*'; // closed for everyone, and no option has won
-  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
-  state.lordSpeech = 'Голоса подсчитаны.';
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds };
   state.updatedAt = Date.now();
   return { ok: true };
 }
@@ -503,11 +490,10 @@ export function hostDecideEmbeddedGame(state, optionId) {
   if (!state.embeddedGame.options.some((o) => o.id === optionId)) {
     return { ok: false, error: 'Некорректный вариант.' };
   }
-  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds, lordMessage: '' };
+  state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds };
   state.embeddedGame.tieBreak = null;
   state.embeddedGame.resolvedOptionId = optionId;
   state.embeddedGame.decidedBy = 'host_tiebreak';
-  state.lordSpeech = `Ведущий принял решающее слово: вариант ${optionId}!`;
   state.updatedAt = Date.now();
   return { ok: true, chosenOptionId: optionId };
 }
@@ -524,14 +510,11 @@ export function pickFairPlayer(state, randomFn = Math.random) {
   const idx = Math.floor(randomFn() * pool.length);
   const chosen = pool[idx];
   state.pickedPlayerIds.push(chosen.id);
-  const roleLabel = 'отвечает от лица экипажа';
   state.selectedPlayer = {
     id: chosen.id,
     number: chosen.number,
     name: chosen.name,
-    roleLabel,
   };
-  state.lordSpeech = `По справедливости Бортового Рандома выбран Сотрудник #${String(chosen.number).padStart(2, '0')} — ${chosen.name}. Он ${roleLabel}!`;
   state.updatedAt = Date.now();
   return { ok: true, selectedPlayer: state.selectedPlayer };
 }
@@ -591,7 +574,6 @@ export function buildPublicSnapshot(state, onlineSet = null) {
     votedPlayerIds: Object.keys(state.votes || {}),
     countdown: state.countdown,
     embeddedGame: state.embeddedGame,
-    lordSpeech: state.lordSpeech,
     ...(state.speaker ? { speaker: true } : {}),
     ...(state.groups ? { groups: state.groups } : {}),
     // Optional contest (contests/live/link.mjs); absent unless the host started one.

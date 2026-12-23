@@ -457,6 +457,13 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
           '.chronicles-game[data-phase="game_wait"]{padding-bottom:4vh}',
           '.chronicles-game[data-show="pole_chudes"] h2{font:700 32px/1.2 "Segoe UI",sans-serif;text-wrap:balance}',
           '.chronicles-game[data-show="pole_chudes"] .chronicles-answerline .chronicles-action{font-size:23px;padding:12px 24px}',
+          // Answers of «Поле чудес» and ЧГК: the same amber button and gold field as the rest of the game.
+          '.chronicles-shell{--film-accent:#ffb626;--film-ink:#fff;--film-font:system-ui,-apple-system,Segoe UI,Arial,sans-serif}',
+          '.chronicles-shell .chronicles-game:not([data-groups]) .chronicles-answerline .chronicles-action{border-radius:40px;background:linear-gradient(175deg,#ffba18,#ff6200);border:1.5px solid rgba(255,218,140,.72);box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 6px 26px rgba(255,116,0,.46);font-weight:600;letter-spacing:-.01em;text-transform:none;text-shadow:0 1px 2px rgba(0,0,0,.28)}',
+          '.chronicles-shell .chronicles-game:not([data-groups]) .chronicles-answerline .chronicles-action:enabled:hover{background:linear-gradient(175deg,#ffca3a,#ff7314)}',
+          '.chronicles-shell .chronicles-game .chronicles-answerline input{border-radius:10px;background:#0a0d18ed;border-color:#b9a26e;color:#f6edd8;box-shadow:none}',
+          '.chronicles-shell .chronicles-game .chronicles-answerline input::placeholder{color:#c9bd9d}',
+          '.chronicles-game[data-show="pole_chudes"] .chronicles-wordboard button.selected{outline-color:#ffd76a}',
           '.chronicles-overlay{background:radial-gradient(ellipse 65% 65% at 50% 45%,rgba(16,18,34,.82),rgba(6,6,13,.95))!important;backdrop-filter:blur(8px)!important}',
           // The sleigh splash has its own button, the same as in the lobby (chronicles.css).
           '.chronicles-shell .chronicles-overlay:not(.sleigh-splash) button{font-size:var(--overlay-button-font,25px)!important;padding:.64em 1.9em!important}',

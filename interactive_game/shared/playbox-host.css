@@ -68,9 +68,6 @@ body {
 }
 
 /* Remove retro CRT scanlines in Playbox visual style */
-.crt-scanlines {
-  display: none !important;
-}
 
 .mono {
   font-family: var(--font-sans);
@@ -291,106 +288,6 @@ body {
 }
 
 /* Lobby & Stage Cards */
-.lobby-title-logo {
-  filter: drop-shadow(0 8px 28px rgba(114, 4, 255, 0.35));
-}
-
-.lobby-counter-box {
-  border-radius: 20px;
-  background: rgba(27, 23, 38, 0.86);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-}
-
-.lobby-online-num {
-  color: #ffd291;
-  text-shadow: 0 0 22px rgba(255, 168, 38, 0.35);
-}
-
-.lobby-roster-grid {
-  border-radius: 18px;
-  background: rgba(16, 12, 26, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.lobby-player-chip {
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 5px 13px;
-}
-
-.subtitle-box {
-  border-radius: 16px;
-  background: rgba(12, 8, 22, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.lord-banner {
-  border-radius: 16px;
-  background: linear-gradient(115deg, rgba(28, 22, 42, 0.92), rgba(20, 17, 30, 0.92));
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-}
-
-.question-box {
-  border-radius: 18px;
-  background: rgba(22, 18, 34, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-
-.option-btn {
-  border-radius: 16px;
-  background: rgba(26, 22, 38, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.option-btn:hover:not(:disabled),
-.option-btn.host-picked {
-  border-color: #ffb626;
-  box-shadow: 0 0 20px rgba(255, 182, 38, 0.24);
-}
-
-.option-fill {
-  background: linear-gradient(90deg, rgba(114, 4, 255, 0.28), rgba(255, 40, 204, 0.22), rgba(255, 171, 9, 0.24));
-}
-
-.option-key {
-  border-radius: 10px;
-  background: rgba(255, 182, 38, 0.16);
-  border-color: rgba(255, 182, 38, 0.5);
-  color: #ffd291;
-}
-
-.option-count {
-  border-radius: 999px;
-  background: rgba(12, 8, 22, 0.85);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #ffd291;
-}
-
-.spotlight-pill {
-  border-radius: 999px;
-  background: rgba(114, 4, 255, 0.24);
-  border: 1px solid rgba(255, 182, 38, 0.55);
-  box-shadow: 0 0 24px rgba(114, 4, 255, 0.35);
-}
-
-.countdown-banner {
-  border-radius: 999px;
-  background: linear-gradient(135deg, #c81d4e, #ff5e00);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 8px 28px rgba(255, 80, 40, 0.45);
-}
-
-.ending-card {
-  border-radius: 24px;
-  background: var(--pb-surface-rich);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
-}
 
 /* Sidebar (Players & Teams) */
 .host-sidebar {
@@ -454,13 +351,6 @@ body {
 }
 
 /* Bottom Control Dock & Admin Bar */
-.host-dock {
-  background: linear-gradient(115deg, rgba(35, 29, 41, 0.94), rgba(33, 28, 53, 0.94), rgba(32, 27, 39, 0.94));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 12px 24px;
-}
 
 .host-admin-bar {
   background: linear-gradient(115deg, rgba(24, 19, 34, 0.96), rgba(18, 15, 26, 0.96));
@@ -514,7 +404,6 @@ body {
 @media (max-width: 760px) {
   .host-topbar,
   .host-workspace,
-  .host-dock,
   .host-admin-bar {
     padding-inline: 12px;
   }
@@ -878,30 +767,6 @@ body {
   border-radius: 4px !important;
   border: 0;
   box-shadow: none;
-}
-
-.ny-stage-wrap .stage-header {
-  padding: 14px 18px 0;
-}
-
-.ny-stage-wrap #phaseBadge {
-  background: rgba(6, 12, 24, 0.88);
-  border-color: rgba(64, 178, 255, 0.45);
-  color: #8fd4ff;
-  font-family: 'Share Tech Mono', Consolas, monospace;
-  letter-spacing: 0.06em;
-  box-shadow: 0 0 12px rgba(40, 150, 255, 0.22);
-}
-
-.ny-stage-wrap .stage-bottom {
-  padding-inline: 18px;
-  padding-bottom: 14px;
-}
-
-.subtitle-box {
-  background: rgba(4, 9, 18, 0.9);
-  border-color: rgba(64, 178, 255, 0.34);
-  box-shadow: inset 0 0 18px rgba(32, 130, 255, 0.12);
 }
 
 /* Unified scene overlay: cavern + aerial perspective + frame + pine tips + mounted natural-glow console */
@@ -1542,8 +1407,6 @@ body {
   #duration { grid-area: 1 / 7; }
   #bar #play { width: 38px; height: 38px; }
 }
-
-
 
 /* ==================== PRE-GAME LOOPING INTRO INSIDE MONITOR ==================== */
 .pb-cinema:not(:fullscreen) .ny-stage-wrap .stage-frame.is-lobby-sleigh {

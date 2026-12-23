@@ -17,14 +17,13 @@ const textOf = answer => String(answer?.text ?? answer ?? '').trim().replace(/\s
 // The question on the player's screen: { key, sendKey, text, open }, or null.
 export function questionOf(snap) {
   const game = snap?.phase === 'prologue' ? snap.embeddedGame : null;
-  const round = snap?.phase?.startsWith('round_') && snap.currentRound?.options ? snap.currentRound : null;
-  if (!game && !round) return null;
+  if (!game) return null;
   return {
     // Hosts before ny45 send no voteKey.
-    key: snap.voteKey ?? JSON.stringify([snap.sessionId, game?.key ?? round.id, game?.attemptSig]),
+    key: snap.voteKey ?? JSON.stringify([snap.sessionId, game.key, game.attemptSig]),
     sendKey: snap.voteKey,
-    text: game?.kind === 'input',
-    open: game ? !game.resolvedOptionId && !game.tieBreak : snap.phase === 'round_active',
+    text: game.kind === 'input',
+    open: !game.resolvedOptionId && !game.tieBreak,
   };
 }
 

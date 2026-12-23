@@ -43,7 +43,8 @@ plbx.on('resize', () => {
 
 // Boot via Playbox SDK gateway
 plbx.init(async () => {
-  if (new URLSearchParams(location.search).get('legacy') !== '1') {
+  // The New Year build has only the Chronicles player, see vite.new-year.config.ts.
+  if (import.meta.env.VITE_CHRONICLES_ONLY || new URLSearchParams(location.search).get('legacy') !== '1') {
     initAssetMappings();
     document.getElementById('intro-video')?.remove();
     const canvas=document.getElementById('game-canvas');if(canvas)canvas.style.display='none';

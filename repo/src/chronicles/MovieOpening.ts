@@ -4,6 +4,8 @@ import { getImageUrl, getIntroVideoUrl } from '../assetsManager';
 import { SFX } from '../SoundEffects';
 import type { OpeningConfig } from './model';
 import { openingSourceTime } from './openingTiming';
+/** An opening may end before the series title: then it has no such logo. */
+const logoKeys=(s:OpeningConfig):string[]=>[s.skullLogoKey,s.studioLogoKey,s.seriesLogoKey].filter((key):key is string=>Boolean(key));
 export class MovieOpening {
   readonly element=document.createElement('div');
   private _introContainer=new Container();
@@ -22,7 +24,7 @@ export class MovieOpening {
   static async create(settings:OpeningConfig):Promise<MovieOpening>{
     await document.fonts.load('20px "Share Tech Mono"');
     const textures=new Map<string,Texture>();
-    await Promise.all([settings.skullLogoKey,settings.studioLogoKey,settings.seriesLogoKey].map(async key=>{const url=getImageUrl(key);if(!url)throw new Error('Не найден исходный логотип: '+key);textures.set(key,await Assets.load<Texture>(url));}));
+    await Promise.all(logoKeys(settings).map(async key=>{const url=getImageUrl(key);if(!url)throw new Error('Не найден исходный логотип: '+key);textures.set(key,await Assets.load<Texture>(url));}));
     const app=new Application();await app.init({autoStart:false,backgroundAlpha:0,antialias:true,autoDensity:true,resolution:Math.min(devicePixelRatio||1,2)});
     app.ticker.stop();
     return new MovieOpening(app,textures,settings);
@@ -82,7 +84,7 @@ export class MovieOpening {
     this._introSeriesContainer = new Container();
     this._introSeriesContainer.alpha = 0;
     this._introContainer.addChild(this._introSeriesContainer);
-    this._introSeriesLogoSprite = new Sprite(this.texture(settings.seriesLogoKey));
+    this._introSeriesLogoSprite = new Sprite(this.texture(settings.seriesLogoKey??''));
     this._introSeriesLogoSprite.anchor.set(0.5);
     this._introSeriesContainer.addChild(this._introSeriesLogoSprite);
     const seriesSubStyle = new TextStyle({
@@ -93,7 +95,7 @@ export class MovieOpening {
       letterSpacing: 4,
       dropShadow: { alpha: 0.9, blur: 10, color: '#00f5d4', distance: 0 },
     });
-    this._introSeriesSubtitle = new Text({ text: settings.seriesSubtitle, style: seriesSubStyle });
+    this._introSeriesSubtitle = new Text({ text: settings.seriesSubtitle??'', style: seriesSubStyle });
     this._introSeriesSubtitle.anchor.set(0.5);
     this._introSeriesContainer.addChild(this._introSeriesSubtitle);
     const cycleSubStyle = new TextStyle({
@@ -104,13 +106,13 @@ export class MovieOpening {
       letterSpacing: 8,
       dropShadow: { alpha: 0.95, blur: 16, color: '#00f5d4', distance: 0 },
     });
-    this._introCycleSubtitle = new Text({ text: settings.cycleText, style: cycleSubStyle });
+    this._introCycleSubtitle = new Text({ text: settings.cycleText??'', style: cycleSubStyle });
     this._introCycleSubtitle.anchor.set(0.5);
     this._introCycleSubtitle.alpha = 0;
     this._introContainer.addChild(this._introCycleSubtitle);
   }
-  setConfig(settings:OpeningConfig):void{if(this.settings===settings)return;this.settings=settings;this.lastTyped=-1;this._introProfile=settings;this._introLogoSprite.texture=this.texture(settings.skullLogoKey);this._introRealLogoSprite.texture=this.texture(settings.studioLogoKey);this._introSeriesLogoSprite.texture=this.texture(settings.seriesLogoKey);this._introStudiosText.text=settings.studiosText;this._introCycleSubtitle.text=settings.cycleText;this.resize(this.app.renderer.width,this.app.renderer.height);for(const key of [settings.skullLogoKey,settings.studioLogoKey,settings.seriesLogoKey]){const url=getImageUrl(key);if(url&&!this.textures.has(key))void Assets.load<Texture>(url).then(texture=>{this.textures.set(key,texture);if(this.settings===settings){this._introLogoSprite.texture=this.texture(settings.skullLogoKey);this._introRealLogoSprite.texture=this.texture(settings.studioLogoKey);this._introSeriesLogoSprite.texture=this.texture(settings.seriesLogoKey);this.resize(this.app.renderer.width,this.app.renderer.height);}}).catch(()=>{});}}
-  render(time:number,playing:boolean,seek=false):void{time=openingSourceTime(this.settings,time);this._isPlaying=playing;this.suppressSound=seek;this._introRealLogoSprite.alpha=0;this._updateIntroTimeline(time);const phase=time<this.settings.disclaimerFadeEnd?'disclaimer':time<9?'stars':time<13?'skull':time<this.settings.logoFadeOutTime?'studios':time<this.settings.titleDropTime?'stars':time<this.settings.cycleStartTime?'series':'cycle';this.element.dataset.openingPhase=phase;this.phaseLabel.setAttribute('aria-label',phase==='disclaimer'?this.settings.disclaimerText:phase==='skull'||phase==='studios'?'PLAYBOX STUDIOS PRESENTS':phase==='series'?this.settings.seriesSubtitle:phase==='cycle'?this.settings.cycleText:'Космическая заставка');if(!playing)this._videoElement.pause();if(!this.element.hidden)this.app.render();}
+  setConfig(settings:OpeningConfig):void{if(this.settings===settings)return;this.settings=settings;this.lastTyped=-1;this._introProfile=settings;this._introLogoSprite.texture=this.texture(settings.skullLogoKey);this._introRealLogoSprite.texture=this.texture(settings.studioLogoKey);this._introSeriesLogoSprite.texture=this.texture(settings.seriesLogoKey??'');this._introStudiosText.text=settings.studiosText;this._introCycleSubtitle.text=settings.cycleText??'';this.resize(this.app.renderer.width,this.app.renderer.height);for(const key of logoKeys(settings)){const url=getImageUrl(key);if(url&&!this.textures.has(key))void Assets.load<Texture>(url).then(texture=>{this.textures.set(key,texture);if(this.settings===settings){this._introLogoSprite.texture=this.texture(settings.skullLogoKey);this._introRealLogoSprite.texture=this.texture(settings.studioLogoKey);this._introSeriesLogoSprite.texture=this.texture(settings.seriesLogoKey??'');this.resize(this.app.renderer.width,this.app.renderer.height);}}).catch(()=>{});}}
+  render(time:number,playing:boolean,seek=false):void{time=openingSourceTime(this.settings,time);this._isPlaying=playing;this.suppressSound=seek;this._introRealLogoSprite.alpha=0;this._updateIntroTimeline(time);const phase=time<this.settings.disclaimerFadeEnd?'disclaimer':time<9?'stars':time<13?'skull':time<this.settings.logoFadeOutTime?'studios':time<this.settings.titleDropTime?'stars':time<this.settings.cycleStartTime?'series':'cycle';this.element.dataset.openingPhase=phase;this.phaseLabel.setAttribute('aria-label',(phase==='disclaimer'?this.settings.disclaimerText:phase==='skull'||phase==='studios'?'PLAYBOX STUDIOS PRESENTS':phase==='series'?this.settings.seriesSubtitle:phase==='cycle'?this.settings.cycleText:'Космическая заставка')??'');if(!playing)this._videoElement.pause();if(!this.element.hidden)this.app.render();}
   resize(w:number,h:number):void{if(w<=0||h<=0)return;this.app.renderer.resize(w,h);const isPortrait=h>w;
     this._introContainer.position.set(w / 2, h / 2);
     const refDim = isPortrait ? Math.min(w / 414, h / 736) : Math.min(w / 1280, h / 720);
@@ -394,7 +396,7 @@ export class MovieOpening {
         this._introSeriesContainer.scale.set(punchScale);
         this._introCycleSubtitle.alpha = 0;
         // Subtitle typing letter-by-letter with typewriter tick sound
-        const fullSubText = this.settings.seriesSubtitle;
+        const fullSubText = this.settings.seriesSubtitle??'';
         const typeStart = 28.0;
         const typeDuration = isDesolate ? 1.8 : 1.5;
         if (mt < typeStart) {
@@ -419,7 +421,7 @@ export class MovieOpening {
         this._introRealLogoSprite.alpha = 0;
         this._introStudiosText.alpha = 0;
         this._introPresentsText.alpha = 0;
-        this._introSeriesSubtitle.text = this.settings.seriesSubtitle;
+        this._introSeriesSubtitle.text = this.settings.seriesSubtitle??'';
         const dissolveDur = 1.5;
         const endFade = Math.max(0, 1 - (mt - profile.titleFadeOutTime) / dissolveDur);
         this._introSeriesContainer.alpha = endFade;

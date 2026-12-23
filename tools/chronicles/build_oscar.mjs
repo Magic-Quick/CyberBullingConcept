@@ -48,7 +48,8 @@ const replace = new Set(['NY-INTRO','NY-LORD','NY-END-GOOD','NY-END-NEUTRAL','NY
 const old = new Set([...replace].flatMap(id=>scenes.get(id).utteranceIds));
 p.utterances = p.utterances.filter(u=>!old.has(u.id));
 p.clips = p.clips.filter(c=>!replace.has(c.sceneId));
-scenes.get('NY-OPENING').opening.cycleText = '[ НОВОГОДНИЙ ОСКАР PLAYBOX ]';
+// The ceremony starts right after the disclaimer, before the old series title.
+for (const key of ['seriesLogoKey','seriesSubtitle','cycleText']) delete scenes.get('NY-OPENING').opening[key];
 
 function scene(sceneId, title, lines) {
   const s = scenes.get(sceneId);

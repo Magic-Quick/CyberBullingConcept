@@ -1,10 +1,8 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=tolya1';
-import { ENDINGS } from './shared/game_data.mjs?v=ny51';
+import { LiveGameTransport } from './shared/transport.mjs?v=oscar136';
 import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
-import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=ny51';
+import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=oscar136';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
-import { PlayerDepthParallax } from './shared/depth_parallax_view.mjs';
-import { WORDS, PICTURES } from './shared/remote-words.mjs?v=ny88';
+import { WORDS, PICTURES } from './shared/remote-words.mjs?v=oscar136';
 import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny51';
 
 // The test page (split_test.html) must not touch the login of the real game.
@@ -13,7 +11,6 @@ const TOKEN_KEY = 'plbx_live_player_token_v1' + TEST;
 const PLAYER_KEY = 'plbx_live_player_info_v1' + TEST;
 
 const transport = new LiveGameTransport();
-const depthView = new PlayerDepthParallax();
 const wakeLock = createWakeLock();
 let myPlayer = null;
 let myToken = localStorage.getItem(TOKEN_KEY) || '';
@@ -21,7 +18,6 @@ let countdownTimer = null;
 let countdownKey = '';
 let lastSnap = null;
 let currentScreenKey = '';
-let currentBgLayer = null;
 let activeVoteContext = null;
 let seenOptions = { key: '', options: [] };   // to keep a crossed-out option on its place
 
@@ -140,7 +136,6 @@ function clearRegisteredPlayer() {
   wakeLock.off();
   myToken = '';
   currentScreenKey = '';
-  currentBgLayer = null;
   activeVoteContext = null;
   ballot.reset();
   playerNotice.classList.add('hidden');
@@ -308,11 +303,6 @@ function renderPlayerScreen(snap) {
     contest.fold();
   }
   contestQuestion = question;
-  const bgLayer = playView.querySelector('.player-media-box');
-  if (bgLayer && bgLayer !== currentBgLayer) {
-    currentBgLayer = bgLayer;
-    depthView.mount(bgLayer, bgLayer.querySelector('img').getAttribute('src'));
-  }
 }
 
 // The typed text stays in its field; only the status line and the button change.
@@ -473,7 +463,7 @@ function renderPlayerScreenBody(snap) {
       }
       updateSelectedSlot(snap);
       syncCountdown(snap.countdown);
-      setStatus(snap.lordSpeech);
+      setStatus('');
       return;
     }
 
@@ -491,92 +481,6 @@ function renderPlayerScreenBody(snap) {
     return;
   }
 
-  if (snap.phase === 'round_active' || snap.phase === 'round_tiebreak' || snap.phase === 'round_result') {
-    const round = snap.currentRound;
-    if (!round) return;
-
-    // Pole Chudes: same stage look as Host (without letter keyboard)
-    if (round.type === 'pole_chudes') {
-      setShowTheme('pole_chudes');
-      activeVoteContext = null;
-      const ps = snap.poleState;
-      const res = snap.roundResult;
-      const screenKey = `round-pole:${snap.sessionId}:${round.id}`;
-      if (currentScreenKey !== screenKey) {
-        currentScreenKey = screenKey;
-        mountScreen({ state: 'info', body: `<div id="playerSelectedSlot"></div>${askHtml(round.question)}
-          <div id="playerPoleBoard" class="pole-board"></div>
-          <p id="playerPoleMistakes" class="pole-mistakes"></p>` });
-      }
-      updateSelectedSlot(snap);
-      syncCountdown(snap.countdown);
-      const boardEl = document.getElementById('playerPoleBoard');
-      if (boardEl) {
-        const cells = [...ps.word].map((ch) => {
-          const open = ps.revealedLetters.includes(ch) || snap.phase === 'round_result';
-          return `<div class="pole-cell ${open ? 'revealed' : ''}">${open ? ch : ''}</div>`;
-        }).join('');
-        if (boardEl.dataset.html !== cells) {
-          boardEl.dataset.html = cells;
-          boardEl.innerHTML = cells;
-        }
-      }
-      const mistakesEl = document.getElementById('playerPoleMistakes');
-      if (mistakesEl) {
-        const misses = ps.wrongLetters.join(', ');
-        mistakesEl.textContent = fill(WORDS.mistakes, { n: ps.wrongLetters.length, max: ps.maxMistakes }) + (misses ? ` (${misses})` : '');
-      }
-      const over = snap.phase === 'round_result';
-      setStatus((over ? `${res?.isCorrect ? WORDS.right : WORDS.wrong} ` : '') + snap.lordSpeech, over ? (res?.isCorrect ? 'good' : 'bad') : '');
-      return;
-    }
-
-    // Vote rounds: same stage view as Host, WITHOUT vote counts or percentage bars
-    const theme = round.lord ? 'boxy' : round.show || 'millionaire';
-    setShowTheme(theme);
-    const roundKey = `${snap.sessionId}:${round.id}`;
-    const myVote = ballot.view();
-    const locked = snap.phase !== 'round_active';
-    const isTie = snap.phase === 'round_tiebreak';
-    const isResult = snap.phase === 'round_result';
-    activeVoteContext = { locked };
-
-    const screenKey = `round-vote:${theme}:${roundKey}`;
-    if (currentScreenKey !== screenKey) {
-      currentScreenKey = screenKey;
-      const slots = keySlots(round.options);
-      mountChoices(askHtml(round.question), slots, theme === 'boxy');
-    }
-
-    updateSelectedSlot(snap);
-    syncCountdown(snap.countdown);
-
-    const res = isResult ? snap.roundResult : null;
-    if (isTie) setStatus([WORDS.tie, ballotText(myVote)].filter(Boolean).join(' '), 'alert');
-    else if (isResult) setStatus(`${res?.isCorrect ? WORDS.right : WORDS.wrong} ${snap.lordSpeech}`, res?.isCorrect ? 'good' : 'bad');
-    else setStatus(ballotText(myVote) || 'Голосуйте на своих пультах!', { waiting: 'alert', closed: 'alert', rejected: 'bad' }[myVote.status]);
-    updateKeys(locked, id => ({
-      selected: !isResult && myVote.answer === id && myVote.status !== 'closed',
-      'result-correct': res && id === res.correctOptionId,
-      'result-wrong': res && id !== res.correctOptionId && id === res.chosenOptionId,
-    }));
-    return;
-  }
-
-  if (snap.phase === 'ending') {
-    setShowTheme('');
-    activeVoteContext = null;
-    syncCountdown(null);
-    const ending = ENDINGS[snap.endingId] || ENDINGS.ending_2;
-    const screenKey = `ending:${snap.sessionId}:${snap.endingId}:${snap.score}:${myPlayer.correctVotes}`;
-    if (currentScreenKey !== screenKey) {
-      currentScreenKey = screenKey;
-      mountScreen({ state: 'ending', message: true, foot: false, body: `
-        <div class="player-media-box"><img src="${escapeHtml(ending.image)}" alt=""></div>
-        <p class="screen-title">${escapeHtml(WORDS.ending)}</p>`,
-        deck: `<div class="deck"><div class="deck-status-pill"><span class="dot"></span>${escapeHtml(fill(WORDS.score, { score: snap.score, max: snap.maxScore }))}</div></div>` });
-    }
-  }
 }
 
 let signingIn = false;

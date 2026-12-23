@@ -169,11 +169,6 @@
   filter: drop-shadow(0 6px 20px rgba(114, 4, 255, 0.35));
 }
 
-.player-media-box {
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
 .me {
   gap: 8px;
 }
@@ -243,12 +238,6 @@
   font-size: 13px;
   border-color: rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.04);
-}
-
-.pole-cell {
-  width: 1.55em;
-  height: 1.8em;
-  font-size: 14px;
 }
 
 /* Slot 3: Universal bottom control deck */
@@ -558,32 +547,6 @@
     radial-gradient(ellipse 90% 60% at 50% 25%, rgba(22, 62, 142, 0.9), rgba(9, 24, 66, 0.96) 75%),
     #081840;
   box-shadow: inset 0 0 26px rgba(255, 209, 92, 0.16);
-}
-
-.console[data-show="pole_chudes"] .pole-board {
-  justify-content: center;
-  gap: 5px;
-  padding: 8px 6px;
-  border-radius: 10px;
-  background: rgba(4, 14, 42, 0.65);
-  border: 1.5px solid rgba(255, 209, 92, 0.45);
-}
-
-.console[data-show="pole_chudes"] .pole-cell {
-  width: 1.85em;
-  height: 2.1em;
-  border: 2px solid #cfd8e8;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #1b4db8, #0e2e7a);
-  color: transparent;
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 2px 5px rgba(0, 0, 0, 0.45);
-}
-
-.console[data-show="pole_chudes"] .pole-cell.revealed {
-  background: linear-gradient(180deg, #ffffff, #e8edf7);
-  border-color: #ffd15c;
-  color: #0b1c48;
-  box-shadow: 0 0 10px rgba(255, 209, 92, 0.4);
 }
 
 .console[data-show="pole_chudes"] .picked.is-me {

@@ -14,6 +14,7 @@ const project = process.argv.includes('oscar') ? fileURLToPath(new URL('./src/ch
 const questionList = {
   name: 'new-year-question-list',
   apply: 'build' as const,
+  transformIndexHtml: (html: string) => html.replace(/<title>.*?<\/title>/, '<title>Новогодний Оскар Playbox</title>'),
   generateBundle(this: { emitFile(file: { type: 'asset'; fileName: string; source: string }): void }) {
     const { stops, sequence } = JSON.parse(/^```chronicles-config\s*\n([\s\S]*?)^```/m.exec(readFileSync(project, 'utf8'))![1]);
     const list = sequence.filter((n: { kind: string }) => n.kind === 'stop')
@@ -30,7 +31,9 @@ export default defineConfig({
   plugins: [...shared.plugins!.map(plugin =>
     plugin && 'name' in plugin && plugin.name === 'chronicles-release-media'
       ? releaseMedia(project) : plugin), questionList],
-  resolve: { alias: [{ find: './default-project.md?raw', replacement: project + '?raw' }] },
+  define: { ...shared.define, 'import.meta.env.VITE_CHRONICLES_ONLY': 'true' },
+  resolve: { alias: [{ find: './default-project.md?raw', replacement: project + '?raw' },
+    { find: './MovieApp', replacement: fileURLToPath(new URL('./src/noOriginalFilm.ts', import.meta.url)) }] },
   // The JS is inlined into index.html. Emit its intermediate chunk beside
   // index.html so relative media URLs still resolve after inlining.
   build: { ...shared.build, outDir: 'dist-new-year', rollupOptions: {
