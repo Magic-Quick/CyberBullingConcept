@@ -731,10 +731,32 @@ body {
 }
 
 .host-topbar {
-  background: rgba(8, 7, 13, 0.92);
-  border-bottom: 1px solid rgba(72, 168, 255, 0.16);
+  background: #08070d;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 0;
   position: relative;
   z-index: 40;
+}
+
+/* The bar dissolves into the top of the scene art instead of ending in a hard line */
+.host-topbar::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: clamp(28px, min(7vw, 13dvh), 110px);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #08070d 0%,
+    rgba(8, 7, 13, 0.95) 12%,
+    rgba(8, 7, 13, 0.82) 27%,
+    rgba(8, 7, 13, 0.6) 44%,
+    rgba(8, 7, 13, 0.35) 61%,
+    rgba(8, 7, 13, 0.14) 79%,
+    rgba(8, 7, 13, 0.04) 91%,
+    rgba(8, 7, 13, 0) 100%
+  );
 }
 
 /* Single unified 16:9 coordinate system matching v04 (2688x1512) 1:1 */
