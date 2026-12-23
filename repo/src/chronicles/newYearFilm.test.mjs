@@ -13,9 +13,10 @@ const six=()=>film.parseProject(convert(markdown,example).markdown).project;
 const questions=n=>film.parseProject(convert(markdown,'Тип,Вопрос,Ответ\n'+Array.from({length:n},(_,i)=>`ЧГК,Вопрос ${i+1}?,ответ`).join('\n')).markdown).project;
 const errors=p=>film.validateProject(p).filter(d=>d.severity==='error');
 
-test('Oscar retains the three original TV rounds and twenty polls',async()=>{
+const OSCAR_KINDS=[...Array(5).fill('choice'),...Array(5).fill('word'),...Array(6).fill('free')];
+test('Oscar keeps sixteen scored TV questions and twenty polls',async()=>{
   const p=film.parseProject(await read('repo/src/chronicles/oscar-project.md')).project;
-  assert.deepEqual(film.scoredStops(p).map(s=>s.game.kind),['choice','word','free']);
+  assert.deepEqual(film.scoredStops(p).map(s=>s.game.kind),OSCAR_KINDS);
   for (const s of p.stops) {
     const clips=p.clips.filter(c=>c.sceneId===s.gameSceneId);
     const tv=clips.some(c=>/millionaire|pole_chudes|chgk/.test(c.assetId));
@@ -29,17 +30,17 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   const p=film.parseProject(await read('repo/src/chronicles/oscar-project.md')).project;
   prepareSilentLines(p);
   assert.deepEqual(errors(p),[]);
-  assert.equal(film.scoredStops(p).length,3);
+  assert.equal(film.scoredStops(p).length,16);
   const groups=p.stops.filter(s=>s.game.groups);
   assert.equal(groups.length,20);
-  assert.deepEqual(p.stops.slice(-3).map(s=>s.game.kind),['choice','word','free']);
-  for (const [round, cue] of [[4,/за стол/],[8,/визуальные эффекты/],[20,/портрет/],[23,/оглашайте результат/]]) {
+  assert.deepEqual(p.stops.slice(-16).map(s=>s.game.kind),OSCAR_KINDS);
+  for (const [round, cue] of [[4,/за стол/],[8,/визуальные эффекты/],[20,/портрет/],[36,/оглашайте результат/]]) {
     assert.match(p.utterances.find(u=>u.id==='R'+round+'.ИСТОРИЯ').text,cue);
   }
   const links=film.viewerTimeline(p).chapters.filter(c=>c.stopId);
-  assert.equal(new Set(links.map(c=>c.topic)).size,23);
+  assert.equal(new Set(links.map(c=>c.topic)).size,36);
   assert.ok(links.every(c=>c.gameStart > c.start && c.gameStart < c.start+c.duration));
-  const finalIntros = new Set(p.stops.slice(-3).flatMap(s=>s.game.introIds));
+  const finalIntros = new Set(p.stops.slice(-16).flatMap(s=>s.game.introIds));
   for (const u of p.utterances.filter(u=>finalIntros.has(u.id))) {
     assert.doesNotMatch(u.text,/кто хочет стать миллионером|поле чудес|что\? где\? когда/i);
   }
@@ -61,8 +62,8 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
     }
   }
   assert.equal(responses.size,60);
-  assert.deepEqual(film.scoredStops(p).map(s=>s.id),[21,22,23].map(n=>'NY-R'+n));
-  assert.deepEqual(p.stops.filter(s=>s.game.kind==='word').map(s=>s.game.maxWrong),[4]);
+  assert.deepEqual(film.scoredStops(p).map(s=>s.id),Array.from({length:16},(_,i)=>'NY-R'+(21+i)));
+  assert.deepEqual(p.stops.filter(s=>s.game.kind==='word').map(s=>s.game.maxWrong),[4,4,4,4,4]);
   assert.deepEqual(p.stops.filter(s=>s.holdHandoffFrame).map(s=>s.id),['NY-R1','NY-R9','NY-R10','NY-R21']);
   // «Продолжить» waits only for living people; the other questions start by themselves after a breath.
   for(const s of p.stops){
@@ -78,13 +79,13 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   assert.match(p.stops[9].hostCue,/Итоги года/);
   assert.match(p.stops[8].hostCue,/Пиксель-арт/);
   assert.match(p.stops[20].hostCue,/вспомним/);
-  const rounds=[2,3,5,6,7,8,9,11,12,14,15,16,17,18];
+  const rounds=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19];
   const personal=p.sequence.filter(n=>n.sceneId?.startsWith('NY-PERSONAL-'));
   assert.deepEqual(personal.map(n=>n.sceneId),rounds.map(n=>'NY-PERSONAL-'+n));
   for (const [i,node] of personal.entries()){
     const at=p.sequence.indexOf(node);
     assert.equal(p.sequence.slice(0,at).filter(n=>n.stopId).at(-1).stopId,'NY-R'+rounds[i]);
-    assert.equal(p.clips.filter(c=>c.sceneId===node.sceneId&&c.assetId?.startsWith('audio:oscar.applause.')).length,1);
+    assert.equal(p.clips.filter(c=>c.sceneId===node.sceneId&&c.assetId?.startsWith('audio:oscar.applause.')).length,[5,8,19].includes(rounds[i])?2:1); // Даниил просит второй вариант аплодисментов; после 8 и 19 по две премии
   }
   const shots=p.clips.filter(c=>c.kind==='frame'&&c.start.utteranceId==='OSCAR.NY-INTRO.1');
   assert.deepEqual(shots.map(c=>c.assetId),['cable_tunnel','ram_tree','ny_vault','santa_fax'].map(k=>'image:ny.cyber_'+k));
@@ -97,12 +98,12 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   }
   assert.equal(end,film.utteranceRanges(p,'NY-INTRO')[0].end);
   assert.ok(p.utterances.every(u=>(!u.audioAssetId || (hasVoice(p,u) && u.audioTextHash===u.textHash)) && u.text.trim() && u.words.length && u.duration>0));
-  for(const score of [0,1,2,3]){
-    const ending=score>=2?'NY-END-GOOD':score===1?'NY-END-NEUTRAL':'NY-END-BAD';
+  for(let score=0;score<=16;score++){
+    const ending=score>=10?'NY-END-GOOD':score===9?'NY-END-NEUTRAL':'NY-END-BAD';
     const timeline=film.viewerTimeline(p,score);
-    assert.deepEqual(timeline.chapters.slice(-11).map(c=>c.stopId??c.id),['NY-PORTRAIT','NY-R21','NY-R22','NY-R23','NY-SCORE-'+score,ending,'NY-TOAST','NY-TOLYA','NY-WISH','NY-CREDITS','NY-POST']);
+    assert.deepEqual(timeline.chapters.slice(-24).map(c=>c.stopId??c.id),['NY-PORTRAIT',...film.scoredStops(p).map(s=>s.id),'NY-SCORE-'+score,ending,'NY-TOAST','NY-TOLYA','NY-WISH','NY-CREDITS','NY-POST']);
     assert.deepEqual(p.sequence.filter((n,i)=>n.scoreFor!==undefined&&timeline.routeDurations[i]>0).map(n=>n.scoreFor),[score]);
-    assert.equal(film.projectEnding(p,score,3),ending);
+    assert.equal(film.projectEnding(p,score,16),ending);
     assert.deepEqual(film.viewerTimeline(p,score).chapters.filter(c=>film.isEnding(c.id)).map(c=>c.id),[ending]);
   }
 });

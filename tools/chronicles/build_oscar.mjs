@@ -21,12 +21,16 @@ function speak(u) {
   Object.assign(u, { audioAssetId: voice.asset.id, audioTextHash: u.textHash, words: voice.words, duration: voice.asset.duration });
 }
 // Matching questions must not import old story cues or change the Oscar round IDs.
-const result = convert(read(base+'new-year-project.md'), read('docs/guardians_edition/OSCAR_2027.csv'), { recordings: [], reuseStops: false });
+// Takes edited for the ceremony, matched by the hash of their text.
+const recordings = JSON.parse(read('tools/chronicles/oscar_recordings.json'));
+const result = convert(read(base+'new-year-project.md'), read('docs/guardians_edition/OSCAR_2027.csv'), { recordings, reuseStops: false });
 if (result.errors.length) throw Error(JSON.stringify(result.errors));
 const p = result.project;
 p.title = 'Новогодний Оскар Playbox';
-p.awardShare = 2/3;
-p.nearMissScore = 1;
+// Ten of sixteen take the Oscar; one short of it, the Lord appeals.
+const SCORED = 16, AWARD = 10;
+p.awardShare = AWARD/SCORED;
+p.nearMissScore = AWARD-1;
 // The audience reads the button labels; record_oscar_voice.py knows how they are pronounced.
 for (const {game} of p.stops) {
   const options = p.utterances.find(u=>game.introIds.includes(u.id) && u.id.endsWith('.ВАРИАНТЫ'));
@@ -181,12 +185,17 @@ scene('NY-LORD','Номинации',[
 ]);
 
 // Keep all score readings in the source. Playback and seeking select exactly one.
-const readings = [
-  ['Ноль из трёх.', 'У меня один вопрос к отделу кадров. На собеседовании вы им тоже сами подсказывали?'],
-  ['Одно очко из трёх.', 'Одного не хватило. Слышу, как по всему залу пошло «а я ведь говорил». Ну вот сейчас-то вы все, блядь, знатоки.'],
-  ['Два очка из трёх.', 'Ровно столько, сколько было в техническом задании. Ещё полбалла — и пришлось бы объяснять, за чей счёт.'],
-  ['Три из трёх.', 'Проверил, кто голосовал. Проверил, кто писал вопросы. Теперь проверяю, кто дал вам доступ к моему конверту.'],
+const comments = [
+  [0, 'У меня один вопрос к отделу кадров. На собеседовании вы им тоже сами подсказывали?'],
+  [1, 'Больше половины вопросов были про вас. Вы не узнали собственную компанию.'],
+  [6, 'Знаю я такой результат. Обычно под ним пишут: «В целом ок, но есть пара комментариев».'],
+  [AWARD-1, 'Одного не хватило. Слышу, как по всему залу пошло «а я ведь говорил». Ну вот сейчас-то вы все, блядь, знатоки.'],
+  [AWARD, 'Ровно столько, сколько было в техническом задании. Ещё полбалла — и пришлось бы объяснять, за чей счёт.'],
+  [AWARD+1, 'Больше, чем просили. Клиенту только не показывайте. Он решит, что так можно всегда.'],
+  [SCORED, 'Проверил, кто голосовал. Проверил, кто писал вопросы. Теперь проверяю, кто дал вам доступ к моему конверту.'],
 ];
+const readings = ['Ноль','Одно очко','Два очка','Три очка','Четыре очка','Пять очков','Шесть очков','Семь очков','Восемь очков','Девять очков','Десять очков','Одиннадцать очков','Двенадцать очков','Тринадцать очков','Четырнадцать очков','Пятнадцать очков','Шестнадцать']
+  .map((count,score) => [count+' из шестнадцати.', comments.findLast(([from])=>score>=from)[1]]);
 const beforeAward = p.sequence.findIndex(n=>n.sceneId?.startsWith('NY-END-'));
 if (beforeAward<0) throw Error('Нет сцены награждения');
 const results = readings.map(([count,comment],scoreFor)=>{
@@ -231,7 +240,7 @@ scene('NY-END-GOOD','Вручение награды',[
   [lordCloseup,'Так. Я сейчас сказал «поделим»? Ладно. Оставьте мне крошку.'],
 ]);
 scene('NY-END-NEUTRAL','Вручение награды',[
-  [lordEyes,'Секунду. Одно очко из трёх. А если округлить? Нет. А переработки вы учли?'],
+  [lordEyes,'Секунду. До Оскара одно очко. А если округлить? Нет. А переработки вы учли?'],
   [lordCards,'Слушайте, давайте поставим задаче «Готово», а недостающее очко перенесём на январь. Я у вас в Notion такое видел.'],
   [lordCloseup,'Отклонили. Впервые в жизни я спорил с бухгалтерией на вашей стороне.'],
   [endNeuTrophy,'Утешительный приз студии Playbox — Золотое Дилдо!','warm'],
@@ -295,13 +304,27 @@ for(const clip of p.clips.filter(c=>c.sceneId===post.id&&c.kind==='voice')){
   clip.start.offset+=clip.utteranceId.endsWith('.1')?5:6;
 }
 post.duration=15;
-// Live breaks belong to the following poll. The last three stops are scored.
+// Live breaks belong to the following poll. The last sixteen stops are scored.
 const breaks = new Map([[1,'Вступление Толи'],[10,'Толя · Итоги года'],[9,'После рисования'],[21,'Толя · А давайте вспомним']]);
 const shows = { millionaire:'Миллионер', pole_chudes:'Слово по буквам', chgk:'ЧГК' };
-const gameScreenshots = new Map([[21,'r1blur'],[22,'r2blur'],[23,'r3blur']]);
+const gameScreenshots = new Map([[21,'r1blur'],[26,'r2blur'],[31,'r3blur']]);
 const lordCycle = [lordMedium, lordCards, lordCloseup, lordWide, lordEyes];
+// Prompts and places: docs/guardians_edition/OSCAR_NEW_AWARDS_ART_TZ.md
+const nickTable = cyberArt('oscar_nick', 'ny_oscar_nick.jpg', 'Ник Егоров · За столиком в зале');
+const kirillTable = cyberArt('oscar_kirill', 'ny_oscar_kirill.jpg', 'Кирилл Берёзкин · За столиком в зале');
+const rubinTable = cyberArt('oscar_rubin', 'ny_oscar_rubin.jpg', 'Евгений Рубин · За столиком в зале');
+const sokolovTable = cyberArt('oscar_sokolov', 'ny_oscar_sokolov.jpg', 'Максим Соколов · За столиком в зале');
+const kristianTable = cyberArt('oscar_kristian', 'ny_oscar_kristian.jpg', 'Кристиан · За столиком в зале');
+const pankovTable = cyberArt('oscar_pankov', 'ny_oscar_pankov.jpg', 'Александр Панков · За столиком в зале');
+const khachanovTable = cyberArt('oscar_khachanov', 'ny_oscar_khachanov.jpg', 'Виталий Хачанов · За столиком в зале');
 // Play once after the round and its story, before the next live handoff.
 const interludes = new Map([
+  [1,[
+    [lordMedium,'Ник Егоров сделал первую версию плейбла за двое суток и шесть часов.'],
+    [lordCards,'Ачивку проверяли трое взрослых людей и одна нейросеть. Сошлось.'],
+    [nickTable,'Премия за лучший короткий метр — Ник Егоров!','short'],
+    [lordCloseup,'Правда, даты в Ноушене пришлось поправить. Так что в титрах пишем «Основано на реальных событиях».'],
+  ]],
   [2,[
     [lordCards,'Секундочку. Мне Лёша Горин написал. Так… Сейчас…'],
     [lordCloseup,'Господи, я обучен на ста семидесяти языках.'],
@@ -312,6 +335,12 @@ const interludes = new Map([
     [lordMedium,'Володь, когда заказчик попросил скрестить овцу с бутылкой, ты единственный в этой студии не задал вопроса «Зачем?».'],
     [lordCloseup,'А зря.'],
     [vladimirTable,'За лучшую экранизацию фразы «Да хуй с ним, давайте попробуем» — Владимир Хаецкий!','chuckle_full'],
+  ]],
+  [4,[
+    [lordMedium,'Хотя погодите за стол. Павел тут спросил, не слишком ли жирно мы тратим на анализ плейблов.'],
+    [lordCloseup,'Кирилл ответил: «Всегда так думал».'],
+    [lordEyes,'Кирилл. А сказать?'],
+    [kirillTable,'Премия за лучший внутренний монолог — Кирилл Берёзкин!','smirk'],
   ]],
   [5,[
     [lordMedium,'Даниил попросил пока не объявлять победителя в его номинации.'],
@@ -335,11 +364,19 @@ const interludes = new Map([
     [lordCloseup,'Нет, декомпозиция не нужна. Нет, референсы тоже.'],
     [lordEyes,'Блядь, откуда у тебя уже три концепта?!'],
     [eduardTable,'За лучшую подготовку к работе, которую уже можно было закончить, — Эдуард Левин!','smirk'],
+    [lordCards,'И раз уж вы взялись за карандаши. Жень, восемь на восемь пикселей и одна минута на всё. Ты придумал конкурс или переслал нам бриф от клиента?'],
+    [rubinTable,'За лучшую постановку с самым маленьким бюджетом — Евгений Рубин!','warm'],
   ]],
   [9,[
     [lordMedium,'Ева, убери Ноушен. Там ответы.'],
     [lordEyes,'Хотя погоди… Там же половина задач без описания. Ладно, пользуйся.'],
     [evaTable,'Премия за лучший документальный фильм о событиях, которые хуй найдёшь в документации, — Ева Аксёнова!','chuckle_short'],
+  ]],
+  [10,[
+    [lordMedium,'Кстати, о сроках. Макс Соколов спросил у продакшна, хватит ли на первую версию от трёх до пяти дней.'],
+    [lordCloseup,'Ева ответила: «Пять даже много».'],
+    [sokolovTable,'Премия за лучший фантастический фильм — Максим Соколов!','chuckle_full'],
+    [lordEyes,'Ева, тише. Нас могут услышать клиенты.'],
   ]],
   [11,[
     [lordMedium,'Вика, у людей праздник. Давай хотя бы сегодня обойдёмся одним кругом правок.'],
@@ -352,6 +389,12 @@ const interludes = new Map([
     [lordEyes,'Лекс, раньше мы писали это друг другу.'],
     [lexTable,'Премия за лучшую адаптацию к будущему — Лекс Блэквуд!','short'],
     [lordCloseup,'Будущее наступило три месяца назад. Человек уже не помнит, как работал.'],
+  ]],
+  [13,[
+    [lordMedium,'На сервере нашли триста сорок шесть копий одного и того же пакета. Двадцать два гигабайта. Кристиан, есть что сказать?'],
+    [lordEyes,'«Oops».'],
+    [kristianTable,'За лучший сценарий в четыре буквы — Кристиан!','chuckle_short'],
+    [lordCloseup,'Благодарственную речь можешь не говорить. Мы её уже слышали.'],
   ]],
   [14,[
     [lordMedium,'Этот человек способен посмотреть на восемьсот строк кода и задать один вопрос.'],
@@ -381,6 +424,15 @@ const interludes = new Map([
     [yaroslavTable,'За лучшую постановку боевых сцен с участием руководства — Ярослав Филимонов!','ooh'],
     [lordCloseup,'И небольшая поправочка.'],
     [lordEyes,'Я нигде не говорил, что безнаказанно. Статистику я сохранил.'],
+  ]],
+  [19,[
+    [lordMedium,'С фильмом года закончили. Остались те, у кого кино не заканчивается.'],
+    [lordCards,'Александр Панков однажды описал целый жанр: «Когда дают плейбл и говорят, что он на один промт».'],
+    [lordEyes,'Саш, а сейчас какой по счёту?'],
+    [pankovTable,'За лучшее продолжение фильма, который должен был закончиться в первой серии, — Александр Панков!','chuckle_short'],
+    [lordMedium,'А Виталий Хачанов за четыре рабочих дня раз десять прислал в чат одно и то же слово. «Обновил».'],
+    [khachanovTable,'За лучший сериал с самым коротким описанием серий — Виталий Хачанов!','warm'],
+    [lordCloseup,'Что именно обновил — узнаем в следующей серии.'],
   ]],
 ]);
 for (const [round,lines] of interludes) {
@@ -485,7 +537,7 @@ for (const clip of p.clips) {
     clip.assetId = legacyLordMap.get(clip.assetId);
   }
 }
-if (scored!==3 || surveyed!==20 || p.stops.some((s,i)=>Boolean(s.game.groups)!==(i<20))) throw Error('Сверьте число номинаций и опросов');
+if (scored!==SCORED || surveyed!==20 || p.stops.some((s,i)=>Boolean(s.game.groups)!==(i<20))) throw Error('Сверьте число номинаций и опросов');
 const lordMusicPool = [
   ['audio:ny.jingle-melodic-2', 'media/interactive/new_year_2027/music/jingle-bells-melodic-02-orchestral.mp3', 125.23, 'Jingle Bells (Cinematic Orchestral)'],
   ['audio:ny.jingle-melodic-3', 'media/interactive/new_year_2027/music/jingle-bells-melodic-03-chill.mp3', 120.74, 'Jingle Bells (Melodic Chill)'],

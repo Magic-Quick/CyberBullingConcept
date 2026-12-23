@@ -1,7 +1,7 @@
 // The questions table as people really send it: Google Sheets or Excel, «;» or «,», BOM, Windows-1251,
 // line breaks inside cells. Returns clean rows, or errors a person can act on, never both.
 
-export const MAX_QUESTIONS = 32;
+export const MAX_QUESTIONS = 36;
 // Longer texts do not fit a 360×640 remote without scrolling.
 export const MAX_QUESTION = 220;
 export const MAX_OPTION = 80;
