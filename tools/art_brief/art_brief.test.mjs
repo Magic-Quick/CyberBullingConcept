@@ -6,6 +6,7 @@ import path from 'node:path';
 import { parseMarkdown } from '../chronicles/apply_questions.mjs';
 import { buildSections, pictureName } from './build.mjs';
 import { AUTHORS, makeComment } from './comments.mjs';
+import { makeVariant, fileName, imageType } from './variants.mjs';
 import { createStore } from './store.mjs';
 
 const read = file => fs.readFileSync(new URL('../../' + file, import.meta.url), 'utf8');
@@ -48,4 +49,14 @@ test('comments are checked and kept', () => {
   for (const author of AUTHORS) createStore(file).add({ author, text: ' Темнее ', shot: 's' });
   assert.deepEqual(createStore(file).list().map(c => [c.author, c.text]), AUTHORS.map(a => [a, 'Темнее']));
   fs.rmSync(dir, { recursive: true });
+});
+
+test('only real pictures are accepted, whatever the file is called', () => {
+  const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 0]);
+  const v = makeVariant({ author: 'Толя', shot: '../NY-X/frame' }, png, '12345678-aaaa', 'now');
+  assert.equal(v.type, 'png');
+  assert.equal(fileName(v), '.._NY-X_frame-12345678.png');
+  assert.equal(imageType(new TextEncoder().encode('<svg onload="x">')), null);
+  assert.throws(() => makeVariant({ author: 'Толя', shot: 's' }, new TextEncoder().encode('<html>'), 'i', 'n'), /PNG/);
+  assert.throws(() => makeVariant({ author: 'Лорд', shot: 's' }, png, 'i', 'n'), /имени/);
 });

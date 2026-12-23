@@ -1,8 +1,12 @@
 // Shared comments (tools/art_brief/cloud), used on the site and locally alike.
 // Empty: comments go to the local server that serves this page.
-const CLOUD = 'https://playbox-art-comments.yber-ulling-oncept.workers.dev';
+// On a local page ?api=http://127.0.0.1:PORT points at a test server.
+const local = ['127.0.0.1', 'localhost'].includes(location.hostname);
+const CLOUD = local && new URLSearchParams(location.search).get('api') || 'https://playbox-art-comments.yber-ulling-oncept.workers.dev';
 const API = CLOUD + '/api/art-comments';
-const online = Boolean(CLOUD) || ['127.0.0.1', 'localhost'].includes(location.hostname);
+const VARIANTS = CLOUD + '/api/art-variants';
+const MAX_BYTES = 15 * 1024 * 1024;
+const online = Boolean(CLOUD) || local;
 const AUTHORS = ['Артём', 'Владимир', 'Толя', 'Данил', 'Евгений'];
 const WHO = 'playbox.artBrief.author';
 
@@ -19,34 +23,159 @@ const remember = name => { try { localStorage.setItem(WHO, name); } catch { /* t
 const strip = $('#strip');
 const shots = new Map();
 let comments = [];
+let variants = [];
 let filter = 'all';
 
+const url = v => VARIANTS + '/' + v.id;
+
+// The frame, the arrows over it and the form for one's own picture.
 function picture(shot) {
   const figure = el('figure', 'picture');
-  if (shot.image) {
-    const link = el('a', 'frame');
-    link.href = shot.image.file;
-    link.target = '_blank';
-    link.title = 'Открыть картинку целиком';
-    const img = el('img');
-    img.loading = 'lazy';
-    img.width = shot.image.width;
-    img.height = shot.image.height;
-    img.alt = (shot.status === 'sketch' ? 'Набросок кадра ' : 'Кадр ') + shot.n + (shot.label ? ': ' + shot.label : '');
-    img.src = link.href;
-    link.append(img);
-    figure.append(link);
-  } else figure.append(el('div', 'frame black', 'Чёрный экран'));
   const caption = el('figcaption');
   const num = el('a', 'num', 'Кадр ' + shot.n);
   num.href = '#' + encodeURIComponent(shot.id);
   num.title = 'Ссылка на этот кадр';
-  caption.append(num);
-  if (shot.status === 'sketch') caption.append(el('span', 'badge', 'Набросок, нужен арт'));
-  if (shot.label) caption.append(el('span', '', shot.label));
-  if (shot.status === 'overlay') caption.append(el('span', '', 'Скриншот поверх кадра «' + shot.under + '»'));
-  figure.append(caption);
-  return figure;
+  const about = el('span', 'about');
+  caption.append(num, about);
+  if (!shot.image) {
+    figure.append(el('div', 'frame black', 'Чёрный экран'), caption);
+    return { figure, setVariants() {} };
+  }
+
+  const viewer = el('div', 'viewer');
+  const link = el('a', 'frame');
+  link.target = '_blank';
+  link.title = 'Открыть картинку целиком';
+  const img = el('img');
+  img.loading = 'lazy';
+  link.append(img);
+  const arrow = (className, label, step) => {
+    const button = el('button', 'arrow ' + className);
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    button.addEventListener('click', () => { at = (at + step + mine.length + 1) % (mine.length + 1); show(); });
+    return button;
+  };
+  const counter = el('span', 'counter');
+  counter.setAttribute('role', 'status');
+  const controls = [arrow('prev', 'Предыдущая картинка', -1), arrow('next', 'Следующая картинка', 1), counter];
+  viewer.append(link, ...controls);
+  figure.append(viewer, caption);
+
+  let mine = [];
+  let at = 0; // 0 is the picture from the game, then the proposed ones
+  function show() {
+    const v = mine[at - 1];
+    const src = v ? url(v) : shot.image.file;
+    if (img.getAttribute('src') !== src) img.src = src;
+    link.href = src;
+    img.alt = v ? 'Вариант ' + at + ' для кадра ' + shot.n + ', автор ' + v.author
+      : (shot.status === 'sketch' ? 'Набросок кадра ' : 'Кадр ') + shot.n + (shot.label ? ': ' + shot.label : '');
+    for (const control of controls) control.hidden = !mine.length;
+    counter.textContent = (at + 1) + ' из ' + (mine.length + 1);
+    viewer.classList.toggle('proposed', Boolean(v));
+    about.replaceChildren();
+    if (v) {
+      const save = el('a', 'save', 'Скачать оригинал');
+      save.href = url(v) + '?download';
+      about.append(el('span', 'badge offer', 'Вариант ' + at + ' · ' + v.author), save);
+    } else {
+      if (shot.status === 'sketch') about.append(el('span', 'badge', 'Набросок, нужен арт'));
+      if (shot.label) about.append(el('span', '', shot.label));
+      if (shot.status === 'overlay') about.append(el('span', '', 'Скриншот поверх кадра «' + shot.under + '»'));
+    }
+  }
+  function setVariants(next, focusId) {
+    const current = focusId ?? mine[at - 1]?.id;
+    mine = next;
+    at = mine.findIndex(v => v.id === current) + 1;
+    show();
+  }
+  show();
+  if (shot.status === 'sketch' && CLOUD) figure.append(offer(shot, setVariants));
+  return { figure, setVariants };
+}
+
+function authorPicker() {
+  const who = el('fieldset', 'who');
+  who.append(el('legend', '', 'От чьего имени'));
+  for (const name of AUTHORS) {
+    const label = el('label');
+    const radio = el('input');
+    Object.assign(radio, { type: 'radio', name: 'author', value: name, required: true });
+    label.append(radio, el('span', '', name));
+    who.append(label);
+  }
+  return who;
+}
+function pickRemembered(form) {
+  const known = [...form.elements.author].find(r => r.value === remembered());
+  if (known) known.checked = true;
+}
+
+function offer(shot, setVariants) {
+  const box = el('div', 'talk offer-box');
+  const open = el('button', 'open-offer', 'Предложить свой арт');
+  open.type = 'button';
+  const form = el('form');
+  form.hidden = true;
+  const pick = el('label', 'file');
+  const input = el('input');
+  Object.assign(input, { type: 'file', name: 'file', accept: 'image/png,image/jpeg,image/webp', required: true });
+  const preview = el('img', 'preview');
+  preview.alt = 'Выбранная картинка';
+  preview.hidden = true;
+  const hint = el('span', 'hint', 'PNG, JPG или WebP до 15 МБ, лучше 16:9');
+  pick.append(el('strong', '', 'Картинка'), input, hint);
+  const actions = el('div', 'actions');
+  const send = el('button', 'send', 'Загрузить');
+  const cancel = el('button', '', 'Отмена');
+  cancel.type = 'button';
+  actions.append(send, cancel);
+  const error = el('p', 'error');
+  error.setAttribute('role', 'alert');
+  error.hidden = true;
+  form.append(authorPicker(), pick, preview, actions, error);
+
+  const fail = text => { error.textContent = text; error.hidden = !text; };
+  const clearPreview = () => { if (preview.src) URL.revokeObjectURL(preview.src); preview.removeAttribute('src'); preview.hidden = true; };
+  const close = () => { form.hidden = true; open.hidden = false; form.reset(); clearPreview(); fail(''); open.focus(); };
+  open.addEventListener('click', () => { form.hidden = false; open.hidden = true; pickRemembered(form); input.focus(); });
+  cancel.addEventListener('click', close);
+  const tooBig = file => file.size > MAX_BYTES && 'Картинка больше 15 МБ. Уменьшите её или сохраните в JPG.';
+  input.addEventListener('change', () => {
+    clearPreview();
+    const file = input.files[0];
+    fail(file && tooBig(file) || '');
+    if (file) { preview.src = URL.createObjectURL(file); preview.hidden = false; }
+  });
+  preview.addEventListener('error', () => { preview.hidden = true; fail('Этот файл не открывается как картинка. Нужен PNG, JPG или WebP.'); });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const file = input.files[0];
+    if (tooBig(file)) return fail(tooBig(file));
+    fail('');
+    send.disabled = cancel.disabled = true;
+    send.textContent = 'Загружаю…';
+    try {
+      const author = form.elements.author.value;
+      const body = new FormData();
+      for (const [key, value] of Object.entries({ shot: shot.id, author, quote: quoteOf(shot), image: shot.source, file })) body.append(key, value);
+      const { variant } = await request({ method: 'POST', body }, VARIANTS);
+      remember(author);
+      variants = [...variants.filter(v => v.id !== variant.id), variant];
+      setVariants(variants.filter(v => v.shot === shot.id), variant.id);
+      close();
+      showComments();
+    } catch (cause) {
+      fail('Картинка не загружена. ' + cause.message);
+    } finally {
+      send.disabled = cancel.disabled = false;
+      send.textContent = 'Загрузить';
+    }
+  });
+  box.append(open, form);
+  return box;
 }
 
 function commentCard(comment, moved) {
@@ -72,15 +201,7 @@ function talk(shot) {
   open.hidden = !online;
   const form = el('form');
   form.hidden = true;
-  const who = el('fieldset', 'who');
-  who.append(el('legend', '', 'От чьего имени'));
-  for (const name of AUTHORS) {
-    const label = el('label');
-    const radio = el('input');
-    Object.assign(radio, { type: 'radio', name: 'author', value: name, required: true });
-    label.append(radio, el('span', '', name));
-    who.append(label);
-  }
+  const who = authorPicker();
   const text = el('textarea');
   Object.assign(text, { required: true, maxLength: 2000, placeholder: 'Что поменять или нарисовать в этом кадре' });
   text.setAttribute('aria-label', 'Комментарий к кадру ' + shot.n);
@@ -97,8 +218,7 @@ function talk(shot) {
   const toggle = shown => { form.hidden = !shown; open.hidden = shown; error.hidden = true; };
   open.addEventListener('click', () => {
     toggle(true);
-    const known = [...form.elements.author].find(r => r.value === remembered());
-    if (known) known.checked = true;
+    pickRemembered(form);
     text.focus();
   });
   cancel.addEventListener('click', () => { toggle(false); open.focus(); });
@@ -127,9 +247,9 @@ function talk(shot) {
   return { box, list };
 }
 
-async function request(options) {
+async function request(options, address = API) {
   let response;
-  try { response = await fetch(API, { cache: 'no-store', ...options }); }
+  try { response = await fetch(address, { cache: 'no-store', ...options }); }
   catch { throw Error('Нет связи с сервером комментариев.'); }
   const data = await response.json().catch(() => null);
   if (!data?.ok) throw Error(data?.error && response.status === 400 ? data.error : 'Сервер комментариев не отвечает. Если страница открыта локально, перезапустите локальный сервер игры.');
@@ -143,6 +263,14 @@ function showComments() {
     const target = shots.get(comment.shot);
     if (target) target.list.append(commentCard(comment, comment.quote !== quoteOf(target.shot)));
     else orphans.push(commentCard(comment, true));
+  }
+  for (const [id, { setVariants }] of shots) setVariants(variants.filter(v => v.shot === id));
+  for (const v of variants.filter(v => !shots.has(v.shot))) {
+    const card = commentCard({ ...v, text: '' }, true);
+    const save = el('a', 'save', 'Скачать предложенный арт');
+    save.href = url(v) + '?download';
+    card.lastChild.replaceWith(save);
+    orphans.push(card);
   }
   $('#orphans').hidden = !orphans.length;
   $('#orphans .comments').replaceChildren(...orphans);
@@ -161,7 +289,7 @@ function applyFilter() {
     button.querySelector('b').textContent = all.filter(match[button.dataset.filter]).length;
   }
   // Never hide a comment that is being written.
-  for (const s of all) s.row.hidden = !match[filter](s) && s.row.querySelector('form').hidden;
+  for (const s of all) s.row.hidden = !match[filter](s) && [...s.row.querySelectorAll('form')].every(f => f.hidden);
   for (const scene of strip.querySelectorAll('.scene')) scene.hidden = !scene.querySelector('.shot:not([hidden])');
   $('#none').hidden = all.some(s => !s.row.hidden);
 }
@@ -173,11 +301,11 @@ function notice(text) {
 
 async function refresh() {
   try {
-    const next = (await request()).comments;
+    const [next, offered] = await Promise.all([request().then(r => r.comments), CLOUD ? request({}, VARIANTS).then(r => r.variants) : []]);
     notice('');
-    if (JSON.stringify(next) !== JSON.stringify(comments)) { comments = next; showComments(); }
+    if (JSON.stringify([next, offered]) !== JSON.stringify([comments, variants])) { comments = next; variants = offered; showComments(); }
   } catch (cause) {
-    notice('Комментарии сейчас недоступны. ' + cause.message);
+    notice('Комментарии и варианты арта сейчас недоступны. ' + cause.message);
   }
 }
 
@@ -202,9 +330,10 @@ async function start() {
       if (!shot.lines.length) speech.append(el('p', 'silent', 'Без слов. Кадр держится на экране.'));
       const { box, list } = talk(shot);
       speech.append(box);
-      row.append(picture(shot), speech);
+      const { figure, setVariants } = picture(shot);
+      row.append(figure, speech);
       scene.append(row);
-      shots.set(shot.id, { shot, row, list });
+      shots.set(shot.id, { shot, row, list, setVariants });
     }
     strip.append(scene);
   }

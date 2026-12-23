@@ -211,9 +211,9 @@
     },
     {
      "id": "OSCAR.NY-LORD.6.frame",
-     "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "status": "sketch",
+     "source": "sb_personal_voron.svg",
+     "label": "",
      "lines": [
       {
        "note": "",
@@ -222,7 +222,7 @@
      ],
      "n": 12,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/sb_personal_voron-59f0fe68.svg",
       "width": 1280,
       "height": 720
      }
@@ -290,8 +290,8 @@
     {
      "id": "OSCAR.NY-R1-HAND.3.frame",
      "status": "ready",
-     "source": "ny_oscar_tolya.jpg",
-     "label": "Анатолий Щербаков · На сцене",
+     "source": "ny_oscar_tolya_table.jpg",
+     "label": "Анатолий Щербаков · За столиком в зале",
      "lines": [
       {
        "note": "",
@@ -300,7 +300,7 @@
      ],
      "n": 16,
      "image": {
-      "file": "art-brief/ny_oscar_tolya-1e9664c0.webp",
+      "file": "art-brief/ny_oscar_tolya_table-e2d572b0.webp",
       "width": 1280,
       "height": 720
      }
@@ -571,9 +571,9 @@
     },
     {
      "id": "OSCAR.NY-PERSONAL-3.3.frame",
-     "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "status": "sketch",
+     "source": "sb_personal_vladimir.svg",
+     "label": "",
      "lines": [
       {
        "note": "",
@@ -582,7 +582,7 @@
      ],
      "n": 27,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/sb_personal_vladimir-99894162.svg",
       "width": 1280,
       "height": 720
      }
@@ -743,9 +743,9 @@
     },
     {
      "id": "OSCAR.NY-PERSONAL-5.3.frame",
-     "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "status": "sketch",
+     "source": "sb_personal_daniil.svg",
+     "label": "",
      "lines": [
       {
        "note": "",
@@ -754,7 +754,7 @@
      ],
      "n": 33,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/sb_personal_daniil-b4552154.svg",
       "width": 1280,
       "height": 720
      }
@@ -865,9 +865,9 @@
     },
     {
      "id": "OSCAR.NY-PERSONAL-6.3.frame",
-     "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "status": "sketch",
+     "source": "sb_personal_ivan.svg",
+     "label": "",
      "lines": [
       {
        "note": "",
@@ -876,7 +876,7 @@
      ],
      "n": 38,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/sb_personal_ivan-836e2c64.svg",
       "width": 1280,
       "height": 720
      }
@@ -1574,9 +1574,9 @@
     },
     {
      "id": "OSCAR.NY-PERSONAL-12.3.frame",
-     "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "status": "sketch",
+     "source": "sb_personal_lex.svg",
+     "label": "",
      "lines": [
       {
        "note": "",
@@ -1585,7 +1585,7 @@
      ],
      "n": 67,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/sb_personal_lex-585e7a8e.svg",
       "width": 1280,
       "height": 720
      }
@@ -1782,9 +1782,9 @@
     },
     {
      "id": "OSCAR.NY-PERSONAL-14.4.frame",
-     "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "status": "sketch",
+     "source": "sb_personal_pavel.svg",
+     "label": "",
      "lines": [
       {
        "note": "",
@@ -1793,7 +1793,7 @@
      ],
      "n": 75,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/sb_personal_pavel-b5158cb6.svg",
       "width": 1280,
       "height": 720
      }
@@ -1868,9 +1868,9 @@
     },
     {
      "id": "OSCAR.NY-PERSONAL-15.2.frame",
-     "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "status": "sketch",
+     "source": "sb_personal_artem.svg",
+     "label": "",
      "lines": [
       {
        "note": "",
@@ -1879,7 +1879,7 @@
      ],
      "n": 78,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/sb_personal_artem-ac46293b.svg",
       "width": 1280,
       "height": 720
      }
@@ -1990,9 +1990,9 @@
     },
     {
      "id": "OSCAR.NY-PERSONAL-16.3.frame",
-     "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "status": "sketch",
+     "source": "sb_personal_misha.svg",
+     "label": "",
      "lines": [
       {
        "note": "",
@@ -2001,7 +2001,7 @@
      ],
      "n": 83,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/sb_personal_misha-148fa369.svg",
       "width": 1280,
       "height": 720
      }
@@ -2199,8 +2199,8 @@
     {
      "id": "OSCAR.NY-PERSONAL-18.1.frame",
      "status": "ready",
-     "source": "ny_oscar_lord_medium.jpg",
-     "label": "ИИ-Лорд · Средний план на троне",
+     "source": "ny_oscar_lord_arena_beating.jpg",
+     "label": "Файтинг Ярослава · ИИ-Лорд, Мамусин и Горин на арене",
      "lines": [
       {
        "note": "",
@@ -2209,16 +2209,16 @@
      ],
      "n": 91,
      "image": {
-      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "file": "art-brief/ny_oscar_lord_arena_beating-9e2a842f.webp",
       "width": 1280,
       "height": 720
      }
     },
     {
      "id": "OSCAR.NY-PERSONAL-18.2.frame",
-     "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "status": "sketch",
+     "source": "sb_personal_yaroslav.svg",
+     "label": "",
      "lines": [
       {
        "note": "",
@@ -2227,7 +2227,7 @@
      ],
      "n": 92,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/sb_personal_yaroslav-9a50eb0d.svg",
       "width": 1280,
       "height": 720
      }

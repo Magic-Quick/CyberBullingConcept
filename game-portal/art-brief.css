@@ -65,3 +65,24 @@
 
 /* Onest carries both alphabets; Body draws Latin letters visibly thinner. */
 .brief, .brief button, .talk textarea { font-family: Onest, Arial, sans-serif; }
+
+/* Proposed pictures */
+.viewer { position: relative; }
+.viewer.proposed .frame { border: 2px solid #56b4e9; }
+.brief .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; padding: 0; border-radius: 50%; background: rgba(6, 3, 13, .82); border: 1px solid rgba(255, 255, 255, .45); }
+.brief .arrow:hover { background: #2a2338; }
+.arrow.prev { left: 12px; }
+.arrow.next { right: 12px; }
+.arrow::before { content: ''; position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; border: solid #fff; border-width: 3px 3px 0 0; transform: translate(-70%, -50%) rotate(45deg); }
+.arrow.prev::before { transform: translate(-30%, -50%) rotate(225deg); }
+.counter { position: absolute; right: 12px; bottom: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(6, 3, 13, .82); font-size: 14px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.about { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.comment p.about { display: block; }
+.badge.offer { background: #56b4e9; color: #041420; }
+.save { color: #fff; }
+.offer-box { margin-top: 14px; }
+.file { display: grid; gap: 8px; font-size: 15px; }
+.file input { width: 100%; font: 15px Onest, Arial, sans-serif; color: var(--muted); }
+.file input::file-selector-button { font: 500 15px Onest, Arial, sans-serif; color: #fff; background: rgba(255, 255, 255, .12); border: 0; border-radius: 30px; padding: 10px 16px; margin-right: 12px; cursor: pointer; }
+.file .hint { font-size: 14px; }
+.preview { display: block; max-width: 100%; max-height: 240px; border-radius: 12px; margin-top: 12px; }
