@@ -69,7 +69,7 @@ const stageBg = document.getElementById('stageBg');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar126';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=sleigh1';
 const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=oscar79';
 // The test page (split_test.html) must not touch the save of the real game.
 const TEST = new URLSearchParams(location.search).get('room') === 'oscar-local' ? '_test' : '';

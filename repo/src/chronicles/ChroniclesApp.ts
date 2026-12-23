@@ -435,7 +435,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V125':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V126':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -523,10 +523,12 @@ export class ChroniclesApp {
   }
   /** Looping Lord-on-a-sleigh splash behind the overlay button. */
   private showSleighVideo():void{
+    // From the page's own address: the published copy has a <base> that points elsewhere.
+    const art=(name:string)=>new URL('../../interactive_game/shared/theme-newyear/'+name,location.href).href;
     const video=document.createElement('video');
     video.className='intro-sleigh-video';
-    video.src='../../interactive_game/shared/theme-newyear/intro-sleigh-loop.mp4?v=ny83';
-    video.poster='../../interactive_game/shared/theme-newyear/intro-sleigh-poster.jpg?v=ny83';
+    video.src=art('intro-sleigh-loop.mp4?v=ny83');
+    video.poster=art('intro-sleigh-poster.jpg?v=ny83');
     video.autoplay=true;video.loop=true;video.muted=true;video.playsInline=true;video.preload='auto';
     this.overlay.prepend(video);
     this.overlay.classList.add('sleigh-splash');
