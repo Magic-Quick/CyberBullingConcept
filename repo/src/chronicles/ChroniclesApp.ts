@@ -19,7 +19,7 @@ import { ChroniclesTransport } from './ChroniclesTransport';
 import { MovieOpening } from './MovieOpening';
 import { MovieKaraoke } from './MovieKaraoke';
 import { viewerShortcut } from './viewerShortcuts';
-import { MovieApp } from '../MovieApp';
+import * as filmSounds from '../filmSounds';
 import { AudioTrackAnalyzer } from '../AudioTrackAnalyzer';
 import { getAudioUrl } from '../assetsManager';
 import { SFX } from '../SoundEffects';
@@ -317,8 +317,8 @@ export class ChroniclesApp {
   private feedbackAnimations:Animation[]=[];
   private baselineMusic:Clip[]=[];
   private baselineOpenings=new Map<string,OpeningConfig>();
-  private selectedDread=MovieApp.DREAD_OPTIONS[0].key;
-  private selectedPeace=MovieApp.PEACE_OPTIONS[0].key;
+  private selectedDread=filmSounds.DREAD_OPTIONS[0].key;
+  private selectedPeace=filmSounds.PEACE_OPTIONS[0].key;
   private transitionSound?:string;
   private transitionPreview?:HTMLAudioElement;
 
@@ -356,10 +356,10 @@ export class ChroniclesApp {
       onSeek:(scene,time,event)=>this.seekScene(scene,time,event),
       onSave:()=>this.save(),onImport:text=>this.import(text),onExport:()=>{void this.storage.export(this.getMarkdown())},
       assetUrl:id=>assetUrl(this.project,id),onClose:()=>this.leaveDirector(),getMarkdown:()=>this.getMarkdown(),
-      soundCatalog:{ambient:MovieApp.AMBIENT_OPTIONS,dread:MovieApp.DREAD_OPTIONS,peace:MovieApp.PEACE_OPTIONS,effects:MovieApp.TRANSITION_SOUNDS_METADATA},
+      soundCatalog:{ambient:filmSounds.AMBIENT_OPTIONS,dread:filmSounds.DREAD_OPTIONS,peace:filmSounds.PEACE_OPTIONS,effects:filmSounds.TRANSITION_SOUNDS_METADATA},
       soundUrl:getAudioUrl,onAudition:()=>this.pause(),
       onEditSpeech:(id,text)=>{void this.editSpeech(id,text)},diagnostics:()=>validateProject(this.project),
-      music:{dread:MovieApp.DREAD_OPTIONS,peace:MovieApp.PEACE_OPTIONS,transitions:MovieApp.TRANSITION_SOUNDS_METADATA,onCue:category=>this.addDirectorMusicCue(category),onSelect:(category,key)=>{if(category==='dread')this.selectedDread=key;else this.selectedPeace=key;},selected:category=>category==='dread'?this.selectedDread:this.selectedPeace,onIntro:variant=>this.setIntroTrackVariant(variant),onTransition:(key,scene)=>this.setLockedTransitionSound(key,scene),onTest:key=>this.testStarWarsTransition(key),onExport:()=>this.exportDirectorCuesJson(),onReset:()=>this.resetDirectorCuesToDefaults()},
+      music:{dread:filmSounds.DREAD_OPTIONS,peace:filmSounds.PEACE_OPTIONS,transitions:filmSounds.TRANSITION_SOUNDS_METADATA,onCue:category=>this.addDirectorMusicCue(category),onSelect:(category,key)=>{if(category==='dread')this.selectedDread=key;else this.selectedPeace=key;},selected:category=>category==='dread'?this.selectedDread:this.selectedPeace,onIntro:variant=>this.setIntroTrackVariant(variant),onTransition:(key,scene)=>this.setLockedTransitionSound(key,scene),onTest:key=>this.testStarWarsTransition(key),onExport:()=>this.exportDirectorCuesJson(),onReset:()=>this.resetDirectorCuesToDefaults()},
     });
     this.buildMarkers();this.showStartOverlay();
     void document.fonts.ready.then(()=>{if(!this.disposed){this.captionMeasureKey='';this.captionSizingKey='';this.captionLayoutCacheKey='';this.render();}});
@@ -437,7 +437,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V130':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V132':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -893,7 +893,7 @@ export class ChroniclesApp {
   addDirectorMusicCue(category:'dread'|'peace'|'stop'):void{
     if(!this.sceneId)return;
     const trackId=category==='peace'?'A4':'A3',at=Math.round(this.time*10)/10;if(this.project.tracks.find(t=>t.id===trackId)?.locked){this.message('Дорожка заблокирована');return;}
-    const options=category==='peace'?MovieApp.PEACE_OPTIONS:MovieApp.DREAD_OPTIONS;
+    const options=category==='peace'?filmSounds.PEACE_OPTIONS:filmSounds.DREAD_OPTIONS;
     const option=options.find(o=>o.key===(category==='peace'?this.selectedPeace:this.selectedDread))??options[0];
     const id=`cue-${crypto.randomUUID().slice(0,8)}`;
     this.panel.changeProject(category==='stop'?'Стоп музыки в точке курсора':'Музыкальный cue в точке курсора',p=>{
@@ -911,13 +911,13 @@ export class ChroniclesApp {
   }
   exportDirectorCuesJson():void{const json=JSON.stringify(this.project.clips.filter(c=>c.kind==='audio'),null,2);void navigator.clipboard?.writeText(json).then(()=>this.message('Музыкальные клипы скопированы в JSON')).catch(()=>this.message('Экспортируйте полный проект через «Экспорт .md»'));}
   resetDirectorCuesToDefaults():void{this.panel.changeProject('Восстановить музыку открытого проекта',p=>{const locked=new Set(p.tracks.filter(t=>t.locked).map(t=>t.id));p.clips=[...p.clips.filter(c=>c.kind!=='audio'||locked.has(c.trackId)),...JSON.parse(JSON.stringify(this.baselineMusic.filter(c=>!locked.has(c.trackId))))];for(const scene of p.scenes){const prior=this.baselineOpenings.get(scene.id);if(prior&&scene.opening){const keys=['trackKey','logoDisperseTime','logoFadeOutTime','titleDropTime','titleFadeOutTime','cycleStartTime','cycleFadeOutTime','introEndTime'] as const;Object.assign(scene.opening,Object.fromEntries(keys.map(k=>[k,prior[k]])));scene.duration=scene.opening.introEndTime;}}});}
-  getRandomFinTransitionSound():string{const keys=MovieApp.FIN_TRANSITION_KEYS;return keys[Math.floor(Math.random()*keys.length)];}
+  getRandomFinTransitionSound():string{const keys=filmSounds.FIN_TRANSITION_KEYS;return keys[Math.floor(Math.random()*keys.length)];}
   getLockedTransitionSound(sceneId=this.sceneId):string{const scene=this.project.scenes.find(s=>s.id===sceneId);if(scene?.transition?.randomSound)return this.getRandomFinTransitionSound();const c=this.project.clips.find(c=>c.id===`transition.${sceneId}`);return this.project.assets.find(a=>a.id===c?.assetId)?.key??'trailer_tension_riser_to_brutal_cut';}
   setLockedTransitionSound(key:string,sceneId?:string):void{
-    if(!MovieApp.TRANSITION_SOUNDS_METADATA.some(o=>o.key===key))return;
-    this.panel.changeProject('Звук оптического перехода',p=>{for(const scene of p.scenes.filter(s=>(!sceneId||s.id===sceneId)&&s.transition)){scene.transition!.randomSound=key==='random';const actual=key==='random'?MovieApp.FIN_TRANSITION_KEYS[0]:key;for(const variant of key==='random'?MovieApp.FIN_TRANSITION_KEYS:[actual])this.ensureAudioAsset(p,variant);let clip=p.clips.find(c=>c.id===`transition.${scene.id}`);if(!clip){clip={id:`transition.${scene.id}`,sceneId:scene.id,trackId:'A6',kind:'sfx',start:{type:'scene',offset:0},duration:8};p.clips.push(clip);}clip.assetId=this.ensureAudioAsset(p,actual);clip.gain=MovieApp.TRANSITION_SOUNDS_METADATA.find(o=>o.key===actual)?.gain??.7;clip.label='Звук оптического перехода';}});
+    if(!filmSounds.TRANSITION_SOUNDS_METADATA.some(o=>o.key===key))return;
+    this.panel.changeProject('Звук оптического перехода',p=>{for(const scene of p.scenes.filter(s=>(!sceneId||s.id===sceneId)&&s.transition)){scene.transition!.randomSound=key==='random';const actual=key==='random'?filmSounds.FIN_TRANSITION_KEYS[0]:key;for(const variant of key==='random'?filmSounds.FIN_TRANSITION_KEYS:[actual])this.ensureAudioAsset(p,variant);let clip=p.clips.find(c=>c.id===`transition.${scene.id}`);if(!clip){clip={id:`transition.${scene.id}`,sceneId:scene.id,trackId:'A6',kind:'sfx',start:{type:'scene',offset:0},duration:8};p.clips.push(clip);}clip.assetId=this.ensureAudioAsset(p,actual);clip.gain=filmSounds.TRANSITION_SOUNDS_METADATA.find(o=>o.key===actual)?.gain??.7;clip.label='Звук оптического перехода';}});
   }
-  testStarWarsTransition(soundKey?:string):void{const key=soundKey==='random'?this.getRandomFinTransitionSound():soundKey??this.getLockedTransitionSound();const url=getAudioUrl(key);if(!url)return;this.transitionPreview?.pause();const audio=new Audio(url);audio.muted=this.audio.muted;audio.volume=Math.max(0,Math.min(1,this.audio.effectsVolume*(MovieApp.TRANSITION_SOUNDS_METADATA.find(o=>o.key===key)?.gain??.7)));this.transitionPreview=audio;void audio.play().catch(()=>{});}
+  testStarWarsTransition(soundKey?:string):void{const key=soundKey==='random'?this.getRandomFinTransitionSound():soundKey??this.getLockedTransitionSound();const url=getAudioUrl(key);if(!url)return;this.transitionPreview?.pause();const audio=new Audio(url);audio.muted=this.audio.muted;audio.volume=Math.max(0,Math.min(1,this.audio.effectsVolume*(filmSounds.TRANSITION_SOUNDS_METADATA.find(o=>o.key===key)?.gain??.7)));this.transitionPreview=audio;void audio.play().catch(()=>{});}
   private totalDuration():number{if(this.extra)return sceneDuration(this.project,this.sceneId);return this.recordedDuration;}
   private globalTime():number{if(this.extra)return this.time;return(this.routeRecordedStarts[this.route]??(this.route>=this.project.sequence.length?this.recordedDuration:0))+(this.stop&&!this.preview?stopTimelineTime(this.project,this.stop,this.phase,this.time,this.commented):(this.phase==='scene'||this.phase==='host')&&!this.preview?this.time:0);}
   private playExtra():void{const entry=this.project.extras?.find(n=>n.kind==='scene');if(!entry||entry.kind!=='scene')return;this.cancel();this.extra=true;this.preview=false;this.stop=undefined;this.round=undefined;this.route=this.project.sequence.length;this.phase='scene';this.sceneId=entry.sceneId;this.time=0;this.playing=true;this.render();}
