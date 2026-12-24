@@ -886,6 +886,21 @@ body {
   background-image: url('theme-newyear/buttons/btn_pause.webp?v=ny68');
 }
 
+/* Fetched beforehand: otherwise the button is empty for a moment when the film starts. */
+.pb-cinema:not(:fullscreen) #bar::after {
+  content: '';
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0.01;
+  background: url('theme-newyear/buttons/btn_pause.webp?v=ny68') center / 1px 1px no-repeat;
+}
+
+/* The console lights up softly together with the film. */
+.pb-cinema:not(:fullscreen) #bar > * {
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
 .pb-cinema:not(:fullscreen) #bar #next {
   left: 29.613%;
   top: 76.984%;
@@ -1477,6 +1492,47 @@ body {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+/* The film loads under the splash and is shown only when it is ready (host.mjs, «Soft start»). */
+.chronicles-embed iframe {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.chronicles-embed.is-ready iframe {
+  opacity: 1;
+}
+
+.stage-frame.is-starting .stage-layer {
+  z-index: 30;
+}
+
+.stage-frame.is-starting .intro-splash {
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.intro-splash.is-loading .intro-splash-continue {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+/* Only a slow line gets to see it. */
+.intro-splash.is-loading::after {
+  content: 'Загрузка…';
+  position: absolute;
+  top: 17.5%;
+  left: 68.5%;
+  translate: -50% 0;
+  font: 600 clamp(15px, 1.2vw, 19px)/1.2 Onest, Body, 'Segoe UI', Arial, sans-serif;
+  color: #ffe2b0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+  animation: splash-loading 0.6s ease 1.8s both;
+}
+
+@keyframes splash-loading {
+  from { opacity: 0; }
 }
 
 .intro-splash-video {

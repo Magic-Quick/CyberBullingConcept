@@ -642,14 +642,59 @@ function syncSpeaker(doc) {
   transport.hostAction('set_speaker', { on });
 }
 
+// ---------- Soft start ----------
+// The film loads out of sight: its own start screen and old controls must never flash.
+// The lobby splash stays on top until the film is dressed by playbox-player.mjs and has reached its place.
+const FILM_WAIT_MS = 8000; // an optional part of the film that hangs must not keep the stage covered
+let filmCovered = false;
+let filmSeenAt = 0;
+let coverTimer = null;
+
+function coverStage() {
+  const splash = stageCenter.querySelector('.intro-splash');
+  if (!splash) clearCover(); // reloaded in the middle of the show: a black screen is enough
+  filmCovered = true;
+  filmSeenAt = 0;
+  chroniclesEmbed.classList.remove('is-ready');
+  if (!splash) return;
+  splash.classList.add('is-loading');
+  splash.querySelector('button').disabled = true;
+  stageFrame.classList.add('is-starting');
+}
+
+/** Removes the splash, so that lobby controls can never overlap the film. */
+function clearCover() {
+  clearTimeout(coverTimer);
+  coverTimer = null;
+  filmCovered = false;
+  stageFrame.classList.remove('is-starting');
+  stageCenter.innerHTML = '';
+  stageLayer.classList.add('hidden');
+}
+
+/** The film may be started or shown: the host player has restyled it, or it has been waiting for too long. */
+function filmDressed(doc) {
+  if (!doc?.querySelector('.chronicles-game')) return false; // still loading
+  filmSeenAt ||= Date.now();
+  return Boolean(doc.getElementById('playbox-hide-transport')) || Date.now() - filmSeenAt > FILM_WAIT_MS;
+}
+
+function revealFilm(doc) {
+  if (!filmCovered || !filmDressed(doc)) return;
+  const waiting = pendingAutoStart || pendingScore || pendingProgress || pendingQuestion !== null || pendingSceneJump !== null;
+  if (waiting && Date.now() - filmSeenAt < FILM_WAIT_MS) return;
+  filmCovered = false;
+  chroniclesEmbed.classList.add('is-ready');
+  stageCenter.querySelector('.intro-splash')?.classList.add('is-hiding');
+  coverTimer = setTimeout(clearCover, 700); // after the fade in playbox-host.css
+}
+
 function mountChroniclesPlayer() {
   if (chroniclesMounted) return;
   chroniclesMounted = true;
   sfxAudio.pause();
   sfxAudio.currentTime = 0;
-  // Clear and hide stage overlay so Lobby controls can never overlap the embedded player
-  stageCenter.innerHTML = '';
-  if (stageLayer) stageLayer.classList.add('hidden');
+  coverStage();
   chroniclesEmbed.classList.remove('hidden');
   chroniclesEmbed.innerHTML = '';
 
@@ -733,7 +778,7 @@ function mountChroniclesPlayer() {
       }
       if (pendingAutoStart) {
         const startBtn = iframe.contentDocument?.querySelector('.chronicles-overlay.intro-sleigh .primary:not(:disabled)');
-        if (startBtn) {
+        if (startBtn && filmDressed(iframe.contentDocument)) {
           pendingAutoStart = false;
           startBtn.click();
         }
@@ -742,6 +787,7 @@ function mountChroniclesPlayer() {
       applySavedProgress();
       applyQuestionJump();
       applySceneJump();
+      revealFilm(iframe.contentDocument);
       inspectEmbeddedChroniclesGame(iframe);
       syncSpeaker(iframe.contentDocument);
       if (pendingHostChoice) {
@@ -790,6 +836,7 @@ function unmountChroniclesPlayer() {
   lastClickedEmbeddedKey = '';
   if (!chroniclesMounted) return;
   chroniclesMounted = false;
+  clearCover();
   chroniclesEmbed.innerHTML = '';
   chroniclesEmbed.classList.add('hidden');
   if (stageLayer) stageLayer.classList.remove('hidden');
@@ -970,7 +1017,7 @@ function renderStage(snap) {
   }
 
   stageFrame.classList.toggle('is-embed', snap.phase === 'prologue');
-  stageFrame.classList.toggle('is-lobby-sleigh', snap.phase === 'lobby');
+  stageFrame.classList.toggle('is-lobby-sleigh', snap.phase === 'lobby' || stageFrame.classList.contains('is-starting'));
 
   // Pause the film's background track before starting the countdown sound.
   if (snap.phase === 'prologue' && snap.embeddedGame?.groups) updateIframeVoteBadges(snap);
