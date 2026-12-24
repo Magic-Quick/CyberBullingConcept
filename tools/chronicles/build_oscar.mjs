@@ -440,7 +440,25 @@ post.duration=15;
 // Live breaks belong to the following poll. The last sixteen stops are scored.
 const breaks = new Map([[1,'Толя · Про 26-й и 27-й'],[10,'Толя · Итоги года'],[9,'После рисования'],[21,'Толя · А давайте вспомним']]);
 const shows = { millionaire:'Миллионер', pole_chudes:'Слово по буквам', chgk:'ЧГК' };
-const gameScreenshots = new Map([[21,'r1blur'],[26,'r2blur'],[31,'r3blur']]);
+const gameScreenshots = new Map([
+  [21, 'r1blur'],
+  [22, 'r22blur'],
+  [23, 'r23blur'],
+  [24, 'r24blur'],
+  [25, 'r25blur'],
+  [26, 'r2blur'],
+  [31, 'r3blur'],
+  [35, 'r35blur'],
+  [36, 'r36blur'],
+]);
+for (const [key, label] of [
+  ['r22blur', 'R22 · Slack #all-plbx (рабочее имя маскота)'],
+  ['r23blur', 'R23 · Slack #fun (тайный брат Boxie)'],
+  ['r24blur', 'R24 · Slack #all-plbx (команда Ярослава)'],
+  ['r25blur', 'R25 · Slack #fun (торт-рыба Эдика)'],
+  ['r35blur', 'R35 · Slack #fun (заявление Максима)'],
+  ['r36blur', 'R36 · Slack #fun (сессии Клода)'],
+]) cyberArt(key, key + '.webp', label);
 const lordCycle = [lordMedium, lordCards, lordCloseup, lordWide, lordEyes];
 // Prompts and places: docs/guardians_edition/OSCAR_NEW_AWARDS_ART_TZ.md
 const nickTable = cyberArt('oscar_nick', 'ny_oscar_nick.jpg', 'Ник Егоров · За столиком в зале');

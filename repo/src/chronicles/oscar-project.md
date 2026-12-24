@@ -4004,6 +4004,42 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "d85ca24e1ff3f506544f452e479950eb6aab423a48af6d16d2787e7d3fe6e53a"
     },
     {
+      "id": "image:ny.r22blur",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/r22blur.webp",
+      "label": "R22 · Slack #all-plbx (рабочее имя маскота)"
+    },
+    {
+      "id": "image:ny.r23blur",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/r23blur.webp",
+      "label": "R23 · Slack #fun (тайный брат Boxie)"
+    },
+    {
+      "id": "image:ny.r24blur",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/r24blur.webp",
+      "label": "R24 · Slack #all-plbx (команда Ярослава)"
+    },
+    {
+      "id": "image:ny.r25blur",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/r25blur.webp",
+      "label": "R25 · Slack #fun (торт-рыба Эдика)"
+    },
+    {
+      "id": "image:ny.r35blur",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/r35blur.webp",
+      "label": "R35 · Slack #fun (заявление Максима)"
+    },
+    {
+      "id": "image:ny.r36blur",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/r36blur.webp",
+      "label": "R36 · Slack #fun (сессии Клода)"
+    },
+    {
       "id": "image:ny.oscar_nick",
       "kind": "image",
       "path": "media/interactive/new_year_2027/graphics/ny_oscar_nick.jpg",
@@ -77440,6 +77476,82 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "event": "HOST_CONTINUE"
     },
     {
+      "id": "context.NY-R22",
+      "sceneId": "NY-R22-GAME",
+      "kind": "image",
+      "trackId": "V2",
+      "assetId": "image:ny.r22blur",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "R22.ВОПРОС",
+        "edge": "start",
+        "offset": 0
+      },
+      "layout": "screenshot",
+      "transform": {
+        "x": 0.5,
+        "y": 0.44,
+        "width": 0.68
+      }
+    },
+    {
+      "id": "context.NY-R23",
+      "sceneId": "NY-R23-GAME",
+      "kind": "image",
+      "trackId": "V2",
+      "assetId": "image:ny.r23blur",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "R23.ВОПРОС",
+        "edge": "start",
+        "offset": 0
+      },
+      "layout": "screenshot",
+      "transform": {
+        "x": 0.5,
+        "y": 0.44,
+        "width": 0.68
+      }
+    },
+    {
+      "id": "context.NY-R24",
+      "sceneId": "NY-R24-GAME",
+      "kind": "image",
+      "trackId": "V2",
+      "assetId": "image:ny.r24blur",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "R24.ВОПРОС",
+        "edge": "start",
+        "offset": 0
+      },
+      "layout": "screenshot",
+      "transform": {
+        "x": 0.5,
+        "y": 0.44,
+        "width": 0.68
+      }
+    },
+    {
+      "id": "context.NY-R25",
+      "sceneId": "NY-R25-GAME",
+      "kind": "image",
+      "trackId": "V2",
+      "assetId": "image:ny.r25blur",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "R25.ВОПРОС",
+        "edge": "start",
+        "offset": 0
+      },
+      "layout": "screenshot",
+      "transform": {
+        "x": 0.5,
+        "y": 0.44,
+        "width": 0.68
+      }
+    },
+    {
       "id": "context.NY-R26",
       "sceneId": "NY-R26-GAME",
       "kind": "image",
@@ -77467,6 +77579,44 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "start": {
         "type": "utterance",
         "utteranceId": "R31.ВОПРОС",
+        "edge": "start",
+        "offset": 0
+      },
+      "layout": "screenshot",
+      "transform": {
+        "x": 0.5,
+        "y": 0.44,
+        "width": 0.68
+      }
+    },
+    {
+      "id": "context.NY-R35",
+      "sceneId": "NY-R35-GAME",
+      "kind": "image",
+      "trackId": "V2",
+      "assetId": "image:ny.r35blur",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "R35.ВОПРОС",
+        "edge": "start",
+        "offset": 0
+      },
+      "layout": "screenshot",
+      "transform": {
+        "x": 0.5,
+        "y": 0.44,
+        "width": 0.68
+      }
+    },
+    {
+      "id": "context.NY-R36",
+      "sceneId": "NY-R36-GAME",
+      "kind": "image",
+      "trackId": "V2",
+      "assetId": "image:ny.r36blur",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "R36.ВОПРОС",
         "edge": "start",
         "offset": 0
       },
@@ -79363,7 +79513,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
             "correct": false
           }
         ],
-        "answer": "C"
+        "answer": "C",
+        "contextAssetId": "image:ny.r22blur"
       },
       "roomSceneId": "NY-R22-STORY",
       "topic": "Маскот до голосования",
@@ -79433,7 +79584,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
             "correct": false
           }
         ],
-        "answer": "B"
+        "answer": "B",
+        "contextAssetId": "image:ny.r23blur"
       },
       "topic": "Семейная тайна маскота",
       "autoStart": true
@@ -79502,7 +79654,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
             "correct": false
           }
         ],
-        "answer": "A"
+        "answer": "A",
+        "contextAssetId": "image:ny.r24blur"
       },
       "topic": "Команда Ярослава",
       "autoStart": true
@@ -79571,7 +79724,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
             "correct": false
           }
         ],
-        "answer": "B"
+        "answer": "B",
+        "contextAssetId": "image:ny.r25blur"
       },
       "topic": "Десерт, который показал Эдик",
       "autoStart": true
@@ -80139,7 +80293,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           "Вьетнамская мафия",
           "Вьетнамская банда",
           "Вьетнамская группировка"
-        ]
+        ],
+        "contextAssetId": "image:ny.r35blur"
       },
       "roomSceneId": "NY-R35-STORY",
       "topic": "Громкое заявление Максима",
@@ -80185,7 +80340,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           "в женском роде",
           "женского рода",
           "ж"
-        ]
+        ],
+        "contextAssetId": "image:ny.r36blur"
       },
       "roomSceneId": "NY-R36-STORY",
       "topic": "О чём говорят сессии Клода",

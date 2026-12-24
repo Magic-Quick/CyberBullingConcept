@@ -4191,6 +4191,7 @@
       ],
       "pictures": {
        "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+       "context": "art-brief/r22blur-ae181f8c.webp",
        "question": "art-brief/question_blank-51c02dde.svg",
        "answer": "art-brief/answer_blank-7d7e826d.svg",
        "correct": "art-brief/answer_correct-86168d31.svg"
@@ -4223,10 +4224,11 @@
      ]
     },
     {
-     "id": "ny.frame.NY-R22.game.2",
-     "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "id": "context.NY-R22",
+     "status": "overlay",
+     "source": "r22blur.webp",
+     "label": "",
+     "under": "ИИ-Лорд · С папкой ведущего",
      "lines": [
       {
        "note": "",
@@ -4235,9 +4237,9 @@
      ],
      "n": 138,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/r22blur-ae181f8c.webp",
       "width": 1280,
-      "height": 720
+      "height": 337
      }
     }
    ]
@@ -4328,6 +4330,7 @@
       ],
       "pictures": {
        "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+       "context": "art-brief/r23blur-a4e88943.webp",
        "question": "art-brief/question_blank-51c02dde.svg",
        "answer": "art-brief/answer_blank-7d7e826d.svg",
        "correct": "art-brief/answer_correct-86168d31.svg"
@@ -4380,10 +4383,11 @@
      }
     },
     {
-     "id": "ny.frame.NY-R23.game.2",
-     "status": "ready",
-     "source": "ny_oscar_lord_closeup.jpg",
-     "label": "ИИ-Лорд · Крупный портрет",
+     "id": "context.NY-R23",
+     "status": "overlay",
+     "source": "r23blur.webp",
+     "label": "",
+     "under": "ИИ-Лорд · Крупный портрет",
      "lines": [
       {
        "note": "",
@@ -4392,9 +4396,9 @@
      ],
      "n": 141,
      "image": {
-      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "file": "art-brief/r23blur-a4e88943.webp",
       "width": 1280,
-      "height": 720
+      "height": 240
      }
     }
    ]
@@ -4461,6 +4465,7 @@
       ],
       "pictures": {
        "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+       "context": "art-brief/r24blur-67fed639.webp",
        "question": "art-brief/question_blank-51c02dde.svg",
        "answer": "art-brief/answer_blank-7d7e826d.svg",
        "correct": "art-brief/answer_correct-86168d31.svg"
@@ -4493,10 +4498,11 @@
      ]
     },
     {
-     "id": "ny.frame.NY-R24.game.2",
-     "status": "ready",
-     "source": "ny_oscar_lord_medium.jpg",
-     "label": "ИИ-Лорд · Средний план на троне",
+     "id": "context.NY-R24",
+     "status": "overlay",
+     "source": "r24blur.webp",
+     "label": "",
+     "under": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -4505,9 +4511,9 @@
      ],
      "n": 143,
      "image": {
-      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "file": "art-brief/r24blur-67fed639.webp",
       "width": 1280,
-      "height": 720
+      "height": 303
      }
     }
    ]
@@ -4574,6 +4580,7 @@
       ],
       "pictures": {
        "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+       "context": "art-brief/r25blur-666a2d17.webp",
        "question": "art-brief/question_blank-51c02dde.svg",
        "answer": "art-brief/answer_blank-7d7e826d.svg",
        "correct": "art-brief/answer_correct-86168d31.svg"
@@ -4606,10 +4613,11 @@
      ]
     },
     {
-     "id": "ny.frame.NY-R25.game.2",
-     "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "id": "context.NY-R25",
+     "status": "overlay",
+     "source": "r25blur.webp",
+     "label": "",
+     "under": "ИИ-Лорд · С папкой ведущего",
      "lines": [
       {
        "note": "",
@@ -4618,9 +4626,9 @@
      ],
      "n": 145,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/r25blur-666a2d17.webp",
       "width": 1280,
-      "height": 720
+      "height": 527
      }
     }
    ]
@@ -5948,6 +5956,7 @@
       "answer": "Вьетнамское ОПГ",
       "pictures": {
        "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+       "context": "art-brief/r35blur-c74a5087.webp",
        "question": "art-brief/question_panel-658be356.svg"
       }
      }
@@ -5970,10 +5979,11 @@
      ]
     },
     {
-     "id": "ny.frame.NY-R35.game.2",
-     "status": "ready",
-     "source": "ny_oscar_lord_closeup.jpg",
-     "label": "ИИ-Лорд · Крупный портрет",
+     "id": "context.NY-R35",
+     "status": "overlay",
+     "source": "r35blur.webp",
+     "label": "",
+     "under": "ИИ-Лорд · Крупный портрет",
      "lines": [
       {
        "note": "",
@@ -5982,9 +5992,9 @@
      ],
      "n": 175,
      "image": {
-      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
-      "width": 1280,
-      "height": 720
+      "file": "art-brief/r35blur-c74a5087.webp",
+      "width": 1240,
+      "height": 238
      }
     }
    ]
@@ -6053,6 +6063,7 @@
       "answer": "В женском",
       "pictures": {
        "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+       "context": "art-brief/r36blur-f239bd3e.webp",
        "question": "art-brief/question_panel-658be356.svg"
       }
      }
@@ -6093,10 +6104,11 @@
      }
     },
     {
-     "id": "ny.frame.NY-R36.game.2",
-     "status": "ready",
-     "source": "ny_oscar_lord_medium.jpg",
-     "label": "ИИ-Лорд · Средний план на троне",
+     "id": "context.NY-R36",
+     "status": "overlay",
+     "source": "r36blur.webp",
+     "label": "",
+     "under": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -6105,9 +6117,9 @@
      ],
      "n": 178,
      "image": {
-      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "file": "art-brief/r36blur-f239bd3e.webp",
       "width": 1280,
-      "height": 720
+      "height": 381
      }
     }
    ]
