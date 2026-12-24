@@ -16,6 +16,7 @@ let isMuted = false;
 const sfxAudio = new Audio();
 sfxAudio.volume = 0.85;
 const contestMusic = new Audio(new URL('./contests/themes/neutral/music.mp3', import.meta.url).href);
+contestMusic.preload = 'none';
 contestMusic.loop = true;
 contestMusic.volume = 0.34;
 
@@ -54,7 +55,8 @@ const stageFrame = document.getElementById('stageFrame');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar162';
+import { prepareFilm, stopPreparation, publicMedia } from './prepare-film.mjs';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar176';
 const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=oscar81';
 // The test page (split_test.html) must not touch the save of the real game.
 const TEST = new URLSearchParams(location.search).get('room') === 'oscar-local' ? '_test' : '';
@@ -590,13 +592,13 @@ function inspectEmbeddedChroniclesGame(iframe) {
     const bgEl = doc.querySelector('img.chronicles-frame');
     const bgSrc = bgEl && !bgEl.hidden && bgEl.getAttribute('src');
     const image = bgSrc
-      ? new URL(bgSrc, iframe.contentWindow.location.href).href
+      ? publicMedia(new URL(bgSrc, doc.baseURI).href)
       : null;
 
     const ctxEl = doc.querySelector('.chronicles-game-media img:not([hidden])');
     const ctxSrc = ctxEl && !ctxEl.hidden && ctxEl.getAttribute('src');
     const contextImage = ctxSrc
-      ? new URL(ctxSrc, iframe.contentWindow.location.href).href
+      ? publicMedia(new URL(ctxSrc, doc.baseURI).href)
       : null;
 
     const show = gameEl.dataset.mechanic || gameEl.dataset.show || 'millionaire';
@@ -677,7 +679,8 @@ function coverStage() {
   chroniclesEmbed.classList.remove('is-ready');
   if (!splash) return;
   splash.classList.add('is-loading');
-  splash.querySelector('button').disabled = true;
+  splash.querySelectorAll('button').forEach(button => { button.disabled = true; });
+  splash.querySelector('#prepareFilm')?.remove();
   stageFrame.classList.add('is-starting');
 }
 
@@ -722,7 +725,8 @@ function mountChroniclesPlayer() {
   iframe.allow = 'fullscreen; autoplay; clipboard-write; display-capture';
   iframe.allowFullscreen = true;
   iframe.scrolling = 'no';
-  iframe.src = `${CHRONICLES_EMBED_URL}&t=${Date.now()}`;
+  stopPreparation();
+  iframe.src = CHRONICLES_EMBED_URL;
 
   // Issue #7: If host reloaded mid-show, restore the saved question or scene instead of resetting to opening.
   if (currentSnapshot?.phase === 'prologue') pendingScore = loadFilm(HOST_FILM_SCORE_KEY, currentSnapshot.sessionId);
@@ -1080,7 +1084,7 @@ function renderStage(snap) {
           <video
             class="intro-splash-video"
             id="lobbySleighVideo"
-            src="shared/theme-newyear/intro-sleigh-loop.mp4?v=ny83"
+            src="shared/theme-newyear/intro-sleigh-loop.mp4?v=ny176"
             poster="shared/theme-newyear/intro-sleigh-poster.jpg?v=ny83"
             autoplay
             loop
@@ -1088,9 +1092,11 @@ function renderStage(snap) {
             playsinline
             preload="auto"
           ></video>
+          <button type="button" class="btn btn-sm" id="prepareFilm" style="position:absolute;z-index:3;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:auto" aria-live="polite">Загрузить фильм заранее</button>
           <button class="btn btn-primary intro-splash-continue" id="lobbyStartShowBtn" type="button" title="Начать церемонию для всех участников">Начать</button>
         </div>
       `;
+      prepareFilm(document.getElementById('prepareFilm'), CHRONICLES_EMBED_URL);
       document.getElementById('lobbyStartShowBtn')?.addEventListener('click', () => {
         pendingAutoStart = true;
         restartShow();

@@ -14,20 +14,47 @@ export class MoviePicture {
   private videoSource='';
   private cachedVideos=new Map<string,string>();
   private downloads=new AbortController();
-  async preloadVideos(urls:string[]):Promise<void>{
-    for(const url of new Set(urls)){
-      if(this.downloads.signal.aborted)return;
-      try{
-        await this.pictures.idle();
-        const response=await fetch(url,{signal:this.downloads.signal,priority:'low'});
-        if(!response.ok||!response.body)continue;
-        // Videos are the heaviest files: stop reading whenever a film frame needs the line.
-        const parts:BlobPart[]=[],reader=response.body.getReader();
-        for(;;){await this.pictures.idle();const {done,value}=await reader.read();if(done)break;parts.push(value);}
-        const data=new Blob(parts,{type:response.headers.get('content-type')??'video/mp4'});
-        if(!this.downloads.signal.aborted&&data.size)this.cachedVideos.set(url,URL.createObjectURL(data));
-      }catch{/* Direct playback remains available. */}
+  private pending=new Map<string,Promise<string>>();
+  private attaching=false;
+  private stalledSince=0;
+  private giveUp=false;
+  // Share an in-flight download with playback. Never start a second range
+  // request while the first copy is still arriving.
+  preloadVideo(url:string,opening=false):void{
+    if(url.startsWith('blob:')||this.videoSource===url||this.cachedVideos.has(url)||this.pending.has(url))return;
+    const signal=AbortSignal.any([this.downloads.signal,AbortSignal.timeout(60000)]);
+    const task=fetch(url,{signal,priority:opening?'high':'low'}).then(async response=>{
+      if(!response.ok)throw Error(String(response.status));
+      const data=await response.blob();
+      if(signal.aborted||!data.size)return url;
+      const local=URL.createObjectURL(data);
+      this.cachedVideos.set(url,local);
+      return local;
+    }).catch(()=>url).finally(()=>this.pending.delete(url));
+    this.pending.set(url,task);
+  }
+  private attach(url:string):void{
+    this.stalledSince=0;this.giveUp=false;
+    const task=this.pending.get(url);
+    this.attaching=!!task;
+    if(!task){this.video.src=this.cachedVideos.get(url)??url;return;}
+    this.video.removeAttribute('src');this.video.load();
+    const generation=this.videoGeneration;
+    void task.then(src=>{
+      if(this.downloads.signal.aborted||generation!==this.videoGeneration)return;
+      this.attaching=false;this.video.src=src;
+    });
+  }
+  get buffering():boolean{
+    if(this.video.hidden||this.element.hidden||this.giveUp||this.videoPlayBlocked||this.video.error)return false;
+    if(!this.attaching&&!this.video.seeking&&this.video.readyState>=3){
+      this.stalledSince=0;return false;
     }
+    const now=performance.now();
+    this.stalledSince ||= now;
+    // A broken stream must not block the rest of the ceremony.
+    if(now-this.stalledSince>65000)this.giveUp=true;
+    return !this.giveUp;
   }
   private pendingVideoOffset:number|null=null;
   private videoGeneration=0;
@@ -105,9 +132,10 @@ export class MoviePicture {
       }
       if(this.videoSource!==videoUrl){
         this.videoGeneration++;this.videoSource=videoUrl;this.videoPlayPending=false;this.videoPlayBlocked=false;
-        this.videoFallbackMuted=false;this.lastVideoSeek=-Infinity;this.pendingVideoOffset=frameOffset;this.video.src=this.cachedVideos.get(videoUrl)??videoUrl;
+        this.videoFallbackMuted=false;this.lastVideoSeek=-Infinity;this.pendingVideoOffset=frameOffset;this.attach(videoUrl);
       }
       this.video.hidden=false;this.sceneId=scene.id;
+      if(this.attaching){this.pendingVideoOffset=frameOffset;return;}
       const target=this.videoPosition(frameOffset);
       if(this.video.readyState>=1){
         const distance=Math.abs(this.video.currentTime-target), duration=this.video.duration;
@@ -134,7 +162,7 @@ export class MoviePicture {
     }
     if(!this.video.hidden){this.videoGeneration++;this.videoPlayPending=false;this.pendingVideoOffset=null;this.video.pause();this.video.hidden=true;this.waitingForVideo=false;
       // Preserve the decoder across short cutaways in the same scene.
-      if(this.sceneId!==scene.id||!url){this.video.removeAttribute('src');this.videoSource='';}
+      if(this.attaching||this.sceneId!==scene.id||!url){this.video.removeAttribute('src');this.videoSource='';}
       if(url&&this.video.readyState>=2&&this.video.style.visibility!=='hidden'){
         const still=document.createElement('canvas');
         still.width=this.video.videoWidth;still.height=this.video.videoHeight;

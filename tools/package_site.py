@@ -11,6 +11,7 @@ from pathlib import Path
 import shutil
 
 from optimize_package import optimize
+from oscar_delivery import optimize_oscar
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRIES = (
@@ -23,7 +24,7 @@ ENTRIES = (
     'game-portal/index.html',
     'universe_explorer/index.html',
 )
-LIVE_GAME_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json', '.png', '.webp', '.svg', '.jpg', '.mp4', '.woff2'}
+LIVE_GAME_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json', '.png', '.webp', '.svg', '.jpg', '.mp4', '.mp3', '.woff2'}
 LIVE_GAME_EXCLUDED = {'server.mjs', 'session_db.json'}
 UNIVERSE_EXPLORER_PUBLIC_EXTS = {'.html', '.css', '.js', '.mjs', '.json', '.png', '.webp', '.svg'}
 UNIVERSE_EXPLORER_EXCLUDED = {'build_universe_explorer.mjs', 'build_scripts_data.mjs'}
@@ -74,6 +75,8 @@ def build_package(output: Path, compress: bool = True) -> dict:
         if not voice.is_file():
             raise FileNotFoundError(voice)
         selected.add(voice)
+    # Contest voice paths are assembled from cue ids at runtime.
+    selected.update((live_game_dir / 'contests/themes/neutral/voice').glob('*.mp3'))
     # The host page plays the award applause itself, outside the film's hashed assets.
     applause = ROOT / 'media' / 'interactive' / 'new_year_2027' / 'sfx' / 'blue_light_applause_short.mp3'
     if not applause.is_file():
@@ -158,6 +161,8 @@ def build_package(output: Path, compress: bool = True) -> dict:
         if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
             raise RuntimeError('Package changed bytes: ' + str(relative))
     totals = optimize(output, ROOT / 'scratch' / 'site-media-cache') if compress else {}
+    if compress:
+        totals.update(optimize_oscar(output, ROOT / "scratch" / "site-media-cache"))
     for target in sorted(path for path in output.rglob('*') if path.is_file()):
         data = target.read_bytes()
         files.append({'path': target.relative_to(output).as_posix(), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
