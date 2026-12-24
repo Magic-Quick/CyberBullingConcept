@@ -4131,7 +4131,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "path": "media/interactive/new_year_2027/music/est-minutka-concert.mp3",
       "duration": 285.4,
       "label": "ИИ-Лорд · «Есть минутка?»",
-      "sha256": "bff1e424c372d86017e7408260c76c1027999e6f83fcf96efe09697faab98feb"
+      "sha256": "9f0c59689987fcf87481c570baf48eea686ee73983db0719b5713ca924836bf5"
     },
     {
       "id": "audio:ny.concert.applause",
@@ -71340,7 +71340,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "subtitle",
       "trackId": "T1",
       "label": "Припев 1",
-      "text": "И ёлка горит, и он сам весь в говне,",
+      "text": "И ёлка горит, и он сам весь в огне,",
       "start": {
         "type": "scene",
         "offset": 61.1
@@ -71613,7 +71613,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "subtitle",
       "trackId": "T1",
       "label": "Припев 2",
-      "text": "И ёлка горит, и он сам весь в говне,",
+      "text": "И ёлка горит, и он сам весь в огне,",
       "start": {
         "type": "scene",
         "offset": 133.9
@@ -71977,7 +71977,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "subtitle",
       "trackId": "T1",
       "label": "Финальный припев",
-      "text": "И ёлка горит, и я сам весь в говне,",
+      "text": "И ёлка горит, и я сам весь в огне,",
       "start": {
         "type": "scene",
         "offset": 247.3
