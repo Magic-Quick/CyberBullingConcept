@@ -777,10 +777,10 @@ for (const clip of p.clips) {
   clip.gain = .36;
   clip.voiceDuck = .45;
   if (clip.sceneId === 'NY-LORD') {
-    clip.start = { type: 'utterance', utteranceId: 'OSCAR.NY-LORD.4', edge: 'start', offset: 0 };
+    clip.start = { type: 'scene', offset: 0 };
     delete clip.duration;
     clip.end = { type: 'scene', offset: scenes.get('NY-LORD').duration };
-    clip.fadeIn = 2.5;
+    clip.fadeIn = 1.2;
     clip.fadeOut = 1;
   } else {
     clip.fadeIn = .5;

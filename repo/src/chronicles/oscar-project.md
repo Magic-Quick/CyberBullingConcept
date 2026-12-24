@@ -65245,14 +65245,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "trackId": "A2",
       "assetId": "audio:ny.jingle-melodic-3",
       "start": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-LORD.4",
-        "edge": "start",
+        "type": "scene",
         "offset": 0
       },
       "loop": true,
       "gain": 0.36,
-      "fadeIn": 2.5,
+      "fadeIn": 1.2,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
