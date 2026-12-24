@@ -1,8 +1,8 @@
 import { recordPoll, portrait, awardText, hasAward } from './shared/oscar-polls.mjs?v=oscar81';
-import { LiveGameTransport } from './shared/transport.mjs?v=oscar139';
+import { LiveGameTransport } from './shared/transport.mjs?v=kick1';
 import { TEAMS, NO_TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny51';
 import { showHistory } from './shared/history.mjs?v=oscar137';
-import { groupsReady } from './shared/engine.mjs?v=oscar139';
+import { groupsReady } from './shared/engine.mjs?v=kick1';
 import { drawGroups } from './shared/groups_card.mjs?v=oscar116';
 
 import { createPixelCue, pixelCue } from './shared/oscar-pixel.mjs';
@@ -850,6 +850,25 @@ playerListEl.addEventListener('click', (event) => {
 });
 
 
+// «Отключить пульт»: somebody has signed in under another person's name.
+const kickBtn = document.getElementById('kickBtn');
+const kickMenu = document.getElementById('kickMenu');
+let kickMenuHtml = '';
+kickMenu.addEventListener('click', (event) => {
+  const { kick } = event.target.closest('button')?.dataset || {};
+  // The list closes up after a click: the second half of a double click would hit the neighbour.
+  if (kick && event.detail < 2) transport.hostAction('kick_player', { playerId: kick });
+});
+function renderKickMenu(players) {
+  kickBtn.disabled = !players.length;
+  if (!players.length) kickMenu.hidePopover();
+  const html = [...players].sort((a, b) => a.name.localeCompare(b.name, 'ru')).map((p) =>
+    `<button class="btn btn-sm${p.online === false ? ' is-offline' : ''}" data-kick="${p.id}" type="button" title="Отключить этот пульт"><span>${escapeHtml(p.name)}</span>✕</button>`).join('');
+  if (html === kickMenuHtml) return; // a click must not be lost under a new list
+  kickMenuHtml = html;
+  kickMenu.innerHTML = html;
+}
+
 function setMute(muted) {
   isMuted = muted;
   sfxAudio.muted = muted;
@@ -955,6 +974,7 @@ function renderPlayers(snap) {
   const onlineCount = snap.onlineCount ?? players.filter((p) => p.online !== false).length;
   playersBadge.textContent = `Онлайн: ${onlineCount}` + (players.length !== onlineCount ? ` / ${players.length}` : '');
   renderScore(snap);
+  renderKickMenu(players);
 
   const lobby = snap.phase === 'lobby';
   const alone = snap.teamCount === NO_TEAMS;

@@ -82,6 +82,8 @@ export function nameInUse(name) {
     error: `«${name}» уже в игре. Закройте пульт в другой вкладке или браузере и повторите вход здесь.` };
 }
 
+export const KICKED = { ok: false, code: 'KICKED', error: 'Ведущий отключил этот пульт. Войдите под своим именем.' };
+
 export function registerPlayer(state, rawName, existingToken, whitelistNames = [], online = null) {
   const name = normalizeName(rawName);
   if (!name || name.length < 2) {
@@ -90,6 +92,9 @@ export function registerPlayer(state, rawName, existingToken, whitelistNames = [
   if (name.length > 48) {
     return { ok: false, error: 'Имя слишком длинное (максимум 48 символов).' };
   }
+
+  // The remote still has the login it was disconnected with; without it anyone may sign in.
+  if (state.kicked?.includes(existingToken)) return KICKED;
 
   // A saved browser identity is shared by tabs. Only a free seat can be resumed.
   const key = name.toLowerCase();
@@ -142,7 +147,8 @@ export function registerPlayer(state, rawName, existingToken, whitelistNames = [
 export function kickPlayer(state, playerId) {
   const idx = state.players.findIndex((p) => p.id === playerId);
   if (idx === -1) return { ok: false, error: 'Игрок не найден.' };
-  state.players.splice(idx, 1);
+  const [{ token }] = state.players.splice(idx, 1);
+  (state.kicked ??= []).push(token);
   delete state.votes[playerId];
   state.pickedPlayerIds = state.pickedPlayerIds.filter((id) => id !== playerId);
   if (state.selectedPlayer && state.selectedPlayer.id === playerId) {

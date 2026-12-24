@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=oscar139';
+import { LiveGameTransport } from './shared/transport.mjs?v=kick1';
 import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
 import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=oscar131';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
@@ -490,7 +490,11 @@ function finishLogin(res) {
   if (!res.ok) {
     // A second tab shares localStorage with the first. Never erase its saved login.
     wakeLock.off();
-    if (myPlayer) {
+    if (res.code === 'KICKED') {
+      // Not one tap away from the same name again.
+      clearRegisteredPlayer();
+      slackNameInput.value = '';
+    } else if (myPlayer) {
       myPlayer = null;
       transport.setPresencePlayerId('');
       renderTeam();

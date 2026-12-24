@@ -1648,6 +1648,14 @@ body {
 .host-dialog .history-groups em { display: block; opacity: .75; }
 .host-dialog .history-winner { display: flex; gap: 16px; align-items: center; }
 
+/* «Отключить пульт»: the names of the players over the bottom panel. A click outside closes it. */
+#kickMenu { inset: auto auto calc(var(--admin-height, 100px) + 8px) 12px; width: min(620px, calc(100vw - 24px)); max-height: 60vh; overflow: auto; padding: 12px; background: #10111f; border: 1px solid #ffffff2e; border-radius: 12px; }
+#kickMenu:popover-open { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px; }
+#kickMenu .btn { justify-content: space-between; min-width: 0; }
+#kickMenu .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#kickMenu .is-offline { opacity: .5; }
+@media (max-width: 1439px) { #kickBtn .btn-label { display: none; } } /* the panel stays in one row */
+
 /* ==================== GAME COLUMN ON THE RIGHT, TECHNICAL PANEL AT THE BOTTOM ==================== */
 #sideLists { display: flex; flex-direction: column; gap: 12px; }
 #sideLists > [hidden] { display: none !important; }

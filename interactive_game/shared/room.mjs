@@ -1,6 +1,6 @@
 import {connectRelay, claimTabId} from './relay.mjs?v=save1';
 const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
-import {createInitialState, registerPlayer, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=oscar139';
+import {createInitialState, registerPlayer, kickPlayer, KICKED, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=kick1';
 
 const PING_INTERVAL_MS = 3000;
 const SEAT_WAIT_MS = 15000;
@@ -205,6 +205,7 @@ export class BrowserRoom {
       if (msg.type === 'ping') return link.send({type:'pong'});
       if (!this.host) {
         if (msg.type === 'state') this.transport.emit(msg.snapshot);
+        if (msg.type === 'kicked') this.transport.onResume?.(msg.result);
         if (msg.type === 'reply') this.pending.get(msg.id)?.(msg.result);
         if (msg.type === 'contest_task' || msg.type === 'contest_shared') this.transport.onContest?.(msg);
         return;
@@ -296,6 +297,17 @@ export class BrowserRoom {
     this.lastControllerRosterSig = rosterSig;
     const controllerSnapshot = this.buildControllerSnapshot(snapshot, includeRoster);
     this.sendAll({type:'state', snapshot:controllerSnapshot});
+  }
+
+  // A remote that is asleep or reloading now gets the same answer when it signs in again.
+  kick(playerId) {
+    const result = kickPlayer(this.state, playerId);
+    if (!result.ok) return result;
+    this.sendTo(playerId, {type:'kicked', result:KICKED});
+    for (const link of this.links) if (link.playerId === playerId) link.playerId = null;
+    this.held?.ids.delete(playerId);
+    this.publish();
+    return result;
   }
 
   sendTo(playerId, msg) {
