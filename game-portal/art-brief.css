@@ -1,5 +1,5 @@
 [hidden] { display: none !important; }
-.brief { width: min(1240px, calc(100% - 48px)); margin: auto; padding-bottom: 90px; }
+.brief { width: min(1240px, calc(100% - 48px)); margin: auto; padding-bottom: 170px; }
 .masthead a { color: inherit; text-decoration: none; }
 .masthead .edition { color: var(--gold); }
 .brief h1 { font-size: clamp(38px, 5vw, 64px); margin: 36px 0 10px; }
@@ -105,6 +105,38 @@ button.review:disabled { opacity: .6; }
   .board-answer small { font-size: 13px; }
   .board-answer strong { font-size: 20px; }
 }
+
+/* The tape of the host's player: interactive_game/shared/playbox-host.css. */
+.timeline { position: fixed; z-index: 6; left: 50%; bottom: 12px; transform: translateX(-50%); box-sizing: border-box; width: min(1240px, calc(100% - 32px)); padding: 10px 20px 6px; border-radius: 16px; background: #0a1020; border: 1px solid #ffffff2e; box-shadow: 0 10px 40px #000c; font-family: Onest, Arial, sans-serif; }
+.timeline .now { margin: 0; font-size: 14px; line-height: 1.3; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 44px; }
+.tube { position: absolute; inset: calc(50% + 3px) 0 auto; height: 8px; border-radius: 8px; border: 1px solid #ffffff3d; background: linear-gradient(90deg, #8486ff, #c67eff 25%, #ff8486 55%, #ffbe5c 80%, #ffe082) no-repeat 0 / calc(100% * var(--p, 0)) 100%, #05070d; }
+.head { position: absolute; z-index: 3; top: calc(50% + 8px); width: 16px; height: 16px; transform: translate(-50%, -50%) rotate(45deg) scale(.8); background: linear-gradient(135deg, #fff, #ffd25a 78%, #ff9d2e); box-shadow: 0 0 10px #ffa838; pointer-events: none; }
+.mark { position: absolute; z-index: 1; top: 0; width: calc(100% / var(--marks)); min-width: 20px; height: 100%; transform: translateX(-50%); padding: 0; border: 0; background: none; cursor: pointer; }
+.mark::before { content: ''; position: absolute; left: 50%; top: 12px; width: 7px; height: 7px; transform: translate(-50%, -50%) rotate(45deg); background: var(--mc); opacity: .75; transition: transform .12s ease; }
+.mark.big::before { width: 13px; height: 13px; opacity: 1; background: linear-gradient(135deg, #ffffffa6, #fff0 48%), var(--mc); box-shadow: 0 0 6px var(--mc); }
+.mark.tolya::before { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width: 22px; height: 22px; transform: translate(-50%, -50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='%23141221' d='M4 4h6v1.8H7.9v4.7H6.1V5.8H4z'/%3E%3C/svg%3E") center / 100% 100%, var(--mc); }
+.mark:is(:hover, :focus-visible, [aria-current])::before { transform: translate(-50%, -50%) rotate(45deg) scale(1.35); opacity: 1; }
+.mark.tolya:is(:hover, :focus-visible, [aria-current])::before { transform: translate(-50%, -50%) scale(1.25); }
+.mark:is(:hover, :focus-visible) { z-index: 4; }
+.mark:focus-visible { outline: 2px solid var(--gold); border-radius: 6px; }
+.tip { position: absolute; left: 50%; bottom: calc(100% + 26px); transform: translateX(-50%); display: none; width: max-content; max-width: 320px; padding: 8px 14px; border-radius: 10px; background: #fff; color: #0b0810; font: 600 15px/1.3 Onest, Arial, sans-serif; pointer-events: none; }
+.tip small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: #514b60; }
+.tip.left { left: 0; transform: none; }
+.tip.right { left: auto; right: 0; transform: none; }
+.mark:is(:hover, :focus-visible) .tip { display: block; }
+.shot.found { animation: found 1.6s ease-out; }
+@keyframes found { from { background: #ffb62640; } }
+@media (hover: none) { .mark .tip { display: none !important; } }
+@media (max-width: 760px) {
+  .timeline { bottom: 8px; width: calc(100% - 16px); padding-inline: 12px; }
+  .rail { overflow-x: auto; scrollbar-width: none; }
+  .track { width: calc(var(--marks) * 26px); }
+  .mark .tip { display: none !important; }
+  /* The keyboard leaves little room for the comment being written. */
+  body:has(textarea:focus) .timeline { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .shot.found { animation: none; outline: 2px solid var(--gold); } }
 
 @media (max-width: 760px) {
   .brief { width: calc(100% - 32px); }

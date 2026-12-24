@@ -420,6 +420,95 @@ async function refresh() {
   }
 }
 
+// The tape of the host's player (interactive_game/shared/playbox-player.mjs): large diamonds open the parts
+// of the evening, small ones the other questions. Here a click scrolls the page.
+const PROGRAMME = {
+  'NY-INTRO': [{ title: 'Открытие' }],
+  'NY-R1': [{ title: 'Презентация Толи', tolya: true }, { title: 'Новогоднее настроение', game: true }],
+  'NY-R5': [{ title: 'Праздничный стол', game: true }],
+  'NY-R9': [{ title: 'Рисование', drawing: true }, { title: 'Будни Playbox', game: true }],
+  'NY-R10': [{ title: 'Ролики Толи', tolya: true }],
+  'NY-R13': [{ title: 'Большое кино', game: true }],
+  'NY-R17': [{ title: 'Киноакадемия', game: true }],
+  'NY-R20': [{ title: 'Итоги года', game: true }],
+  'NY-PORTRAIT': [{ title: 'Общий портрет' }],
+  'NY-R21': [{ title: 'Воспоминания Толи', tolya: true }, { title: 'Миллионер', game: true }],
+  'NY-R26': [{ title: 'Поле чудес', game: true }],
+  'NY-R31': [{ title: 'Что? Где? Когда?', game: true }],
+  'NY-SCORE-0': [{ title: 'Вручение Оскара' }],
+  'NY-TOAST': [{ title: 'Слово Лорда' }],
+  'NY-TOLYA': [{ title: 'Тост Толи', tolya: true }],
+  'NY-CONCERT': [{ title: 'Концерт' }],
+};
+const COLORS = [[0, [132, 134, 255]], [.25, [198, 126, 255]], [.55, [255, 132, 134]], [.8, [255, 190, 92]], [1, [255, 224, 130]]];
+function colorAt(x) {
+  const i = Math.max(1, COLORS.findIndex(([t]) => t >= x)), [t0, a] = COLORS[i - 1], [t1, b] = COLORS[i];
+  return 'rgb(' + a.map((v, j) => Math.round(v + (b[j] - v) * (x - t0) / (t1 - t0))).join(' ') + ')';
+}
+
+function timeline(sections) {
+  const marks = sections.flatMap(section => {
+    const question = section.shots.find(s => s.game), number = section.id.match(/^NY-R(\d+)$/)?.[1];
+    const topic = number && '№ ' + number + ' · ' + section.title.split(' · ').slice(1).join(' · ');
+    const events = PROGRAMME[section.id] ?? [];
+    const list = events.map(e => ({ ...e, big: true, note: e.game ? topic : '',
+      shot: e.game ? question : e.drawing ? section.shots.filter(s => s !== question && !s.lines.length).at(-1) ?? section.shots[0] : section.shots[0] }));
+    if (question && !events.some(e => e.game)) list.push({ title: topic, shot: question });
+    return list;
+  });
+  const nav = $('#timeline'), track = nav.querySelector('.track'), head = nav.querySelector('.head'), now = nav.querySelector('.now');
+  track.style.setProperty('--marks', marks.length);
+  marks.forEach((mark, i) => {
+    const x = (i + .5) / marks.length;
+    const button = el('button', 'mark' + (mark.big ? ' big' : '') + (mark.tolya ? ' tolya' : ''));
+    button.type = 'button';
+    button.style.left = 100 * x + '%';
+    button.style.setProperty('--mc', colorAt(x));
+    button.setAttribute('aria-label', [mark.title, mark.note].filter(Boolean).join(' · '));
+    const tip = el('span', 'tip' + (x < .15 ? ' left' : x > .85 ? ' right' : ''), mark.title);
+    if (mark.note) tip.append(el('small', '', mark.note));
+    button.append(tip);
+    button.addEventListener('click', () => {
+      const { row } = shots.get(mark.shot.id);
+      if (row.hidden) { filter = 'all'; showComments(); }
+      row.scrollIntoView();
+      row.classList.remove('found');
+      void row.offsetWidth; // restarts the flash on a second click
+      row.classList.add('found');
+      history.replaceState(null, '', '#' + encodeURIComponent(mark.shot.id));
+    });
+    track.append(button);
+    Object.assign(mark, { x, button });
+  });
+  nav.hidden = false;
+
+  // The head stands where the page is read now, between the diamonds.
+  let current;
+  function follow() {
+    const line = 130, points = marks.map(m => ({ m, top: shots.get(m.shot.id).row.getBoundingClientRect() }))
+      .filter(p => p.top.height).map(p => ({ m: p.m, top: p.top.top }));
+    if (!points.length) return;
+    const i = points.findLastIndex(p => p.top <= line), a = points[i], b = points[i + 1];
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const x = !a ? 0 : end ? 1 : !b ? a.m.x : a.m.x + (b.m.x - a.m.x) * (line - a.top) / (b.top - a.top);
+    head.style.left = 100 * x + '%';
+    track.style.setProperty('--p', x);
+    const next = (a ?? points[0]).m;
+    if (next === current) return;
+    current?.button.removeAttribute('aria-current');
+    current = next;
+    current.button.setAttribute('aria-current', 'true');
+    now.textContent = current.button.getAttribute('aria-label');
+    const rail = track.parentElement; // wider than a phone: keep the place in sight
+    rail.scrollTo({ left: current.x * track.offsetWidth - rail.clientWidth / 2 });
+  }
+  let queued = false;
+  const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; follow(); }); } };
+  addEventListener('scroll', later, { passive: true });
+  new ResizeObserver(later).observe(strip);
+  follow();
+}
+
 async function start() {
   const response = await fetch('art-brief/script.json', { cache: 'no-cache' });
   if (!response.ok) throw Error('script.json: ' + response.status);
@@ -458,6 +547,7 @@ async function start() {
   strip.append(none);
   for (const button of document.querySelectorAll('[data-filter]')) button.addEventListener('click', () => { filter = button.dataset.filter; showComments(); });
   showComments();
+  timeline(sections);
   if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   if (!online) return notice('Комментарии на опубликованном сайте ещё не подключены. Сценарий и кадры можно смотреть.');
   await refresh();

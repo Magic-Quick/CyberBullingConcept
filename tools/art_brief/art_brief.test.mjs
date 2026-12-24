@@ -93,6 +93,16 @@ test('every question is shown as in the game, with its right answer', { skip: !f
   for (const g of page) for (const file of Object.values(g.pictures)) assert.ok(fs.existsSync(new URL('../../game-portal/' + file, import.meta.url)), file);
 });
 
+test('the tape leads only to places that are in the script', () => {
+  const code = read('game-portal/art-brief.mjs').match(/const PROGRAMME = (\{[\s\S]*?\n\});/)[1];
+  const programme = Function('return ' + code)();
+  const sections = new Map(JSON.parse(read('game-portal/art-brief/script.json')).sections.map(s => [s.id, s]));
+  for (const [id, events] of Object.entries(programme)) {
+    assert.ok(sections.has(id), id);
+    if (events.some(e => e.game)) assert.ok(sections.get(id).shots.some(s => s.game), id);
+  }
+});
+
 test('the page offers exactly the authors the server accepts', () => {
   const page = read('game-portal/art-brief.mjs').match(/const AUTHORS = (\[.*?\]);/)[1];
   assert.deepEqual(JSON.parse(page.replaceAll("'", '"')), AUTHORS);
