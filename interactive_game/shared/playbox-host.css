@@ -754,34 +754,20 @@ body {
   height: calc(var(--fh) + var(--u) * 224);
   margin: 0;
   display: block;
-  overflow: clip;
 }
 
-/* Cavern walls behind the frame */
+/* Cavern walls behind the frame. On the right they run on under the game column (--wall-under) and go out there,
+   so that both sides of the film show the same piece of the wall. */
 .pb-cinema:not(:fullscreen)::before {
   content: '';
   position: absolute;
   z-index: 0;
-  left: 50%;
-  top: calc(var(--fw) * -0.058);
-  width: calc(var(--fw) * 1.62);
-  aspect-ratio: 16 / 9;
-  translate: -50% 0;
-  background: url('theme-newyear/dungeon-v04-bg.webp?v=ny68') center / 100% 100% no-repeat;
-  -webkit-mask-image: linear-gradient(transparent 6%, #000 20%);
-  mask-image: linear-gradient(transparent 6%, #000 20%);
-  pointer-events: none;
-}
-
-/* The walls dissolve into the black of the game column and the bottom panel */
-.pb-cinema:not(:fullscreen)::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(to left, #08070d 0%, rgba(8, 7, 13, 0.82) 25%, rgba(8, 7, 13, 0.35) 60%, rgba(8, 7, 13, 0) 100%) right / var(--wall-fade, 0px) 100% no-repeat,
-    linear-gradient(to top, #08070d 0%, rgba(8, 7, 13, 0.82) 25%, rgba(8, 7, 13, 0.35) 60%, rgba(8, 7, 13, 0) 100%) bottom / 100% 110px no-repeat;
+  inset: 0 calc(var(--wall-under, 0px) * -1) 0 0;
+  background: url('theme-newyear/dungeon-v04-bg.webp?v=ny68') calc(50% - var(--wall-under, 0px) / 2) calc(var(--fw) * -0.058) / calc(var(--fw) * 1.62) auto no-repeat;
+  -webkit-mask: linear-gradient(transparent, #000 calc(var(--fw) * 0.13)), linear-gradient(to top, transparent, #000 110px), linear-gradient(to left, transparent, #000 var(--wall-under, 0px));
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(transparent, #000 calc(var(--fw) * 0.13)), linear-gradient(to top, transparent, #000 110px), linear-gradient(to left, transparent, #000 var(--wall-under, 0px));
+  mask-composite: intersect;
   pointer-events: none;
 }
 
@@ -1663,6 +1649,9 @@ body {
 .host-dialog .history-winner { display: flex; gap: 16px; align-items: center; }
 
 /* ==================== GAME COLUMN ON THE RIGHT, TECHNICAL PANEL AT THE BOTTOM ==================== */
+#sideLists { display: flex; flex-direction: column; gap: 12px; }
+#sideLists > [hidden] { display: none !important; }
+
 /* Right: the buttons of the current game, the versions from the remotes and the players. They scroll on their own, the film stays in place.
    Bottom: music, score, history. With «Админ» off both go away and the film takes the whole window. */
 #liveControls:not(:has(.btn:not([hidden]))),
@@ -1675,7 +1664,7 @@ body {
   .host-shell:has(#hostAdminBar:not([hidden])) {
     --admin-width: clamp(300px, 18vw, 350px);
     --admin-height: 57px;
-    --wall-fade: 130px;
+    --wall-under: 170px;
     height: max(100dvh, 480px);
     min-height: 0;
     grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) var(--admin-width);
@@ -1691,23 +1680,25 @@ body {
     max-height: none;
     margin: 0;
     padding: 12px 14px !important;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(94, 198, 255, 0.35) transparent;
+    overflow: hidden;
   }
   .host-shell:has(#hostAdminBar:not([hidden])) #expertPanel { display: block; }
 
   /* The game buttons stay in sight while the lists scroll. */
   .host-sidebar #liveControls {
-    order: -2;
     display: flex;
+    flex: none;
     gap: 8px;
-    position: sticky;
-    top: -12px;
-    z-index: 2;
-    margin: -12px -14px 0;
-    padding: 12px 14px 16px;
-    background: linear-gradient(#08070d calc(100% - 14px), transparent);
+    padding-bottom: 4px;
+  }
+  .host-shell:has(#hostAdminBar:not([hidden])) #sideLists {
+    flex: 1;
+    min-height: 0;
+    margin-right: -14px;
+    padding-right: 14px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(94, 198, 255, 0.35) transparent;
   }
   #liveControls .btn:not([hidden]) { flex: 1 1 auto; justify-content: center; }
   #liveControls > .btn { flex-basis: 100%; }

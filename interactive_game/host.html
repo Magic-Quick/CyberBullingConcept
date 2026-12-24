@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Новогодний Оскар Playbox · Экран ведущего</title>
   <link rel="stylesheet" href="shared/styles.css?v=oscar131">
-  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar163">
+  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar165">
   <link rel="modulepreload" href="shared/room.mjs?v=oscar139">
   <link rel="modulepreload" href="shared/relay.mjs?v=save1">
 </head>
@@ -67,6 +67,7 @@
 
       <!-- Players below the stage -->
       <aside class="host-sidebar" id="hostSidebar">
+        <div id="sideLists">
         <section id="expertPanel" hidden>
           <div class="sidebar-section-title">Версии знатоков</div>
           <div id="expertList" aria-live="polite"></div>
@@ -104,6 +105,7 @@
             <button class="btn btn-sm btn-danger" id="resetKeepBtn" type="button">↺ Сбросить раунды (игроки остаются)</button>
             <button class="btn btn-sm btn-danger" id="resetAllBtn" type="button">✕ Полный сброс БД</button>
           </div>
+        </div>
         </div>
       </aside>
     </main>
