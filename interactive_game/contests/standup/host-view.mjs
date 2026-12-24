@@ -3,9 +3,9 @@
 // the host steps through the finalists (stage.reading) and the Lord reads
 // each one; then the vote opens.
 
-import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=px18';
-import { uiText } from '../core/messages.ru.mjs?v=px18';
-import { pickLine } from '../core/theme.mjs?v=px18';
+import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=px19';
+import { uiText } from '../core/messages.ru.mjs?v=px19';
+import { pickLine } from '../core/theme.mjs?v=px19';
 
 const LINE_FOR = { ready: 'intro', collect: 'intro', review: 'review', finale: 'finale', reveal: 'winner', done: 'winner' };
 

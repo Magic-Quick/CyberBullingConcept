@@ -2,7 +2,7 @@
 // PixelCanvas.svelte (MIT): pointer capture, paint while dragging, a cell
 // painted once per stroke. Palette and background come from the theme.
 
-import { GRID, blankPixels } from './logic.mjs?v=px18';
+import { GRID, blankPixels } from './logic.mjs?v=px19';
 
 // A saved game may still hold the winners of the 8×8 days.
 const gridOf = px => Math.round(Math.sqrt(px.length));

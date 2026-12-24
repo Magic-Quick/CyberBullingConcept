@@ -8,8 +8,8 @@
 //   canAdvance  false while a film question is on: a background contest may
 //               not take the stage then
 
-import { h, setText, onPick } from './dom.mjs?v=px18';
-import { uiText, messageFor } from './messages.ru.mjs?v=px18';
+import { h, setText, onPick } from './dom.mjs?v=px19';
+import { uiText, messageFor } from './messages.ru.mjs?v=px19';
 
 export function mountHostControls(root, {
   bridge, theme, stage = null, onRead = null, onReplay = null, onNextLevel = null, topics = null, canAdvance = () => true, getView, intervalMs = 300,

@@ -4,12 +4,12 @@
 // in that picture and stay there during the duels; with `pixel.show` the final
 // and the winner get their own screens (pixel/host-show.mjs).
 
-import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=px18';
-import { uiText } from '../core/messages.ru.mjs?v=px18';
-import { pickLine, levelOf } from '../core/theme.mjs?v=px18';
-import { drawPixels, pixelsToCanvas } from './canvas.mjs?v=px18';
-import { GRID } from './logic.mjs?v=px18';
-import { mountFinale, mountWinner } from './host-show.mjs?v=px18';
+import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=px19';
+import { uiText } from '../core/messages.ru.mjs?v=px19';
+import { pickLine, levelOf } from '../core/theme.mjs?v=px19';
+import { drawPixels, pixelsToCanvas } from './canvas.mjs?v=px19';
+import { GRID } from './logic.mjs?v=px19';
+import { mountFinale, mountWinner } from './host-show.mjs?v=px19';
 
 const LINE_FOR = { collect: 'drawing', review: 'duel', finale: 'finale', reveal: 'winner', done: 'winner' };
 
@@ -42,22 +42,42 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
   let refs = {};
   let wallSig = '';
   let show = null;
+  let audio = null;
+  let spokenAudio = null;
   const stopTimer = countdown(timer, () => getView().endsAt, s => (s == null ? '' : ui('seconds', { s })));
 
+  function stopAudio() {
+    if (!audio) return;
+    audio.pause();
+    audio.currentTime = 0;
+    audio = null;
+  }
+
+  function speak(url) {
+    if (!url) { spokenAudio = null; stopAudio(); return; }
+    if (url === spokenAudio) return;
+    spokenAudio = url;
+    stopAudio();
+    if (typeof Audio !== 'function') return;
+    audio = new Audio(url);
+    audio.play?.()?.catch?.(() => {});
+  }
+
   // `named`: the sentence with the author's name is left out where the name is on the screen anyway.
-  function lordText(phase, winner, named = true) {
+  function lordEntry(phase, winner, named = true) {
     const result = phase === 'done' || phase === 'reveal';
     const group = result && !winner ? 'empty' : result && !winner.authorName ? 'anonymous' : LINE_FOR[phase];
     const own = levelOf(theme, getView().topic).lines;
     const lines = own[group] ?? own[LINE_FOR[phase] ?? 'intro'];
     const line = pickLine(lines, () => 0);
     const text = named ? line.text : line.text.split(/(?<=[.!?])\s+/).filter(s => !s.includes('{author}')).join(' ');
-    return text.replace('{author}', () => winner?.authorName ?? '');
+    return { text: text.replace('{author}', () => winner?.authorName ?? ''), audio: line.audio || null };
   }
 
   function lordLine(phase, winner) {
-    const text = lordText(phase, winner);
+    const { text, audio: clip } = lordEntry(phase, winner);
     subtitle.replaceChildren(h('b', { text: `${theme.lord.name}: ` }), text);
+    speak(clip);
   }
 
   // Size of a drawing that fits `count` of them in the free space, in one row or several.
@@ -100,11 +120,15 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
     show?.destroy();
     show = null;
     if (t.show && v.phase === 'finale') {
-      show = mountFinale(root, { v, getView, theme, playerCount, lord: lordText(v.phase) });
+      const { text, audio: clip } = lordEntry(v.phase);
+      show = mountFinale(root, { v, getView, theme, playerCount, lord: text });
+      speak(clip);
       return;
     }
     if (t.show && ['reveal', 'done'].includes(v.phase)) {
-      show = mountWinner(root, { v, theme, teams, lord: lordText(v.phase, v.winner, false) });
+      const { text, audio: clip } = lordEntry(v.phase, v.winner, false);
+      show = mountWinner(root, { v, theme, teams, lord: text });
+      speak(clip);
       return;
     }
     lordLine(v.phase, v.winner);
@@ -221,5 +245,5 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
   tick();
   const id = setInterval(tick, intervalMs);
 
-  return { refresh: tick, destroy() { clearInterval(id); stopTimer(); show?.destroy(); root.classList.remove('has-board'); root.replaceChildren(); } };
+  return { refresh: tick, destroy() { clearInterval(id); stopTimer(); stopAudio(); show?.destroy(); root.classList.remove('has-board'); root.replaceChildren(); } };
 }
