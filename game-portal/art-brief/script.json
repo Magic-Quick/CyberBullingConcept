@@ -2,19 +2,19 @@
  "title": "Новогодний Оскар Playbox",
  "sections": [
   {
-   "id": "NY-DISCLAIMER",
+   "id": "NY-OPENING",
    "title": "Дисклеймер",
    "shots": [
     {
-     "id": "NY-DISCLAIMER.video",
+     "id": "NY-OPENING.video",
      "status": "video",
      "source": "ny_oscar_disclaimer.jpg",
-     "video": "../repo/dist-new-year/assets/oscar-disclaimer-4SDCfYiq.mp4",
-     "label": "Дисклеймер ИИ-Лорда в духе «+100500» (со звуком)",
+     "video": "../repo/dist-new-year/assets/oscar-disclaimer-DxVuK4vR.mp4",
+     "label": "Дисклеймер ИИ-Лорда (со звуком)",
      "lines": [],
      "film": 1,
      "image": {
-      "file": "art-brief/ny_oscar_disclaimer-12f7cd75.webp",
+      "file": "art-brief/ny_oscar_disclaimer-9012c740.webp",
       "width": 1280,
       "height": 720
      }

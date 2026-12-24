@@ -6289,7 +6289,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "id": "video:ny.oscar_disclaimer",
       "kind": "video",
       "path": "media/interactive/new_year_2027/video/oscar-disclaimer.mp4",
-      "label": "Дисклеймер ИИ-Лорда в духе «+100500» (со звуком)",
+      "label": "Дисклеймер ИИ-Лорда (со звуком)",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_disclaimer.jpg"
     }
   ],
@@ -46111,37 +46111,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
   ],
   "scenes": [
     {
-      "id": "NY-DISCLAIMER",
-      "kind": "epilogue",
-      "title": "Дисклеймер",
-      "utteranceIds": [],
-      "duration": 16.6
-    },
-    {
       "id": "NY-OPENING",
-      "title": "Заставка",
+      "title": "Дисклеймер",
       "kind": "intro",
       "utteranceIds": [],
-      "duration": 7.8,
-      "opening": {
-        "trackKey": "titan_forge",
-        "logoDisperseTime": 18,
-        "logoFadeOutTime": 21,
-        "titleDropTime": 24,
-        "titleFadeOutTime": 33.5,
-        "cycleStartTime": 35.5,
-        "cycleFadeOutTime": 40.5,
-        "introEndTime": 7.8,
-        "disclaimerStart": 0.4,
-        "disclaimerTypeEnd": 5.4,
-        "disclaimerHoldEnd": 6.8,
-        "disclaimerFadeEnd": 7.8,
-        "disclaimerText": "Мы создали фильм с помощью генеративного ИИ на основе реальных рабочих данных. Фильм не отражает точку зрения компании или её представителей.",
-        "skullLogoKey": "playbox_skull_logo",
-        "studioLogoKey": "playbox_real_logo",
-        "studiosText": "STUDIOS",
-        "presentsText": "PRESENTS"
-      }
+      "duration": 16.6
     },
     {
       "id": "NY-INTRO",
@@ -77747,8 +77721,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "duration": 3
     },
     {
-      "id": "NY-DISCLAIMER.video",
-      "sceneId": "NY-DISCLAIMER",
+      "id": "NY-OPENING.video",
+      "sceneId": "NY-OPENING",
       "kind": "frame",
       "trackId": "V1",
       "start": {
@@ -79916,10 +79890,6 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     }
   ],
   "sequence": [
-    {
-      "kind": "scene",
-      "sceneId": "NY-DISCLAIMER"
-    },
     {
       "kind": "scene",
       "sceneId": "NY-OPENING"

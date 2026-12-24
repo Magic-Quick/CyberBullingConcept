@@ -83,7 +83,7 @@ export function buildSections(p) {
           after: film.after.map(x => note(x, game)).filter(Boolean), lines: [] });
     }
     if (sceneId === 'NY-CONCERT' || sceneId.startsWith('NY-INSERT-')) for (const picture of pictures) push(picture.from);
-    if (sceneId === 'NY-DISCLAIMER') for (const { clip } of pictures) {
+    if (sceneId === 'NY-OPENING') for (const { clip } of pictures) {
       const { poster, path: video, label } = assets.get(clip.assetId);
       result.push({ id: clip.id, status: 'video', source: poster, video, label, lines: [] });
     }

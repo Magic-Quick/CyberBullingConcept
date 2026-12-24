@@ -55,8 +55,6 @@ const replace = new Set(['NY-INTRO','NY-LORD','NY-END-GOOD','NY-END-NEUTRAL','NY
 const old = new Set([...replace].flatMap(id=>scenes.get(id).utteranceIds));
 p.utterances = p.utterances.filter(u=>!old.has(u.id));
 p.clips = p.clips.filter(c=>!replace.has(c.sceneId));
-// The ceremony starts right after the disclaimer, before the old series title.
-for (const key of ['seriesLogoKey','seriesSubtitle','cycleText']) delete scenes.get('NY-OPENING').opening[key];
 
 function scene(sceneId, title, lines) {
   const s = scenes.get(sceneId);
@@ -863,15 +861,15 @@ prepareSilentLines(p);
     frames.forEach((asset,i)=>still(id,asset,i*3,3));
   }
 }
-// The Lord's disclaimer in the manner of «+100500», with the music of that show, opens the film.
+// The Lord himself shows the disclaimer: a film with its own music in place of the old typed screen.
 {
-  const id='NY-DISCLAIMER', duration=16.6;
-  const scene={id,kind:'epilogue',title:'Дисклеймер',utteranceIds:[],duration};
-  p.scenes.unshift(scene);
-  scenes.set(id,scene);
-  p.sequence.unshift({kind:'scene',sceneId:id});
+  const id='NY-OPENING', duration=16.6;
+  const opening=scenes.get(id);
+  delete opening.opening;
+  Object.assign(opening,{title:'Дисклеймер',duration});
+  p.clips=p.clips.filter(c=>c.sceneId!==id);
   p.clips.push({id:id+'.video',sceneId:id,kind:'frame',trackId:'V1',start:{type:'scene',offset:0},duration,
-    assetId:cyberVideo('oscar_disclaimer','oscar-disclaimer.mp4','Дисклеймер ИИ-Лорда в духе «+100500» (со звуком)','media/interactive/new_year_2027/graphics/ny_oscar_disclaimer.jpg')});
+    assetId:cyberVideo('oscar_disclaimer','oscar-disclaimer.mp4','Дисклеймер ИИ-Лорда (со звуком)','media/interactive/new_year_2027/graphics/ny_oscar_disclaimer.jpg')});
 }
 const skeleton = '# '+p.title+'\n\n```chronicles-config\n{}\n```\n';
 writeFileSync(new URL(base+'oscar-project.md',root),writeMarkdown(skeleton,skeleton,p));
