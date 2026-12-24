@@ -583,6 +583,11 @@ function activeAudio(){
 window.__memoryBridge={
   prev(){userGesture=true;go(idx-1);},
   next(){userGesture=true;go(idx+1);},
+  autoStart(){
+    userGesture=true;
+    const s=slides[idx];
+    if(s&&s.play&&!s.classList.contains('playing')&&!s.classList.contains('done'))s.play();
+  },
   toggle(){
     userGesture=true;
     const s=slides[idx];
@@ -603,7 +608,8 @@ window.__memoryBridge={
     const dur=a&&isFinite(a.duration)?a.duration:0;
     const cur=a&&isFinite(a.currentTime)?a.currentTime:0;
     const playing=Boolean((a&&!a.paused)||(s&&s.classList.contains('playing')));
-    return {slide:idx+1,total:slides.length,playing,currentTime:cur,duration:dur,canSeek:dur>0};
+    const finished=Boolean(idx===slides.length-1&&s&&s.classList.contains('done'));
+    return {slide:idx+1,total:slides.length,playing,finished,currentTime:cur,duration:dur,canSeek:dur>0};
   }
 };
 })();

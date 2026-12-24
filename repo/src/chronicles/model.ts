@@ -16,6 +16,8 @@ export interface OpeningTiming {
 export interface Scene {
   /** In speech-free gaps, follow this music track's sample clock for beat cuts. */
   clockTrackId?: string;
+  /** Optional standalone HTML clip launched automatically after the scene's spoken intro. */
+  htmlClip?: { src: string; startSlide?: number };
 }
 export type TrackKind = 'frame' | 'image' | 'nameplate' | 'screen' | 'subtitle' | 'voice' | 'audio' | 'sfx' | 'interactive';
 export interface Track { id: string; label: string; kind: TrackKind; order: number; channel?: string; muted?: boolean; locked?: boolean; hidden?: boolean; }
@@ -32,7 +34,7 @@ export interface GameOption { id: string; text: string; correct?: boolean; revea
 export type GameShow = 'millionaire' | 'pole_chudes' | 'chgk';
 export type GameGraphic = 'question' | 'answer' | 'selected' | 'correct' | 'wrong' | 'tile' | 'ring';
 export interface Game { id: string; kind: 'choice' | 'word' | 'free'; show?: GameShow; lordFormat?: string; graphics?: Partial<Record<GameGraphic,string>>; question: string; answer?: string; acceptedAnswers?: string[]; options?: GameOption[]; maxWrong?: number | null; revealAll?: boolean; /** «Лорд делит на группы»: no right answer, no points; reactions group.A, group.B… */ groups?: boolean; introIds: string[]; reactions: Record<string, string[]>; contextAssetId?: string; thinkingAssetId?: string; correctAssetId?: string; wrongAssetId?: string; winAssetId?: string; }
-export interface MemoryClip { label: string; src: string; }
+export interface MemoryClip { label: string; src: string; startSlide?: number; }
 export interface Stop { topic?: string; hostCue?: string; holdHandoffFrame?: boolean; /** Nobody speaks live here: the question starts by itself after the handoff scene. */ autoStart?: boolean; /** Optional standalone HTML memory clips playable during a live host break. */ memories?: MemoryClip[]; id: string; label: string; theme: string; handoffSceneId: string; gameSceneId: string; /** The story after the question; a question may have none. */ roomSceneId?: string; game: Game; }
 export type RouteNode = { kind: 'scene'; sceneId: string; scoreFor?: number } | { kind: 'stop'; stopId: string };
 export interface NavigationCue {id:string;sceneId:string;title:string;sticker:'logo'|'speech'|'punishment'|'reward';at:TimeRef;}

@@ -242,7 +242,20 @@ p.sequence.splice(beforeAward,0,...results);
 const firstScored = p.stops.find(s=>!s.game.groups);
 const finalBlock = p.sequence.findIndex(n=>n.kind==='stop' && n.stopId===firstScored?.id);
 if(finalBlock<0) throw Error('Нет финального игрового блока');
-p.sequence.splice(finalBlock,0,{kind:'scene',sceneId:portraitId});
+const mem1Id='NY-MEM-1', mem2Id='NY-MEM-2';
+const mem1Scene={id:mem1Id,kind:'epilogue',htmlClip:{src:'media/interactive/new_year_2027/clips/Episode0_Dildo_Origin_2026-11-20.html',startSlide:2}};
+const mem2Scene={id:mem2Id,kind:'epilogue',htmlClip:{src:'media/interactive/new_year_2027/clips/Mikhail_Diss_Clip_2026-11-27_2.html',startSlide:2}};
+scenes.set(mem1Id,mem1Scene); p.scenes.push(mem1Scene);
+scenes.set(mem2Id,mem2Scene); p.scenes.push(mem2Scene);
+scene(mem1Id,'Архив прожарок · Часть 1',[
+  [lordMedium,'Раз уж вспомнили уходящий год — я поднял архив пятничных прожарок.'],
+  [lordCloseup,'Напомню, с какого вообще клиента началась одна очень важная традиция студии. Внимание на экран.'],
+]);
+scene(mem2Id,'Архив прожарок · Часть 2',[
+  [lordEyes,'На этом история с тем самым заказчиком не закончилась.'],
+  [lordCards,'На следующей неделе я нашёл старую кассету и записал ему официальный ответ студии. Ставлю.'],
+]);
+p.sequence.splice(finalBlock,0,{kind:'scene',sceneId:portraitId},{kind:'scene',sceneId:mem1Id},{kind:'scene',sceneId:mem2Id});
 function appendScene(id,title,lines) {
   const entry = {id,kind:'epilogue',title,utteranceIds:[],duration:0};
   scenes.set(id,entry);
@@ -399,7 +412,7 @@ for(const clip of p.clips.filter(c=>c.sceneId===post.id&&c.kind==='voice')){
 }
 post.duration=15;
 // Live breaks belong to the following poll. The last sixteen stops are scored.
-const breaks = new Map([[1,'Вступление Толи'],[10,'Толя · Итоги года'],[9,'После рисования'],[21,'Толя · А давайте вспомним']]);
+const breaks = new Map([[1,'Толя · Про 26-й и 27-й'],[10,'Толя · Итоги года'],[9,'После рисования'],[21,'Толя · А давайте вспомним']]);
 const shows = { millionaire:'Миллионер', pole_chudes:'Слово по буквам', chgk:'ЧГК' };
 const gameScreenshots = new Map([[21,'r1blur'],[26,'r2blur'],[31,'r3blur']]);
 const lordCycle = [lordMedium, lordCards, lordCloseup, lordWide, lordEyes];
@@ -554,6 +567,7 @@ const handLines = new Map([
     [lordMedium,'Эту премию я хочу вручить человеку, благодаря которому мы все здесь познакомились.'],
     [lordCloseup,'Хотя некоторые из вас, судя по перепискам в Слаке, предпочли бы этого избежать.'],
     [tolyaTable,'За создание киновселенной, из которой хуй выйдешь, — Анатолий Щербаков!','chuckle_full'],
+    [lordCards,'Перед тем как мы начнём, расскажи залу пару моментов про двадцать шестой и двадцать седьмой. Только без обещаний на январь, я записываю.'],
     [tolyaHost,'Толь, тебе слово.','short'],
   ]],
   [10,[
@@ -575,12 +589,6 @@ p.stops.forEach((s,i)=>{
   // The film waits for «Продолжить» only where a living person speaks or acts; other questions start after a short breath.
   if (breaks.has(n)) s.hostCue = n===9 ? 'Пиксель-арт · Продолжить после голосования' : breaks.get(n)+' · Продолжить';
   else { s.autoStart = true; delete s.hostCue; }
-  if (n === 21) {
-    s.memories = [
-      { label: 'Часть 1 · Выпуск №21', src: 'media/interactive/new_year_2027/clips/Episode0_Dildo_Origin_2026-11-20.html' },
-      { label: 'Часть 2 · Выпуск №22', src: 'media/interactive/new_year_2027/clips/Mikhail_Diss_Clip_2026-11-27_2.html' },
-    ];
-  }
   const frame = p.clips.find(c=>c.id==='ny.frame.'+s.id+'.game');
   if (frame) {
     const customFrame = roundCyberFrames.get(n);
