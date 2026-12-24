@@ -61,8 +61,9 @@ function scene(sceneId, title, lines) {
   s.title = title;
   s.utteranceIds = [];
   let offset = 0;
-  for (const [image,text,take] of lines) {
-    const id = 'OSCAR.'+sceneId+'.'+(s.utteranceIds.length+1);
+  // A line moved from another scene keeps its ID: comments and picture variants of the art brief refer to it.
+  for (const [image,text,take,movedId,videoBreak] of lines) {
+    const id = movedId ?? 'OSCAR.'+sceneId+'.'+(s.utteranceIds.length+1);
     const u = {id,text,speakerId:'lord',duration:readingSeconds(text),textHash:createHash('sha256').update(text).digest('hex')};
     speak(u);
     const { duration } = u;
@@ -80,6 +81,11 @@ function scene(sceneId, title, lines) {
     clip('voice','A1',{utteranceId:id,...(u.audioAssetId&&{assetId:u.audioAssetId}),start:{type:'scene',offset},duration});
     clip('subtitle','T1',{utteranceId:id,start:edge('start'),end:edge('end'),duration});
     offset += duration + hold;
+    if (videoBreak) {
+      const breakDur = 10;
+      p.clips.push({id:'oscar.videobreak.'+id,sceneId,kind:'frame',trackId:'V1',assetId:videoBreak,start:{type:'scene',offset},duration:breakDur});
+      offset += breakDur;
+    }
   }
   s.duration = offset;
   p.clips.push({id:'oscar.music.'+sceneId,sceneId,kind:'audio',trackId:'A2',assetId:'audio:ny.jingle-bells-waltz',start:{type:'scene',offset:0},duration:offset,loop:true,gain:.24,fadeIn:.5,fadeOut:1});
@@ -149,23 +155,23 @@ const cyberVideo = (name, file, label, poster) => {
   return fullId;
 };
 const lordArenaBeatingVideo = cyberVideo('oscar_lord_arena_beating', 'lord-arena-beating-oscar.mp4', 'Файтинг Ярослава · Видео арены (Veo 3, без искр, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_lord_arena_beating.jpg');
-const r21BoxieVaultVideo = cyberVideo('oscar_r21_boxie_vault', 'oscar-r21-boxie-vault-silent.mp4', 'R21 · Boxie вскрыл сейф и робот-Клод (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_r21_boxie_vault.jpg');
-const p3SheepBottleVideo = cyberVideo('oscar_p3_sheep_bottle', 'oscar-p3-sheep-bottle-silent.mp4', 'Номинация Владимира · Овца-бутылка (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_p3_sheep_bottle.jpg');
-const p6PhysicsExplosionVideo = cyberVideo('oscar_p6_physics_explosion', 'oscar-p6-physics-explosion-silent.mp4', 'Номинация Ивана · Взрыв физики в зале (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_p6_physics_explosion.jpg');
+const r21BoxieVaultVideo = cyberVideo('oscar_r21_boxie_vault', 'oscar-r21-boxie-vault.mp4', 'R21 · Boxie вскрыл сейф и робот-Клод (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_r21_boxie_vault.jpg');
+const p3SheepBottleVideo = cyberVideo('oscar_p3_sheep_bottle', 'oscar-p3-sheep-bottle.mp4', 'Номинация Владимира · Овца-бутылка (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_p3_sheep_bottle.jpg');
+const p6PhysicsExplosionVideo = cyberVideo('oscar_p6_physics_explosion', 'oscar-p6-physics-explosion.mp4', 'Номинация Ивана · Взрыв физики в зале (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_p6_physics_explosion.jpg');
+const r13MatrixCatVideo = cyberVideo('oscar_r13_matrix_cat', 'oscar-r13-matrix-cat.mp4', 'R13 · Двойной чёрный кот (Матрица, Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_r13_matrix_cat.jpg');
+const r14MissionImpossibleVideo = cyberVideo('oscar_r14_mission_impossible', 'oscar-r14-mission-impossible.mp4', 'R14 · Самоуничтожающееся ТЗ (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_r14_mission_impossible.jpg');
+const r19OppenheimerVideo = cyberVideo('oscar_r19_oppenheimer_publish', 'oscar-r19-oppenheimer.mp4', 'R19 · Кнопка «Опубликовать» и вспышка (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_r19_oppenheimer_publish.jpg');
+const r23BoxieToxieVideo = cyberVideo('oscar_r23_boxie_toxie', 'oscar-r23-boxie-toxie.mp4', 'R23 · Boxie и злой брат Toxie (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_r23_boxie_toxie.jpg');
+const r28GosuslugiVideo = cyberVideo('oscar_r28_gosuslugi', 'oscar-r28-gosuslugi.mp4', 'R28 · Кибер-орёл Госуслуг и Клод (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_r28_gosuslugi.jpg');
+const r31ClaudeFlirtVideo = cyberVideo('oscar_r31_claude_flirt', 'oscar-r31-claude-flirt.mp4', 'R31 · Две сессии Клода в женском роде (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_r31_claude_flirt.jpg');
 const artR11SmileSuffer = cyberArt('oscar_r11_smile_suffer', 'ny_oscar_r11_smile_suffer.jpg', 'R11 · Улыбаюсь и страдаю');
-const artR13MatrixCat = cyberArt('oscar_r13_matrix_cat', 'ny_oscar_r13_matrix_cat.jpg', 'R13 · Двойной чёрный кот (Матрица)');
-const artR14MissionImpossible = cyberArt('oscar_r14_mission_impossible', 'ny_oscar_r14_mission_impossible.jpg', 'R14 · Самоуничтожающееся ТЗ');
 const artR15SawRevisions = cyberArt('oscar_r15_saw_revisions', 'ny_oscar_r15_saw_revisions.jpg', 'R15 · Пила (правки и таймер)');
-const artR19Oppenheimer = cyberArt('oscar_r19_oppenheimer_publish', 'ny_oscar_r19_oppenheimer_publish.jpg', 'R19 · Кнопка «Опубликовать» и вспышка');
-const artR23BoxieToxie = cyberArt('oscar_r23_boxie_toxie', 'ny_oscar_r23_boxie_toxie.jpg', 'R23 · Boxie и злой брат Toxie');
-const artR28Gosuslugi = cyberArt('oscar_r28_gosuslugi', 'ny_oscar_r28_gosuslugi.jpg', 'R28 · Кибер-орёл Госуслуг и Клод');
-const artR31ClaudeFlirt = cyberArt('oscar_r31_claude_flirt', 'ny_oscar_r31_claude_flirt.jpg', 'R31 · Две сессии Клода в женском роде');
 const lordPainting = cyberArt('oscar_lord_painting', 'ny_oscar_lord_painting.jpg', 'ИИ-Лорд · Пишет горящий домик за мольбертом');
 const lordCanvas = cyberArt('oscar_lord_canvas', 'ny_oscar_lord_canvas.jpg', 'ИИ-Лорд · У большого холста для рисунков зала');
 
 scene('NY-INTRO','Церемония',[
   [artTunnel,speech[0]],[introHallDeadline,speech[1]],
-  [introVoronEdik,speech[2]],
+  [introVoronEdik,speech[2],'short'],
 ]);
 // Keep the greeting as one uninterrupted line. Cut on phrase boundaries.
 const greeting = scenes.get('NY-INTRO').utteranceIds[0];
@@ -199,7 +205,7 @@ scene('NY-LORD','Номинации',[
 // Keep all score readings in the source. Playback and seeking select exactly one.
 const comments = [
   [0, 'У меня один вопрос к отделу кадров. На собеседовании вы им тоже сами подсказывали?'],
-  [1, 'Больше половины вопросов были про вас. Вы не узнали собственную компанию.'],
+  [1, 'Больше половины вопросов были про вас — и вы всё равно ничего не выдали. Вот это я понимаю, режим секретности.'],
   [6, 'Знаю я такой результат. Обычно под ним пишут: «В целом ок, но есть пара комментариев».'],
   [AWARD-1, 'Одного не хватило. Слышу, как по всему залу пошло «а я ведь говорил». Ну вот сейчас-то вы все, блядь, знатоки.'],
   [AWARD, 'Ровно столько, сколько было в техническом задании. Ещё полбалла — и пришлось бы объяснять, за чей счёт.'],
@@ -228,8 +234,8 @@ scenes.set(portraitId,portraitScene);
 p.scenes.push(portraitScene);
 scene(portraitId,'Портрет студии',[
   [lordCards,'Вот он, коллективный портрет Playbox.'],
-  [lordMedium,'Учитывал только тех, кто проголосовал. Если мнения разделились поровну, в протокол вошли все лидеры.'],
-  [lordCloseup,'Я думал, разложу вас по группам и всё пойму. Ну и как вы умудряетесь работать вместе? В протоколе про это ни слова.'],
+  [lordMedium,'Учитывал только тех, кто нажимал кнопки. Остальные, видимо, до сих пор «сейчас посмотрят и отпишутся».'],
+  [lordCloseup,'Я думал, соберу статистику и наконец вас пойму. Не помогло.'],
 
 ]);
 p.sequence.splice(beforeAward,0,...results);
@@ -343,9 +349,8 @@ const khachanovTable = cyberArt('oscar_khachanov', 'ny_oscar_khachanov.jpg', 'В
 const interludes = new Map([
   [1,[
     [lordMedium,'Ник Егоров сделал первую версию плейбла за двое суток и шесть часов.'],
-    [lordCards,'Ачивку проверяли трое взрослых людей и одна нейросеть. Сошлось.'],
+    [lordCards,'Чтобы понять, меньше ли это двух с половиной суток, позвали троих взрослых людей и одну нейросеть. Сошлось.'],
     [nickTable,'Премия за лучший короткий метр — Ник Егоров!','short'],
-    [lordCloseup,'Правда, даты в Ноушене пришлось поправить. Так что в титрах пишем «Основано на реальных событиях».'],
   ]],
   [2,[
     [lordCards,'Секундочку. Мне Лёша Горин написал. Так… Сейчас…'],
@@ -354,12 +359,12 @@ const interludes = new Map([
     [gorinTable,'Премия за лучший иностранный язык — Алексей Горин!','chuckle_short'],
   ]],
   [3,[
-    [p3SheepBottleVideo,'Володь, когда заказчик попросил скрестить овцу с бутылкой, ты единственный в этой студии не задал вопроса «Зачем?».'],
+    [lordMedium,'Володь, когда заказчик попросил скрестить овцу с бутылкой, ты единственный в этой студии не задал вопроса «Зачем?».',undefined,undefined,p3SheepBottleVideo],
     [lordCloseup,'А зря.'],
     [vladimirTable,'За лучшую экранизацию фразы «Да хуй с ним, давайте попробуем» — Владимир Хаецкий!','chuckle_full'],
   ]],
   [4,[
-    [lordMedium,'Хотя погодите за стол. Павел тут спросил, не слишком ли жирно мы тратим на анализ плейблов.'],
+    [lordMedium,'Погодите с оливье. Павел тут спросил, не слишком ли жирно мы тратим на анализ плейблов.'],
     [lordCloseup,'Кирилл ответил: «Всегда так думал».'],
     [lordEyes,'Кирилл. А сказать?'],
     [kirillTable,'Премия за лучший внутренний монолог — Кирилл Берёзкин!','smirk'],
@@ -371,7 +376,7 @@ const interludes = new Map([
     [lordEyes,'Хуёво хлопаете. Давайте второй вариант.','smirk'],
   ]],
   [6,[
-    [p6PhysicsExplosionVideo,'Вань, а как ты сделал вот этот охуенный эффект, когда всё разлетается в разные стороны?'],
+    [lordMedium,'Вань, а как ты сделал вот этот охуенный эффект, когда всё разлетается в разные стороны?',undefined,undefined,p6PhysicsExplosionVideo],
     [lordEyes,'В смысле «уже починил»?!'],
     [ivanTable,'Премия за лучшие спецэффекты — Иван Коваленко!','short'],
     [lordCloseup,'Верни, блядь.'],
@@ -386,8 +391,6 @@ const interludes = new Map([
     [lordCloseup,'Нет, декомпозиция не нужна. Нет, референсы тоже.'],
     [lordEyes,'Блядь, откуда у тебя уже три концепта?!'],
     [eduardTable,'За лучшую подготовку к работе, которую уже можно было закончить, — Эдуард Левин!','smirk'],
-    [lordCards,'И раз уж вы взялись за карандаши. Жень, восемь на восемь пикселей и одна минута на всё. Ты придумал конкурс или переслал нам бриф от клиента?'],
-    [rubinTable,'За лучшую постановку с самым маленьким бюджетом — Евгений Рубин!','warm'],
   ]],
   [9,[
     [lordMedium,'Ева, убери Ноушен. Там ответы.'],
@@ -395,10 +398,9 @@ const interludes = new Map([
     [evaTable,'Премия за лучший документальный фильм о событиях, которые хуй найдёшь в документации, — Ева Аксёнова!','chuckle_short'],
   ]],
   [10,[
-    [lordMedium,'Кстати, о сроках. Макс Соколов спросил у продакшна, хватит ли на первую версию от трёх до пяти дней.'],
-    [lordCloseup,'Ева ответила: «Пять даже много».'],
-    [sokolovTable,'Премия за лучший фантастический фильм — Максим Соколов!','chuckle_full'],
-    [lordEyes,'Ева, тише. Нас могут услышать клиенты.'],
+    [lordMedium,'Кстати, о сроках. Макс Соколов спросил у продакшна, хватит ли на первую версию от трёх до пяти дней. Ева ответила: «Пять даже много».'],
+    [sokolovTable,'За единственный случай, когда сроки сбили не клиенты, а сам продакшн, — Максим Соколов!','chuckle_full'],
+    [lordEyes,'Не знаю, как ты это провернул, но в следующем году ходи на все оценки ты.'],
   ]],
   [11,[
     [lordMedium,'Вика, у людей праздник. Давай хотя бы сегодня обойдёмся одним кругом правок.'],
@@ -449,12 +451,15 @@ const interludes = new Map([
   ]],
   [19,[
     [lordMedium,'С фильмом года закончили. Остались те, у кого кино не заканчивается.'],
-    [lordCards,'Александр Панков однажды описал целый жанр: «Когда дают плейбл и говорят, что он на один промт».'],
-    [lordEyes,'Саш, а сейчас какой по счёту?'],
-    [pankovTable,'За лучшее продолжение фильма, который должен был закончиться в первой серии, — Александр Панков!','chuckle_short'],
-    [lordMedium,'А Виталий Хачанов за четыре рабочих дня раз десять прислал в чат одно и то же слово. «Обновил».'],
-    [khachanovTable,'За лучший сериал с самым коротким описанием серий — Виталий Хачанов!','warm'],
-    [lordCloseup,'Что именно обновил — узнаем в следующей серии.'],
+    [lordCards,'А Виталий Хачанов за четыре рабочих дня раз десять прислал в чат одно и то же слово. «Обновил».',undefined,'OSCAR.NY-PERSONAL-19.5'],
+    [khachanovTable,'За лучший сериал с самым коротким описанием серий — Виталий Хачанов!','warm','OSCAR.NY-PERSONAL-19.6'],
+    [lordCloseup,'И ни один человек в чате так и не решился спросить, что именно.',undefined,'OSCAR.NY-PERSONAL-19.7'],
+  ]],
+  // Right after «Ёлки последние», which were not the last ones either.
+  [34,[
+    [lordCards,'Александр Панков однажды описал целый жанр: «Когда дают плейбл и говорят, что он на один промт».',undefined,'OSCAR.NY-PERSONAL-19.2'],
+    [lordEyes,'Саш, а сейчас какой по счёту?',undefined,'OSCAR.NY-PERSONAL-19.3'],
+    [pankovTable,'За лучшее продолжение фильма, который должен был закончиться в первой серии, — Александр Панков!','chuckle_short','OSCAR.NY-PERSONAL-19.4'],
   ]],
 ]);
 for (const [round,lines] of interludes) {
@@ -547,33 +552,66 @@ p.stops.forEach((s,i)=>{
     if (n === 8) storyFrame.assetId = 'image:' + lordPainting;
   }
 });
+// The award for the drawing contest's author closes the contest: it opens the next question, right after «Продолжить».
+{
+  const stop = p.stops[8], game = scenes.get(stop.gameSceneId), id = 'NY-AFTER-DRAWING';
+  scenes.set(id,{id});
+  scene(id,'Церемония',[
+    [lordCards,'А теперь найдём виновного в этих условиях. Жень, ты придумал конкурс или случайно переслал нам реальный бриф от клиента?',undefined,'OSCAR.NY-PERSONAL-8.5'],
+    [rubinTable,'За лучшую постановку с самым маленьким бюджетом — Евгений Рубин!','warm','OSCAR.NY-PERSONAL-8.6'],
+  ]);
+  const award = scenes.get(id);
+  scenes.delete(id);
+  // Scenes share one start mark, so a moved one is a copy.
+  for (const c of p.clips) if (c.sceneId===game.id) for (const edge of ['start','end'])
+    if (c[edge]?.type==='scene') c[edge] = {...c[edge],offset:c[edge].offset+award.duration};
+  p.clips = p.clips.filter(c=>c.id!=='oscar.music.'+id);
+  for (const c of p.clips) if (c.sceneId===id) c.sceneId = game.id;
+  game.duration += award.duration;
+  game.utteranceIds.unshift(...award.utteranceIds);
+  stop.game.introIds.unshift(...award.utteranceIds);
+}
 // Reaction visual cutaways (strictly bound to reaction utterances — zero spoilers during questions).
 const reactionVisuals = [
   [11, ['ГРУППА.B'], 'image:' + artR11SmileSuffer],
-  [13, ['ГРУППА.B'], 'image:' + artR13MatrixCat],
-  [14, ['ГРУППА.A'], 'image:' + artR14MissionImpossible],
+  [13, ['ГРУППА.B'], r13MatrixCatVideo],
+  [14, ['ГРУППА.A'], r14MissionImpossibleVideo],
   [15, ['ГРУППА.A'], 'image:' + artR15SawRevisions],
-  [19, ['ГРУППА.A'], 'image:' + artR19Oppenheimer],
+  [19, ['ГРУППА.A'], r19OppenheimerVideo],
   [21, ['ВЕРНО', 'ОШИБКА.'], r21BoxieVaultVideo],
-  [23, ['ВЕРНО', 'ОШИБКА.'], 'image:' + artR23BoxieToxie],
-  [28, ['ВЕРНО', 'ЛИМИТ', 'РАСКРЫТИЕ_ОТВЕТА'], 'image:' + artR28Gosuslugi],
-  [31, ['ВЕРНО', 'ЛИМИТ', 'РАСКРЫТИЕ_ОТВЕТА'], 'image:' + artR31ClaudeFlirt],
+  [23, ['ВЕРНО', 'ОШИБКА.'], r23BoxieToxieVideo],
+  [28, ['ВЕРНО', 'ЛИМИТ', 'РАСКРЫТИЕ_ОТВЕТА'], r28GosuslugiVideo],
+  [31, ['ВЕРНО', 'ЛИМИТ', 'РАСКРЫТИЕ_ОТВЕТА'], r31ClaudeFlirtVideo],
 ];
 for (const [roundNum, suffixes, assetId] of reactionVisuals) {
   const stop = p.stops[roundNum - 1];
   const gScene = stop && scenes.get(stop.gameSceneId);
   if (!gScene) continue;
+  const isVideo = assetId.startsWith('video:');
   for (const uid of gScene.utteranceIds) {
     if (!suffixes.some(sfx => uid.includes('.' + sfx))) continue;
-    p.clips.push({
-      id: 'oscar.reaction.frame.' + uid,
-      sceneId: gScene.id,
-      kind: 'frame',
-      trackId: 'V1',
-      assetId,
-      start: { type: 'utterance', utteranceId: uid, edge: 'start', offset: 0 },
-      end: { type: 'utterance', utteranceId: uid, edge: 'end', offset: 0 },
-    });
+    if (isVideo) {
+      p.clips.push({
+        id: 'oscar.videobreak.' + uid,
+        sceneId: gScene.id,
+        kind: 'frame',
+        trackId: 'V1',
+        assetId,
+        event: uid,
+        start: { type: 'utterance', utteranceId: uid, edge: 'end', offset: 0 },
+        duration: 10,
+      });
+    } else {
+      p.clips.push({
+        id: 'oscar.reaction.frame.' + uid,
+        sceneId: gScene.id,
+        kind: 'frame',
+        trackId: 'V1',
+        assetId,
+        start: { type: 'utterance', utteranceId: uid, edge: 'start', offset: 0 },
+        end: { type: 'utterance', utteranceId: uid, edge: 'end', offset: 0 },
+      });
+    }
   }
 }
 // Replace any remaining legacy dark New Year Lord frames with the unified Oscar Lord host shots.
@@ -589,6 +627,13 @@ for (const clip of p.clips) {
   }
 }
 if (scored!==SCORED || surveyed!==20 || p.stops.some((s,i)=>Boolean(s.game.groups)!==(i<20))) throw Error('Сверьте число номинаций и опросов');
+const introTrack = (() => {
+  const id = 'audio:ny.intro-legionnaire';
+  const file = 'media/interactive/new_year_2027/music/scott-buckley-legionnaire.mp3';
+  const asset = { id, kind: 'audio', path: file, duration: 184.03, label: 'Открытие · Legionnaire (Scott Buckley)', sha256: createHash('sha256').update(readFileSync(new URL(file, root))).digest('hex') };
+  if (!p.assets.some(a => a.id === id)) p.assets.push(asset);
+  return asset;
+})();
 const lordMusicPool = [
   ['audio:ny.jingle-melodic-2', 'media/interactive/new_year_2027/music/jingle-bells-melodic-02-orchestral.mp3', 125.23, 'Jingle Bells (Cinematic Orchestral)'],
   ['audio:ny.jingle-melodic-3', 'media/interactive/new_year_2027/music/jingle-bells-melodic-03-chill.mp3', 120.74, 'Jingle Bells (Melodic Chill)'],
@@ -603,6 +648,18 @@ let lordTrackIdx = 0;
 for (const clip of p.clips) {
   if (clip.kind !== 'audio' || clip.trackId !== 'A2') continue;
   if (!clip.id.startsWith('oscar.music.') && !clip.id.startsWith('ny.music.')) continue;
+  if (clip.sceneId === 'NY-INTRO') {
+    clip.assetId = introTrack.id;
+    clip.sourceIn = 0;
+    clip.sourceOut = introTrack.duration;
+    clip.loop = true;
+    clip.locked = true;
+    clip.gain = .34;
+    clip.voiceDuck = .40;
+    clip.fadeIn = .4;
+    clip.fadeOut = 2.5;
+    continue;
+  }
   const track = clip.sceneId==='NY-TOAST' ? lordMusicPool[3]
     : clip.sceneId==='NY-CREDITS' ? lordMusicPool[0]
     : lordMusicPool[lordTrackIdx++ % lordMusicPool.length];
@@ -612,8 +669,16 @@ for (const clip of p.clips) {
   clip.loop = true;
   clip.gain = .28;
   clip.voiceDuck = .35;
-  clip.fadeIn = .5;
-  clip.fadeOut = 1;
+  if (clip.sceneId === 'NY-LORD') {
+    clip.start = { type: 'utterance', utteranceId: 'OSCAR.NY-LORD.4', edge: 'start', offset: 0 };
+    delete clip.duration;
+    clip.end = { type: 'scene', offset: scenes.get('NY-LORD').duration };
+    clip.fadeIn = 2.5;
+    clip.fadeOut = 1;
+  } else {
+    clip.fadeIn = .5;
+    clip.fadeOut = 1;
+  }
 }
 // Lines of the questions: they come from the table, so their scenes are laid out again around the recordings.
 for (const { gameSceneId, roomSceneId } of p.stops) for (const sceneId of [gameSceneId, roomSceneId].filter(Boolean)) {
