@@ -55,8 +55,8 @@ class RelayLink {
 }
 
 export function connectRelay(room,base){
-  // The server before ny45 ignores the query.
-  const url=base+(room.host?'/host?tab='+encodeURIComponent(room.tab):'/play');
+  // v=2: this page may take the room from a forgotten older one. The server before ny45 ignores the query.
+  const url=base+(room.host?'/host?v=2&tab='+encodeURIComponent(room.tab):'/play');
   const links=new Map();
   let socket=null;
   let startedAt=0;

@@ -20,14 +20,18 @@ export class GameRoom extends DurableObject {
     const host=url.pathname==='/host';
     // The host's tab names itself (shared/relay.mjs); older pages do not.
     const tab=host && url.searchParams.get('tab')?.slice(0,64) || null;
+    // Pages before 24.12.2026 do not say this. One of them, forgotten in some browser, held the room for two days.
+    const current=host && url.searchParams.get('v')==='2';
     const [client,socket]=Object.values(new WebSocketPair());
     const response=new Response(null,{status:101,webSocket:client});
     const present=host && this.host();
-    if(present && tab && present.deserializeAttachment().tab===tab){
+    const holder=present && present.deserializeAttachment();
+    if(present && (tab && holder.tab===tab || current && !holder.current)){
       // The same tab over a new network: its old connection is dead, but may
-      // take minutes to look so. Remotes sign in again, as after any host break.
-      present.serializeAttachment({id:'host',tab,replaced:true});
-      present.close(4003,'Replaced by the same tab');
+      // take minutes to look so. Or a forgotten old page: 4003 stops it for good.
+      // Remotes sign in again, as after any host break.
+      present.serializeAttachment({...holder,replaced:true});
+      present.close(4003,'Replaced');
       for(const player of this.ctx.getWebSockets('player'))this.send(player,{type:'waiting'});
     }else if(present){
       socket.accept();
@@ -36,7 +40,7 @@ export class GameRoom extends DurableObject {
     }
     const id=host?'host':crypto.randomUUID();
     this.ctx.acceptWebSocket(socket,[host?'host':'player', 'id:'+id]);
-    socket.serializeAttachment(host?{id,tab}:{id});
+    socket.serializeAttachment(host?{id,tab,current}:{id});
     if(host){
       this.send(socket,{type:'ready',broadcast:true});
       for(const player of this.ctx.getWebSockets('player')) this.join(socket,player);

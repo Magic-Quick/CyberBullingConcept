@@ -157,3 +157,35 @@ test('новая страница на прежнем сервере: ждёт, 
   await net.advance(3_000);
   assert.deepEqual(host.room.state.votes, { [a.id]: 'B' });
 });
+
+// A page opened before the marker existed: a tab forgotten since another day.
+function openForgotten(net) {
+  const socket = new WebSocket('wss://relay/host?tab=forgotten');
+  socket.got = [];
+  socket.onmessage = event => socket.got.push(JSON.parse(event.data));
+  socket.onclose = event => { socket.code = event.code; };
+  return socket;
+}
+
+test('забытая вкладка со старой страницей уступает комнату новой, пульты переходят к новой', async () => {
+  const net = openNet();
+  const forgotten = openForgotten(net);
+  await net.advance(100);
+  assert.equal(forgotten.got[0].type, 'ready');
+  const remote = await openTab(net);
+  await net.advance(200);
+  const host = await openTab(net, { host: true });
+  const took = await net.until('новая в эфире', () => live(host));
+  assert.ok(took < 1_000, `${took} мс`);
+  await net.advance(200);
+  assert.equal(forgotten.code, 4003, 'после 4003 старая страница больше не подключается');
+  await net.until('пульт у новой', () => remote.link === 'online' && host.room.links.size === 1);
+});
+
+test('забытая вкладка не может забрать комнату у новой страницы', async () => {
+  const { net, host, players: [a] } = await openGame(1);
+  const forgotten = openForgotten(net);
+  await net.advance(1_000);
+  assert.equal(forgotten.code, 4001);
+  assert.ok(live(host) && a.tab.link === 'online');
+});
