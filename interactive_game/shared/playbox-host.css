@@ -739,18 +739,19 @@ body {
   z-index: 40;
 }
 
-/* The film is as large as the window allows. Its frame and walls grow with it (--s: one pixel of the frame art),
-   the console keeps the size of its buttons (--u) and only its timeline gets longer. */
+/* The film is as large as the window allows. Its frame, the pine branches and the console are one picture
+   (dungeon-v06-rig): the corners and the buttons keep their size (--u), only the plain metal between them gets longer. */
 .pb-cinema:not(:fullscreen),
 .pb-cinema.has-bar:not(:fullscreen) {
-  --fw: min(100vw - var(--admin-width, 0px) - min(170px, 14vw), (100dvh - 135px - var(--admin-height, 0px)) / 0.6344);
+  --room: calc(100vw - var(--admin-width, 0px));
+  --tall: calc(100dvh - 57px - var(--admin-height, 0px));
+  --fw: min(max(var(--room) - 222px, var(--room) * 0.8), max((var(--tall) - 224px) / 0.5625, var(--tall) / 0.8114));
   --fh: calc(var(--fw) * 0.5625);
-  --s: calc(var(--fw) / 2183);
-  --u: min(1px, var(--fw) / 700);
+  --u: min(1px, var(--fw) / 900);
   position: relative;
   isolation: isolate;
   width: 100%;
-  height: calc(var(--fh) + var(--s) * 157 + var(--u) * 76);
+  height: calc(var(--fh) + var(--u) * 224);
   margin: 0;
   display: block;
   overflow: clip;
@@ -762,7 +763,7 @@ body {
   position: absolute;
   z-index: 0;
   left: 50%;
-  top: calc(var(--s) * -127);
+  top: calc(var(--fw) * -0.058);
   width: calc(var(--fw) * 1.62);
   aspect-ratio: 16 / 9;
   translate: -50% 0;
@@ -788,7 +789,7 @@ body {
 .pb-cinema:not(:fullscreen) .ny-stage-wrap {
   position: absolute;
   left: calc(50% - var(--fw) / 2);
-  top: calc(var(--s) * 85);
+  top: calc(var(--u) * 75.5);
   width: var(--fw);
   height: var(--fh);
   z-index: 2;
@@ -806,17 +807,21 @@ body {
   box-shadow: none;
 }
 
-/* Metal frame with pine tips. Aperture 2183x1227 at 125,103 of 2432x1405 */
+/* Aperture of the picture starts at 145.7,130 source pixels, 0.75u each. The tips fade out under the top bar. */
 .pb-cinema:not(:fullscreen) .ny-frame-overlay {
   position: absolute;
-  left: calc(50% - var(--fw) / 2 - var(--s) * 125);
-  top: calc(var(--s) * -18);
-  width: calc(var(--s) * 2432);
-  height: calc(var(--s) * 1405);
+  box-sizing: border-box;
+  left: calc(50% - var(--fw) / 2 - var(--u) * 109.3);
+  top: calc(var(--u) * -22);
+  width: calc(var(--fw) + var(--u) * 218.6);
+  height: calc(var(--fh) + var(--u) * 248.5);
+  border: 0 solid transparent;
+  border-image: url('theme-newyear/dungeon-v06-rig.webp?v=ny1') 390 534 430 550 / calc(var(--u) * 292.5) calc(var(--u) * 400.5) calc(var(--u) * 322.5) calc(var(--u) * 412.5) round;
+  -webkit-mask-image: linear-gradient(transparent calc(var(--u) * 20), #000 calc(var(--u) * 36));
+  mask-image: linear-gradient(transparent calc(var(--u) * 20), #000 calc(var(--u) * 36));
   pointer-events: none;
   user-select: none;
   z-index: 28;
-  background: url('theme-newyear/dungeon-v05-frame.webp?v=ny1') center / 100% 100% no-repeat;
 }
 
 /* ==================== PSD BUTTONS OVERLAY ON MOUNTED CONSOLE (#bar) ==================== */
@@ -825,7 +830,7 @@ body {
   display: block !important;
   position: absolute;
   inset: auto;
-  width: calc(var(--fw) + var(--s) * 164);
+  width: calc(var(--fw) + var(--u) * 98.6);
   height: calc(var(--u) * 70.5);
   margin: 0;
   padding: 0;
@@ -836,8 +841,8 @@ body {
   pointer-events: none;
   opacity: 1 !important;
   transform: none !important;
-  left: calc(50% - var(--fw) / 2 - var(--s) * 82);
-  top: calc(var(--fh) + var(--s) * 157);
+  left: calc(50% - var(--fw) / 2 - var(--u) * 49.3);
+  top: calc(var(--fh) + var(--u) * 145.5);
 }
 
 .pb-cinema:not(:fullscreen) #bar[hidden] > * {
@@ -906,16 +911,14 @@ body {
   background-image: url('theme-newyear/buttons/btn_pause.webp?v=ny68');
 }
 
-/* The console itself: both ends with the button grooves stay as drawn, the plain metal between them stretches.
-   The pause button is fetched here beforehand: otherwise it is empty for a moment when the film starts. */
+/* Fetched beforehand: otherwise the button is empty for a moment when the film starts. */
 .pb-cinema:not(:fullscreen) #bar::after {
   content: '';
   position: absolute;
-  inset: 0;
-  z-index: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0.01;
   background: url('theme-newyear/buttons/btn_pause.webp?v=ny68') center / 1px 1px no-repeat;
-  border: 0 solid transparent;
-  border-image: url('theme-newyear/dungeon-v05-console.webp?v=ny1') 0 400 0 370 fill / 0 calc(var(--u) * 300) 0 calc(var(--u) * 277.5) stretch;
 }
 
 /* The console lights up softly together with the film. */
@@ -1617,17 +1620,25 @@ body {
 }
 
 /* Only the three live appearances by Tolya carry a letter. */
-#bar #markers.oscar button.tolya::after {
-  content: 'Т';
+/* The letter is a part of the diamond's own picture, so it cannot drift away from it at any scale. */
+#cinema #bar #markers.oscar button.tolya::before {
+  content: '';
   position: absolute;
-  top: calc(50% - 13.5px);
   left: 50%;
-  transform: translate(-50%, -50%);
-  font: 900 7px/1 Arial, sans-serif;
-  color: #141221;
-  pointer-events: none;
+  top: calc(50% - 20.5px);
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  transform: translateX(-50%);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='%23141221' d='M4 4h6v1.8H7.9v4.7H6.1V5.8H4z'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, transparent 48%),
+    var(--mc, #ffc266);
 }
-#cinema:fullscreen #bar #markers.oscar button.tolya::after { top: 50%; }
+#cinema #bar #markers.oscar button.tolya:is(:hover, :focus-visible)::before { transform: translateX(-50%) scale(1.22); }
+#cinema #bar #markers.oscar button.tolya { z-index: 8; }
+#cinema:fullscreen #bar #markers.oscar button.tolya::before { top: calc(50% - 7px); }
 
 /* A saved game was found; the history of groups and contests. */
 .host-dialog { box-sizing: border-box; margin: auto; width: min(720px, 94vw); max-height: 88vh; overflow: auto; padding: 26px; color: #fff; background: #10111f; border: 1px solid #ffffff2e; border-radius: 16px; }
