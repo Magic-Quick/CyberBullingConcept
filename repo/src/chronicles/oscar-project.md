@@ -52173,7 +52173,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R13.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 27.6781
+        "offset": 37.6781
       },
       "duration": 6.4551,
       "assetId": "audio:ny.e5fc5b381a557d74455ade7d"
@@ -52205,7 +52205,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R13.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 34.1332
+        "offset": 44.1332
       },
       "duration": 9.2415,
       "assetId": "audio:ny.41aa080946f8a89c81298573"
@@ -52579,7 +52579,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R14.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 15.743200000000002
+        "offset": 25.7432
       },
       "duration": 7.4768,
       "assetId": "audio:ny.1cd59c2d1dcfbda80206b28f"
@@ -52611,7 +52611,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R14.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 23.220000000000002
+        "offset": 33.22
       },
       "duration": 5.2013,
       "assetId": "audio:ny.c5ba590700aa47ba43ef8ca0"
@@ -52643,7 +52643,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R14.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 28.421300000000002
+        "offset": 38.4213
       },
       "duration": 7.9877,
       "assetId": "audio:ny.01e3450d3c45f1ca71c21416"
@@ -54204,7 +54204,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R19.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 18.8081
+        "offset": 28.8081
       },
       "duration": 7.8483,
       "assetId": "audio:ny.7e532b2d3050ea81c2c44541"
@@ -54236,7 +54236,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R19.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 26.656399999999998
+        "offset": 36.6564
       },
       "duration": 10.0775,
       "assetId": "audio:ny.092d1056a2c22b1fa57538b6"
@@ -54268,7 +54268,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R19.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 36.7339
+        "offset": 46.7339
       },
       "duration": 8.7307,
       "assetId": "audio:ny.00409ddd2e1006bccc6eef97"
@@ -77705,8 +77705,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "start": {
         "type": "utterance",
         "utteranceId": "R13.ГРУППА.B",
-        "edge": "end",
-        "offset": 0
+        "edge": "start",
+        "offset": -10
       },
       "duration": 10
     },
@@ -77720,8 +77720,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "start": {
         "type": "utterance",
         "utteranceId": "R14.ГРУППА.A",
-        "edge": "end",
-        "offset": 0
+        "edge": "start",
+        "offset": -10
       },
       "duration": 10
     },
@@ -77754,8 +77754,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "start": {
         "type": "utterance",
         "utteranceId": "R19.ГРУППА.A",
-        "edge": "end",
-        "offset": 0
+        "edge": "start",
+        "offset": -10
       },
       "duration": 10
     },

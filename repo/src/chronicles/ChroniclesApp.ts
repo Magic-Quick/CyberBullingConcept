@@ -141,7 +141,7 @@ export class ChroniclesApp {
       });
     };
     const skip=():void=>{
-      this.hold=undefined;
+      this.hold=undefined;this.setVerdictHidden(false);
       this.audio.stop(false,true);this.epoch++;this.manualDone=undefined;this.queue=[];this.queueDone=undefined;this.missing.hidden=true;
     };
     talk.next=all=>{
@@ -460,7 +460,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V173':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V174':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -654,7 +654,11 @@ export class ChroniclesApp {
     this.memoriesModal=undefined;
   }
   private message(text:string):void{this.status.textContent=text;}
-  private cancel(preserveJingles=false,preserveAmbience=false):void{this.closeMemories();if(this.stop&&this.stopState.has(this.stop.id)&&this.stopState.get(this.stop.id)!=='Пройдено')this.stopState.set(this.stop.id,'Пропущено');this.epoch++;this.hold=undefined;this.audio.stop(preserveJingles,preserveAmbience);this.queue=[];this.queueDone=undefined;this.segmentId=undefined;this.segmentEnd=undefined;this.manualDone=undefined;this.missing.hidden=true;this.manual=false;this.gameView.hidden=true;this.clearSleighVideo();this.overlay.hidden=true;this.captions.textContent='';this.layers.forEach(n=>n.remove());this.layers.clear();}
+  private cancel(preserveJingles=false,preserveAmbience=false):void{this.closeMemories();this.setVerdictHidden(false);if(this.stop&&this.stopState.has(this.stop.id)&&this.stopState.get(this.stop.id)!=='Пройдено')this.stopState.set(this.stop.id,'Пропущено');this.epoch++;this.hold=undefined;this.audio.stop(preserveJingles,preserveAmbience);this.queue=[];this.queueDone=undefined;this.segmentId=undefined;this.segmentEnd=undefined;this.manualDone=undefined;this.missing.hidden=true;this.manual=false;this.gameView.hidden=true;this.clearSleighVideo();this.overlay.hidden=true;this.captions.textContent='';this.layers.forEach(n=>n.remove());this.layers.clear();}
+  private setVerdictHidden(hidden:boolean):void{
+    for(const dialog of document.querySelectorAll<HTMLElement>('dialog.lord-verdict[open]'))
+      dialog.style.display=hidden?'none':'';
+  }
   private start():void{this.previewEnding=undefined;this.comments.clear();if(this.phase!=='idle'){document.dispatchEvent(new Event('oscar-restart'));this.solved.clear();this.played.clear();this.extraScore=0;this.lastAnswered=undefined;}this.refreshTimeline();this.stopState.clear();this.preview=false;this.playing=true;this.last=performance.now();this.route=0;this.enterRoute(0);}
   private enterRoute(index:number,preserveJingles=false):void{
     this.wakeHud();this.transitionSound=undefined;
@@ -931,7 +935,9 @@ export class ChroniclesApp {
     const r=utteranceRanges(this.project,this.sceneId).find(r=>r.id===id)!;
     const sequential=['scene','handoff','game_intro'].includes(this.phase)&&previousScene===scene.id&&previousTime<=r.start;
     const videoBreak=this.project.clips.find(c=>c.sceneId===this.sceneId&&c.kind==='frame'&&c.id.startsWith('oscar.videobreak.')&&c.start.type==='utterance'&&c.start.utteranceId===id);
-    this.time=prelude?0:sequential?previousTime:r.start;this.segmentEnd=videoBreak?Math.max(r.end,clipRange(this.project,videoBreak)?.end??r.end):r.end;
+    const breakRange=videoBreak?clipRange(this.project,videoBreak):undefined;
+    this.time=prelude?0:sequential?previousTime:(breakRange?Math.min(r.start,breakRange.start):r.start);
+    this.segmentEnd=breakRange?Math.max(r.end,breakRange.end):r.end;
     const u=this.project.utterances.find(u=>u.id===id)!;
     if(this.needsReader(u)){this.showMissing(id,()=>this.endSegment());this.render();return;}
     this.missing.hidden=true;this.render();
@@ -1177,7 +1183,7 @@ export class ChroniclesApp {
     if(scene?.kind!=='song'||this.phase==='idle'){this.karaoke?.hide();this.concertLyrics?.hide();}
     this.timeLabel.textContent=`${waiting??clock(this.globalTime())} / ${this.totalDuration()?clock(this.totalDuration()):'—'}`;this.progress.value=String(this.totalDuration()?10000*this.globalTime()/this.totalDuration():0);
     for(const [id,m]of this.markers){const state=this.stopState.get(id);for(const b of [m.host,m.game]){const game=b===m.game,hostPhase=['handoff','host'].includes(this.phase),current=this.stop?.id===id&&(game?!hostPhase:hostPhase),done=state==='Пройдено'||!game&&state==='В игре';b.classList.toggle('current',current);const base=game?'◇ Интерактив ':'□ Слово Толе ';b.textContent=base+id.replace('STOP-','')+(done?' ✓':state==='Пропущено'?' ↷':'');const description=current?(game?'В игре':state??'Передача'):done?'Пройдено':state==='Пропущено'?'Пропущено':'Впереди';b.setAttribute('aria-label',base+id.replace('STOP-','')+'. '+description);}}
-    if(this.phase==='host'||this.phase==='game_done'){this.overlayButton.disabled=false;this.captions.textContent='';this.movePicture(seek);return;}
+    if(this.phase==='host'||this.phase==='game_done'){this.setVerdictHidden(false);this.overlayButton.disabled=false;this.captions.textContent='';this.movePicture(seek);return;}
     if(!scene)return;
     let clips=activeClips(this.project,this.sceneId,this.time,this.event);
     // Each poll and Lord round uses one continuous New Year loop through intro, voting and commentary.
@@ -1250,7 +1256,9 @@ export class ChroniclesApp {
     const caption=!isKaraoke&&!this.hold&&this.cc&&!hideCC&&this.missing.hidden?(wasJingleBlocking?captionBeforeMix:u&&voice?spokenCaption(u,this.time-voice.start+sourceIn,isVerse?undefined:layout):this.clipCaption(sub,layout)):'';if(this.captions.textContent!==caption)this.captions.textContent=caption;
     if(!isVerse)this.fitCaptionBox();this.layoutPictures(clips);
     const inVideoBreak=Boolean(frame?.id.startsWith('oscar.videobreak.'));
+    const inReactionVisual=inVideoBreak||Boolean(frame?.id.startsWith('oscar.reaction.frame.'));
     this.gameView.style.opacity=inVideoBreak?'0':'';this.gameView.style.pointerEvents=inVideoBreak?'none':'';
+    this.setVerdictHidden(inReactionVisual);
     this.captions.style.zIndex='15';this.gameView.style.zIndex='12';this.overlay.style.zIndex='20';this.missing.style.zIndex='25';
     const audible=clips.filter(c=>!(inVideoBreak&&c.kind==='audio'&&(c.trackId==='A2'||c.trackId==='A5'))).filter(c=>!(this.project.id==='chronicles-new-year-2027'&&scene.kind==='game'&&c.kind==='audio'&&c.trackId==='A2'&&(this.phase==='game_wait'||this.phase==='reaction'&&!this.round?.finished))).filter(c=>!(c.kind==='voice'&&(this.hold||this.project.utterances.some(u=>u.id===c.utteranceId&&u.textHash&&u.audioTextHash&&u.textHash!==u.audioTextHash)))).map(c=>{if(c.id===`transition.${scene.id}`&&scene.transition?.randomSound){this.transitionSound??=this.getRandomFinTransitionSound();return {...c,assetId:this.project.assets.find(a=>a.key===this.transitionSound)?.id??c.assetId};}return c;});
     if(inVideoBreak)this.audio.setGameBed(undefined,0,false,undefined,this.project);
@@ -1258,7 +1266,7 @@ export class ChroniclesApp {
       const bed=this.project.clips.find(c=>c.sceneId===this.stop!.gameSceneId&&c.trackId==='A5'&&c.assetId&&c.enabled!==false&&c.event==='WAIT_'+this.stop!.game.id);
       this.audio.setGameBed(bed?.assetId??this.stop.game.thinkingAssetId,bed?.gain??.2,bed?bed.loop===false:this.stop.game.kind==='free',bed,this.project);
     }
-    this.audio.sync(this.project,audible,this.time,this.playing&&this.missing.hidden,String(this.epoch),seek);
+    this.audio.sync(this.project,audible,this.time,this.playing&&this.missing.hidden&&!inVideoBreak,String(this.epoch),seek);
     this.preloadSounds(scene.id,audible.find(c=>c.kind==='voice')?.id);
     if(!wasJingleBlocking&&this.audio.speechBlocked&&this.captions.textContent!==captionBeforeMix){this.captions.textContent=captionBeforeMix;this.captionMeasureKey='';this.fitCaptionBox();}
     if(this.panel.isVisible)this.panel.sync(this.sceneId,this.time);

@@ -680,24 +680,27 @@ p.stops.forEach((s,i)=>{
 // Reaction visual cutaways (strictly bound to reaction utterances — zero spoilers during questions).
 const reactionVisuals = [
   [11, ['ГРУППА.B'], 'image:' + artR11SmileSuffer],
-  [13, ['ГРУППА.B'], r13MatrixCatVideo],
-  [14, ['ГРУППА.A'], r14MissionImpossibleVideo],
+  [13, ['ГРУППА.B'], r13MatrixCatVideo, 'before'],
+  [14, ['ГРУППА.A'], r14MissionImpossibleVideo, 'before'],
   [15, ['ГРУППА.A'], 'image:' + artR15SawRevisions],
-  [19, ['ГРУППА.A'], r19OppenheimerVideo],
+  [19, ['ГРУППА.A'], r19OppenheimerVideo, 'before'],
   [21, ['ВЕРНО', 'ОШИБКА.'], r21BoxieVaultVideo],
   [23, ['ВЕРНО', 'ОШИБКА.'], r23BoxieToxieVideo],
   // These two videos are the answers themselves: they comment on the finished quiz, after the Lord names the answer.
   [31, ['ВЕРНО', 'РАСКРЫТИЕ_ОТВЕТА'], r28GosuslugiVideo],
   [36, ['ВЕРНО', 'РАСКРЫТИЕ_ОТВЕТА'], r31ClaudeFlirtVideo],
 ];
-for (const [roundNum, suffixes, assetId] of reactionVisuals) {
+const preVideoGaps = new Map();
+for (const [roundNum, suffixes, assetId, placement] of reactionVisuals) {
   const stop = p.stops[roundNum - 1];
   const gScene = stop && scenes.get(stop.gameSceneId);
   if (!gScene) continue;
   const isVideo = assetId.startsWith('video:');
+  const before = isVideo && placement === 'before';
   for (const uid of gScene.utteranceIds) {
     if (!suffixes.some(sfx => uid.includes('.' + sfx))) continue;
     if (isVideo) {
+      if (before) preVideoGaps.set(uid, 10);
       p.clips.push({
         id: 'oscar.videobreak.' + uid,
         sceneId: gScene.id,
@@ -705,7 +708,9 @@ for (const [roundNum, suffixes, assetId] of reactionVisuals) {
         trackId: 'V1',
         assetId,
         event: uid,
-        start: { type: 'utterance', utteranceId: uid, edge: 'end', offset: 0 },
+        start: before
+          ? { type: 'utterance', utteranceId: uid, edge: 'start', offset: -10 }
+          : { type: 'utterance', utteranceId: uid, edge: 'end', offset: 0 },
         duration: 10,
       });
     } else {
@@ -795,6 +800,17 @@ for (const { gameSceneId, roomSceneId } of p.stops) for (const sceneId of [gameS
     if (u.audioAssetId) p.clips.find(c => c.sceneId === sceneId && c.kind === 'voice' && c.utteranceId === id).assetId = u.audioAssetId;
   }
   layoutScene(p, sceneId);
+  // Reserve a clean gap before any reaction utterance preceded by a video setup (e.g. R13 cat, R14 MI, R19 Oppenheimer).
+  let shifted = 0;
+  for (const id of scenes.get(sceneId).utteranceIds) {
+    const gap = preVideoGaps.get(id) ?? 0;
+    if (gap) shifted += gap;
+    if (shifted) {
+      const voice = p.clips.find(c => c.sceneId === sceneId && c.kind === 'voice' && c.utteranceId === id && c.enabled !== false);
+      if (voice?.start?.type === 'scene') voice.start = { ...voice.start, offset: voice.start.offset + shifted };
+    }
+  }
+  if (shifted) layoutScene(p, sceneId);
 }
 prepareSilentLines(p);
 
