@@ -77,6 +77,7 @@ export function buildSections(p) {
       const bounds = [0, ...cuts.map(x => x.clip.start.wordIndex), all.length];
       bounds.slice(0, -1).forEach((first, i) => push(from + v.duration * first / all.length,
         { note: note(id, game), text: cuts.length ? all.slice(first, bounds[i + 1]).join(' ') : utterances.get(id).text }, screenOf(id)));
+      if (game && id.endsWith('.ВОПРОС')) result.at(-1).game = board(game, at(from, false).clip.assetId);
       if (id.endsWith('.ВАРИАНТЫ') && game?.groups) result.at(-1).third = third(game);
       for (const film of films.values()) if (film.after.at(-1) === id)
         result.push({ id: film.id, status: 'video', source: film.asset.poster, video: film.asset.path, label: film.asset.label,
@@ -93,6 +94,17 @@ export function buildSections(p) {
       if(count>1) shot.id+='.'+count;
     }
     return result;
+  }
+
+  // The question as the players see it, over the same picture, with the right answer.
+  function board(game, back) {
+    const file = id => { const a = assets.get(id); return a.kind === 'video' && a.poster ? a.poster : a.path; };
+    const { question, answer, correct, tile } = game.graphics;
+    return { show: game.groups ? 'poll' : game.show, question: game.question,
+      options: game.options?.map(o => ({ id: o.id, text: o.text, correct: o.correct || undefined })),
+      answer: game.kind === 'choice' ? undefined : game.answer,
+      pictures: Object.fromEntries(Object.entries({ back, context: game.contextAssetId, ...game.groups ? {} : { question, answer, correct, tile } })
+        .filter(([, id]) => id).map(([name, id]) => [name, file(id)])) };
   }
 
   // The last answer of a poll together with what the Lord says to those who chose it: they are edited as a pair.
@@ -176,18 +188,22 @@ async function main() {
   const sections = buildSections(project);
   fs.mkdirSync(out, { recursive: true });
   const made = new Map();
-  for (const shot of sections.flatMap(s => s.shots)) {
-    if (!shot.source) continue;
-    if (!made.has(shot.source)) {
-      const input = fs.readFileSync(path.join(root, shot.source));
-      const svg = shot.source.endsWith('.svg');
+  const make = async source => {
+    if (!made.has(source)) {
+      const input = fs.readFileSync(path.join(root, source));
+      const svg = source.endsWith('.svg');
       const data = svg ? input : await sharp(input).resize({ width: 1280, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
-      const name = pictureName(shot.source, input);
+      const name = pictureName(source, input);
       const { width, height } = await sharp(data).metadata();
       fs.writeFileSync(path.join(out, name), data);
-      made.set(shot.source, { file: 'art-brief/' + name, width, height });
+      made.set(source, { file: 'art-brief/' + name, width, height });
     }
-    shot.image = made.get(shot.source);
+    return made.get(source);
+  };
+  for (const shot of sections.flatMap(s => s.shots)) {
+    for (const [name, source] of Object.entries(shot.game?.pictures ?? {})) shot.game.pictures[name] = (await make(source)).file;
+    if (!shot.source) continue;
+    shot.image = await make(shot.source);
     shot.source = path.basename(shot.source);
     if (shot.video) shot.video = filmUrl(shot.video);
   }

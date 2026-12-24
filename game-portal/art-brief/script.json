@@ -381,6 +381,27 @@
        "text": "A — Ирония судьбы. B — Один дома. C — Ёлки."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Какой фильм для вас самый новогодний?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Ирония судьбы"
+       },
+       {
+        "id": "B",
+        "text": "Один дома"
+       },
+       {
+        "id": "C",
+        "text": "Ёлки"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Ёлки",
@@ -509,6 +530,27 @@
        "text": "A — «Голубой огонёк». B — Ролик с камином. C — Ничего, сплю."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Что включаете на фоне в новогоднюю ночь?",
+      "options": [
+       {
+        "id": "A",
+        "text": "«Голубой огонёк»"
+       },
+       {
+        "id": "B",
+        "text": "Ролик с камином"
+       },
+       {
+        "id": "C",
+        "text": "Ничего, сплю"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Ничего, сплю",
@@ -655,6 +697,27 @@
        "text": "A — Живая. B — Искусственная. C — Ёлки нет, есть кактус."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Какая у вас в этом году ёлка?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Живая"
+       },
+       {
+        "id": "B",
+        "text": "Искусственная"
+       },
+       {
+        "id": "C",
+        "text": "Ёлки нет, есть кактус"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_cyber_ram_tree-a0dd06f6.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Ёлки нет, есть кактус",
@@ -798,6 +861,27 @@
        "text": "A — Купил за месяц. B — 30 декабря в панике. C — Дарю сертификаты."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Как обстоят дела с новогодними подарками?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Купил за месяц"
+       },
+       {
+        "id": "B",
+        "text": "30 декабря в панике"
+       },
+       {
+        "id": "C",
+        "text": "Дарю сертификаты"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_cyber_santa_fax-f3f665ca.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Дарю сертификаты",
@@ -968,6 +1052,27 @@
        "text": "A — Сладкое. B — Брют. C — Безалкогольное."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Какое шампанское выбираете?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Сладкое"
+       },
+       {
+        "id": "B",
+        "text": "Брют"
+       },
+       {
+        "id": "C",
+        "text": "Безалкогольное"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Безалкогольное",
@@ -1114,6 +1219,27 @@
        "text": "A — Оливье. B — Селёдка под шубой. C — Мандарины."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Какое блюдо первым попадёт к вам в тарелку?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Оливье"
+       },
+       {
+        "id": "B",
+        "text": "Селёдка под шубой"
+       },
+       {
+        "id": "C",
+        "text": "Мандарины"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_cyber_ny_vault-61e575aa.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Мандарины",
@@ -1275,6 +1401,27 @@
        "text": "A — Загадать желание под куранты. B — Досмотреть фильм до конца. C — Убрать ёлку до марта."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Какая у вас новогодняя традиция?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Загадать желание под куранты"
+       },
+       {
+        "id": "B",
+        "text": "Досмотреть фильм до конца"
+       },
+       {
+        "id": "C",
+        "text": "Убрать ёлку до марта"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Убрать ёлку до марта",
@@ -1403,6 +1550,27 @@
        "text": "A — Полностью офлайн. B — Slack в телефоне. C — Ноутбук на пляже."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Как вы проводите отпуск?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Полностью офлайн"
+       },
+       {
+        "id": "B",
+        "text": "Slack в телефоне"
+       },
+       {
+        "id": "C",
+        "text": "Ноутбук на пляже"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Ноутбук на пляже",
@@ -1622,6 +1790,27 @@
        "text": "A — Кофе. B — Чай. C — Slack."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "С чего начинается ваше рабочее утро?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Кофе"
+       },
+       {
+        "id": "B",
+        "text": "Чай"
+       },
+       {
+        "id": "C",
+        "text": "Slack"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Slack",
@@ -1804,6 +1993,27 @@
        "text": "A — Правки клиента. B — Дедлайны. C — Когда Клод упал."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Что в работе даётся сложнее всего?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Правки клиента"
+       },
+       {
+        "id": "B",
+        "text": "Дедлайны"
+       },
+       {
+        "id": "C",
+        "text": "Когда Клод упал"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Когда Клод упал",
@@ -1932,6 +2142,27 @@
        "text": "A — Молча делаю. B — Улыбаюсь и страдаю. C — Ухожу в лес."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Что делаете, когда просят «маленькую правку»?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Молча делаю"
+       },
+       {
+        "id": "B",
+        "text": "Улыбаюсь и страдаю"
+       },
+       {
+        "id": "C",
+        "text": "Ухожу в лес"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Ухожу в лес",
@@ -2096,6 +2327,27 @@
        "text": "A — Когда хвалят меня. B — Когда ругают других. C — Когда выключаю камеру."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Какой момент пятничной прожарки вы любите больше всего?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Когда хвалят меня"
+       },
+       {
+        "id": "B",
+        "text": "Когда ругают других"
+       },
+       {
+        "id": "C",
+        "text": "Когда выключаю камеру"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Когда выключаю камеру",
@@ -2242,6 +2494,27 @@
        "text": "A — «Мальчишник в Вегасе». B — «Матрица». C — «Кин-дза-дза!»."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "На какой фильм похожа наша компания?",
+      "options": [
+       {
+        "id": "A",
+        "text": "«Мальчишник в Вегасе»"
+       },
+       {
+        "id": "B",
+        "text": "«Матрица»"
+       },
+       {
+        "id": "C",
+        "text": "«Кин-дза-дза!»"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "«Кин-дза-дза!»",
@@ -2474,6 +2747,27 @@
        "text": "A — «Миссия невыполнима». B — «Назад в будущее». C — «День сурка»."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "На какой фильм похожи наши задачи?",
+      "options": [
+       {
+        "id": "A",
+        "text": "«Миссия невыполнима»"
+       },
+       {
+        "id": "B",
+        "text": "«Назад в будущее»"
+       },
+       {
+        "id": "C",
+        "text": "«День сурка»"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "«День сурка»",
@@ -2646,6 +2940,27 @@
        "text": "A — «Пила». B — «Бесконечная история». C — «Властелин колец: Возвращение короля»."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Какой фильм лучше всего описывает работу над правками?",
+      "options": [
+       {
+        "id": "A",
+        "text": "«Пила»"
+       },
+       {
+        "id": "B",
+        "text": "«Бесконечная история»"
+       },
+       {
+        "id": "C",
+        "text": "«Властелин колец: Возвращение короля»"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "«Властелин колец: Возвращение короля»",
@@ -2774,6 +3089,27 @@
        "text": "A — Терпеливо. B — Тегаю ещё раз. C — Иду сам делать."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Как вы ждёте ответа в треде?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Терпеливо"
+       },
+       {
+        "id": "B",
+        "text": "Тегаю ещё раз"
+       },
+       {
+        "id": "C",
+        "text": "Иду сам делать"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Иду сам делать",
@@ -2920,6 +3256,27 @@
        "text": "A — Леонардо ДиКаприо. B — Киану Ривз. C — Андрей Мягков."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Кого вы бы выбрали лучшим актёром?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Леонардо ДиКаприо"
+       },
+       {
+        "id": "B",
+        "text": "Киану Ривз"
+       },
+       {
+        "id": "C",
+        "text": "Андрей Мягков"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Андрей Мягков",
@@ -3066,6 +3423,27 @@
        "text": "A — Энтони Хопкинс. B — Гэри Олдман. C — Киану Ривз."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Кто сыграл бы Лорда в кино?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Энтони Хопкинс"
+       },
+       {
+        "id": "B",
+        "text": "Гэри Олдман"
+       },
+       {
+        "id": "C",
+        "text": "Киану Ривз"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Киану Ривз",
@@ -3213,6 +3591,27 @@
        "text": "A — «Оппенгеймер». B — «Барби». C — «Однажды в Голливуде»."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Какой фильм лучше всего описывает год нашей команды?",
+      "options": [
+       {
+        "id": "A",
+        "text": "«Оппенгеймер»"
+       },
+       {
+        "id": "B",
+        "text": "«Барби»"
+       },
+       {
+        "id": "C",
+        "text": "«Однажды в Голливуде»"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "«Однажды в Голливуде»",
@@ -3385,6 +3784,27 @@
        "text": "A — Ничего не сгорело. B — Сгорело, но не у меня. C — Ещё горит."
       }
      ],
+     "game": {
+      "show": "poll",
+      "question": "Как подведём итог 2026 года?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Ничего не сгорело"
+       },
+       {
+        "id": "B",
+        "text": "Сгорело, но не у меня"
+       },
+       {
+        "id": "C",
+        "text": "Ещё горит"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp"
+      }
+     },
      "third": {
       "id": "C",
       "text": "Ещё горит",
@@ -3674,7 +4094,37 @@
        "note": "Варианты",
        "text": "A — На перевод правок от Суперселла с человеческого на понятный. B — На голосование за кличку для собаки. C — На поиск пропавшей записи воркшопа Мамусина. D — На расшифровку сообщений Горина в английской раскладке."
       }
-     ]
+     ],
+     "game": {
+      "show": "millionaire",
+      "question": "Внимание, вопрос. На какую стратегически важную миссию компании корпоративный Клод сжёг остаток общих кредитов?",
+      "options": [
+       {
+        "id": "A",
+        "text": "На перевод правок от Суперселла с человеческого на понятный"
+       },
+       {
+        "id": "B",
+        "text": "На голосование за кличку для собаки",
+        "correct": true
+       },
+       {
+        "id": "C",
+        "text": "На поиск пропавшей записи воркшопа Мамусина"
+       },
+       {
+        "id": "D",
+        "text": "На расшифровку сообщений Горина в английской раскладке"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+       "context": "art-brief/r1blur-09c59810.webp",
+       "question": "art-brief/question_blank-51c02dde.svg",
+       "answer": "art-brief/answer_blank-7d7e826d.svg",
+       "correct": "art-brief/answer_correct-86168d31.svg"
+      }
+     }
     },
     {
      "id": "NY-R21-GAME.answer",
@@ -3798,7 +4248,36 @@
        "note": "Варианты",
        "text": "A — Doge. B — Boxie. C — Shibo. D — Shibik."
       }
-     ]
+     ],
+     "game": {
+      "show": "millionaire",
+      "question": "Какое рабочее имя было у шибы до голосования?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Doge"
+       },
+       {
+        "id": "B",
+        "text": "Boxie"
+       },
+       {
+        "id": "C",
+        "text": "Shibo",
+        "correct": true
+       },
+       {
+        "id": "D",
+        "text": "Shibik"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+       "question": "art-brief/question_blank-51c02dde.svg",
+       "answer": "art-brief/answer_blank-7d7e826d.svg",
+       "correct": "art-brief/answer_correct-86168d31.svg"
+      }
+     }
     },
     {
      "id": "NY-R22-GAME.answer",
@@ -3906,7 +4385,36 @@
        "note": "Варианты",
        "text": "A — Booxie. B — Toxie. C — Poxie. D — Лорд."
       }
-     ]
+     ],
+     "game": {
+      "show": "millionaire",
+      "question": "Как зовут брата Boxie, про которого он никому не рассказывает?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Booxie"
+       },
+       {
+        "id": "B",
+        "text": "Toxie",
+        "correct": true
+       },
+       {
+        "id": "C",
+        "text": "Poxie"
+       },
+       {
+        "id": "D",
+        "text": "Лорд"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+       "question": "art-brief/question_blank-51c02dde.svg",
+       "answer": "art-brief/answer_blank-7d7e826d.svg",
+       "correct": "art-brief/answer_correct-86168d31.svg"
+      }
+     }
     },
     {
      "id": "NY-R23-GAME.answer",
@@ -4010,7 +4518,36 @@
        "note": "Варианты",
        "text": "A — Prima Team. B — Space Team. C — Obfuscators. D — Dream Team."
       }
-     ]
+     ],
+     "game": {
+      "show": "millionaire",
+      "question": "Как называется команда Ярослава?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Prima Team",
+        "correct": true
+       },
+       {
+        "id": "B",
+        "text": "Space Team"
+       },
+       {
+        "id": "C",
+        "text": "Obfuscators"
+       },
+       {
+        "id": "D",
+        "text": "Dream Team"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+       "question": "art-brief/question_blank-51c02dde.svg",
+       "answer": "art-brief/answer_blank-7d7e826d.svg",
+       "correct": "art-brief/answer_correct-86168d31.svg"
+      }
+     }
     },
     {
      "id": "NY-R24-GAME.answer",
@@ -4094,7 +4631,36 @@
        "note": "Варианты",
        "text": "A — Лосось и сливочный сыр. B — Шоколад, манго и маракуя. C — Селёдка под шубой. D — Правки клиента."
       }
-     ]
+     ],
+     "game": {
+      "show": "millionaire",
+      "question": "Торт был в форме рыбы. Что у него внутри?",
+      "options": [
+       {
+        "id": "A",
+        "text": "Лосось и сливочный сыр"
+       },
+       {
+        "id": "B",
+        "text": "Шоколад, манго и маракуя",
+        "correct": true
+       },
+       {
+        "id": "C",
+        "text": "Селёдка под шубой"
+       },
+       {
+        "id": "D",
+        "text": "Правки клиента"
+       }
+      ],
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+       "question": "art-brief/question_blank-51c02dde.svg",
+       "answer": "art-brief/answer_blank-7d7e826d.svg",
+       "correct": "art-brief/answer_correct-86168d31.svg"
+      }
+     }
     },
     {
      "id": "NY-R25-GAME.answer",
@@ -4193,7 +4759,17 @@
        "note": "Вопрос",
        "text": "Как, по версии Вики, называется процесс, когда Клод работает, а ты просто смотришь? Называйте буквы или слово целиком. Есть право на четыре ошибки."
       }
-     ]
+     ],
+     "game": {
+      "show": "pole_chudes",
+      "question": "Как, по версии Вики, называется процесс, когда Клод работает, а ты просто смотришь? Называйте буквы или слово целиком. Есть право на четыре ошибки.",
+      "answer": "КУКЛОДИНГ",
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+       "context": "art-brief/r2blur-12501d62.webp",
+       "tile": "art-brief/tile_blank_cutout-fcdecd4c.webp"
+      }
+     }
     },
     {
      "id": "NY-R26-GAME.answer",
@@ -4392,7 +4968,16 @@
        "note": "Вопрос",
        "text": "Форма та же, механика та же, цвет другой. Как это называется в наших тредах? Называйте буквы или слово целиком. Есть право на четыре ошибки."
       }
-     ]
+     ],
+     "game": {
+      "show": "pole_chudes",
+      "question": "Форма та же, механика та же, цвет другой. Как это называется в наших тредах? Называйте буквы или слово целиком. Есть право на четыре ошибки.",
+      "answer": "ПЕРЕКРАС",
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+       "tile": "art-brief/tile_blank_cutout-fcdecd4c.webp"
+      }
+     }
     },
     {
      "id": "NY-R27-GAME.answer",
@@ -4556,7 +5141,16 @@
        "note": "Вопрос",
        "text": "Вылетает за секунду, убирается до февраля. Что это? Называйте буквы или слово целиком. Есть право на четыре ошибки."
       }
-     ]
+     ],
+     "game": {
+      "show": "pole_chudes",
+      "question": "Вылетает за секунду, убирается до февраля. Что это? Называйте буквы или слово целиком. Есть право на четыре ошибки.",
+      "answer": "КОНФЕТТИ",
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+       "tile": "art-brief/tile_blank_cutout-fcdecd4c.webp"
+      }
+     }
     },
     {
      "id": "NY-R28-GAME.answer",
@@ -4688,7 +5282,16 @@
        "note": "Вопрос",
        "text": "Он первым смотрит ваш билд и честно говорит, что с ним не так. Кто это? Называйте буквы или слово целиком. Есть право на четыре ошибки."
       }
-     ]
+     ],
+     "game": {
+      "show": "pole_chudes",
+      "question": "Он первым смотрит ваш билд и честно говорит, что с ним не так. Кто это? Называйте буквы или слово целиком. Есть право на четыре ошибки.",
+      "answer": "ВАЛИДАТОР",
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+       "tile": "art-brief/tile_blank_cutout-fcdecd4c.webp"
+      }
+     }
     },
     {
      "id": "NY-R29-GAME.answer",
@@ -4847,7 +5450,16 @@
        "note": "Вопрос",
        "text": "И горная дорога, где укачивает на каждом повороте, и бумажная лента под ёлкой. Что это? Называйте буквы или слово целиком. Есть право на четыре ошибки."
       }
-     ]
+     ],
+     "game": {
+      "show": "pole_chudes",
+      "question": "И горная дорога, где укачивает на каждом повороте, и бумажная лента под ёлкой. Что это? Называйте буквы или слово целиком. Есть право на четыре ошибки.",
+      "answer": "СЕРПАНТИН",
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+       "tile": "art-brief/tile_blank_cutout-fcdecd4c.webp"
+      }
+     }
     },
     {
      "id": "NY-R30-GAME.answer",
@@ -4987,7 +5599,17 @@
        "note": "Вопрос",
        "text": "Внимание, вопрос, господа знатоки. Какой единственный сервис, по признанию Павла Самойленко, раньше был способен вызывать у него точно такой же ПТСР своими письмами? Дайте один окончательный ответ."
       }
-     ]
+     ],
+     "game": {
+      "show": "chgk",
+      "question": "Внимание, вопрос, господа знатоки. Какой единственный сервис, по признанию Павла Самойленко, раньше был способен вызывать у него точно такой же ПТСР своими письмами? Дайте один окончательный ответ.",
+      "answer": "Госуслуги",
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+       "context": "art-brief/r3blur-a4eea0b4.webp",
+       "question": "art-brief/question_panel-658be356.svg"
+      }
+     }
     },
     {
      "id": "NY-R31-GAME.answer",
@@ -5098,7 +5720,16 @@
        "note": "Вопрос",
        "text": "Внимание, вопрос. Какой язык программирования назвали в честь британской комик-группы?"
       }
-     ]
+     ],
+     "game": {
+      "show": "chgk",
+      "question": "Внимание, вопрос. Какой язык программирования назвали в честь британской комик-группы?",
+      "answer": "Python",
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+       "question": "art-brief/question_panel-658be356.svg"
+      }
+     }
     },
     {
      "id": "NY-R32-GAME.answer",
@@ -5170,7 +5801,16 @@
        "note": "Вопрос",
        "text": "Внимание, вопрос. Какая структура данных у программистов круглый год, а у остальных только под Новый год?"
       }
-     ]
+     ],
+     "game": {
+      "show": "chgk",
+      "question": "Внимание, вопрос. Какая структура данных у программистов круглый год, а у остальных только под Новый год?",
+      "answer": "Дерево",
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+       "question": "art-brief/question_panel-658be356.svg"
+      }
+     }
     },
     {
      "id": "NY-R33-GAME.answer",
@@ -5242,7 +5882,16 @@
        "note": "Вопрос",
        "text": "Внимание, вопрос. В каком году в прокат вышли «Ёлки последние»?"
       }
-     ]
+     ],
+     "game": {
+      "show": "chgk",
+      "question": "Внимание, вопрос. В каком году в прокат вышли «Ёлки последние»?",
+      "answer": "2018",
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+       "question": "art-brief/question_panel-658be356.svg"
+      }
+     }
     },
     {
      "id": "NY-R34-GAME.answer",
@@ -5374,7 +6023,16 @@
        "note": "Вопрос",
        "text": "Внимание, вопрос. «Плейблов больше не будет», — написал Максим. Что, по его словам, распалось?"
       }
-     ]
+     ],
+     "game": {
+      "show": "chgk",
+      "question": "Внимание, вопрос. «Плейблов больше не будет», — написал Максим. Что, по его словам, распалось?",
+      "answer": "Вьетнамское ОПГ",
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+       "question": "art-brief/question_panel-658be356.svg"
+      }
+     }
     },
     {
      "id": "NY-R35-GAME.answer",
@@ -5470,7 +6128,16 @@
        "note": "Вопрос",
        "text": "Внимание, вопрос. В каком роде одна сессия Клода обращалась к другой?"
       }
-     ]
+     ],
+     "game": {
+      "show": "chgk",
+      "question": "Внимание, вопрос. В каком роде одна сессия Клода обращалась к другой?",
+      "answer": "В женском",
+      "pictures": {
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+       "question": "art-brief/question_panel-658be356.svg"
+      }
+     }
     },
     {
      "id": "NY-R36-GAME.answer",

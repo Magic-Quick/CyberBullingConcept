@@ -77,6 +77,22 @@ test('every poll offers its third answer for editing, with the reply of the Lord
   assert.deepEqual(third(JSON.parse(read('game-portal/art-brief/script.json')).sections), made);
 });
 
+test('every question is shown as in the game, with its right answer', { skip: !fs.existsSync(source) && 'oscar-project.md is not built here' }, () => {
+  const { project } = parseMarkdown(fs.readFileSync(source, 'utf8'));
+  const games = sections => sections.flatMap(s => s.shots).filter(s => s.game).map(s => s.game);
+  const texts = list => list.map(({ pictures, ...rest }) => JSON.parse(JSON.stringify(rest)));
+  const made = games(buildSections(project)), page = games(JSON.parse(read('game-portal/art-brief/script.json')).sections);
+  assert.deepEqual(made.map(g => g.question), project.stops.map(s => s.game.question));
+  made.forEach((g, i) => {
+    const { game } = project.stops[i];
+    if (game.groups) assert.ok(g.options.every(o => !o.correct));
+    else if (game.kind === 'choice') assert.deepEqual(g.options.filter(o => o.correct).map(o => o.id), [game.answer]);
+    else assert.equal(g.answer, game.answer);
+  });
+  assert.deepEqual(texts(page), texts(made));
+  for (const g of page) for (const file of Object.values(g.pictures)) assert.ok(fs.existsSync(new URL('../../game-portal/' + file, import.meta.url)), file);
+});
+
 test('the page offers exactly the authors the server accepts', () => {
   const page = read('game-portal/art-brief.mjs').match(/const AUTHORS = (\[.*?\]);/)[1];
   assert.deepEqual(JSON.parse(page.replaceAll("'", '"')), AUTHORS);

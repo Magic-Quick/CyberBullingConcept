@@ -28,7 +28,8 @@ video.frame { width: 100%; object-fit: contain; }
 .third strong { display: block; margin: 12px 0 16px; font-size: 24px; font-weight: 600; line-height: 1.25; }
 .third small { color: var(--gold); font-size: 14px; }
 .third p { margin: 4px 0 0; }
-#third-hint { max-width: 640px; margin: 18px 0 0; line-height: 1.5; }
+.board + .third { margin-top: 14px; }
+[data-hint] { max-width: 640px; margin: 18px 0 0; line-height: 1.5; }
 .shot.sketch .frame { border: 2px dashed var(--accent); }
 .picture figcaption { padding: 10px 2px 0; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; }
 .num { color: #fff; text-decoration: none; font-variant-numeric: tabular-nums; }
@@ -62,6 +63,48 @@ button.review:disabled { opacity: .6; }
 .brief .send:hover { background: linear-gradient(175deg, #ffd836, #ff9a1f); }
 .brief .send:disabled { opacity: .55; cursor: default; }
 .error { color: #ff9d9d; margin: 10px 0 0; font-size: 15px; }
+
+/* The questions as they look in the game: repo/src/chronicles/gameShows.css. Sizes follow the width of the card. */
+.board { container-type: inline-size; border-radius: 16px; overflow: hidden; border: var(--edge); background: var(--back) center/cover no-repeat border-box; }
+.board-stage { display: flex; flex-direction: column; align-items: center; gap: 1cqw; aspect-ratio: 16 / 9; padding: 2cqw 5cqw 3cqw; background: rgba(10, 6, 8, .65); color: #fff; font-size: 1.9cqw; line-height: 1.25; }
+.poll .board-stage { padding-inline: 3cqw; background: linear-gradient(#0000 60%, #000a); }
+.board-question { box-sizing: border-box; flex: none; display: grid; place-items: center; width: 100%; min-height: 6cqw; margin: 0; padding: 1.4cqw 8%; text-align: center; text-wrap: balance; font-size: 1.95cqw; font-weight: 600; background: var(--question) center/100% 100% no-repeat; }
+.poll .board-question { width: 92%; padding-inline: 3%; font-size: 2.6cqw; border: .15cqw solid #6a7cff; border-radius: 1cqw; background: linear-gradient(90deg, #0c2540f2, #221245f2); }
+.pole_chudes .board-question { background: linear-gradient(90deg, #03071be8, #061844ed, #03071be8); border-block: 1px solid #8898c0; }
+.chgk .board-question { color: #f6edd8; font-family: Georgia, 'Times New Roman', serif; }
+.board-middle { flex: 1 1 0; min-height: 0; width: 100%; }
+.board-middle img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.board-options { box-sizing: border-box; flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw 1.4cqw; width: 100%; margin: 0; padding: 0; list-style: none; }
+.board-options li { display: flex; align-items: center; gap: .6em; min-height: 5.2cqw; padding: .7cqw 7%; background: var(--answer) center/100% 100% no-repeat; }
+.board-options li.correct { background-image: var(--correct); }
+.board-options b { color: #f4bd69; }
+.board-options span { min-width: 0; overflow-wrap: anywhere; }
+.board-options i { margin-left: auto; font-style: normal; font-weight: 700; white-space: nowrap; }
+.poll .board-options { grid-template-columns: repeat(3, 1fr); }
+.poll .board-options li { padding: .8cqw 1.4cqw; font-size: 2cqw; font-weight: 600; border: .15cqw solid #3f7fc9; border-radius: .7cqw; background: #071d3df2; }
+.poll .board-options b { flex: none; display: grid; place-items: center; width: 3.4cqw; height: 3.4cqw; color: #fff; background: #2f6ea8; }
+.board-word { flex: none; display: flex; gap: .6cqw; padding: 1cqw; border: 1px solid #d7c285; background: #0b1226ed; }
+.board-word span { display: grid; place-items: center; width: 5.2cqw; height: 5.2cqw; font: bold 3.6cqw/1 'Times New Roman', serif; background: var(--tile) center/100% 100% no-repeat; }
+.board-answer { flex: none; margin: 0; padding: 1cqw 3cqw; text-align: center; background: #04120ff2; border: 1px solid #b9a26e; }
+.board-answer small { display: block; color: #e0c993; font-size: 1.5cqw; }
+.board-answer strong { font-size: 2.6cqw; font-weight: 600; }
+/* On a phone the frame would be unreadable, so the same board grows in height. */
+@container (max-width: 480px) {
+  .board-stage, .poll .board-stage { aspect-ratio: auto; gap: 10px; padding: 14px 12px; font-size: 15px; }
+  .board-question, .poll .board-question { width: 100%; padding: 16px 9%; font-size: 16px; }
+  .board-middle { flex: none; }
+  .poll .board-middle { height: 120px; }
+  .board-middle img { height: auto; }
+  .board-options, .poll .board-options { grid-template-columns: 1fr; gap: 8px; }
+  .board-options li, .poll .board-options li { min-height: 46px; padding: 8px 9%; font-size: 15px; }
+  .poll .board-options li { padding: 6px 10px; }
+  .poll .board-options b { width: 30px; height: 30px; }
+  .board-word { gap: 2px; padding: 6px; }
+  .board-word span { width: 8.6cqw; height: 8.6cqw; font-size: 6cqw; }
+  .board-answer { padding: 10px 24px; }
+  .board-answer small { font-size: 13px; }
+  .board-answer strong { font-size: 20px; }
+}
 
 @media (max-width: 760px) {
   .brief { width: calc(100% - 32px); }

@@ -24,23 +24,62 @@ const strip = $('#strip');
 const shots = new Map();
 let comments = [];
 let variants = [];
-// ?show=third opens the page right on the third answers of the polls.
-let filter = new URLSearchParams(location.search).get('show') === 'third' ? 'third' : 'all';
+// ?show=questions or ?show=third opens the page right on that list.
+const asked = new URLSearchParams(location.search).get('show');
+let filter = ['questions', 'third'].includes(asked) ? asked : 'all';
 
 const NO_ART = {
-  question: ['Здесь арт не нужен', 'На экране вопрос и варианты ответа'],
-  groups: ['Здесь арт не нужен', 'Зал делится на группы, на экране итоги голосования'],
-  answer: ['Здесь арт не нужен', 'На экране вопрос и результат ответа'],
+  groups: ['Реакции Лорда на группы', 'Арт не нужен: зал делится на группы, на экране итоги голосования'],
+  answer: ['Реакции Лорда на ответ', 'Арт не нужен: на экране вопрос и результат ответа'],
   drawing: ['Здесь арт не нужен', 'Люди рисуют пиксель-арт на своих пультах'],
   black: ['Здесь арт не нужен', 'Чёрный экран'],
 };
 const nameOf = shot => shot.film ? 'Видео ' + shot.film : 'Кадр ' + shot.n;
 const url = v => VARIANTS + '/' + v.id;
 
+// The question as the players see it, with the right answer already open.
+function board(game) {
+  const box = el('div', 'board ' + game.show);
+  for (const [name, file] of Object.entries(game.pictures)) if (name !== 'context') box.style.setProperty('--' + name, 'url("' + file + '")');
+  const stage = el('div', 'board-stage');
+  stage.append(el('p', 'board-question', game.question));
+  const middle = el('div', 'board-middle');
+  if (game.pictures.context) {
+    const img = el('img');
+    Object.assign(img, { src: game.pictures.context, alt: 'Переписка, которую видит зал', loading: 'lazy' });
+    middle.append(img);
+  }
+  stage.append(middle);
+  if (game.options) {
+    const list = el('ul', 'board-options');
+    for (const option of game.options) {
+      const item = el('li', option.correct ? 'correct' : '');
+      item.append(el('b', '', option.id), el('span', '', option.text));
+      if (option.correct) item.append(el('i', '', '✓ верно'));
+      list.append(item);
+    }
+    stage.append(list);
+  } else if (game.show === 'pole_chudes') {
+    const word = el('div', 'board-word');
+    word.setAttribute('role', 'img');
+    word.setAttribute('aria-label', 'Верный ответ: ' + game.answer);
+    for (const letter of game.answer) word.append(el('span', '', letter));
+    stage.append(word);
+  } else {
+    const answer = el('p', 'board-answer');
+    answer.append(el('small', '', 'Верный ответ'), el('strong', '', game.answer));
+    stage.append(answer);
+  }
+  box.append(stage);
+  return box;
+}
+
 // The frame, the arrows over it and the form for one's own picture.
 function picture(shot) {
   const figure = el('figure', 'picture');
-  if (shot.third) {
+  if (shot.game) {
+    figure.append(board(shot.game));
+    if (!shot.third) return { figure, setVariants() {} };
     const panel = el('div', 'third');
     panel.append(el('span', 'badge', 'Третий ответ'), el('strong', '', shot.third.text),
       el('small', '', 'Лорд группе «' + shot.third.nickname + '»'), el('p', '', shot.third.reply));
@@ -262,7 +301,7 @@ function talk(shot) {
   form.hidden = true;
   const who = authorPicker();
   const text = el('textarea');
-  Object.assign(text, { required: true, maxLength: 2000, placeholder: shot.third ? 'Новый третий ответ. Если есть идея, то и шутка Лорда к нему' : shot.film ? 'Что поменять в этом видео' : shot.n ? 'Что поменять или нарисовать в этом кадре' : 'Что поменять в этом месте' });
+  Object.assign(text, { required: true, maxLength: 2000, placeholder: shot.game && !shot.third ? 'Что поменять в вопросе, ответах или шутках' : shot.third ? 'Новый третий ответ. Если есть идея, то и шутка Лорда к нему' : shot.film ? 'Что поменять в этом видео' : shot.n ? 'Что поменять или нарисовать в этом кадре' : 'Что поменять в этом месте' });
   text.setAttribute('aria-label', shot.third ? 'Комментарий к третьему ответу «' + shot.third.text + '»' : shot.film ? 'Комментарий к видео ' + shot.film : shot.n ? 'Комментарий к кадру ' + shot.n : 'Комментарий к этому месту');
   const actions = el('div', 'actions');
   const send = el('button', 'send', 'Отправить');
@@ -349,6 +388,7 @@ function applyFilter() {
     all: () => true,
     sketch: s => s.shot.status === 'sketch',
     video: s => Boolean(s.shot.video),
+    questions: s => ['question', 'groups', 'answer'].includes(s.shot.screen),
     third: s => Boolean(s.shot.third),
     commented: s => comments.some(c => c.shot === s.shot.id),
     pending: s => items.some(c => c.shot === s.shot.id && !c.done),
@@ -356,12 +396,12 @@ function applyFilter() {
   };
   for (const button of document.querySelectorAll('[data-filter]')) {
     button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
-    button.querySelector('b').textContent = all.filter(s => match[button.dataset.filter](s) && (button.dataset.filter !== 'all' || !s.shot.screen)).length;
+    button.querySelector('b').textContent = all.filter(s => match[button.dataset.filter](s) && (button.dataset.filter !== 'all' || !s.shot.screen) && (button.dataset.filter !== 'questions' || s.shot.game)).length;
   }
   // Never hide a comment that is being written.
   for (const s of all) s.row.hidden = !match[filter](s) && [...s.row.querySelectorAll('form')].every(f => f.hidden);
   for (const scene of strip.querySelectorAll('.scene')) scene.hidden = !scene.querySelector('.shot:not([hidden])');
-  $('#third-hint').hidden = filter !== 'third';
+  for (const hint of document.querySelectorAll('[data-hint]')) hint.hidden = hint.dataset.hint !== filter;
   $('#none').hidden = all.some(s => !s.row.hidden) || !$('#orphans').hidden;
 }
 
