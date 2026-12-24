@@ -2,16 +2,17 @@
 // hand, extend timers, remove an entry, step through stand-up finalists and
 // have the Lord read the current one.
 //
-//   topics      drawing topics to choose from before the start (pixel)
+//   topics      drawing topics { text, value } to choose from before the start (pixel)
+//   onNextLevel starts the next level after the winner; no button without it
 //   onReplay    starts the contest again from the beginning; no button without it
 //   canAdvance  false while a film question is on: a background contest may
 //               not take the stage then
 
-import { h, setText, onPick } from './dom.mjs?v=ny51';
-import { uiText, messageFor } from './messages.ru.mjs?v=replay1';
+import { h, setText, onPick } from './dom.mjs?v=px16';
+import { uiText, messageFor } from './messages.ru.mjs?v=px16';
 
 export function mountHostControls(root, {
-  bridge, theme, stage = null, onRead = null, onReplay = null, topics = null, canAdvance = () => true, getView, intervalMs = 300,
+  bridge, theme, stage = null, onRead = null, onReplay = null, onNextLevel = null, topics = null, canAdvance = () => true, getView, intervalMs = 300,
 }) {
   const ui = (key, vars) => uiText(key, theme, vars);
   root.classList.add('contest-controls');
@@ -25,7 +26,7 @@ export function mountHostControls(root, {
   const phase = h('span', { class: 'contest-phase' });
   const error = h('span', { class: 'contest-error' });
   const topic = topics && h('select', { class: 'btn btn-sm', 'aria-label': ui('ctlTopic'), title: ui('tipTopic') },
-    topics.map((t, i) => h('option', { value: String(i), text: t.text })));
+    topics.map(t => h('option', { value: String(t.value), text: t.text })));
   if (topic) {
     topic.value = String(bridge.contest.config.topic ?? 0);
     topic.addEventListener('change', () => { bridge.contest.config.topic = Number(topic.value); });
@@ -40,6 +41,7 @@ export function mountHostControls(root, {
     next: btn('next', 'Next', 'btn-primary'),
     extend: btn('extend', 'Extend'),
     replay: btn('replay', 'Replay'),
+    level: btn('level', 'Level', 'btn-primary'),
     finish: btn('finish', 'Finish'),
   };
   root.replaceChildren(phase, ...(topic ? [topic] : []), ...Object.values(buttons), error);
@@ -58,6 +60,7 @@ export function mountHostControls(root, {
       asked = action;
       askedUntil = Date.now() + 4000;
     } else if (action === 'replay') return onReplay();
+    else if (action === 'level') return onNextLevel();
     else if (action === 'prev' && stage) stage.reading = Math.max(0, stage.reading - 1);
     else if (action === 'fwd' && stage) stage.reading = Math.min((v.finalists?.length || 1) - 1, stage.reading + 1);
     else if (action === 'read') onRead?.(currentFinalist(v));
@@ -83,7 +86,8 @@ export function mountHostControls(root, {
     buttons.replay.hidden = !onReplay || v.phase === 'ready';
     if (v.phase === 'reveal') relabel(buttons.finish, 'Continue');
     else relabel(buttons.finish, 'Finish', sure('finish'));
-    buttons.finish.classList.toggle('btn-primary', v.phase === 'reveal');
+    buttons.level.hidden = !onNextLevel || v.phase !== 'reveal';
+    buttons.finish.classList.toggle('btn-primary', v.phase === 'reveal' && !onNextLevel);
     for (const key of ['prev', 'fwd', 'read']) buttons[key].hidden = !reading || (key === 'read' && !onRead);
     buttons.skip.hidden = !(v.phase === 'finale' && !v.open);
   }

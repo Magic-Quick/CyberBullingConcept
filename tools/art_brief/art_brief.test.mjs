@@ -66,17 +66,6 @@ test('questions, groups and answers ask for no art', { skip: !fs.existsSync(sour
   assert.equal(shots.filter(s => s.screen === 'question').length, project.stops.length);
 });
 
-test('every poll offers its third answer for editing, with the reply of the Lord', { skip: !fs.existsSync(source) && 'oscar-project.md is not built here' }, () => {
-  const { project } = parseMarkdown(fs.readFileSync(source, 'utf8'));
-  const polls = project.stops.filter(s => s.game?.groups);
-  const third = sections => sections.flatMap(s => s.shots).filter(s => s.third).map(s => s.third);
-  const made = third(buildSections(project));
-  assert.ok(polls.length);
-  assert.deepEqual(made.map(t => t.text), polls.map(s => s.game.options.at(-1).text));
-  assert.ok(made.every(t => t.id === 'C' && t.nickname && t.reply));
-  assert.deepEqual(third(JSON.parse(read('game-portal/art-brief/script.json')).sections), made);
-});
-
 test('every question is shown as in the game, with its right answer', { skip: !fs.existsSync(source) && 'oscar-project.md is not built here' }, () => {
   const { project } = parseMarkdown(fs.readFileSync(source, 'utf8'));
   const games = sections => sections.flatMap(s => s.shots).filter(s => s.game).map(s => s.game);

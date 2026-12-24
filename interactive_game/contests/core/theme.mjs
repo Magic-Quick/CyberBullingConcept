@@ -45,9 +45,23 @@ export function validateTheme(t) {
     need(e, Number.isInteger(p.background) && p.background >= 0 && p.background < 16, 'pixel.background (0–15)');
     need(e, Array.isArray(p.prompts) && p.prompts.length >= 8 && p.prompts.every(isLine), 'pixel.prompts (8+)');
     for (const key of ['intro', 'drawing', 'duel', 'finale', 'winner']) need(e, isLines(p.lines?.[key]), `pixel.lines.${key}`);
+    (p.levels ?? []).forEach((l, i) => {
+      need(e, isText(l.name) && isText(l.award) && l.collectMs > 0 && Object.values(l.lines ?? {}).every(isLines), `pixel.levels.${i}`);
+      need(e, l.topics?.[0] === (p.levels[i - 1]?.topics[1] ?? 0) && l.topics[1] > l.topics[0], `pixel.levels.${i}.topics (in a row)`);
+    });
+    if (p.levels?.length) need(e, p.levels.at(-1).topics?.[1] === p.prompts?.length, 'pixel.levels (cover all prompts)');
   }
   if (t.messages != null) need(e, typeof t.messages === 'object' && Object.values(t.messages).every(isText), 'messages');
   return e;
+}
+
+// The drawing contest may have levels: { name, award, topics: [from, to), collectMs, lines? }.
+// The level follows from the topic, so a saved contest needs nothing else.
+export function levelOf(theme, topic) {
+  const { levels = [], prompts, rubricTitle, lines } = theme.pixel;
+  const n = Math.max(0, levels.findIndex(l => (topic ?? 0) >= l.topics[0] && (topic ?? 0) < l.topics[1]));
+  const level = levels[n] ?? {};
+  return { n, last: n >= levels.length - 1, name: '', award: rubricTitle, topics: [0, prompts.length], ...level, lines: { ...lines, ...level.lines } };
 }
 
 // Contest config that comes from the theme (the core never reads the theme).

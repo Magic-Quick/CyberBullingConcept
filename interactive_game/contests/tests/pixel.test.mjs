@@ -8,16 +8,16 @@ import { bytes, makePlayers, HOST, P } from './helpers.mjs';
 const players = makePlayers(40);
 const ctx = (now, online) => ({ now, players, online });
 
-function drawing(seed, painted = 12, bg = 0) {
+function drawing(seed, painted = 24, bg = 0) {
   const px = decodePixels(blankPixels(bg));
-  for (let i = 0; i < painted; i++) px[(seed * 7 + i * 5) % 64] = 1 + ((seed + i) % 15);
+  for (let i = 0; i < painted; i++) px[(seed * 7 + i * 5) % 256] = 1 + ((seed + i) % 15);
   return encodePixels(px);
 }
 
 test('pixel format helpers', () => {
-  assert.equal(blankPixels(1), '1'.repeat(64));
+  assert.equal(blankPixels(1), '1'.repeat(256));
   assert.equal(paintedCount(drawing(3, 9), 0), 9);
-  assert.equal(encodePixels(decodePixels('0123456789ABCDEF'.repeat(4))), '0123456789ABCDEF'.repeat(4));
+  assert.equal(encodePixels(decodePixels('0123456789ABCDEF'.repeat(16))), '0123456789ABCDEF'.repeat(16));
 });
 
 test('pixel: full show with 40 players, Elo duels and a 60 s buzzer', () => {
@@ -28,7 +28,7 @@ test('pixel: full show with 40 players, Elo duels and a 60 s buzzer', () => {
   assert.equal(act(c, pixel, P('p1'), { type: 'submit', payload: { px: 'XYZ' } }, ctx(10)).error, 'bad_format');
   for (const [i, p] of players.entries()) {
     if (p.id === 'p39') continue;                                    // never draws
-    const painted = p.id === 'p40' ? 3 : 12;                          // p40 barely draws
+    const painted = p.id === 'p40' ? 3 : 24;                          // p40 barely draws
     act(c, pixel, P(p.id), { type: 'submit', payload: { px: drawing(i, 2) } }, ctx(2_000));
     const res = act(c, pixel, P(p.id), { type: 'submit', payload: { px: drawing(i, painted) } }, ctx(58_000));
     assert.ok(res.ok && res.replaced, 'a new draft replaces the old one');
@@ -43,7 +43,7 @@ test('pixel: full show with 40 players, Elo duels and a 60 s buzzer', () => {
   act(c, pixel, P('p2'), { type: 'submit', payload: { px: drawing(1, 20) } }, ctx(61_000));
   act(c, pixel, HOST, { type: 'tick' }, ctx(61_500));
   assert.equal(c.phase, 'review');
-  assert.equal(c.entries.find(e => e.authorId === 'p40').out, true, 'fewer than 5 pixels drops out');
+  assert.equal(c.entries.find(e => e.authorId === 'p40').out, true, 'fewer than 15 pixels drops out');
   assert.equal(c.review.rounds, 6, '31–50 players → 6 rounds');
 
   const star = c.entries.find(e => e.authorId === 'p7').id;
@@ -58,7 +58,7 @@ test('pixel: full show with 40 players, Elo duels and a 60 s buzzer', () => {
       if (!pair) continue;
       if (online && !online.has(p.id)) continue;
       for (const id of pair) assert.notEqual(c.entries.find(e => e.id === id).authorId, p.id, 'never your own drawing');
-      assert.ok(bytes(playerView(c, p.id)) <= 400, 'a duel task is tiny');
+      assert.ok(bytes(playerView(c, p.id)) <= 700, 'a duel task is tiny');
       const winnerId = pair.includes(star) ? star : pair[0];
       assert.ok(act(c, pixel, P(p.id), { type: 'duel', winnerId }, ctx(62_000 + round * 5_000, online)).ok);
       if (c.phase !== 'review' || c.review.round !== round) break;
@@ -91,7 +91,7 @@ test('pixel: timers alone carry a small game to the end', () => {
   const k = now => ({ now, players: few });
   const c = createContest(pixel, { seed: 11, now: 0 });
   act(c, pixel, HOST, { type: 'open' }, k(0));
-  few.forEach((p, i) => act(c, pixel, P(p.id), { type: 'submit', payload: { px: drawing(i, 10) } }, k(1_000)));
+  few.forEach((p, i) => act(c, pixel, P(p.id), { type: 'submit', payload: { px: drawing(i, 20) } }, k(1_000)));
   let t = 0;
   while (c.phase !== 'reveal' && t < 200_000) {
     t += 500;
@@ -105,7 +105,7 @@ test('pixel: timers alone carry a small game to the end', () => {
 test('pixel: fewer than two drawings skip the duels', () => {
   const c = createContest(pixel, { seed: 2, now: 0 });
   act(c, pixel, HOST, { type: 'open' }, ctx(0));
-  act(c, pixel, P('p1'), { type: 'submit', payload: { px: drawing(1, 10) } }, ctx(1));
+  act(c, pixel, P('p1'), { type: 'submit', payload: { px: drawing(1, 20) } }, ctx(1));
   act(c, pixel, HOST, { type: 'close' }, ctx(2));
   assert.equal(c.phase, 'reveal');
   assert.equal(c.winner.authorName, 'Игрок 1');

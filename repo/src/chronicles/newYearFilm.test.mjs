@@ -70,7 +70,7 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
     assert.equal(Boolean(s.autoStart),!s.holdHandoffFrame);
     if(s.autoStart) assert.equal(film.sceneDuration(p,s.handoffSceneId),1.5);
   }
-  for(const [n,pattern] of [[1,/Толь, тебе слово/],[10,/как мы в этом году поработали/],[21,/Мы к этому шли/]]){
+  for(const [n,pattern] of [[1,/Толь, раз уж ты встал, расскажи залу/],[10,/как мы в этом году поработали/],[21,/Мы к этому шли/]]){
     const scene=p.scenes.find(s=>s.id===p.stops[n-1].handoffSceneId);
     const frame=p.clips.filter(c=>c.sceneId===scene.id&&c.kind==='frame').at(-1);
     assert.equal(frame.assetId,'image:ny.oscar_tolya');
@@ -89,9 +89,9 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   }
   // Премия автору конкурса рисования звучит после «Продолжить», перед вопросом № 9.
   const nine=p.stops[8].game;
-  assert.deepEqual(nine.introIds.slice(0,2),['OSCAR.NY-PERSONAL-8.5','OSCAR.NY-PERSONAL-8.6']);
-  const [award,first]=film.utteranceRanges(p,p.stops[8].gameSceneId).slice(1,3);
-  assert.equal(first.id,nine.introIds[2]);
+  assert.deepEqual(nine.introIds.slice(0,4),['OSCAR.NY-PERSONAL-8.5','OSCAR.NY-PERSONAL-8.7','OSCAR.NY-PERSONAL-8.8','OSCAR.NY-PERSONAL-8.6']);
+  const [award,first]=film.utteranceRanges(p,p.stops[8].gameSceneId).slice(3,5);
+  assert.equal(first.id,nine.introIds[4]);
   assert.ok(first.start-award.end>4);
   const shots=p.clips.filter(c=>c.kind==='frame'&&c.start.utteranceId==='OSCAR.NY-INTRO.1');
   assert.deepEqual(shots.map(c=>c.assetId),['video:ny.oscar_tunnel','image:ny.cyber_ram_tree','image:ny.cyber_ny_vault','video:ny.oscar_lord_entry']);

@@ -24,9 +24,9 @@ const strip = $('#strip');
 const shots = new Map();
 let comments = [];
 let variants = [];
-// ?show=questions or ?show=third opens the page right on that list.
+// ?show=questions opens the page right on that list.
 const asked = new URLSearchParams(location.search).get('show');
-let filter = ['questions', 'third'].includes(asked) ? asked : 'all';
+let filter = asked === 'questions' ? asked : 'all';
 
 const NO_ART = {
   groups: ['Реакции Лорда на группы', 'Арт не нужен: зал делится на группы, на экране итоги голосования'],
@@ -79,11 +79,6 @@ function picture(shot) {
   const figure = el('figure', 'picture');
   if (shot.game) {
     figure.append(board(shot.game));
-    if (!shot.third) return { figure, setVariants() {} };
-    const panel = el('div', 'third');
-    panel.append(el('span', 'badge', 'Третий ответ'), el('strong', '', shot.third.text),
-      el('small', '', 'Лорд группе «' + shot.third.nickname + '»'), el('p', '', shot.third.reply));
-    figure.append(panel);
     return { figure, setVariants() {} };
   }
   if (shot.screen) {
@@ -301,8 +296,8 @@ function talk(shot) {
   form.hidden = true;
   const who = authorPicker();
   const text = el('textarea');
-  Object.assign(text, { required: true, maxLength: 2000, placeholder: shot.game && !shot.third ? 'Что поменять в вопросе, ответах или шутках' : shot.third ? 'Новый третий ответ. Если есть идея, то и шутка Лорда к нему' : shot.film ? 'Что поменять в этом видео' : shot.n ? 'Что поменять или нарисовать в этом кадре' : 'Что поменять в этом месте' });
-  text.setAttribute('aria-label', shot.third ? 'Комментарий к третьему ответу «' + shot.third.text + '»' : shot.film ? 'Комментарий к видео ' + shot.film : shot.n ? 'Комментарий к кадру ' + shot.n : 'Комментарий к этому месту');
+  Object.assign(text, { required: true, maxLength: 2000, placeholder: shot.game ? 'Что поменять в вопросе, ответах или шутках' : shot.film ? 'Что поменять в этом видео' : shot.n ? 'Что поменять или нарисовать в этом кадре' : 'Что поменять в этом месте' });
+  text.setAttribute('aria-label', shot.film ? 'Комментарий к видео ' + shot.film : shot.n ? 'Комментарий к кадру ' + shot.n : 'Комментарий к этому месту');
   const actions = el('div', 'actions');
   const send = el('button', 'send', 'Отправить');
   const cancel = el('button', '', 'Отмена');
@@ -389,7 +384,6 @@ function applyFilter() {
     sketch: s => s.shot.status === 'sketch',
     video: s => Boolean(s.shot.video),
     questions: s => ['question', 'groups', 'answer'].includes(s.shot.screen),
-    third: s => Boolean(s.shot.third),
     commented: s => comments.some(c => c.shot === s.shot.id),
     pending: s => items.some(c => c.shot === s.shot.id && !c.done),
     done: s => items.some(c => c.shot === s.shot.id && c.done),

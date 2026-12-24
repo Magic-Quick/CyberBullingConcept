@@ -1,21 +1,24 @@
-// 8×8 editor on a single <canvas>. Ported from the idea of SpriteBox
+// 16×16 editor on a single <canvas>. Ported from the idea of SpriteBox
 // PixelCanvas.svelte (MIT): pointer capture, paint while dragging, a cell
 // painted once per stroke. Palette and background come from the theme.
 
-import { GRID, PIXELS, blankPixels } from './logic.mjs?v=ny51';
+import { GRID, blankPixels } from './logic.mjs?v=px16';
+
+// A saved game may still hold the winners of the 8×8 days.
+const gridOf = px => Math.round(Math.sqrt(px.length));
 
 export function drawPixels(ctx, px, palette, x = 0, y = 0, cell = 1) {
-  for (let i = 0; i < PIXELS; i++) {
+  const grid = gridOf(px);
+  for (let i = 0; i < px.length; i++) {
     ctx.fillStyle = palette[parseInt(px[i], 16)] || palette[0];
-    ctx.fillRect(x + (i % GRID) * cell, y + Math.floor(i / GRID) * cell, cell, cell);
+    ctx.fillRect(x + (i % grid) * cell, y + Math.floor(i / grid) * cell, cell, cell);
   }
 }
 
 // A crisp thumbnail for galleries and duels.
 export function pixelsToCanvas(px, palette, size = 128) {
   const canvas = document.createElement('canvas');
-  canvas.width = GRID;
-  canvas.height = GRID;
+  canvas.width = canvas.height = gridOf(px);
   canvas.style.width = `${size}px`;
   canvas.style.height = `${size}px`;
   canvas.style.imageRendering = 'pixelated';
@@ -31,13 +34,14 @@ export function createPixelCanvas(host, { palette, background = 0, value = null,
   canvas.style.imageRendering = 'pixelated';
   canvas.style.touchAction = 'none';
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', '8×8');
+  canvas.setAttribute('aria-label', `${GRID}×${GRID}`);
   host.append(canvas);
   const ctx = canvas.getContext('2d');
 
   let px = (value || blankPixels(background)).split('');
   let color = background === 0 ? 1 : 0;
   let mirror = false;
+  let bucket = false;
   let drawing = false;
   let lastCell = -1;
   const history = [];
@@ -92,12 +96,30 @@ export function createPixelCanvas(host, { palette, background = 0, value = null,
     if (changed) emit();
   }
 
+  // The whole area of one colour around the cell.
+  function fill(start) {
+    const from = px[start], to = color.toString(16).toUpperCase();
+    if (start < 0 || from === to) return;
+    const queue = [start];
+    while (queue.length) {
+      const i = queue.pop();
+      if (px[i] !== from) continue;
+      px[i] = to;
+      if (i % GRID > 0) queue.push(i - 1);
+      if (i % GRID < GRID - 1) queue.push(i + 1);
+      queue.push(i - GRID, i + GRID);   // outside the canvas px is undefined
+    }
+    redraw();
+    emit();
+  }
+
   canvas.addEventListener('pointerdown', event => {
     event.preventDefault();
-    drawing = true;
-    lastCell = -1;
     history.push(px.join(''));
     if (history.length > 50) history.shift();
+    if (bucket) return fill(cellAt(event));
+    drawing = true;
+    lastCell = -1;
     canvas.setPointerCapture(event.pointerId);
     paint(cellAt(event));
   });
@@ -119,6 +141,8 @@ export function createPixelCanvas(host, { palette, background = 0, value = null,
     color: () => color,
     setMirror(on) { mirror = Boolean(on); },
     mirror: () => mirror,
+    setBucket(on) { bucket = Boolean(on); },
+    bucket: () => bucket,
     undo() {
       const prev = history.pop();
       if (!prev) return;

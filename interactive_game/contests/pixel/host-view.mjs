@@ -4,12 +4,12 @@
 // in that picture and stay there during the duels; with `pixel.show` the final
 // and the winner get their own screens (pixel/host-show.mjs).
 
-import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=ny51';
-import { uiText } from '../core/messages.ru.mjs?v=px3';
-import { pickLine } from '../core/theme.mjs?v=ny51';
-import { drawPixels, pixelsToCanvas } from './canvas.mjs?v=ny51';
-import { GRID } from './logic.mjs?v=ny51';
-import { mountFinale, mountWinner } from './host-show.mjs?v=px4';
+import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=px16';
+import { uiText } from '../core/messages.ru.mjs?v=px16';
+import { pickLine, levelOf } from '../core/theme.mjs?v=px16';
+import { drawPixels, pixelsToCanvas } from './canvas.mjs?v=px16';
+import { GRID } from './logic.mjs?v=px16';
+import { mountFinale, mountWinner } from './host-show.mjs?v=px16';
 
 const LINE_FOR = { collect: 'drawing', review: 'duel', finale: 'finale', reveal: 'winner', done: 'winner' };
 
@@ -42,7 +42,8 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
   function lordText(phase, winner, named = true) {
     const result = phase === 'done' || phase === 'reveal';
     const group = result && !winner ? 'empty' : result && !winner.authorName ? 'anonymous' : LINE_FOR[phase];
-    const lines = t.lines[group] ?? t.lines[LINE_FOR[phase] ?? 'intro'];
+    const own = levelOf(theme, getView().topic).lines;
+    const lines = own[group] ?? own[LINE_FOR[phase] ?? 'intro'];
     const line = pickLine(lines, () => 0);
     const text = named ? line.text : line.text.split(/(?<=[.!?])\s+/).filter(s => !s.includes('{author}')).join(' ');
     return text.replace('{author}', () => winner?.authorName ?? '');
@@ -102,7 +103,8 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
     }
     lordLine(v.phase, v.winner);
     // The name of the award belongs to the award itself, not to the minute of drawing.
-    setText(kicker, v.phase === 'collect' ? t.drawTitle : ['reveal', 'done'].includes(v.phase) ? t.rubricTitle : '');
+    const level = levelOf(theme, v.topic);
+    setText(kicker, v.phase === 'collect' ? [t.drawTitle, level.name].filter(Boolean).join(' · ') : ['reveal', 'done'].includes(v.phase) ? level.award : '');
     switch (v.phase) {
       case 'collect': {
         setText(title, t.prompts[v.topic ?? 0]?.text ?? '');

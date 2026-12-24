@@ -2,20 +2,25 @@
 // room.state.contest = { key, data, pub }: it is saved with the game, and the
 // game snapshot carries `pub` (engine.mjs). Removing it ends the contest.
 
-import { createContest, hostView } from '../core/contest-core.mjs?v=ny51';
-import { createHostBridge } from '../core/host-bridge.mjs?v=ny51';
-import { themeConfig } from '../core/theme.mjs?v=ny51';
+import { createContest, hostView } from '../core/contest-core.mjs?v=px16';
+import { createHostBridge } from '../core/host-bridge.mjs?v=px16';
+import { themeConfig, levelOf } from '../core/theme.mjs?v=px16';
 import { forgetContest, recordContest } from '../../shared/history.mjs?v=oscar137';
-import { PLUGINS, theme } from './rules.mjs?v=ny51';
+import { PLUGINS, theme } from './rules.mjs?v=px16';
 
 const RESUME_MS = 8000;       // remotes need a moment to come back after a host reload
+
+// A random topic of the level, with the time the level gives.
+function pixelConfig(n, at) {
+  const { topics: [from, to], collectMs } = theme.pixel.levels?.[n] ?? levelOf(theme, 0);
+  return { ...themeConfig(theme, 'pixel'), topic: from + at % (to - from), ...(collectMs ? { collectMs } : {}) };
+}
 
 export function connectContest(room, kind = null, { clock = Date.now, timers = globalThis, autoPixel = false } = {}) {
   const resumed = Boolean(room.state.contest);
   const now = clock();
   if (!resumed) {
-    const config = { ...themeConfig(theme, kind) };
-    if (kind === 'pixel') config.topic = now % theme.pixel.prompts.length;
+    const config = kind === 'pixel' ? pixelConfig(0, now) : themeConfig(theme, kind);
     room.state.contest = { key: now.toString(36), data: createContest(PLUGINS[kind], { seed: now, now, config }), pub: null };
   }
   const saved = room.state.contest;
@@ -59,6 +64,15 @@ export function connectContest(room, kind = null, { clock = Date.now, timers = g
       if (room.state.contest !== saved) return;
       delete room.state.contest;
       room.publish();
+    },
+    get hasNextLevel() { return data.id === 'pixel' && !levelOf(theme, data.config.topic).last; },
+    // The next level is a new contest that opens at once; the winner of this one stays in the history.
+    nextLevel() {
+      this.detach();
+      if (room.state.contest !== saved) return;
+      const at = clock();
+      const next = createContest(PLUGINS.pixel, { seed: at, now: at, config: pixelConfig(levelOf(theme, data.config.topic).n + 1, at) });
+      room.state.contest = { key: at.toString(36), data: next, pub: null };
     },
     // The same contest from the start, on the same topic. The caller connects
     // again; the new key makes every remote drop its old work.

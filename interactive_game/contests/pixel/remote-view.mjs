@@ -3,14 +3,16 @@
 // then updated in place; picks go through delegated handlers. The layout is in
 // pixel/remote.css.
 
-import { h, setText, onPick, countdown, authorLine, remoteFrame } from '../core/dom.mjs?v=ny51';
-import { uiText, messageFor } from '../core/messages.ru.mjs?v=px2';
-import { createPixelCanvas, pixelsToCanvas } from './canvas.mjs?v=ny51';
-import pixel, { paintedCount } from './logic.mjs?v=ny51';
+import { h, setText, onPick, countdown, authorLine, remoteFrame } from '../core/dom.mjs?v=px16';
+import { uiText, messageFor } from '../core/messages.ru.mjs?v=px16';
+import { levelOf } from '../core/theme.mjs?v=px16';
+import { createPixelCanvas, pixelsToCanvas } from './canvas.mjs?v=px16';
+import pixel, { paintedCount } from './logic.mjs?v=px16';
 
 const ICONS = {
   undo: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
   eraser: 'm7 21-4-4a2 2 0 0 1 0-3L13 4a2 2 0 0 1 3 0l5 5a2 2 0 0 1 0 3l-9 9M8 9l8 8M7 21h14',
+  bucket: 'm5 11 7-7 8 8-7 7a2 2 0 0 1-3 0l-5-5a2 2 0 0 1 0-3zM5 12h15M9 7 6 4M21 15c-1 2-2 3-2 4a2 2 0 0 0 4 0c0-1-1-2-2-4z',
   mirror: 'M12 3v18M8 7l-5 10h5zM16 7l5 10h-5z',
   clear: 'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6',
 };
@@ -72,11 +74,12 @@ export function mountPixelRemote(root, { client, theme, teams = [], playerName =
     const tool = (name, attrs = {}) => h('button', {
       class: 'px-tool', type: 'button', 'data-tool': name, title: ui(name), 'aria-label': ui(name), ...attrs }, icon(name));
     const eraser = tool('eraser', { 'aria-pressed': 'false' });
-    const tools = h('div', { class: 'px-tools' }, tool('undo'), eraser, tool('mirror', { 'aria-pressed': 'false' }), tool('clear'));
+    const tools = h('div', { class: 'px-tools' }, tool('undo'), eraser, tool('bucket', { 'aria-pressed': 'false' }), tool('mirror', { 'aria-pressed': 'false' }), tool('clear'));
     // The background colour is the eraser, so the palette holds the other fifteen.
     const palette = h('div', { class: 'deck px-deck px-palette', role: 'radiogroup' },
       t.palette.map((color, i) => (i === t.background ? null : h('button', {
         class: 'px-swatch', type: 'button', role: 'radio', 'data-color': String(i), style: { backgroundColor: color }, 'aria-label': color }))));
+    holder.classList.add('is-editor');
     show([head(t.prompts[v.pub.topic ?? 0]?.text ?? ''), holder, tools], { deck: palette });
 
     const editor = createPixelCanvas(holder, { palette: t.palette, background: t.background,
@@ -93,6 +96,10 @@ export function mountPixelRemote(root, { client, theme, teams = [], playerName =
       if (btn.dataset.tool === 'undo') editor.undo();
       if (btn.dataset.tool === 'clear') editor.clear();
       if (btn.dataset.tool === 'eraser') setColor(t.background);
+      if (btn.dataset.tool === 'bucket') {
+        editor.setBucket(!editor.bucket());
+        btn.setAttribute('aria-pressed', String(editor.bucket()));
+      }
       if (btn.dataset.tool === 'mirror') {
         editor.setMirror(!editor.mirror());
         btn.setAttribute('aria-pressed', String(editor.mirror()));
@@ -126,7 +133,7 @@ export function mountPixelRemote(root, { client, theme, teams = [], playerName =
         if (!w) { message(ui('noEntries')); break; }
         show([h('h2', { class: 'screen-title px-center', text: ui('winner') }),
           h('div', { class: 'px-canvas' }, pixelsToCanvas(w.px, t.palette)),
-          h('div', { class: 'px-winner' }, h('small', { text: t.rubricTitle }),
+          h('div', { class: 'px-winner' }, h('small', { text: levelOf(theme, v.pub.topic).award }),
             w.authorName ? authorLine(w.authorName, teams[w.team]) : null)],
         { deck: nameDeck() });
         break;

@@ -4,6 +4,8 @@
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = list => list[Math.floor(Math.random() * list.length)];
 
+import { GRID, PIXELS } from '../pixel/logic.mjs';
+
 export function startBots(sim, players, { kind, speed = 1, background = 0 }) {
   const timers = new Set();
   const later = (fn, ms) => {
@@ -31,12 +33,12 @@ export function startBots(sim, players, { kind, speed = 1, background = 0 }) {
       if (phase !== 'collect') stopDrawing();
 
       if (phase === 'collect' && kind === 'pixel' && !drawing) {
-        const px = background.toString(16).toUpperCase().repeat(64).split('');
+        const px = background.toString(16).toUpperCase().repeat(PIXELS).split('');
         const color = (1 + (index % 15)).toString(16).toUpperCase();
-        let cell = Math.floor(Math.random() * 64);
+        let cell = Math.floor(Math.random() * PIXELS);
         drawing = setInterval(() => {
           for (let k = 0; k < 2; k++) {
-            cell = (cell + pick([1, -1, 8, -8, 9, 7]) + 64) % 64;
+            cell = (cell + pick([1, -1, GRID, -GRID, GRID + 1, GRID - 1]) + PIXELS) % PIXELS;
             px[cell] = Math.random() < 0.8 ? color : Math.floor(rand(0, 16)).toString(16).toUpperCase();
           }
           c.draft(px.join(''));

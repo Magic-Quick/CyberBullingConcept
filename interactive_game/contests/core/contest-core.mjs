@@ -9,10 +9,10 @@
 // pixel/logic.mjs). No text shown to people lives here: errors are codes,
 // and words come from core/messages.ru.mjs or the theme pack.
 
-import { rngOn } from './rng.mjs?v=ny51';
+import { rngOn } from './rng.mjs?v=px16';
 import {
   ELO_START, assignRatings, ratingScores, duelRounds, pairRound, eloUpdate,
-} from './scoring.mjs?v=ny51';
+} from './scoring.mjs?v=px16';
 
 const ok = (extra = {}) => ({ ok: true, changed: true, ...extra });
 const fail = error => ({ ok: false, error });

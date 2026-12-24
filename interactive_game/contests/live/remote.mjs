@@ -1,18 +1,18 @@
 // The contest on a player's remote. play.mjs loads this file when the first
 // contest starts and gives it one empty element.
 
-import { createRemoteClient } from '../core/remote-client.mjs?v=ny51';
-import { h } from '../core/dom.mjs?v=ny51';
-import { mountPixelRemote } from '../pixel/remote-view.mjs?v=px2';
-import { mountStandupRemote } from '../standup/remote-view.mjs?v=ny51';
-import { loadStyles } from './styles.mjs?v=px3';
-import { theme } from './rules.mjs?v=ny51';
+import { createRemoteClient } from '../core/remote-client.mjs?v=px16';
+import { h } from '../core/dom.mjs?v=px16';
+import { mountPixelRemote } from '../pixel/remote-view.mjs?v=px16';
+import { mountStandupRemote } from '../standup/remote-view.mjs?v=px16';
+import { loadStyles } from './styles.mjs?v=px16';
+import { theme } from './rules.mjs?v=px16';
 
 // After contest.css, whose rules it narrows. Without it the contest still works.
 const loadPixelStyles = () => new Promise(resolve => {
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = new URL('../pixel/remote.css?v=px2', import.meta.url).href;
+  link.href = new URL('../pixel/remote.css?v=px16', import.meta.url).href;
   link.onload = link.onerror = () => resolve();
   document.head.append(link);
 });

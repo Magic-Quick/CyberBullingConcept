@@ -30,9 +30,9 @@
 .px-canvas canvas { display: block; width: 100% !important; height: 100% !important; outline: 0; }
 .px-canvas:has(.pixel-editor)::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, #ffffff1c 0 1px, transparent 1px 29px), repeating-linear-gradient(90deg, #ffffff1c 0 1px, transparent 1px 29px);
+  background: repeating-linear-gradient(0deg, #ffffff1c 0 1px, transparent 1px 15px), repeating-linear-gradient(90deg, #ffffff1c 0 1px, transparent 1px 15px);
 }
-.px-tools { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.px-tools { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 .px-tool { display: grid; place-items: center; height: 42px; padding: 0; border: 2px solid #388cff; border-radius: 10px; background: linear-gradient(#082849, #061b38 50%, #092343); color: #fff; cursor: pointer; }
 .px-tool svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .px-tool[aria-pressed=true] { border-color: #ffe2a4; background: linear-gradient(#ffb32a, #f56808); }
@@ -43,6 +43,10 @@
   display: grid; gap: 6px; overflow: hidden; pointer-events: auto; border-radius: 8px;
   background: radial-gradient(ellipse, #0c253a, #040b15);
 }
+/* 16 cells of 15px: a whole number, so the grid lines sit on the cells. */
+.px-canvas.is-editor { width: 240px; height: 240px; }
+.console .px-remote .screen-body:has(.is-editor) { gap: 5px; padding: 7px 7px 0; align-items: center; }
+.screen-body:has(.is-editor) > :is(.px-head, .px-tools) { width: 236px; }
 /* Eight and seven: the empty place in the corner is under the cable of the frame. */
 .console .px-remote.console-body > .px-palette { grid-template: 1fr 1fr / repeat(8, 1fr); gap: 5px 4px; }
 .px-swatch { min-width: 0; padding: 0; border: 0; border-radius: 9px; box-shadow: inset 0 0 0 1.5px #ffffff38, inset 0 -5px 8px #0003; cursor: pointer; }

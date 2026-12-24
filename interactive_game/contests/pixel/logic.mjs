@@ -1,13 +1,13 @@
-// 8×8 pixel art contest rules. Format and anti-idle rules come from
+// 16×16 pixel art contest rules. Format and anti-idle rules come from
 // SpriteBox "Pixel Battle" (MIT, github.com/ibimspumo/SpriteBox): a drawing
-// is 64 hex characters, one per pixel (palette index 0–F), row by row.
+// is 256 hex characters, one per pixel (palette index 0–F), row by row.
 // The palette itself belongs to the theme pack; only its background index
 // is passed in through config.
 
-export const GRID = 8;
+export const GRID = 16;
 export const PIXELS = GRID * GRID;
 
-const HEX = /^[0-9A-F]{64}$/;
+const HEX = new RegExp(`^[0-9A-F]{${PIXELS}}$`);
 
 export function blankPixels(backgroundIndex = 0) {
   return backgroundIndex.toString(16).toUpperCase().repeat(PIXELS);
@@ -31,7 +31,7 @@ export function encodePixels(indices) {
 export default {
   id: 'pixel',
   defaults: {
-    collectMs: 60_000,        // drawing time, decided 19.12: exactly one minute
+    collectMs: 60_000,        // drawing time; the levels of the theme may give more
     graceMs: 1500,            // the draft sent at the buzzer still counts
     review: 'duel',
     roundMs: 5_000,
@@ -40,7 +40,7 @@ export default {
     finaleMs: 15_000,
     maxPerPlayer: 1,
     replaceOwn: true,         // each draft replaces the previous one
-    minPixels: 5,
+    minPixels: 15,
     backgroundIndex: 0,       // set from the theme palette
     topic: null,              // index into the theme's prompts, picked by the host
     revealAuthor: 'always',

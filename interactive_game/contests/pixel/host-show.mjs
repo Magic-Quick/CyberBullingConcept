@@ -4,9 +4,10 @@
 // the phase and calls update() while it lasts. Layout: pixel/stage.css, in
 // units of 1/1920 of the stage width.
 
-import { h, setText, countdown, authorLine } from '../core/dom.mjs?v=ny51';
-import { uiText } from '../core/messages.ru.mjs?v=px3';
-import { pixelsToCanvas } from './canvas.mjs?v=ny51';
+import { h, setText, countdown, authorLine } from '../core/dom.mjs?v=px16';
+import { uiText } from '../core/messages.ru.mjs?v=px16';
+import { levelOf } from '../core/theme.mjs?v=px16';
+import { pixelsToCanvas } from './canvas.mjs?v=px16';
 
 const PANEL = { width: 910, height: 600, gap: 46, max: 292 };   // the free part of the finale panel
 
@@ -76,7 +77,8 @@ export function mountWinner(root, { v, theme, lord, teams }) {
   const name = w ? w.authorName || ui('winner') : ui('noEntries');
   // Fit a usual name on one line inside the left exhibition plaque; long names scale down, then wrap.
   const size = Math.round(Math.max(36, Math.min(64, 500 / (name.length * .6))));
-  const note = w ? [t.rubricTitle, ui('votes', { n: w.votes }), rest.some(r => r.votes === w.votes) ? ui('tie') : null] : [t.rubricTitle];
+  const { award } = levelOf(theme, v.topic);
+  const note = w ? [award, ui('votes', { n: w.votes }), rest.some(r => r.votes === w.votes) ? ui('tie') : null] : [award];
   const el = mount(root, 'winner', t.show.winner,
     h('div', { class: 'show-col' },
       w ? h('div', { class: 'show-gold' }, pixelsToCanvas(w.px, t.palette)) : null,

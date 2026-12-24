@@ -38,7 +38,7 @@ function join(room, name, token = '') {
   };
 }
 const crowd = (room, n) => Array.from({ length: n }, (_, i) => join(room, `Игрок ${i + 1}`));
-const px = i => (`${(1 + i % 15).toString(16).toUpperCase()}`.repeat(8 + i)).padEnd(64, '0');
+const px = i => (`${(1 + i % 15).toString(16).toUpperCase()}`.repeat(20 + i)).padEnd(256, '0');
 const plain = ({ updatedAt, serverNow, ...rest }) => rest;
 const start = (room, kind, time = fakeTime(1_000)) => {
   const link = connectContest(room, kind, { clock: time.now, timers: time.timers });
@@ -197,6 +197,35 @@ test('без команд у победителя только имя', () => {
   link.detach();
 });
 
+test('второй уровень: другая тема, больше времени, оба победителя в истории', async () => {
+  const room = openRoom();
+  const people = crowd(room, 4);
+  const finish = link => {
+    people.forEach((p, i) => assert.ok(p.contest({ type: 'submit', payload: { px: px(i) } }).ok));
+    link.bridge.hostAction({ type: 'close' });
+    while (link.bridge.contest.phase === 'review') link.bridge.hostAction({ type: 'next' });
+    link.bridge.hostAction({ type: 'next' });
+    assert.equal(link.bridge.contest.phase, 'reveal');
+  };
+  const { link, time } = start(room, 'pixel');
+  assert.ok(link.bridge.contest.config.topic < 8);
+  finish(link);
+  assert.equal(link.hasNextLevel, true);
+  await time.advance(1000);
+  link.nextLevel();
+  const second = connectContest(room, null, { clock: time.now, timers: time.timers });
+  second.bridge.hostAction({ type: 'open' });
+  const { config, phase } = second.bridge.contest;
+  assert.equal(phase, 'collect');
+  assert.ok(config.topic >= 8);
+  assert.equal(config.collectMs, 90_000);
+  assert.equal(people[0].task().mine.length, 0, 'старый рисунок ушёл с пульта');
+  finish(second);
+  assert.equal(second.hasNextLevel, false);
+  assert.equal(room.state.history.filter(e => e.type === 'contest').length, 2);
+  second.detach();
+});
+
 test('сброс игры убирает конкурс', () => {
   const room = openRoom();
   crowd(room, 2);
@@ -208,7 +237,7 @@ test('сброс игры убирает конкурс', () => {
 
 test('нейтральная тема полная и без скобок-заглушек', () => {
   assert.deepEqual(validateTheme(theme), []);
-  assert.equal(theme.pixel.prompts.length, 8);
+  assert.equal(theme.pixel.prompts.length, 16);
   JSON.stringify(theme, (key, value) => {
     if (typeof value === 'string') assert.ok(!/[[\]]/.test(value), `${key}: ${value}`);
     return value;
@@ -226,7 +255,7 @@ test('переиграть: та же тема, чистый холст, пре�
   const { topic } = link.bridge.contest.config;
 
   link.restart();
-  const again = connectContest(room, null, { clock: () => time.now() + 1, timers: time.timers });
+  const again = connectContest(room, null, { clock: time.now, timers: time.timers });
   assert.equal(again.bridge.contest.phase, 'ready');
   assert.equal(room.last.contest.phase, 'ready', 'сцена занята, фильм ждёт');
   assert.equal(again.bridge.contest.config.topic, topic);

@@ -24,11 +24,6 @@
 video.frame { width: 100%; object-fit: contain; }
 .no-art { display: grid; gap: 4px; padding: 22px 24px; border-radius: 16px; background: rgba(255, 255, 255, .05); font-size: 16px; line-height: 1.45; color: var(--muted); }
 .no-art strong { color: #fff; font-weight: 600; font-size: 18px; }
-.third { padding: 22px 24px; border-radius: 16px; background: rgba(255, 255, 255, .05); border: 1px solid var(--accent); font-size: 17px; line-height: 1.5; }
-.third strong { display: block; margin: 12px 0 16px; font-size: 24px; font-weight: 600; line-height: 1.25; }
-.third small { color: var(--gold); font-size: 14px; }
-.third p { margin: 4px 0 0; }
-.board + .third { margin-top: 14px; }
 [data-hint] { max-width: 640px; margin: 18px 0 0; line-height: 1.5; }
 .shot.sketch .frame { border: 2px dashed var(--accent); }
 .picture figcaption { padding: 10px 2px 0; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; }

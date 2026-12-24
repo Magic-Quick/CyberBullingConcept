@@ -11,7 +11,7 @@ const players = makePlayers(40);
 // Player i paints one more pixel every step.
 function stroke(i, step) {
   const px = decodePixels(blankPixels(0));
-  for (let k = 0; k <= step; k++) px[(i * 3 + k) % 64] = 1 + ((i + k) % 15);
+  for (let k = 0; k <= step; k++) px[(i * 3 + k) % 256] = 1 + ((i + k) % 15);
   return encodePixels(px);
 }
 
@@ -67,7 +67,7 @@ test('bridge + 40 remotes: pixel contest end to end, drafts throttled, budget ke
   assert.equal(sim.clients.get('p1').view().shared.winner.authorName, 'Игрок 7');
 
   const worst = Math.max(...[...sim.stats.values()].map(s => s.bytes));
-  assert.ok(worst < 16_000, `a remote moved ${worst} B in the whole contest`);
+  assert.ok(worst < 24_000, `a remote moved ${worst} B in the whole contest`);
   assert.ok(sim.publishes() < 80, `${sim.publishes()} snapshot publishes`);
   sim.bridge.stop();
 });
@@ -112,7 +112,7 @@ test('bridge: a reconnecting remote gets its task back; a refused vote rolls bac
   const contest = createContest(pixel, { seed: 4, now: 0 });
   const sim = simulate({ plugin: pixel, contest, players, time });
   sim.bridge.hostAction({ type: 'open' });
-  players.forEach((p, i) => sim.clients.get(p.id).draft(stroke(i, 10)));
+  players.forEach((p, i) => sim.clients.get(p.id).draft(stroke(i, 20)));
   await settle();
   sim.bridge.hostAction({ type: 'close' });
   await settle();
