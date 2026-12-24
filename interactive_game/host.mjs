@@ -281,7 +281,7 @@ async function loadContest(kind, autoPixel = false) {
   if (contest || contestLoading) return;
   contestLoading = true;
   try {
-    const { openContest } = await import('./contests/live/host.mjs?v=px17');
+    const { openContest } = await import('./contests/live/host.mjs?v=px18');
     contest = await openContest({
       room: transport.room, kind, teams: TEAMS, autoPixel,
       isFree: () => canStageContest() && (!autoPixel || Boolean(pixelCue(currentFilm()))),

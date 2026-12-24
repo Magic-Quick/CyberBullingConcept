@@ -4,12 +4,12 @@
 // in that picture and stay there during the duels; with `pixel.show` the final
 // and the winner get their own screens (pixel/host-show.mjs).
 
-import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=px17';
-import { uiText } from '../core/messages.ru.mjs?v=px17';
-import { pickLine, levelOf } from '../core/theme.mjs?v=px17';
-import { drawPixels, pixelsToCanvas } from './canvas.mjs?v=px17';
-import { GRID } from './logic.mjs?v=px17';
-import { mountFinale, mountWinner } from './host-show.mjs?v=px17';
+import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=px18';
+import { uiText } from '../core/messages.ru.mjs?v=px18';
+import { pickLine, levelOf } from '../core/theme.mjs?v=px18';
+import { drawPixels, pixelsToCanvas } from './canvas.mjs?v=px18';
+import { GRID } from './logic.mjs?v=px18';
+import { mountFinale, mountWinner } from './host-show.mjs?v=px18';
 
 const LINE_FOR = { collect: 'drawing', review: 'duel', finale: 'finale', reveal: 'winner', done: 'winner' };
 
@@ -22,13 +22,19 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
   root.classList.toggle('has-board', Boolean(board));
   const kicker = h('p', { class: 'contest-kicker', text: t.rubricTitle });
   const title = h('h2', { class: 'contest-title' });
+  const meta = h('span', { class: 'board-meta' });
   const timer = h('span', { class: 'contest-timer' });
   const main = h('div', { class: 'stage-main' });
   const subtitle = h('p', { class: 'contest-subtitle' });
-  const canvas = h('div', { class: 'stage-canvas' }, h('div', { class: 'stage-head' }, kicker, title, timer), main);
+  const head = h('div', { class: board ? 'stage-head board-head' : 'stage-head' }, kicker, title, board ? meta : null, timer);
+  const canvas = board
+    ? h('div', { class: 'stage-canvas' }, main)
+    : h('div', { class: 'stage-canvas' }, head, main);
   if (board) {
     ['left', 'top', 'width', 'height'].forEach((side, i) => { canvas.style[side] = `${board.area[i]}%`; });
-    root.replaceChildren(h('img', { class: 'stage-board', src: board.src, alt: '' }), canvas, subtitle);
+    head.style.left = `${board.area[0]}%`;
+    head.style.width = `${board.area[2]}%`;
+    root.replaceChildren(h('img', { class: 'stage-board', src: board.src, alt: '' }), head, canvas, subtitle);
   } else root.replaceChildren(canvas, subtitle);
   for (const src of Object.values(t.show || {})) new Image().src = src;   // ready before their phase
 
@@ -104,19 +110,28 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
     lordLine(v.phase, v.winner);
     // The name of the award belongs to the award itself, not to the minute of drawing.
     const level = levelOf(theme, v.topic);
-    setText(kicker, v.phase === 'collect' ? [t.drawTitle, level.name].filter(Boolean).join(' · ') : ['reveal', 'done'].includes(v.phase) ? level.award : '');
+    setText(meta, '');
+    setText(kicker, v.phase === 'collect' ? (board ? (level.name || t.drawTitle) : [t.drawTitle, level.name].filter(Boolean).join(' · ')) : ['reveal', 'done'].includes(v.phase) ? level.award : '');
     switch (v.phase) {
       case 'collect': {
         setText(title, v.review === 'guess' ? ui('guessStage') : t.prompts[v.topic ?? 0]?.text ?? '');
-        const count = h('p', { class: 'contest-note' });
-        refs = { wall: wallBox(count), count };
+        if (board) {
+          refs = { wall: wallBox(), count: meta };
+        } else {
+          const count = h('p', { class: 'contest-note' });
+          refs = { wall: wallBox(count), count };
+        }
         break;
       }
       case 'review': {
         setText(title, ui('round', { a: v.round, b: v.rounds }));
-        const meter = h('div', { class: 'stage-meter' }, h('i'));
-        const done = h('p', { class: 'contest-note' });
-        refs = { wall: wallBox(meter, done), meter: meter.firstChild, done };
+        if (board) {
+          refs = { wall: wallBox(), done: meta };
+        } else {
+          const meter = h('div', { class: 'stage-meter' }, h('i'));
+          const done = h('p', { class: 'contest-note' });
+          refs = { wall: wallBox(meter, done), meter: meter.firstChild, done };
+        }
         break;
       }
       case 'finale': {
@@ -186,9 +201,9 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
     if (v.phase === 'collect' && refs.wall) {
       setText(refs.count, t.countText ? t.countText.replace('{n}', v.n).replace('{total}', Math.max(v.n, playerCount())) : ui('count', { n: v.n }));
       drawWall(v);   // after the captions: it takes the room they leave
-    } else if (v.phase === 'review' && refs.meter) {
+    } else if (v.phase === 'review' && refs.done) {
       const total = Math.max(1, playerCount());
-      refs.meter.style.width = `${Math.min(100, Math.round(((v.done || 0) / total) * 100))}%`;
+      if (refs.meter) refs.meter.style.width = `${Math.min(100, Math.round(((v.done || 0) / total) * 100))}%`;
       setText(refs.done, ui('done', { a: v.done || 0, b: total }));
       drawWall(v);
     } else if (v.phase === 'finale' && refs.items) {

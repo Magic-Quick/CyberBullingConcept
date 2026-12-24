@@ -47,3 +47,43 @@
 .show-rest div { width: calc(var(--u) * var(--side)); font-size: calc(var(--u) * 28); text-align: center; color: #c9d8ff; }
 .show-rest canvas { height: calc(var(--u) * var(--side)) !important; margin-bottom: calc(var(--u) * 4); border-radius: calc(var(--u) * 8); box-shadow: 0 0 0 calc(var(--u) * 2.5) #5f86d670; }
 .show-sub { position: absolute; left: calc(var(--u) * 140); right: calc(var(--u) * 140); bottom: calc(var(--u) * 32); width: fit-content; max-width: calc(var(--u) * 1480); margin: 0 auto; padding: calc(var(--u) * 16) calc(var(--u) * 34); border: calc(var(--u) * 2) solid #38aeff66; border-radius: calc(var(--u) * 18); background: #040912eb; box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 28) #000b; font-size: calc(var(--u) * 38); line-height: 1.28; text-align: center; text-wrap: pretty; animation: show-in .5s 2.8s both; }
+
+/* Single-line neon HUD bar above the gold frame (matches the poll / finale neon style), leaving the canvas pure for drawings. */
+.has-board .board-head {
+  --u: calc(100cqw / 1920);
+  position: absolute; top: calc(var(--u) * 24); height: calc(var(--u) * 94);
+  isolation: isolate; display: flex; align-items: center; gap: calc(var(--u) * 22);
+  padding: 0 calc(var(--u) * 16) 0 calc(var(--u) * 28);
+  border-radius: calc(var(--u) * 24);
+  background: linear-gradient(120deg, #43faff, #476aff 42%, #f554ff 80%, #60dbff);
+  box-shadow: 0 0 calc(var(--u) * 24) #3a7bff66, 0 calc(var(--u) * 8) calc(var(--u) * 24) #000a;
+  color: #f6f7ff; font-family: "Segoe UI", Inter, Arial, sans-serif;
+  animation: board-in .6s 2.5s both;
+}
+.has-board .board-head::before {
+  content: ''; position: absolute; inset: calc(var(--u) * 3.5); z-index: -1; border-radius: calc(var(--u) * 21);
+  background: linear-gradient(125deg, #042740f5 0%, #080d20f5 26%, #09091af5 68%, #21102ef5);
+}
+.has-board .board-head .contest-kicker {
+  flex: none; padding: calc(var(--u) * 6) calc(var(--u) * 14); border-radius: calc(var(--u) * 12);
+  border: calc(var(--u) * 2) solid #43faff66; background: #0c223f;
+  font-size: calc(var(--u) * 24); font-weight: 700; letter-spacing: .04em; color: #7ceeff; white-space: nowrap;
+}
+.has-board .board-head .contest-title {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: calc(var(--u) * 42); font-weight: 750; line-height: 1.1; color: #fff;
+}
+.has-board .board-head .board-meta {
+  flex: none; font-size: calc(var(--u) * 26); font-weight: 600; color: #b9cfff; white-space: nowrap;
+}
+.has-board .board-head .board-meta:empty { display: none; }
+.has-board .board-head .contest-timer {
+  flex: none; min-width: calc(var(--u) * 124); height: calc(var(--u) * 64);
+  display: grid; place-items: center; padding: 0 calc(var(--u) * 14);
+  border: calc(var(--u) * 3.5) solid #ffb547; border-radius: calc(var(--u) * 16);
+  background: linear-gradient(#592903, #301701 50%, #502401);
+  font-size: calc(var(--u) * 40); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: #ffe2a4;
+  white-space: nowrap;
+}
+.has-board .board-head .contest-timer:empty { display: none; }
+.has-board .stage-canvas { padding: 1.4cqh 1.2cqw; }

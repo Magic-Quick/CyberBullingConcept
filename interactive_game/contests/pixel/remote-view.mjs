@@ -3,11 +3,11 @@
 // then updated in place; picks go through delegated handlers. The layout is in
 // pixel/remote.css.
 
-import { h, setText, onPick, countdown, authorLine, remoteFrame } from '../core/dom.mjs?v=px17';
-import { uiText, messageFor } from '../core/messages.ru.mjs?v=px17';
-import { levelOf } from '../core/theme.mjs?v=px17';
-import { createPixelCanvas, pixelsToCanvas } from './canvas.mjs?v=px17';
-import pixel, { paintedCount } from './logic.mjs?v=px17';
+import { h, setText, onPick, countdown, authorLine, remoteFrame } from '../core/dom.mjs?v=px18';
+import { uiText, messageFor } from '../core/messages.ru.mjs?v=px18';
+import { levelOf } from '../core/theme.mjs?v=px18';
+import { createPixelCanvas, pixelsToCanvas } from './canvas.mjs?v=px18';
+import pixel, { paintedCount } from './logic.mjs?v=px18';
 
 const ICONS = {
   undo: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',

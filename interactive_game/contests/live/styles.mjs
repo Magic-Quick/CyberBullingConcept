@@ -12,7 +12,7 @@ const load = path => new Promise((resolve, reject) => {
 });
 
 export function loadStyles() {
-  return ready ??= load('../core/contest.css?v=px17')
-    .then(() => load('../pixel/stage.css?v=px17'))
+  return ready ??= load('../core/contest.css?v=px18')
+    .then(() => load('../pixel/stage.css?v=px18'))
     .catch(error => { ready = null; throw error; });
 }
