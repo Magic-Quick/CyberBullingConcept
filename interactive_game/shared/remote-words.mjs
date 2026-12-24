@@ -47,6 +47,7 @@ export const WORDS = {
   speakerHint: 'Слово Толе',
 
   // Вопрос
+  pick: 'Выберите ответ',
   picture: 'Открыть картинку',
   pictureClose: 'Закрыть',
   letterField: 'Буква или слово целиком',

@@ -7,15 +7,20 @@ const EDGE = { left: 30, right: 870, top: 78, bottom: 1512 };        // the draw
 // From the edge to the glass, between the glass and the deck; heights of both as drawn.
 // The same numbers place the glass and the deck in remote-shell-ny27.css.
 const FRAME = { side: 164, top: 264, gap: 89, bottom: 133, glass: 739, deck: 209 };
+// A phone on its side is too low for the lower panel: the chassis ends with the bezel of the
+// glass, and the panel stands inside, on the right.
+const LOW = { cut: 1130, bottom: 49 };
 const SHEET = { width: 256, height: 370 };                          // the smallest glass a contest needs
 
 // The remote for a window of w × h. Everything but `scale` is in the units of the interface:
 // `unit` is one pixel of the drawing, `deck` is the height of the lower panel.
-export function remoteLayout(w, h) {
+// notch: what the camera takes from each side of a phone on its side.
+export function remoteLayout(w, h, notch = 0) {
   if (w > h && h <= 520) {
-    // A phone on its side has no height for the chassis.
-    const scale = Math.min(w / 580, h / 386);
-    return { onSide: true, wide: true, scale, width: w / scale, height: h / scale, unit: 0, deck: 0 };
+    const unit = h / 1900;
+    const width = w - 2 * notch;
+    const scale = Math.min((width - 2 * FRAME.side * unit) / 590, (h - (FRAME.top + LOW.bottom) * unit) / 320);
+    return { onSide: true, wide: true, scale, width: width / scale, height: h / scale, unit: unit / scale, deck: 0 };
   }
   const wide = w > h * 1.15;
   const unit = wide ? h / 1700 : Math.min(w / 1200, h / 1900);
@@ -34,7 +39,8 @@ const ROWS = [
   { y: [365, 656], seams: [[200, 700, 99]] },
   { y: [656, 709], seams: [[200, 700, 99]], grow: 'glass' },       // one notch of the grips
   { y: [709, 1040], seams: [[200, 700, 99]] },
-  { y: [1040, 1150], seams: [[236, 300, 1.6], [600, 664, 1.6]] },   // the bottom of the bezel
+  { y: [1040, 1130], seams: [[236, 300, 1.6], [600, 664, 1.6]] },   // the bottom of the bezel
+  { y: [1130, 1150], seams: [[236, 300, 1.6], [600, 664, 1.6]] },
   { y: [1150, 1205], seams: [[330, 560, 99]] },
   { y: [1205, 1245], seams: [[330, 560, 99]], grow: 'deck' },
   { y: [1245, 1310], seams: [[330, 560, 99]] },
@@ -54,11 +60,11 @@ function spread(parts) {
   return out;
 }
 
-// width, height, deck: the wanted sizes in pixels of the drawing.
+// width, height, deck: the wanted sizes in pixels of the drawing. No deck: the chassis is cut under the glass.
 export function chassisPieces({ width, height, deck }) {
-  const glass = height - FRAME.top - FRAME.gap - deck - FRAME.bottom;
+  const glass = height - FRAME.top - (deck ? FRAME.gap + deck + FRAME.bottom : LOW.bottom);
   const grown = { glass: glass - FRAME.glass, deck: deck - FRAME.deck };
-  const rows = spread(ROWS.map(row => {
+  const rows = spread(ROWS.filter(row => deck || row.y[1] <= LOW.cut).map(row => {
     const [from, to] = row.y;
     const extra = grown[row.grow] || 0;
     return { from, to, size: Math.max(4, to - from + extra), stretch: row.grow === 'glass' ? 1.2 : row.grow && 99 };

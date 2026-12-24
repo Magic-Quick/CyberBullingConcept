@@ -6,9 +6,9 @@
   <title>Новогодний Оскар Playbox · Пульт участника</title>
   <!-- Colours, fonts, pictures: remote-theme.css. Words: remote-words.mjs. -->
   <link rel="stylesheet" href="shared/remote-theme.css?v=ny51">
-  <link rel="stylesheet" href="shared/remote.css?v=oscar141">
-  <link rel="stylesheet" href="shared/remote-shell-ny27.css?v=wide1">
-  <link rel="stylesheet" href="shared/boxy/remote.css?v=wide1">
+  <link rel="stylesheet" href="shared/remote.css?v=wide2">
+  <link rel="stylesheet" href="shared/remote-shell-ny27.css?v=wide2">
+  <link rel="stylesheet" href="shared/boxy/remote.css?v=wide2">
 </head>
 <body class="remote-page">
   <!-- The drawing of the chassis: shared/chassis.mjs cuts it to the shape of the window. First the chassis, then what lies over the glass and the buttons. -->
@@ -27,7 +27,6 @@
     <span id="connBadge" role="img" aria-label="Подключение"></span>
 
     <div id="linkNotice" class="console-line" role="status" hidden></div>
-    <div id="playerNotice" class="console-line player-notice hidden" role="status"></div>
 
     <!-- Contest: a panel over the game or the whole console; filled by contests/live/remote.mjs -->
     <section id="contestView" class="hidden"></section>
@@ -58,6 +57,6 @@
     <canvas id="chassisFront" class="chassis is-front" aria-hidden="true"></canvas>
   </div>
 
-  <script type="module" src="play.mjs?v=wide1"></script>
+  <script type="module" src="play.mjs?v=wide2"></script>
 </body>
 </html>

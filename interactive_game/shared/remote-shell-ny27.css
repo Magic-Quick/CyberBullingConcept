@@ -14,6 +14,8 @@
   --deck-height: var(--remote-deck, 104px);
   --glass-inset: calc(264 * var(--u)) calc(164 * var(--u)) calc(222 * var(--u) + var(--deck-height));
   --deck-inset: auto calc(136 * var(--u)) calc(133 * var(--u));
+  /* Nothing scrolls here: play.mjs reads the width of the camera notch from this property. */
+  scroll-padding-left: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   width: var(--remote-width, 420px);
   height: var(--remote-height, 717px);
   top: 50%;
@@ -80,19 +82,13 @@
   height: 7px;
 }
 
-/* Floating notices inside top of screen slot (never shift hardware slots) */
-#linkNotice,
-#playerNotice {
+/* No link: the message takes the lower panel (boxy/remote.css) */
+#linkNotice {
   position: absolute;
-  inset: calc(264 * var(--u) + 8px) calc(164 * var(--u) + 8px) auto;
   margin: 0;
-  padding: 6px 10px;
   border-radius: 10px;
-  background: rgba(16, 11, 28, 0.94);
   border: 1px solid rgba(255, 191, 0, 0.45);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
-  font-size: 12px;
-  line-height: 1.25;
   z-index: 30;
 }
 
@@ -404,7 +400,7 @@
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.console:is(.has-keyboard, .on-side) .chassis {
+.console.has-keyboard .chassis {
   display: none;
 }
 

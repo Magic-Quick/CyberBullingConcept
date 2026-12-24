@@ -157,16 +157,29 @@
 .console.is-wide:not(.on-side):not(.has-keyboard) :is(#registerForm,#expertForm) .field { flex:0 1 460px; height:46px; font-size:18px }
 .console.is-wide:not(.on-side):not(.has-keyboard) :is(#registerForm,#expertForm) .plate { flex:none; width:210px; height:46px; font-size:17px }
 
-/* A phone on its side: the glass and the deck stand side by side and without the chassis,
-   which would leave them a third of the height. The sheet is 386 high, chassis.mjs. */
-#console.on-side:not(.has-keyboard) { --glass-inset:8px 276px 8px 8px; --deck-inset:138px 8px auto auto; --deck-height:110px }
-#console.on-side:not(.has-keyboard) .console-top { display:none }
-#console.on-side:not(.has-keyboard) .console-body > .screen { outline:1px solid #ffffff29 }
+/* A phone on its side is low: the chassis is cut under the glass (chassis.mjs), and the
+   panel stands inside the same bezel, on the right. */
+#console.on-side:not(.has-keyboard) {
+  --panel:204px; --deck-height:auto;
+  --glass-inset:calc(264*var(--u)) calc(164*var(--u) + var(--panel)) calc(49*var(--u)) calc(164*var(--u));
+  --deck-inset:calc(264*var(--u)) calc(164*var(--u)) calc(49*var(--u)) auto;
+}
+#console.on-side:not(.has-keyboard) .console-body > .screen { border-radius:12px 0 0 12px }
 #console.on-side:not(.has-keyboard) .console-body > .deck,
-#console.on-side:not(.has-keyboard) #linkNotice { width:260px!important; border-radius:10px }
-#console.on-side:not(.has-keyboard) .identity-status { max-height:none }
-#console.on-side:not(.has-keyboard) #playerNotice { inset:14px 282px auto 14px }
-#console.on-side:not(.has-keyboard) #connBadge { right:20px; top:141px; width:18px; height:11px }
+#console.on-side:not(.has-keyboard) #linkNotice { width:var(--panel)!important; border-radius:0 12px 12px 0; border-left:1px solid #3aa0ff40 }
+#console.on-side:not(.has-keyboard) .console-top { inset:calc(264*var(--u) + 8px) calc(164*var(--u)) auto auto; width:var(--panel); height:22px }
+#console.on-side:not(.has-keyboard) .console-top .team-badge { font-size:14px }
+#console.on-side:not(.has-keyboard) .identity-deck { gap:14px; padding:30px 12px 12px }
+#console.on-side:not(.has-keyboard) .identity-deck .display-name { white-space:normal }
+#console.on-side:not(.has-keyboard) .identity-deck .identity-status { flex-direction:column; gap:14px; max-height:none; font-size:14px }
+#console.on-side:not(.has-keyboard) .identity-deck .countdown { font-size:34px; text-align:center }
+#console.on-side:not(.has-keyboard) :is(#registerForm,#expertForm) { padding:8px 12px; background:radial-gradient(ellipse,#0c253a,#040b15) }
+#console.on-side:not(.has-keyboard) .field::placeholder { font-size:13px }
+#console.on-side:not(.has-keyboard) .scene { width:min(110cqh,50cqw) }
+#console.on-side:not(.has-keyboard) .scene + .screen-body.is-message { padding:14px calc(min(110cqh,50cqw) - 14px) 14px 20px }
+#console.on-side:not(.has-keyboard) .screen[data-state=film] .screen-title { font-size:24px!important }
+#console.on-side:not(.has-keyboard) :is(#registerForm,#expertForm,#expertForm > div) { gap:10px }
+#console.on-side:not(.has-keyboard) :is(#registerForm,#expertForm) :is(.field,.plate) { height:46px; padding-inline:6px }
 /* With the keyboard too, every line belongs to the question. */
 #console.on-side.has-keyboard #expertForm :is(.field,.plate) { height:34px }
 #console.on-side.has-keyboard .screen-foot { font-size:12px }

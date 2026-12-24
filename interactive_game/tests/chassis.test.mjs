@@ -6,7 +6,9 @@ import { chassisPieces, remoteLayout } from '../shared/chassis.mjs';
 const PHONES = [[375, 553], [375, 629], [393, 659], [440, 763], [360, 560], [360, 680], [412, 785], [320, 568]];
 const LAPTOPS = [[1280, 600], [1280, 720], [1440, 790], [1920, 970], [1024, 698]];
 const OTHERS = [[768, 954], [700, 800], [960, 900]];
+const SIDEWAYS = [[667, 325], [852, 343, 59], [863, 330], [740, 300], [956, 380, 62]];   // the third number is the notch
 const WINDOWS = [...PHONES, ...LAPTOPS, ...OTHERS];
+const ALL = [...WINDOWS, ...SIDEWAYS];
 const near = (a, b, why) => assert.ok(Math.abs(a - b) < 1e-6, `${why}: ${a} и ${b}`);
 
 // The glass between the edges of the frame, in the units of the interface.
@@ -14,8 +16,8 @@ const glass = l => ({ width: l.width - 2 * 164 * l.unit, height: l.height - (264
 const drawn = l => chassisPieces({ width: l.width / l.unit, height: l.height / l.unit, deck: l.deck / l.unit });
 
 test('кусочки рисунка закрывают весь пульт без щелей, соседние сходятся по рисунку', () => {
-  for (const [w, h] of WINDOWS) {
-    const l = remoteLayout(w, h);
+  for (const [w, h, notch] of ALL) {
+    const l = remoteLayout(w, h, notch);
     const rows = Map.groupBy(drawn(l), p => p.row.at);
     let y = 0;
     let end = 78;
@@ -37,7 +39,7 @@ test('кусочки рисунка закрывают весь пульт бе�
       assert.equal(edge, 870);
     }
     near(y, l.height / l.unit, 'высота');
-    assert.equal(end, 1512);
+    assert.equal(end, l.onSide ? 1130 : 1512);
   }
 });
 
@@ -72,12 +74,23 @@ test('на телефоне стеклу отдано больше двух тр
   }
 });
 
-test('на ноутбуке пульт горизонтальный, телефон боком обходится без корпуса', () => {
+test('на ноутбуке пульт горизонтальный', () => {
   for (const [w, h] of LAPTOPS) {
     const l = remoteLayout(w, h);
     assert.ok(l.wide && !l.onSide, `${w}×${h}`);
     assert.ok(glass(l).width > 1.8 * glass(l).height);
   }
-  for (const [w, h] of [[667, 325], [852, 343], [863, 330]]) assert.ok(remoteLayout(w, h).onSide);
   for (const [w, h] of OTHERS) assert.ok(!remoteLayout(w, h).wide, `${w}×${h}`);
+});
+
+test('телефон боком: рамка есть, но забирает не больше 17 % высоты, и вырез камеры не попадает на экран', () => {
+  for (const [w, h, notch = 0] of SIDEWAYS) {
+    const l = remoteLayout(w, h, notch);
+    assert.ok(l.onSide && l.wide, `${w}×${h}`);
+    assert.ok(l.width * l.scale <= w - 2 * notch + 1e-6);
+    const glassHeight = (l.height - (264 + 49) * l.unit) * l.scale;
+    assert.ok(glassHeight / h > 0.83, `${w}×${h}: ${glassHeight / h}`);
+    const tops = drawn(l).filter(({ row, col }) => row.from <= 130 && row.to > 130 && col.from <= 450 && col.to > 450);
+    near(tops[0].col.end - tops[0].col.at, tops[0].col.to - tops[0].col.from, 'корона');
+  }
 });

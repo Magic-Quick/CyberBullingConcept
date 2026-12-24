@@ -2,8 +2,8 @@ import { LiveGameTransport } from './shared/transport.mjs?v=kick1';
 import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
 import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=oscar131';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
-import { WORDS, PICTURES } from './shared/remote-words.mjs?v=oscar141';
-import { remoteLayout, loadChassis, drawChassis } from './shared/chassis.mjs?v=wide1';
+import { WORDS, PICTURES } from './shared/remote-words.mjs?v=wide2';
+import { remoteLayout, loadChassis, drawChassis } from './shared/chassis.mjs?v=wide2';
 import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny51';
 
 // The test page (split_test.html) must not touch the login of the real game.
@@ -32,7 +32,6 @@ const playView = document.getElementById('playView');
 const registerForm = document.getElementById('registerForm');
 const slackNameInput = document.getElementById('slackNameInput');
 const registerError = document.getElementById('registerError');
-const playerNotice = document.getElementById('playerNotice');
 
 document.getElementById('loginHint').textContent = WORDS.loginHint;
 document.getElementById('startGameBtn').textContent = WORDS.loginButton;
@@ -46,13 +45,14 @@ showPress(document);
 let layout = null;
 let chassis = null;
 function paintChassis() {
-  if (!chassis || layout.onSide) return;
+  if (!chassis) return;
   for (const [id, source] of [['chassisBack', chassis.back], ['chassisFront', chassis.front]]) {
     drawChassis(document.getElementById(id), source, layout);
   }
 }
 function fitRemote() {
-  const next = remoteLayout(window.innerWidth, window.innerHeight);
+  // scroll-padding-left holds the notch: remote-shell-ny27.css.
+  const next = remoteLayout(window.innerWidth, window.innerHeight, parseFloat(getComputedStyle(consoleBody).scrollPaddingLeft) || 0);
   if (JSON.stringify(next) === JSON.stringify(layout)) return;
   layout = next;
   consoleBody.classList.toggle('on-side', layout.onSide);
@@ -168,7 +168,6 @@ function clearRegisteredPlayer() {
   currentScreenKey = '';
   activeVoteContext = null;
   ballot.reset();
-  playerNotice.classList.add('hidden');
   syncCountdown(null);
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(PLAYER_KEY);
@@ -244,6 +243,17 @@ function mountScreen({ state, body, message = false, foot = true, deck = '', sce
 function setStatus(text, tone = '') {
   const el = playView.querySelector('.screen-status');
   if (!el) return;
+  el.status = { text, tone };
+  drawStatus();
+}
+
+// News about the previous answer takes the status line for a while, so it never covers the question.
+function drawStatus() {
+  const el = playView.querySelector('.screen-status');
+  if (!el) return;
+  el.status ??= { text: el.textContent, tone: '' };
+  const { notice } = ballot.view();
+  const { text, tone } = notice ? { text: notice, tone: 'alert' } : el.status;
   if (el.textContent !== text) el.textContent = text;
   el.className = `screen-status${tone ? ` is-${tone}` : ''}`;
 }
@@ -304,7 +314,7 @@ function syncContest(snap) {
   if (contest) return contest.update(snap, contestInbox);
   if (contestLoading) return;
   contestLoading = true;
-  import('./contests/live/remote.mjs?v=wide1')
+  import('./contests/live/remote.mjs?v=wide2')
     .then(({ joinContest }) => joinContest({
       root: document.getElementById('contestView'),
       teams: TEAMS,
@@ -322,11 +332,10 @@ let contestQuestion = '';
 function renderPlayerScreen(snap) {
   ballot.sync(snap);
   renderPlayerScreenBody(snap);
-  const { notice, status } = ballot.view();
+  drawStatus();
+  const { status } = ballot.view();
   const asked = myPlayer && questionOf(snap);
   pulse(asked?.open ? asked.key : '', status);
-  playerNotice.textContent = notice;
-  playerNotice.classList.toggle('hidden', !notice || !myPlayer);
   syncContest(snap);
   // A new question must be seen even by someone writing in the contest panel.
   const question = snap.embeddedGame?.key || '';
@@ -449,9 +458,9 @@ function renderPlayerScreenBody(snap) {
         const decided = eg.tieBreak ? WORDS.tie : eg.resolvedOptionId ? fill(WORDS.chosen, { id: eg.resolvedOptionId }) : '';
         if (eg.groups) {
           const status = { accepted: 'Голос принят', sending: 'Отправляем…', waiting: 'Ждём связи', closed: 'Голосование завершено' };
-          setStatus(status[myVote.status] || myVote.error || 'Выберите ответ',
+          setStatus(status[myVote.status] || myVote.error || WORDS.pick,
             { accepted: 'good', waiting: 'alert', closed: 'alert', rejected: 'bad' }[myVote.status]);
-        } else setStatus([decided, ballotText(myVote)].filter(Boolean).join(' ') || 'Голосуйте на своих пультах! Победивший вариант будет нажат в фильме.',
+        } else setStatus([decided, ballotText(myVote)].filter(Boolean).join(' ') || WORDS.pick,
           eg.tieBreak || ['waiting', 'closed'].includes(myVote.status) ? 'alert' : myVote.status === 'rejected' ? 'bad' : '');
         updateKeys(locked, id => ({
           selected: myVote.answer === id && myVote.status !== 'closed',

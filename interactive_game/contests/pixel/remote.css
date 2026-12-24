@@ -96,3 +96,9 @@
 .console.is-wide .px-final:has(> :nth-child(7)) { --side: min((100cqh - 96px) / 2, (100cqw - 88px) / 5); width: calc(5 * var(--side) + 36px); }
 .console.is-wide:not(.on-side) .px-remote .screen-status { font-size: 17px; }
 .console.is-wide:not(.on-side) .px-remote.console-body > .px-palette { grid-template: 1fr / repeat(15, 1fr); gap: 7px; padding: 10px 46px 10px 12px; }
+/* A phone on its side: the panel is a column on the right, and the hint goes under the tools. */
+.console.on-side .px-remote.console-body > .px-palette { grid-template: repeat(5, 1fr) / repeat(3, 1fr); gap: 7px; padding: 12px; }
+.console.on-side .px-canvas.is-editor { --side: 256px; }
+@supports (width: round(down, 1cqw, 16px)) { .console.is-wide.on-side .px-canvas.is-editor { --side: round(down, min(100cqh - 20px, 100cqw - 236px), 16px); } }
+.console.on-side .px-remote.contest-remote > .screen:has(.is-editor) > .screen-foot { position: absolute; right: 0; bottom: 18px; width: calc(100cqw - min(100cqh - 20px, 100cqw - 236px) - 20px); }
+.console.on-side .px-remote .screen-body:has(> .is-editor) { padding: 0 12px; }
