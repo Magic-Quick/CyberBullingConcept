@@ -40,20 +40,15 @@ export class OscarFinale {
     const report=scene==='NY-PORTRAIT' ? document.documentElement.dataset.oscarPortrait : '';
     const phase=scene==='NY-PORTRAIT' ? (time<2?'':time<16?'report':'summary')
       :scene==='NY-CREDITS' ? 'poster'
-      :scene==='NY-POST' ? (time>=2&&time<12?'notice':'black') : '';
+      :scene==='NY-POST' ? (time>=12?'black':'') : '';
     const key=phase+(report||'');
     if(this.last===key)return;
     this.last=key;
     this.layer.replaceChildren();
     this.layer.hidden=!phase;
     if(!phase)return;
-    this.layer.style.background=phase==='notice'||phase==='black'?'black':'linear-gradient(125deg,#070e19f5,#13122bea 58%,#070d17fa)';
+    this.layer.style.background=phase==='black'?'black':'linear-gradient(125deg,#070e19f5,#13122bea 58%,#070d17fa)';
     if(phase==='black')return;
-    if(phase==='notice'){
-      const body=this.page('Slack  ·  Календарь');
-      this.add('Новое приглашение','font-size:5.5cqh;font-weight:600',body);
-      return;
-    }
     if(phase==='report'||phase==='summary'){
       const data:Report=report?JSON.parse(report):{count:0,rows:[],comment:'Нет данных голосования. Откроем рабочую переписку.'};
       const body=this.page('Playbox  ·  Опросов с ответами — '+data.count);

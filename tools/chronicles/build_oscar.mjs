@@ -574,6 +574,56 @@ for (const { gameSceneId, roomSceneId } of p.stops) for (const sceneId of [gameS
   layoutScene(p, sceneId);
 }
 prepareSilentLines(p);
+
+// Approved Oscar stills. Cut on spoken cues, never on a quiz prompt.
+{
+  const art = (name,label) => 'image:'+cyberArt('oscar_'+name,'ny_oscar_'+name+'.jpg',label);
+  const frame = id => p.clips.find(c=>c.id===id);
+  function cut(id,uid,steps){
+    const c=frame(id);
+    const words=p.utterances.find(u=>u.id===uid).words;
+    const end=c.end ?? {type:'scene',offset:c.start.offset+c.duration};
+    const starts=steps.map(([cue])=>{
+      if(!cue)return c.start;
+      const wordIndex=words.findIndex(w=>cue.test(w.text));
+      if(wordIndex<1)throw Error('Missing Oscar cue '+uid+' '+cue);
+      return {type:'word',utteranceId:uid,wordIndex,edge:'start',offset:0};
+    });
+    const {duration,...base}=c;
+    p.clips.splice(p.clips.indexOf(c),1,...steps.map(([,assetId],i)=>({
+      ...base,id:i?id+'.cut'+i:id,assetId:assetId??c.assetId,start:starts[i],end:starts[i+1]??end
+    })));
+  }
+  frame('OSCAR.NY-INTRO.1.frame').assetId=art('tunnel','Пролёт под сводами');
+  cut('OSCAR.NY-INTRO.1.frame.3','OSCAR.NY-INTRO.1',[
+    [null,art('door_front','Дверь со стороны зала')],[/^с$/i,art('door_lord','Лорд в проёме')]]);
+  cut('OSCAR.NY-INTRO.2.frame','OSCAR.NY-INTRO.2',[
+    [null,art('door_close','Лорд крупным планом')],[/^зал/i]]);
+  cut('ny.frame.NY-R13-STORY','R13.ИСТОРИЯ',[[null],[/^открыл/i,art('playbo','Выбор имени')],[/^Так$/]]);
+  frame('OSCAR.NY-PORTRAIT.1.frame').assetId=art('group','Коллективный портрет');
+  cut('ny.frame.NY-R26-STORY','R26.ИСТОРИЯ',[[null,art('puppets','Мастерская')],[/^Максим/]]);
+  frame('ny.frame.NY-R35-STORY').assetId=art('opg','Пустой штаб');
+  cut('ny.frame.NY-R36-STORY','R36.ИСТОРИЯ',[[null],[/флиртовать/i,art('servers','Этичные коллеги')],[/^(Ответы|Что)$/]]);
+  cut('OSCAR.NY-END-NEUTRAL.1.frame','OSCAR.NY-END-NEUTRAL.1',[[null],[/^А$/,art('appeal','Последнее заседание')]]);
+  function still(sceneId,assetId,offset,duration){
+    p.clips.push({id:sceneId+'.still.'+offset,sceneId,kind:'frame',trackId:'V1',assetId,start:{type:'scene',offset},duration});
+  }
+  still('NY-POST',art('morning','Утро первого января'),0,12);
+  for(const [round,...frames] of [
+    [21,art('boxie','Цена имени')],[25,art('cake','Рыба в разрезе')],
+    [27,art('repaint','До изменения цвета'),art('repaint_hot','Температура правки')],
+    [29,art('validator','Проверка билда')],[31,art('letters','Входящие письма')]
+  ]){
+    const index=p.sequence.findIndex(x=>x.stopId==='NY-R'+round);
+    if(index<0)throw Error('Missing round '+round);
+    const id='NY-INSERT-'+round;
+    const scene={id,kind:'epilogue',title:'После раунда '+round,utteranceIds:[],duration:frames.length*3};
+    p.scenes.push(scene);
+    scenes.set(id,scene);
+    p.sequence.splice(index+1,0,{kind:'scene',sceneId:id});
+    frames.forEach((asset,i)=>still(id,asset,i*3,3));
+  }
+}
 const skeleton = '# '+p.title+'\n\n```chronicles-config\n{}\n```\n';
 writeFileSync(new URL(base+'oscar-project.md',root),writeMarkdown(skeleton,skeleton,p));
 writeFileSync(new URL('docs/guardians_edition/OSCAR_2027_SCRIPT.md',root),oscarScript(p));

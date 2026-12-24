@@ -43,8 +43,10 @@ test('questions, groups and answers ask for no art', { skip: !fs.existsSync(sour
     assert.equal(Boolean(shot.screen), game || ['black', 'drawing'].includes(shot.screen), shot.id);
     if (shot.screen) assert.equal(shot.source, '');
   }
-  // The drawing contest is the only silent moment: a finished picture or a note, never a sketch.
-  const silent = shots.filter(s => !s.lines.length);
+  const inserts = shots.filter(s => s.id.startsWith('NY-INSERT-'));
+  assert.deepEqual(inserts.map(s=>s.id), ['21.still.0','25.still.0','27.still.0','27.still.3','29.still.0','31.still.0'].map(x=>'NY-INSERT-'+x));
+  assert.ok(inserts.every(s=>!s.lines.length && s.status==='ready'));
+  const silent = shots.filter(s => !s.lines.length && !inserts.includes(s));
   assert.equal(silent.length, 1);
   assert.notEqual(silent[0].status, 'sketch');
   assert.equal(shots.filter(s => s.screen === 'question').length, project.stops.length);
