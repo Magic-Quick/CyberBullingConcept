@@ -24,7 +24,8 @@ const strip = $('#strip');
 const shots = new Map();
 let comments = [];
 let variants = [];
-let filter = 'all';
+// ?show=third opens the page right on the third answers of the polls.
+let filter = new URLSearchParams(location.search).get('show') === 'third' ? 'third' : 'all';
 
 const NO_ART = {
   question: ['Здесь арт не нужен', 'На экране вопрос и варианты ответа'],
@@ -39,6 +40,13 @@ const url = v => VARIANTS + '/' + v.id;
 // The frame, the arrows over it and the form for one's own picture.
 function picture(shot) {
   const figure = el('figure', 'picture');
+  if (shot.third) {
+    const panel = el('div', 'third');
+    panel.append(el('span', 'badge', 'Третий ответ'), el('strong', '', shot.third.text),
+      el('small', '', 'Лорд группе «' + shot.third.nickname + '»'), el('p', '', shot.third.reply));
+    figure.append(panel);
+    return { figure, setVariants() {} };
+  }
   if (shot.screen) {
     const panel = el('div', 'no-art');
     panel.append(el('strong', '', NO_ART[shot.screen][0]), el('span', '', NO_ART[shot.screen][1]));
@@ -254,8 +262,8 @@ function talk(shot) {
   form.hidden = true;
   const who = authorPicker();
   const text = el('textarea');
-  Object.assign(text, { required: true, maxLength: 2000, placeholder: shot.film ? 'Что поменять в этом видео' : shot.n ? 'Что поменять или нарисовать в этом кадре' : 'Что поменять в этом месте' });
-  text.setAttribute('aria-label', shot.film ? 'Комментарий к видео ' + shot.film : shot.n ? 'Комментарий к кадру ' + shot.n : 'Комментарий к этому месту');
+  Object.assign(text, { required: true, maxLength: 2000, placeholder: shot.third ? 'Новый третий ответ. Если есть идея, то и шутка Лорда к нему' : shot.film ? 'Что поменять в этом видео' : shot.n ? 'Что поменять или нарисовать в этом кадре' : 'Что поменять в этом месте' });
+  text.setAttribute('aria-label', shot.third ? 'Комментарий к третьему ответу «' + shot.third.text + '»' : shot.film ? 'Комментарий к видео ' + shot.film : shot.n ? 'Комментарий к кадру ' + shot.n : 'Комментарий к этому месту');
   const actions = el('div', 'actions');
   const send = el('button', 'send', 'Отправить');
   const cancel = el('button', '', 'Отмена');
@@ -341,6 +349,7 @@ function applyFilter() {
     all: () => true,
     sketch: s => s.shot.status === 'sketch',
     video: s => Boolean(s.shot.video),
+    third: s => Boolean(s.shot.third),
     commented: s => comments.some(c => c.shot === s.shot.id),
     pending: s => items.some(c => c.shot === s.shot.id && !c.done),
     done: s => items.some(c => c.shot === s.shot.id && c.done),
@@ -352,6 +361,7 @@ function applyFilter() {
   // Never hide a comment that is being written.
   for (const s of all) s.row.hidden = !match[filter](s) && [...s.row.querySelectorAll('form')].every(f => f.hidden);
   for (const scene of strip.querySelectorAll('.scene')) scene.hidden = !scene.querySelector('.shot:not([hidden])');
+  $('#third-hint').hidden = filter !== 'third';
   $('#none').hidden = all.some(s => !s.row.hidden) || !$('#orphans').hidden;
 }
 

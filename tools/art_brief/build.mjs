@@ -77,6 +77,7 @@ export function buildSections(p) {
       const bounds = [0, ...cuts.map(x => x.clip.start.wordIndex), all.length];
       bounds.slice(0, -1).forEach((first, i) => push(from + v.duration * first / all.length,
         { note: note(id, game), text: cuts.length ? all.slice(first, bounds[i + 1]).join(' ') : utterances.get(id).text }, screenOf(id)));
+      if (id.endsWith('.ВАРИАНТЫ') && game?.groups) result.at(-1).third = third(game);
       for (const film of films.values()) if (film.after.at(-1) === id)
         result.push({ id: film.id, status: 'video', source: film.asset.poster, video: film.asset.path, label: film.asset.label,
           after: film.after.map(x => note(x, game)).filter(Boolean), lines: [] });
@@ -92,6 +93,13 @@ export function buildSections(p) {
       if(count>1) shot.id+='.'+count;
     }
     return result;
+  }
+
+  // The last answer of a poll together with what the Lord says to those who chose it: they are edited as a pair.
+  function third(game) {
+    const option = game.options.at(-1);
+    return { id: option.id, text: option.text, nickname: option.nickname,
+      reply: game.reactions['group.' + option.id].map(id => utterances.get(id).text).join(' ') };
   }
 
   const sections = [];
