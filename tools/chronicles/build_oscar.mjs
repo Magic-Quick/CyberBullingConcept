@@ -645,11 +645,25 @@ prepareSilentLines(p);
       ...base,id:i?id+'.cut'+i:id,assetId:assetId??c.assetId,start:starts[i],end:starts[i+1]??end
     })));
   }
-  frame('OSCAR.NY-INTRO.1.frame').assetId=art('tunnel','Пролёт под сводами');
-  cut('OSCAR.NY-INTRO.1.frame.3','OSCAR.NY-INTRO.1',[
-    [null,art('door_front','Дверь со стороны зала')],[/^с$/i,art('door_lord','Лорд в проёме')]]);
-  cut('OSCAR.NY-INTRO.2.frame','OSCAR.NY-INTRO.2',[
-    [null,art('door_close','Лорд крупным планом')],[/^зал/i]]);
+  const movie=(name,label,poster=name)=>cyberVideo('oscar_'+name,'oscar-'+name+'-silent.mp4',label,
+    'media/interactive/new_year_2027/graphics/ny_oscar_'+poster+'.jpg');
+  frame('OSCAR.NY-INTRO.1.frame').assetId=movie('tunnel','Пролёт под сводами');
+  // Keep the kick and approach on one decoder. The impact is 4.24 s after «На пороге».
+  const entrance=frame('OSCAR.NY-INTRO.1.frame.3');
+  entrance.assetId=movie('lord_entry','Дверь и подлёт к ИИ-Лорду','door_front');
+  const hall=frame('OSCAR.NY-INTRO.2.frame');
+  const second='OSCAR.NY-INTRO.2';
+  const hallWord=p.utterances.find(u=>u.id===second).words.findIndex(w=>/^зал/i.test(w.text));
+  if(hallWord<1)throw Error('Missing hall cue');
+  const pause=4.18;
+  for(const c of p.clips.filter(c=>c.sceneId==='NY-INTRO')){
+    if(c.start.type==='scene' && c.start.offset>0)c.start.offset+=pause;
+    if(c.id==='oscar.music.NY-INTRO')c.duration+=pause;
+  }
+  scenes.get('NY-INTRO').duration+=pause;
+  hall.end={type:'scene',offset:hall.start.offset+hall.duration};
+  delete hall.duration;
+  hall.start=entrance.end={type:'word',utteranceId:second,wordIndex:hallWord,edge:'start',offset:0};
   cut('ny.frame.NY-R13-STORY','R13.ИСТОРИЯ',[[null],[/^открыл/i,art('playbo','Выбор имени')],[/^Так$/]]);
   frame('OSCAR.NY-PORTRAIT.1.frame').assetId=art('group','Коллективный портрет');
   cut('ny.frame.NY-R26-STORY','R26.ИСТОРИЯ',[[null,art('puppets','Мастерская')],[/^Максим/]]);
@@ -663,7 +677,7 @@ prepareSilentLines(p);
   for(const [round,...frames] of [
     [21,art('boxie','Цена имени')],[25,art('cake','Рыба в разрезе')],
     [27,art('repaint','До изменения цвета'),art('repaint_hot','Температура правки')],
-    [29,art('validator','Проверка билда')],[31,art('letters','Входящие письма')]
+    [29,art('validator','Проверка билда')],[31,movie('letters','Входящие письма')]
   ]){
     const index=p.sequence.findIndex(x=>x.stopId==='NY-R'+round);
     if(index<0)throw Error('Missing round '+round);
