@@ -194,6 +194,7 @@ const r13MatrixCatVideo = cyberVideo('oscar_r13_matrix_cat', 'oscar-r13-matrix-c
 const r14MissionImpossibleVideo = cyberVideo('oscar_r14_mission_impossible', 'oscar-r14-mission-impossible.mp4', 'R14 · Самоуничтожающееся ТЗ (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_r14_mission_impossible.jpg');
 const r19OppenheimerVideo = cyberVideo('oscar_r19_oppenheimer_publish', 'oscar-r19-oppenheimer.mp4', 'R19 · Кнопка «Опубликовать» и вспышка (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_r19_oppenheimer_publish.jpg');
 const r23BoxieToxieVideo = cyberVideo('oscar_r23_boxie_toxie', 'oscar-r23-boxie-toxie.mp4', 'R23 · Boxie и злой брат Toxie (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_r23_boxie_toxie.jpg');
+const r26KuklodingVideo = cyberVideo('oscar_r26_kukloding', 'oscar-r26-kukloding.mp4', 'R26 · С детства куклод (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_puppets.jpg');
 const r28GosuslugiVideo = cyberVideo('oscar_r28_gosuslugi', 'oscar-r28-gosuslugi.mp4', 'R31 · Кибер-орёл Госуслуг и Клод (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_r28_gosuslugi.jpg');
 const r31ClaudeFlirtVideo = cyberVideo('oscar_r31_claude_flirt', 'oscar-r31-claude-flirt.mp4', 'R36 · Две сессии Клода в женском роде (Veo 3, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_r31_claude_flirt.jpg');
 const artR11SmileSuffer = cyberArt('oscar_r11_smile_suffer', 'ny_oscar_r11_smile_suffer.jpg', 'R11 · Улыбаюсь и страдаю');
@@ -934,7 +935,21 @@ prepareSilentLines(p);
     cut(uid + '.frame', uid, [[null, 'image:' + awardId], [winnerCue]]);
   }
   frame('OSCAR.NY-PORTRAIT.1.frame').assetId=art('group','Коллективный портрет');
-  cut('ny.frame.NY-R26-STORY','R26.ИСТОРИЯ',[[null,art('puppets','Мастерская')],[/^Максим/]]);
+  cut('ny.frame.NY-R26-STORY','R26.ИСТОРИЯ',[[null,art('puppets','С детства куклод')],[/^Максим/]]);
+  {
+    const story26 = scenes.get('NY-R26-STORY');
+    const breakStart = story26.duration;
+    story26.duration += 10;
+    p.clips.push({
+      id: 'oscar.videobreak.R26.ИСТОРИЯ',
+      sceneId: 'NY-R26-STORY',
+      kind: 'frame',
+      trackId: 'V1',
+      assetId: r26KuklodingVideo,
+      start: { type: 'scene', offset: breakStart },
+      duration: 10,
+    });
+  }
   frame('ny.frame.NY-R35-STORY').assetId=art('opg','Пустой штаб');
   cut('ny.frame.NY-R36-STORY','R36.ИСТОРИЯ',[[null],[/флиртовать/i,art('servers','Этичные коллеги')],[/^(Ответы|Что)$/]]);
   cut('OSCAR.NY-END-NEUTRAL.1.frame','OSCAR.NY-END-NEUTRAL.1',[[null],[/^А$/,art('appeal','Последнее заседание')]]);

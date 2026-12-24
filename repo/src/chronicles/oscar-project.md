@@ -3612,6 +3612,13 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_r23_boxie_toxie.jpg"
     },
     {
+      "id": "video:ny.oscar_r26_kukloding",
+      "kind": "video",
+      "path": "media/interactive/new_year_2027/video/oscar-r26-kukloding.mp4",
+      "label": "R26 · С детства куклод (Veo 3, со звуком)",
+      "poster": "media/interactive/new_year_2027/graphics/ny_oscar_puppets.jpg"
+    },
+    {
       "id": "video:ny.oscar_r28_gosuslugi",
       "kind": "video",
       "path": "media/interactive/new_year_2027/video/oscar-r28-gosuslugi.mp4",
@@ -6446,7 +6453,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "id": "image:ny.oscar_puppets",
       "kind": "image",
       "path": "media/interactive/new_year_2027/graphics/ny_oscar_puppets.jpg",
-      "label": "Мастерская"
+      "label": "С детства куклод"
     },
     {
       "id": "image:ny.oscar_opg",
@@ -6508,6 +6515,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "path": "media/interactive/new_year_2027/video/oscar-letters-silent.mp4",
       "label": "Входящие письма",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_letters.jpg"
+    },
+    {
+      "id": "image:ny.oscar_cake_real",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_cake_real.jpg",
+      "label": "Настоящий торт-рыба Эдика (Slack #fun)"
     },
     {
       "id": "video:ny.oscar_disclaimer",
@@ -47304,7 +47317,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceIds": [
         "R26.ИСТОРИЯ"
       ],
-      "duration": 12.1673
+      "duration": 22.167299999999997
     },
     {
       "id": "NY-R27-HAND",
@@ -48189,7 +48202,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "epilogue",
       "title": "После раунда 25",
       "utteranceIds": [],
-      "duration": 3
+      "duration": 6.5
     },
     {
       "id": "NY-INSERT-27",
@@ -78754,6 +78767,18 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "duration": 10
     },
     {
+      "id": "oscar.videobreak.R26.ИСТОРИЯ",
+      "sceneId": "NY-R26-STORY",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "video:ny.oscar_r26_kukloding",
+      "start": {
+        "type": "scene",
+        "offset": 12.1673
+      },
+      "duration": 10
+    },
+    {
       "id": "NY-POST.still.0",
       "sceneId": "NY-POST",
       "kind": "frame",
@@ -78787,7 +78812,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 3
+      "duration": 6.5
     },
     {
       "id": "NY-INSERT-27.still.0",
@@ -78836,6 +78861,24 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "offset": 0
       },
       "duration": 3
+    },
+    {
+      "id": "NY-INSERT-25.real",
+      "sceneId": "NY-INSERT-25",
+      "kind": "image",
+      "trackId": "V2",
+      "assetId": "image:ny.oscar_cake_real",
+      "start": {
+        "type": "scene",
+        "offset": 2.5
+      },
+      "duration": 4,
+      "layout": "screenshot",
+      "transform": {
+        "x": 0.5,
+        "y": 0.5,
+        "width": 0.55
+      }
     },
     {
       "id": "NY-OPENING.video",

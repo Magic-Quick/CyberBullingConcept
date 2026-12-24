@@ -5201,7 +5201,7 @@
      "id": "ny.frame.NY-R26-STORY",
      "status": "ready",
      "source": "ny_oscar_puppets.jpg",
-     "label": "Мастерская",
+     "label": "С детства куклод",
      "lines": [
       {
        "note": "",
@@ -5210,7 +5210,7 @@
      ],
      "n": 170,
      "image": {
-      "file": "art-brief/ny_oscar_puppets-8f4e26a4.webp",
+      "file": "art-brief/ny_oscar_puppets-d4b5911b.webp",
       "width": 1280,
       "height": 720
      }
@@ -5229,6 +5229,21 @@
      "n": 171,
      "image": {
       "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.videobreak.R26.ИСТОРИЯ",
+     "status": "video",
+     "source": "ny_oscar_puppets.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-r26-kukloding-CC6Khxbv.mp4",
+     "label": "R26 · С детства куклод (Veo 3, со звуком)",
+     "after": [],
+     "lines": [],
+     "film": 9,
+     "image": {
+      "file": "art-brief/ny_oscar_puppets-d4b5911b.webp",
       "width": 1280,
       "height": 720
      }
@@ -5939,7 +5954,7 @@
       "Если открыли ответ"
      ],
      "lines": [],
-     "film": 9,
+     "film": 10,
      "image": {
       "file": "art-brief/ny_oscar_r28_gosuslugi-30561ac8.webp",
       "width": 1280,
@@ -6488,7 +6503,7 @@
       "Если открыли ответ"
      ],
      "lines": [],
-     "film": 10,
+     "film": 11,
      "image": {
       "file": "art-brief/ny_oscar_r31_claude_flirt-149577dc.webp",
       "width": 1280,
