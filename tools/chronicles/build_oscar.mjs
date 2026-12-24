@@ -960,7 +960,7 @@ prepareSilentLines(p);
   for(const [round,...frames] of [
     [21,art('boxie','Цена имени')],[25,art('cake','Рыба в разрезе')],
     [27,art('repaint','До изменения цвета'),art('repaint_hot','Температура правки')],
-    [29,art('validator','Проверка билда')],[31,movie('letters','Входящие письма')]
+    [29,art('validator','Проверка билда')]
   ]){
     const index=p.sequence.findIndex(x=>x.stopId==='NY-R'+round);
     if(index<0)throw Error('Missing round '+round);

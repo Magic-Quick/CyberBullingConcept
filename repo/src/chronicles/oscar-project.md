@@ -6510,13 +6510,6 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "label": "Проверка билда"
     },
     {
-      "id": "video:ny.oscar_letters",
-      "kind": "video",
-      "path": "media/interactive/new_year_2027/video/oscar-letters-silent.mp4",
-      "label": "Входящие письма",
-      "poster": "media/interactive/new_year_2027/graphics/ny_oscar_letters.jpg"
-    },
-    {
       "id": "image:ny.oscar_cake_real",
       "kind": "image",
       "path": "media/interactive/new_year_2027/graphics/ny_oscar_cake_real.jpg",
@@ -48224,13 +48217,6 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "title": "После раунда 29",
       "utteranceIds": [],
       "duration": 3
-    },
-    {
-      "id": "NY-INSERT-31",
-      "kind": "epilogue",
-      "title": "После раунда 31",
-      "utteranceIds": [],
-      "duration": 3
     }
   ],
   "clips": [
@@ -78858,18 +78844,6 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "duration": 3
     },
     {
-      "id": "NY-INSERT-31.still.0",
-      "sceneId": "NY-INSERT-31",
-      "kind": "frame",
-      "trackId": "V1",
-      "assetId": "video:ny.oscar_letters",
-      "start": {
-        "type": "scene",
-        "offset": 0
-      },
-      "duration": 3
-    },
-    {
       "id": "NY-INSERT-25.real",
       "sceneId": "NY-INSERT-25",
       "kind": "image",
@@ -81338,10 +81312,6 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "kind": "stop",
       "stopId": "NY-R31"
-    },
-    {
-      "kind": "scene",
-      "sceneId": "NY-INSERT-31"
     },
     {
       "kind": "stop",
