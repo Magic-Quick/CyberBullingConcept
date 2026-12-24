@@ -761,8 +761,8 @@ for (const clip of p.clips) {
     clip.sourceOut = introTrack.duration;
     clip.loop = true;
     clip.locked = true;
-    clip.gain = .34;
-    clip.voiceDuck = .40;
+    clip.gain = .58;
+    clip.voiceDuck = .55;
     clip.fadeIn = .4;
     clip.fadeOut = 2.5;
     continue;
@@ -774,8 +774,8 @@ for (const clip of p.clips) {
   clip.sourceIn = 0;
   clip.sourceOut = track.duration;
   clip.loop = true;
-  clip.gain = .28;
-  clip.voiceDuck = .35;
+  clip.gain = .36;
+  clip.voiceDuck = .45;
   if (clip.sceneId === 'NY-LORD') {
     clip.start = { type: 'utterance', utteranceId: 'OSCAR.NY-LORD.4', edge: 'start', offset: 0 };
     delete clip.duration;

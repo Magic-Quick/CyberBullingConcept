@@ -47953,8 +47953,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -48050,8 +48050,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -48278,8 +48278,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -48375,8 +48375,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -48603,8 +48603,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -48700,8 +48700,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -48928,8 +48928,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -48996,8 +48996,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -49093,8 +49093,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -49321,8 +49321,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -49418,8 +49418,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -49646,8 +49646,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -49743,8 +49743,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -49971,8 +49971,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -50068,8 +50068,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -50296,8 +50296,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -50364,8 +50364,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -50461,8 +50461,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -50689,8 +50689,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -50980,8 +50980,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -51077,8 +51077,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -51305,8 +51305,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -51402,8 +51402,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -51630,8 +51630,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -51727,8 +51727,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -52000,8 +52000,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -52068,8 +52068,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -52165,8 +52165,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -52393,8 +52393,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -52490,8 +52490,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -52718,8 +52718,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -52815,8 +52815,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -53043,8 +53043,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -53140,8 +53140,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -53368,8 +53368,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -53465,8 +53465,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -53693,8 +53693,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -53790,8 +53790,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -54018,8 +54018,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -54115,8 +54115,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -54343,8 +54343,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -54411,8 +54411,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -54850,8 +54850,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -54947,8 +54947,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -55323,8 +55323,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -55391,8 +55391,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -55488,8 +55488,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -55864,8 +55864,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -55961,8 +55961,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -56337,8 +56337,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -56434,8 +56434,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -56810,8 +56810,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -56907,8 +56907,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -58072,8 +58072,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -58140,8 +58140,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -58237,8 +58237,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -59144,8 +59144,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -59241,8 +59241,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -60148,8 +60148,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -60245,8 +60245,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -61216,8 +61216,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -61313,8 +61313,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -62284,8 +62284,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -62381,8 +62381,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -62598,8 +62598,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -62717,8 +62717,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -62934,8 +62934,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -63053,8 +63053,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -63270,8 +63270,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -63389,8 +63389,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -63606,8 +63606,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -63725,8 +63725,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -63942,8 +63942,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -64010,8 +64010,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 120.74,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -64129,8 +64129,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 156.87,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -64391,8 +64391,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 116.56,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -64459,8 +64459,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -64792,13 +64792,13 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 53.850100000000005,
       "loop": true,
-      "gain": 0.34,
+      "gain": 0.58,
       "fadeIn": 0.4,
       "fadeOut": 2.5,
       "sourceIn": 0,
       "sourceOut": 184.03,
       "locked": true,
-      "voiceDuck": 0.4
+      "voiceDuck": 0.55
     },
     {
       "id": "OSCAR.NY-LORD.1.frame",
@@ -65251,12 +65251,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "offset": 0
       },
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 2.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35,
+      "voiceDuck": 0.45,
       "end": {
         "type": "scene",
         "offset": 77.07119999999999
@@ -65409,12 +65409,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 15.464500000000001,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-1.1.frame",
@@ -65563,12 +65563,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 19.4583,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-2.1.frame",
@@ -65717,12 +65717,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 19.3654,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-3.1.frame",
@@ -65871,12 +65871,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 19.2261,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-4.1.frame",
@@ -66025,12 +66025,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 18.9939,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-5.1.frame",
@@ -66179,12 +66179,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 18.8546,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-6.1.frame",
@@ -66333,12 +66333,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 15.325199999999999,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-7.1.frame",
@@ -66487,12 +66487,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 15.6038,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-8.1.frame",
@@ -66641,12 +66641,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 15.928899999999999,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-9.1.frame",
@@ -66795,12 +66795,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 18.2509,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-10.1.frame",
@@ -66949,12 +66949,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 18.9939,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-11.1.frame",
@@ -67103,12 +67103,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 16.9041,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-12.1.frame",
@@ -67257,12 +67257,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 16.997,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-13.1.frame",
@@ -67411,12 +67411,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 16.8113,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-14.1.frame",
@@ -67565,12 +67565,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 16.9506,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-15.1.frame",
@@ -67719,12 +67719,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 16.8577,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-16.1.frame",
@@ -67873,12 +67873,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 18.7617,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PORTRAIT.1.frame",
@@ -68027,12 +68027,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 14.1642,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-SHORT-ZERO.1.frame",
@@ -68181,12 +68181,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 14.019100000000002,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-SHORT-LOW.1.frame",
@@ -68335,12 +68335,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 17.1305,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-SHORT-NEAR.1.frame",
@@ -68489,12 +68489,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 17.0377,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-SHORT-EXACT.1.frame",
@@ -68643,12 +68643,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 16.759,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-SHORT-OVER.1.frame",
@@ -68797,12 +68797,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 14.622800000000002,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-SCORE-SHORT-FULL.1.frame",
@@ -68951,12 +68951,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 16.3875,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-MEM-1.1.frame",
@@ -69060,12 +69060,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 16.8576,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-MEM-2.1.frame",
@@ -69169,12 +69169,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 10.449,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-END-GOOD.1.frame",
@@ -69361,12 +69361,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 35.124700000000004,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-END-NEUTRAL.1.frame",
@@ -69648,12 +69648,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 34.711000000000006,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-END-BAD.1.frame",
@@ -69821,12 +69821,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 29.138199999999998,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-TOAST.1.frame",
@@ -70399,12 +70399,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 96.15809999999999,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-TOLYA.1.frame",
@@ -70482,12 +70482,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 10.8927,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "oscar.host-continue.NY-TOLYA",
@@ -70587,12 +70587,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 12.913699999999999,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "oscar.concert.line.1.1",
@@ -72373,8 +72373,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 125.23,
       "loop": true,
-      "gain": 0.28,
-      "voiceDuck": 0.35,
+      "gain": 0.36,
+      "voiceDuck": 0.45,
       "fadeIn": 0.5,
       "fadeOut": 1
     },
@@ -72655,12 +72655,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 24.406799999999997,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-2.1.frame",
@@ -72873,12 +72873,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 29.9795,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-3.1.frame",
@@ -73058,12 +73058,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 31.436400000000003,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-4.1.frame",
@@ -73276,12 +73276,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 19.7868,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-5.1.frame",
@@ -73513,12 +73513,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 23.9404,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-6.1.frame",
@@ -73743,12 +73743,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 26.744300000000003,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-7.1.frame",
@@ -73916,12 +73916,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 19.333799999999997,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-8.1.frame",
@@ -74134,12 +74134,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 20.2513,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-9.1.frame",
@@ -74307,12 +74307,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 19.2682,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-10.1.frame",
@@ -74480,12 +74480,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 27.148400000000002,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-11.1.frame",
@@ -74743,12 +74743,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 30.8172,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-12.1.frame",
@@ -74961,12 +74961,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 23.8495,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-13.1.frame",
@@ -75179,12 +75179,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 22.751199999999997,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-14.1.frame",
@@ -75397,12 +75397,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 16.1645,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-15.1.frame",
@@ -75570,12 +75570,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 20.4129,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-16.1.frame",
@@ -75788,12 +75788,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 21.636699999999998,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-17.1.frame",
@@ -76006,12 +76006,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 19.508200000000002,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-18.1.frame",
@@ -76224,12 +76224,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 23.048900000000003,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-19.1.frame",
@@ -76442,12 +76442,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 26.4447,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-PERSONAL-19.2.frame",
@@ -76615,12 +76615,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 19.4075,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 125.23,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "OSCAR.NY-R1-HAND.1.frame",
@@ -76698,12 +76698,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 11.2178,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "oscar.host-continue.NY-R1-HAND",
@@ -76893,12 +76893,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 15.4439,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 156.87,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "oscar.host-continue.NY-R10-HAND",
@@ -77107,12 +77107,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "duration": 16.9076,
       "loop": true,
-      "gain": 0.28,
+      "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
-      "voiceDuck": 0.35
+      "voiceDuck": 0.45
     },
     {
       "id": "oscar.host-continue.NY-R21-HAND",
