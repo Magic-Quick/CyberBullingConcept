@@ -136,6 +136,69 @@ function applySavedProgress() {
   doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-restore-progress', { detail }));
 }
 
+// A reload keeps the current room. Let only its active host reset the game.
+function installRestart(doc) {
+  const resume = doc.querySelector('.chronicles-resume');
+  if (!resume || resume.closest('.host-resume-actions')) return;
+  const style = doc.createElement('style');
+  style.textContent = `
+    .host-resume-actions {
+      position:absolute; inset:0; z-index:10001; display:flex; flex-wrap:wrap;
+      align-items:center; align-content:center; justify-content:center;
+      gap:clamp(8px,1.3vw,18px); padding:12px; background:#02061266;
+    }
+    .host-resume-actions:has(.chronicles-resume[hidden]) { display:none }
+    .chronicles-shell .host-resume-actions button {
+      position:static; transform:none; min-height:44px; padding:.65em 1.35em;
+      font:700 clamp(16px,2.4vw,27px)/1.2 Onest,"Segoe UI",sans-serif;
+      border-radius:14px; white-space:nowrap; box-shadow:0 6px 26px #0005;
+    }
+    .chronicles-shell .host-resume-actions .host-restart {
+      background:#101a30f5; color:white; border:1.5px solid #ffbc65;
+    }
+    .chronicles-shell .host-resume-actions .host-restart:hover { background:#283550 }
+  `;
+  doc.head.append(style);
+  const actions = doc.createElement('div');
+  actions.className = 'host-resume-actions';
+  const reset = doc.createElement('button');
+  reset.type = 'button';
+  reset.className = 'host-restart';
+  reset.textContent = 'Начать заново';
+  resume.before(actions);
+  actions.append(resume, reset);
+  reset.onclick = async () => {
+    if (resume.hidden || reset.disabled || !actions.isConnected) return;
+    if (transport.room?.rival || (transport.room?.relay && document.getElementById('copyPlayLinkBtn').disabled)) {
+      alert('Дождитесь подключения этой вкладки в качестве ведущего.');
+      return;
+    }
+    if (!confirm('Начать заново? Прогресс, очки, группы и победители будут сброшены. Игроки останутся в комнате.')) return;
+    reset.disabled = true;
+    try {
+      const result = await transport.hostAction('reset_session', { keepPlayers: true });
+      if (!result?.ok) throw new Error(result?.error);
+      clearNavigation();
+      clearFilmPosition();
+      syncPortrait(null, true);
+      // The lobby keeps the same transport DOM after removing the film.
+      const rail = document.getElementById('rail');
+      const seek = document.getElementById('seek');
+      seek.value = '0';
+      seek.style.setProperty('--pos', '0%');
+      rail.style.setProperty('--pos', '0%');
+      rail.style.setProperty('--p', '0');
+      document.getElementById('markers').replaceChildren();
+      document.getElementById('elapsed').textContent = '00:00';
+      document.getElementById('duration').textContent = '–:–';
+    } catch {
+      alert('Не удалось подтвердить сброс. Проверьте подключение ведущего.');
+    } finally {
+      reset.disabled = false;
+    }
+  };
+}
+
 // The game of a closed tab may be left from a rehearsal, so the host chooses.
 let awaitingResume = false;
 function offerResume(snap) {
@@ -764,6 +827,7 @@ function mountChroniclesPlayer() {
     if (!chroniclesMounted || !iframe.isConnected) return;
 
     const doc = iframe.contentDocument;
+    installRestart(doc);
     syncPortrait(doc);
     doc?.addEventListener('oscar-drawing', () => {
       if (!transport.room || awaitingResume || !canStageContest()) return;
