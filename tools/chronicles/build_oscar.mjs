@@ -121,14 +121,12 @@ const lordCards = cyberArt('oscar_lord_cards', 'ny_oscar_lord_cards.jpg', 'ИИ-
 const lordCloseup = cyberArt('oscar_lord_closeup', 'ny_oscar_lord_closeup.jpg', 'ИИ-Лорд · Крупный портрет');
 const lordEyes = cyberArt('oscar_lord_eyes', 'ny_oscar_lord_eyes.jpg', 'ИИ-Лорд · Макро лица и глаз');
 
-const lordMandarin = cyberArt('oscar_lord_wide_mandarin', 'ny_oscar_lord_wide_mandarin.jpg', 'ИИ-Лорд · Мандариновый антракт');
 const lordCrossed = cyberArt('oscar_lord_wide_crossed', 'ny_oscar_lord_wide_crossed.jpg', 'ИИ-Лорд · На троне, нога на ногу');
 const lordToast = cyberArt('oscar_lord_wide_toast', 'ny_oscar_lord_wide_toast.jpg', 'ИИ-Лорд · Царский тост на троне');
 const lordFingers = cyberArt('oscar_lord_med_fingers', 'ny_oscar_lord_med_fingers.jpg', 'ИИ-Лорд · Складывает пальцы');
 const lordAccepted = cyberArt('oscar_lord_med_accepted', 'ny_oscar_lord_med_accepted.jpg', 'ИИ-Лорд · Ответ принят');
 const lordCall = cyberArt('oscar_lord_med_call', 'ny_oscar_lord_med_call.jpg', 'ИИ-Лорд · Праздничный призыв');
 const lordFacepalm = cyberArt('oscar_lord_med_facepalm', 'ny_oscar_lord_med_facepalm.jpg', 'ИИ-Лорд · Фейспалм на троне');
-const lordCrown = cyberArt('oscar_lord_med_crown', 'ny_oscar_lord_med_crown.jpg', 'ИИ-Лорд · Поправляет корону');
 
 const award01Alien = cyberArt('oscar_award_01_alien', 'ny_oscar_award_01_alien.jpg', 'Статуэтка · Инопланетянин (Ворон и Эдик)');
 const award02Moebius = cyberArt('oscar_award_02_moebius', 'ny_oscar_award_02_moebius.jpg', 'Статуэтка · Лента Мёбиуса (Фаундеры)');
@@ -230,7 +228,7 @@ scene('NY-LORD','Номинации',[
   [lordWide,speech.find(line=>line.includes('Новогодний Оскар Playbox'))],
   [lordCards,'Я изучил ваши переписки, отчёты, созвоны и историю переносов дедлайнов. У меня остался один вопрос.'],
   [lordEyes,'Как вы, блядь, при всём этом умудряетесь выпускать игры? Сегодня выясним.','smirk'],
-  [lordCall,'Сегодня вручим персональные премии Киноакадемии Playbox за заслуги перед студией, выберем фильм года, порисуем на пультах и выясним, кому из актёров можно доверить мою роль.'],
+  [lordMedium,'Сегодня вручим персональные премии Киноакадемии Playbox за заслуги перед студией, выберем фильм года, порисуем на пультах и выясним, кому из актёров можно доверить мою роль.'],
   [lordCrossed,'И начнём мы с тех, без кого вы бы сейчас сидели в нормальных компаниях.'],
   [award02Moebius,FOUNDERS,'warm'],
   [lordEyes,'Премия одна на всех. Вы фаундеры, доли делить умеете.','smirk'],
@@ -332,7 +330,7 @@ scene('NY-END-NEUTRAL','Вручение награды',[
   [lordCards,'Слушайте, давайте поставим задаче «Готово», а недостающее очко перенесём на январь. Я у вас в Notion такое видел.'],
   [lordFacepalm,'Отклонили. Впервые в жизни я спорил с бухгалтерией на вашей стороне.'],
   [endNeuTrophy,'Утешительный приз студии Playbox — Золотое Дилдо!','warm'],
-  [lordCrown,'А заявку на Оскар я всё-таки оставлю открытой.'],
+  [lordCloseup,'А заявку на Оскар я всё-таки оставлю открытой.'],
 ]);
 scene('NY-END-BAD','Вручение награды',[
   [lordCards,'Я трижды проверил результаты. Потом правильные ответы. Потом список людей, которым мы разослали ссылку на игру.'],
@@ -349,7 +347,7 @@ appendScene('NY-TOAST','Слово Лорда',[
   [toastMaksimDad,'Максим Мамусин: «А я не смогу, я батю просил)) у меня тапок 12 про макс»'],
   [lordEyes,'Понимаете? Человек мог просто написать «у меня нет». А вместо этого у нас в отделе тестирования успел поработать его батя.'],
   [lordCloseup,'Который, кстати, очень похож на Толю. Почему это так, предполагайте сами.','chuckle_full'],
-  [lordMandarin,'Я весь вечер пытался понять, кто с кем в одной группе. А тут у вас человек даже в студии не числится. И всё равно помог.'],
+  [lordMedium,'Я весь вечер пытался понять, кто с кем в одной группе. А тут у вас человек даже в студии не числится. И всё равно помог.'],
   [lordToast,'Вот как у вас это работает. Кто-то пишет в пустоту «народ, есть минутка?». И у кого-то она находится. Даже когда её, блядь, нет.'],
   [poster2027,'В следующем году я вас ещё прожарю. А сегодня просто спасибо. За тех, кто откликается. За вас. С Новым годом, Playbox! Вы охуенные.'],
   [poster2027,'Но всё равно не такие, как я.'],
@@ -380,7 +378,7 @@ function addHostContinueApplause(sceneId, take = 'short') {
 }
 addHostContinueApplause('NY-TOLYA');
 appendScene('NY-WISH','После тоста',[
-  [lordCloseup,'Толь, только одна просьба. Когда будешь загадывать желание под бой курантов, помни, пожалуйста, что исполнять его потом нам.','smirk'],
+  [lordAccepted,'Толь, только одна просьба. Когда будешь загадывать желание под бой курантов, помни, пожалуйста, что исполнять его потом нам.','smirk'],
 ]);
 // The Lord sings after Tolya's toast. Multi-camera concert cuts synced to the song stanzas (no spoken intro).
 const concertSong={id:'audio:ny.concert',kind:'audio',path:'media/interactive/new_year_2027/music/est-minutka-concert.mp3',duration:285.4,label:'ИИ-Лорд · «Есть минутка?»'};
@@ -496,7 +494,7 @@ for (const [key, label] of [
   ['r35blur', 'R35 · Slack #fun (заявление Максима)'],
   ['r36blur', 'R36 · Slack #fun (сессии Клода)'],
 ]) cyberArt(key, key + '.webp', label);
-const lordCycle = [lordMedium, lordCards, lordCrossed, lordCloseup, lordAccepted, lordWide, lordEyes];
+const lordCycle = [lordMedium, lordCards, lordCrossed, lordCloseup, lordWide, lordEyes];
 // Prompts and places: docs/guardians_edition/OSCAR_NEW_AWARDS_ART_TZ.md
 const nickTable = cyberArt('oscar_nick', 'ny_oscar_nick.jpg', 'Ник Егоров · За столиком в зале');
 const kirillTable = cyberArt('oscar_kirill', 'ny_oscar_kirill.jpg', 'Кирилл Берёзкин · За столиком в зале');
@@ -516,7 +514,7 @@ const interludes = new Map([
   [2,[
     [lordCards,'Секундочку. Мне Лёша Горин написал. Так… Сейчас…'],
     [gorinTable,'Премия за лучший иностранный язык — Алексей Горин!','short'],
-    [lordFingers,'Лёша, поздравляю. Я знаю все языки мира, кроме одного: твоего, когда ты забыл переключить раскладку.'],
+    [lordCards,'Лёша, поздравляю. Я знаю все языки мира, кроме одного: твоего, когда ты забыл переключить раскладку.'],
     [lordEyes,'Ghbdtn, говоришь ты. А я сижу и думаю, это угроза или заявка на отпуск.'],
   ]],
   [3,[
@@ -525,13 +523,13 @@ const interludes = new Map([
     [vladimirTable,'За лучшую экранизацию фразы «Да хуй с ним, давайте попробуем» — Владимир Хаецкий!','chuckle_full'],
   ]],
   [4,[
-    [lordMandarin,'Погодите с оливье. Павел тут спросил, не слишком ли жирно мы тратим на анализ плейблов.'],
+    [lordMedium,'Погодите с оливье. Павел тут спросил, не слишком ли жирно мы тратим на анализ плейблов.'],
     [lordCloseup,'Кирилл ответил: «Всегда так думал».'],
     [lordEyes,'Кирилл. А сказать?'],
     [kirillTable,'Премия за лучший внутренний монолог — Кирилл Берёзкин!','smirk'],
   ]],
   [5,[
-    [lordFingers,'Даниил попросил пока не объявлять победителя в его номинации.'],
+    [lordCards,'Даниил попросил пока не объявлять победителя в его номинации.'],
     [lordCloseup,'Сначала он хочет проверить, как зал отреагирует на остальные три варианта.'],
     [daniilTable,'Премия за лучшее А/Б-тестирование — Даниил Шалагин!','warm'],
     [lordCall,'Хуёво хлопаете. Давайте второй вариант.','smirk'],
@@ -554,7 +552,7 @@ const interludes = new Map([
     [eduardTable,'За лучшую подготовку к работе, которую уже можно было закончить, — Эдуард Левин!','smirk'],
   ]],
   [9,[
-    [lordCrown,'Ева, убери Ноушен. Там ответы.'],
+    [lordMedium,'Ева, убери Ноушен. Там ответы.'],
     [lordEyes,'Хотя погоди… Там же половина задач без описания. Ладно, пользуйся.'],
     [evaTable,'Премия за лучший документальный фильм о событиях, которые хуй найдёшь в документации, — Ева Аксёнова!','chuckle_short'],
   ]],
@@ -583,7 +581,7 @@ const interludes = new Map([
     [lordCloseup,'Благодарственную речь можешь не говорить. Мы её уже слышали.'],
   ]],
   [14,[
-    [lordCrown,'Этот человек способен посмотреть на восемьсот строк кода и задать один вопрос.'],
+    [lordCrossed,'Этот человек способен посмотреть на восемьсот строк кода и задать один вопрос.'],
     [lordEyes,'«А нахуя?»'],
     [lordAccepted,'После чего остаётся двенадцать.'],
     [pavelTable,'Премия за лучший монтаж — Павел Самойленко!','smirk'],
@@ -608,7 +606,7 @@ const interludes = new Map([
   [18,[
     [lordArenaBeatingVideo,'Ярослав, ты создал игру, в которой любой сотрудник мог безнаказанно отпиздить меня.'],
     [yaroslavTable,'За лучшую постановку боевых сцен с участием руководства — Ярослав Филимонов!','ooh'],
-    [lordCrown,'И небольшая поправочка.'],
+    [lordCloseup,'И небольшая поправочка.'],
     [lordEyes,'Я нигде не говорил, что безнаказанно. Статистику я сохранил.'],
   ]],
   [19,[
@@ -634,7 +632,7 @@ for (const [round,lines] of interludes) {
   if(index<0) throw Error('Нет следующего раунда после '+round);
   p.sequence.splice(index,0,{kind:'scene',sceneId:id});
 }
-const scoredLordFrames = [lordMedium, lordCards, lordCrossed, lordCloseup, lordAccepted, lordWide];
+const scoredLordFrames = [lordMedium, lordCards, lordCrossed, lordCloseup, lordWide];
 let scored = 0, surveyed = 0, storyShotIdx = 0;
 // Sparse event cutaways only for concrete themed moments; all other narration stays on cinematic Lord shots.
 const roundCyberFrames = new Map([

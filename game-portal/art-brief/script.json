@@ -220,8 +220,8 @@
     {
      "id": "OSCAR.NY-LORD.4.frame",
      "status": "ready",
-     "source": "ny_oscar_lord_med_call.jpg",
-     "label": "ИИ-Лорд · Праздничный призыв",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -230,7 +230,7 @@
      ],
      "n": 11,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_call-8aeaf621.webp",
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
       "height": 720
      }
@@ -686,8 +686,8 @@
     {
      "id": "OSCAR.NY-PERSONAL-2.3.frame",
      "status": "ready",
-     "source": "ny_oscar_lord_med_fingers.jpg",
-     "label": "ИИ-Лорд · Складывает пальцы",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
      "lines": [
       {
        "note": "",
@@ -696,7 +696,7 @@
      ],
      "n": 29,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_fingers-7f12520c.webp",
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
       "height": 720
      }
@@ -1011,8 +1011,8 @@
     {
      "id": "OSCAR.NY-PERSONAL-4.1.frame",
      "status": "ready",
-     "source": "ny_oscar_lord_wide_mandarin.jpg",
-     "label": "ИИ-Лорд · Мандариновый антракт",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -1021,7 +1021,7 @@
      ],
      "n": 38,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide_mandarin-1538a6c7.webp",
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
       "height": 720
      }
@@ -1107,8 +1107,8 @@
     {
      "id": "ny.frame.NY-R5.game",
      "status": "ready",
-     "source": "ny_oscar_lord_med_accepted.jpg",
-     "label": "ИИ-Лорд · Ответ принят",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
      "lines": [
       {
        "note": "",
@@ -1117,7 +1117,7 @@
      ],
      "n": 43,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_accepted-056319ee.webp",
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
       "width": 1280,
       "height": 720
      }
@@ -1156,7 +1156,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_med_accepted-056319ee.webp"
+       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp"
       }
      }
     },
@@ -1190,8 +1190,8 @@
     {
      "id": "OSCAR.NY-PERSONAL-5.1.frame",
      "status": "ready",
-     "source": "ny_oscar_lord_med_fingers.jpg",
-     "label": "ИИ-Лорд · Складывает пальцы",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
      "lines": [
       {
        "note": "",
@@ -1200,7 +1200,7 @@
      ],
      "n": 44,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_fingers-7f12520c.webp",
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
       "height": 720
      }
@@ -1480,8 +1480,8 @@
     {
      "id": "ny.frame.NY-R7.game",
      "status": "ready",
-     "source": "ny_oscar_lord_eyes.jpg",
-     "label": "ИИ-Лорд · Макро лица и глаз",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -1490,7 +1490,7 @@
      ],
      "n": 55,
      "image": {
-      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
       "height": 720
      }
@@ -1529,7 +1529,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp"
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp"
       }
      }
     },
@@ -1641,8 +1641,8 @@
     {
      "id": "ny.frame.NY-R8.game",
      "status": "ready",
-     "source": "ny_oscar_lord_medium.jpg",
-     "label": "ИИ-Лорд · Средний план на троне",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
      "lines": [
       {
        "note": "",
@@ -1651,7 +1651,7 @@
      ],
      "n": 60,
      "image": {
-      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
       "height": 720
      }
@@ -1690,7 +1690,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp"
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp"
       }
      }
     },
@@ -1929,8 +1929,8 @@
     {
      "id": "ny.frame.NY-R9.game",
      "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "source": "ny_oscar_lord_wide_crossed.jpg",
+     "label": "ИИ-Лорд · На троне, нога на ногу",
      "lines": [
       {
        "note": "",
@@ -1939,7 +1939,7 @@
      ],
      "n": 72,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
       "width": 1280,
       "height": 720
      }
@@ -1978,7 +1978,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp"
+       "back": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp"
       }
      }
     },
@@ -2012,8 +2012,8 @@
     {
      "id": "OSCAR.NY-PERSONAL-9.1.frame",
      "status": "ready",
-     "source": "ny_oscar_lord_med_crown.jpg",
-     "label": "ИИ-Лорд · Поправляет корону",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -2022,7 +2022,7 @@
      ],
      "n": 73,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_crown-0a0db03c.webp",
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
       "height": 720
      }
@@ -2144,8 +2144,8 @@
     {
      "id": "ny.frame.NY-R10.game",
      "status": "ready",
-     "source": "ny_oscar_lord_wide_crossed.jpg",
-     "label": "ИИ-Лорд · На троне, нога на ногу",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
      "lines": [
       {
        "note": "",
@@ -2154,7 +2154,7 @@
      ],
      "n": 80,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
       "height": 720
      }
@@ -2193,7 +2193,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp"
+       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp"
       }
      }
     },
@@ -2305,8 +2305,8 @@
     {
      "id": "ny.frame.NY-R11.game",
      "status": "ready",
-     "source": "ny_oscar_lord_closeup.jpg",
-     "label": "ИИ-Лорд · Крупный портрет",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
      "lines": [
       {
        "note": "",
@@ -2315,7 +2315,7 @@
      ],
      "n": 85,
      "image": {
-      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
       "width": 1280,
       "height": 720
      }
@@ -2354,7 +2354,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp"
+       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp"
       }
      }
     },
@@ -2502,8 +2502,8 @@
     {
      "id": "ny.frame.NY-R12.game",
      "status": "ready",
-     "source": "ny_oscar_lord_med_accepted.jpg",
-     "label": "ИИ-Лорд · Ответ принят",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
      "lines": [
       {
        "note": "",
@@ -2512,7 +2512,7 @@
      ],
      "n": 92,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_accepted-056319ee.webp",
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
       "width": 1280,
       "height": 720
      }
@@ -2551,7 +2551,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_med_accepted-056319ee.webp"
+       "back": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp"
       }
      }
     },
@@ -2681,8 +2681,8 @@
     {
      "id": "ny.frame.NY-R13.game",
      "status": "ready",
-     "source": "ny_oscar_lord_wide.jpg",
-     "label": "ИИ-Лорд · Общий план зала",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -2691,7 +2691,7 @@
      ],
      "n": 98,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
       "height": 720
      }
@@ -2730,7 +2730,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp"
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp"
       }
      }
     },
@@ -2946,8 +2946,8 @@
     {
      "id": "ny.frame.NY-R14.game",
      "status": "ready",
-     "source": "ny_oscar_lord_eyes.jpg",
-     "label": "ИИ-Лорд · Макро лица и глаз",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
      "lines": [
       {
        "note": "",
@@ -2956,7 +2956,7 @@
      ],
      "n": 107,
      "image": {
-      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
       "height": 720
      }
@@ -2995,7 +2995,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp"
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp"
       }
      }
     },
@@ -3046,8 +3046,8 @@
     {
      "id": "OSCAR.NY-PERSONAL-14.1.frame",
      "status": "ready",
-     "source": "ny_oscar_lord_med_crown.jpg",
-     "label": "ИИ-Лорд · Поправляет корону",
+     "source": "ny_oscar_lord_wide_crossed.jpg",
+     "label": "ИИ-Лорд · На троне, нога на ногу",
      "lines": [
       {
        "note": "",
@@ -3056,7 +3056,7 @@
      ],
      "n": 108,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_crown-0a0db03c.webp",
+      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
       "width": 1280,
       "height": 720
      }
@@ -3142,8 +3142,8 @@
     {
      "id": "ny.frame.NY-R15.game",
      "status": "ready",
-     "source": "ny_oscar_lord_medium.jpg",
-     "label": "ИИ-Лорд · Средний план на троне",
+     "source": "ny_oscar_lord_wide_crossed.jpg",
+     "label": "ИИ-Лорд · На троне, нога на ногу",
      "lines": [
       {
        "note": "",
@@ -3152,7 +3152,7 @@
      ],
      "n": 113,
      "image": {
-      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
       "width": 1280,
       "height": 720
      }
@@ -3191,7 +3191,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp"
+       "back": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp"
       }
      }
     },
@@ -3303,8 +3303,8 @@
     {
      "id": "ny.frame.NY-R16.game",
      "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
      "lines": [
       {
        "note": "",
@@ -3313,7 +3313,7 @@
      ],
      "n": 118,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
       "height": 720
      }
@@ -3352,7 +3352,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp"
+       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp"
       }
      }
     },
@@ -3482,8 +3482,8 @@
     {
      "id": "ny.frame.NY-R17.game",
      "status": "ready",
-     "source": "ny_oscar_lord_wide_crossed.jpg",
-     "label": "ИИ-Лорд · На троне, нога на ногу",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
      "lines": [
       {
        "note": "",
@@ -3492,7 +3492,7 @@
      ],
      "n": 124,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
       "width": 1280,
       "height": 720
      }
@@ -3531,7 +3531,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp"
+       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp"
       }
      }
     },
@@ -3661,8 +3661,8 @@
     {
      "id": "ny.frame.NY-R18.game",
      "status": "ready",
-     "source": "ny_oscar_lord_closeup.jpg",
-     "label": "ИИ-Лорд · Крупный портрет",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
      "lines": [
       {
        "note": "",
@@ -3671,7 +3671,7 @@
      ],
      "n": 130,
      "image": {
-      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
       "width": 1280,
       "height": 720
      }
@@ -3710,7 +3710,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp"
+       "back": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp"
       }
      }
     },
@@ -3799,8 +3799,8 @@
     {
      "id": "OSCAR.NY-PERSONAL-18.3.frame",
      "status": "ready",
-     "source": "ny_oscar_lord_med_crown.jpg",
-     "label": "ИИ-Лорд · Поправляет корону",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
      "lines": [
       {
        "note": "",
@@ -3809,7 +3809,7 @@
      ],
      "n": 134,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_crown-0a0db03c.webp",
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
       "height": 720
      }
@@ -3841,8 +3841,8 @@
     {
      "id": "ny.frame.NY-R19.game",
      "status": "ready",
-     "source": "ny_oscar_lord_med_accepted.jpg",
-     "label": "ИИ-Лорд · Ответ принят",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -3851,7 +3851,7 @@
      ],
      "n": 136,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_accepted-056319ee.webp",
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
       "height": 720
      }
@@ -3890,7 +3890,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_med_accepted-056319ee.webp"
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp"
       }
      }
     },
@@ -4037,8 +4037,8 @@
     {
      "id": "ny.frame.NY-R20.game",
      "status": "ready",
-     "source": "ny_oscar_lord_wide.jpg",
-     "label": "ИИ-Лорд · Общий план зала",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
      "lines": [
       {
        "note": "",
@@ -4047,7 +4047,7 @@
      ],
      "n": 142,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
       "height": 720
      }
@@ -4086,7 +4086,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp"
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp"
       }
      }
     },
@@ -4120,8 +4120,8 @@
     {
      "id": "ny.frame.NY-R20-STORY",
      "status": "ready",
-     "source": "ny_oscar_lord_med_accepted.jpg",
-     "label": "ИИ-Лорд · Ответ принят",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
      "lines": [
       {
        "note": "",
@@ -4130,7 +4130,7 @@
      ],
      "n": 143,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_accepted-056319ee.webp",
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
       "width": 1280,
       "height": 720
      }
@@ -4611,8 +4611,8 @@
     {
      "id": "ny.frame.NY-R22-STORY",
      "status": "ready",
-     "source": "ny_oscar_lord_wide.jpg",
-     "label": "ИИ-Лорд · Общий план зала",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
      "lines": [
       {
        "note": "",
@@ -4621,7 +4621,7 @@
      ],
      "n": 159,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
       "width": 1280,
       "height": 720
      }
@@ -4885,8 +4885,8 @@
     {
      "id": "ny.frame.NY-R25.game",
      "status": "ready",
-     "source": "ny_oscar_lord_med_accepted.jpg",
-     "label": "ИИ-Лорд · Ответ принят",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
      "lines": [
       {
        "note": "",
@@ -4895,7 +4895,7 @@
      ],
      "n": 164,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_accepted-056319ee.webp",
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
       "width": 1280,
       "height": 720
      }
@@ -4939,7 +4939,7 @@
        }
       ],
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_med_accepted-056319ee.webp",
+       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp",
        "context": "art-brief/r25blur-666a2d17.webp",
        "question": "art-brief/question_blank-51c02dde.svg",
        "answer": "art-brief/answer_blank-7d7e826d.svg",
@@ -4977,7 +4977,7 @@
      "status": "overlay",
      "source": "r25blur.webp",
      "label": "",
-     "under": "ИИ-Лорд · Ответ принят",
+     "under": "ИИ-Лорд · Общий план зала",
      "lines": [
       {
        "note": "",
@@ -5019,8 +5019,8 @@
     {
      "id": "ny.frame.NY-R26.game",
      "status": "ready",
-     "source": "ny_oscar_lord_wide.jpg",
-     "label": "ИИ-Лорд · Общий план зала",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -5029,7 +5029,7 @@
      ],
      "n": 167,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
       "height": 720
      }
@@ -5051,7 +5051,7 @@
       "question": "Как, по версии Вики, называется процесс, когда Клод работает, а ты просто смотришь? Называйте буквы или слово целиком. Есть право на четыре ошибки.",
       "answer": "КУКЛОДИНГ",
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
        "context": "art-brief/r2blur-12501d62.webp",
        "tile": "art-brief/tile_blank_cutout-fcdecd4c.webp"
       }
@@ -5079,7 +5079,7 @@
      "status": "overlay",
      "source": "r2blur.webp",
      "label": "",
-     "under": "ИИ-Лорд · Общий план зала",
+     "under": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -5204,8 +5204,8 @@
     {
      "id": "ny.frame.NY-R26-STORY.cut1",
      "status": "ready",
-     "source": "ny_oscar_lord_eyes.jpg",
-     "label": "ИИ-Лорд · Макро лица и глаз",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -5214,7 +5214,7 @@
      ],
      "n": 170,
      "image": {
-      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
       "height": 720
      }
@@ -5228,8 +5228,8 @@
     {
      "id": "ny.frame.NY-R27.game",
      "status": "ready",
-     "source": "ny_oscar_lord_medium.jpg",
-     "label": "ИИ-Лорд · Средний план на троне",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
      "lines": [
       {
        "note": "",
@@ -5238,7 +5238,7 @@
      ],
      "n": 171,
      "image": {
-      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
       "height": 720
      }
@@ -5260,7 +5260,7 @@
       "question": "Форма та же, механика та же, цвет другой. Как это называется в наших тредах? Называйте буквы или слово целиком. Есть право на четыре ошибки.",
       "answer": "ПЕРЕКРАС",
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
        "tile": "art-brief/tile_blank_cutout-fcdecd4c.webp"
       }
      }
@@ -5285,8 +5285,8 @@
     {
      "id": "ny.frame.NY-R27.game.2",
      "status": "ready",
-     "source": "ny_oscar_lord_medium.jpg",
-     "label": "ИИ-Лорд · Средний план на троне",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
      "lines": [
       {
        "note": "",
@@ -5355,7 +5355,7 @@
      ],
      "n": 172,
      "image": {
-      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
       "height": 720
      }
@@ -5401,8 +5401,8 @@
     {
      "id": "ny.frame.NY-R28.game",
      "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "source": "ny_oscar_lord_wide_crossed.jpg",
+     "label": "ИИ-Лорд · На троне, нога на ногу",
      "lines": [
       {
        "note": "",
@@ -5411,7 +5411,7 @@
      ],
      "n": 175,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
       "width": 1280,
       "height": 720
      }
@@ -5433,7 +5433,7 @@
       "question": "Вылетает за секунду, убирается до февраля. Что это? Называйте буквы или слово целиком. Есть право на четыре ошибки.",
       "answer": "КОНФЕТТИ",
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+       "back": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
        "tile": "art-brief/tile_blank_cutout-fcdecd4c.webp"
       }
      }
@@ -5458,8 +5458,8 @@
     {
      "id": "ny.frame.NY-R28.game.2",
      "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "source": "ny_oscar_lord_wide_crossed.jpg",
+     "label": "ИИ-Лорд · На троне, нога на ногу",
      "lines": [
       {
        "note": "",
@@ -5528,7 +5528,7 @@
      ],
      "n": 176,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
       "width": 1280,
       "height": 720
      }
@@ -5542,8 +5542,8 @@
     {
      "id": "ny.frame.NY-R29.game",
      "status": "ready",
-     "source": "ny_oscar_lord_wide_crossed.jpg",
-     "label": "ИИ-Лорд · На троне, нога на ногу",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
      "lines": [
       {
        "note": "",
@@ -5552,7 +5552,7 @@
      ],
      "n": 177,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
       "height": 720
      }
@@ -5574,7 +5574,7 @@
       "question": "Он первым смотрит ваш билд и честно говорит, что с ним не так. Кто это? Называйте буквы или слово целиком. Есть право на четыре ошибки.",
       "answer": "ВАЛИДАТОР",
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
+       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
        "tile": "art-brief/tile_blank_cutout-fcdecd4c.webp"
       }
      }
@@ -5599,8 +5599,8 @@
     {
      "id": "ny.frame.NY-R29.game.2",
      "status": "ready",
-     "source": "ny_oscar_lord_wide_crossed.jpg",
-     "label": "ИИ-Лорд · На троне, нога на ногу",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
      "lines": [
       {
        "note": "",
@@ -5677,7 +5677,7 @@
      ],
      "n": 178,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
       "height": 720
      }
@@ -5710,8 +5710,8 @@
     {
      "id": "ny.frame.NY-R30.game",
      "status": "ready",
-     "source": "ny_oscar_lord_closeup.jpg",
-     "label": "ИИ-Лорд · Крупный портрет",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
      "lines": [
       {
        "note": "",
@@ -5720,7 +5720,7 @@
      ],
      "n": 180,
      "image": {
-      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
       "width": 1280,
       "height": 720
      }
@@ -5742,7 +5742,7 @@
       "question": "И горная дорога, где укачивает на каждом повороте, и бумажная лента под ёлкой. Что это? Называйте буквы или слово целиком. Есть право на четыре ошибки.",
       "answer": "СЕРПАНТИН",
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp",
        "tile": "art-brief/tile_blank_cutout-fcdecd4c.webp"
       }
      }
@@ -5767,8 +5767,8 @@
     {
      "id": "ny.frame.NY-R30.game.2",
      "status": "ready",
-     "source": "ny_oscar_lord_closeup.jpg",
-     "label": "ИИ-Лорд · Крупный портрет",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
      "lines": [
       {
        "note": "",
@@ -5845,7 +5845,7 @@
      ],
      "n": 181,
      "image": {
-      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
       "width": 1280,
       "height": 720
      }
@@ -5859,8 +5859,8 @@
     {
      "id": "ny.frame.NY-R31.game",
      "status": "ready",
-     "source": "ny_oscar_lord_med_accepted.jpg",
-     "label": "ИИ-Лорд · Ответ принят",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -5869,7 +5869,7 @@
      ],
      "n": 182,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_accepted-056319ee.webp",
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
       "height": 720
      }
@@ -5891,7 +5891,7 @@
       "question": "Внимание, вопрос, господа знатоки. Какой единственный сервис, по признанию Павла Самойленко, раньше был способен вызывать у него точно такой же ПТСР своими письмами? Дайте один окончательный ответ.",
       "answer": "Госуслуги",
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_med_accepted-056319ee.webp",
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
        "context": "art-brief/r3blur-a4eea0b4.webp",
        "question": "art-brief/question_panel-658be356.svg"
       }
@@ -5937,7 +5937,7 @@
      "status": "overlay",
      "source": "r3blur.webp",
      "label": "",
-     "under": "ИИ-Лорд · Ответ принят",
+     "under": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -5980,8 +5980,8 @@
     {
      "id": "ny.frame.NY-R32.game",
      "status": "ready",
-     "source": "ny_oscar_lord_wide.jpg",
-     "label": "ИИ-Лорд · Общий план зала",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
      "lines": [
       {
        "note": "",
@@ -5990,7 +5990,7 @@
      ],
      "n": 185,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
       "height": 720
      }
@@ -6012,7 +6012,7 @@
       "question": "Внимание, вопрос. Какой язык программирования назвали в честь британской комик-группы?",
       "answer": "Python",
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
        "question": "art-brief/question_panel-658be356.svg"
       }
      }
@@ -6037,8 +6037,8 @@
     {
      "id": "ny.frame.NY-R32.game.2",
      "status": "ready",
-     "source": "ny_oscar_lord_wide.jpg",
-     "label": "ИИ-Лорд · Общий план зала",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
      "lines": [
       {
        "note": "",
@@ -6047,7 +6047,7 @@
      ],
      "n": 186,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
       "height": 720
      }
@@ -6061,8 +6061,8 @@
     {
      "id": "ny.frame.NY-R33.game",
      "status": "ready",
-     "source": "ny_oscar_lord_medium.jpg",
-     "label": "ИИ-Лорд · Средний план на троне",
+     "source": "ny_oscar_lord_wide_crossed.jpg",
+     "label": "ИИ-Лорд · На троне, нога на ногу",
      "lines": [
       {
        "note": "",
@@ -6071,7 +6071,7 @@
      ],
      "n": 187,
      "image": {
-      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
       "width": 1280,
       "height": 720
      }
@@ -6093,7 +6093,7 @@
       "question": "Внимание, вопрос. Какая структура данных у программистов круглый год, а у остальных только под Новый год?",
       "answer": "Дерево",
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+       "back": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
        "question": "art-brief/question_panel-658be356.svg"
       }
      }
@@ -6118,8 +6118,8 @@
     {
      "id": "ny.frame.NY-R33.game.2",
      "status": "ready",
-     "source": "ny_oscar_lord_medium.jpg",
-     "label": "ИИ-Лорд · Средний план на троне",
+     "source": "ny_oscar_lord_wide_crossed.jpg",
+     "label": "ИИ-Лорд · На троне, нога на ногу",
      "lines": [
       {
        "note": "",
@@ -6128,7 +6128,7 @@
      ],
      "n": 188,
      "image": {
-      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
       "width": 1280,
       "height": 720
      }
@@ -6142,8 +6142,8 @@
     {
      "id": "ny.frame.NY-R34.game",
      "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
      "lines": [
       {
        "note": "",
@@ -6152,7 +6152,7 @@
      ],
      "n": 189,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
       "height": 720
      }
@@ -6174,7 +6174,7 @@
       "question": "Внимание, вопрос. В каком году в прокат вышли «Ёлки последние»?",
       "answer": "2018",
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
        "question": "art-brief/question_panel-658be356.svg"
       }
      }
@@ -6199,8 +6199,8 @@
     {
      "id": "ny.frame.NY-R34.game.2",
      "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
      "lines": [
       {
        "note": "",
@@ -6209,7 +6209,7 @@
      ],
      "n": 190,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
       "height": 720
      }
@@ -6301,8 +6301,8 @@
     {
      "id": "ny.frame.NY-R35.game",
      "status": "ready",
-     "source": "ny_oscar_lord_wide_crossed.jpg",
-     "label": "ИИ-Лорд · На троне, нога на ногу",
+     "source": "ny_oscar_lord_wide.jpg",
+     "label": "ИИ-Лорд · Общий план зала",
      "lines": [
       {
        "note": "",
@@ -6311,7 +6311,7 @@
      ],
      "n": 195,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
+      "file": "art-brief/ny_oscar_lord_wide-079b5622.webp",
       "width": 1280,
       "height": 720
      }
@@ -6333,7 +6333,7 @@
       "question": "Внимание, вопрос. «Плейблов больше не будет», — написал Максим. Что, по его словам, распалось?",
       "answer": "Вьетнамское ОПГ",
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
+       "back": "art-brief/ny_oscar_lord_wide-079b5622.webp",
        "context": "art-brief/r35blur-c74a5087.webp",
        "question": "art-brief/question_panel-658be356.svg"
       }
@@ -6361,7 +6361,7 @@
      "status": "overlay",
      "source": "r35blur.webp",
      "label": "",
-     "under": "ИИ-Лорд · На троне, нога на ногу",
+     "under": "ИИ-Лорд · Общий план зала",
      "lines": [
       {
        "note": "",
@@ -6408,8 +6408,8 @@
     {
      "id": "ny.frame.NY-R36.game",
      "status": "ready",
-     "source": "ny_oscar_lord_closeup.jpg",
-     "label": "ИИ-Лорд · Крупный портрет",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -6418,7 +6418,7 @@
      ],
      "n": 198,
      "image": {
-      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
       "height": 720
      }
@@ -6440,7 +6440,7 @@
       "question": "Внимание, вопрос. В каком роде одна сессия Клода обращалась к другой?",
       "answer": "В женском",
       "pictures": {
-       "back": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+       "back": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
        "context": "art-brief/r36blur-f239bd3e.webp",
        "question": "art-brief/question_panel-658be356.svg"
       }
@@ -6486,7 +6486,7 @@
      "status": "overlay",
      "source": "r36blur.webp",
      "label": "",
-     "under": "ИИ-Лорд · Крупный портрет",
+     "under": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -6509,8 +6509,8 @@
     {
      "id": "ny.frame.NY-R36-STORY",
      "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "source": "ny_oscar_lord_wide_crossed.jpg",
+     "label": "ИИ-Лорд · На троне, нога на ногу",
      "lines": [
       {
        "note": "",
@@ -6519,7 +6519,7 @@
      ],
      "n": 200,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
       "width": 1280,
       "height": 720
      }
@@ -6545,8 +6545,8 @@
     {
      "id": "ny.frame.NY-R36-STORY.cut2",
      "status": "ready",
-     "source": "ny_oscar_lord_cards.jpg",
-     "label": "ИИ-Лорд · С папкой ведущего",
+     "source": "ny_oscar_lord_wide_crossed.jpg",
+     "label": "ИИ-Лорд · На троне, нога на ногу",
      "lines": [
       {
        "note": "",
@@ -6555,7 +6555,7 @@
      ],
      "n": 202,
      "image": {
-      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
       "width": 1280,
       "height": 720
      }
@@ -8099,8 +8099,8 @@
     {
      "id": "OSCAR.NY-END-NEUTRAL.5.frame",
      "status": "ready",
-     "source": "ny_oscar_lord_med_crown.jpg",
-     "label": "ИИ-Лорд · Поправляет корону",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
      "lines": [
       {
        "note": "",
@@ -8109,7 +8109,7 @@
      ],
      "n": 280,
      "image": {
-      "file": "art-brief/ny_oscar_lord_med_crown-0a0db03c.webp",
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
       "height": 720
      }
@@ -8327,8 +8327,8 @@
     {
      "id": "OSCAR.NY-TOAST.9.frame",
      "status": "ready",
-     "source": "ny_oscar_lord_wide_mandarin.jpg",
-     "label": "ИИ-Лорд · Мандариновый антракт",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -8337,7 +8337,7 @@
      ],
      "n": 292,
      "image": {
-      "file": "art-brief/ny_oscar_lord_wide_mandarin-1538a6c7.webp",
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
       "height": 720
      }
@@ -8429,8 +8429,8 @@
     {
      "id": "OSCAR.NY-WISH.1.frame",
      "status": "ready",
-     "source": "ny_oscar_lord_closeup.jpg",
-     "label": "ИИ-Лорд · Крупный портрет",
+     "source": "ny_oscar_lord_med_accepted.jpg",
+     "label": "ИИ-Лорд · Ответ принят",
      "lines": [
       {
        "note": "",
@@ -8439,7 +8439,7 @@
      ],
      "n": 297,
      "image": {
-      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "file": "art-brief/ny_oscar_lord_med_accepted-056319ee.webp",
       "width": 1280,
       "height": 720
      }
