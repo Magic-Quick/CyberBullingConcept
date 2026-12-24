@@ -39112,6 +39112,40 @@
       "voice_id": "GquPFn9xormgmHaJ2KdN",
       "model_id": "eleven_multilingual_v2",
       "tts_text": "Это Евгений Рубин!"
+    },
+    "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda": {
+      "id": "OSCAR.NY-SCORE-3.1",
+      "text": "Итак, общий результат Playbox.",
+      "text_sha256": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "file": "media/interactive/new_year_2027/voice/a4b74eb9c08372d5e55d37f3.mp3",
+      "duration": 2.8735,
+      "words": [
+        {
+          "text": "Итак,",
+          "start": 0.0,
+          "end": 0.557
+        },
+        {
+          "text": "общий",
+          "start": 0.65,
+          "end": 1.033
+        },
+        {
+          "text": "результат",
+          "start": 1.057,
+          "end": 1.556
+        },
+        {
+          "text": "Playbox.",
+          "start": 1.614,
+          "end": 2.461
+        }
+      ],
+      "audio_sha256": "a21a4fdd3d8f41388916ca54766b44fc6c5141329146ed0d20b282f0d7a40b94",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Итак, общий результат Плейбокс.",
+      "cut_from": "media/interactive/new_year_2027/voice/86af8c5b5677d6e8feb94728.mp3"
     }
   }
 }

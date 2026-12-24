@@ -114,6 +114,16 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
     assert.equal(film.projectEnding(p,score,16),ending);
     assert.deepEqual(film.viewerTimeline(p,score).chapters.filter(c=>film.isEnding(c.id)).map(c=>c.id),[ending]);
   }
+  // Пропущенные вопросы не считаются: пять сыгранных — нужно три, весь набор — по-прежнему десять.
+  const scored=film.scoredStops(p),after=p.sequence.length;
+  const five=new Set(scored.slice(0,5).map(s=>s.id));
+  assert.equal(film.countedQuestions(p,five,after),5);
+  assert.equal(film.countedQuestions(p,new Set(),0),16);
+  assert.equal(film.countedQuestions(p,new Set(),after),16);
+  assert.equal(film.countedQuestions(p,new Set(scored.map(s=>s.id)),after),16);
+  const short=(score,total)=>film.viewerTimeline(p,score,undefined,undefined,total).chapters.map(c=>c.id).filter(id=>/^NY-(SCORE|END)-/.test(id)).map(id=>id.replace(/^NY-(SCORE-SHORT|END)-/,''));
+  assert.deepEqual([0,1,2,3,4,5].map(n=>short(n,5)),[['ZERO','BAD'],['LOW','BAD'],['NEAR','NEUTRAL'],['EXACT','GOOD'],['OVER','GOOD'],['FULL','GOOD']]);
+  assert.deepEqual([short(8,15),short(9,15),short(1,1)],[['NEAR','NEUTRAL'],['EXACT','GOOD'],['FULL','GOOD']]);
 });
 
 test('three questions keep their endings: all right, none, anything between',()=>{

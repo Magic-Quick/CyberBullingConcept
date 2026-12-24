@@ -1,4 +1,4 @@
-import type { Game, Project, Stop } from './model';
+import type { Game, Project, RouteNode, Stop, Verdict } from './model';
 import { groupLines, reactionCandidates } from './gameRound';
 import { sceneDuration, utteranceRanges } from './timeline';
 
@@ -56,6 +56,25 @@ export function questionStops(project: Project): Stop[] {
 /** Those with a right answer: their number is the top score. */
 export const scoredStops = (project: Project): Stop[] => questionStops(project).filter(s => !s.game.groups);
 
+/** The questions that count now: those behind the current place of the film only if they were answered. */
+export function countedQuestions(project: Project, played: Set<string>, route: number): number {
+  const all = scoredStops(project);
+  const counted = all.filter(s => played.has(s.id) || project.sequence.findIndex(n => n.kind === 'stop' && n.stopId === s.id) >= route);
+  return counted.length || all.length;
+}
+/** What the lord says about the score of a shortened game; undefined when all the questions count. */
+export function shortVerdict(project: Project, score: number, total: number): Verdict | undefined {
+  if (!project.shortAward || total >= scoredStops(project).length) return undefined;
+  const award = Math.ceil(total * project.shortAward.right / project.shortAward.of);
+  return score <= 0 ? 'ZERO' : score >= total ? 'FULL' : score === award ? 'EXACT' : score > award ? 'OVER' : score === award - 1 ? 'NEAR' : 'LOW';
+}
+/** Of the score readings only one is played. */
+export function isRouteSkipped(project: Project, node: RouteNode, score: number, total: number): boolean {
+  if (node.kind !== 'scene') return false;
+  const verdict = shortVerdict(project, score, total);
+  return node.scoreFor !== undefined && (verdict !== undefined || node.scoreFor !== score) || node.verdictFor !== undefined && node.verdictFor !== verdict;
+}
+
 /** The share of right answers for the good and the bad ending; anything between is neutral. Change it only here.
  *  Two endings without the neutral one: the same share twice, { GOOD: .5, BAD: .5 } — a half and more is good. */
 const ENDING_SHARE = { GOOD: 1, BAD: 0 };
@@ -64,6 +83,8 @@ export function newYearEnding(score: number, total: number, shares = ENDING_SHAR
   return 'NY-END-' + (share >= shares.GOOD ? 'GOOD' : share <= shares.BAD ? 'BAD' : 'NEUTRAL');
 }
 export function projectEnding(project: Project, score: number, total: number) {
+  const verdict = shortVerdict(project, score, total);
+  if (verdict) return 'NY-END-' + (verdict === 'NEAR' ? 'NEUTRAL' : verdict === 'ZERO' || verdict === 'LOW' ? 'BAD' : 'GOOD');
   if (score === project.nearMissScore) return 'NY-END-NEUTRAL';
   const target = project.awardShare;
   return newYearEnding(score, total, target === undefined ? undefined : { GOOD: target, BAD: target });
@@ -72,9 +93,9 @@ export const isEnding = (sceneId?: string) => Boolean(sceneId?.startsWith('NY-EN
 
 /** Viewer chapters group a stop, its continuation and its room without changing playback order. */
 
-export function viewerTimeline(project: Project, score = 0, previewEnding?: string, comments = (stop: Stop) => plannedComments(project, stop)) {
+export function viewerTimeline(project: Project, score = 0, previewEnding?: string, comments = (stop: Stop) => plannedComments(project, stop), total = scoredStops(project).length) {
   const chapters: ViewerChapter[] = [], routeStarts: number[] = [], routeDurations: number[] = [];
-  const earned = previewEnding ?? projectEnding(project, score, scoredStops(project).length);
+  const earned = previewEnding ?? projectEnding(project, score, total);
   let questionNumber = 0;
   let cursor = 0, group: ViewerChapter | undefined;
   for (const route of project.sequence) {
@@ -100,7 +121,7 @@ export function viewerTimeline(project: Project, score = 0, previewEnding?: stri
       cursor += duration;
       continue;
     }
-    if (route.scoreFor !== undefined && route.scoreFor !== score) {
+    if (isRouteSkipped(project, route, score, total)) {
       routeDurations.push(0);
       continue;
     }

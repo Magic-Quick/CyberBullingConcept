@@ -32,6 +32,8 @@ p.title = 'Новогодний Оскар Playbox';
 const SCORED = 16, AWARD = 10;
 p.awardShare = AWARD/SCORED;
 p.nearMissScore = AWARD-1;
+// Skipped questions do not count: three of five take the Oscar when only the first game was played.
+p.shortAward = {right:3,of:5};
 // The audience reads the button labels; record_oscar_voice.py knows how they are pronounced.
 for (const {game} of p.stops) {
   const options = p.utterances.find(u=>game.introIds.includes(u.id) && u.id.endsWith('.ВАРИАНТЫ'));
@@ -250,6 +252,18 @@ scene(portraitId,'Портрет студии',[
   [lordCloseup,'Я думал, соберу статистику и наконец вас пойму. Не помогло.'],
 
 ]);
+// With skipped questions the number is not read aloud: the Lord comments on the result right away.
+for (const [verdictFor,score] of [['ZERO',0],['LOW',1],['NEAR',AWARD-1],['EXACT',AWARD],['OVER',AWARD+1],['FULL',SCORED]]) {
+  const id = 'NY-SCORE-SHORT-'+verdictFor, entry = {id,kind:'verdict'};
+  scenes.set(id,entry);
+  p.scenes.push(entry);
+  scene(id,'Итоги вечера',[
+    [lordCloseup,'Итак, общий результат Playbox.'],
+    [lordEyes,comments.find(([from])=>from===score)[1]],
+    [lordCards,'Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?'],
+  ]);
+  results.push({kind:'scene',sceneId:id,verdictFor});
+}
 p.sequence.splice(beforeAward,0,...results);
 const firstScored = p.stops.find(s=>!s.game.groups);
 const finalBlock = p.sequence.findIndex(n=>n.kind==='stop' && n.stopId===firstScored?.id);

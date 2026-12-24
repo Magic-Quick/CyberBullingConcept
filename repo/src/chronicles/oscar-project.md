@@ -1488,6 +1488,78 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
 Я думал, соберу статистику и наконец вас пойму. Не помогло.
 [КОНЕЦ РЕПЛИКИ]
 
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-ZERO.1]
+Итак, общий результат Playbox.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-ZERO.2]
+У меня один вопрос к отделу кадров. На собеседовании вы им тоже сами подсказывали?
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-ZERO.3]
+Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-LOW.1]
+Итак, общий результат Playbox.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-LOW.2]
+Больше половины вопросов были про вас — и вы всё равно ничего не выдали. Вот это я понимаю, режим секретности.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-LOW.3]
+Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-NEAR.1]
+Итак, общий результат Playbox.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-NEAR.2]
+Одного не хватило. Слышу, как по всему залу пошло «а я ведь говорил». Ну вот сейчас-то вы все, блядь, знатоки.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-NEAR.3]
+Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-EXACT.1]
+Итак, общий результат Playbox.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-EXACT.2]
+Ровно столько, сколько было в техническом задании. Ещё полбалла — и пришлось бы объяснять, за чей счёт.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-EXACT.3]
+Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-OVER.1]
+Итак, общий результат Playbox.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-OVER.2]
+Больше, чем просили. Клиенту только не показывайте. Он решит, что так можно всегда.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-OVER.3]
+Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-FULL.1]
+Итак, общий результат Playbox.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-FULL.2]
+Проверил, кто голосовал. Проверил, кто писал вопросы. Теперь проверяю, кто дал вам доступ к моему конверту.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-SCORE-SHORT-FULL.3]
+Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?
+[КОНЕЦ РЕПЛИКИ]
+
 [ГОЛОС ЛОРДА OSCAR.NY-MEM-1.1]
 Раз уж вспомнили уходящий год — я поднял архив пятничных прожарок.
 [КОНЕЦ РЕПЛИКИ]
@@ -3662,6 +3734,13 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "path": "media/interactive/new_year_2027/voice/442c2ad8b7c8a97628842677.mp3",
       "duration": 4.5047,
       "sha256": "bb9ae6e54867d29303fed385dc21e868d5e07d2c5f214088dc8e4b4afc9fee66"
+    },
+    {
+      "id": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "kind": "audio",
+      "path": "media/interactive/new_year_2027/voice/a4b74eb9c08372d5e55d37f3.mp3",
+      "duration": 2.8735,
+      "sha256": "a21a4fdd3d8f41388916ca54766b44fc6c5141329146ed0d20b282f0d7a40b94"
     },
     {
       "id": "audio:ny.07740058176f457c8d3718ee",
@@ -37203,6 +37282,1106 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       ]
     },
     {
+      "id": "OSCAR.NY-SCORE-SHORT-ZERO.1",
+      "speakerId": "lord",
+      "duration": 2.8735,
+      "textHash": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "audioAssetId": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "audioTextHash": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "words": [
+        {
+          "text": "Итак,",
+          "start": 0,
+          "end": 0.557
+        },
+        {
+          "text": "общий",
+          "start": 0.65,
+          "end": 1.033
+        },
+        {
+          "text": "результат",
+          "start": 1.057,
+          "end": 1.556
+        },
+        {
+          "text": "Playbox.",
+          "start": 1.614,
+          "end": 2.461
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-ZERO.2",
+      "speakerId": "lord",
+      "duration": 5.4335,
+      "textHash": "d88fd5587fdf7216abdaa39d824800ed98576516b3e9575124c47b41f8b4f44e",
+      "audioAssetId": "audio:ny.d88fd5587fdf7216abdaa39d",
+      "audioTextHash": "d88fd5587fdf7216abdaa39d824800ed98576516b3e9575124c47b41f8b4f44e",
+      "words": [
+        {
+          "text": "У",
+          "start": 0,
+          "end": 0.081
+        },
+        {
+          "text": "меня",
+          "start": 0.139,
+          "end": 0.325
+        },
+        {
+          "text": "один",
+          "start": 0.36,
+          "end": 0.569
+        },
+        {
+          "text": "вопрос",
+          "start": 0.615,
+          "end": 0.929
+        },
+        {
+          "text": "к",
+          "start": 0.998,
+          "end": 1.022
+        },
+        {
+          "text": "отделу",
+          "start": 1.08,
+          "end": 1.382
+        },
+        {
+          "text": "кадров.",
+          "start": 1.428,
+          "end": 1.997
+        },
+        {
+          "text": "На",
+          "start": 2.276,
+          "end": 2.392
+        },
+        {
+          "text": "собеседовании",
+          "start": 2.438,
+          "end": 3.216
+        },
+        {
+          "text": "вы",
+          "start": 3.262,
+          "end": 3.344
+        },
+        {
+          "text": "им",
+          "start": 3.367,
+          "end": 3.437
+        },
+        {
+          "text": "тоже",
+          "start": 3.506,
+          "end": 3.785
+        },
+        {
+          "text": "сами",
+          "start": 3.843,
+          "end": 4.11
+        },
+        {
+          "text": "подсказывали?",
+          "start": 4.156,
+          "end": 5.433
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-ZERO.3",
+      "speakerId": "lord",
+      "duration": 5.7121,
+      "textHash": "2a8ff805c8fb8be741be79fab9ae3d6c1618fee8605f1bc651f84e04a9e58e6b",
+      "audioAssetId": "audio:ny.2a8ff805c8fb8be741be79fa",
+      "audioTextHash": "2a8ff805c8fb8be741be79fab9ae3d6c1618fee8605f1bc651f84e04a9e58e6b",
+      "words": [
+        {
+          "text": "Конверт,",
+          "start": 0,
+          "end": 0.604
+        },
+        {
+          "text": "пожалуйста.",
+          "start": 0.639,
+          "end": 1.533
+        },
+        {
+          "text": "Кто",
+          "start": 1.858,
+          "end": 2.09
+        },
+        {
+          "text": "оставил",
+          "start": 2.148,
+          "end": 2.531
+        },
+        {
+          "text": "на",
+          "start": 2.589,
+          "end": 2.647
+        },
+        {
+          "text": "нём",
+          "start": 2.682,
+          "end": 2.844
+        },
+        {
+          "text": "комментарий",
+          "start": 2.902,
+          "end": 3.518
+        },
+        {
+          "text": "«можно",
+          "start": 3.646,
+          "end": 4.4
+        },
+        {
+          "text": "ещё",
+          "start": 4.435,
+          "end": 4.772
+        },
+        {
+          "text": "вариант»?",
+          "start": 4.865,
+          "end": 5.712
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-LOW.1",
+      "speakerId": "lord",
+      "duration": 2.8735,
+      "textHash": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "audioAssetId": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "audioTextHash": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "words": [
+        {
+          "text": "Итак,",
+          "start": 0,
+          "end": 0.557
+        },
+        {
+          "text": "общий",
+          "start": 0.65,
+          "end": 1.033
+        },
+        {
+          "text": "результат",
+          "start": 1.057,
+          "end": 1.556
+        },
+        {
+          "text": "Playbox.",
+          "start": 1.614,
+          "end": 2.461
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-LOW.2",
+      "speakerId": "lord",
+      "duration": 8.5449,
+      "textHash": "ca1aa0e033100456bc3913ab05f9f1fd3988b81e9411beb7f34ddaff3325aa3d",
+      "audioAssetId": "audio:ny.ca1aa0e033100456bc3913ab",
+      "audioTextHash": "ca1aa0e033100456bc3913ab05f9f1fd3988b81e9411beb7f34ddaff3325aa3d",
+      "words": [
+        {
+          "text": "Больше",
+          "start": 0,
+          "end": 0.476
+        },
+        {
+          "text": "половины",
+          "start": 0.522,
+          "end": 0.998
+        },
+        {
+          "text": "вопросов",
+          "start": 1.033,
+          "end": 1.579
+        },
+        {
+          "text": "были",
+          "start": 1.637,
+          "end": 1.846
+        },
+        {
+          "text": "про",
+          "start": 1.892,
+          "end": 2.032
+        },
+        {
+          "text": "вас",
+          "start": 2.09,
+          "end": 2.334
+        },
+        {
+          "text": "—",
+          "start": 2.403,
+          "end": 2.589
+        },
+        {
+          "text": "и",
+          "start": 2.612,
+          "end": 2.694
+        },
+        {
+          "text": "вы",
+          "start": 2.752,
+          "end": 2.868
+        },
+        {
+          "text": "всё",
+          "start": 2.926,
+          "end": 3.088
+        },
+        {
+          "text": "равно",
+          "start": 3.146,
+          "end": 3.46
+        },
+        {
+          "text": "ничего",
+          "start": 3.518,
+          "end": 4.063
+        },
+        {
+          "text": "не",
+          "start": 4.133,
+          "end": 4.226
+        },
+        {
+          "text": "выдали.",
+          "start": 4.272,
+          "end": 4.911
+        },
+        {
+          "text": "Вот",
+          "start": 5.19,
+          "end": 5.422
+        },
+        {
+          "text": "это",
+          "start": 5.538,
+          "end": 5.631
+        },
+        {
+          "text": "я",
+          "start": 5.7,
+          "end": 5.747
+        },
+        {
+          "text": "понимаю,",
+          "start": 5.805,
+          "end": 6.49
+        },
+        {
+          "text": "режим",
+          "start": 6.734,
+          "end": 7.198
+        },
+        {
+          "text": "секретности.",
+          "start": 7.268,
+          "end": 8.545
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-LOW.3",
+      "speakerId": "lord",
+      "duration": 5.7121,
+      "textHash": "2a8ff805c8fb8be741be79fab9ae3d6c1618fee8605f1bc651f84e04a9e58e6b",
+      "audioAssetId": "audio:ny.2a8ff805c8fb8be741be79fa",
+      "audioTextHash": "2a8ff805c8fb8be741be79fab9ae3d6c1618fee8605f1bc651f84e04a9e58e6b",
+      "words": [
+        {
+          "text": "Конверт,",
+          "start": 0,
+          "end": 0.604
+        },
+        {
+          "text": "пожалуйста.",
+          "start": 0.639,
+          "end": 1.533
+        },
+        {
+          "text": "Кто",
+          "start": 1.858,
+          "end": 2.09
+        },
+        {
+          "text": "оставил",
+          "start": 2.148,
+          "end": 2.531
+        },
+        {
+          "text": "на",
+          "start": 2.589,
+          "end": 2.647
+        },
+        {
+          "text": "нём",
+          "start": 2.682,
+          "end": 2.844
+        },
+        {
+          "text": "комментарий",
+          "start": 2.902,
+          "end": 3.518
+        },
+        {
+          "text": "«можно",
+          "start": 3.646,
+          "end": 4.4
+        },
+        {
+          "text": "ещё",
+          "start": 4.435,
+          "end": 4.772
+        },
+        {
+          "text": "вариант»?",
+          "start": 4.865,
+          "end": 5.712
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-NEAR.1",
+      "speakerId": "lord",
+      "duration": 2.8735,
+      "textHash": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "audioAssetId": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "audioTextHash": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "words": [
+        {
+          "text": "Итак,",
+          "start": 0,
+          "end": 0.557
+        },
+        {
+          "text": "общий",
+          "start": 0.65,
+          "end": 1.033
+        },
+        {
+          "text": "результат",
+          "start": 1.057,
+          "end": 1.556
+        },
+        {
+          "text": "Playbox.",
+          "start": 1.614,
+          "end": 2.461
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-NEAR.2",
+      "speakerId": "lord",
+      "duration": 8.4521,
+      "textHash": "1c547671aa960af966f6ed316cdca466f5184bdc40ffb7efe24f4c3d43fc456c",
+      "audioAssetId": "audio:ny.1c547671aa960af966f6ed31",
+      "audioTextHash": "1c547671aa960af966f6ed316cdca466f5184bdc40ffb7efe24f4c3d43fc456c",
+      "words": [
+        {
+          "text": "Одного",
+          "start": 0,
+          "end": 0.441
+        },
+        {
+          "text": "не",
+          "start": 0.488,
+          "end": 0.557
+        },
+        {
+          "text": "хватило.",
+          "start": 0.615,
+          "end": 1.324
+        },
+        {
+          "text": "Слышу,",
+          "start": 1.451,
+          "end": 1.904
+        },
+        {
+          "text": "как",
+          "start": 1.927,
+          "end": 2.067
+        },
+        {
+          "text": "по",
+          "start": 2.125,
+          "end": 2.194
+        },
+        {
+          "text": "всему",
+          "start": 2.218,
+          "end": 2.508
+        },
+        {
+          "text": "залу",
+          "start": 2.577,
+          "end": 2.821
+        },
+        {
+          "text": "пошло",
+          "start": 2.868,
+          "end": 3.309
+        },
+        {
+          "text": "«а",
+          "start": 3.46,
+          "end": 3.785
+        },
+        {
+          "text": "я",
+          "start": 3.901,
+          "end": 3.947
+        },
+        {
+          "text": "ведь",
+          "start": 4.005,
+          "end": 4.168
+        },
+        {
+          "text": "говорил».",
+          "start": 4.214,
+          "end": 4.981
+        },
+        {
+          "text": "Ну",
+          "start": 5.132,
+          "end": 5.259
+        },
+        {
+          "text": "вот",
+          "start": 5.306,
+          "end": 5.433
+        },
+        {
+          "text": "сейчас-то",
+          "start": 5.48,
+          "end": 5.979
+        },
+        {
+          "text": "вы",
+          "start": 6.026,
+          "end": 6.118
+        },
+        {
+          "text": "все,",
+          "start": 6.165,
+          "end": 6.397
+        },
+        {
+          "text": "блядь,",
+          "start": 6.432,
+          "end": 6.699
+        },
+        {
+          "text": "знатоки.",
+          "start": 6.722,
+          "end": 8.452
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-NEAR.3",
+      "speakerId": "lord",
+      "duration": 5.7121,
+      "textHash": "2a8ff805c8fb8be741be79fab9ae3d6c1618fee8605f1bc651f84e04a9e58e6b",
+      "audioAssetId": "audio:ny.2a8ff805c8fb8be741be79fa",
+      "audioTextHash": "2a8ff805c8fb8be741be79fab9ae3d6c1618fee8605f1bc651f84e04a9e58e6b",
+      "words": [
+        {
+          "text": "Конверт,",
+          "start": 0,
+          "end": 0.604
+        },
+        {
+          "text": "пожалуйста.",
+          "start": 0.639,
+          "end": 1.533
+        },
+        {
+          "text": "Кто",
+          "start": 1.858,
+          "end": 2.09
+        },
+        {
+          "text": "оставил",
+          "start": 2.148,
+          "end": 2.531
+        },
+        {
+          "text": "на",
+          "start": 2.589,
+          "end": 2.647
+        },
+        {
+          "text": "нём",
+          "start": 2.682,
+          "end": 2.844
+        },
+        {
+          "text": "комментарий",
+          "start": 2.902,
+          "end": 3.518
+        },
+        {
+          "text": "«можно",
+          "start": 3.646,
+          "end": 4.4
+        },
+        {
+          "text": "ещё",
+          "start": 4.435,
+          "end": 4.772
+        },
+        {
+          "text": "вариант»?",
+          "start": 4.865,
+          "end": 5.712
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-EXACT.1",
+      "speakerId": "lord",
+      "duration": 2.8735,
+      "textHash": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "audioAssetId": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "audioTextHash": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "words": [
+        {
+          "text": "Итак,",
+          "start": 0,
+          "end": 0.557
+        },
+        {
+          "text": "общий",
+          "start": 0.65,
+          "end": 1.033
+        },
+        {
+          "text": "результат",
+          "start": 1.057,
+          "end": 1.556
+        },
+        {
+          "text": "Playbox.",
+          "start": 1.614,
+          "end": 2.461
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-EXACT.2",
+      "speakerId": "lord",
+      "duration": 8.1734,
+      "textHash": "6579e62cde63770cc329c83691378fca3577447c7917fec34e37f74a3611c287",
+      "audioAssetId": "audio:ny.6579e62cde63770cc329c836",
+      "audioTextHash": "6579e62cde63770cc329c83691378fca3577447c7917fec34e37f74a3611c287",
+      "words": [
+        {
+          "text": "Ровно",
+          "start": 0,
+          "end": 0.488
+        },
+        {
+          "text": "столько,",
+          "start": 0.534,
+          "end": 1.022
+        },
+        {
+          "text": "сколько",
+          "start": 1.08,
+          "end": 1.416
+        },
+        {
+          "text": "было",
+          "start": 1.451,
+          "end": 1.625
+        },
+        {
+          "text": "в",
+          "start": 1.649,
+          "end": 1.672
+        },
+        {
+          "text": "техническом",
+          "start": 1.73,
+          "end": 2.334
+        },
+        {
+          "text": "задании.",
+          "start": 2.392,
+          "end": 3.193
+        },
+        {
+          "text": "Ещё",
+          "start": 3.634,
+          "end": 4.005
+        },
+        {
+          "text": "полбалла",
+          "start": 4.075,
+          "end": 4.69
+        },
+        {
+          "text": "—",
+          "start": 4.807,
+          "end": 4.946
+        },
+        {
+          "text": "и",
+          "start": 5.12,
+          "end": 5.201
+        },
+        {
+          "text": "пришлось",
+          "start": 5.271,
+          "end": 5.7
+        },
+        {
+          "text": "бы",
+          "start": 5.747,
+          "end": 5.817
+        },
+        {
+          "text": "объяснять,",
+          "start": 5.84,
+          "end": 6.327
+        },
+        {
+          "text": "за",
+          "start": 6.351,
+          "end": 6.455
+        },
+        {
+          "text": "чей",
+          "start": 6.513,
+          "end": 6.734
+        },
+        {
+          "text": "счёт.",
+          "start": 6.792,
+          "end": 8.173
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-EXACT.3",
+      "speakerId": "lord",
+      "duration": 5.7121,
+      "textHash": "2a8ff805c8fb8be741be79fab9ae3d6c1618fee8605f1bc651f84e04a9e58e6b",
+      "audioAssetId": "audio:ny.2a8ff805c8fb8be741be79fa",
+      "audioTextHash": "2a8ff805c8fb8be741be79fab9ae3d6c1618fee8605f1bc651f84e04a9e58e6b",
+      "words": [
+        {
+          "text": "Конверт,",
+          "start": 0,
+          "end": 0.604
+        },
+        {
+          "text": "пожалуйста.",
+          "start": 0.639,
+          "end": 1.533
+        },
+        {
+          "text": "Кто",
+          "start": 1.858,
+          "end": 2.09
+        },
+        {
+          "text": "оставил",
+          "start": 2.148,
+          "end": 2.531
+        },
+        {
+          "text": "на",
+          "start": 2.589,
+          "end": 2.647
+        },
+        {
+          "text": "нём",
+          "start": 2.682,
+          "end": 2.844
+        },
+        {
+          "text": "комментарий",
+          "start": 2.902,
+          "end": 3.518
+        },
+        {
+          "text": "«можно",
+          "start": 3.646,
+          "end": 4.4
+        },
+        {
+          "text": "ещё",
+          "start": 4.435,
+          "end": 4.772
+        },
+        {
+          "text": "вариант»?",
+          "start": 4.865,
+          "end": 5.712
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-OVER.1",
+      "speakerId": "lord",
+      "duration": 2.8735,
+      "textHash": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "audioAssetId": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "audioTextHash": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "words": [
+        {
+          "text": "Итак,",
+          "start": 0,
+          "end": 0.557
+        },
+        {
+          "text": "общий",
+          "start": 0.65,
+          "end": 1.033
+        },
+        {
+          "text": "результат",
+          "start": 1.057,
+          "end": 1.556
+        },
+        {
+          "text": "Playbox.",
+          "start": 1.614,
+          "end": 2.461
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-OVER.2",
+      "speakerId": "lord",
+      "duration": 6.0372,
+      "textHash": "283c26a2dc0e6d513adcbd728a2d117986bfd400f2eeb752c0f086458b132f80",
+      "audioAssetId": "audio:ny.283c26a2dc0e6d513adcbd72",
+      "audioTextHash": "283c26a2dc0e6d513adcbd728a2d117986bfd400f2eeb752c0f086458b132f80",
+      "words": [
+        {
+          "text": "Больше,",
+          "start": 0,
+          "end": 0.441
+        },
+        {
+          "text": "чем",
+          "start": 0.464,
+          "end": 0.639
+        },
+        {
+          "text": "просили.",
+          "start": 0.685,
+          "end": 1.3
+        },
+        {
+          "text": "Клиенту",
+          "start": 1.416,
+          "end": 1.962
+        },
+        {
+          "text": "только",
+          "start": 2.009,
+          "end": 2.264
+        },
+        {
+          "text": "не",
+          "start": 2.31,
+          "end": 2.38
+        },
+        {
+          "text": "показывайте.",
+          "start": 2.426,
+          "end": 3.379
+        },
+        {
+          "text": "Он",
+          "start": 3.587,
+          "end": 3.785
+        },
+        {
+          "text": "решит,",
+          "start": 3.843,
+          "end": 4.145
+        },
+        {
+          "text": "что",
+          "start": 4.18,
+          "end": 4.342
+        },
+        {
+          "text": "так",
+          "start": 4.423,
+          "end": 4.609
+        },
+        {
+          "text": "можно",
+          "start": 4.69,
+          "end": 4.992
+        },
+        {
+          "text": "всегда.",
+          "start": 5.027,
+          "end": 6.037
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-OVER.3",
+      "speakerId": "lord",
+      "duration": 5.7121,
+      "textHash": "2a8ff805c8fb8be741be79fab9ae3d6c1618fee8605f1bc651f84e04a9e58e6b",
+      "audioAssetId": "audio:ny.2a8ff805c8fb8be741be79fa",
+      "audioTextHash": "2a8ff805c8fb8be741be79fab9ae3d6c1618fee8605f1bc651f84e04a9e58e6b",
+      "words": [
+        {
+          "text": "Конверт,",
+          "start": 0,
+          "end": 0.604
+        },
+        {
+          "text": "пожалуйста.",
+          "start": 0.639,
+          "end": 1.533
+        },
+        {
+          "text": "Кто",
+          "start": 1.858,
+          "end": 2.09
+        },
+        {
+          "text": "оставил",
+          "start": 2.148,
+          "end": 2.531
+        },
+        {
+          "text": "на",
+          "start": 2.589,
+          "end": 2.647
+        },
+        {
+          "text": "нём",
+          "start": 2.682,
+          "end": 2.844
+        },
+        {
+          "text": "комментарий",
+          "start": 2.902,
+          "end": 3.518
+        },
+        {
+          "text": "«можно",
+          "start": 3.646,
+          "end": 4.4
+        },
+        {
+          "text": "ещё",
+          "start": 4.435,
+          "end": 4.772
+        },
+        {
+          "text": "вариант»?",
+          "start": 4.865,
+          "end": 5.712
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-FULL.1",
+      "speakerId": "lord",
+      "duration": 2.8735,
+      "textHash": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "audioAssetId": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "audioTextHash": "a4b74eb9c08372d5e55d37f30e6a8612d49a7801aa5ae424157bf7880a23fbda",
+      "words": [
+        {
+          "text": "Итак,",
+          "start": 0,
+          "end": 0.557
+        },
+        {
+          "text": "общий",
+          "start": 0.65,
+          "end": 1.033
+        },
+        {
+          "text": "результат",
+          "start": 1.057,
+          "end": 1.556
+        },
+        {
+          "text": "Playbox.",
+          "start": 1.614,
+          "end": 2.461
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-FULL.2",
+      "speakerId": "lord",
+      "duration": 7.8019,
+      "textHash": "c41d8817d641722ab625e6150a84dbb61ec2919b3f038763d5022a621b8e83a2",
+      "audioAssetId": "audio:ny.c41d8817d641722ab625e615",
+      "audioTextHash": "c41d8817d641722ab625e6150a84dbb61ec2919b3f038763d5022a621b8e83a2",
+      "words": [
+        {
+          "text": "Проверил,",
+          "start": 0,
+          "end": 0.627
+        },
+        {
+          "text": "кто",
+          "start": 0.65,
+          "end": 0.836
+        },
+        {
+          "text": "голосовал.",
+          "start": 0.906,
+          "end": 1.695
+        },
+        {
+          "text": "Проверил,",
+          "start": 1.869,
+          "end": 2.461
+        },
+        {
+          "text": "кто",
+          "start": 2.485,
+          "end": 2.67
+        },
+        {
+          "text": "писал",
+          "start": 2.74,
+          "end": 3.088
+        },
+        {
+          "text": "вопросы.",
+          "start": 3.158,
+          "end": 3.866
+        },
+        {
+          "text": "Теперь",
+          "start": 4.017,
+          "end": 4.412
+        },
+        {
+          "text": "проверяю,",
+          "start": 4.435,
+          "end": 4.911
+        },
+        {
+          "text": "кто",
+          "start": 4.946,
+          "end": 5.132
+        },
+        {
+          "text": "дал",
+          "start": 5.213,
+          "end": 5.387
+        },
+        {
+          "text": "вам",
+          "start": 5.445,
+          "end": 5.584
+        },
+        {
+          "text": "доступ",
+          "start": 5.654,
+          "end": 6.037
+        },
+        {
+          "text": "к",
+          "start": 6.118,
+          "end": 6.142
+        },
+        {
+          "text": "моему",
+          "start": 6.223,
+          "end": 6.525
+        },
+        {
+          "text": "конверту.",
+          "start": 6.583,
+          "end": 7.802
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-FULL.3",
+      "speakerId": "lord",
+      "duration": 5.7121,
+      "textHash": "2a8ff805c8fb8be741be79fab9ae3d6c1618fee8605f1bc651f84e04a9e58e6b",
+      "audioAssetId": "audio:ny.2a8ff805c8fb8be741be79fa",
+      "audioTextHash": "2a8ff805c8fb8be741be79fab9ae3d6c1618fee8605f1bc651f84e04a9e58e6b",
+      "words": [
+        {
+          "text": "Конверт,",
+          "start": 0,
+          "end": 0.604
+        },
+        {
+          "text": "пожалуйста.",
+          "start": 0.639,
+          "end": 1.533
+        },
+        {
+          "text": "Кто",
+          "start": 1.858,
+          "end": 2.09
+        },
+        {
+          "text": "оставил",
+          "start": 2.148,
+          "end": 2.531
+        },
+        {
+          "text": "на",
+          "start": 2.589,
+          "end": 2.647
+        },
+        {
+          "text": "нём",
+          "start": 2.682,
+          "end": 2.844
+        },
+        {
+          "text": "комментарий",
+          "start": 2.902,
+          "end": 3.518
+        },
+        {
+          "text": "«можно",
+          "start": 3.646,
+          "end": 4.4
+        },
+        {
+          "text": "ещё",
+          "start": 4.435,
+          "end": 4.772
+        },
+        {
+          "text": "вариант»?",
+          "start": 4.865,
+          "end": 5.712
+        }
+      ]
+    },
+    {
       "id": "OSCAR.NY-MEM-1.1",
       "speakerId": "lord",
       "duration": 8.7771,
@@ -46134,6 +47313,72 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "OSCAR.NY-PORTRAIT.3"
       ],
       "duration": 14.1642
+    },
+    {
+      "id": "NY-SCORE-SHORT-ZERO",
+      "kind": "verdict",
+      "title": "Итоги вечера",
+      "utteranceIds": [
+        "OSCAR.NY-SCORE-SHORT-ZERO.1",
+        "OSCAR.NY-SCORE-SHORT-ZERO.2",
+        "OSCAR.NY-SCORE-SHORT-ZERO.3"
+      ],
+      "duration": 14.019100000000002
+    },
+    {
+      "id": "NY-SCORE-SHORT-LOW",
+      "kind": "verdict",
+      "title": "Итоги вечера",
+      "utteranceIds": [
+        "OSCAR.NY-SCORE-SHORT-LOW.1",
+        "OSCAR.NY-SCORE-SHORT-LOW.2",
+        "OSCAR.NY-SCORE-SHORT-LOW.3"
+      ],
+      "duration": 17.1305
+    },
+    {
+      "id": "NY-SCORE-SHORT-NEAR",
+      "kind": "verdict",
+      "title": "Итоги вечера",
+      "utteranceIds": [
+        "OSCAR.NY-SCORE-SHORT-NEAR.1",
+        "OSCAR.NY-SCORE-SHORT-NEAR.2",
+        "OSCAR.NY-SCORE-SHORT-NEAR.3"
+      ],
+      "duration": 17.0377
+    },
+    {
+      "id": "NY-SCORE-SHORT-EXACT",
+      "kind": "verdict",
+      "title": "Итоги вечера",
+      "utteranceIds": [
+        "OSCAR.NY-SCORE-SHORT-EXACT.1",
+        "OSCAR.NY-SCORE-SHORT-EXACT.2",
+        "OSCAR.NY-SCORE-SHORT-EXACT.3"
+      ],
+      "duration": 16.759
+    },
+    {
+      "id": "NY-SCORE-SHORT-OVER",
+      "kind": "verdict",
+      "title": "Итоги вечера",
+      "utteranceIds": [
+        "OSCAR.NY-SCORE-SHORT-OVER.1",
+        "OSCAR.NY-SCORE-SHORT-OVER.2",
+        "OSCAR.NY-SCORE-SHORT-OVER.3"
+      ],
+      "duration": 14.622800000000002
+    },
+    {
+      "id": "NY-SCORE-SHORT-FULL",
+      "kind": "verdict",
+      "title": "Итоги вечера",
+      "utteranceIds": [
+        "OSCAR.NY-SCORE-SHORT-FULL.1",
+        "OSCAR.NY-SCORE-SHORT-FULL.2",
+        "OSCAR.NY-SCORE-SHORT-FULL.3"
+      ],
+      "duration": 16.3875
     },
     {
       "id": "NY-MEM-1",
@@ -66802,6 +68047,930 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "voiceDuck": 0.35
     },
     {
+      "id": "OSCAR.NY-SCORE-SHORT-ZERO.1.frame",
+      "sceneId": "NY-SCORE-SHORT-ZERO",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_closeup",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-ZERO.1.voice",
+      "sceneId": "NY-SCORE-SHORT-ZERO",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-ZERO.1",
+      "assetId": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-ZERO.1.subtitle",
+      "sceneId": "NY-SCORE-SHORT-ZERO",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-ZERO.1",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-ZERO.1",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-ZERO.1",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-ZERO.2.frame",
+      "sceneId": "NY-SCORE-SHORT-ZERO",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_eyes",
+      "start": {
+        "type": "scene",
+        "offset": 2.8735
+      },
+      "duration": 5.4335
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-ZERO.2.voice",
+      "sceneId": "NY-SCORE-SHORT-ZERO",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-ZERO.2",
+      "assetId": "audio:ny.d88fd5587fdf7216abdaa39d",
+      "start": {
+        "type": "scene",
+        "offset": 2.8735
+      },
+      "duration": 5.4335
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-ZERO.2.subtitle",
+      "sceneId": "NY-SCORE-SHORT-ZERO",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-ZERO.2",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-ZERO.2",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-ZERO.2",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 5.4335
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-ZERO.3.frame",
+      "sceneId": "NY-SCORE-SHORT-ZERO",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_cards",
+      "start": {
+        "type": "scene",
+        "offset": 8.307
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-ZERO.3.voice",
+      "sceneId": "NY-SCORE-SHORT-ZERO",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-ZERO.3",
+      "assetId": "audio:ny.2a8ff805c8fb8be741be79fa",
+      "start": {
+        "type": "scene",
+        "offset": 8.307
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-ZERO.3.subtitle",
+      "sceneId": "NY-SCORE-SHORT-ZERO",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-ZERO.3",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-ZERO.3",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-ZERO.3",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "oscar.music.NY-SCORE-SHORT-ZERO",
+      "sceneId": "NY-SCORE-SHORT-ZERO",
+      "kind": "audio",
+      "trackId": "A2",
+      "assetId": "audio:ny.jingle-melodic-2",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 14.019100000000002,
+      "loop": true,
+      "gain": 0.28,
+      "fadeIn": 0.5,
+      "fadeOut": 1,
+      "sourceIn": 0,
+      "sourceOut": 125.23,
+      "voiceDuck": 0.35
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-LOW.1.frame",
+      "sceneId": "NY-SCORE-SHORT-LOW",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_closeup",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-LOW.1.voice",
+      "sceneId": "NY-SCORE-SHORT-LOW",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-LOW.1",
+      "assetId": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-LOW.1.subtitle",
+      "sceneId": "NY-SCORE-SHORT-LOW",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-LOW.1",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-LOW.1",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-LOW.1",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-LOW.2.frame",
+      "sceneId": "NY-SCORE-SHORT-LOW",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_eyes",
+      "start": {
+        "type": "scene",
+        "offset": 2.8735
+      },
+      "duration": 8.5449
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-LOW.2.voice",
+      "sceneId": "NY-SCORE-SHORT-LOW",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-LOW.2",
+      "assetId": "audio:ny.ca1aa0e033100456bc3913ab",
+      "start": {
+        "type": "scene",
+        "offset": 2.8735
+      },
+      "duration": 8.5449
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-LOW.2.subtitle",
+      "sceneId": "NY-SCORE-SHORT-LOW",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-LOW.2",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-LOW.2",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-LOW.2",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 8.5449
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-LOW.3.frame",
+      "sceneId": "NY-SCORE-SHORT-LOW",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_cards",
+      "start": {
+        "type": "scene",
+        "offset": 11.4184
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-LOW.3.voice",
+      "sceneId": "NY-SCORE-SHORT-LOW",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-LOW.3",
+      "assetId": "audio:ny.2a8ff805c8fb8be741be79fa",
+      "start": {
+        "type": "scene",
+        "offset": 11.4184
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-LOW.3.subtitle",
+      "sceneId": "NY-SCORE-SHORT-LOW",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-LOW.3",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-LOW.3",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-LOW.3",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "oscar.music.NY-SCORE-SHORT-LOW",
+      "sceneId": "NY-SCORE-SHORT-LOW",
+      "kind": "audio",
+      "trackId": "A2",
+      "assetId": "audio:ny.jingle-melodic-3",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 17.1305,
+      "loop": true,
+      "gain": 0.28,
+      "fadeIn": 0.5,
+      "fadeOut": 1,
+      "sourceIn": 0,
+      "sourceOut": 120.74,
+      "voiceDuck": 0.35
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-NEAR.1.frame",
+      "sceneId": "NY-SCORE-SHORT-NEAR",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_closeup",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-NEAR.1.voice",
+      "sceneId": "NY-SCORE-SHORT-NEAR",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-NEAR.1",
+      "assetId": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-NEAR.1.subtitle",
+      "sceneId": "NY-SCORE-SHORT-NEAR",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-NEAR.1",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-NEAR.1",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-NEAR.1",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-NEAR.2.frame",
+      "sceneId": "NY-SCORE-SHORT-NEAR",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_eyes",
+      "start": {
+        "type": "scene",
+        "offset": 2.8735
+      },
+      "duration": 8.4521
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-NEAR.2.voice",
+      "sceneId": "NY-SCORE-SHORT-NEAR",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-NEAR.2",
+      "assetId": "audio:ny.1c547671aa960af966f6ed31",
+      "start": {
+        "type": "scene",
+        "offset": 2.8735
+      },
+      "duration": 8.4521
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-NEAR.2.subtitle",
+      "sceneId": "NY-SCORE-SHORT-NEAR",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-NEAR.2",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-NEAR.2",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-NEAR.2",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 8.4521
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-NEAR.3.frame",
+      "sceneId": "NY-SCORE-SHORT-NEAR",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_cards",
+      "start": {
+        "type": "scene",
+        "offset": 11.3256
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-NEAR.3.voice",
+      "sceneId": "NY-SCORE-SHORT-NEAR",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-NEAR.3",
+      "assetId": "audio:ny.2a8ff805c8fb8be741be79fa",
+      "start": {
+        "type": "scene",
+        "offset": 11.3256
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-NEAR.3.subtitle",
+      "sceneId": "NY-SCORE-SHORT-NEAR",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-NEAR.3",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-NEAR.3",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-NEAR.3",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "oscar.music.NY-SCORE-SHORT-NEAR",
+      "sceneId": "NY-SCORE-SHORT-NEAR",
+      "kind": "audio",
+      "trackId": "A2",
+      "assetId": "audio:ny.jingle-melodic-5",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 17.0377,
+      "loop": true,
+      "gain": 0.28,
+      "fadeIn": 0.5,
+      "fadeOut": 1,
+      "sourceIn": 0,
+      "sourceOut": 156.87,
+      "voiceDuck": 0.35
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-EXACT.1.frame",
+      "sceneId": "NY-SCORE-SHORT-EXACT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_closeup",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-EXACT.1.voice",
+      "sceneId": "NY-SCORE-SHORT-EXACT",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-EXACT.1",
+      "assetId": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-EXACT.1.subtitle",
+      "sceneId": "NY-SCORE-SHORT-EXACT",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-EXACT.1",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-EXACT.1",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-EXACT.1",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-EXACT.2.frame",
+      "sceneId": "NY-SCORE-SHORT-EXACT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_eyes",
+      "start": {
+        "type": "scene",
+        "offset": 2.8735
+      },
+      "duration": 8.1734
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-EXACT.2.voice",
+      "sceneId": "NY-SCORE-SHORT-EXACT",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-EXACT.2",
+      "assetId": "audio:ny.6579e62cde63770cc329c836",
+      "start": {
+        "type": "scene",
+        "offset": 2.8735
+      },
+      "duration": 8.1734
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-EXACT.2.subtitle",
+      "sceneId": "NY-SCORE-SHORT-EXACT",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-EXACT.2",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-EXACT.2",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-EXACT.2",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 8.1734
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-EXACT.3.frame",
+      "sceneId": "NY-SCORE-SHORT-EXACT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_cards",
+      "start": {
+        "type": "scene",
+        "offset": 11.0469
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-EXACT.3.voice",
+      "sceneId": "NY-SCORE-SHORT-EXACT",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-EXACT.3",
+      "assetId": "audio:ny.2a8ff805c8fb8be741be79fa",
+      "start": {
+        "type": "scene",
+        "offset": 11.0469
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-EXACT.3.subtitle",
+      "sceneId": "NY-SCORE-SHORT-EXACT",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-EXACT.3",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-EXACT.3",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-EXACT.3",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "oscar.music.NY-SCORE-SHORT-EXACT",
+      "sceneId": "NY-SCORE-SHORT-EXACT",
+      "kind": "audio",
+      "trackId": "A2",
+      "assetId": "audio:ny.jingle-melodic-6",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 16.759,
+      "loop": true,
+      "gain": 0.28,
+      "fadeIn": 0.5,
+      "fadeOut": 1,
+      "sourceIn": 0,
+      "sourceOut": 116.56,
+      "voiceDuck": 0.35
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-OVER.1.frame",
+      "sceneId": "NY-SCORE-SHORT-OVER",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_closeup",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-OVER.1.voice",
+      "sceneId": "NY-SCORE-SHORT-OVER",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-OVER.1",
+      "assetId": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-OVER.1.subtitle",
+      "sceneId": "NY-SCORE-SHORT-OVER",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-OVER.1",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-OVER.1",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-OVER.1",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-OVER.2.frame",
+      "sceneId": "NY-SCORE-SHORT-OVER",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_eyes",
+      "start": {
+        "type": "scene",
+        "offset": 2.8735
+      },
+      "duration": 6.0372
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-OVER.2.voice",
+      "sceneId": "NY-SCORE-SHORT-OVER",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-OVER.2",
+      "assetId": "audio:ny.283c26a2dc0e6d513adcbd72",
+      "start": {
+        "type": "scene",
+        "offset": 2.8735
+      },
+      "duration": 6.0372
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-OVER.2.subtitle",
+      "sceneId": "NY-SCORE-SHORT-OVER",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-OVER.2",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-OVER.2",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-OVER.2",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 6.0372
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-OVER.3.frame",
+      "sceneId": "NY-SCORE-SHORT-OVER",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_cards",
+      "start": {
+        "type": "scene",
+        "offset": 8.9107
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-OVER.3.voice",
+      "sceneId": "NY-SCORE-SHORT-OVER",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-OVER.3",
+      "assetId": "audio:ny.2a8ff805c8fb8be741be79fa",
+      "start": {
+        "type": "scene",
+        "offset": 8.9107
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-OVER.3.subtitle",
+      "sceneId": "NY-SCORE-SHORT-OVER",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-OVER.3",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-OVER.3",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-OVER.3",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "oscar.music.NY-SCORE-SHORT-OVER",
+      "sceneId": "NY-SCORE-SHORT-OVER",
+      "kind": "audio",
+      "trackId": "A2",
+      "assetId": "audio:ny.jingle-melodic-2",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 14.622800000000002,
+      "loop": true,
+      "gain": 0.28,
+      "fadeIn": 0.5,
+      "fadeOut": 1,
+      "sourceIn": 0,
+      "sourceOut": 125.23,
+      "voiceDuck": 0.35
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-FULL.1.frame",
+      "sceneId": "NY-SCORE-SHORT-FULL",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_closeup",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-FULL.1.voice",
+      "sceneId": "NY-SCORE-SHORT-FULL",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-FULL.1",
+      "assetId": "audio:ny.a4b74eb9c08372d5e55d37f3",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-FULL.1.subtitle",
+      "sceneId": "NY-SCORE-SHORT-FULL",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-FULL.1",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-FULL.1",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-FULL.1",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 2.8735
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-FULL.2.frame",
+      "sceneId": "NY-SCORE-SHORT-FULL",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_eyes",
+      "start": {
+        "type": "scene",
+        "offset": 2.8735
+      },
+      "duration": 7.8019
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-FULL.2.voice",
+      "sceneId": "NY-SCORE-SHORT-FULL",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-FULL.2",
+      "assetId": "audio:ny.c41d8817d641722ab625e615",
+      "start": {
+        "type": "scene",
+        "offset": 2.8735
+      },
+      "duration": 7.8019
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-FULL.2.subtitle",
+      "sceneId": "NY-SCORE-SHORT-FULL",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-FULL.2",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-FULL.2",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-FULL.2",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 7.8019
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-FULL.3.frame",
+      "sceneId": "NY-SCORE-SHORT-FULL",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_cards",
+      "start": {
+        "type": "scene",
+        "offset": 10.6754
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-FULL.3.voice",
+      "sceneId": "NY-SCORE-SHORT-FULL",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-FULL.3",
+      "assetId": "audio:ny.2a8ff805c8fb8be741be79fa",
+      "start": {
+        "type": "scene",
+        "offset": 10.6754
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "OSCAR.NY-SCORE-SHORT-FULL.3.subtitle",
+      "sceneId": "NY-SCORE-SHORT-FULL",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-SCORE-SHORT-FULL.3",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-FULL.3",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-SCORE-SHORT-FULL.3",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 5.7121
+    },
+    {
+      "id": "oscar.music.NY-SCORE-SHORT-FULL",
+      "sceneId": "NY-SCORE-SHORT-FULL",
+      "kind": "audio",
+      "trackId": "A2",
+      "assetId": "audio:ny.jingle-melodic-3",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 16.3875,
+      "loop": true,
+      "gain": 0.28,
+      "fadeIn": 0.5,
+      "fadeOut": 1,
+      "sourceIn": 0,
+      "sourceOut": 120.74,
+      "voiceDuck": 0.35
+    },
+    {
       "id": "OSCAR.NY-MEM-1.1.frame",
       "sceneId": "NY-MEM-1",
       "kind": "frame",
@@ -66896,7 +69065,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-MEM-1",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -66907,7 +69076,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 156.87,
       "voiceDuck": 0.35
     },
     {
@@ -67005,7 +69174,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-MEM-2",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -67016,7 +69185,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 116.56,
       "voiceDuck": 0.35
     },
     {
@@ -67197,7 +69366,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-END-GOOD",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -67208,7 +69377,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 125.23,
       "voiceDuck": 0.35
     },
     {
@@ -67484,7 +69653,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-END-NEUTRAL",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -67495,7 +69664,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 120.74,
       "voiceDuck": 0.35
     },
     {
@@ -67657,7 +69826,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-END-BAD",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -67668,7 +69837,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 156.87,
       "voiceDuck": 0.35
     },
     {
@@ -68318,7 +70487,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-TOLYA",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -68329,7 +70498,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 116.56,
       "voiceDuck": 0.35
     },
     {
@@ -68423,7 +70592,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-WISH",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -68434,7 +70603,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 125.23,
       "voiceDuck": 0.35
     },
     {
@@ -70491,7 +72660,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-1",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -70502,7 +72671,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 120.74,
       "voiceDuck": 0.35
     },
     {
@@ -70709,7 +72878,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-2",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -70720,7 +72889,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 156.87,
       "voiceDuck": 0.35
     },
     {
@@ -70894,7 +73063,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-3",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -70905,7 +73074,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 116.56,
       "voiceDuck": 0.35
     },
     {
@@ -71112,7 +73281,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-4",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -71123,7 +73292,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 125.23,
       "voiceDuck": 0.35
     },
     {
@@ -71349,7 +73518,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-5",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -71360,7 +73529,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 120.74,
       "voiceDuck": 0.35
     },
     {
@@ -71579,7 +73748,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-6",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -71590,7 +73759,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 156.87,
       "voiceDuck": 0.35
     },
     {
@@ -71752,7 +73921,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-7",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -71763,7 +73932,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 116.56,
       "voiceDuck": 0.35
     },
     {
@@ -71970,7 +74139,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-8",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -71981,7 +74150,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 125.23,
       "voiceDuck": 0.35
     },
     {
@@ -72143,7 +74312,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-9",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -72154,7 +74323,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 120.74,
       "voiceDuck": 0.35
     },
     {
@@ -72316,7 +74485,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-10",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -72327,7 +74496,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 156.87,
       "voiceDuck": 0.35
     },
     {
@@ -72579,7 +74748,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-11",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -72590,7 +74759,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 116.56,
       "voiceDuck": 0.35
     },
     {
@@ -72797,7 +74966,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-12",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -72808,7 +74977,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 125.23,
       "voiceDuck": 0.35
     },
     {
@@ -73015,7 +75184,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-13",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -73026,7 +75195,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 120.74,
       "voiceDuck": 0.35
     },
     {
@@ -73233,7 +75402,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-14",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -73244,7 +75413,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 156.87,
       "voiceDuck": 0.35
     },
     {
@@ -73406,7 +75575,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-15",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -73417,7 +75586,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 116.56,
       "voiceDuck": 0.35
     },
     {
@@ -73624,7 +75793,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-16",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -73635,7 +75804,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 125.23,
       "voiceDuck": 0.35
     },
     {
@@ -73842,7 +76011,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-17",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -73853,7 +76022,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 120.74,
       "voiceDuck": 0.35
     },
     {
@@ -74060,7 +76229,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-18",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74071,7 +76240,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 156.87,
       "voiceDuck": 0.35
     },
     {
@@ -74278,7 +76447,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-19",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74289,7 +76458,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 116.56,
       "voiceDuck": 0.35
     },
     {
@@ -74451,7 +76620,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-34",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74462,7 +76631,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 125.23,
       "voiceDuck": 0.35
     },
     {
@@ -74534,7 +76703,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R1-HAND",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74545,7 +76714,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 120.74,
       "voiceDuck": 0.35
     },
     {
@@ -74729,7 +76898,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R10-HAND",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74740,7 +76909,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 156.87,
       "voiceDuck": 0.35
     },
     {
@@ -74943,7 +77112,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R21-HAND",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74954,7 +77123,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 116.56,
       "voiceDuck": 0.35
     },
     {
@@ -78108,6 +80277,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     },
     {
       "kind": "scene",
+      "sceneId": "NY-SCORE-SHORT-ZERO",
+      "verdictFor": "ZERO"
+    },
+    {
+      "kind": "scene",
+      "sceneId": "NY-SCORE-SHORT-LOW",
+      "verdictFor": "LOW"
+    },
+    {
+      "kind": "scene",
+      "sceneId": "NY-SCORE-SHORT-NEAR",
+      "verdictFor": "NEAR"
+    },
+    {
+      "kind": "scene",
+      "sceneId": "NY-SCORE-SHORT-EXACT",
+      "verdictFor": "EXACT"
+    },
+    {
+      "kind": "scene",
+      "sceneId": "NY-SCORE-SHORT-OVER",
+      "verdictFor": "OVER"
+    },
+    {
+      "kind": "scene",
+      "sceneId": "NY-SCORE-SHORT-FULL",
+      "verdictFor": "FULL"
+    },
+    {
+      "kind": "scene",
       "sceneId": "NY-END-GOOD"
     },
     {
@@ -78145,6 +80344,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
   ],
   "extras": [],
   "awardShare": 0.625,
-  "nearMissScore": 9
+  "nearMissScore": 9,
+  "shortAward": {
+    "right": 3,
+    "of": 5
+  }
 }
 ```

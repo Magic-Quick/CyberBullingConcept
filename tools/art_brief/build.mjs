@@ -153,6 +153,7 @@ function note(id, game) {
 function sceneTitle(node, scene, stops) {
   const fixed = { 'NY-END-GOOD': 'Вручение · если счёт высокий', 'NY-END-NEUTRAL': 'Вручение · если счёт средний', 'NY-END-BAD': 'Вручение · если счёт низкий' };
   if (fixed[scene.id]) return fixed[scene.id];
+  if (node.verdictFor) return 'Итоги при пропуске вопросов · ' + { ZERO: 'ни одного верного', LOW: 'мало', NEAR: 'не хватило одного', EXACT: 'ровно на Оскар', OVER: 'с запасом', FULL: 'всё верно' }[node.verdictFor];
   if (node.scoreFor !== undefined) return 'Итоги · если правильных ответов ' + node.scoreFor;
   if (scene.id.startsWith('NY-PERSONAL-')) return 'Персональная премия Киноакадемии Playbox';
   const stop = stops.find(s => scene.id === s.id + '-STORY');

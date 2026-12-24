@@ -9,7 +9,7 @@ import './boxy/poll.css';
 import { DirectorPanel } from './DirectorPanel';
 import { ProjectStorage } from './persistence';
 import { parseProject, serializeProject, sha256 } from './markdown';
-import type { Clip, GameGraphic, MemoryClip, OpeningConfig, Project, Stop, Utterance } from './model';
+import type { Clip, GameGraphic, MemoryClip, OpeningConfig, Project, RouteNode, Stop, Utterance } from './model';
 import { activeClips, captionPhrases, navigationRanges, clipRange, resolveTime, sceneDuration, spokenCaption, utteranceRanges, validateProject, limitGameSpeech, invalidateTimelineCache } from './timeline';
 import type { CaptionLayout } from './timeline';
 import { assetUrl, frameAssetUrl } from './assets';
@@ -33,7 +33,7 @@ import { ViewerHud } from './ViewerHud';
 import { createCharacterBadge, updateCharacterBadge } from './CharacterBadge';
 import { createLocationBadge, updateLocationBadge } from './LocationBadge';
 import { fitPicture } from './presentation';
-import { stopTimelineDuration, stopTimelineTime, viewerTimeline, plannedComments, groupTalkSeconds, spokenSeconds, HOST_CARDS, projectEnding, questionStops, scoredStops, isEnding } from './viewerTimeline';
+import { stopTimelineDuration, stopTimelineTime, viewerTimeline, plannedComments, groupTalkSeconds, spokenSeconds, HOST_CARDS, projectEnding, questionStops, countedQuestions, isRouteSkipped, isEnding } from './viewerTimeline';
 import { prepareSilentLines } from './voiceLayout.mjs';
 
 interface SavedPlace{id:string;after:boolean;time:number;game:boolean;ending?:string}
@@ -69,6 +69,7 @@ const LETTER_SOUNDS:Partial<Record<AnswerEvent,string>>={
 export class ChroniclesApp {
   /** Questions answered right, and points added or taken by the host apart from them. */
   private solved=new Set<string>();
+  private played=new Set<string>(); // the scored questions that got an answer, right or wrong
   private extraScore=0;
   private lastAnswered?:string;
   private previewEnding?:string;
@@ -177,12 +178,17 @@ export class ChroniclesApp {
     const last=this.lastAnswered;
     if(last&&this.solved.has(last)===(delta<0)){if(delta<0)this.solved.delete(last);else this.solved.add(last);}
     else this.extraScore+=delta;
-    const ending=projectEnding(this.project,this.newYearScore,this.questionTotal);
     this.previewEnding=undefined;
     this.refreshTimeline();
-    const current=this.project.sequence[this.route];
-    if(this.phase==='scene' && current?.kind==='scene' && current.scoreFor!==undefined){
-      const selected=this.project.sequence.findIndex(n=>n.kind==='scene' && n.scoreFor===this.newYearScore);
+    this.followScore();
+    this.render();
+  };
+  /** The score or the number of questions has changed while its reading or the ending is on: show the right one. */
+  private followScore():void{
+    const ending=projectEnding(this.project,this.newYearScore,this.questionTotal);
+    const reading=(n?:RouteNode)=>n?.kind==='scene'&&(n.scoreFor!==undefined||n.verdictFor!==undefined);
+    if(this.phase==='scene' && reading(this.project.sequence[this.route])){
+      const selected=this.project.sequence.findIndex(n=>reading(n)&&!isRouteSkipped(this.project,n,this.newYearScore,this.questionTotal));
       if(selected>=0 && selected!==this.route)this.enterRoute(selected);
     }
     // Only switch scenes when the host changes the outcome during an ending.
@@ -190,12 +196,11 @@ export class ChroniclesApp {
       const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===ending);
       if(route>=0)this.seekRecorded(route,0);
     }
-    this.render();
-  };
+  }
   /** After the host page was reloaded the film starts anew, but the score goes on. */
   private onRestoreScore=(event:Event):void=>{
-    const saved=(event as CustomEvent<{solved:string[];extra:number;last?:string}>).detail;
-    this.solved=new Set(saved.solved);this.extraScore=saved.extra;this.lastAnswered=saved.last;
+    const saved=(event as CustomEvent<{solved:string[];played?:string[];extra:number;last?:string}>).detail;
+    this.solved=new Set(saved.solved);this.played=new Set(saved.played??saved.solved);this.extraScore=saved.extra;this.lastAnswered=saved.last;
     this.refreshTimeline();this.render();
   };
   /** The host page saves this place and gives it back when it is opened again. */
@@ -455,7 +460,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V163':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V164':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -529,7 +534,8 @@ export class ChroniclesApp {
     const u=this.project.utterances.find(u=>u.id===id);if(!u||u.text===text)return;
     u.text=text;u.textHash=await sha256(text);u.words=[];this.prepareVoices();invalidateTimelineCache(this.project);this.dirty=true;this.editGeneration++;this.audio.stop();this.panel.refresh();this.render();this.message('Текст изменён: запись и привязки к словам требуют обновления.');
   }
-  private get questionTotal():number{return scoredStops(this.project).length;}
+  /** A question the host has passed by without an answer does not count. */
+  private get questionTotal():number{return countedQuestions(this.project,this.played,this.phase==='idle'?0:this.route);}
   private get newYearScore():number{return Math.max(0,Math.min(this.questionTotal,this.solved.size+this.extraScore));}
   /** In the New Year film a line without a recording goes on as subtitles; other films ask the presenter to read it. */
   private prepareVoices():void{if(this.project.id==='chronicles-new-year-2027')prepareSilentLines(this.project,id=>Boolean(assetUrl(this.project,id)));}
@@ -649,7 +655,7 @@ export class ChroniclesApp {
   }
   private message(text:string):void{this.status.textContent=text;}
   private cancel(preserveJingles=false,preserveAmbience=false):void{this.closeMemories();if(this.stop&&this.stopState.has(this.stop.id)&&this.stopState.get(this.stop.id)!=='Пройдено')this.stopState.set(this.stop.id,'Пропущено');this.epoch++;this.hold=undefined;this.audio.stop(preserveJingles,preserveAmbience);this.queue=[];this.queueDone=undefined;this.segmentId=undefined;this.segmentEnd=undefined;this.manualDone=undefined;this.missing.hidden=true;this.manual=false;this.gameView.hidden=true;this.clearSleighVideo();this.overlay.hidden=true;this.captions.textContent='';this.layers.forEach(n=>n.remove());this.layers.clear();}
-  private start():void{this.previewEnding=undefined;this.comments.clear();if(this.phase!=='idle'){document.dispatchEvent(new Event('oscar-restart'));this.solved.clear();this.extraScore=0;this.lastAnswered=undefined;}this.refreshTimeline();this.stopState.clear();this.preview=false;this.playing=true;this.last=performance.now();this.route=0;this.enterRoute(0);}
+  private start():void{this.previewEnding=undefined;this.comments.clear();if(this.phase!=='idle'){document.dispatchEvent(new Event('oscar-restart'));this.solved.clear();this.played.clear();this.extraScore=0;this.lastAnswered=undefined;}this.refreshTimeline();this.stopState.clear();this.preview=false;this.playing=true;this.last=performance.now();this.route=0;this.enterRoute(0);}
   private enterRoute(index:number,preserveJingles=false):void{
     this.wakeHud();this.transitionSound=undefined;
     const target=this.project.sequence[index];
@@ -844,7 +850,7 @@ export class ChroniclesApp {
     if(this.project.id==='chronicles-new-year-2027'&&result.final&&!game.groups){
       // Playing a question again replaces its point.
       if(result.event==='correct')this.solved.add(this.stop.id);else this.solved.delete(this.stop.id);
-      this.lastAnswered=this.stop.id;this.refreshTimeline();
+      this.played.add(this.stop.id);this.lastAnswered=this.stop.id;this.refreshTimeline();
     }
     this.phase='reaction';this.gameView.dataset.result=result.event;this.answer.disabled=true;this.answerButton.disabled=true;
     this.choices.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.option===result.optionId){b.classList.add('chosen');if(result.event==='correct')b.classList.add('is-correct');else if(result.event==='wrong'||result.event==='exhausted')b.classList.add('is-wrong');}});this.renderBoard();
@@ -893,10 +899,11 @@ export class ChroniclesApp {
     const sequence=this.project.sequence,ending=(index:number)=>{const n=sequence[index];return n?.kind==='scene'&&isEnding(n.sceneId);};
     let next=route+1;
     if(this.project.id==='chronicles-new-year-2027'){
+      this.route=next; // the question left behind counts only if it was answered
       // Play the one score reading selected by the current result.
       while(next<sequence.length){
         const node=sequence[next];
-        if(node.kind!=='scene'||node.scoreFor===undefined||node.scoreFor===this.newYearScore)break;
+        if(!isRouteSkipped(this.project,node,this.newYearScore,this.questionTotal))break;
         next++;
       }
       if(ending(route)){while(ending(next))next++;}
@@ -997,7 +1004,7 @@ export class ChroniclesApp {
   }
   /** The question loses its point here, and its votes, groups and team points on the game page. */
   private forgetAnswer(stop:Stop):void{
-    this.solved.delete(stop.id);this.refreshTimeline();
+    this.solved.delete(stop.id);this.played.delete(stop.id);this.refreshTimeline();
     this.tellHost('ny-forget-question',{gameId:stop.id,question:stop.game.question});
   }
   /** The subtitles of the current scene or answer branch, in playing order. */
@@ -1130,17 +1137,19 @@ export class ChroniclesApp {
     this.refreshTimeline();
   }
   private refreshTimeline():void{
-    const state=JSON.stringify({solved:[...this.solved],extra:this.extraScore,last:this.lastAnswered});
-    if(this.project.id==='chronicles-new-year-2027'&&document.documentElement.dataset.scoreState!==state){
+    const state=JSON.stringify({solved:[...this.solved],played:[...this.played],extra:this.extraScore,last:this.lastAnswered});
+    if(this.project.id==='chronicles-new-year-2027'&&(document.documentElement.dataset.scoreState!==state||document.documentElement.dataset.teamTotal!==String(this.questionTotal))){
       document.documentElement.dataset.scoreState=state;
       document.documentElement.dataset.teamScore=String(this.newYearScore);
+      document.documentElement.dataset.teamTotal=String(this.questionTotal);
       document.dispatchEvent(new Event('chronicles-score'));
     }
-    const timeline=viewerTimeline(this.project,this.newYearScore,this.previewEnding,stop=>this.comments.get(stop.id)??plannedComments(this.project,stop,this.hosted));this.transportChapters=timeline.chapters;this.routeRecordedStarts=timeline.routeStarts;this.routeDurations=timeline.routeDurations;this.recordedDuration=timeline.total;
+    const timeline=viewerTimeline(this.project,this.newYearScore,this.previewEnding,stop=>this.comments.get(stop.id)??plannedComments(this.project,stop,this.hosted),this.questionTotal);this.transportChapters=timeline.chapters;this.routeRecordedStarts=timeline.routeStarts;this.routeDurations=timeline.routeDurations;this.recordedDuration=timeline.total;
     this.transportStopPositions=this.project.sequence.flatMap((route,i)=>route.kind==='stop'?[{id:route.stopId,label:route.stopId.replace('STOP-',''),time:timeline.routeStarts[i]}]:[]);
     this.transportStickers=navigationRanges(this.project).flatMap(cue=>{const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===cue.sceneId);return route<0||!this.routeDurations[route]?[]:[{id:cue.id,sceneId:cue.sceneId,sceneTime:cue.time,title:cue.title,sticker:cue.sticker,start:(this.routeRecordedStarts[route]??0)+cue.time,duration:Math.max(0,cue.end-cue.time)}];});
   }
   private render(seek=false):void{
+    if(this.project.id==='chronicles-new-year-2027'&&!this.preview&&!this.extra&&document.documentElement.dataset.teamTotal!==String(this.questionTotal)){this.refreshTimeline();this.followScore();}
     const waitingForContinue=this.phase==='host'||this.phase==='game_done';
     const audiblePlayback=this.playing&&this.missing.hidden&&!this.memoriesModal;
     // Live speech: the introduction hands its loop to the pause, so the music plays until the presenter stops it.

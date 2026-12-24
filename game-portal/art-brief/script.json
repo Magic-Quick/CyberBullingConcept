@@ -7191,6 +7191,366 @@
    ]
   },
   {
+   "id": "NY-SCORE-SHORT-ZERO",
+   "title": "Итоги при пропуске вопросов · ни одного верного",
+   "shots": [
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-ZERO.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итак, общий результат Playbox."
+      }
+     ],
+     "n": 233,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-ZERO.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "У меня один вопрос к отделу кадров. На собеседовании вы им тоже сами подсказывали?"
+      }
+     ],
+     "n": 234,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-ZERO.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?"
+      }
+     ],
+     "n": 235,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-SCORE-SHORT-LOW",
+   "title": "Итоги при пропуске вопросов · мало",
+   "shots": [
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-LOW.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итак, общий результат Playbox."
+      }
+     ],
+     "n": 236,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-LOW.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Больше половины вопросов были про вас — и вы всё равно ничего не выдали. Вот это я понимаю, режим секретности."
+      }
+     ],
+     "n": 237,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-LOW.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?"
+      }
+     ],
+     "n": 238,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-SCORE-SHORT-NEAR",
+   "title": "Итоги при пропуске вопросов · не хватило одного",
+   "shots": [
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-NEAR.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итак, общий результат Playbox."
+      }
+     ],
+     "n": 239,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-NEAR.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Одного не хватило. Слышу, как по всему залу пошло «а я ведь говорил». Ну вот сейчас-то вы все, блядь, знатоки."
+      }
+     ],
+     "n": 240,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-NEAR.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?"
+      }
+     ],
+     "n": 241,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-SCORE-SHORT-EXACT",
+   "title": "Итоги при пропуске вопросов · ровно на Оскар",
+   "shots": [
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-EXACT.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итак, общий результат Playbox."
+      }
+     ],
+     "n": 242,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-EXACT.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Ровно столько, сколько было в техническом задании. Ещё полбалла — и пришлось бы объяснять, за чей счёт."
+      }
+     ],
+     "n": 243,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-EXACT.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?"
+      }
+     ],
+     "n": 244,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-SCORE-SHORT-OVER",
+   "title": "Итоги при пропуске вопросов · с запасом",
+   "shots": [
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-OVER.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итак, общий результат Playbox."
+      }
+     ],
+     "n": 245,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-OVER.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Больше, чем просили. Клиенту только не показывайте. Он решит, что так можно всегда."
+      }
+     ],
+     "n": 246,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-OVER.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?"
+      }
+     ],
+     "n": 247,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-SCORE-SHORT-FULL",
+   "title": "Итоги при пропуске вопросов · всё верно",
+   "shots": [
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-FULL.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Итак, общий результат Playbox."
+      }
+     ],
+     "n": 248,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-FULL.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Проверил, кто голосовал. Проверил, кто писал вопросы. Теперь проверяю, кто дал вам доступ к моему конверту."
+      }
+     ],
+     "n": 249,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-SCORE-SHORT-FULL.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_cards.jpg",
+     "label": "ИИ-Лорд · С папкой ведущего",
+     "lines": [
+      {
+       "note": "",
+       "text": "Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?"
+      }
+     ],
+     "n": 250,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
    "id": "NY-END-GOOD",
    "title": "Вручение · если счёт высокий",
    "shots": [
@@ -7205,7 +7565,7 @@
        "text": "Вскрываю. В номинации «Лучший актёрский ансамбль» Золотой Оскар получает… вся студия Playbox!"
       }
      ],
-     "n": 233,
+     "n": 251,
      "image": {
       "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
@@ -7223,7 +7583,7 @@
        "text": "В руках у него Особая Новогодняя Печенька. Да, одна. На всю студию. Вы бюджет одного плейбла на столько специалистов делить умудряетесь. Уж печеньку как-нибудь поделим."
       }
      ],
-     "n": 234,
+     "n": 252,
      "image": {
       "file": "art-brief/ny_oscar_end_good_2-ee207ff6.webp",
       "width": 1280,
@@ -7241,7 +7601,7 @@
        "text": "Так. Я сейчас сказал «поделим»? Ладно. Оставьте мне крошку."
       }
      ],
-     "n": 235,
+     "n": 253,
      "image": {
       "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
@@ -7265,7 +7625,7 @@
        "text": "Секунду. До Оскара одно очко."
       }
      ],
-     "n": 236,
+     "n": 254,
      "image": {
       "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
       "width": 1280,
@@ -7283,7 +7643,7 @@
        "text": "А если округлить? Нет. А переработки вы учли?"
       }
      ],
-     "n": 237,
+     "n": 255,
      "image": {
       "file": "art-brief/ny_oscar_appeal-71272469.webp",
       "width": 1280,
@@ -7301,7 +7661,7 @@
        "text": "Слушайте, давайте поставим задаче «Готово», а недостающее очко перенесём на январь. Я у вас в Notion такое видел."
       }
      ],
-     "n": 238,
+     "n": 256,
      "image": {
       "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
@@ -7319,7 +7679,7 @@
        "text": "Отклонили. Впервые в жизни я спорил с бухгалтерией на вашей стороне."
       }
      ],
-     "n": 239,
+     "n": 257,
      "image": {
       "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
@@ -7337,7 +7697,7 @@
        "text": "Утешительный приз студии Playbox — Золотое Дилдо!"
       }
      ],
-     "n": 240,
+     "n": 258,
      "image": {
       "file": "art-brief/ny_oscar_end_neu_4-247b9f22.webp",
       "width": 1280,
@@ -7355,7 +7715,7 @@
        "text": "А заявку на Оскар я всё-таки оставлю открытой."
       }
      ],
-     "n": 241,
+     "n": 259,
      "image": {
       "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
@@ -7379,7 +7739,7 @@
        "text": "Я трижды проверил результаты. Потом правильные ответы. Потом список людей, которым мы разослали ссылку на игру."
       }
      ],
-     "n": 242,
+     "n": 260,
      "image": {
       "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
@@ -7397,7 +7757,7 @@
        "text": "Всё сходится. За выдающиеся достижения в области провала студии Playbox вручается Золотое Дилдо!"
       }
      ],
-     "n": 243,
+     "n": 261,
      "image": {
       "file": "art-brief/ny_oscar_end_bad_2-3130363d.webp",
       "width": 1280,
@@ -7415,7 +7775,7 @@
        "text": "Бухгалтерия просит до понедельника решить, на чей баланс его ставить. Ворон, Эдик, руки опустите. Я ещё помню начало вечера."
       }
      ],
-     "n": 244,
+     "n": 262,
      "image": {
       "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
       "width": 1280,
@@ -7439,7 +7799,7 @@
        "text": "Подождите. Я ведь в начале вечера задал вам один вопрос. Как вы, блядь, при всём этом умудряетесь выпускать игры? Кажется, я нашёл ответ."
       }
      ],
-     "n": 245,
+     "n": 263,
      "image": {
       "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
@@ -7457,7 +7817,7 @@
        "text": "В сентябре Павел Самойленко написал в общий чат. Нужно проверить, как игра выглядит на новом айфоне."
       }
      ],
-     "n": 246,
+     "n": 264,
      "image": {
       "file": "art-brief/ny_oscar_lord_cards-28338dd7.webp",
       "width": 1280,
@@ -7475,7 +7835,7 @@
        "text": "Павел Самойленко: «у нас есть бояре с iPhone 17?»"
       }
      ],
-     "n": 247,
+     "n": 265,
      "image": {
       "file": "art-brief/ny_oscar_toast_03-050749bf.webp",
       "width": 1280,
@@ -7493,7 +7853,7 @@
        "text": "Через шесть минут Максим Мамусин уже отписался: «Хз, на 17 про макс тоже вроде ок»."
       }
      ],
-     "n": 248,
+     "n": 266,
      "image": {
       "file": "art-brief/ny_oscar_maksim-54937863.webp",
       "width": 1280,
@@ -7511,7 +7871,7 @@
        "text": "Паша просит ещё кое-что посмотреть. И тут выясняется, что у Макса вообще нет семнадцатого айфона."
       }
      ],
-     "n": 249,
+     "n": 267,
      "image": {
       "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
@@ -7529,7 +7889,7 @@
        "text": "Максим Мамусин: «А я не смогу, я батю просил)) у меня тапок 12 про макс»"
       }
      ],
-     "n": 250,
+     "n": 268,
      "image": {
       "file": "art-brief/ny_oscar_toast_06-c0997dc0.webp",
       "width": 1280,
@@ -7547,7 +7907,7 @@
        "text": "Понимаете? Человек мог просто написать «у меня нет». А вместо этого у нас в отделе тестирования успел поработать его батя."
       }
      ],
-     "n": 251,
+     "n": 269,
      "image": {
       "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
       "width": 1280,
@@ -7565,7 +7925,7 @@
        "text": "Который, кстати, очень похож на Толю. Почему это так, предполагайте сами."
       }
      ],
-     "n": 252,
+     "n": 270,
      "image": {
       "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
@@ -7583,7 +7943,7 @@
        "text": "Я весь вечер пытался понять, кто с кем в одной группе. А тут у вас человек даже в студии не числится. И всё равно помог."
       }
      ],
-     "n": 253,
+     "n": 271,
      "image": {
       "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
@@ -7601,7 +7961,7 @@
        "text": "Вот как у вас это работает. Кто-то пишет в пустоту «народ, есть минутка?». И у кого-то она находится. Даже когда её, блядь, нет."
       }
      ],
-     "n": 254,
+     "n": 272,
      "image": {
       "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
@@ -7619,7 +7979,7 @@
        "text": "В следующем году я вас ещё прожарю. А сегодня просто спасибо. За тех, кто откликается. За вас. С Новым годом, Playbox! Вы охуенные."
       }
      ],
-     "n": 255,
+     "n": 273,
      "image": {
       "file": "art-brief/ny_oscar_poster_2027-24237889.webp",
       "width": 1280,
@@ -7637,7 +7997,7 @@
        "text": "Но всё равно не такие, как я."
       }
      ],
-     "n": 256,
+     "n": 274,
      "image": {
       "file": "art-brief/ny_oscar_poster_2027-24237889.webp",
       "width": 1280,
@@ -7661,7 +8021,7 @@
        "text": "С прошлым разобрались. Осталось выяснить, что Толя уже успел пообещать клиентам на следующий год. Толь, тебе слово."
       }
      ],
-     "n": 257,
+     "n": 275,
      "image": {
       "file": "art-brief/ny_oscar_tolya-1e9664c0.webp",
       "width": 1280,
@@ -7685,7 +8045,7 @@
        "text": "Толь, только одна просьба. Когда будешь загадывать желание под бой курантов, помни, пожалуйста, что исполнять его потом нам."
       }
      ],
-     "n": 258,
+     "n": 276,
      "image": {
       "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
@@ -7704,7 +8064,7 @@
      "source": "ny_oscar_concert.jpg",
      "label": "ИИ-Лорд · Концерт на сцене (общий план)",
      "lines": [],
-     "n": 259,
+     "n": 277,
      "image": {
       "file": "art-brief/ny_oscar_concert-295e93b2.webp",
       "width": 1280,
@@ -7717,7 +8077,7 @@
      "source": "ny_oscar_concert_dolly.jpg",
      "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
      "lines": [],
-     "n": 260,
+     "n": 278,
      "image": {
       "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
       "width": 1280,
@@ -7730,7 +8090,7 @@
      "source": "ny_oscar_concert_hero.jpg",
      "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
      "lines": [],
-     "n": 261,
+     "n": 279,
      "image": {
       "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
       "width": 1280,
@@ -7743,7 +8103,7 @@
      "source": "ny_oscar_concert_profile.jpg",
      "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
      "lines": [],
-     "n": 262,
+     "n": 280,
      "image": {
       "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
       "width": 1280,
@@ -7756,7 +8116,7 @@
      "source": "ny_oscar_concert_ots.jpg",
      "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
      "lines": [],
-     "n": 263,
+     "n": 281,
      "image": {
       "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
       "width": 1280,
@@ -7769,7 +8129,7 @@
      "source": "ny_oscar_concert_hero.jpg",
      "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
      "lines": [],
-     "n": 264,
+     "n": 282,
      "image": {
       "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
       "width": 1280,
@@ -7782,7 +8142,7 @@
      "source": "ny_oscar_concert_profile.jpg",
      "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
      "lines": [],
-     "n": 265,
+     "n": 283,
      "image": {
       "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
       "width": 1280,
@@ -7795,7 +8155,7 @@
      "source": "ny_oscar_concert_ots.jpg",
      "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
      "lines": [],
-     "n": 266,
+     "n": 284,
      "image": {
       "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
       "width": 1280,
@@ -7808,7 +8168,7 @@
      "source": "ny_oscar_concert_hero.jpg",
      "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
      "lines": [],
-     "n": 267,
+     "n": 285,
      "image": {
       "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
       "width": 1280,
@@ -7821,7 +8181,7 @@
      "source": "ny_oscar_concert_crane.jpg",
      "label": "ИИ-Лорд · Концерт (пролёт крана сверху)",
      "lines": [],
-     "n": 268,
+     "n": 286,
      "image": {
       "file": "art-brief/ny_oscar_concert_crane-ad6c8cd5.webp",
       "width": 1280,
@@ -7834,7 +8194,7 @@
      "source": "ny_oscar_concert_dolly.jpg",
      "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
      "lines": [],
-     "n": 269,
+     "n": 287,
      "image": {
       "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
       "width": 1280,
@@ -7847,7 +8207,7 @@
      "source": "ny_oscar_concert.jpg",
      "label": "ИИ-Лорд · Концерт на сцене (общий план)",
      "lines": [],
-     "n": 270,
+     "n": 288,
      "image": {
       "file": "art-brief/ny_oscar_concert-295e93b2.webp",
       "width": 1280,
@@ -7860,7 +8220,7 @@
      "source": "ny_oscar_concert_profile.jpg",
      "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
      "lines": [],
-     "n": 271,
+     "n": 289,
      "image": {
       "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
       "width": 1280,
@@ -7873,7 +8233,7 @@
      "source": "ny_oscar_concert_hero.jpg",
      "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
      "lines": [],
-     "n": 272,
+     "n": 290,
      "image": {
       "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
       "width": 1280,
@@ -7886,7 +8246,7 @@
      "source": "ny_oscar_concert_dolly.jpg",
      "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
      "lines": [],
-     "n": 273,
+     "n": 291,
      "image": {
       "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
       "width": 1280,
@@ -7899,7 +8259,7 @@
      "source": "ny_oscar_concert_ots.jpg",
      "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
      "lines": [],
-     "n": 274,
+     "n": 292,
      "image": {
       "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
       "width": 1280,
@@ -7912,7 +8272,7 @@
      "source": "ny_oscar_concert_hero.jpg",
      "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
      "lines": [],
-     "n": 275,
+     "n": 293,
      "image": {
       "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
       "width": 1280,
@@ -7925,7 +8285,7 @@
      "source": "ny_oscar_concert_profile.jpg",
      "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
      "lines": [],
-     "n": 276,
+     "n": 294,
      "image": {
       "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
       "width": 1280,
@@ -7938,7 +8298,7 @@
      "source": "ny_oscar_concert.jpg",
      "label": "ИИ-Лорд · Концерт на сцене (общий план)",
      "lines": [],
-     "n": 277,
+     "n": 295,
      "image": {
       "file": "art-brief/ny_oscar_concert-295e93b2.webp",
       "width": 1280,
@@ -7951,7 +8311,7 @@
      "source": "ny_oscar_concert_ots.jpg",
      "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
      "lines": [],
-     "n": 278,
+     "n": 296,
      "image": {
       "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
       "width": 1280,
@@ -7964,7 +8324,7 @@
      "source": "ny_oscar_concert_crane.jpg",
      "label": "ИИ-Лорд · Концерт (пролёт крана сверху)",
      "lines": [],
-     "n": 279,
+     "n": 297,
      "image": {
       "file": "art-brief/ny_oscar_concert_crane-ad6c8cd5.webp",
       "width": 1280,
@@ -7977,7 +8337,7 @@
      "source": "ny_oscar_concert_hero.jpg",
      "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
      "lines": [],
-     "n": 280,
+     "n": 298,
      "image": {
       "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
       "width": 1280,
@@ -7990,7 +8350,7 @@
      "source": "ny_oscar_concert_dolly.jpg",
      "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
      "lines": [],
-     "n": 281,
+     "n": 299,
      "image": {
       "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
       "width": 1280,
@@ -8003,7 +8363,7 @@
      "source": "ny_oscar_concert_profile.jpg",
      "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
      "lines": [],
-     "n": 282,
+     "n": 300,
      "image": {
       "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
       "width": 1280,
@@ -8016,7 +8376,7 @@
      "source": "ny_oscar_concert_hero.jpg",
      "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
      "lines": [],
-     "n": 283,
+     "n": 301,
      "image": {
       "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
       "width": 1280,
@@ -8029,7 +8389,7 @@
      "source": "ny_oscar_concert_ots.jpg",
      "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
      "lines": [],
-     "n": 284,
+     "n": 302,
      "image": {
       "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
       "width": 1280,
@@ -8042,7 +8402,7 @@
      "source": "ny_oscar_concert_crane.jpg",
      "label": "ИИ-Лорд · Концерт (пролёт крана сверху)",
      "lines": [],
-     "n": 285,
+     "n": 303,
      "image": {
       "file": "art-brief/ny_oscar_concert_crane-ad6c8cd5.webp",
       "width": 1280,
@@ -8055,7 +8415,7 @@
      "source": "ny_oscar_concert.jpg",
      "label": "ИИ-Лорд · Концерт на сцене (общий план)",
      "lines": [],
-     "n": 286,
+     "n": 304,
      "image": {
       "file": "art-brief/ny_oscar_concert-295e93b2.webp",
       "width": 1280,
@@ -8068,7 +8428,7 @@
      "source": "ny_oscar_concert_dolly.jpg",
      "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
      "lines": [],
-     "n": 287,
+     "n": 305,
      "image": {
       "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
       "width": 1280,
@@ -8081,7 +8441,7 @@
      "source": "ny_oscar_concert_hero.jpg",
      "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
      "lines": [],
-     "n": 288,
+     "n": 306,
      "image": {
       "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
       "width": 1280,
@@ -8094,7 +8454,7 @@
      "source": "ny_oscar_concert_profile.jpg",
      "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
      "lines": [],
-     "n": 289,
+     "n": 307,
      "image": {
       "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
       "width": 1280,
@@ -8107,7 +8467,7 @@
      "source": "ny_oscar_concert_ots.jpg",
      "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
      "lines": [],
-     "n": 290,
+     "n": 308,
      "image": {
       "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
       "width": 1280,
@@ -8120,7 +8480,7 @@
      "source": "ny_oscar_concert_dolly.jpg",
      "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
      "lines": [],
-     "n": 291,
+     "n": 309,
      "image": {
       "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
       "width": 1280,
@@ -8133,7 +8493,7 @@
      "source": "ny_oscar_concert_hero.jpg",
      "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
      "lines": [],
-     "n": 292,
+     "n": 310,
      "image": {
       "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
       "width": 1280,
@@ -8146,7 +8506,7 @@
      "source": "ny_oscar_concert_profile.jpg",
      "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
      "lines": [],
-     "n": 293,
+     "n": 311,
      "image": {
       "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
       "width": 1280,
@@ -8159,7 +8519,7 @@
      "source": "ny_oscar_concert_crane.jpg",
      "label": "ИИ-Лорд · Концерт (пролёт крана сверху)",
      "lines": [],
-     "n": 294,
+     "n": 312,
      "image": {
       "file": "art-brief/ny_oscar_concert_crane-ad6c8cd5.webp",
       "width": 1280,
@@ -8172,7 +8532,7 @@
      "source": "ny_oscar_concert_ots.jpg",
      "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
      "lines": [],
-     "n": 295,
+     "n": 313,
      "image": {
       "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
       "width": 1280,
@@ -8185,7 +8545,7 @@
      "source": "ny_oscar_concert_hero.jpg",
      "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
      "lines": [],
-     "n": 296,
+     "n": 314,
      "image": {
       "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
       "width": 1280,
@@ -8198,7 +8558,7 @@
      "source": "ny_oscar_concert_dolly.jpg",
      "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
      "lines": [],
-     "n": 297,
+     "n": 315,
      "image": {
       "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
       "width": 1280,
@@ -8211,7 +8571,7 @@
      "source": "ny_oscar_concert_crane.jpg",
      "label": "ИИ-Лорд · Концерт (пролёт крана сверху)",
      "lines": [],
-     "n": 298,
+     "n": 316,
      "image": {
       "file": "art-brief/ny_oscar_concert_crane-ad6c8cd5.webp",
       "width": 1280,
@@ -8224,7 +8584,7 @@
      "source": "ny_oscar_concert_hero.jpg",
      "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
      "lines": [],
-     "n": 299,
+     "n": 317,
      "image": {
       "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
       "width": 1280,
@@ -8237,7 +8597,7 @@
      "source": "ny_oscar_concert_ots.jpg",
      "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
      "lines": [],
-     "n": 300,
+     "n": 318,
      "image": {
       "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
       "width": 1280,
@@ -8250,7 +8610,7 @@
      "source": "ny_oscar_concert.jpg",
      "label": "ИИ-Лорд · Концерт на сцене (общий план)",
      "lines": [],
-     "n": 301,
+     "n": 319,
      "image": {
       "file": "art-brief/ny_oscar_concert-295e93b2.webp",
       "width": 1280,
@@ -8278,7 +8638,7 @@
        "text": "А кто, блядь, первого января поставил дейлик?"
       }
      ],
-     "n": 302,
+     "n": 320,
      "image": {
       "file": "art-brief/ny_oscar_morning-b851b660.webp",
       "width": 1280,

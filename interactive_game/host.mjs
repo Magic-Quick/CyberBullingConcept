@@ -37,7 +37,7 @@ function renderScore(snap) {
   const doc = film && chroniclesEmbed.querySelector('iframe')?.contentDocument;
   const value = film ? doc?.documentElement?.dataset.teamScore : undefined;
   const score = Number(value ?? 0);
-  const total = scoredQuestions();
+  const total = countedQuestions();
   scoreBadge.textContent = `Очки: ${score} / ${total}`;
   scoreMinus.disabled = value == null || score <= 0;
   scorePlus.disabled = value == null || score >= total;
@@ -84,6 +84,8 @@ function filmList() {
 const filmQuestions = () => filmList().map((q) => q.id);
 // «Лорд делит на группы» gives no points.
 const scoredQuestions = () => filmList().filter((q) => !q.groups).length;
+// Questions the host has skipped do not count: the film knows which ones.
+const countedQuestions = () => Number(chroniclesEmbed.querySelector('iframe')?.contentDocument?.documentElement.dataset.teamTotal) || scoredQuestions();
 
 function saveFilm(key, data) {
   try {
@@ -1416,7 +1418,7 @@ function addTeamTable(add,columns,rows){
 const teamShare=({correct,total})=>total?'верно '+correct+' из '+total:'нет игроков';
 const teamSum=(team,field)=>Object.values(currentSnapshot.teamResults).reduce((n,score)=>n+(score[team]?.[field]||0),0);
 // Without teams the company has one score: the questions of the film answered right.
-const commonScore=()=>(chroniclesEmbed.querySelector('iframe')?.contentDocument?.documentElement.dataset.teamScore??0)+' из '+scoredQuestions();
+const commonScore=()=>(chroniclesEmbed.querySelector('iframe')?.contentDocument?.documentElement.dataset.teamScore??0)+' из '+countedQuestions();
 const BIG_CSS='font-size:2em;line-height:1.15;font-weight:bold;max-width:92%;color:#58ffe8';
 function presentScore(score){
   if(score.length===NO_TEAMS)return presentTeamCard('Итог вопроса',add=>{
