@@ -57,48 +57,14 @@ test('короны, лампочки, разъёмы и углы не растя
   }
 });
 
-test('пульт не выходит за окно, на стекло помещается лист для рисования', () => {
-  for (const [w, h] of WINDOWS) {
-    const l = remoteLayout(w, h);
-    assert.ok(l.width * l.scale <= w + 1e-6 && l.height * l.scale <= h + 1e-6, `${w}×${h}`);
-    const { width, height } = glass(l);
-    assert.ok(width >= 256 - 1e-6 && height >= 370 - 1e-6, `${w}×${h}: ${width}×${height}`);
-  }
-});
-
-test('на телефоне стеклу отдано больше двух третей ширины, раньше было 52–60 %', () => {
-  for (const [w, h] of PHONES) {
-    const l = remoteLayout(w, h);
-    assert.ok(!l.wide);
-    assert.ok(glass(l).width * l.scale / w > 0.69, `${w}×${h}`);
-  }
-});
-
-test('на ноутбуке пульт горизонтальный', () => {
-  for (const [w, h] of LAPTOPS) {
-    const l = remoteLayout(w, h);
-    assert.ok(l.wide && !l.onSide, `${w}×${h}`);
-    assert.ok(glass(l).width > 1.8 * glass(l).height);
-  }
-  for (const [w, h] of OTHERS) assert.ok(!remoteLayout(w, h).wide, `${w}×${h}`);
-});
-
-test('телефон боком: рамка есть, но забирает не больше 17 % высоты, и вырез камеры не попадает на экран', () => {
-  for (const [w, h, notch = 0] of SIDEWAYS) {
+test('пульт остаётся вертикальным и целиком помещается в окно с учётом выреза камеры', () => {
+  for (const [w, h, notch = 0] of [...ALL, [1376, 914], [402, 1233], [320, 960], [520, 1200]]) {
     const l = remoteLayout(w, h, notch);
-    assert.ok(l.onSide && l.wide, `${w}×${h}`);
-    assert.ok(l.width * l.scale <= w - 2 * notch + 1e-6);
-    const glassHeight = (l.height - (264 + 49) * l.unit) * l.scale;
-    assert.ok(glassHeight / h > 0.83, `${w}×${h}: ${glassHeight / h}`);
-    const tops = drawn(l).filter(({ row, col }) => row.from <= 130 && row.to > 130 && col.from <= 450 && col.to > 450);
-    near(tops[0].col.end - tops[0].col.at, tops[0].col.to - tops[0].col.from, 'корона');
-  }
-});
-
-test('в узкой колонке репетиции корпус сохраняет пропорции рисунка', () => {
-  for (const [w,h] of [[402,1233],[320,960],[520,1200]]) {
-    const l = remoteLayout(w,h);
-    near(l.width * l.scale, w, 'ширина');
-    near(l.height * l.scale, w * 1434 / 840, 'высота');
+    assert.ok(!l.wide && !l.onSide);
+    assert.equal(l.width, 420);
+    assert.equal(l.height, 717);
+    near(l.scale, Math.min((w - 2 * notch) / 420, h / 717), 'масштаб');
+    near(glass(l).width, 256, 'ширина стекла');
+    near(glass(l).height, 369.5, 'высота стекла');
   }
 });

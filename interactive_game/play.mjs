@@ -3,7 +3,7 @@ import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
 import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=oscar131';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
 import { WORDS, PICTURES } from './shared/remote-words.mjs?v=wide2';
-import { remoteLayout, loadChassis, drawChassis } from './shared/chassis.mjs?v=fixed1';
+import { remoteLayout, loadChassis, drawChassis } from './shared/chassis.mjs?v=portrait2';
 import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny51';
 
 // The test page (split_test.html) must not touch the login of the real game.
@@ -40,8 +40,7 @@ if (PICTURES.login) document.getElementById('loginLogo').src = PICTURES.login;
 slackNameInput.placeholder = WORDS.loginField;
 slackNameInput.setAttribute('aria-label', WORDS.loginField);
 showPress(document);
-// The remote takes the whole window: chassis.mjs chooses the shape and the scale, and the
-// chassis is cut from its drawing to fit. On a laptop the glass is wide (class is-wide).
+// Fit the portrait console uniformly, including in the rehearsal pane.
 let layout = null;
 let chassis = null;
 function paintChassis() {

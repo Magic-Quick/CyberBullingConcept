@@ -10,28 +10,19 @@ const FRAME = { side: 164, top: 264, gap: 89, bottom: 133, glass: 739, deck: 209
 // A phone on its side is too low for the lower panel: the chassis ends with the bezel of the
 // glass, and the panel stands inside, on the right.
 const LOW = { cut: 1130, bottom: 49 };
-const SHEET = { width: 256, height: 370 };                          // the smallest glass a contest needs
 
-// The remote for a window of w × h. Everything but `scale` is in the units of the interface:
-// `unit` is one pixel of the drawing, `deck` is the height of the lower panel.
-// notch: what the camera takes from each side of a phone on its side.
+// The remote keeps the exact proportions of its drawing (840 × 1434 → 420 × 717)
+// on every window shape and only scales uniformly to fit inside w × h.
+const BASE_WIDTH = (EDGE.right - EDGE.left) / 2;
+const BASE_HEIGHT = (EDGE.bottom - EDGE.top) / 2;
+const BASE_UNIT = 0.5;
+const BASE_DECK = FRAME.deck * BASE_UNIT;
+
 export function remoteLayout(w, h, notch = 0) {
-  if (w > h && h <= 520) {
-    const unit = h / 1900;
-    const width = w - 2 * notch;
-    const scale = Math.min((width - 2 * FRAME.side * unit) / 590, (h - (FRAME.top + LOW.bottom) * unit) / 320);
-    return { onSide: true, wide: true, scale, width: width / scale, height: h / scale, unit: unit / scale, deck: 0 };
-  }
-  // The split test can be several times taller than its player column.
-  h = Math.min(h, w * (EDGE.bottom - EDGE.top) / (EDGE.right - EDGE.left));
-  const wide = w > h * 1.15;
-  const unit = wide ? h / 1700 : Math.min(w / 1200, h / 1900);
-  const width = wide ? Math.min(w, h * 1.65) : w;
-  const deck = wide ? 72 : 104;
-  const scale = Math.min(Math.max(1, Math.min(w, h) / 700),
-    (width - 2 * FRAME.side * unit) / SHEET.width,
-    (h - (FRAME.top + FRAME.gap + FRAME.bottom) * unit) / (SHEET.height + deck));
-  return { onSide: false, wide, scale, width: width / scale, height: h / scale, unit: unit / scale, deck };
+  const availW = Math.max(1, w - 2 * notch);
+  const availH = Math.max(1, h);
+  const scale = Math.min(availW / BASE_WIDTH, availH / BASE_HEIGHT);
+  return { onSide: false, wide: false, scale, width: BASE_WIDTH, height: BASE_HEIGHT, unit: BASE_UNIT, deck: BASE_DECK };
 }
 
 // Where a row may grow: [from, to, how much one repeat may be stretched].
