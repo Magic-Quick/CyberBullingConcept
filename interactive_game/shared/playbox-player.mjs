@@ -66,6 +66,7 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     'NY-R21': [{title:'Воспоминания Толи',tolya:true}, {title:'Финальная игра',game:true}],
     'NY-TOAST': [{title:'Слово Лорда'}],
     'NY-TOLYA': [{title:'Тост Толи',tolya:true}],
+    'NY-CONCERT': [{title:'Концерт'}],
   };
   const eventsOf = chapter => chapter.id.startsWith('NY-SCORE-')
     ? [{title:'Вручение Оскара'}]

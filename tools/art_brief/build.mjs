@@ -66,7 +66,7 @@ export function buildSections(p) {
       bounds.slice(0, -1).forEach((first, i) => push(from + v.duration * first / all.length,
         { note: note(id, game), text: cuts.length ? all.slice(first, bounds[i + 1]).join(' ') : utterances.get(id).text }, screenOf(id)));
     }
-    if (sceneId.startsWith('NY-INSERT-')) for (const picture of pictures) push(picture.from);
+    if (sceneId === 'NY-CONCERT' || sceneId.startsWith('NY-INSERT-')) for (const picture of pictures) push(picture.from);
     if (!said.length && pictures.length && /Пиксель-арт/.test(stop?.hostCue ?? ''))
       push(pictures[0].from, undefined, assets.get(pictures[0].clip.assetId)?.path.includes('/storyboards/') ? 'drawing' : undefined);
     return result;

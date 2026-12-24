@@ -6079,6 +6079,25 @@
    ]
   },
   {
+   "id": "NY-CONCERT",
+   "title": "Концерт ИИ-Лорда",
+   "shots": [
+    {
+     "id": "oscar.concert.picture",
+     "status": "ready",
+     "source": "ny_oscar_concert.jpg",
+     "label": "ИИ-Лорд · Концерт на сцене",
+     "lines": [],
+     "n": 237,
+     "image": {
+      "file": "art-brief/ny_oscar_concert-af0e54a2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
    "id": "NY-POST",
    "title": "После титров",
    "shots": [
@@ -6097,7 +6116,7 @@
        "text": "А кто, блядь, первого января поставил дейлик?"
       }
      ],
-     "n": 237,
+     "n": 238,
      "image": {
       "file": "art-brief/ny_oscar_morning-b851b660.webp",
       "width": 1280,

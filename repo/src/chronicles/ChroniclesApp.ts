@@ -1,4 +1,5 @@
 import { OscarFinale } from './OscarFinale';
+import { ConcertLyrics } from './ConcertLyrics';
 import source from './default-project.md?raw';
 import './chronicles.css';
 import './presentation.css';
@@ -77,6 +78,7 @@ export class ChroniclesApp {
   private shell=node('section','chronicles-shell');
   private stage=node('div','chronicles-stage');
   private oscarFinale?: OscarFinale;
+  private concertLyrics?: ConcertLyrics;
   private frame=node<HTMLImageElement>('img','chronicles-frame');
   private picture=new MoviePicture(this.frame);
   private depthPrefetchKey='';
@@ -437,7 +439,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V147':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V149':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -461,7 +463,7 @@ export class ChroniclesApp {
     const toolbar=node('header','chronicles-toolbar');toolbar.append(this.title);
     const tools=node('div');tools.append(button('Режиссёр',()=>{this.overlay.hidden=true;this.panel.show(this.sceneId||this.project.scenes[0].id,this.time);this.render();}),button('Открыть проект',()=>{void this.openFile()}),button('Доп. трек',()=>this.playExtra()));toolbar.append(tools);
     this.frame.alt='';this.stage.append(this.picture.element,this.captions,this.status);
-    if(this.project.nearMissScore!==undefined)this.oscarFinale=new OscarFinale(this.stage);
+    if(this.project.nearMissScore!==undefined){this.oscarFinale=new OscarFinale(this.stage);this.concertLyrics=new ConcertLyrics();this.stage.insertBefore(this.concertLyrics.element,this.captions);}
     this.stage.addEventListener('pointerdown',e=>{if(this.panel.isVisible||!this.overlay.hidden||e.button!==0||(e.target instanceof Element&&e.target.closest('button,input,select,a,.chronicles-preview-controls,.chronicles-game,.chronicles-textual,.chronicles-missing')))return;const now=performance.now(),previous=this.lastClick;if(now-previous.time<300&&Math.hypot(e.clientX-previous.x,e.clientY-previous.y)<50){this.lastClick.time=0;this.toggleFullscreen();}else{this.lastClick={time:now,x:e.clientX,y:e.clientY};this.togglePlayPause();}});
     this.stage.addEventListener('pointerdown',e=>this.dragPreview(e));
     this.previewControls.append(this.previewPlay,button('↤ К началу',()=>{this.time=0;this.render(true)}));this.stage.append(this.previewControls);
@@ -961,7 +963,7 @@ export class ChroniclesApp {
     const inOpening=Boolean(scene?.opening&&(scene.opening.activeUntil===undefined||this.time<scene.opening.activeUntil));
     this.frame.hidden=this.phase==='idle'||inOpening;this.picture.element.hidden=this.frame.hidden;if(inOpening)this.picture.cancel();this.captions.hidden=inOpening;
     if(!inOpening)this.opening?.stop();
-    if(scene?.kind!=='song'||this.phase==='idle')this.karaoke?.hide();
+    if(scene?.kind!=='song'||this.phase==='idle'){this.karaoke?.hide();this.concertLyrics?.hide();}
     this.timeLabel.textContent=`${waiting??clock(this.globalTime())} / ${this.totalDuration()?clock(this.totalDuration()):'—'}`;this.progress.value=String(this.totalDuration()?10000*this.globalTime()/this.totalDuration():0);
     for(const [id,m]of this.markers){const state=this.stopState.get(id);for(const b of [m.host,m.game]){const game=b===m.game,hostPhase=['handoff','host'].includes(this.phase),current=this.stop?.id===id&&(game?!hostPhase:hostPhase),done=state==='Пройдено'||!game&&state==='В игре';b.classList.toggle('current',current);const base=game?'◇ Интерактив ':'□ Слово Толе ';b.textContent=base+id.replace('STOP-','')+(done?' ✓':state==='Пропущено'?' ↷':'');const description=current?(game?'В игре':state??'Передача'):done?'Пройдено':state==='Пропущено'?'Пропущено':'Впереди';b.setAttribute('aria-label',base+id.replace('STOP-','')+'. '+description);}}
     if(this.phase==='host'||this.phase==='game_done'){this.overlayButton.disabled=false;this.captions.textContent='';return;}
@@ -1029,7 +1031,8 @@ export class ChroniclesApp {
     const isKaraoke=scene.kind==='song';
     const isVerse=this.project.subtitleStyle==='verse';
     this.stage.classList.toggle('chronicles-verse-mode',isVerse);
-    this.karaoke?.render(this.project,this.sceneId,this.time,this.playing,isKaraoke&&this.cc&&!hideCC&&this.missing.hidden,this.transport&&!this.transport.element.hidden?this.transport.bottomOffset:0,seek);
+    if(this.concertLyrics)this.concertLyrics.render(this.project,this.sceneId,this.time,isKaraoke&&this.cc&&!hideCC&&this.missing.hidden);
+    else this.karaoke?.render(this.project,this.sceneId,this.time,this.playing,isKaraoke&&this.cc&&!hideCC&&this.missing.hidden,this.transport&&!this.transport.element.hidden?this.transport.bottomOffset:0,seek);
     if(sub?.transform){this.captions.style.right='auto';this.captions.style.bottom='auto';this.transform(this.captions,sub);}else for(const prop of ['right','bottom','left','top','width','height','transform','opacity','clip-path'])this.captions.style.removeProperty(prop);
     this.captions.style.color=sub?.color??'';
     const layout=this.getCaptionLayout();

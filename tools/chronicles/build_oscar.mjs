@@ -1,6 +1,7 @@
 // Rebuild the rehearsal without overwriting the voiced New Year source.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { oscarScript } from './oscar_script.mjs';
+import { lyricClips } from './oscar_concert_lyrics.mjs';
 import { createHash } from 'node:crypto';
 import { convert, writeMarkdown } from './apply_questions.mjs';
 import { hasVoice, layoutScene, readingSeconds, prepareSilentLines } from '../../repo/src/chronicles/voiceLayout.mjs';
@@ -303,6 +304,16 @@ addHostContinueApplause('NY-TOLYA');
 appendScene('NY-WISH','После тоста',[
   [lordCloseup,'Толь, только одна просьба. Когда будешь загадывать желание под бой курантов, помни, пожалуйста, что исполнять его потом нам.','smirk'],
 ]);
+// The Lord sings after Tolya's toast. One picture and the whole song, without its spoken intro.
+const concertSong={id:'audio:ny.concert',kind:'audio',path:'media/interactive/new_year_2027/music/est-minutka-concert.mp3',duration:285.4,label:'ИИ-Лорд · «Есть минутка?»'};
+concertSong.sha256=createHash('sha256').update(readFileSync(new URL(concertSong.path,root))).digest('hex');
+p.assets.push(concertSong);
+const concert=appendScene('NY-CONCERT','Концерт ИИ-Лорда',[]);
+concert.kind='song';
+concert.duration=concertSong.duration;
+p.clips.push(...lyricClips(concert.id));
+p.clips.push({id:'oscar.concert.picture',sceneId:concert.id,kind:'frame',trackId:'V1',assetId:'image:'+cyberArt('oscar_concert','ny_oscar_concert.jpg','ИИ-Лорд · Концерт на сцене'),start:{type:'scene',offset:0},duration:concert.duration});
+p.clips.push({id:'oscar.concert.song',sceneId:concert.id,kind:'audio',trackId:'A2',label:'ИИ-Лорд · «Есть минутка?»',assetId:concertSong.id,start:{type:'scene',offset:0},duration:concert.duration,sourceIn:0,sourceOut:concertSong.duration,gain:.85});
 const credits=appendScene('NY-CREDITS','Титры',[]);
 credits.duration=20;
 p.clips.push({id:'oscar.music.credits',sceneId:credits.id,kind:'audio',trackId:'A2',assetId:'audio:ny.jingle-melodic-2',start:{type:'scene',offset:0},duration:20});
