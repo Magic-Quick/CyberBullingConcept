@@ -54,7 +54,7 @@ const stageFrame = document.getElementById('stageFrame');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar163';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar162';
 const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=oscar81';
 // The test page (split_test.html) must not touch the save of the real game.
 const TEST = new URLSearchParams(location.search).get('room') === 'oscar-local' ? '_test' : '';
@@ -1145,7 +1145,7 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
   const list = options.map((o) => ({ ...o, names: members[o.id].map((id) => names.get(id)).filter(Boolean) }));
   const order = list.filter((g) => g.names.length).map((g) => g.id);
   const parts = createCard(doc);
-  const { card, stars } = parts;
+  const { card } = parts;
   const film = doc.defaultView.__chroniclesApp;
   const drawing = drawGroups(parts, { groups: list, lordUrl: film.pictureUrl('image:ny.oscar_lord_medium') });
   const result = recordPoll(polls, { gameId, members, options });
@@ -1181,7 +1181,6 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
     subtitles.disconnect();
     drawing.close();
     buttons.remove();
-    stars.pause();
     card.remove();
     groupsCard = null;
     transport.hostAction('end_groups');
@@ -1225,7 +1224,6 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
   card.oncancel = (e) => { e.preventDefault(); finish(); };
   doc.body.append(card);
   card.showModal();
-  void stars.play().catch(() => {});
   subtitles.observe(captions, { childList: true, characterData: true, subtree: true });
   for (const [id, nickname] of Object.entries(shown)) drawing.name(id, nickname);
   doc.dispatchEvent(new doc.defaultView.CustomEvent('chronicles-groups', { detail: talk }));
@@ -1386,49 +1384,36 @@ window.addEventListener('ny-solved',({detail})=>{
 const HEADING_CSS='margin:0;color:#ff9058;text-transform:uppercase;letter-spacing:.13em;font:bold .96em monospace;text-shadow:0 0 18px #ff5e1aaa';
 const ACTION_CSS='border:1.5px solid rgba(255,218,140,.72);border-radius:40px;background:linear-gradient(175deg,#ffba18,#ff6200);color:#ffffff;cursor:pointer;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-weight:600;font-size:.66em;padding:.55em 1.5em;box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 6px 24px rgba(255,116,0,.45);text-shadow:0 1px 2px rgba(0,0,0,.28)';
 const VERDICT_BOARD_URL=new URL('./shared/theme-newyear/verdict-board.webp',import.meta.url).href;
-function createCard(doc,{board=false}={}){
+function createCard(doc){
     const card=doc.createElement('dialog');
     card.className='lord-verdict';
     card.style.cssText='position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#010309;color:white;text-align:center;overflow:hidden;font:clamp(15px,3.8vmin,44px)/1.4 "Share Tech Mono",monospace';
-    let bg,stars;
-    if(board){
-      bg=doc.createElement('img');
-      bg.src=VERDICT_BOARD_URL;
-      bg.alt='';
-      bg.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none';
-      stars={play:()=>Promise.resolve(),pause:()=>{}};
-    }else{
-      const video=doc.createElement('video');
-      video.src=doc.querySelector('.movie-opening video')?.src||new URL('assets/gemini_generated_video_42e28e3d-BbInPJLm.mp4',doc.baseURI).href;
-      video.muted=true;video.loop=true;video.playsInline=true;
-      video.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.76;pointer-events:none';
-      bg=video;stars=video;
-    }
+    const bg=doc.createElement('img');
+    bg.src=VERDICT_BOARD_URL;
+    bg.alt='';
+    bg.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none';
     const stage=doc.createElement('div');
-    stage.style.cssText=board
-      ?'position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:100%;padding:14% 15.5%;gap:2.2vh'
-      :'position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:3vh;background:radial-gradient(ellipse,#000a,transparent 85%)';
+    stage.style.cssText='position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:100%;padding:14% 15.5%;gap:2.2vh';
     card.append(bg,stage);
     function add(tag,text,css){
       const el=doc.createElement(tag);el.textContent=text;el.style.cssText=css;stage.append(el);return el;
     }
-    return {card,stars,stage,add};
+    return {card,stage,add};
 }
 // Without a duration the card waits for the host.
 function presentTeamCard(title,fill,duration){
   return new Promise(resolve=>{
     const doc=chroniclesEmbed.querySelector('iframe')?.contentDocument;
     if(!doc)return resolve();
-    const {card,stars,add}=createCard(doc);
+    const {card,add}=createCard(doc);
     add('h2',title,HEADING_CSS);
     fill(add);
     const action=add('button','Продолжить',ACTION_CSS);
     const timer=duration&&setTimeout(done,duration);
-    function done(){clearTimeout(timer);stars.pause();card.remove();resolve();}
+    function done(){clearTimeout(timer);card.remove();resolve();}
     action.onclick=done;
     card.oncancel=e=>{e.preventDefault();done()};
     doc.body.append(card);card.showModal();
-    void stars.play().catch(()=>{});
   });
 }
 function addTeamTable(add,columns,rows){
@@ -1480,7 +1465,7 @@ function presentVerdict({id,rows,title},muted){
   return new Promise(resolve=>{
     const doc=chroniclesEmbed.querySelector('iframe')?.contentDocument;
     if(!doc)return resolve();
-    const {card,stars,add}=createCard(doc,{board:true});
+    const {card,add}=createCard(doc);
     const heading=add('h2','ИИ-ЛОРД',HEADING_CSS);
     const text=add('div',lines[id],'max-width:96%;max-height:44vh;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance;color:#58ffe8;text-shadow:0 0 12px #00f5d477;padding:.3em');
     text.setAttribute('aria-live','polite');
@@ -1491,7 +1476,7 @@ function presentVerdict({id,rows,title},muted){
     function done(){
       if(finished)return;
       finished=true;clearTimeout(timer);clearInterval(sync);
-      audio.pause();stars.pause();card.remove();resolve();
+      audio.pause();card.remove();resolve();
     }
     function reveal(){
       if(finished||revealed)return;
@@ -1518,7 +1503,6 @@ function presentVerdict({id,rows,title},muted){
     card.oncancel=e=>{e.preventDefault();revealed?done():reveal()};
     audio.onended=reveal;
     doc.body.append(card);card.showModal();
-    void stars.play().catch(()=>{});
     play();
   });
 }

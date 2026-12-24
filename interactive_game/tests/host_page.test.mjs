@@ -20,3 +20,8 @@ test('предзагрузка просит ровно те файлы, кото
   assert.ok(asked.length > 0);
   for (const file of asked) assert.ok(imported.includes(file), `${file}: версия разошлась с импортом`);
 });
+
+test('все карточки итогов, групп и вердикта используют доску и не включают космос', () => {
+  assert.ok(host.includes('verdict-board.webp'), 'должен использоваться фон доски verdict-board.webp');
+  assert.doesNotMatch(host, /gemini_generated_video_42e28e3d|\.movie-opening video/, 'космоса не должно быть нигде');
+});
