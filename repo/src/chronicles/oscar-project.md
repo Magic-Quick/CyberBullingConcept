@@ -3220,6 +3220,234 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "label": "ИИ-Лорд · Макро лица и глаз"
     },
     {
+      "id": "image:ny.oscar_lord_wide_triumph",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_wide_triumph.jpg",
+      "label": "ИИ-Лорд · Триумфально стоит на троне"
+    },
+    {
+      "id": "image:ny.oscar_lord_wide_mandarin",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_wide_mandarin.jpg",
+      "label": "ИИ-Лорд · Мандариновый антракт"
+    },
+    {
+      "id": "image:ny.oscar_lord_wide_crossed",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_wide_crossed.jpg",
+      "label": "ИИ-Лорд · На троне, нога на ногу"
+    },
+    {
+      "id": "image:ny.oscar_lord_wide_toast",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_wide_toast.jpg",
+      "label": "ИИ-Лорд · Царский тост на троне"
+    },
+    {
+      "id": "image:ny.oscar_lord_med_fingers",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_med_fingers.jpg",
+      "label": "ИИ-Лорд · Складывает пальцы"
+    },
+    {
+      "id": "image:ny.oscar_lord_med_accepted",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_med_accepted.jpg",
+      "label": "ИИ-Лорд · Ответ принят"
+    },
+    {
+      "id": "image:ny.oscar_lord_med_call",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_med_call.jpg",
+      "label": "ИИ-Лорд · Праздничный призыв"
+    },
+    {
+      "id": "image:ny.oscar_lord_med_facepalm",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_med_facepalm.jpg",
+      "label": "ИИ-Лорд · Фейспалм на троне"
+    },
+    {
+      "id": "image:ny.oscar_lord_med_crown",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_med_crown.jpg",
+      "label": "ИИ-Лорд · Поправляет корону"
+    },
+    {
+      "id": "image:ny.oscar_lord_med_palms",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_med_palms.jpg",
+      "label": "ИИ-Лорд · Поднятые ладони"
+    },
+    {
+      "id": "image:ny.oscar_lord_cu_hypno",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_cu_hypno.jpg",
+      "label": "ИИ-Лорд · Гипнотический взгляд"
+    },
+    {
+      "id": "image:ny.oscar_lord_cu_stars",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_cu_stars.jpg",
+      "label": "ИИ-Лорд · Золотые звёзды в глазах"
+    },
+    {
+      "id": "image:ny.oscar_lord_cu_laugh",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_cu_laugh.jpg",
+      "label": "ИИ-Лорд · Смеётся на троне"
+    },
+    {
+      "id": "image:ny.oscar_lord_cu_eyeroll",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_cu_eyeroll.jpg",
+      "label": "ИИ-Лорд · Закатывает глаза"
+    },
+    {
+      "id": "image:ny.oscar_lord_cu_skeptic",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_lord_cu_skeptic.jpg",
+      "label": "ИИ-Лорд · Скептический взгляд"
+    },
+    {
+      "id": "image:ny.oscar_award_01_alien",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_01_alien.jpg",
+      "label": "Статуэтка · Инопланетянин (Ворон и Эдик)"
+    },
+    {
+      "id": "image:ny.oscar_award_02_moebius",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_02_moebius.jpg",
+      "label": "Статуэтка · Лента Мёбиуса (Фаундеры)"
+    },
+    {
+      "id": "image:ny.oscar_award_03_tape",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_03_tape.jpg",
+      "label": "Статуэтка · Рулетка (Ник Егоров)"
+    },
+    {
+      "id": "image:ny.oscar_award_04_tongue",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_04_tongue.jpg",
+      "label": "Статуэтка · Язык (Алексей Горин)"
+    },
+    {
+      "id": "image:ny.oscar_award_05_sheep",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_05_sheep.jpg",
+      "label": "Статуэтка · Овца (Владимир Хаецкий)"
+    },
+    {
+      "id": "image:ny.oscar_award_06_mask",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_06_mask.jpg",
+      "label": "Статуэтка · Театральная маска (Кирилл Берёзкин)"
+    },
+    {
+      "id": "image:ny.oscar_award_07_ab",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_07_ab.jpg",
+      "label": "Статуэтка · A/B (Даниил Шалагин)"
+    },
+    {
+      "id": "image:ny.oscar_award_08_explosion",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_08_explosion.jpg",
+      "label": "Статуэтка · Взрыв (Иван Коваленко)"
+    },
+    {
+      "id": "image:ny.oscar_award_09_typewriter",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_09_typewriter.jpg",
+      "label": "Статуэтка · Печатная машинка (Егор Ткачёв)"
+    },
+    {
+      "id": "image:ny.oscar_award_10_binder",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_10_binder.jpg",
+      "label": "Статуэтка · Папка концептов (Эдуард Левин)"
+    },
+    {
+      "id": "image:ny.oscar_award_11_coin",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_11_coin.jpg",
+      "label": "Статуэтка · Маленькая монета (Евгений Рубин)"
+    },
+    {
+      "id": "image:ny.oscar_award_12_camera",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_12_camera.jpg",
+      "label": "Статуэтка · Кинокамера (Ева Аксёнова)"
+    },
+    {
+      "id": "image:ny.oscar_award_13_clock",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_13_clock.jpg",
+      "label": "Статуэтка · Часы (Максим Соколов)"
+    },
+    {
+      "id": "image:ny.oscar_award_14_atom",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_14_atom.jpg",
+      "label": "Статуэтка · 17 кругов правок (Виктория Фесенко)"
+    },
+    {
+      "id": "image:ny.oscar_award_15_delorean",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_15_delorean.jpg",
+      "label": "Статуэтка · DeLorean (Лекс Блэквуд)"
+    },
+    {
+      "id": "image:ny.oscar_award_16_oops",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_16_oops.jpg",
+      "label": "Статуэтка · OOPS (Кристиан)"
+    },
+    {
+      "id": "image:ny.oscar_award_17_scissors",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_17_scissors.jpg",
+      "label": "Статуэтка · Ножницы (Павел Самойленко)"
+    },
+    {
+      "id": "image:ny.oscar_award_18_burst",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_18_burst.jpg",
+      "label": "Статуэтка · Микро-артефакт (Артём Хухро)"
+    },
+    {
+      "id": "image:ny.oscar_award_19_monkeys",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_19_monkeys.jpg",
+      "label": "Статуэтка · Три обезьянки (Миша Core)"
+    },
+    {
+      "id": "image:ny.oscar_award_20_oscar",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_20_oscar.jpg",
+      "label": "Статуэтка · Оскар в цилиндре (Максим Мамусин)"
+    },
+    {
+      "id": "image:ny.oscar_award_21_karate",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_21_karate.jpg",
+      "label": "Статуэтка · Карате (Ярослав Филимонов)"
+    },
+    {
+      "id": "image:ny.oscar_award_22_popcorn",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_22_popcorn.jpg",
+      "label": "Статуэтка · Попкорн (Виталий Хачанов)"
+    },
+    {
+      "id": "image:ny.oscar_award_23_vhs",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_award_23_vhs.jpg",
+      "label": "Статуэтка · VHS (Александр Панков)"
+    },
+    {
       "id": "image:ny.oscar_tolya",
       "kind": "image",
       "path": "media/interactive/new_year_2027/graphics/ny_oscar_tolya.jpg",
@@ -48593,7 +48821,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R2-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_cards",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -49243,7 +49471,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R4-STORY",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_cards",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -49636,7 +49864,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R5-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_accepted",
       "start": {
         "type": "scene",
         "offset": 0
@@ -50286,7 +50514,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R7-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_cards",
+      "assetId": "image:ny.oscar_lord_med_call",
       "start": {
         "type": "scene",
         "offset": 0
@@ -50679,7 +50907,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R8-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_wide_mandarin",
       "start": {
         "type": "scene",
         "offset": 0
@@ -51004,7 +51232,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R9-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_wide",
+      "assetId": "image:ny.oscar_lord_cu_eyeroll",
       "start": {
         "type": "scene",
         "offset": 20.5934
@@ -51295,7 +51523,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R10-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_crown",
       "start": {
         "type": "scene",
         "offset": 0
@@ -51620,7 +51848,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R11-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_cu_hypno",
       "start": {
         "type": "scene",
         "offset": 0
@@ -51945,7 +52173,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R12-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_cards",
+      "assetId": "image:ny.oscar_lord_med_palms",
       "start": {
         "type": "scene",
         "offset": 0
@@ -52270,7 +52498,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R13-STORY",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_wide",
+      "assetId": "image:ny.oscar_lord_wide_crossed",
       "start": {
         "type": "scene",
         "offset": 0
@@ -52309,7 +52537,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R13-STORY",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_wide",
+      "assetId": "image:ny.oscar_lord_wide_crossed",
       "start": {
         "type": "word",
         "utteranceId": "R13.ИСТОРИЯ",
@@ -52383,7 +52611,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R13-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_wide_triumph",
       "start": {
         "type": "scene",
         "offset": 0
@@ -52708,7 +52936,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R14-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_wide",
+      "assetId": "image:ny.oscar_lord_cu_stars",
       "start": {
         "type": "scene",
         "offset": 0
@@ -53033,7 +53261,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R15-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_facepalm",
       "start": {
         "type": "scene",
         "offset": 0
@@ -53358,7 +53586,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R16-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_cards",
       "start": {
         "type": "scene",
         "offset": 0
@@ -53683,7 +53911,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R17-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_cards",
+      "assetId": "image:ny.oscar_lord_closeup",
       "start": {
         "type": "scene",
         "offset": 0
@@ -54008,7 +54236,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R18-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_wide",
       "start": {
         "type": "scene",
         "offset": 0
@@ -54333,7 +54561,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R19-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_wide",
+      "assetId": "image:ny.oscar_lord_eyes",
       "start": {
         "type": "scene",
         "offset": 0
@@ -54658,7 +54886,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R20-STORY",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_accepted",
       "start": {
         "type": "scene",
         "offset": 0
@@ -54726,7 +54954,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R20-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_wide_toast",
       "start": {
         "type": "scene",
         "offset": 0
@@ -55638,7 +55866,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R22-STORY",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_cu_laugh",
       "start": {
         "type": "scene",
         "offset": 0
@@ -55706,7 +55934,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R22-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_cards",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -56179,7 +56407,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R23-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_call",
       "start": {
         "type": "scene",
         "offset": 0
@@ -56652,7 +56880,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R24-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_med_accepted",
       "start": {
         "type": "scene",
         "offset": 0
@@ -57125,7 +57353,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R25-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_cards",
+      "assetId": "image:ny.oscar_lord_med_crown",
       "start": {
         "type": "scene",
         "offset": 0
@@ -58381,7 +58609,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R26-STORY",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_cards",
+      "assetId": "image:ny.oscar_lord_med_call",
       "start": {
         "type": "word",
         "utteranceId": "R26.ИСТОРИЯ",
@@ -58455,7 +58683,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R26-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 0
@@ -59459,7 +59687,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R27-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_crossed",
       "start": {
         "type": "scene",
         "offset": 0
@@ -61531,7 +61759,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R29-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_palms",
       "start": {
         "type": "scene",
         "offset": 0
@@ -62599,7 +62827,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R30-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_cu_stars",
       "start": {
         "type": "scene",
         "offset": 0
@@ -62913,7 +63141,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R31-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_cards",
+      "assetId": "image:ny.oscar_lord_wide_triumph",
       "start": {
         "type": "scene",
         "offset": 0
@@ -63585,7 +63813,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R33-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_mandarin",
       "start": {
         "type": "scene",
         "offset": 0
@@ -63921,7 +64149,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R34-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_cards",
+      "assetId": "image:ny.oscar_lord_cu_hypno",
       "start": {
         "type": "scene",
         "offset": 0
@@ -64325,7 +64553,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R35-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_eyeroll",
       "start": {
         "type": "scene",
         "offset": 0
@@ -64661,7 +64889,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R36-STORY",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_wide",
+      "assetId": "image:ny.oscar_lord_cu_eyeroll",
       "start": {
         "type": "scene",
         "offset": 0
@@ -64700,7 +64928,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R36-STORY",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_wide",
+      "assetId": "image:ny.oscar_lord_cu_eyeroll",
       "start": {
         "type": "word",
         "utteranceId": "R36.ИСТОРИЯ",
@@ -64774,7 +65002,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R36-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_toast",
       "start": {
         "type": "scene",
         "offset": 0
@@ -65067,7 +65295,31 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 38.2205
       },
-      "duration": 15.6296
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-INTRO.3",
+        "wordIndex": 21,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-INTRO.3.frame.cut1",
+      "sceneId": "NY-INTRO",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_award_01_alien",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-INTRO.3",
+        "wordIndex": 21,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 53.8501
+      }
     },
     {
       "id": "OSCAR.NY-INTRO.3.sfx",
@@ -65146,7 +65398,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-LORD",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_wide",
+      "assetId": "image:ny.oscar_lord_wide_triumph",
       "start": {
         "type": "scene",
         "offset": 0
@@ -65236,7 +65488,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-LORD",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 31.4399
@@ -65300,7 +65552,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-LORD",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_med_call",
       "start": {
         "type": "scene",
         "offset": 40.4991
@@ -65345,7 +65597,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-LORD",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_wide",
+      "assetId": "image:ny.oscar_lord_wide_crossed",
       "start": {
         "type": "scene",
         "offset": 53.4094
@@ -65390,7 +65642,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-LORD",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_award_02_moebius",
       "start": {
         "type": "scene",
         "offset": 58.8893
@@ -65520,7 +65772,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-LORD",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_laugh",
       "start": {
         "type": "scene",
         "offset": 69.1265
@@ -65606,7 +65858,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-0",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -65651,7 +65903,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-0",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 4.3189
@@ -65760,7 +66012,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-1",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -65805,7 +66057,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-1",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 5.2013
@@ -65914,7 +66166,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-2",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -65959,7 +66211,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-2",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 5.1084
@@ -66068,7 +66320,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-3",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -66113,7 +66365,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-3",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 4.9691
@@ -66222,7 +66474,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-4",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -66267,7 +66519,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-4",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 4.7369
@@ -66376,7 +66628,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-5",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -66421,7 +66673,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-5",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 4.5976
@@ -66530,7 +66782,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-6",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -66575,7 +66827,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-6",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 4.2725
@@ -66684,7 +66936,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-7",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -66729,7 +66981,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-7",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 4.5511
@@ -66838,7 +67090,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-8",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -66883,7 +67135,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-8",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 4.8762
@@ -66992,7 +67244,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-9",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -67037,7 +67289,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-9",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 4.0867
@@ -67146,7 +67398,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-10",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -67191,7 +67443,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-10",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 5.1084
@@ -67300,7 +67552,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-11",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -67345,7 +67597,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-11",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 5.1548
@@ -67454,7 +67706,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-12",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -67499,7 +67751,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-12",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 5.2477
@@ -67608,7 +67860,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-13",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -67653,7 +67905,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-13",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 5.062
@@ -67762,7 +68014,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-14",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -67807,7 +68059,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-14",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 5.2013
@@ -67916,7 +68168,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-15",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -67961,7 +68213,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-15",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 5.1084
@@ -68070,7 +68322,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-16",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -68115,7 +68367,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-16",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 5.2477
@@ -68269,7 +68521,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PORTRAIT",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_med_palms",
       "start": {
         "type": "scene",
         "offset": 2.7864
@@ -68314,7 +68566,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PORTRAIT",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_eyeroll",
       "start": {
         "type": "scene",
         "offset": 9.6595
@@ -68378,7 +68630,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-SHORT-ZERO",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -68423,7 +68675,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-SHORT-ZERO",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 2.8735
@@ -68532,7 +68784,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-SHORT-LOW",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -68577,7 +68829,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-SHORT-LOW",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 2.8735
@@ -68686,7 +68938,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-SHORT-NEAR",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -68731,7 +68983,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-SHORT-NEAR",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 2.8735
@@ -68840,7 +69092,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-SHORT-EXACT",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -68885,7 +69137,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-SHORT-EXACT",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 2.8735
@@ -68994,7 +69246,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-SHORT-OVER",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -69039,7 +69291,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-SHORT-OVER",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 2.8735
@@ -69148,7 +69400,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-SHORT-FULL",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -69193,7 +69445,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-SCORE-SHORT-FULL",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 2.8735
@@ -69302,7 +69554,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-MEM-1",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_crossed",
       "start": {
         "type": "scene",
         "offset": 0
@@ -69347,7 +69599,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-MEM-1",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_hypno",
       "start": {
         "type": "scene",
         "offset": 8.7771
@@ -69411,7 +69663,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-MEM-2",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -69648,7 +69900,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-END-GOOD",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_stars",
       "start": {
         "type": "scene",
         "offset": 28.762400000000003
@@ -69712,7 +69964,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-END-NEUTRAL",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -69826,7 +70078,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-END-NEUTRAL",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_facepalm",
       "start": {
         "type": "scene",
         "offset": 18.1115
@@ -69935,7 +70187,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-END-NEUTRAL",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_crown",
       "start": {
         "type": "scene",
         "offset": 31.692400000000003
@@ -70108,7 +70360,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-END-BAD",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_eyeroll",
       "start": {
         "type": "scene",
         "offset": 19.8967
@@ -70172,7 +70424,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-TOAST",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_crossed",
       "start": {
         "type": "scene",
         "offset": 0
@@ -70352,7 +70604,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-TOAST",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 29.6287
@@ -70442,7 +70694,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-TOAST",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_palms",
       "start": {
         "type": "scene",
         "offset": 42.67829999999999
@@ -70487,7 +70739,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-TOAST",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_laugh",
       "start": {
         "type": "scene",
         "offset": 53.312999999999995
@@ -70551,7 +70803,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-TOAST",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_mandarin",
       "start": {
         "type": "scene",
         "offset": 63.046499999999995
@@ -70596,7 +70848,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-TOAST",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_wide_toast",
       "start": {
         "type": "scene",
         "offset": 71.4057
@@ -70855,7 +71107,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-WISH",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_hypno",
       "start": {
         "type": "scene",
         "offset": 0
@@ -72788,7 +73040,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-1",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_crossed",
       "start": {
         "type": "scene",
         "offset": 0
@@ -72878,12 +73130,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-1",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_nick",
+      "assetId": "image:ny.oscar_award_03_tape",
       "start": {
         "type": "scene",
         "offset": 14.2106
       },
-      "duration": 6.8525
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-1.3",
+        "wordIndex": 6,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-1.3.frame.cut1",
+      "sceneId": "NY-PERSONAL-1",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_nick",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-1.3",
+        "wordIndex": 6,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 21.0631
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-1.3.sfx",
@@ -72942,7 +73218,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-1",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_laugh",
       "start": {
         "type": "scene",
         "offset": 21.0631
@@ -73051,12 +73327,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-2",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_gorin",
+      "assetId": "image:ny.oscar_award_04_tongue",
       "start": {
         "type": "scene",
         "offset": 5.4335
       },
-      "duration": 6.9918000000000005
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-2.2",
+        "wordIndex": 6,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-2.2.frame.cut1",
+      "sceneId": "NY-PERSONAL-2",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_gorin",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-2.2",
+        "wordIndex": 6,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 12.4253
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-2.2.sfx",
@@ -73115,7 +73415,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-2",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 12.4253
@@ -73160,7 +73460,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-2",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 22.1312
@@ -73224,7 +73524,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-3",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_med_palms",
       "start": {
         "type": "scene",
         "offset": 0
@@ -73281,7 +73581,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-3",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_facepalm",
       "start": {
         "type": "scene",
         "offset": 18.9165
@@ -73326,12 +73626,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-3",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_vladimir",
+      "assetId": "image:ny.oscar_award_05_sheep",
       "start": {
         "type": "scene",
         "offset": 20.1704
       },
-      "duration": 11.266000000000002
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-3.3",
+        "wordIndex": 11,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-3.3.frame.cut1",
+      "sceneId": "NY-PERSONAL-3",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_vladimir",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-3.3",
+        "wordIndex": 11,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 31.436400000000003
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-3.3.sfx",
@@ -73409,7 +73733,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-4",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_mandarin",
       "start": {
         "type": "scene",
         "offset": 0
@@ -73499,7 +73823,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-4",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 8.8235
@@ -73544,12 +73868,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-4",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_kirill",
+      "assetId": "image:ny.oscar_award_06_mask",
       "start": {
         "type": "scene",
         "offset": 11.284799999999999
       },
-      "duration": 8.502
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-4.4",
+        "wordIndex": 6,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-4.4.frame.cut1",
+      "sceneId": "NY-PERSONAL-4",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_kirill",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-4.4",
+        "wordIndex": 6,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 19.7868
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-4.4.sfx",
@@ -73627,7 +73975,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-5",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -73672,7 +74020,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-5",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_eyeroll",
       "start": {
         "type": "scene",
         "offset": 4.0403
@@ -73717,12 +74065,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-5",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_daniil",
+      "assetId": "image:ny.oscar_award_07_ab",
       "start": {
         "type": "scene",
         "offset": 8.7307
       },
-      "duration": 8.751100000000001
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-5.3",
+        "wordIndex": 5,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-5.3.frame.cut1",
+      "sceneId": "NY-PERSONAL-5",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_daniil",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-5.3",
+        "wordIndex": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 17.4818
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-5.3.sfx",
@@ -73781,7 +74153,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-5",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_call",
       "start": {
         "type": "scene",
         "offset": 17.4818
@@ -73864,7 +74236,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-6",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_cu_stars",
       "start": {
         "type": "scene",
         "offset": 0
@@ -73921,7 +74293,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-6",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_facepalm",
       "start": {
         "type": "scene",
         "offset": 16.1301
@@ -73966,12 +74338,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-6",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_ivan",
+      "assetId": "image:ny.oscar_award_08_explosion",
       "start": {
         "type": "scene",
         "offset": 18.7772
       },
-      "duration": 6.6203
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-6.3",
+        "wordIndex": 5,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-6.3.frame.cut1",
+      "sceneId": "NY-PERSONAL-6",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_ivan",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-6.3",
+        "wordIndex": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 25.3975
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-6.3.sfx",
@@ -74030,7 +74426,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-6",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_hypno",
       "start": {
         "type": "scene",
         "offset": 25.3975
@@ -74094,7 +74490,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-7",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_crossed",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74139,7 +74535,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-7",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 3.6223
@@ -74184,12 +74580,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-7",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_egor",
+      "assetId": "image:ny.oscar_award_09_typewriter",
       "start": {
         "type": "scene",
         "offset": 10.8205
       },
-      "duration": 8.5133
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-7.3",
+        "wordIndex": 6,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-7.3.frame.cut1",
+      "sceneId": "NY-PERSONAL-7",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_egor",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-7.3",
+        "wordIndex": 6,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 19.333799999999997
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-7.3.sfx",
@@ -74267,7 +74687,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-8",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_med_palms",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74312,7 +74732,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-8",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_eyeroll",
       "start": {
         "type": "scene",
         "offset": 3.901
@@ -74357,7 +74777,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-8",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_facepalm",
       "start": {
         "type": "scene",
         "offset": 7.802
@@ -74402,12 +74822,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-8",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_eduard",
+      "assetId": "image:ny.oscar_award_10_binder",
       "start": {
         "type": "scene",
         "offset": 10.820599999999999
       },
-      "duration": 10.4989
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-8.4",
+        "wordIndex": 11,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-8.4.frame.cut1",
+      "sceneId": "NY-PERSONAL-8",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_eduard",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-8.4",
+        "wordIndex": 11,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 21.319499999999998
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-8.4.sfx",
@@ -74485,7 +74929,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-9",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_med_crown",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74530,7 +74974,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-9",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_laugh",
       "start": {
         "type": "scene",
         "offset": 3.2972
@@ -74575,12 +75019,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-9",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_eva",
+      "assetId": "image:ny.oscar_award_12_camera",
       "start": {
         "type": "scene",
         "offset": 8.870000000000001
       },
-      "duration": 10.3982
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-9.3",
+        "wordIndex": 13,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-9.3.frame.cut1",
+      "sceneId": "NY-PERSONAL-9",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_eva",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-9.3",
+        "wordIndex": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 19.2682
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-9.3.sfx",
@@ -74658,7 +75126,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-10",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_med_accepted",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74703,12 +75171,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-10",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_sokolov",
+      "assetId": "image:ny.oscar_award_13_clock",
       "start": {
         "type": "scene",
         "offset": 11.7493
       },
-      "duration": 11.4053
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-10.2",
+        "wordIndex": 12,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-10.2.frame.cut1",
+      "sceneId": "NY-PERSONAL-10",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_sokolov",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-10.2",
+        "wordIndex": 12,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 23.154600000000002
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-10.2.sfx",
@@ -74767,7 +75259,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-10",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_stars",
       "start": {
         "type": "scene",
         "offset": 23.154600000000002
@@ -74831,7 +75323,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-11",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_med_palms",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74876,7 +75368,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-11",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_facepalm",
       "start": {
         "type": "scene",
         "offset": 5.7121
@@ -74921,12 +75413,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-11",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_vika",
+      "assetId": "image:ny.oscar_award_14_atom",
       "start": {
         "type": "scene",
         "offset": 8.2199
       },
-      "duration": 11.2195
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-11.3",
+        "wordIndex": 9,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-11.3.frame.cut1",
+      "sceneId": "NY-PERSONAL-11",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_vika",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-11.3",
+        "wordIndex": 9,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 19.4394
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-11.3.sfx",
@@ -74985,7 +75501,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-11",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 19.4394
@@ -75030,7 +75546,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-11",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_toast",
       "start": {
         "type": "scene",
         "offset": 22.1329
@@ -75094,7 +75610,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-12",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_crossed",
       "start": {
         "type": "scene",
         "offset": 0
@@ -75139,7 +75655,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-12",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_eyeroll",
       "start": {
         "type": "scene",
         "offset": 8.2663
@@ -75184,12 +75700,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-12",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lex",
+      "assetId": "image:ny.oscar_award_15_delorean",
       "start": {
         "type": "scene",
         "offset": 10.5883
       },
-      "duration": 8.0135
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-12.3",
+        "wordIndex": 7,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-12.3.frame.cut1",
+      "sceneId": "NY-PERSONAL-12",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lex",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-12.3",
+        "wordIndex": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 18.6018
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-12.3.sfx",
@@ -75248,7 +75788,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-12",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_laugh",
       "start": {
         "type": "scene",
         "offset": 18.6018
@@ -75312,7 +75852,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-13",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -75357,7 +75897,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-13",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_facepalm",
       "start": {
         "type": "scene",
         "offset": 9.6131
@@ -75402,12 +75942,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-13",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_kristian",
+      "assetId": "image:ny.oscar_award_16_oops",
       "start": {
         "type": "scene",
         "offset": 11.5171
       },
-      "duration": 6.8223
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-13.3",
+        "wordIndex": 7,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-13.3.frame.cut1",
+      "sceneId": "NY-PERSONAL-13",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_kristian",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-13.3",
+        "wordIndex": 7,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 18.339399999999998
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-13.3.sfx",
@@ -75466,7 +76030,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-13",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 18.339399999999998
@@ -75530,7 +76094,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-14",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_med_crown",
       "start": {
         "type": "scene",
         "offset": 0
@@ -75575,7 +76139,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-14",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_hypno",
       "start": {
         "type": "scene",
         "offset": 5.2477
@@ -75620,7 +76184,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-14",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_accepted",
       "start": {
         "type": "scene",
         "offset": 6.5945
@@ -75665,12 +76229,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-14",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_pavel",
+      "assetId": "image:ny.oscar_award_17_scissors",
       "start": {
         "type": "scene",
         "offset": 8.9629
       },
-      "duration": 7.2016
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-14.4",
+        "wordIndex": 5,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-14.4.frame.cut1",
+      "sceneId": "NY-PERSONAL-14",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_pavel",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-14.4",
+        "wordIndex": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 16.1645
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-14.4.sfx",
@@ -75748,7 +76336,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-15",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 0
@@ -75793,12 +76381,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-15",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_artem",
+      "assetId": "image:ny.oscar_award_18_burst",
       "start": {
         "type": "scene",
         "offset": 6.3158
       },
-      "duration": 11.1249
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-15.2",
+        "wordIndex": 13,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-15.2.frame.cut1",
+      "sceneId": "NY-PERSONAL-15",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_artem",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-15.2",
+        "wordIndex": 13,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 17.4407
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-15.2.sfx",
@@ -75857,7 +76469,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-15",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_palms",
       "start": {
         "type": "scene",
         "offset": 17.4407
@@ -75921,7 +76533,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-16",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_med_fingers",
       "start": {
         "type": "scene",
         "offset": 0
@@ -75966,7 +76578,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-16",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_eyeroll",
       "start": {
         "type": "scene",
         "offset": 3.8081
@@ -76011,12 +76623,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-16",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_misha",
+      "assetId": "image:ny.oscar_award_19_monkeys",
       "start": {
         "type": "scene",
         "offset": 6.4552
       },
-      "duration": 10.8626
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-16.3",
+        "wordIndex": 12,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-16.3.frame.cut1",
+      "sceneId": "NY-PERSONAL-16",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_misha",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-16.3",
+        "wordIndex": 12,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 17.3178
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-16.3.sfx",
@@ -76075,7 +76711,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-16",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_accepted",
       "start": {
         "type": "scene",
         "offset": 17.3178
@@ -76139,7 +76775,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-17",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_crossed",
       "start": {
         "type": "scene",
         "offset": 0
@@ -76184,7 +76820,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-17",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_cu_laugh",
       "start": {
         "type": "scene",
         "offset": 6.548
@@ -76229,12 +76865,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-17",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_maksim",
+      "assetId": "image:ny.oscar_award_20_oscar",
       "start": {
         "type": "scene",
         "offset": 8.5914
       },
-      "duration": 6.8301
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-17.3",
+        "wordIndex": 5,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-17.3.frame.cut1",
+      "sceneId": "NY-PERSONAL-17",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_maksim",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-17.3",
+        "wordIndex": 5,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 15.4215
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-17.3.sfx",
@@ -76293,7 +76953,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-17",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_med_call",
       "start": {
         "type": "scene",
         "offset": 15.4215
@@ -76402,12 +77062,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-18",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_yaroslav",
+      "assetId": "image:ny.oscar_award_21_karate",
       "start": {
         "type": "scene",
         "offset": 7.0124
       },
-      "duration": 9.7207
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-18.2",
+        "wordIndex": 9,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-18.2.frame.cut1",
+      "sceneId": "NY-PERSONAL-18",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_yaroslav",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-18.2",
+        "wordIndex": 9,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 16.7331
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-18.2.sfx",
@@ -76466,7 +77150,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-18",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_crown",
       "start": {
         "type": "scene",
         "offset": 16.7331
@@ -76511,7 +77195,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-18",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_hypno",
       "start": {
         "type": "scene",
         "offset": 18.4978
@@ -76575,7 +77259,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-19",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_lord_wide_triumph",
       "start": {
         "type": "scene",
         "offset": 0
@@ -76665,12 +77349,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-19",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_khachanov",
+      "assetId": "image:ny.oscar_award_22_popcorn",
       "start": {
         "type": "scene",
         "offset": 13.0032
       },
-      "duration": 9.354800000000001
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-19.6",
+        "wordIndex": 9,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.6.frame.cut1",
+      "sceneId": "NY-PERSONAL-19",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_khachanov",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-19.6",
+        "wordIndex": 9,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 22.358
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-19.6.sfx",
@@ -76729,7 +77437,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-19",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_closeup",
+      "assetId": "image:ny.oscar_lord_med_facepalm",
       "start": {
         "type": "scene",
         "offset": 22.358
@@ -76838,7 +77546,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-34",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_skeptic",
       "start": {
         "type": "scene",
         "offset": 7.1982
@@ -76883,12 +77591,36 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-34",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_pankov",
+      "assetId": "image:ny.oscar_award_23_vhs",
       "start": {
         "type": "scene",
         "offset": 9.5666
       },
-      "duration": 9.8409
+      "end": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-19.4",
+        "wordIndex": 12,
+        "edge": "start",
+        "offset": 0
+      }
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.4.frame.cut1",
+      "sceneId": "NY-PERSONAL-34",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_pankov",
+      "start": {
+        "type": "word",
+        "utteranceId": "OSCAR.NY-PERSONAL-19.4",
+        "wordIndex": 12,
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "scene",
+        "offset": 19.4075
+      }
     },
     {
       "id": "OSCAR.NY-PERSONAL-19.4.sfx",
@@ -77677,7 +78409,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R9-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
+      "assetId": "image:ny.oscar_award_11_coin",
       "start": {
         "type": "scene",
         "offset": 7.5233
@@ -77722,7 +78454,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-R9-GAME",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
+      "assetId": "image:ny.oscar_lord_cu_laugh",
       "start": {
         "type": "scene",
         "offset": 12.120899999999999
