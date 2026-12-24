@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Новогодний Оскар Playbox · Экран ведущего</title>
   <link rel="stylesheet" href="shared/styles.css?v=oscar131">
-  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar165">
-  <link rel="modulepreload" href="shared/room.mjs?v=oscar139">
+  <link rel="stylesheet" href="shared/playbox-host.css?v=kick1">
+  <link rel="modulepreload" href="shared/room.mjs?v=kick1">
   <link rel="modulepreload" href="shared/relay.mjs?v=save1">
 </head>
 <body>
@@ -127,6 +127,8 @@
           <button class="btn btn-sm" data-contest="pixel" title="Участники рисуют на пультах, потом выбирают лучший рисунок" type="button">Пиксель-арт</button>
           <button class="btn btn-sm" hidden data-contest="standup" title="Участники присылают шутки, потом выбирают лучшую" type="button">Стендап</button>
         </span>
+        <button class="btn btn-sm" id="kickBtn" popovertarget="kickMenu" title="Отключить пульт, с которого вошли под чужим именем. Имя сразу освободится" type="button" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5"/><path d="m22 8-5 5"/></svg><span class="btn-label">Отключить пульт</span></button>
+        <div id="kickMenu" popover aria-label="Какой пульт отключить"></div>
       </div>
       <div class="dock-group">
         <div id="adminMusic" role="group" aria-label="Музыка фильма">
@@ -147,7 +149,7 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=px16"></script>
+  <script type="module" src="host.mjs?v=kick2"></script>
   <script type="module" src="shared/playbox-player.mjs?v=oscar154"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=oscar139';
+import { LiveGameTransport } from './shared/transport.mjs?v=kick1';
 import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
 import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=oscar131';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
@@ -40,13 +40,19 @@ if (PICTURES.login) document.getElementById('loginLogo').src = PICTURES.login;
 slackNameInput.placeholder = WORDS.loginField;
 slackNameInput.setAttribute('aria-label', WORDS.loginField);
 showPress(document);
-// Scale the complete remote together, including the screen and input deck.
+// Scale the complete remote together, including the screen and input deck. The picture
+// of the chassis is 450 × 800 with empty margins, and only the drawing has to fit.
+// A phone on its side: the screen and the deck stand side by side (boxy/remote.css).
 function fitRemote() {
-  const scale = Math.min(window.innerWidth / 450, window.innerHeight / 800, 480 / 450);
+  const { innerWidth: w, innerHeight: h } = window;
+  const onSide = w > h && h <= 520;
+  consoleBody.classList.toggle('on-side', onSide);
+  const scale = onSide ? Math.min(w / 580, h / 386) : Math.min(w / 430, h / 720, 480 / 450);
   consoleBody.style.setProperty('--remote-scale', String(scale));
 }
 fitRemote();
 window.addEventListener('resize', fitRemote);
+window.visualViewport?.addEventListener('resize', fitRemote); // an iPhone may tell the window its new size too early
 watchKeyboard(consoleBody);
 
 const pulse = createPulse({ quiet: () => matchMedia('(prefers-reduced-motion: reduce)').matches });
@@ -441,8 +447,7 @@ function renderPlayerScreenBody(snap) {
         const field=showFormat==='pole_chudes'?WORDS.letterField:WORDS.answerField;
         mountScreen({ state: 'input', body: questionHtml, deck: `
           <form id="expertForm" class="deck deck-form">
-            <label for="expertText">${escapeHtml(field)}</label>
-            <div><input id="expertText" class="field" maxlength="80" autocomplete="off" required enterkeyhint="send">
+            <div><input id="expertText" class="field" placeholder="${escapeHtml(field)}" aria-label="${escapeHtml(field)}" maxlength="80" autocomplete="off" required enterkeyhint="send">
             <button class="plate is-main" type="submit">${escapeHtml(WORDS.send)}</button></div>
           </form>` });
         const form=playView.querySelector('#expertForm');
@@ -490,7 +495,11 @@ function finishLogin(res) {
   if (!res.ok) {
     // A second tab shares localStorage with the first. Never erase its saved login.
     wakeLock.off();
-    if (myPlayer) {
+    if (res.code === 'KICKED') {
+      // Not one tap away from the same name again.
+      clearRegisteredPlayer();
+      slackNameInput.value = '';
+    } else if (myPlayer) {
       myPlayer = null;
       transport.setPresencePlayerId('');
       renderTeam();

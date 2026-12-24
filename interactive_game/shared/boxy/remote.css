@@ -47,7 +47,15 @@
 /* What went wrong stands next to the name field, not over the lord's face. */
 #registerError { margin-top:auto; padding:8px 10px; border-radius:9px; background:#050d22e0; font-size:14px; white-space:normal; overflow:visible }
 #registerForm { gap:6px; padding:8px 9px; background:#051222 }
-#registerForm .field,#registerForm .plate { width:100%; height:41px; min-height:0; border-radius:8px; text-align:center; font-size:16px }
+#registerForm .field,#registerForm .plate,#expertForm .field,#expertForm .plate { flex:none; width:100%; height:41px; min-height:0; border-radius:8px; text-align:center; font-size:16px }
+#expertForm { padding:8px 9px }
+#expertForm > div { flex-direction:column }
+.console.has-keyboard #expertForm { padding:2px }
+.console.has-keyboard #expertForm > div { flex-direction:row }
+.console.has-keyboard #expertForm .field { flex:1; width:auto; padding-inline:8px }
+.console.has-keyboard #expertForm .field::placeholder { font-size:13px }
+.console.has-keyboard #expertForm .plate { width:auto }
+.screen[data-state=input] .screen-foot { font-size:14px; text-wrap:balance }
 #registerForm .field { background:#071931; color:white; border:1px solid #339af9 }
 #registerForm .field:focus { outline:none; border-color:#78daff; box-shadow:0 0 7px #2292fa85 }
 #registerForm .plate:enabled { font-weight:700; background:linear-gradient(#ffb32a,#f56808); border:1px solid #ffcb75 }
@@ -57,11 +65,17 @@
   display:flex; flex-direction:column;
   align-items:center; text-align:center; gap:5px; padding:10px 20px;
   background:repeating-linear-gradient(0deg,#02091333 0 1px,transparent 1px 3px),radial-gradient(ellipse,#0c253a,#040b15);
-  color:#e3f6ff; font:15px/1.15 Consolas,monospace;
+  color:#e3f6ff; font:15px/1.15 Consolas,Menlo,monospace; /* iPhones have no Consolas, their monospace is a thin Courier */
 }
 .display-name { font-size:19px; text-transform:uppercase; letter-spacing:.04em; overflow-wrap:anywhere; text-shadow:0 0 9px #67caff80 }
 .display-name.long { font-size:14px; letter-spacing:0 }
-.identity-status { display:flex; align-items:center; max-width:100%; max-height:54px; overflow:auto }
+.identity-status { display:flex; align-items:safe center; max-width:100%; max-height:54px; overflow:auto }
+.identity-status .screen-status { text-wrap:balance }
+.identity-status .countdown { line-height:1.2 }
+/* A question: the hint takes up to three lines beside the timer, so the name gets one. */
+.screen:is([data-state=poll],[data-state=choice]) + .identity-deck { padding-inline:12px }
+.screen:is([data-state=poll],[data-state=choice]) + .identity-deck .display-name { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.screen:is([data-state=poll],[data-state=choice]) + .identity-deck .identity-status { font-size:13px }
 .identity-status .screen-status.is-good { color:#69f2c5 }
 .identity-status .is-good:before { content:''; display:inline-block; width:7px; height:7px; background:currentColor; border-radius:50%; margin-right:7px; box-shadow:0 0 7px currentColor }
 .screen[data-state=poll] .screen-body { gap:.7em; justify-content:safe center; padding:16px 13px }
@@ -107,3 +121,16 @@
 .screen[data-state=poll] .screen-body:has(.poll-answer:nth-of-type(4)) .poll-answer {
   padding:.38em .6em; min-height:3em;
 }
+
+/* A phone on its side: the same screen and deck, side by side and without the chassis,
+   which would leave them a third of the height. play.mjs sets the class and scales the 580 × 386 sheet. */
+#console.on-side:not(.has-keyboard) { width:580px; height:386px; background:#06030d }
+#console.on-side:not(.has-keyboard) :is(.console-top,.shell-overlays) { display:none }
+#console.on-side:not(.has-keyboard) .console-body > .screen { inset:8px auto auto 8px; width:256px; height:370px; outline:1px solid #ffffff29 }
+#console.on-side:not(.has-keyboard) .console-body > .deck,
+#console.on-side:not(.has-keyboard) #linkNotice { inset:140px 8px auto 278px; height:106px; border-radius:10px }
+#console.on-side:not(.has-keyboard) #playerNotice { inset:14px auto auto 14px; width:244px }
+#console.on-side:not(.has-keyboard) #connBadge { left:558px; top:141px }
+/* With the keyboard too, every line belongs to the question. */
+#console.on-side.has-keyboard #expertForm :is(.field,.plate) { height:34px }
+#console.on-side.has-keyboard .screen-foot { font-size:12px }
