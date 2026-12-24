@@ -9,12 +9,12 @@
      "id": "NY-OPENING.video",
      "status": "video",
      "source": "ny_oscar_disclaimer.jpg",
-     "video": "../repo/dist-new-year/assets/oscar-disclaimer-D-S92uAx.mp4",
+     "video": "../repo/dist-new-year/assets/oscar-disclaimer-DvgAUhkB.mp4",
      "label": "Дисклеймер ИИ-Лорда (со звуком)",
      "lines": [],
      "film": 1,
      "image": {
-      "file": "art-brief/ny_oscar_disclaimer-8feb24bc.webp",
+      "file": "art-brief/ny_oscar_disclaimer-5044fccd.webp",
       "width": 1280,
       "height": 720
      }
