@@ -12,7 +12,7 @@ import { theme } from './rules.mjs?v=px16';
 const loadPixelStyles = () => new Promise(resolve => {
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = new URL('../pixel/remote.css?v=px16', import.meta.url).href;
+  link.href = new URL('../pixel/remote.css?v=wide1', import.meta.url).href;
   link.onload = link.onerror = () => resolve();
   document.head.append(link);
 });

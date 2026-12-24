@@ -1,11 +1,12 @@
 /* The drawing contest on the player's remote, in the language of the Lord's
    polls (shared/boxy): dark blue glass, blue frames, an orange choice.
-   The console is always 450 × 800 and is scaled as one piece (play.mjs), so
-   the layout is the same on a phone and on a laptop: window media queries of
-   core/contest.css and shared/remote.css must not reach it. */
+   The slots of the console (--glass-inset, --deck-inset) come from
+   shared/remote-shell-ny27.css: the glass is never smaller than 256 × 370, on a
+   laptop it is wide (.is-wide). Window media queries of core/contest.css and
+   shared/remote.css must not reach it. */
 .console .px-remote.console-body.contest-remote:not(.hidden) { position: absolute; inset: 0; display: block; pointer-events: none; }
 .console .px-remote.console-body > .screen {
-  position: absolute; inset: 21.4% 21.6% auto; height: 46.2%; margin: 0; pointer-events: auto;
+  position: absolute; inset: var(--glass-inset); container-type: size; margin: 0; pointer-events: auto;
   border: 0; border-radius: 14px; font-family: "Segoe UI", Arial, sans-serif;
   background: radial-gradient(ellipse at 50% 24%, #192447, #070e23 52%, #050917 83%);
 }
@@ -26,11 +27,11 @@
 .console .px-remote .contest-timer { flex: none; min-height: 0; font: 800 23px/1 "Segoe UI", Arial, sans-serif; color: #ffb626; }
 .px-center { flex: none; height: 28px; line-height: 28px !important; text-align: center; }
 
-.px-canvas { flex: none; position: relative; width: 232px; height: 232px; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 2px #4a9dff, 0 0 14px #248aff66; }
+.px-canvas { --side: min(100cqw - 24px, 100cqh - 138px); flex: none; align-self: center; position: relative; width: var(--side); height: var(--side); border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 2px #4a9dff, 0 0 14px #248aff66; }
 .px-canvas canvas { display: block; width: 100% !important; height: 100% !important; outline: 0; }
 .px-canvas:has(.pixel-editor)::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, #ffffff1c 0 1px, transparent 1px 15px), repeating-linear-gradient(90deg, #ffffff1c 0 1px, transparent 1px 15px);
+  background: repeating-linear-gradient(0deg, #ffffff1c 0 1px, transparent 1px 6.25%), repeating-linear-gradient(90deg, #ffffff1c 0 1px, transparent 1px 6.25%);
 }
 .px-tools { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 .px-tool { display: grid; place-items: center; height: 42px; padding: 0; border: 2px solid #388cff; border-radius: 10px; background: linear-gradient(#082849, #061b38 50%, #092343); color: #fff; cursor: pointer; }
@@ -39,14 +40,15 @@
 .px-tool:active { filter: brightness(1.5); }
 
 .console .px-remote.console-body > .px-deck {
-  position: absolute; inset: 73.1% 18.4% auto; height: 13.1%; width: auto !important; margin: 0 !important; padding: 6px 7px;
+  position: absolute; inset: var(--deck-inset); height: var(--deck-height); width: auto !important; margin: 0 !important; padding: 6px 7px;
   display: grid; gap: 6px; overflow: hidden; pointer-events: auto; border-radius: 8px;
   background: radial-gradient(ellipse, #0c253a, #040b15);
 }
-/* 16 cells of 15px: a whole number, so the grid lines sit on the cells. */
-.px-canvas.is-editor { width: 240px; height: 240px; }
+/* 16 cells of a whole number of pixels, so the grid lines sit on the cells. */
+.px-canvas.is-editor { --side: 240px; }
+@supports (width: round(down, 1cqw, 16px)) { .px-canvas.is-editor { --side: round(down, min(100cqw - 14px, 100cqh - 124px), 16px); } }
 .console .px-remote .screen-body:has(.is-editor) { gap: 5px; padding: 7px 7px 0; align-items: center; }
-.screen-body:has(.is-editor) > :is(.px-head, .px-tools) { width: 236px; }
+.screen-body:has(.is-editor) > :is(.px-head, .px-tools) { width: 100%; max-width: 320px; }
 /* Eight and seven: the empty place in the corner is under the cable of the frame. */
 .console .px-remote.console-body > .px-palette { grid-template: 1fr 1fr / repeat(8, 1fr); gap: 5px 4px; }
 .px-swatch { min-width: 0; padding: 0; border: 0; border-radius: 9px; box-shadow: inset 0 0 0 1.5px #ffffff38, inset 0 -5px 8px #0003; cursor: pointer; }
@@ -57,15 +59,15 @@
 .px-pick:active:enabled { filter: brightness(1.2); }
 .px-pick:disabled { cursor: default; }
 .px-pick:disabled canvas { opacity: .35; }
-.px-pair { flex: none; display: grid; justify-content: center; gap: 8px; }
-.px-pair .px-pick { width: 139px; height: 139px; padding: 4px; }
+.px-pair { --side: min(100cqw - 24px, (100cqh - 92px) / 2); flex: 1; min-height: 0; display: grid; place-content: center; gap: 8px; }
+.px-pair .px-pick { width: var(--side); height: var(--side); padding: 4px; }
 .px-pair canvas { width: 100% !important; height: 100% !important; }
 
 /* Up to ten finalists on one screen without scrolling. */
-.px-final { --side: 111px; flex: 1; min-height: 0; display: flex; flex-wrap: wrap; place-content: center; gap: 8px; }
-.px-final:has(> :nth-child(5)) { --side: 91px; padding: 0 20px; }
-.px-final:has(> :nth-child(7)) { --side: 72px; padding: 0; }
-.px-final:has(> :nth-child(10)) { --side: 69px; gap: 6px; }
+.px-final { --side: min((100cqw - 34px) / 2, (100cqh - 92px) / 2); flex: 1; min-height: 0; display: flex; flex-wrap: wrap; place-content: center; gap: 8px; }
+.px-final:has(> :nth-child(5)) { --side: min((100cqw - 34px) / 2, (100cqh - 96px) / 3); width: calc(2 * var(--side) + 10px); align-self: center; }
+.px-final:has(> :nth-child(7)) { --side: min((100cqw - 42px) / 3, (100cqh - 96px) / 3); width: calc(3 * var(--side) + 18px); }
+.px-final:has(> :nth-child(10)) { --side: min((100cqw - 38px) / 3, (100cqh - 98px) / 4); gap: 6px; }
 .px-final .px-pick { width: var(--side); height: var(--side); padding: 4px; }
 .px-final canvas { width: 100% !important; height: 100% !important; }
 .px-own { position: absolute; inset: 0; display: grid; place-items: center; padding: 4px; font-size: 13px; line-height: 1.1; font-weight: 700; text-align: center; }
@@ -76,3 +78,21 @@
 .px-winner small { font-size: 13px; font-weight: 600; color: #ffcd80; }
 .console .px-remote .px-winner .contest-author { font-size: 20px; font-weight: 800; line-height: 1.15; color: #fff; gap: 4px 8px; }
 .px-remote button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+/* A wide glass (a laptop, a phone on its side): the drawing on the left, its title and tools on the right. */
+.console.is-wide .px-remote .screen-body:not(.is-message) { padding: 12px 24px 0; }
+.console.is-wide .px-remote .screen-body:has(> .px-canvas) { display: grid; grid-template: "canvas head" 1fr "canvas tools" 1fr / auto minmax(180px, 300px); place-content: center; column-gap: min(34px, 4cqw); row-gap: 18px; }
+.console.is-wide .px-canvas { --side: min(100cqh - 54px, 100cqw - 252px); grid-area: canvas; }
+@supports (width: round(down, 1cqw, 16px)) { .console.is-wide .px-canvas.is-editor { --side: round(down, min(100cqh - 54px, 100cqw - 252px), 16px); } }
+.console.is-wide .screen-body:has(> .px-canvas) > :is(.px-head, .px-center) { grid-area: head; align-self: end; height: auto; }
+.console.is-wide .screen-body:has(> .px-canvas) > :is(.px-tools, .px-winner) { grid-area: tools; align-self: start; }
+.console.is-wide .px-remote .screen-title { font-size: 26px !important; }
+.console.is-wide .px-remote .contest-timer { font-size: 34px; }
+.console.is-wide .px-winner small { font-size: 17px; }
+.console.is-wide .px-remote .px-winner .contest-author { font-size: 28px; }
+.console.is-wide .px-pair { --side: min(100cqh - 92px, 46cqw); grid-auto-flow: column; gap: 24px; }
+.console.is-wide .px-final { --side: min(100cqh - 92px, (100cqw - 72px) / 4); width: auto; align-self: stretch; }
+.console.is-wide .px-final:has(> :nth-child(5)) { --side: min((100cqh - 96px) / 2, (100cqw - 80px) / 3); width: calc(3 * var(--side) + 18px); align-self: center; }
+.console.is-wide .px-final:has(> :nth-child(7)) { --side: min((100cqh - 96px) / 2, (100cqw - 88px) / 5); width: calc(5 * var(--side) + 36px); }
+.console.is-wide:not(.on-side) .px-remote .screen-status { font-size: 17px; }
+.console.is-wide:not(.on-side) .px-remote.console-body > .px-palette { grid-template: 1fr / repeat(15, 1fr); gap: 7px; padding: 10px 46px 10px 12px; }

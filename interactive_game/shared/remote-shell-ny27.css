@@ -1,6 +1,7 @@
 /* NY27 Cyber-Dungeon Gamepad Shell for Player Remote (play.html)
    Style source: media/visual/style_refs/vladimir_ny27_cyber_dungeon/
-   Asset: shared/remote-shell-ny27.webp (universal 3-slot chassis) */
+   Asset: shared/remote-shell-ny27.webp (universal 3-slot chassis), cut to the window by chassis.mjs.
+   --remote-unit is one pixel of that drawing: every slot is placed by its distance from the edge there. */
 
 .remote-page {
   background: #06030d;
@@ -9,9 +10,12 @@
 .console {
   position: fixed;
   inset: 0;
-  /* The chassis and its foreground layers share a 900 × 1600 canvas. */
-  width: 450px;
-  height: 800px;
+  --u: var(--remote-unit, .5px);
+  --deck-height: var(--remote-deck, 104px);
+  --glass-inset: calc(264 * var(--u)) calc(164 * var(--u)) calc(222 * var(--u) + var(--deck-height));
+  --deck-inset: auto calc(136 * var(--u)) calc(133 * var(--u));
+  width: var(--remote-width, 420px);
+  height: var(--remote-height, 717px);
   top: 50%;
   left: 50%;
   right: auto;
@@ -22,18 +26,26 @@
   display: block;
   border-radius: 0;
   box-shadow: none;
-  background:
-    url('remote-shell-ny27.webp?v=ny84') center / 100% 100% no-repeat,
-    #06030d;
+  background: #06030d;
+}
+
+.chassis {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.chassis.is-front {
+  z-index: 40;
 }
 
 /* Slot 1: Top status strip inside the upper dark bar */
 .console-top {
   position: absolute;
-  top: 11.9%;
-  left: 17.8%;
-  right: 17.8%;
-  height: 3.6%;
+  inset: calc(113 * var(--u)) calc(134 * var(--u)) auto;
+  height: calc(56 * var(--u));
   min-height: 0;
   padding: 0 8px;
   gap: 6px;
@@ -72,8 +84,7 @@
 #linkNotice,
 #playerNotice {
   position: absolute;
-  left: 22.4%;
-  right: 22.4%;
+  inset: calc(264 * var(--u) + 8px) calc(164 * var(--u) + 8px) auto;
   margin: 0;
   padding: 6px 10px;
   border-radius: 10px;
@@ -83,18 +94,6 @@
   font-size: 12px;
   line-height: 1.25;
   z-index: 30;
-}
-
-#linkNotice {
-  top: 22.0%;
-}
-
-#playerNotice {
-  top: 22.0%;
-}
-
-#linkNotice:not([hidden]) ~ #playerNotice:not(.hidden) {
-  top: calc(22.0% + 52px);
 }
 
 /* Body overlay container */
@@ -112,10 +111,8 @@
 /* Slot 2: Central recessed display screen — PlayboxSite minimalist cosmic style (non-game screens) */
 .console-body > .screen {
   position: absolute;
-  top: 21.4%;
-  left: 21.6%;
-  right: 21.6%;
-  height: 46.2%;
+  inset: var(--glass-inset);
+  container-type: size;
   border: 0;
   border-radius: 14px;
   background:
@@ -237,13 +234,11 @@
 /* Slot 3: Universal bottom control deck */
 .console-body > .deck {
   position: absolute;
-  top: 73.4%;
-  left: 19.0%;
-  right: 19.0%;
-  height: 12.6%;
+  inset: var(--deck-inset);
+  height: var(--deck-height);
   width: auto !important;
   margin: 0 !important;
-  padding: 5px 6px;
+  padding: 2px 3px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -370,10 +365,7 @@
 /* Contest panel inside the screen slot */
 #contestView:not(.hidden) {
   position: absolute;
-  top: 21.4%;
-  left: 21.6%;
-  right: 21.6%;
-  bottom: 14.0%;
+  inset: calc(264 * var(--u)) calc(164 * var(--u)) calc(133 * var(--u));
   z-index: 25;
   border-radius: 14px;
   overflow: auto;
@@ -412,36 +404,8 @@
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.console.has-keyboard .shell-overlays {
+.console:is(.has-keyboard, .on-side) .chassis {
   display: none;
-}
-
-/* ==================== FOREGROUND HARDWARE PNG OVERLAYS (OVER UI & BUTTONS) ==================== */
-.shell-overlays {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  overflow: hidden;
-}
-
-.shell-overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Make buttons sit slightly wider so the foreground metallic corner brackets & braided cables physically overlap their outer edges */
-.console-body > .deck {
-  top: 73.1%;
-  left: 18.4%;
-  right: 18.4%;
-  height: 13.1%;
-  padding: 2px 3px;
 }
 
 /* ==================== PER-GAME TV SHOW THEMES ==================== */

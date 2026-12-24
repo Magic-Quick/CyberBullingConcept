@@ -3,6 +3,7 @@ import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
 import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=oscar131';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
 import { WORDS, PICTURES } from './shared/remote-words.mjs?v=oscar141';
+import { remoteLayout, loadChassis, drawChassis } from './shared/chassis.mjs?v=wide1';
 import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny51';
 
 // The test page (split_test.html) must not touch the login of the real game.
@@ -40,23 +41,45 @@ if (PICTURES.login) document.getElementById('loginLogo').src = PICTURES.login;
 slackNameInput.placeholder = WORDS.loginField;
 slackNameInput.setAttribute('aria-label', WORDS.loginField);
 showPress(document);
-// Scale the complete remote together, including the screen and input deck. The picture
-// of the chassis is 450 × 800 with empty margins, and only the drawing has to fit.
-// A phone on its side: the screen and the deck stand side by side (boxy/remote.css).
+// The remote takes the whole window: chassis.mjs chooses the shape and the scale, and the
+// chassis is cut from its drawing to fit. On a laptop the glass is wide (class is-wide).
+let layout = null;
+let chassis = null;
+function paintChassis() {
+  if (!chassis || layout.onSide) return;
+  for (const [id, source] of [['chassisBack', chassis.back], ['chassisFront', chassis.front]]) {
+    drawChassis(document.getElementById(id), source, layout);
+  }
+}
 function fitRemote() {
-  const { innerWidth: w, innerHeight: h } = window;
-  const onSide = w > h && h <= 520;
-  consoleBody.classList.toggle('on-side', onSide);
-  const scale = onSide ? Math.min(w / 580, h / 386) : Math.min(w / 430, h / 720, 480 / 450);
-  consoleBody.style.setProperty('--remote-scale', String(scale));
+  const next = remoteLayout(window.innerWidth, window.innerHeight);
+  if (JSON.stringify(next) === JSON.stringify(layout)) return;
+  layout = next;
+  consoleBody.classList.toggle('on-side', layout.onSide);
+  consoleBody.classList.toggle('is-wide', layout.wide);
+  for (const [name, value] of [['scale', layout.scale], ['width', `${layout.width}px`], ['height', `${layout.height}px`], ['unit', `${layout.unit}px`], ['deck', `${layout.deck}px`]]) {
+    consoleBody.style.setProperty(`--remote-${name}`, value);
+  }
+  paintChassis();
 }
 fitRemote();
 window.addEventListener('resize', fitRemote);
 window.visualViewport?.addEventListener('resize', fitRemote); // an iPhone may tell the window its new size too early
+loadChassis([...document.querySelectorAll('#chassisArt img')])
+  .then(loaded => { chassis = loaded; paintChassis(); }, error => console.error('Chassis', error)); // the game works without it
 watchKeyboard(consoleBody);
 
 const pulse = createPulse({ quiet: () => matchMedia('(prefers-reduced-motion: reduce)').matches });
-const fitObserver = new ResizeObserver(entries => entries.forEach(e => fitText(e.target, e.target.closest('[data-state=poll], [data-state=choice]') ? [16, 15, 14, 13] : undefined)));
+// Text sizes to try: a laptop or a tablet has room for larger words.
+const TEXT_SIZES = {
+  choice: [17, 16, 15, 14, 13], text: [20, 19, 18, 17, 16, 15, 14],
+  largeChoice: [26, 24, 22, 20, 18, 17, 16, 15, 14, 13], largeText: [30, 28, 26, 24, 22, 20, 18, 17, 16, 15, 14],
+};
+const fitObserver = new ResizeObserver(entries => entries.forEach(({ target }) => {
+  const choice = target.closest('[data-state=poll], [data-state=choice]');
+  const large = target.clientWidth > 400;
+  fitText(target, choice ? (large ? TEXT_SIZES.largeChoice : TEXT_SIZES.choice) : large ? TEXT_SIZES.largeText : TEXT_SIZES.text);
+}));
 
 // The answer and its delivery live in ballot.mjs; the screens only show ballot.view().
 const ballot = createBallot({
@@ -281,7 +304,7 @@ function syncContest(snap) {
   if (contest) return contest.update(snap, contestInbox);
   if (contestLoading) return;
   contestLoading = true;
-  import('./contests/live/remote.mjs?v=px16')
+  import('./contests/live/remote.mjs?v=wide1')
     .then(({ joinContest }) => joinContest({
       root: document.getElementById('contestView'),
       teams: TEAMS,

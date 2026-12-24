@@ -19,7 +19,8 @@
     #stage { aspect-ratio: 16 / 9; border: 1px solid #23252b; overflow: hidden; }
     /* The console looks at the window: wide here, tall when the window is narrower than 900 px. */
     #phoneBox { height: auto; }
-    #phone { position: relative; width: min(1000px, 100%); height: 600px; margin: 0; }
+    #phone { position: relative; width: min(1000px, 100%); height: 600px; margin: 0;
+      --glass-inset: 21.4% 21.6% 32.4%; --deck-inset: 73.1% 18.4% auto; --deck-height: 13.1%; /* in the game: remote-shell-ny27.css */ }
     #controls { border: 1px solid #23252b; margin-top: 12px; background: #14161a; }
     @media (max-width: 899px) { #phone { width: min(390px, 100%); height: 760px; } }
   </style>

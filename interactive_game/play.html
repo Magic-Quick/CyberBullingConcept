@@ -7,11 +7,19 @@
   <!-- Colours, fonts, pictures: remote-theme.css. Words: remote-words.mjs. -->
   <link rel="stylesheet" href="shared/remote-theme.css?v=ny51">
   <link rel="stylesheet" href="shared/remote.css?v=oscar141">
-  <link rel="stylesheet" href="shared/remote-shell-ny27.css?v=oscar141">
-  <link rel="stylesheet" href="shared/boxy/remote.css?v=fit1">
+  <link rel="stylesheet" href="shared/remote-shell-ny27.css?v=wide1">
+  <link rel="stylesheet" href="shared/boxy/remote.css?v=wide1">
 </head>
 <body class="remote-page">
+  <!-- The drawing of the chassis: shared/chassis.mjs cuts it to the shape of the window. First the chassis, then what lies over the glass and the buttons. -->
+  <div id="chassisArt" hidden>
+    <img src="shared/remote-shell-ny27.webp?v=ny84" alt="">
+    <img src="shared/overlays/ny27_frame_side_rails.png?v=ny51" alt="">
+    <img src="shared/overlays/ny27_frame_top_lights.png?v=ny51" alt="">
+    <img src="shared/overlays/ny27_frame_cables_bottom.png?v=ny51" alt="">
+  </div>
   <div id="console" class="console">
+    <canvas id="chassisBack" class="chassis" aria-hidden="true"></canvas>
     <header class="console-top">
       <span class="team-light" aria-hidden="true"></span>
       <div id="teamBadge" class="team-badge" hidden></div>
@@ -46,21 +54,10 @@
     <!-- The game; play.mjs fills it with a screen and a deck -->
     <section id="playView" class="console-body hidden"></section>
 
-    <!-- Foreground hardware overlays (wires, lights, metallic bevels over UI edges) -->
-    <div class="shell-overlays" aria-hidden="true">
-      <img class="shell-overlay shell-overlay-rails" src="shared/overlays/ny27_frame_side_rails.png?v=ny51" alt="">
-      <img class="shell-overlay shell-overlay-top" src="shared/overlays/ny27_frame_top_lights.png?v=ny51" alt="">
-      <img class="shell-overlay shell-overlay-cables" src="shared/overlays/ny27_frame_cables_bottom.png?v=ny51" alt="">
-      <!-- Restore the plug clipped by the rectangular opening in the foreground PNG. -->
-      <svg class="shell-overlay cable-tip" viewBox="0 0 900 1600" focusable="false">
-        <defs><clipPath id="plug-mask">
-          <path d="M644 1397 L659 1375 Q657 1368 665 1361 Q690 1337 724 1316 L736 1309 Q751 1312 756 1341 L695 1397 L679 1398 L669 1411 Z"/>
-        </clipPath></defs>
-        <image href="shared/remote-shell-ny27.webp?v=ny84" width="900" height="1600" clip-path="url(#plug-mask)"/>
-      </svg>
-    </div>
+    <!-- Wires, lights and metal edges over the glass and the buttons -->
+    <canvas id="chassisFront" class="chassis is-front" aria-hidden="true"></canvas>
   </div>
 
-  <script type="module" src="play.mjs?v=kick2"></script>
+  <script type="module" src="play.mjs?v=wide1"></script>
 </body>
 </html>
