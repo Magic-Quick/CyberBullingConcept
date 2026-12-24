@@ -9,6 +9,7 @@ import { parseMarkdown } from '../chronicles/apply_questions.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const out = path.join(root, 'game-portal/art-brief');
+const films = path.join(root, 'repo/dist-new-year/assets');
 const EPS = .05;
 
 export function buildSections(p) {
@@ -33,7 +34,9 @@ export function buildSections(p) {
     const pictures = clips.filter(c => ['frame', 'image', 'video'].includes(c.kind))
       .map(c => ({ clip: c, from: time(c.start), to: c.end ? time(c.end) : c.duration ? time(c.start) + c.duration : Infinity }))
       .sort((a, b) => a.from - b.from);
-    const at = (t, overlay) => pictures.filter(x => (x.clip.kind === 'image') === overlay && x.from <= t + EPS && x.to > t + EPS).at(-1);
+    // A film between the lines is never the background of the next line.
+    const isFilm = x => x.clip.id.startsWith('oscar.videobreak.');
+    const at = (t, overlay) => pictures.filter(x => !isFilm(x) && (x.clip.kind === 'image') === overlay && x.from <= t + EPS && x.to > t + EPS).at(-1);
 
     const result = [];
     const push = (t, line, screen) => {
@@ -52,19 +55,31 @@ export function buildSections(p) {
         if (!asset?.path) throw Error('Нет файла картинки: ' + top.clip.assetId);
         const sourcePath = asset.kind === 'video' && asset.poster ? asset.poster : asset.path;
         const status = sourcePath.includes('/storyboards/') ? 'sketch' : over ? 'overlay' : 'ready';
-        result.push({ id, status, source: sourcePath, label: status === 'sketch' || status === 'overlay' ? '' : asset.label ?? '',
+        result.push({ id, status, source: sourcePath, video: asset.kind === 'video' ? asset.path : undefined, label: status === 'sketch' || status === 'overlay' ? '' : asset.label ?? '',
           under: over && base ? assets.get(base.clip.assetId).label : undefined, lines: [] });
       }
       if (line) result.at(-1).lines.push(line);
     };
     const said = scenes.get(sceneId).utteranceIds.filter(id => voice.has(id))
       .sort((a, b) => voice.get(a).start.offset - voice.get(b).start.offset);
+    // Full-screen films between the lines. One film may follow several answers: it gets one place, after the last of them.
+    const films = new Map();
+    for (const { clip, from } of pictures.filter(isFilm)) {
+      const after = said.filter(id => voice.get(id).start.offset + voice.get(id).duration <= from + EPS).at(-1);
+      if (!after) throw Error('Ролик стоит до первой реплики: ' + clip.id);
+      const film = films.get(clip.assetId) ?? { id: clip.id, asset: assets.get(clip.assetId), after: [] };
+      film.after.push(after);
+      films.set(clip.assetId, film);
+    }
     for (const id of said) {
       const v = voice.get(id), all = words(id), from = v.start.offset;
       const cuts = pictures.filter(x => x.clip.start.type === 'word' && x.clip.start.utteranceId === id && x.clip.start.wordIndex > 0);
       const bounds = [0, ...cuts.map(x => x.clip.start.wordIndex), all.length];
       bounds.slice(0, -1).forEach((first, i) => push(from + v.duration * first / all.length,
         { note: note(id, game), text: cuts.length ? all.slice(first, bounds[i + 1]).join(' ') : utterances.get(id).text }, screenOf(id)));
+      for (const film of films.values()) if (film.after.at(-1) === id)
+        result.push({ id: film.id, status: 'video', source: film.asset.poster, video: film.asset.path, label: film.asset.label,
+          after: film.after.map(x => note(x, game)).filter(Boolean), lines: [] });
     }
     if (sceneId === 'NY-CONCERT' || sceneId.startsWith('NY-INSERT-')) for (const picture of pictures) push(picture.from);
     if (!said.length && pictures.length && /Пиксель-арт/.test(stop?.hostCue ?? ''))
@@ -90,12 +105,14 @@ export function buildSections(p) {
       add(stop.id, stop.label + ' · ' + stop.topic, [stop.handoffSceneId, stop.gameSceneId], stop);
     } else add(node.sceneId, sceneTitle(node, scenes.get(node.sceneId), p.stops), [node.sceneId]);
   }
-  let n = 0;
+  // Films between the lines are counted apart, so the frame numbers people already use stay the same.
+  let n = 0, film = 0;
   const seen = new Set();
   for (const shot of sections.flatMap(s => s.shots)) {
     if (seen.has(shot.id)) throw Error('Повтор кадра: ' + shot.id);
     seen.add(shot.id);
-    if (!shot.screen) shot.n = ++n;
+    if (shot.status === 'video') shot.film = ++film;
+    else if (!shot.screen) shot.n = ++n;
   }
   return sections;
 }
@@ -135,6 +152,15 @@ function sceneTitle(node, scene, stops) {
 export const pictureName = (source, bytes) => path.parse(source).name + '-' +
   createHash('sha256').update(bytes).digest('hex').slice(0, 8) + (source.endsWith('.svg') ? '.svg' : '.webp');
 
+// The page plays the very files the game ships, so nothing is stored twice.
+export function filmUrl(source) {
+  const bytes = fs.readFileSync(path.join(root, source)), { name, ext } = path.parse(source);
+  const built = fs.readdirSync(films).find(f => f.startsWith(name + '-') && f.length === name.length + 9 + ext.length && f.endsWith(ext) &&
+    bytes.equals(fs.readFileSync(path.join(films, f))));
+  if (!built) throw Error('Ролика нет в собранной игре: ' + source + '. Сначала соберите Оскар: npm run build:oscar');
+  return '../repo/dist-new-year/assets/' + built;
+}
+
 async function main() {
   const sharp = createRequire(path.join(root, 'repo/package.json'))('sharp');
   const file = path.join(root, 'repo/src/chronicles/oscar-project.md');
@@ -155,12 +181,13 @@ async function main() {
     }
     shot.image = made.get(shot.source);
     shot.source = path.basename(shot.source);
+    if (shot.video) shot.video = filmUrl(shot.video);
   }
   fs.writeFileSync(path.join(out, 'script.json'), JSON.stringify({ title: project.title, sections }, null, 1) + '\n');
   // Only this generator writes here; drop pictures the script no longer uses.
   const keep = new Set(['script.json', ...[...made.values()].map(x => path.basename(x.file))]);
   for (const name of fs.readdirSync(out)) if (/-[0-9a-f]{8}\.(svg|webp)$/.test(name) && !keep.has(name)) fs.unlinkSync(path.join(out, name));
   const all = sections.flatMap(s => s.shots);
-  console.log('ТЗ на арт:', sections.length, 'сцен,', all.filter(s => !s.screen).length, 'кадров, без арта —', all.filter(s => s.screen).length + ', набросков —', all.filter(s => s.status === 'sketch').length);
+  console.log('ТЗ на арт:', sections.length, 'сцен,', all.filter(s => s.n).length, 'кадров, роликов —', all.filter(s => s.video).length + ', без арта —', all.filter(s => s.screen).length + ', набросков —', all.filter(s => s.status === 'sketch').length);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

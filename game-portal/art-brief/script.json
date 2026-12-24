@@ -9,6 +9,7 @@
      "id": "OSCAR.NY-INTRO.1.frame",
      "status": "ready",
      "source": "ny_oscar_tunnel.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-tunnel-silent-BP_i14xx.mp4",
      "label": "Пролёт под сводами",
      "lines": [
       {
@@ -63,6 +64,7 @@
      "id": "OSCAR.NY-INTRO.1.frame.3",
      "status": "ready",
      "source": "ny_oscar_door_front.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-lord_entry-silent-CkjpT_pV.mp4",
      "label": "Дверь и подлёт к ИИ-Лорду",
      "lines": [
       {
@@ -670,6 +672,21 @@
      }
     },
     {
+     "id": "oscar.videobreak.OSCAR.NY-PERSONAL-3.1",
+     "status": "video",
+     "source": "ny_oscar_p3_sheep_bottle.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-p3-sheep-bottle-CqKAbgF-.mp4",
+     "label": "Номинация Владимира · Овца-бутылка (Veo 3, со звуком)",
+     "after": [],
+     "lines": [],
+     "film": 1,
+     "image": {
+      "file": "art-brief/ny_oscar_p3_sheep_bottle-9959a091.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
      "id": "OSCAR.NY-PERSONAL-3.2.frame",
      "status": "ready",
      "source": "ny_oscar_lord_closeup.jpg",
@@ -1091,6 +1108,21 @@
      "n": 43,
      "image": {
       "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.videobreak.OSCAR.NY-PERSONAL-6.1",
+     "status": "video",
+     "source": "ny_oscar_p6_physics_explosion.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-p6-physics-explosion-V1WeFteh.mp4",
+     "label": "Номинация Ивана · Взрыв физики в зале (Veo 3, со звуком)",
+     "after": [],
+     "lines": [],
+     "film": 2,
+     "image": {
+      "file": "art-brief/ny_oscar_p6_physics_explosion-0912c83a.webp",
       "width": 1280,
       "height": 720
      }
@@ -2117,7 +2149,33 @@
       {
        "note": "Группа B · «Матрица»",
        "text": "Второй раз видите того же кота. Сбой в Матрице. Конечно. Баг-то вы вчера закрыли."
-      },
+      }
+     ]
+    },
+    {
+     "id": "oscar.videobreak.R13.ГРУППА.B",
+     "status": "video",
+     "source": "ny_oscar_r13_matrix_cat.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-r13-matrix-cat-5gfvTzMO.mp4",
+     "label": "R13 · Двойной чёрный кот (Матрица, Veo 3, со звуком)",
+     "after": [
+      "Группа B · «Матрица»"
+     ],
+     "lines": [],
+     "film": 3,
+     "image": {
+      "file": "art-brief/ny_oscar_r13_matrix_cat-9a15927f.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "NY-R13-GAME.groups.2",
+     "status": "none",
+     "screen": "groups",
+     "source": "",
+     "label": "",
+     "lines": [
       {
        "note": "Группа C · «Кин-дза-дза!»",
        "text": "Вся переписка уместилась в одно «ку». И всё равно пришлось созвониться."
@@ -2313,7 +2371,33 @@
       {
        "note": "Группа A · «Миссия невыполнима»",
        "text": "Сообщение с заданием самоуничтожилось через пять секунд. А через час вам скажут, что вы всё, блядь, не так поняли."
-      },
+      }
+     ]
+    },
+    {
+     "id": "oscar.videobreak.R14.ГРУППА.A",
+     "status": "video",
+     "source": "ny_oscar_r14_mission_impossible.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-r14-mission-impossible-CE1xfukP.mp4",
+     "label": "R14 · Самоуничтожающееся ТЗ (Veo 3, со звуком)",
+     "after": [
+      "Группа A · «Миссия невыполнима»"
+     ],
+     "lines": [],
+     "film": 4,
+     "image": {
+      "file": "art-brief/ny_oscar_r14_mission_impossible-9dd598a2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "NY-R14-GAME.groups.2",
+     "status": "none",
+     "screen": "groups",
+     "source": "",
+     "label": "",
+     "lines": [
       {
        "note": "Группа B · «Назад в будущее»",
        "text": "Задачу выдали сегодня на вчера. Спросите у клиента, до скольких он вчера на связи."
@@ -2876,6 +2960,7 @@
      "id": "OSCAR.NY-PERSONAL-18.1.frame",
      "status": "ready",
      "source": "ny_oscar_lord_arena_beating.jpg",
+     "video": "../repo/dist-new-year/assets/lord-arena-beating-oscar-BkfbS6uy.mp4",
      "label": "Файтинг Ярослава · Видео арены (Veo 3, без искр, со звуком)",
      "lines": [
       {
@@ -2995,7 +3080,33 @@
       {
        "note": "Группа A · «Оппенгеймер»",
        "text": "Вы нажали «Опубликовать». Сначала вспышка. Через пять секунд из соседнего кабинета дошёл звук."
-      },
+      }
+     ]
+    },
+    {
+     "id": "oscar.videobreak.R19.ГРУППА.A",
+     "status": "video",
+     "source": "ny_oscar_r19_oppenheimer_publish.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-r19-oppenheimer-COWoNxXZ.mp4",
+     "label": "R19 · Кнопка «Опубликовать» и вспышка (Veo 3, со звуком)",
+     "after": [
+      "Группа A · «Оппенгеймер»"
+     ],
+     "lines": [],
+     "film": 5,
+     "image": {
+      "file": "art-brief/ny_oscar_r19_oppenheimer_publish-bd06bf7d.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "NY-R19-GAME.groups.2",
+     "status": "none",
+     "screen": "groups",
+     "source": "",
+     "label": "",
+     "lines": [
       {
        "note": "Группа B · «Барби»",
        "text": "Вроде у всех один и тот же розовый. Но на вашем мониторе он чуть теплее — и вы уже фоткаете экран на телефон, чтобы доказать это в чате."
@@ -3351,11 +3462,31 @@
      ]
     },
     {
+     "id": "oscar.videobreak.R21.ВЕРНО",
+     "status": "video",
+     "source": "ny_oscar_r21_boxie_vault.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-r21-boxie-vault-EhXYm7ER.mp4",
+     "label": "R21 · Boxie вскрыл сейф и робот-Клод (Veo 3, со звуком)",
+     "after": [
+      "Если ответ верный",
+      "Если ошиблись · A",
+      "Если ошиблись · C",
+      "Если ошиблись · D"
+     ],
+     "lines": [],
+     "film": 6,
+     "image": {
+      "file": "art-brief/ny_oscar_r21_boxie_vault-7709ff5b.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
      "id": "context.NY-R21",
      "status": "overlay",
      "source": "r1blur.webp",
      "label": "",
-     "under": "R21 · Boxie вскрыл сейф и робот-Клод (Veo 3, со звуком)",
+     "under": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -3563,10 +3694,30 @@
      ]
     },
     {
-     "id": "oscar.videobreak.R23.ОШИБКА.D",
-     "status": "ready",
+     "id": "oscar.videobreak.R23.ВЕРНО",
+     "status": "video",
      "source": "ny_oscar_r23_boxie_toxie.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-r23-boxie-toxie-DOIYCf7M.mp4",
      "label": "R23 · Boxie и злой брат Toxie (Veo 3, со звуком)",
+     "after": [
+      "Если ответ верный",
+      "Если ошиблись · A",
+      "Если ошиблись · C",
+      "Если ошиблись · D"
+     ],
+     "lines": [],
+     "film": 7,
+     "image": {
+      "file": "art-brief/ny_oscar_r23_boxie_toxie-aa150711.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "ny.frame.NY-R23.game.2",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
      "lines": [
       {
        "note": "",
@@ -3575,7 +3726,7 @@
      ],
      "n": 133,
      "image": {
-      "file": "art-brief/ny_oscar_r23_boxie_toxie-aa150711.webp",
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
       "height": 720
      }
@@ -4616,11 +4767,29 @@
      ]
     },
     {
+     "id": "oscar.videobreak.R31.ВЕРНО",
+     "status": "video",
+     "source": "ny_oscar_r28_gosuslugi.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-r28-gosuslugi-CeqPyWBa.mp4",
+     "label": "R31 · Кибер-орёл Госуслуг и Клод (Veo 3, со звуком)",
+     "after": [
+      "Если ответ верный",
+      "Если открыли ответ"
+     ],
+     "lines": [],
+     "film": 8,
+     "image": {
+      "file": "art-brief/ny_oscar_r28_gosuslugi-30561ac8.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
      "id": "context.NY-R31",
      "status": "overlay",
      "source": "r3blur.webp",
      "label": "",
-     "under": "R31 · Кибер-орёл Госуслуг и Клод (Veo 3, со звуком)",
+     "under": "ИИ-Лорд · С папкой ведущего",
      "lines": [
       {
        "note": "",
@@ -4644,6 +4813,7 @@
      "id": "NY-INSERT-31.still.0",
      "status": "ready",
      "source": "ny_oscar_letters.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-letters-silent-ivacIrAa.mp4",
      "label": "Входящие письма",
      "lines": [],
      "n": 156,
@@ -5080,10 +5250,28 @@
      ]
     },
     {
-     "id": "oscar.videobreak.R36.РАСКРЫТИЕ_ОТВЕТА",
-     "status": "ready",
+     "id": "oscar.videobreak.R36.ВЕРНО",
+     "status": "video",
      "source": "ny_oscar_r31_claude_flirt.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-r31-claude-flirt-BbjR0sE7.mp4",
      "label": "R36 · Две сессии Клода в женском роде (Veo 3, со звуком)",
+     "after": [
+      "Если ответ верный",
+      "Если открыли ответ"
+     ],
+     "lines": [],
+     "film": 9,
+     "image": {
+      "file": "art-brief/ny_oscar_r31_claude_flirt-149577dc.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "ny.frame.NY-R36.game.2",
+     "status": "ready",
+     "source": "ny_oscar_lord_medium.jpg",
+     "label": "ИИ-Лорд · Средний план на троне",
      "lines": [
       {
        "note": "",
@@ -5092,7 +5280,7 @@
      ],
      "n": 170,
      "image": {
-      "file": "art-brief/ny_oscar_r31_claude_flirt-149577dc.webp",
+      "file": "art-brief/ny_oscar_lord_medium-5d52deb2.webp",
       "width": 1280,
       "height": 720
      }

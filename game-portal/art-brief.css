@@ -21,6 +21,7 @@
 .picture { margin: 0; min-width: 0; align-self: start; position: sticky; top: 80px; }
 .frame { display: block; border-radius: 16px; overflow: hidden; background: #0d0a15; border: var(--edge); aspect-ratio: 16 / 9; }
 .frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+video.frame { width: 100%; object-fit: contain; }
 .no-art { display: grid; gap: 4px; padding: 22px 24px; border-radius: 16px; background: rgba(255, 255, 255, .05); font-size: 16px; line-height: 1.45; color: var(--muted); }
 .no-art strong { color: #fff; font-weight: 600; font-size: 18px; }
 .shot.sketch .frame { border: 2px dashed var(--accent); }
@@ -79,6 +80,7 @@
 .counter { position: absolute; right: 12px; bottom: 12px; padding: 4px 12px; border-radius: 20px; background: rgba(6, 3, 13, .82); font-size: 14px; font-variant-numeric: tabular-nums; pointer-events: none; }
 .about { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .comment p.about { display: block; }
+.badge.film { background: #fff; color: #0b0810; }
 .badge.offer { background: #56b4e9; color: #041420; }
 .save { color: #fff; }
 .offer-box { margin-top: 14px; }

@@ -137,7 +137,7 @@ def build_package(output: Path, compress: bool = True) -> dict:
         target = output / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         data = source.read_bytes()
-        if source == portal_dir / 'developer.html':
+        if source in (portal_dir / 'developer.html', portal_dir / 'art-brief' / 'script.json'):
             data = data.replace(b'../repo/dist-new-year/assets/', b'../assets/')
         if source == ny_index or source in ue_index_files:
             data = data.replace(b'<head>', b'<head><base href="../../">', 1)

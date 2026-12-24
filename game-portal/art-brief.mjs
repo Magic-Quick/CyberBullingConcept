@@ -33,6 +33,7 @@ const NO_ART = {
   drawing: ['Здесь арт не нужен', 'Люди рисуют пиксель-арт на своих пультах'],
   black: ['Здесь арт не нужен', 'Чёрный экран'],
 };
+const nameOf = shot => shot.film ? 'Видео ' + shot.film : 'Кадр ' + shot.n;
 const url = v => VARIANTS + '/' + v.id;
 
 // The frame, the arrows over it and the form for one's own picture.
@@ -45,7 +46,7 @@ function picture(shot) {
     return { figure, setVariants() {} };
   }
   const caption = el('figcaption');
-  const num = el('a', 'num', 'Кадр ' + shot.n);
+  const num = el('a', 'num', nameOf(shot));
   num.href = '#' + encodeURIComponent(shot.id);
   num.title = 'Ссылка на этот кадр';
   const about = el('span', 'about');
@@ -57,6 +58,13 @@ function picture(shot) {
   const img = el('img');
   img.loading = 'lazy';
   link.append(img);
+  let film;
+  if (shot.video) {
+    film = el('video', 'frame');
+    Object.assign(film, { src: shot.video, poster: shot.image.file, controls: true, playsInline: true, preload: 'none' });
+    film.setAttribute('aria-label', nameOf(shot) + (shot.label ? ': ' + shot.label : ''));
+    film.addEventListener('play', () => { for (const other of document.querySelectorAll('video')) if (other !== film) other.pause(); });
+  }
   const arrow = (className, label, step) => {
     const button = el('button', 'arrow ' + className);
     button.type = 'button';
@@ -67,7 +75,7 @@ function picture(shot) {
   const counter = el('span', 'counter');
   counter.setAttribute('role', 'status');
   const controls = [arrow('prev', 'Предыдущая картинка', -1), arrow('next', 'Следующая картинка', 1), counter];
-  viewer.append(link, ...controls);
+  viewer.append(...film ? [film] : [], link, ...controls);
   figure.append(viewer, caption);
 
   let mine = [];
@@ -77,6 +85,11 @@ function picture(shot) {
     const src = v ? url(v) : shot.image.file;
     if (img.getAttribute('src') !== src) img.src = src;
     link.href = src;
+    if (film) {
+      link.hidden = !v;
+      film.hidden = Boolean(v);
+      if (v) film.pause();
+    }
     img.alt = v ? 'Вариант ' + at + ' для кадра ' + shot.n + ', автор ' + v.author
       : (shot.status === 'sketch' ? 'Набросок кадра ' : 'Кадр ') + shot.n + (shot.label ? ': ' + shot.label : '');
     for (const control of controls) control.hidden = !mine.length;
@@ -89,6 +102,7 @@ function picture(shot) {
       about.append(el('span', 'badge offer', 'Вариант ' + at + ' · ' + v.author), save);
     } else {
       if (shot.status === 'sketch') about.append(el('span', 'badge', 'Набросок, нужен арт'));
+      if (film && !shot.film) about.append(el('span', 'badge film', 'Видео'));
       if (shot.label) about.append(el('span', '', shot.label));
       if (shot.status === 'overlay') about.append(el('span', '', 'Скриншот поверх кадра «' + shot.under + '»'));
     }
@@ -211,8 +225,8 @@ function talk(shot) {
   form.hidden = true;
   const who = authorPicker();
   const text = el('textarea');
-  Object.assign(text, { required: true, maxLength: 2000, placeholder: shot.n ? 'Что поменять или нарисовать в этом кадре' : 'Что поменять в этом месте' });
-  text.setAttribute('aria-label', shot.n ? 'Комментарий к кадру ' + shot.n : 'Комментарий к этому месту');
+  Object.assign(text, { required: true, maxLength: 2000, placeholder: shot.film ? 'Что поменять в этом видео' : shot.n ? 'Что поменять или нарисовать в этом кадре' : 'Что поменять в этом месте' });
+  text.setAttribute('aria-label', shot.film ? 'Комментарий к видео ' + shot.film : shot.n ? 'Комментарий к кадру ' + shot.n : 'Комментарий к этому месту');
   const actions = el('div', 'actions');
   const send = el('button', 'send', 'Отправить');
   const cancel = el('button', '', 'Отмена');
@@ -290,6 +304,7 @@ function applyFilter() {
   const match = {
     all: () => true,
     sketch: s => s.shot.status === 'sketch',
+    video: s => Boolean(s.shot.video),
     commented: s => s.list.childElementCount > 0,
   };
   for (const button of document.querySelectorAll('[data-filter]')) {
@@ -335,7 +350,12 @@ async function start() {
         p.append(line.text);
         speech.append(p);
       }
-      if (!shot.lines.length) speech.append(el('p', 'silent', 'Лорд молчит.'));
+      if (!shot.lines.length) {
+        const p = el('p', 'silent');
+        if (shot.after?.length) p.append(el('small', '', 'После реплик: ' + shot.after.join(', ')));
+        p.append(shot.film ? 'Лорд молчит, на весь экран идёт ролик.' : 'Лорд молчит.');
+        speech.append(p);
+      }
       const { box, list } = talk(shot);
       speech.append(box);
       const { figure, setVariants } = picture(shot);

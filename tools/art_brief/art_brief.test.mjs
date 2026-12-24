@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { parseMarkdown } from '../chronicles/apply_questions.mjs';
-import { buildSections, pictureName } from './build.mjs';
+import { buildSections, filmUrl, pictureName } from './build.mjs';
 import { AUTHORS, makeComment } from './comments.mjs';
 import { makeVariant, fileName, imageType } from './variants.mjs';
 import { createStore } from './store.mjs';
@@ -28,11 +28,23 @@ test('the art brief shows the art and lines of the current game', { skip: !fs.ex
     if (!names.has(file)) names.set(file, 'art-brief/' + pictureName(file, fs.readFileSync(new URL('../../' + file, import.meta.url))));
     return names.get(file);
   };
-  const view = (sections, image) => sections.flatMap(s => s.shots.map(x => ({ id: x.id, status: x.status, screen: x.screen, image: image(x), text: x.lines.map(l => l.text) })));
+  const view = (sections, image, film) => sections.flatMap(s => s.shots.map(x => ({ id: x.id, status: x.status, screen: x.screen, image: image(x), video: film(x), text: x.lines.map(l => l.text) })));
   const page = JSON.parse(read('game-portal/art-brief/script.json')).sections;
-  assert.deepEqual(view(page, x => x.image?.file ?? ''), view(buildSections(project), x => picture(x.source)),
+  assert.deepEqual(view(page, x => x.image?.file ?? '', x => x.video), view(buildSections(project), x => picture(x.source), x => x.video && filmUrl(x.video)),
     'ТЗ на арт отстало от игры. Запустите: node tools/art_brief/build.mjs');
   for (const file of names.values()) assert.ok(fs.existsSync(new URL('../../game-portal/' + file, import.meta.url)), file);
+});
+
+test('every video of the film stands in the script once per place', { skip: !fs.existsSync(source) && 'oscar-project.md is not built here' }, () => {
+  const { project } = parseMarkdown(fs.readFileSync(source, 'utf8'));
+  const kinds = new Map(project.assets.filter(a => a.kind === 'video').map(a => [a.id, a.path]));
+  const shots = buildSections(project).flatMap(s => s.shots);
+  const used = new Set(project.clips.map(c => kinds.get(c.assetId)).filter(Boolean));
+  assert.deepEqual([...new Set(shots.map(s => s.video).filter(Boolean))].sort(), [...used].sort());
+  const films = shots.filter(s => s.film);
+  assert.ok(films.length);
+  assert.equal(new Set(films.map(s => s.video)).size, films.length);
+  assert.ok(films.every(s => !s.n && !s.lines.length && s.source));
 });
 
 test('questions, groups and answers ask for no art', { skip: !fs.existsSync(source) && 'oscar-project.md is not built here' }, () => {
@@ -48,7 +60,7 @@ test('questions, groups and answers ask for no art', { skip: !fs.existsSync(sour
   assert.ok(inserts.every(s=>!s.lines.length && s.status==='ready'));
   const concertShots = shots.filter(s => s.id.startsWith('oscar.concert.cut.'));
   assert.ok(concertShots.length >= 6 && concertShots.every(s => s.status === 'ready'));
-  const silent = shots.filter(s => !s.lines.length && !inserts.includes(s) && !concertShots.includes(s));
+  const silent = shots.filter(s => !s.lines.length && !inserts.includes(s) && !concertShots.includes(s) && !s.film);
   assert.equal(silent.length, 1);
   assert.notEqual(silent[0].status, 'sketch');
   assert.equal(shots.filter(s => s.screen === 'question').length, project.stops.length);
