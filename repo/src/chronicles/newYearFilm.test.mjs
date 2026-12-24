@@ -88,7 +88,7 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
     assert.equal(p.clips.filter(c=>c.sceneId===node.sceneId&&c.assetId?.startsWith('audio:oscar.applause.')).length,[5,8,19].includes(rounds[i])?2:1); // Даниил просит второй вариант аплодисментов; после 8 и 19 по две премии
   }
   const shots=p.clips.filter(c=>c.kind==='frame'&&c.start.utteranceId==='OSCAR.NY-INTRO.1');
-  assert.deepEqual(shots.map(c=>c.assetId),['oscar_tunnel','cyber_ram_tree','cyber_ny_vault','oscar_door_front','oscar_door_lord'].map(k=>'image:ny.'+k));
+  assert.deepEqual(shots.map(c=>c.assetId),['video:ny.oscar_tunnel','image:ny.cyber_ram_tree','image:ny.cyber_ny_vault','video:ny.oscar_lord_entry']);
   let end=0;
   for(const shot of shots){
     const r=film.clipRange(p,shot);
@@ -96,7 +96,9 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
     assert.ok(r.end-r.start>=3);
     end=r.end;
   }
-  assert.equal(end,film.utteranceRanges(p,'NY-INTRO')[0].end);
+  assert.equal(end,film.clipRange(p,p.clips.find(c=>c.id==='OSCAR.NY-INTRO.2.frame')).start);
+  assert.ok(end-film.clipRange(p,shots.at(-1)).start<10.875);
+  assert.equal(p.clips.find(c=>c.sceneId==='NY-INSERT-31').assetId,'video:ny.oscar_letters');
   assert.ok(p.utterances.every(u=>(!u.audioAssetId || (hasVoice(p,u) && u.audioTextHash===u.textHash)) && u.text.trim() && u.words.length && u.duration>0));
   for(let score=0;score<=16;score++){
     const ending=score>=10?'NY-END-GOOD':score===9?'NY-END-NEUTRAL':'NY-END-BAD';
@@ -243,5 +245,18 @@ test('every typed answer of an Oscar word round gets a voice, or a line on the s
     assert.equal(say(good),`Есть буква «${good}»!`);
     assert.equal(say('Щ'.repeat(game.answer.length)),'Это не то слово. Осталось ошибок: 2.');
     assert.equal(say(game.answer),'voice');
+  }
+});
+
+test('pictures that give an answer away appear only when the Lord names that answer',async()=>{
+  const p=film.parseProject(await read('repo/src/chronicles/oscar-project.md')).project;
+  for(const [asset,stopId,word] of [['oscar_r28_gosuslugi','NY-R31',/^госуслуги/i],['oscar_r31_claude_flirt','NY-R36',/^женском/i]]){
+    const stop=p.stops.find(s=>s.id===stopId),shots=p.clips.filter(c=>c.assetId==='video:ny.'+asset);
+    assert.equal(shots.length,2);
+    for(const shot of shots){
+      assert.equal(shot.sceneId,stop.gameSceneId);
+      assert.ok([...stop.game.reactions.correct,...stop.game.reactions.reveal].includes(shot.start.utteranceId));
+      assert.match(p.utterances.find(u=>u.id===shot.start.utteranceId).words[shot.start.wordIndex].text,word);
+    }
   }
 });

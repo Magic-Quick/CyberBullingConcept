@@ -450,7 +450,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V150':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V152':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -1097,6 +1097,8 @@ export class ChroniclesApp {
       const allowed=this.project.clips.filter(c=>c.sceneId===this.stop!.gameSceneId&&c.kind==='frame'&&c.enabled!==false&&(!c.event||this.stop!.game.introIds.includes(c.event))&&(resolveTime(this.project,c.sceneId,c.start)??Infinity)<=(this.phase==='game_intro'?Math.min(this.time,introEnd):introEnd));
       frame=allowed[allowed.length-1];
     }
+    // A picture of the answer itself is the Lord's comment after the quiz: the question panel steps aside for it.
+    this.gameView.toggleAttribute('data-over',Boolean(this.phase==='reaction'&&frame?.id.startsWith('oscar.reaction.frame.')&&frame.start.type==='word'));
     const frameStart=frame?resolveTime(this.project,frame.sceneId,frame.start):null;
     if(frame){const asset=this.project.assets.find(a=>a.id===frame.assetId);const isVideo=asset?.kind==='video';const url=frame.assetId?(isVideo?assetUrl(this.project,frame.assetId):frameAssetUrl(this.project,frame.assetId)):undefined;this.picture.setSource(isVideo?undefined:url,scene,this.time,seek,this.preview,isVideo?undefined:depthProfile(asset),frame.transition,isVideo?url:undefined,this.playing,Math.max(0,this.time-(frameStart??this.time)),Boolean(isVideo&&asset?.path?.endsWith('-silent.mp4')));this.prefetchPictures(frame,scene,isVideo?undefined:url);if(this.draggingPreviewId!==frame.id)this.transform(this.frame,frame);this.frame.dataset.clipId=frame.id;}
     else{this.picture.setSource(undefined,scene,this.time,seek,this.preview);delete this.frame.dataset.clipId;}

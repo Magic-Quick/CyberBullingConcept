@@ -70,3 +70,6 @@
   .chronicles-game[data-show="pole_chudes"] .chronicles-wordboard{padding:5px 8px}.chronicles-game[data-show="pole_chudes"] .chronicles-wordboard button{width:38px;height:38px;font-size:28px}
   .chronicles-game[data-show="chgk"] h2{min-height:48px;padding:10px 18px;font-size:14px}
 }
+/* The quiz is over: only the picture of the answer and the subtitles stay. */
+.chronicles-game{transition:opacity .35s}
+.chronicles-game[data-over]{opacity:0;pointer-events:none}

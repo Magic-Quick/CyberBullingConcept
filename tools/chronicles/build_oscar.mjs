@@ -156,8 +156,8 @@ const r13MatrixCatVideo = cyberVideo('oscar_r13_matrix_cat', 'oscar-r13-matrix-c
 const r14MissionImpossibleVideo = cyberVideo('oscar_r14_mission_impossible', 'oscar-r14-mission-impossible-silent.mp4', 'R14 · Самоуничтожающееся ТЗ (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_r14_mission_impossible.jpg');
 const r19OppenheimerVideo = cyberVideo('oscar_r19_oppenheimer_publish', 'oscar-r19-oppenheimer-silent.mp4', 'R19 · Кнопка «Опубликовать» и вспышка (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_r19_oppenheimer_publish.jpg');
 const r23BoxieToxieVideo = cyberVideo('oscar_r23_boxie_toxie', 'oscar-r23-boxie-toxie-silent.mp4', 'R23 · Boxie и злой брат Toxie (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_r23_boxie_toxie.jpg');
-const r28GosuslugiVideo = cyberVideo('oscar_r28_gosuslugi', 'oscar-r28-gosuslugi-silent.mp4', 'R28 · Кибер-орёл Госуслуг и Клод (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_r28_gosuslugi.jpg');
-const r31ClaudeFlirtVideo = cyberVideo('oscar_r31_claude_flirt', 'oscar-r31-claude-flirt-silent.mp4', 'R31 · Две сессии Клода в женском роде (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_r31_claude_flirt.jpg');
+const r28GosuslugiVideo = cyberVideo('oscar_r28_gosuslugi', 'oscar-r28-gosuslugi-silent.mp4', 'R31 · Кибер-орёл Госуслуг и Клод (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_r28_gosuslugi.jpg');
+const r31ClaudeFlirtVideo = cyberVideo('oscar_r31_claude_flirt', 'oscar-r31-claude-flirt-silent.mp4', 'R36 · Две сессии Клода в женском роде (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_r31_claude_flirt.jpg');
 const artR11SmileSuffer = cyberArt('oscar_r11_smile_suffer', 'ny_oscar_r11_smile_suffer.jpg', 'R11 · Улыбаюсь и страдаю');
 const artR15SawRevisions = cyberArt('oscar_r15_saw_revisions', 'ny_oscar_r15_saw_revisions.jpg', 'R15 · Пила (правки и таймер)');
 const lordPainting = cyberArt('oscar_lord_painting', 'ny_oscar_lord_painting.jpg', 'ИИ-Лорд · Пишет горящий домик за мольбертом');
@@ -554,8 +554,9 @@ const reactionVisuals = [
   [19, ['ГРУППА.A'], r19OppenheimerVideo],
   [21, ['ВЕРНО', 'ОШИБКА.'], r21BoxieVaultVideo],
   [23, ['ВЕРНО', 'ОШИБКА.'], r23BoxieToxieVideo],
-  [28, ['ВЕРНО', 'ЛИМИТ', 'РАСКРЫТИЕ_ОТВЕТА'], r28GosuslugiVideo],
-  [31, ['ВЕРНО', 'ЛИМИТ', 'РАСКРЫТИЕ_ОТВЕТА'], r31ClaudeFlirtVideo],
+  // These two pictures are the answers themselves: they wait for the Lord to name the answer.
+  [31, ['ВЕРНО', 'РАСКРЫТИЕ_ОТВЕТА'], r28GosuslugiVideo, /^госуслуги/i],
+  [36, ['ВЕРНО', 'РАСКРЫТИЕ_ОТВЕТА'], r31ClaudeFlirtVideo, /^женском/i],
 ];
 for (const [roundNum, suffixes, assetId] of reactionVisuals) {
   const stop = p.stops[roundNum - 1];
@@ -651,6 +652,14 @@ for (const { gameSceneId, roomSceneId } of p.stops) for (const sceneId of [gameS
 }
 prepareSilentLines(p);
 
+// Word times exist only now: a picture that is itself the answer waits for that word.
+for (const [, , assetId, cue] of reactionVisuals) if (cue) for (const clip of p.clips.filter(c => c.assetId === assetId)) {
+  const { utteranceId } = clip.start;
+  const wordIndex = p.utterances.find(u => u.id === utteranceId).words.findIndex(w => cue.test(w.text));
+  if (wordIndex < 0) throw Error('Нет слова-ответа для картинки: ' + utteranceId);
+  clip.start = { type: 'word', utteranceId, wordIndex, edge: 'start', offset: 0 };
+}
+
 // Approved Oscar stills. Cut on spoken cues, never on a quiz prompt.
 {
   const art = (name,label) => 'image:'+cyberArt('oscar_'+name,'ny_oscar_'+name+'.jpg',label);
@@ -670,11 +679,25 @@ prepareSilentLines(p);
       ...base,id:i?id+'.cut'+i:id,assetId:assetId??c.assetId,start:starts[i],end:starts[i+1]??end
     })));
   }
-  frame('OSCAR.NY-INTRO.1.frame').assetId=art('tunnel','Пролёт под сводами');
-  cut('OSCAR.NY-INTRO.1.frame.3','OSCAR.NY-INTRO.1',[
-    [null,art('door_front','Дверь со стороны зала')],[/^с$/i,art('door_lord','Лорд в проёме')]]);
-  cut('OSCAR.NY-INTRO.2.frame','OSCAR.NY-INTRO.2',[
-    [null,art('door_close','Лорд крупным планом')],[/^зал/i]]);
+  const movie=(name,label,poster=name)=>cyberVideo('oscar_'+name,'oscar-'+name+'-silent.mp4',label,
+    'media/interactive/new_year_2027/graphics/ny_oscar_'+poster+'.jpg');
+  frame('OSCAR.NY-INTRO.1.frame').assetId=movie('tunnel','Пролёт под сводами');
+  // Keep the kick and approach on one decoder. The impact is 4.24 s after «На пороге».
+  const entrance=frame('OSCAR.NY-INTRO.1.frame.3');
+  entrance.assetId=movie('lord_entry','Дверь и подлёт к ИИ-Лорду','door_front');
+  const hall=frame('OSCAR.NY-INTRO.2.frame');
+  const second='OSCAR.NY-INTRO.2';
+  const hallWord=p.utterances.find(u=>u.id===second).words.findIndex(w=>/^зал/i.test(w.text));
+  if(hallWord<1)throw Error('Missing hall cue');
+  const pause=4.18;
+  for(const c of p.clips.filter(c=>c.sceneId==='NY-INTRO')){
+    if(c.start.type==='scene' && c.start.offset>0)c.start.offset+=pause;
+    if(c.id==='oscar.music.NY-INTRO')c.duration+=pause;
+  }
+  scenes.get('NY-INTRO').duration+=pause;
+  hall.end={type:'scene',offset:hall.start.offset+hall.duration};
+  delete hall.duration;
+  hall.start=entrance.end={type:'word',utteranceId:second,wordIndex:hallWord,edge:'start',offset:0};
   cut('ny.frame.NY-R13-STORY','R13.ИСТОРИЯ',[[null],[/^открыл/i,art('playbo','Выбор имени')],[/^Так$/]]);
   frame('OSCAR.NY-PORTRAIT.1.frame').assetId=art('group','Коллективный портрет');
   cut('ny.frame.NY-R26-STORY','R26.ИСТОРИЯ',[[null,art('puppets','Мастерская')],[/^Максим/]]);
@@ -688,7 +711,7 @@ prepareSilentLines(p);
   for(const [round,...frames] of [
     [21,art('boxie','Цена имени')],[25,art('cake','Рыба в разрезе')],
     [27,art('repaint','До изменения цвета'),art('repaint_hot','Температура правки')],
-    [29,art('validator','Проверка билда')],[31,art('letters','Входящие письма')]
+    [29,art('validator','Проверка билда')],[31,movie('letters','Входящие письма')]
   ]){
     const index=p.sequence.findIndex(x=>x.stopId==='NY-R'+round);
     if(index<0)throw Error('Missing round '+round);
