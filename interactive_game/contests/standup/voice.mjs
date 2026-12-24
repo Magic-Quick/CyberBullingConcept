@@ -1,3 +1,4 @@
+import { hostMix } from '../../shared/host-mix.mjs';
 // The Lord reads a finalist joke. Order of preference:
 //   1. a pre-recorded mp3 (jokes from the Google Form, voiced in advance
 //      with tools/audio_pipeline/generate_voiceover.py) — entry.meta.voice;
@@ -12,7 +13,8 @@
 
 export function createVoice({ ttsUrl = null, token = null, lang = 'ru-RU', fetchImpl = globalThis.fetch } = {}) {
   const cache = new Map();          // entry id → Promise<object URL | null>
-  let current = null;
+  let cancel = null;
+  let generation = 0;
 
   function load(entry) {
     if (!entry) return Promise.resolve(null);
@@ -31,20 +33,33 @@ export function createVoice({ ttsUrl = null, token = null, lang = 'ru-RU', fetch
   }
 
   function stop() {
-    if (current) { current.pause(); current = null; }
-    globalThis.speechSynthesis?.cancel();
+    generation++;
+    cancel?.();
+    cancel = null;
   }
 
   function synth(text) {
     const s = globalThis.speechSynthesis;
-    if (!s || !globalThis.SpeechSynthesisUtterance) return Promise.resolve(false);
+    if (!hostMix.voice || !s || !globalThis.SpeechSynthesisUtterance) return Promise.resolve(false);
     return new Promise(resolve => {
       const u = new SpeechSynthesisUtterance(text);
       u.lang = lang;
       u.rate = 0.95;
       u.pitch = 0.8;
-      u.onend = () => resolve(true);
-      u.onerror = () => resolve(false);
+      u.volume = hostMix.voice;
+      // Browsers snapshot utterance volume at speak(). Cancel on mute.
+      const unsubscribe = hostMix.observe(() => {
+        if (!hostMix.voice) cancel?.();
+      });
+      const finish = ok => {
+        unsubscribe();
+        if (cancel === abort) cancel = null;
+        resolve(ok);
+      };
+      const abort = () => { finish(false); s.cancel(); };
+      cancel = abort;
+      u.onend = () => finish(true);
+      u.onerror = () => finish(false);
       s.speak(u);
     });
   }
@@ -55,15 +70,27 @@ export function createVoice({ ttsUrl = null, token = null, lang = 'ru-RU', fetch
     async speak(entry) {
       stop();
       if (!entry) return 'none';
+      const id = generation;
       const url = await load(entry);
+      if (id !== generation) return 'none';
       if (url) {
         const audio = new Audio(url);
-        current = audio;
+        const binding = hostMix.bind(audio, 'voice');
         try {
+          const ended = new Promise(resolve => {
+            audio.onended = audio.onerror = resolve;
+            cancel = () => { audio.pause(); binding.dispose(); resolve(); };
+          });
           await audio.play();
-          await new Promise(resolve => { audio.onended = resolve; audio.onerror = resolve; });
-          return 'audio';
-        } catch { /* autoplay refused or broken file: fall through */ }
+          await ended;
+          return id === generation ? 'audio' : 'none';
+        } catch {
+          if (id !== generation) return 'none';
+        } finally {
+          binding.dispose();
+          audio.onended = audio.onerror = null;
+          if (id === generation) cancel = null;
+        }
       }
       return (await synth(entry.text)) ? 'synth' : 'none';
     },

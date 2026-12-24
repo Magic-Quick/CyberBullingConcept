@@ -1,3 +1,4 @@
+import { hostMix } from '../../shared/host-mix.mjs';
 // Pixel contest on the host stage — what the whole call sees. Anonymous
 // until the reveal. Reads hostView() locally; no network.
 // With `pixel.board` in the theme the drawings appear live on the canvas painted
@@ -43,12 +44,14 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
   let wallSig = '';
   let show = null;
   let audio = null;
+  let voice;
   let spokenAudio = null;
   const stopTimer = countdown(timer, () => getView().endsAt, s => (s == null ? '' : ui('seconds', { s })));
 
   function stopAudio() {
     if (!audio) return;
     audio.pause();
+    voice.dispose();
     audio.currentTime = 0;
     audio = null;
   }
@@ -60,6 +63,7 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
     stopAudio();
     if (typeof Audio !== 'function') return;
     audio = new Audio(url);
+    voice = hostMix.bind(audio, 'voice');
     audio.play?.()?.catch?.(() => {});
   }
 

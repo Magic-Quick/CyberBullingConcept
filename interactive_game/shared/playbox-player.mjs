@@ -1,3 +1,4 @@
+import { hostMix } from './host-mix.mjs';
 // Playbox player control bar for host.html (ported 1:1 from game-portal/developer.html).
 // Connects to the embedded Chronicles iframe (__chroniclesApp) without modifying host.mjs core.
 
@@ -143,9 +144,9 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
   });
 
   const channels = [
-    ['Голос', 'voiceVolume', 'voiceVolume'],
-    ['Музыка', 'musicVolume', 'musicVolume'],
-    ['Эффекты', 'sfxVolume', 'effectsVolume'],
+    ['Голос', 'voiceVolume'],
+    ['Музыка', 'musicVolume'],
+    ['Эффекты', 'sfxVolume'],
   ];
 
   function setLevel(key, value) {
@@ -154,15 +155,22 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     input.nextElementSibling.textContent = value + '%';
   }
 
+  let initialized = false;
   function applyLevels() {
-    if (!movie?.audio) return;
-    const master = $('masterVolume').valueAsNumber / 100;
-    for (const [, key, field] of channels) {
-      movie.audio[field] = master * ($(key).valueAsNumber / 100);
-    }
-    movie.audio.muted = master === 0;
-    movie.render?.();
+    const level = id => $(id).valueAsNumber / 100;
+    hostMix.set(level('masterVolume'), level('voiceVolume'), level('musicVolume'), level('sfxVolume'));
+    const mute = $('muteBtn');
+    if (mute) mute.textContent = hostMix.master ? 'Звук: ВКЛ' : 'Звук: ВЫКЛ';
+    hostMix.applyToFilm(movie);
   }
+
+  let previousMaster = 100;
+  $('muteBtn')?.addEventListener('click', () => {
+    const current = $('masterVolume').valueAsNumber;
+    if (current) previousMaster = current;
+    setLevel('masterVolume', current ? 0 : previousMaster);
+    applyLevels();
+  });
 
   for (const [name, key] of [['Общая', 'masterVolume'], ...channels]) {
     const label = document.createElement('label');
@@ -448,9 +456,12 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
 
     if (movie !== app) {
       movie = app;
-      for (const [, key] of channels) {
-        const val = typeof movie[key] === 'number' ? Math.round(movie[key] * 100) : 100;
-        setLevel(key, val);
+      // Film getters already include the master gain after the first connection.
+      if (!initialized) {
+        for (const [, key] of channels) {
+          setLevel(key, typeof movie[key] === 'number' ? Math.round(movie[key] * 100) : 100);
+        }
+        initialized = true;
       }
       applyLevels();
       for (const ev of ['pointermove', 'pointerdown', 'keydown']) {

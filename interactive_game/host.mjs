@@ -1,3 +1,4 @@
+import { hostMix } from './shared/host-mix.mjs';
 import { recordPoll, portrait, awardText, hasAward } from './shared/oscar-polls.mjs?v=oscar81';
 import { LiveGameTransport } from './shared/transport.mjs?v=kick1';
 import { TEAMS, NO_TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny51';
@@ -10,15 +11,14 @@ import { tolyaOnStage } from './shared/oscar-speaker.mjs';
 const shouldStartPixel = createPixelCue();
 const transport = new LiveGameTransport();
 let currentSnapshot = null;
-let isMuted = false;
 
 // Audio channels
 const sfxAudio = new Audio();
-sfxAudio.volume = 0.85;
+const effects = hostMix.bind(sfxAudio, 'effects', 0.85);
 const contestMusic = new Audio(new URL('./contests/themes/neutral/music.mp3', import.meta.url).href);
 contestMusic.preload = 'none';
 contestMusic.loop = true;
-contestMusic.volume = 0.34;
+const contestTrack = hostMix.bind(contestMusic, 'music', 0.34);
 
 const SOUNDS = {
   countdown: '../assets/34_phone_countdown_khsm_phone_countdown-n0Pkcc7X.mp3',
@@ -287,7 +287,7 @@ async function loadContest(kind, autoPixel = false) {
   if (contest || contestLoading) return;
   contestLoading = true;
   try {
-    const { openContest } = await import('./contests/live/host.mjs?v=px19');
+    const { openContest } = await import('./contests/live/host.mjs?v=px22');
     contest = await openContest({
       room: transport.room, kind, teams: TEAMS, autoPixel,
       isFree: () => canStageContest() && (!autoPixel || Boolean(pixelCue(currentFilm()))),
@@ -310,15 +310,13 @@ function syncContest(snap) {
   if (snap.contest && !contest) loadContest(null); // the host page was reloaded
   if (!snap.contest && contest) { contest.destroy(); contest = null; }
   const staged = contestOnStage(snap);
-  if (staged) contestMusic.volume = snap.contest?.phase === 'reveal' ? 0.18 : 0.34;
+  if (staged) contestTrack.setGain(snap.contest.phase === 'reveal' ? 0.18 : 0.34);
   if (staged === Boolean(resumeFilm)) return;
   contestStage.classList.toggle('hidden', !staged);
   stageLayer.inert = staged;
   if (staged) {
     resumeFilm = pauseFilm();
     stagedSceneId = currentFilm()?.sceneId ?? null;
-    contestMusic.muted = isMuted;
-    contestMusic.volume = snap.contest?.phase === 'reveal' ? 0.18 : 0.34;
     if (contestMusic.paused) contestMusic.play().catch(() => {});
   } else {
     contestMusic.pause();
@@ -634,26 +632,6 @@ function inspectEmbeddedChroniclesGame(iframe) {
   } catch {}
 }
 
-function syncIframeMute(muted) {
-  const iframe = chroniclesEmbed?.querySelector('iframe');
-  if (!iframe) return;
-  try {
-    const doc = iframe.contentDocument;
-    if (!doc) return;
-    // Toggle built-in mute button inside ChroniclesTransport if its state differs
-    const muteBtn = Array.from(doc.querySelectorAll('button')).find((b) =>
-      /выключить звук|включить звук|mute|громкость/i.test((b.getAttribute('aria-label') || '') + ' ' + (b.title || '') + ' ' + (b.textContent || ''))
-    );
-    if (muteBtn) {
-      const pressed = muteBtn.getAttribute('aria-pressed') === 'true' || /включить звук/i.test(muteBtn.getAttribute('aria-label') || muteBtn.title || '');
-      if (pressed !== muted) muteBtn.click();
-    }
-    doc.querySelectorAll('audio, video').forEach((el) => {
-      el.muted = muted;
-    });
-  } catch {}
-}
-
 // The remotes show Tolya for as long as the film does.
 function syncSpeaker(doc) {
   if (awaitingResume || currentSnapshot?.phase !== 'prologue') return;
@@ -753,7 +731,6 @@ function mountChroniclesPlayer() {
   // authorize audio from a real user gesture.
   iframe.addEventListener('load', () => {
     if (!chroniclesMounted || !iframe.isConnected) return;
-    if (isMuted) syncIframeMute(true);
 
     const doc = iframe.contentDocument;
     syncPortrait(doc);
@@ -901,14 +878,6 @@ function renderKickMenu(players) {
   kickMenu.innerHTML = html;
 }
 
-function setMute(muted) {
-  isMuted = muted;
-  sfxAudio.muted = muted;
-  contestMusic.muted = muted;
-  syncIframeMute(muted);
-  document.getElementById('muteBtn').textContent = muted ? 'Звук: ВЫКЛ' : 'Звук: ВКЛ';
-}
-
 function playAwardApplause() {
   playSfx(new URL('../media/interactive/new_year_2027/sfx/blue_light_applause_short.mp3', import.meta.url).href, 0.55);
 }
@@ -918,8 +887,7 @@ function playSfx(src, volume = 0.85) {
   sfxAudio.pause();
   sfxAudio.currentTime = 0;
   sfxAudio.src = src;
-  sfxAudio.volume = volume;
-  sfxAudio.muted = isMuted;
+  effects.setGain(volume);
   sfxAudio.play().catch(() => {});
 }
 
@@ -1292,7 +1260,6 @@ async function boot() {
   });
 
   // Topbar actions
-  document.getElementById('muteBtn').addEventListener('click', () => setMute(!isMuted));
   document.getElementById('copyPlayLinkBtn').addEventListener('click', async () => {
     const playUrl = new URL('play.html', window.location.href);
     if (new URLSearchParams(location.search).get('room') === 'main') playUrl.searchParams.set('room','main');
@@ -1478,11 +1445,12 @@ function presentVerdict({id,rows,title},muted){
     const action=add('button','К именам',ACTION_CSS);
     const audio=new Audio(new URL('../game-portal/assets/verdict/'+id+'.mp3',location.href).href);
     let timer,finished=false,revealed=false;
-    const sync=setInterval(()=>{audio.muted=isMuted||muted();if(!card.isConnected)done()},150);
+    const voice = hostMix.bind(audio, 'voice', 1, muted);
+    const sync=setInterval(()=>{voice.refresh();if(!card.isConnected)done()},150);
     function done(){
       if(finished)return;
       finished=true;clearTimeout(timer);clearInterval(sync);
-      audio.pause();card.remove();resolve();
+      audio.pause();voice.dispose();card.remove();resolve();
     }
     function reveal(){
       if(finished||revealed)return;
@@ -1497,7 +1465,7 @@ function presentVerdict({id,rows,title},muted){
       clearTimeout(timer);
       action.textContent='К именам';action.onclick=reveal;
       timer=setTimeout(reveal,20000);
-      audio.muted=isMuted||muted();
+      voice.refresh();
       audio.play().catch(error=>{
         if(finished||revealed)return;
         console.warn('Озвучка протокола',error);
