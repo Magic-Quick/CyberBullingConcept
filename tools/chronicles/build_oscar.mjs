@@ -574,6 +574,12 @@ p.stops.forEach((s,i)=>{
   // The film waits for «Продолжить» only where a living person speaks or acts; other questions start after a short breath.
   if (breaks.has(n)) s.hostCue = n===9 ? 'Пиксель-арт · Продолжить после голосования' : breaks.get(n)+' · Продолжить';
   else { s.autoStart = true; delete s.hostCue; }
+  if (n === 21) {
+    s.memories = [
+      { label: 'Часть 1 · Выпуск №21', src: 'media/interactive/new_year_2027/clips/Episode0_Dildo_Origin_2026-11-20.html' },
+      { label: 'Часть 2 · Выпуск №22', src: 'media/interactive/new_year_2027/clips/Mikhail_Diss_Clip_2026-11-27_2.html' },
+    ];
+  }
   const frame = p.clips.find(c=>c.id==='ny.frame.'+s.id+'.game');
   if (frame) {
     const customFrame = roundCyberFrames.get(n);

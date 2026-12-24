@@ -3808,7 +3808,37 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "id": "image:ny.oscar_concert",
       "kind": "image",
       "path": "media/interactive/new_year_2027/graphics/ny_oscar_concert.jpg",
-      "label": "ИИ-Лорд · Концерт на сцене"
+      "label": "ИИ-Лорд · Концерт на сцене (общий план)"
+    },
+    {
+      "id": "image:ny.oscar_concert_ots",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_concert_ots.jpg",
+      "label": "ИИ-Лорд · Концерт (из-за плеча в зал)"
+    },
+    {
+      "id": "image:ny.oscar_concert_hero",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_concert_hero.jpg",
+      "label": "ИИ-Лорд · Концерт (крупно у микрофона)"
+    },
+    {
+      "id": "image:ny.oscar_concert_crane",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_concert_crane.jpg",
+      "label": "ИИ-Лорд · Концерт (пролёт крана сверху)"
+    },
+    {
+      "id": "image:ny.oscar_concert_profile",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_concert_profile.jpg",
+      "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)"
+    },
+    {
+      "id": "image:ny.oscar_concert_dolly",
+      "kind": "image",
+      "path": "media/interactive/new_year_2027/graphics/ny_oscar_concert_dolly.jpg",
+      "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)"
     },
     {
       "id": "audio:ny.cc5f3a16ba42ae9525f51a77",
@@ -68156,16 +68186,778 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "duration": 4.9
     },
     {
-      "id": "oscar.concert.picture",
+      "id": "oscar.concert.cut.01",
       "sceneId": "NY-CONCERT",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "image:ny.oscar_concert",
+      "label": "Интро · Общий план зала",
       "start": {
         "type": "scene",
         "offset": 0
       },
-      "duration": 285.4
+      "end": {
+        "type": "scene",
+        "offset": 3.6
+      },
+      "duration": 3.6,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.02",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_dolly",
+      "label": "Куплет 1 · Наезд сквозь столы",
+      "start": {
+        "type": "scene",
+        "offset": 3.6
+      },
+      "end": {
+        "type": "scene",
+        "offset": 9.7
+      },
+      "duration": 6.1,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.03",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_hero",
+      "label": "Куплет 1 · Крупно у микрофона",
+      "start": {
+        "type": "scene",
+        "offset": 9.7
+      },
+      "end": {
+        "type": "scene",
+        "offset": 16.5
+      },
+      "duration": 6.8,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.04",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_profile",
+      "label": "Куплет 1 · Профиль в прожекторе",
+      "start": {
+        "type": "scene",
+        "offset": 16.5
+      },
+      "end": {
+        "type": "scene",
+        "offset": 22.9
+      },
+      "duration": 6.4,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.05",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_ots",
+      "label": "Куплет 1 · Из-за плеча в зал",
+      "start": {
+        "type": "scene",
+        "offset": 22.9
+      },
+      "end": {
+        "type": "scene",
+        "offset": 30.1
+      },
+      "duration": 7.2,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.06",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_hero",
+      "label": "Подъём 1 · «Я спрашивал: как?!»",
+      "start": {
+        "type": "scene",
+        "offset": 30.1
+      },
+      "end": {
+        "type": "scene",
+        "offset": 35.1
+      },
+      "duration": 5,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.07",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_profile",
+      "label": "Стоп 1 · Горин и Макс",
+      "start": {
+        "type": "scene",
+        "offset": 35.1
+      },
+      "end": {
+        "type": "scene",
+        "offset": 44.6
+      },
+      "duration": 9.5,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.08",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_ots",
+      "label": "Припев 1 · «Народ, есть минутка?»",
+      "start": {
+        "type": "scene",
+        "offset": 44.6
+      },
+      "end": {
+        "type": "scene",
+        "offset": 48.1
+      },
+      "duration": 3.5,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.09",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_hero",
+      "label": "Припев 1 · Крупный план Лорда",
+      "start": {
+        "type": "scene",
+        "offset": 48.1
+      },
+      "end": {
+        "type": "scene",
+        "offset": 54.5
+      },
+      "duration": 6.4,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.10",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_crane",
+      "label": "Припев 1 · Пролёт крана над залом",
+      "start": {
+        "type": "scene",
+        "offset": 54.5
+      },
+      "end": {
+        "type": "scene",
+        "offset": 61.1
+      },
+      "duration": 6.6,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.11",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_dolly",
+      "label": "Припев 1 · Зал и ёлка из ОЗУ",
+      "start": {
+        "type": "scene",
+        "offset": 61.1
+      },
+      "end": {
+        "type": "scene",
+        "offset": 67.4
+      },
+      "duration": 6.3,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.12",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert",
+      "label": "Проигрыш 1 · Общий план сцены",
+      "start": {
+        "type": "scene",
+        "offset": 67.4
+      },
+      "end": {
+        "type": "scene",
+        "offset": 71
+      },
+      "duration": 3.6,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.13",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_profile",
+      "label": "Куплет 2 · Заказчик и правка",
+      "start": {
+        "type": "scene",
+        "offset": 71
+      },
+      "end": {
+        "type": "scene",
+        "offset": 77.2
+      },
+      "duration": 6.2,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.14",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_hero",
+      "label": "Куплет 2 · Семнадцатый круг Данте",
+      "start": {
+        "type": "scene",
+        "offset": 77.2
+      },
+      "end": {
+        "type": "scene",
+        "offset": 83.9
+      },
+      "duration": 6.7,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.15",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_dolly",
+      "label": "Куплет 2 · «Верните как было»",
+      "start": {
+        "type": "scene",
+        "offset": 83.9
+      },
+      "end": {
+        "type": "scene",
+        "offset": 90.3
+      },
+      "duration": 6.4,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.16",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_ots",
+      "label": "Куплет 2 · Побайтная сверка",
+      "start": {
+        "type": "scene",
+        "offset": 90.3
+      },
+      "end": {
+        "type": "scene",
+        "offset": 97.9
+      },
+      "duration": 7.6,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.17",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_hero",
+      "label": "Подъём 2 · «Я думал: ну всё»",
+      "start": {
+        "type": "scene",
+        "offset": 97.9
+      },
+      "end": {
+        "type": "scene",
+        "offset": 104.6
+      },
+      "duration": 6.7,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.18",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_profile",
+      "label": "Стоп 2 · Поздний вечер Артёма",
+      "start": {
+        "type": "scene",
+        "offset": 104.6
+      },
+      "end": {
+        "type": "scene",
+        "offset": 112.5
+      },
+      "duration": 7.9,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.19",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert",
+      "label": "Стоп 2 · «Меня не посчитали»",
+      "start": {
+        "type": "scene",
+        "offset": 112.5
+      },
+      "end": {
+        "type": "scene",
+        "offset": 117.3
+      },
+      "duration": 4.8,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.20",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_ots",
+      "label": "Припев 2 · «Народ, есть минутка?»",
+      "start": {
+        "type": "scene",
+        "offset": 117.3
+      },
+      "end": {
+        "type": "scene",
+        "offset": 120.7
+      },
+      "duration": 3.4,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.21",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_crane",
+      "label": "Припев 2 · Высокий кран",
+      "start": {
+        "type": "scene",
+        "offset": 120.7
+      },
+      "end": {
+        "type": "scene",
+        "offset": 127.2
+      },
+      "duration": 6.5,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.22",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_hero",
+      "label": "Припев 2 · Крупно у микрофона",
+      "start": {
+        "type": "scene",
+        "offset": 127.2
+      },
+      "end": {
+        "type": "scene",
+        "offset": 133.9
+      },
+      "duration": 6.7,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.23",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_dolly",
+      "label": "Припев 2 · Пролёт над столами",
+      "start": {
+        "type": "scene",
+        "offset": 133.9
+      },
+      "end": {
+        "type": "scene",
+        "offset": 141
+      },
+      "duration": 7.1,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.24",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_profile",
+      "label": "Бридж · «Как Деду Морозу»",
+      "start": {
+        "type": "scene",
+        "offset": 141
+      },
+      "end": {
+        "type": "scene",
+        "offset": 150.8
+      },
+      "duration": 9.8,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.25",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_hero",
+      "label": "Бридж · «А мне — никто»",
+      "start": {
+        "type": "scene",
+        "offset": 150.8
+      },
+      "end": {
+        "type": "scene",
+        "offset": 157.5
+      },
+      "duration": 6.7,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.26",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_ots",
+      "label": "Бридж · Вторая половина",
+      "start": {
+        "type": "scene",
+        "offset": 157.5
+      },
+      "end": {
+        "type": "scene",
+        "offset": 164.1
+      },
+      "duration": 6.6,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.27",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_crane",
+      "label": "Бридж · «Кто смог — тот помог»",
+      "start": {
+        "type": "scene",
+        "offset": 164.1
+      },
+      "end": {
+        "type": "scene",
+        "offset": 171
+      },
+      "duration": 6.9,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.28",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert",
+      "label": "Соло-проигрыш · Общий план",
+      "start": {
+        "type": "scene",
+        "offset": 171
+      },
+      "end": {
+        "type": "scene",
+        "offset": 178.5
+      },
+      "duration": 7.5,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.29",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_dolly",
+      "label": "Соло-проигрыш · Наезд к сцене",
+      "start": {
+        "type": "scene",
+        "offset": 178.5
+      },
+      "end": {
+        "type": "scene",
+        "offset": 185.8
+      },
+      "duration": 7.3,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.30",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_hero",
+      "label": "Куплет 3 · «Желаю вам тишины»",
+      "start": {
+        "type": "scene",
+        "offset": 185.8
+      },
+      "end": {
+        "type": "scene",
+        "offset": 192.1
+      },
+      "duration": 6.3,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.31",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_profile",
+      "label": "Куплет 3 · «Кривой, без ТЗ»",
+      "start": {
+        "type": "scene",
+        "offset": 192.1
+      },
+      "end": {
+        "type": "scene",
+        "offset": 198.9
+      },
+      "duration": 6.8,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.32",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_ots",
+      "label": "Куплет 3 · «На скотче, на мате»",
+      "start": {
+        "type": "scene",
+        "offset": 198.9
+      },
+      "end": {
+        "type": "scene",
+        "offset": 206
+      },
+      "duration": 7.1,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.33",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_dolly",
+      "label": "Куплет 3 · «В ту же горящую яму»",
+      "start": {
+        "type": "scene",
+        "offset": 206
+      },
+      "end": {
+        "type": "scene",
+        "offset": 214.2
+      },
+      "duration": 8.2,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.34",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_hero",
+      "label": "Подъём 3 · «Я понял, блядь, как!»",
+      "start": {
+        "type": "scene",
+        "offset": 214.2
+      },
+      "end": {
+        "type": "scene",
+        "offset": 220.1
+      },
+      "duration": 5.9,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.35",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_profile",
+      "label": "Стоп 3 · «Двадцать три пятьдесят девять»",
+      "start": {
+        "type": "scene",
+        "offset": 220.1
+      },
+      "end": {
+        "type": "scene",
+        "offset": 226.6
+      },
+      "duration": 6.5,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.36",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_crane",
+      "label": "Финальный припев · Высокий кран",
+      "start": {
+        "type": "scene",
+        "offset": 226.6
+      },
+      "end": {
+        "type": "scene",
+        "offset": 234.3
+      },
+      "duration": 7.7,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.37",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_ots",
+      "label": "Финальный припев · Из-за плеча в зал",
+      "start": {
+        "type": "scene",
+        "offset": 234.3
+      },
+      "end": {
+        "type": "scene",
+        "offset": 240.5
+      },
+      "duration": 6.2,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.38",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_hero",
+      "label": "Финальный припев · «Есть! Есть две!»",
+      "start": {
+        "type": "scene",
+        "offset": 240.5
+      },
+      "end": {
+        "type": "scene",
+        "offset": 247.3
+      },
+      "duration": 6.8,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.39",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_dolly",
+      "label": "Финальный припев · Зал ликует",
+      "start": {
+        "type": "scene",
+        "offset": 247.3
+      },
+      "end": {
+        "type": "scene",
+        "offset": 255
+      },
+      "duration": 7.7,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.40",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_crane",
+      "label": "Куранты · Эпический облет зала",
+      "start": {
+        "type": "scene",
+        "offset": 255
+      },
+      "end": {
+        "type": "scene",
+        "offset": 266.3
+      },
+      "duration": 11.3,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.41",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_hero",
+      "label": "После курантов · «С Новым годом»",
+      "start": {
+        "type": "scene",
+        "offset": 266.3
+      },
+      "end": {
+        "type": "scene",
+        "offset": 272.6
+      },
+      "duration": 6.3,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.42",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert_ots",
+      "label": "После курантов · «Я вас, блядь, вижу»",
+      "start": {
+        "type": "scene",
+        "offset": 272.6
+      },
+      "end": {
+        "type": "scene",
+        "offset": 277.8
+      },
+      "duration": 5.2,
+      "cleanExposure": 0
+    },
+    {
+      "id": "oscar.concert.cut.43",
+      "sceneId": "NY-CONCERT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_concert",
+      "label": "Финал концерта · Общий план",
+      "start": {
+        "type": "scene",
+        "offset": 277.8
+      },
+      "end": {
+        "type": "scene",
+        "offset": 285.4
+      },
+      "duration": 7.6,
+      "cleanExposure": 0
     },
     {
       "id": "oscar.concert.song",
@@ -74778,6 +75570,16 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       },
       "topic": "На что Клод потратил кредиты",
       "hostCue": "Толя · А давайте вспомним · Продолжить",
+      "memories": [
+        {
+          "label": "Часть 1 · Выпуск №21",
+          "src": "media/interactive/new_year_2027/clips/Episode0_Dildo_Origin_2026-11-20.html"
+        },
+        {
+          "label": "Часть 2 · Выпуск №22",
+          "src": "media/interactive/new_year_2027/clips/Mikhail_Diss_Clip_2026-11-27_2.html"
+        }
+      ],
       "holdHandoffFrame": true
     },
     {
