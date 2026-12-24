@@ -9,7 +9,7 @@
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R1.ВАРИАНТЫ]
-A — Ирония судьбы. B — Один дома. C — Ёлки.
+A — Ирония судьбы. B — Один дома. C — «Техасская резня бензопилой».
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R1.ГРУППА.A]
@@ -21,7 +21,7 @@ A — Ирония судьбы. B — Один дома. C — Ёлки.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R1.ГРУППА.C]
-У вас дома говорят «включи „Ёлки“». И один бедный человек должен выяснить, блядь, какие.
+Вот это я понимаю — праздничное настроение. Дети, принесите бензопилу, ёлка сама себя не срубит.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R2.ВХОД]
@@ -33,7 +33,7 @@ A — Ирония судьбы. B — Один дома. C — Ёлки.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R2.ВАРИАНТЫ]
-A — «Голубой огонёк». B — Ролик с камином. C — Ничего, сплю.
+A — «Голубой огонёк». B — Ролик с камином. C — Шум кулеров на максимуме.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R2.ГРУППА.A]
@@ -45,7 +45,7 @@ A — «Голубой огонёк». B — Ролик с камином. C —
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R2.ГРУППА.C]
-Легли на пять минут. Просыпаетесь — половина чата поздравляет вас с Рождеством.
+Зато в квартире тепло и сразу понятно, что билд хотя бы пытается собраться.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R3.ВХОД]
@@ -81,7 +81,7 @@ A — Живая. B — Искусственная. C — Ёлки нет, ес�
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R4.ВАРИАНТЫ]
-A — Купил за месяц. B — 30 декабря в панике. C — Дарю сертификаты.
+A — Купил за месяц. B — 30 декабря в панике. C — Дарю своё присутствие.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R4.ГРУППА.A]
@@ -93,7 +93,7 @@ A — Купил за месяц. B — 30 декабря в панике. C —
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R4.ГРУППА.C]
-Бюджет утвердили. Всю творческую часть спихнули на получателя. Любо-дорого смотреть.
+Бюджет ноль, упаковка не требуется. Главное — успеть уйти до того, как все поймут, что коробки реально нет.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R4.ИСТОРИЯ]
@@ -109,7 +109,7 @@ A — Купил за месяц. B — 30 декабря в панике. C —
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R5.ВАРИАНТЫ]
-A — Сладкое. B — Брют. C — Безалкогольное.
+A — Сладкое. B — Брют. C — Рассол с пузырьками.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R5.ГРУППА.A]
@@ -121,7 +121,7 @@ A — Сладкое. B — Брют. C — Безалкогольное.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R5.ГРУППА.C]
-Завтра утром у этой группы будет исключительное право на монтаж сегодняшнего вечера.
+Эти люди планируют на сутки вперёд. Не знаю, кто вас этому научил, но в продакшне нам такие нужны.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R6.ВХОД]
@@ -133,7 +133,7 @@ A — Сладкое. B — Брют. C — Безалкогольное.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R6.ВАРИАНТЫ]
-A — Оливье. B — Селёдка под шубой. C — Мандарины.
+A — Оливье. B — Селёдка под шубой. C — Таблетка мезима.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R6.ГРУППА.A]
@@ -145,7 +145,7 @@ A — Оливье. B — Селёдка под шубой. C — Мандари
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R6.ГРУППА.C]
-Люди три часа резали салаты, а вы пришли, сожрали килограмм цитрусов и довольные. Ну да, нахуй напрягаться.
+Опыт не пропьёшь. Вы ещё ложку не взяли, а организм уже открыл тикет на инцидент.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R7.ВХОД]
@@ -157,7 +157,7 @@ A — Оливье. B — Селёдка под шубой. C — Мандари
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R7.ВАРИАНТЫ]
-A — Загадать желание под куранты. B — Досмотреть фильм до конца. C — Убрать ёлку до марта.
+A — Загадать желание под куранты. B — Досмотреть фильм до конца. C — Уснуть до курантов.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R7.ГРУППА.A]
@@ -169,7 +169,7 @@ A — Загадать желание под куранты. B — Досмот�
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R7.ГРУППА.C]
-Двадцать восьмое февраля, 23:59. Ёлка в коридоре. Технически вы успели.
+Все загадывают желания, а вы уже видите третий сон. И, блядь, утром единственные похожи на живого человека.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R8.ВХОД]
@@ -181,7 +181,7 @@ A — Загадать желание под куранты. B — Досмот�
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R8.ВАРИАНТЫ]
-A — Полностью офлайн. B — Slack в телефоне. C — Ноутбук на пляже.
+A — Полностью офлайн. B — Slack в телефоне. C — Что такое отпуск?.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R8.ГРУППА.A]
@@ -193,11 +193,11 @@ A — Полностью офлайн. B — Slack в телефоне. C — Н
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R8.ГРУППА.C]
-Волны слышу, чайку слышу, а вот нахуя вы вообще уезжали — пока не слышу. Ноут от песка потом не просите чинить.
+В последний раз вас видели вне офиса в позапрошлом году. И то это был корпоратив.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R8.ИСТОРИЯ]
-Итак, следующая награда — за лучшие визуальные эффекты. Бюджет на человека — двести пятьдесят шесть пикселей. Срок — одна минута. Тема появится на пульте. Рисуете сами. Правок не будет. Запомните этот вечер.
+Итак, следующая награда — за лучшие визуальные эффекты. Бюджет на человека — шестьдесят четыре пикселя. Срок — одна минута. Тема появится на пульте. Рисуете сами. Правок не будет. Запомните этот вечер.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R9.ВХОД]
@@ -209,7 +209,7 @@ A — Полностью офлайн. B — Slack в телефоне. C — Н
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R9.ВАРИАНТЫ]
-A — Кофе. B — Чай. C — Slack.
+A — Кофе. B — Чай. C — С крика в подушку.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R9.ГРУППА.A]
@@ -221,7 +221,7 @@ A — Кофе. B — Чай. C — Slack.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R9.ГРУППА.C]
-Вы соврали. Чтобы начать утро со Slack, надо было хоть раз за ночь его закрыть.
+Короткий созвон с самим собой на две минуты — и можно открывать рабочие чаты с улыбкой.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R10.ВХОД]
@@ -281,7 +281,7 @@ A — Молча делаю. B — Улыбаюсь и страдаю. C — У�
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R12.ВАРИАНТЫ]
-A — Когда хвалят меня. B — Когда ругают других. C — Когда выключаю камеру.
+A — Когда хвалят меня. B — Когда ругают других. C — Когда у ведущего пропал звук.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R12.ГРУППА.A]
@@ -293,7 +293,7 @@ A — Когда хвалят меня. B — Когда ругают други
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R12.ГРУППА.C]
-Камеру вы выключили. Микрофон оставили. За режиссёрский комментарий отдельное спасибо.
+Тридцать секунд я открывал рот, и ни один, блядь, человек не написал об этом в чат. Просто сидели и наслаждались.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R13.ВХОД]
@@ -305,7 +305,7 @@ A — Когда хвалят меня. B — Когда ругают други
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R13.ВАРИАНТЫ]
-A — «Мальчишник в Вегасе». B — «Матрица». C — «Кин-дза-дза!».
+A — «Мальчишник в Вегасе». B — «Матрица». C — «Пункт назначения».
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R13.ГРУППА.A]
@@ -317,7 +317,7 @@ A — «Мальчишник в Вегасе». B — «Матрица». C — 
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R13.ГРУППА.C]
-Вся переписка уместилась в одно «ку». И всё равно пришлось созвониться.
+Правка прилетела с соседнего проекта, задела шрифт, уронила сборку и случайно починила старый баг. Чистая классика.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R13.ИСТОРИЯ]
@@ -333,7 +333,7 @@ A — «Мальчишник в Вегасе». B — «Матрица». C — 
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R14.ВАРИАНТЫ]
-A — «Миссия невыполнима». B — «Назад в будущее». C — «День сурка».
+A — «Миссия невыполнима». B — «Назад в будущее». C — «Пятьдесят оттенков серого».
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R14.ГРУППА.A]
@@ -345,7 +345,7 @@ A — «Миссия невыполнима». B — «Назад в будущ�
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R14.ГРУППА.C]
-Будильник. Кофе. «Всё отлично, только верните как было». Будильник. Кофе.
+Сначала вы кричите «хватит», а через пять минут сами пишете клиенту: «А давайте ещё пару вариантов сделаем».
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R15.ВХОД]
@@ -357,7 +357,7 @@ A — «Миссия невыполнима». B — «Назад в будущ�
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R15.ВАРИАНТЫ]
-A — «Пила». B — «Бесконечная история». C — «Властелин колец: Возвращение короля».
+A — «Пила». B — «Бесконечная история». C — «Реквием по мечте».
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R15.ГРУППА.A]
@@ -369,7 +369,7 @@ A — «Пила». B — «Бесконечная история». C — «В�
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R15.ГРУППА.C]
-Три недели перебирали шрифты. На рассвете четвёртой недели торжественно вернулся первый.
+В понедельник это был красивый концепт. К пятнице осталась только тревожная музыка и пустой взгляд в монитор.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R16.ВХОД]
@@ -381,7 +381,7 @@ A — «Пила». B — «Бесконечная история». C — «В�
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R16.ВАРИАНТЫ]
-A — Терпеливо. B — Тегаю ещё раз. C — Иду сам делать.
+A — Терпеливо. B — Тегаю ещё раз. C — Отправляю почтового голубя.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R16.ГРУППА.A]
@@ -393,7 +393,7 @@ A — Терпеливо. B — Тегаю ещё раз. C — Иду сам д
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R16.ГРУППА.C]
-Три часа потели, выложили готовое. И тут ответ: «Не надо, я сделал». Зато, блядь, проявили инициативу.
+Птица долетает за два дня. Это всё равно в три раза быстрее, чем ответ от клиента в треде.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R17.ВХОД]
@@ -405,7 +405,7 @@ A — Терпеливо. B — Тегаю ещё раз. C — Иду сам д
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R17.ВАРИАНТЫ]
-A — Леонардо ДиКаприо. B — Киану Ривз. C — Андрей Мягков.
+A — Леонардо ДиКаприо. B — Киану Ривз. C — Александр Невский.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R17.ГРУППА.A]
@@ -417,7 +417,7 @@ A — Леонардо ДиКаприо. B — Киану Ривз. C — Анд
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R17.ГРУППА.C]
-Проснуться в чужом проекте и возмущённо спросить, кто это всё нагородил. Настоящая школа.
+Бюджет освоен, бицепс в кадре, критики в шоке. Абсолютли заслуженная статуэтка.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R18.ВХОД]
@@ -429,7 +429,7 @@ A — Леонардо ДиКаприо. B — Киану Ривз. C — Анд
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R18.ВАРИАНТЫ]
-A — Энтони Хопкинс. B — Гэри Олдман. C — Киану Ривз.
+A — Энтони Хопкинс. B — Гэри Олдман. C — Дэнни ДеВито.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R18.ГРУППА.A]
@@ -441,7 +441,7 @@ A — Энтони Хопкинс. B — Гэри Олдман. C — Киану
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R18.ГРУППА.C]
-Киану согласился сам драться, гореть и падать с крыши. На дейлики попросил дублёра.
+Невысокий, яростный и постоянно орёт на подчинённых. Блядь, да вы меня даже не обидели, это комплимент.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R19.ВХОД]
@@ -453,7 +453,7 @@ A — Энтони Хопкинс. B — Гэри Олдман. C — Киану
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R19.ВАРИАНТЫ]
-A — «Оппенгеймер». B — «Барби». C — «Однажды в Голливуде».
+A — «Оппенгеймер». B — «Барби». C — «Смешарики: Начало».
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R19.ГРУППА.A]
@@ -465,7 +465,7 @@ A — «Оппенгеймер». B — «Барби». C — «Однажды �
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R19.ГРУППА.C]
-Для годового отчёта вы сняли альтернативный финал. Там в шесть вечера все уходят домой.
+Всё кругленькое, яркое, все куда-то бегут, постоянно что-то взрывается, но к финалу серии как-то выжили.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА R20.ВХОД]
@@ -1789,7 +1789,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-8.1]
-Эдик, тебе нужно просто нарисовать домик.
+Эдик, тебе нужно просто нарисовать одну простую картинку.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-8.2]
@@ -4228,11 +4228,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "073d85f69676788045036a493f9e5aedecc5a39b6ba7b820735ac7ffa3b2b5af"
     },
     {
-      "id": "audio:ny.1340c85a093ef94975f0c73d",
+      "id": "audio:ny.161c390e47fec36f3b056c37",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/1340c85a093ef94975f0c73d.mp3",
-      "duration": 2.8328,
-      "sha256": "b004251460057a2ed4eb8bc90a41e921361dbcde36ebfc7a35bba849dd21db96"
+      "path": "media/interactive/new_year_2027/voice/161c390e47fec36f3b056c37.mp3",
+      "duration": 3.901,
+      "sha256": "d433fe3ece2a2c22dd324af5698b73b18809ade7169f42bf9a987dcb23720de0"
     },
     {
       "id": "audio:ny.fe51bfb6c5052ed6a373417e",
@@ -4702,11 +4702,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "ff64ccedc45b02f9f2661956b5f5742d5973aa500c1469359cbe77d6da1a86fb"
     },
     {
-      "id": "audio:ny.efbd6cd01b9483137ce6e165",
+      "id": "audio:ny.0426cb88527bda4b3497ed4a",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/efbd6cd01b9483137ce6e165.mp3",
-      "duration": 6.0372,
-      "sha256": "b385d2720a20ab6ab857cc894d9bea5672083fe0fbcf127cb2445d3eeadeda94"
+      "path": "media/interactive/new_year_2027/voice/0426cb88527bda4b3497ed4a.mp3",
+      "duration": 7.8948,
+      "sha256": "d6c5642580a80c48abfeed38da9c667fbb7d616dc6445a7aa000abc831908b5d"
     },
     {
       "id": "audio:ny.ce55f3137b4d17c4b3318065",
@@ -4723,11 +4723,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "ebfe8a156addc1c9b5bf750d754f723287ee928aae536f9522e4af82e82c079b"
     },
     {
-      "id": "audio:ny.ceccf3f0b5b8da9c40ac799f",
+      "id": "audio:ny.81f026a1d5a6373313f4557f",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/ceccf3f0b5b8da9c40ac799f.mp3",
-      "duration": 6.7802,
-      "sha256": "4fa348af71c6bf4d27604724dc010cb3cd8619e2fd671250e805c3988265e104"
+      "path": "media/interactive/new_year_2027/voice/81f026a1d5a6373313f4557f.mp3",
+      "duration": 7.4304,
+      "sha256": "5585ca82296ae46fc1ba418ba98311bafcb2d48a2305aff5581524dface830be"
     },
     {
       "id": "audio:ny.a2bbc898cc2b496462879a10",
@@ -4744,11 +4744,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "11eaeeaa0a65c4edc25ffb1dbd1d7b96f4e7fe16d927505c4d66f09ffcb7dd4f"
     },
     {
-      "id": "audio:ny.3bce03399a6731fc0707b9e5",
+      "id": "audio:ny.e7eb9c2ea0e6a550a9a7fa4c",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/3bce03399a6731fc0707b9e5.mp3",
-      "duration": 7.8948,
-      "sha256": "0bcf856676683ad53fe915506667eec3df714af2fdcfd94e4844455cb954c3d4"
+      "path": "media/interactive/new_year_2027/voice/e7eb9c2ea0e6a550a9a7fa4c.mp3",
+      "duration": 8.2663,
+      "sha256": "5819088888b92e24ad8810f9e347df62ddbc3f821668227c68b4eabbaf6036f9"
     },
     {
       "id": "audio:ny.db0d7ff6db74257dea2c9e2d",
@@ -4765,11 +4765,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "4459596f59753c9d1737a5c654c9752bbbc05b51561a78e7518c5a56eab3d75f"
     },
     {
-      "id": "audio:ny.5faad01d1ed65d4dc241a2da",
+      "id": "audio:ny.dc5cfc42f0010fe6315326d3",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/5faad01d1ed65d4dc241a2da.mp3",
-      "duration": 5.8514,
-      "sha256": "d530abc6ad6cceed7022c36c6de3c4be5e876b87bbe890cfe16d5bd41e886d6d"
+      "path": "media/interactive/new_year_2027/voice/dc5cfc42f0010fe6315326d3.mp3",
+      "duration": 5.062,
+      "sha256": "a9efe1a07b6491f589c0c1ee18eec456ccb85640ead028044f6a9dda719bc5f5"
     },
     {
       "id": "audio:ny.03173dbb4f7c728d9b3c7e61",
@@ -4828,11 +4828,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "5ac51a7ed690e505d3da591a61366cfcf43f8a44ce92c593a322789948f9225c"
     },
     {
-      "id": "audio:ny.df3af3eddbd522663a3932d0",
+      "id": "audio:ny.bca1ab1dac636190a54bc1a9",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/df3af3eddbd522663a3932d0.mp3",
+      "path": "media/interactive/new_year_2027/voice/bca1ab1dac636190a54bc1a9.mp3",
       "duration": 6.8731,
-      "sha256": "62f79da68a167efd7e6d0cc7a9f0f5677200e827c26e8b93b64573d905a2cc47"
+      "sha256": "abce088ebf879b0b9a71eab32c34f5ce579753dd9625e3590e046d560b941dcf"
     },
     {
       "id": "audio:ny.7f02e114a88ac5fa3908f2c5",
@@ -4849,11 +4849,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "ce77ae71f25924080d593cf5fb83a233ba3e85a35dd9acbc7fd9d331dcf3af80"
     },
     {
-      "id": "audio:ny.24a16202d22f7053d42bbf3e",
+      "id": "audio:ny.3a264733e1748b8d9499718b",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/24a16202d22f7053d42bbf3e.mp3",
-      "duration": 6.1301,
-      "sha256": "133b43fd7ca308f4efe68fd38f52ee79c9a3fac04085996dab8bedabd1238bbb"
+      "path": "media/interactive/new_year_2027/voice/3a264733e1748b8d9499718b.mp3",
+      "duration": 8.7771,
+      "sha256": "d863bd3661b31efd5187b5f57f7931ae0c1e2596a4993c1539d32464517f855f"
     },
     {
       "id": "audio:ny.38795bc30d14ea11d9cbf98b",
@@ -4877,11 +4877,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "87386d226367d868bb102460a5b7668c7b2cb0fe86d518baf586359f7ef5a3a1"
     },
     {
-      "id": "audio:ny.37b9cc754749fd007ff978c3",
+      "id": "audio:ny.2d0a55a4f6d6955d5e5f141b",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/37b9cc754749fd007ff978c3.mp3",
-      "duration": 5.5728,
-      "sha256": "e90926646f392c79eae0e521d14986b0b8a2b4c197ed7fa0753e0ac8aa6bee9f"
+      "path": "media/interactive/new_year_2027/voice/2d0a55a4f6d6955d5e5f141b.mp3",
+      "duration": 3.9938,
+      "sha256": "9af404d27a448982b740428b4d58d23ec60173ee89d573744f60ca407ba09eb7"
     },
     {
       "id": "audio:ny.1708132b6567824371104703",
@@ -4898,11 +4898,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "b48fdfa0e5e2eff8cf5920172f36a1e098eee6f2a114974dc3c4a6bf79e9898c"
     },
     {
-      "id": "audio:ny.082ea70e2a49bf0de788455f",
+      "id": "audio:ny.c9713be7a296dd225e01b5a9",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/082ea70e2a49bf0de788455f.mp3",
-      "duration": 5.805,
-      "sha256": "e4002e314d16b02164c9a3d996ea36725208fa07144ed439a1b697037c289b42"
+      "path": "media/interactive/new_year_2027/voice/c9713be7a296dd225e01b5a9.mp3",
+      "duration": 6.4551,
+      "sha256": "703b661c0373b40d252df6b3a2baf69a56ffdf40b692404d66cb08e2cdf763dc"
     },
     {
       "id": "audio:ny.e80a18f810f4da31c6140fbd",
@@ -4919,11 +4919,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "8c780c27eaa8bf289aa781299d0ed7494f41fde157de43ea9c87a01d5544c91a"
     },
     {
-      "id": "audio:ny.23409e89fb8d4637ee829776",
+      "id": "audio:ny.ec8d53b73592d35c8be150a3",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/23409e89fb8d4637ee829776.mp3",
-      "duration": 5.4335,
-      "sha256": "deb80f0ab498639f60e1ecd479d9773408f968e88daa0b12746d3d94d125e1e6"
+      "path": "media/interactive/new_year_2027/voice/ec8d53b73592d35c8be150a3.mp3",
+      "duration": 5.6657,
+      "sha256": "593837fc3f8e3de99286217b0fc67c6c2c4225df39528b342fbf2e56da6d7c8b"
     },
     {
       "id": "audio:ny.199305efec41bc139c409369",
@@ -4940,11 +4940,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "6bf2d56ca6867b8c244a3af262bbbf9f9750c7ce1213e52303d626e3c7124d1e"
     },
     {
-      "id": "audio:ny.4302d2cc557dd01f399bc4fd",
+      "id": "audio:ny.08db7bc7bbc6b968e4de68bf",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/4302d2cc557dd01f399bc4fd.mp3",
-      "duration": 8.5449,
-      "sha256": "1f1f2f135a817a7e6b357f19095d313420e16a8a9e7fe92b4fd67c310a52ef37"
+      "path": "media/interactive/new_year_2027/voice/08db7bc7bbc6b968e4de68bf.mp3",
+      "duration": 5.8979,
+      "sha256": "19c8d1fa371c80067ea8817690b9a3eccbe3de7359512310b91e866e50d9a2e5"
     },
     {
       "id": "audio:ny.ed73ecf5f9e5e62c14dd8789",
@@ -4961,11 +4961,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "12e5144f1f4d089de854218141a145ee2dd696c4580be07828157d77ac7a3aa5"
     },
     {
-      "id": "audio:ny.2d6f276e541e216e393910af",
+      "id": "audio:ny.3ac281823c7495967abfd045",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/2d6f276e541e216e393910af.mp3",
-      "duration": 8.5449,
-      "sha256": "f1770c3ccae22e4489809cfad6bc37dff1d26585f16b0f3b66a24ad9b174adb2"
+      "path": "media/interactive/new_year_2027/voice/3ac281823c7495967abfd045.mp3",
+      "duration": 9.3809,
+      "sha256": "322374514deb402ca06dbdaa421c1d79e7dabcc44a8cf6832590c94861476de1"
     },
     {
       "id": "audio:ny.c9942ee43d4fa29d93ba37fa",
@@ -4982,11 +4982,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "9915bbb713d4a4c467d2e773447bea936341f04b9ea632c8ec7412dee69521e4"
     },
     {
-      "id": "audio:ny.9b65266bea58a54c2f7d4b13",
+      "id": "audio:ny.55d7af7942ab9628f78dc08f",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/9b65266bea58a54c2f7d4b13.mp3",
-      "duration": 7.1053,
-      "sha256": "855b93abe58222ae22e44dac3b9f154bae2934f60c9b4299ec61495a081ce50f"
+      "path": "media/interactive/new_year_2027/voice/55d7af7942ab9628f78dc08f.mp3",
+      "duration": 7.8483,
+      "sha256": "788e280036db2e88989c629c5d170a35a9a5de73fd90a7f349194e00b3e79143"
     },
     {
       "id": "audio:ny.939337d78d1c216926e803dc",
@@ -5003,11 +5003,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "d544207f51c22e86b1c56c4037df311639b9f9839c9d719f148d292dafb4384f"
     },
     {
-      "id": "audio:ny.9666b809320649e6661a9e77",
+      "id": "audio:ny.ee75e25f74d49a590ca79002",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/9666b809320649e6661a9e77.mp3",
-      "duration": 7.0589,
-      "sha256": "a201069dcfbfde3cd35de8942667ba9b25f1564f5394498970ca4e408ceadf0d"
+      "path": "media/interactive/new_year_2027/voice/ee75e25f74d49a590ca79002.mp3",
+      "duration": 8.3592,
+      "sha256": "df757f389f2eacc319fef7e0f0f73ff068157a523c4aaa3aa1d27525fa458110"
     },
     {
       "id": "audio:ny.d0919d939a534f8b42f2373b",
@@ -5024,18 +5024,18 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "6e63e9bf7708e8f495454d8f2782add7b79368d49bd9a8dfccc1c11faa54719c"
     },
     {
-      "id": "audio:ny.583b3154f4458b88288d188f",
+      "id": "audio:ny.84eddf1c54f44cc62d539bbf",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/583b3154f4458b88288d188f.mp3",
-      "duration": 8.4985,
-      "sha256": "ef85d1fd4a75dcabd983c963621556266bbd32b6ff684109f97a9211d8316b44"
+      "path": "media/interactive/new_year_2027/voice/84eddf1c54f44cc62d539bbf.mp3",
+      "duration": 5.2941,
+      "sha256": "79acd00b8e99146daba138d5743ed5a3ea5f96041139ab92674ac7b6cbf1d4b0"
     },
     {
-      "id": "audio:ny.661767f4493b3fd0ee0dac15",
+      "id": "audio:ny.38a9ac834277bd7cce26bce0",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/661767f4493b3fd0ee0dac15.mp3",
-      "duration": 20.3407,
-      "sha256": "563503855655ef6ee525a775668148df645635be4a2cb024e2163702cb6088fd"
+      "path": "media/interactive/new_year_2027/voice/38a9ac834277bd7cce26bce0.mp3",
+      "duration": 19.0404,
+      "sha256": "3ccae68741f6c10abd8e99c2d1c989f618f69151542a699200d728ace1ed9b91"
     },
     {
       "id": "audio:ny.af2d34d5f3533f6afdc648f1",
@@ -5052,11 +5052,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "a14ced6f0da3ded8918407cb8bdab268ab054292f9393fc849c61e55e44df454"
     },
     {
-      "id": "audio:ny.6c884dcb19c725b4328889fa",
+      "id": "audio:ny.917c60f45d548a0ac48ce572",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/6c884dcb19c725b4328889fa.mp3",
-      "duration": 3.9474,
-      "sha256": "33af1aa03077867a8b9f61cb38f5e60b9b9e9bd286bcd1b90420d6ccd6d8f1e5"
+      "path": "media/interactive/new_year_2027/voice/917c60f45d548a0ac48ce572.mp3",
+      "duration": 4.3654,
+      "sha256": "b21d102cd8d0b100459c0c865a994d92b8cb6b62986d074be1000407ad3909a4"
     },
     {
       "id": "audio:ny.1ab777e92d092a5d906ad67d",
@@ -5073,11 +5073,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "129e1184d51b869779fe32cb06272c90f48c810c6db164339a43f0b2d2cf5edf"
     },
     {
-      "id": "audio:ny.d17454cfebfcc93c45824c4b",
+      "id": "audio:ny.1e8d34f96b8c1a1648b810ed",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/d17454cfebfcc93c45824c4b.mp3",
-      "duration": 5.9443,
-      "sha256": "dc01f6c9e3b128cb7ac4a5bebcac6d453a0c76f9490c9667180b7e0780874789"
+      "path": "media/interactive/new_year_2027/voice/1e8d34f96b8c1a1648b810ed.mp3",
+      "duration": 6.5016,
+      "sha256": "9a39f02d47f4a8b45f4ba9f302cc88cfe737d5fbce54b6cabc92d1b53bca3595"
     },
     {
       "id": "audio:ny.b6ac7434ce8dfe83270f04e3",
@@ -5178,11 +5178,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "457ba141b279e3a541fb880a3684436977035b1502d4141b25aa2820ba66b126"
     },
     {
-      "id": "audio:ny.75217b06b8632c79125a8524",
+      "id": "audio:ny.c59814e3d01b0d0599fcbdd7",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/75217b06b8632c79125a8524.mp3",
-      "duration": 5.6192,
-      "sha256": "ba9e46d2d39b76c17bc2cb662791a6ab00dad453051342a5037d254d2183ad82"
+      "path": "media/interactive/new_year_2027/voice/c59814e3d01b0d0599fcbdd7.mp3",
+      "duration": 7.2911,
+      "sha256": "34a467b5a9725dd7f42709fac68cf753279ebc25c9041dbe100f2816db0736c0"
     },
     {
       "id": "audio:ny.5a003e9f6e3f1b9dabf471f1",
@@ -5199,11 +5199,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "61827d33d443b6ed9577d4b4ac0308ff878ad5aeab0e423d9adff107a60fdaa8"
     },
     {
-      "id": "audio:ny.1f29cfb2d3e239960070eeba",
+      "id": "audio:ny.c2b3c726cd6a6d1189c1cdbb",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/1f29cfb2d3e239960070eeba.mp3",
-      "duration": 5.7585,
-      "sha256": "cb8cadd6c0c1f9d5a4e67c4bf45aff476af19c7028ba7e2f8643fffcf52e62e7"
+      "path": "media/interactive/new_year_2027/voice/c2b3c726cd6a6d1189c1cdbb.mp3",
+      "duration": 8.2199,
+      "sha256": "5a7a625e86ec50a48cf5f5911f3da4c5649f2531afa0ad2cc9d15e0eb6b34176"
     },
     {
       "id": "audio:ny.ea7ed9d8eb641b6ebadf1686",
@@ -5220,11 +5220,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "8891494ae6bf74d9ec1d0663718012d88e8cf41d64e8e6f1e4cf1a440d31957b"
     },
     {
-      "id": "audio:ny.d70acfd4d3868a3e2c39c729",
+      "id": "audio:ny.0e0ba7c24b35387c71e703b7",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/d70acfd4d3868a3e2c39c729.mp3",
-      "duration": 5.805,
-      "sha256": "220bfbd59ee4deaff7ecc9751538fdc218ca0a0997cfd3b0a77ac3bc8812239c"
+      "path": "media/interactive/new_year_2027/voice/0e0ba7c24b35387c71e703b7.mp3",
+      "duration": 6.6873,
+      "sha256": "05d2ed7eb7d23bd92ddd1812213fd5110221cf1102177ffe52c94228864c3768"
     },
     {
       "id": "audio:ny.146b762b7d8715c31f964204",
@@ -5241,11 +5241,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "e4172557e3ac5f689c6e604be876bbf271ab761f60741b2804071e36363765f2"
     },
     {
-      "id": "audio:ny.9b295849cb6c655242859171",
+      "id": "audio:ny.41aa080946f8a89c81298573",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/9b295849cb6c655242859171.mp3",
-      "duration": 5.805,
-      "sha256": "759bfa8af8b2aad526908959ef36e47d50c2ce38cee778166733ccc499f02e36"
+      "path": "media/interactive/new_year_2027/voice/41aa080946f8a89c81298573.mp3",
+      "duration": 9.2415,
+      "sha256": "ecc755a16e66202f64c26bbbac1cc6a4476bdcaff47d389f023a25bdd3f5f5d8"
     },
     {
       "id": "audio:ny.9a32e9b1db22cc5f3887aefb",
@@ -5269,11 +5269,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "86800d9bd042745edece14b05afa39c1da72b5bf1d1c0e2892539d773a31136b"
     },
     {
-      "id": "audio:ny.f191e6a9d0cfe158656be722",
+      "id": "audio:ny.60ee63f4ea3c07f5d2cbfeee",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/f191e6a9d0cfe158656be722.mp3",
-      "duration": 7.9412,
-      "sha256": "226e8105d0450310a82630c9a3527197ac68d34bd47b7673c111fc9c3d70bae4"
+      "path": "media/interactive/new_year_2027/voice/60ee63f4ea3c07f5d2cbfeee.mp3",
+      "duration": 8.8236,
+      "sha256": "e1c2071715671d568d1c7d031b2ac8e04286d41a428e65852889e646893858d0"
     },
     {
       "id": "audio:ny.1cd59c2d1dcfbda80206b28f",
@@ -5290,11 +5290,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "12ce257ea34eee3762506a705b48ef71c8e5f8a595812ba09f47a6ebb7eaae67"
     },
     {
-      "id": "audio:ny.fe547142b77a68252d9532db",
+      "id": "audio:ny.01e3450d3c45f1ca71c21416",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/fe547142b77a68252d9532db.mp3",
-      "duration": 7.1517,
-      "sha256": "2dc0592d8d4382addbb5ab254aaefeb2a1abbbf49641e5c06994c84cc209bf76"
+      "path": "media/interactive/new_year_2027/voice/01e3450d3c45f1ca71c21416.mp3",
+      "duration": 7.9877,
+      "sha256": "c54c8cbe01f91b80cc8cc513a14c9570e422de460ba0d5a111d0e7e4374a96d0"
     },
     {
       "id": "audio:ny.b5c6783e9d5e97738b463296",
@@ -5311,11 +5311,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "10e1400f00131e6393faca25e6ce6a4535c6e5d6fad18484ade31183f81c25ea"
     },
     {
-      "id": "audio:ny.c7e17e98e19157b06bbf5416",
+      "id": "audio:ny.82930d199857b42c9e06141b",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/c7e17e98e19157b06bbf5416.mp3",
-      "duration": 10.1239,
-      "sha256": "9f82170bdb96ba5f8f954bac20d68215d0a24d18dec6f1c6562c6f9361d64b1f"
+      "path": "media/interactive/new_year_2027/voice/82930d199857b42c9e06141b.mp3",
+      "duration": 8.5449,
+      "sha256": "a542b9c682795b39c7b6cf9de89ed1ab4cac7da7e1708decded451bb1dd01961"
     },
     {
       "id": "audio:ny.a3f43a6ca89a2767fdb587f8",
@@ -5332,11 +5332,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "6f45c344da8cca3495ef374c9f1ea7c8c3d2cd93f95a5c6cdbee5a2edaf8367e"
     },
     {
-      "id": "audio:ny.51fcf805bc51ad8d6d11e299",
+      "id": "audio:ny.d0d01a74b18e79c14217a3a7",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/51fcf805bc51ad8d6d11e299.mp3",
-      "duration": 6.9195,
-      "sha256": "1e01e4248f145ef9be32accde95199dc622063d370697af04bb8aaa3b5eb1f52"
+      "path": "media/interactive/new_year_2027/voice/d0d01a74b18e79c14217a3a7.mp3",
+      "duration": 7.3839,
+      "sha256": "b26480a53f0a567c84a7e5373d46c54d477bcd4e24aa67e5763f932329546bba"
     },
     {
       "id": "audio:ny.79cced5bae8361ca86a62bd5",
@@ -5353,11 +5353,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "2585373130123a16547c1fc6a0a6c93131daee77b07401af600427f900240f6b"
     },
     {
-      "id": "audio:ny.5ec74095f570115f1c2b1934",
+      "id": "audio:ny.a1118369a4066c350b3f886e",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/5ec74095f570115f1c2b1934.mp3",
-      "duration": 5.8979,
-      "sha256": "7a3c318409a238ca27601e78b66847343d5b9a1a8f31f9cb96ec72cb352efac1"
+      "path": "media/interactive/new_year_2027/voice/a1118369a4066c350b3f886e.mp3",
+      "duration": 6.7802,
+      "sha256": "97d1bee8dbdc775ced3af06fdfe1e849fd9297c463af188514e87261268b9ecf"
     },
     {
       "id": "audio:ny.ff60e3c52254c21c35d819da",
@@ -5374,11 +5374,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "11a524ed6b771b9bf7832d6b860316bfc87639a53be3dabe1cd2b810213c6abd"
     },
     {
-      "id": "audio:ny.126553953a08c3fc9eb39e13",
+      "id": "audio:ny.97342b5ccb08f66fb34f59e8",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/126553953a08c3fc9eb39e13.mp3",
-      "duration": 8.4985,
-      "sha256": "c7a2b7cdd95fd2b10112adfac15e487f3351879d3d24780e0d4fcde9a939184d"
+      "path": "media/interactive/new_year_2027/voice/97342b5ccb08f66fb34f59e8.mp3",
+      "duration": 6.3623,
+      "sha256": "d59e2534309d4398428a78386511fe866aeb5c2b72576a9ce2536e9de8cb7a44"
     },
     {
       "id": "audio:ny.2ae8d552ef1f7fcc80e75839",
@@ -5395,11 +5395,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "b1a6f6acc8f49217cebfe4c85066e7cf291d5f004d47e65b08267ce4088af412"
     },
     {
-      "id": "audio:ny.d35d21c90f75d920aceda29b",
+      "id": "audio:ny.f3946f0f9c3fdff03e54f5b5",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/d35d21c90f75d920aceda29b.mp3",
-      "duration": 6.548,
-      "sha256": "52306be49098cbcf8a12a93d50f064673127e4ba340a45b12833a6658cd26cdd"
+      "path": "media/interactive/new_year_2027/voice/f3946f0f9c3fdff03e54f5b5.mp3",
+      "duration": 6.8267,
+      "sha256": "c56cbee41c8ab2948e0fd1fadd98957643de23099430f4bd3f21a56e6aa5f640"
     },
     {
       "id": "audio:ny.c42811d54f5370260470145b",
@@ -5416,11 +5416,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "eb03b4508d5da2f905f30790aa42211a8b862c18616d47aeaf8ed30a8f247e29"
     },
     {
-      "id": "audio:ny.e7ca96bf750421f458b2928c",
+      "id": "audio:ny.bab5593fcf6365bdafed3476",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/e7ca96bf750421f458b2928c.mp3",
-      "duration": 6.5945,
-      "sha256": "4a3edb6ef849aa98f75a6e14add5f6fb1f53d258cfe17930c8eefa02a91c0628"
+      "path": "media/interactive/new_year_2027/voice/bab5593fcf6365bdafed3476.mp3",
+      "duration": 6.7802,
+      "sha256": "773d7a5f117d199f1473160de3c3d1f95e7eca39b479641e59811735e9e59360"
     },
     {
       "id": "audio:ny.0bed7130fb74d09d8c61986b",
@@ -5437,11 +5437,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "e3570b2636aa090f3c9d4d8beb89fac92c9797c27aa6edca37a95f4d54c0e9f2"
     },
     {
-      "id": "audio:ny.601cf6866126438726b571c6",
+      "id": "audio:ny.bf704ac24c84251b8ba045f1",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/601cf6866126438726b571c6.mp3",
-      "duration": 5.5728,
-      "sha256": "af65cfa4c57d5d89b992cd75e9e5e1eef7a22d5696942958edd3cfed83fe1594"
+      "path": "media/interactive/new_year_2027/voice/bf704ac24c84251b8ba045f1.mp3",
+      "duration": 6.2694,
+      "sha256": "2bd38fd630e82d8bd4539f78ec70b8571b5b5204181604714bb9a2aecdb741e8"
     },
     {
       "id": "audio:ny.d96bd21fabd27f393677bf34",
@@ -5458,11 +5458,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "5c5b4e551907880e9b154be92c1005165d48da2977a66e4dc724c90280121b25"
     },
     {
-      "id": "audio:ny.4e80ee4c2c0f560b2da2390e",
+      "id": "audio:ny.57c9f8f2eebbef5e3ead68cb",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/4e80ee4c2c0f560b2da2390e.mp3",
-      "duration": 6.3623,
-      "sha256": "7fb48efb18b65f51591ba496a2b227b97f4b7812cb1a1312f65de0b6cb08d2e2"
+      "path": "media/interactive/new_year_2027/voice/57c9f8f2eebbef5e3ead68cb.mp3",
+      "duration": 9.1022,
+      "sha256": "009a357a4b6fc4fe7a29c0d0ea39bdd0565383a35243100572285c455503019f"
     },
     {
       "id": "audio:ny.5be83f7c18beb6f0e6deb9be",
@@ -5479,11 +5479,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "5e79c9f295a4f5bfe4d0d5b45ebf7da8ac988f0eb80415acef4422d6351e0955"
     },
     {
-      "id": "audio:ny.5d94a959c4c8df6a9c283380",
+      "id": "audio:ny.b5e9eed0681d8c58a5967f39",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/5d94a959c4c8df6a9c283380.mp3",
-      "duration": 8.4985,
-      "sha256": "3908a79fb88b545dc8b78e2962ffbe8b2498793f19cb9281e8bb324e6e182af9"
+      "path": "media/interactive/new_year_2027/voice/b5e9eed0681d8c58a5967f39.mp3",
+      "duration": 7.8483,
+      "sha256": "afcb6a0e9f87811c7424ff3448b402466564284d965398fff539ceaf3a4139bc"
     },
     {
       "id": "audio:ny.7e532b2d3050ea81c2c44541",
@@ -5500,11 +5500,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "d924cc76a29ac81fa2c2add95a46d91fe7082714f9c5831220904f7f184a7081"
     },
     {
-      "id": "audio:ny.8cc43a8286a6d1b172d11b4d",
+      "id": "audio:ny.00409ddd2e1006bccc6eef97",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/8cc43a8286a6d1b172d11b4d.mp3",
-      "duration": 6.548,
-      "sha256": "9f236d288781405af01c389ad41fb83ddda2ec1e007dd32e9f56ba4476634248"
+      "path": "media/interactive/new_year_2027/voice/00409ddd2e1006bccc6eef97.mp3",
+      "duration": 8.7307,
+      "sha256": "332dee4d562d2698ba3e5b56b225256a71305ce7e77a4cf65f3b9e3d44f2ddbd"
     },
     {
       "id": "audio:ny.92767384a16c20d78e11ed69",
@@ -6602,66 +6602,76 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R1.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "efbd6cd01b9483137ce6e165f618d27a7457c157b483afe5760abcc3159f4684",
-      "subtitleText": "A: Ирония судьбы. B: Один дома. C: Ёлки.",
-      "duration": 6.0372,
-      "audioAssetId": "audio:ny.efbd6cd01b9483137ce6e165",
-      "audioTextHash": "efbd6cd01b9483137ce6e165f618d27a7457c157b483afe5760abcc3159f4684",
+      "textHash": "0426cb88527bda4b3497ed4a8ca0ef29a092cd644a50fba36a512f35b6c22603",
+      "subtitleText": "A: Ирония судьбы. B: Один дома. C: «Техасская резня бензопилой».",
+      "duration": 7.8948,
+      "audioAssetId": "audio:ny.0426cb88527bda4b3497ed4a",
+      "audioTextHash": "0426cb88527bda4b3497ed4a8ca0ef29a092cd644a50fba36a512f35b6c22603",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.279
+          "end": 0.302
         },
         {
           "text": "—",
-          "start": 0.36,
-          "end": 0.522
+          "start": 0.453,
+          "end": 0.604
         },
         {
           "text": "Ирония",
-          "start": 0.731,
-          "end": 1.173
+          "start": 0.778,
+          "end": 1.184
         },
         {
           "text": "судьбы.",
-          "start": 1.231,
-          "end": 1.8
+          "start": 1.242,
+          "end": 1.788
         },
         {
           "text": "B",
-          "start": 2.241,
-          "end": 2.531
+          "start": 2.229,
+          "end": 2.554
         },
         {
           "text": "—",
-          "start": 2.647,
-          "end": 2.856
+          "start": 2.67,
+          "end": 2.775
         },
         {
           "text": "Один",
-          "start": 2.937,
-          "end": 3.274
+          "start": 2.926,
+          "end": 3.251
         },
         {
           "text": "дома.",
-          "start": 3.344,
-          "end": 3.831
+          "start": 3.309,
+          "end": 3.808
         },
         {
           "text": "C",
-          "start": 4.214,
-          "end": 4.598
+          "start": 4.319,
+          "end": 4.714
         },
         {
           "text": "—",
-          "start": 4.714,
-          "end": 4.83
+          "start": 4.865,
+          "end": 4.911
         },
         {
-          "text": "Ёлки.",
-          "start": 5.074,
-          "end": 6.037
+          "text": "«Техасская",
+          "start": 5.062,
+          "end": 6.42
+        },
+        {
+          "text": "резня",
+          "start": 6.467,
+          "end": 6.792
+        },
+        {
+          "text": "бензопилой».",
+          "start": 6.861,
+          "end": 7.895
         }
       ]
     },
@@ -6868,80 +6878,85 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R1.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "ceccf3f0b5b8da9c40ac799f0f41cb9ed37e5c85e10b91d1b6a722521c961a54",
-      "duration": 6.7802,
-      "audioAssetId": "audio:ny.ceccf3f0b5b8da9c40ac799f",
-      "audioTextHash": "ceccf3f0b5b8da9c40ac799f0f41cb9ed37e5c85e10b91d1b6a722521c961a54",
+      "textHash": "81f026a1d5a6373313f4557f61737268b410bdf5f42b9301399b04dd9e5676a2",
+      "duration": 7.4304,
+      "audioAssetId": "audio:ny.81f026a1d5a6373313f4557f",
+      "audioTextHash": "81f026a1d5a6373313f4557f61737268b410bdf5f42b9301399b04dd9e5676a2",
       "words": [
         {
-          "text": "У",
+          "text": "Вот",
           "start": 0,
-          "end": 0.081
+          "end": 0.255
         },
         {
-          "text": "вас",
-          "start": 0.151,
-          "end": 0.325
+          "text": "это",
+          "start": 0.372,
+          "end": 0.476
         },
         {
-          "text": "дома",
-          "start": 0.406,
-          "end": 0.639
+          "text": "я",
+          "start": 0.546,
+          "end": 0.592
         },
         {
-          "text": "говорят",
-          "start": 0.685,
-          "end": 1.068
+          "text": "понимаю",
+          "start": 0.65,
+          "end": 1.173
         },
         {
-          "text": "«включи",
-          "start": 1.091,
-          "end": 1.8
+          "text": "—",
+          "start": 1.324,
+          "end": 1.393
         },
         {
-          "text": "„Ёлки“».",
-          "start": 1.846,
-          "end": 2.798
+          "text": "праздничное",
+          "start": 1.637,
+          "end": 2.392
         },
         {
-          "text": "И",
-          "start": 3.309,
-          "end": 3.402
+          "text": "настроение.",
+          "start": 2.45,
+          "end": 3.413
         },
         {
-          "text": "один",
-          "start": 3.483,
-          "end": 3.68
+          "text": "Дети,",
+          "start": 3.692,
+          "end": 4.203
         },
         {
-          "text": "бедный",
-          "start": 3.762,
-          "end": 4.122
+          "text": "принесите",
+          "start": 4.238,
+          "end": 4.725
         },
         {
-          "text": "человек",
-          "start": 4.18,
-          "end": 4.621
+          "text": "бензопилу,",
+          "start": 4.783,
+          "end": 5.492
         },
         {
-          "text": "должен",
-          "start": 4.679,
-          "end": 4.981
+          "text": "ёлка",
+          "start": 5.584,
+          "end": 5.863
         },
         {
-          "text": "выяснить,",
-          "start": 5.062,
-          "end": 5.526
+          "text": "сама",
+          "start": 5.909,
+          "end": 6.153
         },
         {
-          "text": "блядь,",
-          "start": 5.561,
-          "end": 5.909
+          "text": "себя",
+          "start": 6.2,
+          "end": 6.409
         },
         {
-          "text": "какие.",
-          "start": 5.933,
-          "end": 6.78
+          "text": "не",
+          "start": 6.444,
+          "end": 6.525
+        },
+        {
+          "text": "срубит.",
+          "start": 6.583,
+          "end": 7.43
         }
       ]
     },
@@ -7088,76 +7103,86 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R2.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "3bce03399a6731fc0707b9e5f5c592aed5d3fecd13d5141bf5270631cdfc18aa",
-      "subtitleText": "A: «Голубой огонёк». B: Ролик с камином. C: Ничего, сплю.",
-      "duration": 7.8948,
-      "audioAssetId": "audio:ny.3bce03399a6731fc0707b9e5",
-      "audioTextHash": "3bce03399a6731fc0707b9e5f5c592aed5d3fecd13d5141bf5270631cdfc18aa",
+      "textHash": "e7eb9c2ea0e6a550a9a7fa4cc3f1f20c8f73ef540c2cccd31c285619a85c3bc5",
+      "subtitleText": "A: «Голубой огонёк». B: Ролик с камином. C: Шум кулеров на максимуме.",
+      "duration": 8.2663,
+      "audioAssetId": "audio:ny.e7eb9c2ea0e6a550a9a7fa4c",
+      "audioTextHash": "e7eb9c2ea0e6a550a9a7fa4cc3f1f20c8f73ef540c2cccd31c285619a85c3bc5",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.348
+          "end": 0.337
         },
         {
           "text": "—",
-          "start": 0.464,
-          "end": 0.569
+          "start": 0.453,
+          "end": 0.534
         },
         {
           "text": "«Голубой",
-          "start": 0.697,
-          "end": 1.486
+          "start": 0.708,
+          "end": 1.498
         },
         {
           "text": "огонёк».",
-          "start": 1.567,
-          "end": 2.345
+          "start": 1.579,
+          "end": 2.334
         },
         {
           "text": "B",
-          "start": 2.786,
-          "end": 3.123
+          "start": 2.775,
+          "end": 3.111
         },
         {
           "text": "—",
-          "start": 3.274,
-          "end": 3.483
+          "start": 3.228,
+          "end": 3.297
         },
         {
           "text": "Ролик",
-          "start": 3.692,
-          "end": 4.075
+          "start": 3.506,
+          "end": 3.878
         },
         {
           "text": "с",
-          "start": 4.145,
-          "end": 4.168
+          "start": 3.936,
+          "end": 3.959
         },
         {
           "text": "камином.",
-          "start": 4.226,
-          "end": 4.899
+          "start": 4.017,
+          "end": 4.679
         },
         {
           "text": "C",
-          "start": 5.341,
-          "end": 5.759
+          "start": 5.283,
+          "end": 5.666
         },
         {
           "text": "—",
-          "start": 5.909,
-          "end": 6.072
+          "start": 5.782,
+          "end": 5.828
         },
         {
-          "text": "Ничего,",
-          "start": 6.223,
-          "end": 6.989
+          "text": "Шум",
+          "start": 6.072,
+          "end": 6.42
         },
         {
-          "text": "сплю.",
-          "start": 7.024,
-          "end": 7.895
+          "text": "кулеров",
+          "start": 6.49,
+          "end": 6.966
+        },
+        {
+          "text": "на",
+          "start": 7.047,
+          "end": 7.129
+        },
+        {
+          "text": "максимуме.",
+          "start": 7.21,
+          "end": 8.266
         }
       ]
     },
@@ -7349,70 +7374,75 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R2.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "5faad01d1ed65d4dc241a2da8a67d1dd501550ee00877a78e085912b93019b84",
-      "duration": 5.8514,
-      "audioAssetId": "audio:ny.5faad01d1ed65d4dc241a2da",
-      "audioTextHash": "5faad01d1ed65d4dc241a2da8a67d1dd501550ee00877a78e085912b93019b84",
+      "textHash": "dc5cfc42f0010fe6315326d3a9a0cc34506066bf7d09223420241589f3e7ba91",
+      "duration": 5.062,
+      "audioAssetId": "audio:ny.dc5cfc42f0010fe6315326d3",
+      "audioTextHash": "dc5cfc42f0010fe6315326d3a9a0cc34506066bf7d09223420241589f3e7ba91",
       "words": [
         {
-          "text": "Легли",
+          "text": "Зато",
           "start": 0,
+          "end": 0.337
+        },
+        {
+          "text": "в",
+          "start": 0.383,
           "end": 0.418
         },
         {
-          "text": "на",
+          "text": "квартире",
           "start": 0.476,
-          "end": 0.557
+          "end": 0.859
         },
         {
-          "text": "пять",
-          "start": 0.615,
-          "end": 0.836
+          "text": "тепло",
+          "start": 0.906,
+          "end": 1.242
         },
         {
-          "text": "минут.",
-          "start": 0.894,
-          "end": 1.451
+          "text": "и",
+          "start": 1.289,
+          "end": 1.312
         },
         {
-          "text": "Просыпаетесь",
-          "start": 1.66,
-          "end": 2.601
+          "text": "сразу",
+          "start": 1.382,
+          "end": 1.753
         },
         {
-          "text": "—",
-          "start": 2.717,
-          "end": 2.775
+          "text": "понятно,",
+          "start": 1.8,
+          "end": 2.403
         },
         {
-          "text": "половина",
-          "start": 2.902,
-          "end": 3.379
+          "text": "что",
+          "start": 2.485,
+          "end": 2.647
         },
         {
-          "text": "чата",
-          "start": 3.437,
-          "end": 3.704
+          "text": "билд",
+          "start": 2.763,
+          "end": 2.995
         },
         {
-          "text": "поздравляет",
-          "start": 3.75,
-          "end": 4.319
+          "text": "хотя",
+          "start": 3.065,
+          "end": 3.286
         },
         {
-          "text": "вас",
-          "start": 4.377,
-          "end": 4.574
+          "text": "бы",
+          "start": 3.332,
+          "end": 3.413
         },
         {
-          "text": "с",
-          "start": 4.609,
-          "end": 4.632
+          "text": "пытается",
+          "start": 3.448,
+          "end": 3.924
         },
         {
-          "text": "Рождеством.",
-          "start": 4.748,
-          "end": 5.851
+          "text": "собраться.",
+          "start": 3.982,
+          "end": 5.062
         }
       ]
     },
@@ -7965,85 +7995,90 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R4.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "df3af3eddbd522663a3932d0cebe7ad08cf80629a11ffa347dfb26ac30ba9806",
-      "subtitleText": "A: Купил за месяц. B: 30 декабря в панике. C: Дарю сертификаты.",
+      "textHash": "bca1ab1dac636190a54bc1a91da52bb0e08d18952e4dcba91d5ecd31c69c335a",
+      "subtitleText": "A: Купил за месяц. B: 30 декабря в панике. C: Дарю своё присутствие.",
       "duration": 6.8731,
-      "audioAssetId": "audio:ny.df3af3eddbd522663a3932d0",
-      "audioTextHash": "df3af3eddbd522663a3932d0cebe7ad08cf80629a11ffa347dfb26ac30ba9806",
+      "audioAssetId": "audio:ny.bca1ab1dac636190a54bc1a9",
+      "audioTextHash": "bca1ab1dac636190a54bc1a91da52bb0e08d18952e4dcba91d5ecd31c69c335a",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.267
+          "end": 0.221
         },
         {
           "text": "—",
-          "start": 0.337,
-          "end": 0.418
+          "start": 0.43,
+          "end": 0.557
         },
         {
           "text": "Купил",
-          "start": 0.546,
-          "end": 0.882
+          "start": 0.685,
+          "end": 0.998
         },
         {
           "text": "за",
-          "start": 0.952,
-          "end": 1.033
+          "start": 1.057,
+          "end": 1.149
         },
         {
           "text": "месяц.",
-          "start": 1.08,
-          "end": 1.579
+          "start": 1.196,
+          "end": 1.73
         },
         {
           "text": "B",
-          "start": 1.788,
-          "end": 1.974
+          "start": 1.939,
+          "end": 2.113
         },
         {
           "text": "—",
-          "start": 1.997,
-          "end": 2.043
+          "start": 2.136,
+          "end": 2.183
         },
         {
           "text": "30",
-          "start": 2.067,
-          "end": 2.752
+          "start": 2.206,
+          "end": 2.891
         },
         {
           "text": "декабря",
-          "start": 2.798,
-          "end": 3.181
+          "start": 2.937,
+          "end": 3.32
         },
         {
           "text": "в",
-          "start": 3.239,
-          "end": 3.274
+          "start": 3.367,
+          "end": 3.413
         },
         {
           "text": "панике.",
-          "start": 3.367,
-          "end": 4.075
+          "start": 3.506,
+          "end": 4.203
         },
         {
           "text": "C",
-          "start": 4.516,
-          "end": 4.748
+          "start": 4.644,
+          "end": 4.853
         },
         {
           "text": "—",
-          "start": 4.772,
-          "end": 4.992
+          "start": 4.876,
+          "end": 4.923
         },
         {
           "text": "Дарю",
-          "start": 5.317,
-          "end": 5.642
+          "start": 4.946,
+          "end": 5.236
         },
         {
-          "text": "сертификаты.",
-          "start": 5.712,
+          "text": "своё",
+          "start": 5.41,
+          "end": 5.759
+        },
+        {
+          "text": "присутствие.",
+          "start": 5.828,
           "end": 6.873
         }
       ]
@@ -8191,60 +8226,100 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R4.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "24a16202d22f7053d42bbf3e59b31791d3510722969f6c448a9bf95d80a285cc",
-      "duration": 6.1301,
-      "audioAssetId": "audio:ny.24a16202d22f7053d42bbf3e",
-      "audioTextHash": "24a16202d22f7053d42bbf3e59b31791d3510722969f6c448a9bf95d80a285cc",
+      "textHash": "3a264733e1748b8d9499718b8c3eb368e4767e2ab3063767b2c6f2a313da142f",
+      "duration": 8.7771,
+      "audioAssetId": "audio:ny.3a264733e1748b8d9499718b",
+      "audioTextHash": "3a264733e1748b8d9499718b8c3eb368e4767e2ab3063767b2c6f2a313da142f",
       "words": [
         {
           "text": "Бюджет",
           "start": 0,
-          "end": 0.58
+          "end": 0.511
         },
         {
-          "text": "утвердили.",
-          "start": 0.65,
-          "end": 1.393
+          "text": "ноль,",
+          "start": 0.627,
+          "end": 1.045
         },
         {
-          "text": "Всю",
-          "start": 1.509,
-          "end": 1.788
+          "text": "упаковка",
+          "start": 1.289,
+          "end": 1.95
         },
         {
-          "text": "творческую",
-          "start": 1.834,
-          "end": 2.473
+          "text": "не",
+          "start": 2.009,
+          "end": 2.101
         },
         {
-          "text": "часть",
-          "start": 2.554,
-          "end": 2.844
+          "text": "требуется.",
+          "start": 2.148,
+          "end": 3.019
         },
         {
-          "text": "спихнули",
-          "start": 2.902,
-          "end": 3.413
+          "text": "Главное",
+          "start": 3.135,
+          "end": 3.785
         },
         {
-          "text": "на",
-          "start": 3.448,
-          "end": 3.518
+          "text": "—",
+          "start": 3.959,
+          "end": 4.075
         },
         {
-          "text": "получателя.",
-          "start": 3.553,
-          "end": 4.365
+          "text": "успеть",
+          "start": 4.249,
+          "end": 4.679
         },
         {
-          "text": "Любо-дорого",
-          "start": 4.54,
-          "end": 5.248
+          "text": "уйти",
+          "start": 4.725,
+          "end": 4.969
         },
         {
-          "text": "смотреть.",
-          "start": 5.294,
-          "end": 6.13
+          "text": "до",
+          "start": 5.05,
+          "end": 5.132
+        },
+        {
+          "text": "того,",
+          "start": 5.178,
+          "end": 5.433
+        },
+        {
+          "text": "как",
+          "start": 5.457,
+          "end": 5.608
+        },
+        {
+          "text": "все",
+          "start": 5.642,
+          "end": 5.793
+        },
+        {
+          "text": "поймут,",
+          "start": 5.851,
+          "end": 6.409
+        },
+        {
+          "text": "что",
+          "start": 6.687,
+          "end": 6.885
+        },
+        {
+          "text": "коробки",
+          "start": 6.954,
+          "end": 7.488
+        },
+        {
+          "text": "реально",
+          "start": 7.663,
+          "end": 8.115
+        },
+        {
+          "text": "нет.",
+          "start": 8.173,
+          "end": 8.777
         }
       ]
     },
@@ -8346,56 +8421,66 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R5.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "37b9cc754749fd007ff978c333ad816fa4c68acd4d3deeda19eeb0bffb56f911",
-      "subtitleText": "A: Сладкое. B: Брют. C: Безалкогольное.",
-      "duration": 5.5728,
-      "audioAssetId": "audio:ny.37b9cc754749fd007ff978c3",
-      "audioTextHash": "37b9cc754749fd007ff978c333ad816fa4c68acd4d3deeda19eeb0bffb56f911",
+      "textHash": "2d0a55a4f6d6955d5e5f141bf79b6016e5220a961043e518174ef7a1f8cc252a",
+      "subtitleText": "A: Сладкое. B: Брют. C: Рассол с пузырьками.",
+      "duration": 3.9938,
+      "audioAssetId": "audio:ny.2d0a55a4f6d6955d5e5f141b",
+      "audioTextHash": "2d0a55a4f6d6955d5e5f141bf79b6016e5220a961043e518174ef7a1f8cc252a",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.232
+          "end": 0.244
         },
         {
           "text": "—",
-          "start": 0.348,
-          "end": 0.499
+          "start": 0.267,
+          "end": 0.372
         },
         {
           "text": "Сладкое.",
-          "start": 0.708,
-          "end": 1.509
+          "start": 0.522,
+          "end": 1.184
         },
         {
           "text": "B",
-          "start": 1.834,
-          "end": 2.159
+          "start": 1.358,
+          "end": 1.556
         },
         {
           "text": "—",
-          "start": 2.276,
-          "end": 2.334
+          "start": 1.579,
+          "end": 1.625
         },
         {
           "text": "Брют.",
-          "start": 2.485,
-          "end": 3.1
+          "start": 1.649,
+          "end": 2.055
         },
         {
           "text": "C",
-          "start": 3.379,
-          "end": 3.762
+          "start": 2.264,
+          "end": 2.473
         },
         {
           "text": "—",
-          "start": 3.878,
-          "end": 3.936
+          "start": 2.496,
+          "end": 2.554
         },
         {
-          "text": "Безалкогольное.",
-          "start": 4.11,
-          "end": 5.573
+          "text": "Рассол",
+          "start": 2.635,
+          "end": 2.961
+        },
+        {
+          "text": "с",
+          "start": 3.007,
+          "end": 3.03
+        },
+        {
+          "text": "пузырьками.",
+          "start": 3.088,
+          "end": 3.994
         }
       ]
     },
@@ -8547,70 +8632,100 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R5.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "082ea70e2a49bf0de788455f599b57e63e1ba3c5eb01a094dfae3f533ea9a61a",
-      "duration": 5.805,
-      "audioAssetId": "audio:ny.082ea70e2a49bf0de788455f",
-      "audioTextHash": "082ea70e2a49bf0de788455f599b57e63e1ba3c5eb01a094dfae3f533ea9a61a",
+      "textHash": "c9713be7a296dd225e01b5a9f752d62fd4e96c74f4fc40d9a8f68e1042788d3b",
+      "duration": 6.4551,
+      "audioAssetId": "audio:ny.c9713be7a296dd225e01b5a9",
+      "audioTextHash": "c9713be7a296dd225e01b5a9f752d62fd4e96c74f4fc40d9a8f68e1042788d3b",
       "words": [
         {
-          "text": "Завтра",
+          "text": "Эти",
           "start": 0,
-          "end": 0.453
+          "end": 0.267
         },
         {
-          "text": "утром",
-          "start": 0.499,
-          "end": 0.824
+          "text": "люди",
+          "start": 0.325,
+          "end": 0.534
         },
         {
-          "text": "у",
-          "start": 0.94,
-          "end": 0.987
-        },
-        {
-          "text": "этой",
-          "start": 1.103,
-          "end": 1.254
-        },
-        {
-          "text": "группы",
-          "start": 1.3,
-          "end": 1.637
-        },
-        {
-          "text": "будет",
-          "start": 1.672,
-          "end": 1.95
-        },
-        {
-          "text": "исключительное",
-          "start": 2.043,
-          "end": 2.961
-        },
-        {
-          "text": "право",
-          "start": 3.019,
-          "end": 3.332
+          "text": "планируют",
+          "start": 0.569,
+          "end": 1.022
         },
         {
           "text": "на",
-          "start": 3.39,
-          "end": 3.46
+          "start": 1.08,
+          "end": 1.149
         },
         {
-          "text": "монтаж",
-          "start": 3.518,
-          "end": 3.971
+          "text": "сутки",
+          "start": 1.196,
+          "end": 1.509
         },
         {
-          "text": "сегодняшнего",
-          "start": 4.087,
-          "end": 4.899
+          "text": "вперёд.",
+          "start": 1.544,
+          "end": 2.055
         },
         {
-          "text": "вечера.",
-          "start": 4.934,
-          "end": 5.805
+          "text": "Не",
+          "start": 2.148,
+          "end": 2.276
+        },
+        {
+          "text": "знаю,",
+          "start": 2.322,
+          "end": 2.624
+        },
+        {
+          "text": "кто",
+          "start": 2.647,
+          "end": 2.821
+        },
+        {
+          "text": "вас",
+          "start": 2.891,
+          "end": 3.053
+        },
+        {
+          "text": "этому",
+          "start": 3.146,
+          "end": 3.355
+        },
+        {
+          "text": "научил,",
+          "start": 3.413,
+          "end": 3.936
+        },
+        {
+          "text": "но",
+          "start": 3.982,
+          "end": 4.098
+        },
+        {
+          "text": "в",
+          "start": 4.133,
+          "end": 4.156
+        },
+        {
+          "text": "продакшне",
+          "start": 4.214,
+          "end": 4.969
+        },
+        {
+          "text": "нам",
+          "start": 5.085,
+          "end": 5.283
+        },
+        {
+          "text": "такие",
+          "start": 5.352,
+          "end": 5.619
+        },
+        {
+          "text": "нужны.",
+          "start": 5.654,
+          "end": 6.455
         }
       ]
     },
@@ -8717,66 +8832,71 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R6.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "23409e89fb8d4637ee8297768fae42df727769613433063d9f20b23c155654c1",
-      "subtitleText": "A: Оливье. B: Селёдка под шубой. C: Мандарины.",
-      "duration": 5.4335,
-      "audioAssetId": "audio:ny.23409e89fb8d4637ee829776",
-      "audioTextHash": "23409e89fb8d4637ee8297768fae42df727769613433063d9f20b23c155654c1",
+      "textHash": "ec8d53b73592d35c8be150a3cfc3d25accab1c1c036beab8838581e88f2b511a",
+      "subtitleText": "A: Оливье. B: Селёдка под шубой. C: Таблетка мезима.",
+      "duration": 5.6657,
+      "audioAssetId": "audio:ny.ec8d53b73592d35c8be150a3",
+      "audioTextHash": "ec8d53b73592d35c8be150a3cfc3d25accab1c1c036beab8838581e88f2b511a",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.302
+          "end": 0.348
         },
         {
           "text": "—",
-          "start": 0.395,
-          "end": 0.522
+          "start": 0.464,
+          "end": 0.557
         },
         {
           "text": "Оливье.",
-          "start": 0.65,
-          "end": 1.358
+          "start": 0.673,
+          "end": 1.498
         },
         {
           "text": "B",
-          "start": 1.8,
-          "end": 2.009
+          "start": 1.939,
+          "end": 2.171
         },
         {
           "text": "—",
-          "start": 2.032,
-          "end": 2.078
+          "start": 2.194,
+          "end": 2.241
         },
         {
           "text": "Селёдка",
-          "start": 2.101,
-          "end": 2.508
+          "start": 2.357,
+          "end": 2.81
         },
         {
           "text": "под",
-          "start": 2.554,
-          "end": 2.67
+          "start": 2.856,
+          "end": 2.995
         },
         {
           "text": "шубой.",
-          "start": 2.728,
-          "end": 3.181
+          "start": 3.053,
+          "end": 3.564
         },
         {
           "text": "C",
-          "start": 3.785,
-          "end": 4.017
+          "start": 3.889,
+          "end": 4.122
         },
         {
           "text": "—",
-          "start": 4.04,
-          "end": 4.214
+          "start": 4.145,
+          "end": 4.191
         },
         {
-          "text": "Мандарины.",
-          "start": 4.365,
-          "end": 5.433
+          "text": "Таблетка",
+          "start": 4.214,
+          "end": 4.714
+        },
+        {
+          "text": "мезима.",
+          "start": 4.76,
+          "end": 5.666
         }
       ]
     },
@@ -8948,95 +9068,85 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R6.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "4302d2cc557dd01f399bc4fd6aa636aaa4d050526fa980f66ee3160767dfbbb5",
-      "duration": 8.5449,
-      "audioAssetId": "audio:ny.4302d2cc557dd01f399bc4fd",
-      "audioTextHash": "4302d2cc557dd01f399bc4fd6aa636aaa4d050526fa980f66ee3160767dfbbb5",
+      "textHash": "08db7bc7bbc6b968e4de68bf332a2cd35aa69250bf748e4c2d7c5c0f2d8de1eb",
+      "duration": 5.8979,
+      "audioAssetId": "audio:ny.08db7bc7bbc6b968e4de68bf",
+      "audioTextHash": "08db7bc7bbc6b968e4de68bf332a2cd35aa69250bf748e4c2d7c5c0f2d8de1eb",
       "words": [
         {
-          "text": "Люди",
+          "text": "Опыт",
           "start": 0,
-          "end": 0.383
+          "end": 0.313
         },
         {
-          "text": "три",
-          "start": 0.441,
-          "end": 0.592
+          "text": "не",
+          "start": 0.372,
+          "end": 0.43
         },
         {
-          "text": "часа",
-          "start": 0.685,
-          "end": 0.975
+          "text": "пропьёшь.",
+          "start": 0.476,
+          "end": 1.103
         },
         {
-          "text": "резали",
-          "start": 1.033,
-          "end": 1.416
+          "text": "Вы",
+          "start": 1.382,
+          "end": 1.533
         },
         {
-          "text": "салаты,",
-          "start": 1.463,
-          "end": 2.136
+          "text": "ещё",
+          "start": 1.556,
+          "end": 1.776
+        },
+        {
+          "text": "ложку",
+          "start": 1.892,
+          "end": 2.229
+        },
+        {
+          "text": "не",
+          "start": 2.276,
+          "end": 2.345
+        },
+        {
+          "text": "взяли,",
+          "start": 2.38,
+          "end": 2.891
         },
         {
           "text": "а",
-          "start": 2.218,
-          "end": 2.287
+          "start": 3.042,
+          "end": 3.158
         },
         {
-          "text": "вы",
-          "start": 2.322,
-          "end": 2.438
+          "text": "организм",
+          "start": 3.216,
+          "end": 3.843
         },
         {
-          "text": "пришли,",
-          "start": 2.485,
-          "end": 2.926
+          "text": "уже",
+          "start": 3.878,
+          "end": 4.029
         },
         {
-          "text": "сожрали",
-          "start": 3.019,
-          "end": 3.587
+          "text": "открыл",
+          "start": 4.075,
+          "end": 4.4
         },
         {
-          "text": "килограмм",
-          "start": 3.634,
-          "end": 4.087
+          "text": "тикет",
+          "start": 4.458,
+          "end": 4.783
         },
         {
-          "text": "цитрусов",
-          "start": 4.168,
-          "end": 4.807
+          "text": "на",
+          "start": 4.865,
+          "end": 4.923
         },
         {
-          "text": "и",
-          "start": 4.888,
-          "end": 4.981
-        },
-        {
-          "text": "довольные.",
-          "start": 5.062,
-          "end": 5.968
-        },
-        {
-          "text": "Ну",
-          "start": 6.211,
-          "end": 6.385
-        },
-        {
-          "text": "да,",
-          "start": 6.478,
-          "end": 6.85
-        },
-        {
-          "text": "нахуй",
-          "start": 6.966,
-          "end": 7.361
-        },
-        {
-          "text": "напрягаться.",
-          "start": 7.419,
-          "end": 8.545
+          "text": "инцидент.",
+          "start": 4.969,
+          "end": 5.898
         }
       ]
     },
@@ -9158,101 +9268,96 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R7.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "2d6f276e541e216e393910af83c6075849f89f2593abc6cad3cd211ad9aa479f",
-      "subtitleText": "A: Загадать желание под куранты. B: Досмотреть фильм до конца. C: Убрать ёлку до марта.",
-      "duration": 8.5449,
-      "audioAssetId": "audio:ny.2d6f276e541e216e393910af",
-      "audioTextHash": "2d6f276e541e216e393910af83c6075849f89f2593abc6cad3cd211ad9aa479f",
+      "textHash": "3ac281823c7495967abfd045b047f66e836f8a4b89f7782ed1fc24f0c034616b",
+      "subtitleText": "A: Загадать желание под куранты. B: Досмотреть фильм до конца. C: Уснуть до курантов.",
+      "duration": 9.3809,
+      "audioAssetId": "audio:ny.3ac281823c7495967abfd045",
+      "audioTextHash": "3ac281823c7495967abfd045b047f66e836f8a4b89f7782ed1fc24f0c034616b",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.279
+          "end": 0.325
         },
         {
           "text": "—",
-          "start": 0.395,
-          "end": 0.522
+          "start": 0.441,
+          "end": 0.639
         },
         {
           "text": "Загадать",
-          "start": 0.697,
-          "end": 1.242
+          "start": 0.882,
+          "end": 1.393
         },
         {
           "text": "желание",
-          "start": 1.289,
-          "end": 1.683
+          "start": 1.451,
+          "end": 1.881
         },
         {
           "text": "под",
-          "start": 1.741,
-          "end": 1.869
+          "start": 1.95,
+          "end": 2.09
         },
         {
           "text": "куранты.",
-          "start": 1.927,
-          "end": 2.601
+          "start": 2.148,
+          "end": 2.868
         },
         {
           "text": "B",
-          "start": 3.042,
-          "end": 3.367
+          "start": 3.309,
+          "end": 3.669
         },
         {
           "text": "—",
-          "start": 3.483,
-          "end": 3.587
+          "start": 3.785,
+          "end": 3.831
         },
         {
           "text": "Досмотреть",
-          "start": 3.796,
-          "end": 4.412
+          "start": 4.075,
+          "end": 4.795
         },
         {
           "text": "фильм",
-          "start": 4.458,
-          "end": 4.702
+          "start": 4.853,
+          "end": 5.143
         },
         {
           "text": "до",
-          "start": 4.748,
-          "end": 4.807
+          "start": 5.201,
+          "end": 5.283
         },
         {
           "text": "конца.",
-          "start": 4.865,
-          "end": 5.515
+          "start": 5.329,
+          "end": 6.049
         },
         {
           "text": "C",
-          "start": 5.956,
-          "end": 6.281
+          "start": 6.745,
+          "end": 7.082
         },
         {
           "text": "—",
-          "start": 6.409,
-          "end": 6.478
+          "start": 7.198,
+          "end": 7.268
         },
         {
-          "text": "Убрать",
-          "start": 6.629,
-          "end": 7.024
-        },
-        {
-          "text": "ёлку",
-          "start": 7.14,
-          "end": 7.454
+          "text": "Уснуть",
+          "start": 7.419,
+          "end": 8.069
         },
         {
           "text": "до",
-          "start": 7.512,
-          "end": 7.605
+          "start": 8.185,
+          "end": 8.301
         },
         {
-          "text": "марта.",
-          "start": 7.674,
-          "end": 8.545
+          "text": "курантов.",
+          "start": 8.359,
+          "end": 9.381
         }
       ]
     },
@@ -9419,60 +9524,95 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R7.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "9b65266bea58a54c2f7d4b131784c4a16c60d0e33432d4a62c3a730f2a6e5fc7",
-      "duration": 7.1053,
-      "audioAssetId": "audio:ny.9b65266bea58a54c2f7d4b13",
-      "audioTextHash": "9b65266bea58a54c2f7d4b131784c4a16c60d0e33432d4a62c3a730f2a6e5fc7",
+      "textHash": "55d7af7942ab9628f78dc08f7a0a146d26c584d00682dfdd0157a1db244285de",
+      "duration": 7.8483,
+      "audioAssetId": "audio:ny.55d7af7942ab9628f78dc08f",
+      "audioTextHash": "55d7af7942ab9628f78dc08f7a0a146d26c584d00682dfdd0157a1db244285de",
       "words": [
         {
-          "text": "Двадцать",
+          "text": "Все",
           "start": 0,
-          "end": 0.557
+          "end": 0.221
         },
         {
-          "text": "восьмое",
-          "start": 0.604,
-          "end": 0.998
+          "text": "загадывают",
+          "start": 0.279,
+          "end": 0.836
         },
         {
-          "text": "февраля,",
-          "start": 1.045,
-          "end": 1.66
+          "text": "желания,",
+          "start": 0.906,
+          "end": 1.649
         },
         {
-          "text": "23:59.",
-          "start": 1.869,
-          "end": 3.843
-        },
-        {
-          "text": "Ёлка",
-          "start": 4.052,
-          "end": 4.389
-        },
-        {
-          "text": "в",
-          "start": 4.412,
-          "end": 4.435
-        },
-        {
-          "text": "коридоре.",
-          "start": 4.505,
-          "end": 5.178
-        },
-        {
-          "text": "Технически",
-          "start": 5.259,
-          "end": 5.979
+          "text": "а",
+          "start": 1.765,
+          "end": 1.834
         },
         {
           "text": "вы",
-          "start": 6.037,
-          "end": 6.107
+          "start": 1.869,
+          "end": 1.962
         },
         {
-          "text": "успели.",
-          "start": 6.177,
-          "end": 7.105
+          "text": "уже",
+          "start": 2.02,
+          "end": 2.218
+        },
+        {
+          "text": "видите",
+          "start": 2.276,
+          "end": 2.647
+        },
+        {
+          "text": "третий",
+          "start": 2.705,
+          "end": 3.088
+        },
+        {
+          "text": "сон.",
+          "start": 3.158,
+          "end": 3.599
+        },
+        {
+          "text": "И,",
+          "start": 3.843,
+          "end": 3.982
+        },
+        {
+          "text": "блядь,",
+          "start": 4.029,
+          "end": 4.4
+        },
+        {
+          "text": "утром",
+          "start": 4.458,
+          "end": 4.841
+        },
+        {
+          "text": "единственные",
+          "start": 5.016,
+          "end": 5.747
+        },
+        {
+          "text": "похожи",
+          "start": 5.805,
+          "end": 6.235
+        },
+        {
+          "text": "на",
+          "start": 6.293,
+          "end": 6.362
+        },
+        {
+          "text": "живого",
+          "start": 6.409,
+          "end": 6.78
+        },
+        {
+          "text": "человека.",
+          "start": 6.838,
+          "end": 7.848
         }
       ]
     },
@@ -9574,81 +9714,81 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R8.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "9666b809320649e6661a9e77c0f2c9ebde69880564fc0b78df3a38654b51eb44",
-      "subtitleText": "A: Полностью офлайн. B: Slack в телефоне. C: Ноутбук на пляже.",
-      "duration": 7.0589,
-      "audioAssetId": "audio:ny.9666b809320649e6661a9e77",
-      "audioTextHash": "9666b809320649e6661a9e77c0f2c9ebde69880564fc0b78df3a38654b51eb44",
+      "textHash": "ee75e25f74d49a590ca790020d7e8291a33c6644ff902109bf7ccca5798a67f6",
+      "subtitleText": "A: Полностью офлайн. B: Slack в телефоне. C: Что такое отпуск?.",
+      "duration": 8.3592,
+      "audioAssetId": "audio:ny.ee75e25f74d49a590ca79002",
+      "audioTextHash": "ee75e25f74d49a590ca790020d7e8291a33c6644ff902109bf7ccca5798a67f6",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.302
+          "end": 0.313
         },
         {
           "text": "—",
-          "start": 0.43,
-          "end": 0.615
+          "start": 0.464,
+          "end": 0.604
         },
         {
           "text": "Полностью",
-          "start": 0.743,
-          "end": 1.335
+          "start": 0.72,
+          "end": 1.44
         },
         {
           "text": "офлайн.",
-          "start": 1.416,
-          "end": 2.09
+          "start": 1.521,
+          "end": 2.252
         },
         {
           "text": "B",
-          "start": 2.415,
-          "end": 2.682
+          "start": 2.949,
+          "end": 3.286
         },
         {
           "text": "—",
-          "start": 2.798,
-          "end": 2.902
+          "start": 3.402,
+          "end": 3.448
         },
         {
           "text": "Slack",
-          "start": 3.077,
-          "end": 3.379
+          "start": 3.727,
+          "end": 4.122
         },
         {
           "text": "в",
-          "start": 3.413,
-          "end": 3.437
+          "start": 4.156,
+          "end": 4.18
         },
         {
           "text": "телефоне.",
-          "start": 3.483,
-          "end": 4.214
+          "start": 4.238,
+          "end": 5.039
         },
         {
           "text": "C",
-          "start": 4.656,
-          "end": 4.992
+          "start": 5.735,
+          "end": 6.118
         },
         {
           "text": "—",
-          "start": 5.108,
-          "end": 5.178
+          "start": 6.246,
+          "end": 6.374
         },
         {
-          "text": "Ноутбук",
-          "start": 5.422,
-          "end": 5.991
+          "text": "Что",
+          "start": 6.583,
+          "end": 6.85
         },
         {
-          "text": "на",
-          "start": 6.049,
-          "end": 6.13
+          "text": "такое",
+          "start": 6.908,
+          "end": 7.256
         },
         {
-          "text": "пляже.",
-          "start": 6.177,
-          "end": 7.059
+          "text": "отпуск?.",
+          "start": 7.372,
+          "end": 8.359
         }
       ]
     },
@@ -9790,285 +9930,250 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R8.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "583b3154f4458b88288d188f94342c2dc0866517c15f7825df1c69482eea4a9a",
-      "duration": 8.4985,
-      "audioAssetId": "audio:ny.583b3154f4458b88288d188f",
-      "audioTextHash": "583b3154f4458b88288d188f94342c2dc0866517c15f7825df1c69482eea4a9a",
+      "textHash": "84eddf1c54f44cc62d539bbfec3782c87f6b54c19bed1a8e5d2aa95ff3e0b106",
+      "duration": 5.2941,
+      "audioAssetId": "audio:ny.84eddf1c54f44cc62d539bbf",
+      "audioTextHash": "84eddf1c54f44cc62d539bbfec3782c87f6b54c19bed1a8e5d2aa95ff3e0b106",
       "words": [
         {
-          "text": "Волны",
+          "text": "В",
           "start": 0,
-          "end": 0.441
+          "end": 0.104
         },
         {
-          "text": "слышу,",
-          "start": 0.488,
-          "end": 1.103
+          "text": "последний",
+          "start": 0.174,
+          "end": 0.627
         },
         {
-          "text": "чайку",
-          "start": 1.219,
-          "end": 1.695
+          "text": "раз",
+          "start": 0.673,
+          "end": 0.836
         },
         {
-          "text": "слышу,",
-          "start": 1.753,
-          "end": 2.345
+          "text": "вас",
+          "start": 0.894,
+          "end": 1.033
         },
         {
-          "text": "а",
-          "start": 2.403,
-          "end": 2.461
+          "text": "видели",
+          "start": 1.103,
+          "end": 1.37
         },
         {
-          "text": "вот",
-          "start": 2.485,
-          "end": 2.647
+          "text": "вне",
+          "start": 1.405,
+          "end": 1.591
         },
         {
-          "text": "нахуя",
-          "start": 2.705,
-          "end": 3.088
+          "text": "офиса",
+          "start": 1.672,
+          "end": 2.032
         },
         {
-          "text": "вы",
-          "start": 3.146,
-          "end": 3.239
+          "text": "в",
+          "start": 2.067,
+          "end": 2.101
         },
         {
-          "text": "вообще",
-          "start": 3.309,
-          "end": 3.75
+          "text": "позапрошлом",
+          "start": 2.159,
+          "end": 2.763
         },
         {
-          "text": "уезжали",
-          "start": 3.808,
-          "end": 4.4
+          "text": "году.",
+          "start": 2.821,
+          "end": 3.228
         },
         {
-          "text": "—",
-          "start": 4.423,
-          "end": 4.621
+          "text": "И",
+          "start": 3.437,
+          "end": 3.518
         },
         {
-          "text": "пока",
-          "start": 4.737,
-          "end": 4.992
+          "text": "то",
+          "start": 3.611,
+          "end": 3.738
         },
         {
-          "text": "не",
-          "start": 5.05,
-          "end": 5.132
+          "text": "это",
+          "start": 3.82,
+          "end": 3.936
         },
         {
-          "text": "слышу.",
-          "start": 5.19,
-          "end": 5.735
+          "text": "был",
+          "start": 3.982,
+          "end": 4.133
         },
         {
-          "text": "Ноут",
-          "start": 6.014,
-          "end": 6.374
-        },
-        {
-          "text": "от",
-          "start": 6.444,
-          "end": 6.502
-        },
-        {
-          "text": "песка",
-          "start": 6.548,
-          "end": 6.861
-        },
-        {
-          "text": "потом",
-          "start": 6.908,
-          "end": 7.152
-        },
-        {
-          "text": "не",
-          "start": 7.198,
-          "end": 7.256
-        },
-        {
-          "text": "просите",
-          "start": 7.303,
-          "end": 7.721
-        },
-        {
-          "text": "чинить.",
-          "start": 7.779,
-          "end": 8.499
+          "text": "корпоратив.",
+          "start": 4.214,
+          "end": 5.294
         }
       ]
     },
     {
       "id": "R8.ИСТОРИЯ",
       "speakerId": "lord",
-      "textHash": "661767f4493b3fd0ee0dac15bb8119a439d969259fc9fa1d52b927f8c5ee69df",
-      "duration": 20.3407,
-      "audioAssetId": "audio:ny.661767f4493b3fd0ee0dac15",
-      "audioTextHash": "661767f4493b3fd0ee0dac15bb8119a439d969259fc9fa1d52b927f8c5ee69df",
+      "textHash": "38a9ac834277bd7cce26bce0332165c685889d467de0728df56b4144d16f6ca1",
+      "duration": 19.0404,
+      "audioAssetId": "audio:ny.38a9ac834277bd7cce26bce0",
+      "audioTextHash": "38a9ac834277bd7cce26bce0332165c685889d467de0728df56b4144d16f6ca1",
       "words": [
         {
           "text": "Итак,",
           "start": 0,
-          "end": 0.522
+          "end": 0.476
         },
         {
           "text": "следующая",
-          "start": 0.546,
-          "end": 1.138
+          "start": 0.499,
+          "end": 1.08
         },
         {
           "text": "награда",
-          "start": 1.184,
-          "end": 1.672
+          "start": 1.138,
+          "end": 1.637
         },
         {
           "text": "—",
-          "start": 1.8,
-          "end": 1.904
+          "start": 1.753,
+          "end": 1.892
         },
         {
           "text": "за",
-          "start": 2.287,
-          "end": 2.485
+          "start": 2.218,
+          "end": 2.415
         },
         {
           "text": "лучшие",
-          "start": 2.554,
-          "end": 3.135
+          "start": 2.473,
+          "end": 3.042
         },
         {
           "text": "визуальные",
-          "start": 3.251,
-          "end": 3.947
+          "start": 3.135,
+          "end": 3.843
         },
         {
           "text": "эффекты.",
-          "start": 4.017,
-          "end": 4.876
+          "start": 3.913,
+          "end": 4.737
         },
         {
           "text": "Бюджет",
-          "start": 5.828,
-          "end": 6.374
+          "start": 5.062,
+          "end": 5.573
         },
         {
           "text": "на",
-          "start": 6.432,
-          "end": 6.502
+          "start": 5.631,
+          "end": 5.689
         },
         {
           "text": "человека",
-          "start": 6.56,
-          "end": 7.279
+          "start": 5.747,
+          "end": 6.432
         },
         {
           "text": "—",
-          "start": 7.338,
-          "end": 7.396
+          "start": 6.548,
+          "end": 6.606
         },
         {
-          "text": "двести",
+          "text": "шестьдесят",
+          "start": 6.85,
+          "end": 7.639
+        },
+        {
+          "text": "четыре",
           "start": 7.721,
-          "end": 8.185
+          "end": 8.069
         },
         {
-          "text": "пятьдесят",
-          "start": 8.278,
-          "end": 8.905
-        },
-        {
-          "text": "шесть",
-          "start": 8.998,
-          "end": 9.323
-        },
-        {
-          "text": "пикселей.",
-          "start": 9.381,
-          "end": 10.066
+          "text": "пикселя.",
+          "start": 8.104,
+          "end": 8.777
         },
         {
           "text": "Срок",
-          "start": 10.507,
-          "end": 10.89
+          "start": 9.218,
+          "end": 9.601
         },
         {
           "text": "—",
-          "start": 11.041,
-          "end": 11.262
+          "start": 9.718,
+          "end": 10.043
         },
         {
           "text": "одна",
-          "start": 11.378,
-          "end": 11.668
+          "start": 10.159,
+          "end": 10.461
         },
         {
           "text": "минута.",
-          "start": 11.738,
-          "end": 12.469
+          "start": 10.53,
+          "end": 11.18
         },
         {
           "text": "Тема",
-          "start": 12.852,
-          "end": 13.166
+          "start": 11.622,
+          "end": 11.935
         },
         {
           "text": "появится",
-          "start": 13.201,
-          "end": 13.642
+          "start": 11.981,
+          "end": 12.469
         },
         {
           "text": "на",
-          "start": 13.677,
-          "end": 13.746
+          "start": 12.504,
+          "end": 12.585
         },
         {
           "text": "пульте.",
-          "start": 13.793,
-          "end": 14.385
+          "start": 12.643,
+          "end": 13.259
         },
         {
           "text": "Рисуете",
-          "start": 14.594,
-          "end": 15.267
+          "start": 13.468,
+          "end": 14.106
         },
         {
           "text": "сами.",
-          "start": 15.348,
-          "end": 16.01
+          "start": 14.187,
+          "end": 14.768
         },
         {
           "text": "Правок",
-          "start": 16.335,
-          "end": 16.823
+          "start": 15.093,
+          "end": 15.523
         },
         {
           "text": "не",
-          "start": 16.916,
-          "end": 17.02
+          "start": 15.604,
+          "end": 15.673
         },
         {
           "text": "будет.",
-          "start": 17.09,
-          "end": 17.728
+          "start": 15.72,
+          "end": 16.254
         },
         {
           "text": "Запомните",
-          "start": 18.17,
-          "end": 19.052
+          "start": 16.637,
+          "end": 17.496
         },
         {
           "text": "этот",
-          "start": 19.168,
-          "end": 19.412
+          "start": 17.937,
+          "end": 18.193
         },
         {
           "text": "вечер.",
-          "start": 19.493,
-          "end": 20.341
+          "start": 18.274,
+          "end": 19.04
         }
       ]
     },
@@ -10275,56 +10380,71 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R9.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "6c884dcb19c725b4328889fab55f2b214a4fca9656f8dfa8dc0016f07d8287d4",
-      "subtitleText": "A: Кофе. B: Чай. C: Slack.",
-      "duration": 3.9474,
-      "audioAssetId": "audio:ny.6c884dcb19c725b4328889fa",
-      "audioTextHash": "6c884dcb19c725b4328889fab55f2b214a4fca9656f8dfa8dc0016f07d8287d4",
+      "textHash": "917c60f45d548a0ac48ce5726d8a9623c52eaf63a916d98a044925303f8d92f5",
+      "subtitleText": "A: Кофе. B: Чай. C: С крика в подушку.",
+      "duration": 4.3654,
+      "audioAssetId": "audio:ny.917c60f45d548a0ac48ce572",
+      "audioTextHash": "917c60f45d548a0ac48ce5726d8a9623c52eaf63a916d98a044925303f8d92f5",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.221
+          "end": 0.186
         },
         {
           "text": "—",
-          "start": 0.255,
-          "end": 0.325
+          "start": 0.209,
+          "end": 0.267
         },
         {
           "text": "Кофе.",
-          "start": 0.441,
-          "end": 1.068
+          "start": 0.383,
+          "end": 1.033
         },
         {
           "text": "B",
-          "start": 1.196,
-          "end": 1.486
+          "start": 1.184,
+          "end": 1.382
         },
         {
           "text": "—",
-          "start": 1.509,
-          "end": 1.556
+          "start": 1.405,
+          "end": 1.451
         },
         {
           "text": "Чай.",
-          "start": 1.649,
-          "end": 2.241
+          "start": 1.521,
+          "end": 2.055
         },
         {
           "text": "C",
-          "start": 2.519,
-          "end": 2.844
+          "start": 2.496,
+          "end": 2.728
         },
         {
           "text": "—",
-          "start": 2.868,
-          "end": 2.937
+          "start": 2.752,
+          "end": 2.926
         },
         {
-          "text": "Slack.",
-          "start": 3.053,
-          "end": 3.947
+          "text": "С",
+          "start": 3.007,
+          "end": 3.123
+        },
+        {
+          "text": "крика",
+          "start": 3.204,
+          "end": 3.448
+        },
+        {
+          "text": "в",
+          "start": 3.471,
+          "end": 3.506
+        },
+        {
+          "text": "подушку.",
+          "start": 3.553,
+          "end": 4.365
         }
       ]
     },
@@ -10471,85 +10591,90 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R9.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "d17454cfebfcc93c45824c4beab816b012a592a5eab398e933be072c5a680140",
-      "duration": 5.9443,
-      "audioAssetId": "audio:ny.d17454cfebfcc93c45824c4b",
-      "audioTextHash": "d17454cfebfcc93c45824c4beab816b012a592a5eab398e933be072c5a680140",
+      "textHash": "1e8d34f96b8c1a1648b810edcc0f8898b49673a5d70cd8c5225d5ab0ecc39713",
+      "duration": 6.5016,
+      "audioAssetId": "audio:ny.1e8d34f96b8c1a1648b810ed",
+      "audioTextHash": "1e8d34f96b8c1a1648b810edcc0f8898b49673a5d70cd8c5225d5ab0ecc39713",
       "words": [
         {
-          "text": "Вы",
+          "text": "Короткий",
           "start": 0,
-          "end": 0.221
+          "end": 0.534
         },
         {
-          "text": "соврали.",
-          "start": 0.302,
-          "end": 0.998
+          "text": "созвон",
+          "start": 0.592,
+          "end": 1.033
         },
         {
-          "text": "Чтобы",
-          "start": 1.207,
-          "end": 1.509
+          "text": "с",
+          "start": 1.103,
+          "end": 1.126
         },
         {
-          "text": "начать",
-          "start": 1.556,
-          "end": 1.881
+          "text": "самим",
+          "start": 1.149,
+          "end": 1.44
         },
         {
-          "text": "утро",
-          "start": 1.974,
-          "end": 2.241
+          "text": "собой",
+          "start": 1.498,
+          "end": 1.765
         },
         {
-          "text": "со",
-          "start": 2.287,
-          "end": 2.403
+          "text": "на",
+          "start": 1.823,
+          "end": 1.892
         },
         {
-          "text": "Slack,",
-          "start": 2.438,
+          "text": "две",
+          "start": 1.927,
+          "end": 2.078
+        },
+        {
+          "text": "минуты",
+          "start": 2.113,
+          "end": 2.635
+        },
+        {
+          "text": "—",
+          "start": 2.717,
+          "end": 2.775
+        },
+        {
+          "text": "и",
+          "start": 2.984,
           "end": 3.065
         },
         {
-          "text": "надо",
-          "start": 3.274,
-          "end": 3.483
+          "text": "можно",
+          "start": 3.146,
+          "end": 3.587
         },
         {
-          "text": "было",
-          "start": 3.518,
-          "end": 3.715
+          "text": "открывать",
+          "start": 3.657,
+          "end": 4.191
         },
         {
-          "text": "хоть",
-          "start": 3.762,
-          "end": 3.971
-        },
-        {
-          "text": "раз",
-          "start": 4.017,
-          "end": 4.226
-        },
-        {
-          "text": "за",
-          "start": 4.319,
-          "end": 4.435
-        },
-        {
-          "text": "ночь",
-          "start": 4.505,
+          "text": "рабочие",
+          "start": 4.238,
           "end": 4.818
         },
         {
-          "text": "его",
-          "start": 4.841,
-          "end": 5.016
+          "text": "чаты",
+          "start": 4.911,
+          "end": 5.329
         },
         {
-          "text": "закрыть.",
-          "start": 5.085,
-          "end": 5.944
+          "text": "с",
+          "start": 5.364,
+          "end": 5.41
+        },
+        {
+          "text": "улыбкой.",
+          "start": 5.538,
+          "end": 6.502
         }
       ]
     },
@@ -11578,11 +11703,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R12.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "75217b06b8632c79125a8524058ec5d57426e4fd78bc257e5da9761ba6508d37",
-      "subtitleText": "A: Когда хвалят меня. B: Когда ругают других. C: Когда выключаю камеру.",
-      "duration": 5.6192,
-      "audioAssetId": "audio:ny.75217b06b8632c79125a8524",
-      "audioTextHash": "75217b06b8632c79125a8524058ec5d57426e4fd78bc257e5da9761ba6508d37",
+      "textHash": "c59814e3d01b0d0599fcbdd75791a631aa34ddf57425c98d0049a4a839a870f2",
+      "subtitleText": "A: Когда хвалят меня. B: Когда ругают других. C: Когда у ведущего пропал звук.",
+      "duration": 7.2911,
+      "audioAssetId": "audio:ny.c59814e3d01b0d0599fcbdd7",
+      "audioTextHash": "c59814e3d01b0d0599fcbdd75791a631aa34ddf57425c98d0049a4a839a870f2",
       "words": [
         {
           "text": "A",
@@ -11591,73 +11716,83 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         },
         {
           "text": "—",
-          "start": 0.337,
-          "end": 0.441
+          "start": 0.325,
+          "end": 0.464
         },
         {
           "text": "Когда",
-          "start": 0.569,
-          "end": 0.801
+          "start": 0.639,
+          "end": 0.917
         },
         {
           "text": "хвалят",
-          "start": 0.848,
-          "end": 1.103
+          "start": 0.964,
+          "end": 1.289
         },
         {
           "text": "меня.",
-          "start": 1.149,
-          "end": 1.463
+          "start": 1.347,
+          "end": 1.788
         },
         {
           "text": "B",
-          "start": 1.579,
-          "end": 1.776
+          "start": 2.113,
+          "end": 2.38
         },
         {
           "text": "—",
-          "start": 1.823,
-          "end": 1.985
+          "start": 2.461,
+          "end": 2.589
         },
         {
           "text": "Когда",
-          "start": 2.101,
-          "end": 2.31
+          "start": 2.705,
+          "end": 2.972
         },
         {
           "text": "ругают",
-          "start": 2.345,
-          "end": 2.612
+          "start": 3.019,
+          "end": 3.367
         },
         {
           "text": "других.",
-          "start": 2.635,
-          "end": 3.17
+          "start": 3.402,
+          "end": 3.982
         },
         {
           "text": "C",
-          "start": 3.495,
-          "end": 3.796
+          "start": 4.365,
+          "end": 4.725
         },
         {
           "text": "—",
-          "start": 3.878,
-          "end": 3.959
+          "start": 4.841,
+          "end": 4.899
         },
         {
           "text": "Когда",
-          "start": 4.075,
-          "end": 4.296
+          "start": 5.05,
+          "end": 5.317
         },
         {
-          "text": "выключаю",
-          "start": 4.331,
-          "end": 4.748
+          "text": "у",
+          "start": 5.387,
+          "end": 5.41
         },
         {
-          "text": "камеру.",
-          "start": 4.818,
-          "end": 5.619
+          "text": "ведущего",
+          "start": 5.445,
+          "end": 6.014
+        },
+        {
+          "text": "пропал",
+          "start": 6.06,
+          "end": 6.455
+        },
+        {
+          "text": "звук.",
+          "start": 6.571,
+          "end": 7.291
         }
       ]
     },
@@ -11799,60 +11934,110 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R12.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "1f29cfb2d3e239960070eeba2da1f76085212f6336ab594d35c367f776c82a81",
-      "duration": 5.7585,
-      "audioAssetId": "audio:ny.1f29cfb2d3e239960070eeba",
-      "audioTextHash": "1f29cfb2d3e239960070eeba2da1f76085212f6336ab594d35c367f776c82a81",
+      "textHash": "c2b3c726cd6a6d1189c1cdbb3ab78962db4f73e314e4f1ae4a475fe70debb35f",
+      "duration": 8.2199,
+      "audioAssetId": "audio:ny.c2b3c726cd6a6d1189c1cdbb",
+      "audioTextHash": "c2b3c726cd6a6d1189c1cdbb3ab78962db4f73e314e4f1ae4a475fe70debb35f",
       "words": [
         {
-          "text": "Камеру",
+          "text": "Тридцать",
           "start": 0,
-          "end": 0.464
+          "end": 0.639
         },
         {
-          "text": "вы",
-          "start": 0.488,
-          "end": 0.569
+          "text": "секунд",
+          "start": 0.673,
+          "end": 1.138
         },
         {
-          "text": "выключили.",
-          "start": 0.615,
-          "end": 1.312
+          "text": "я",
+          "start": 1.219,
+          "end": 1.277
         },
         {
-          "text": "Микрофон",
-          "start": 1.405,
-          "end": 1.939
+          "text": "открывал",
+          "start": 1.312,
+          "end": 1.788
         },
         {
-          "text": "оставили.",
-          "start": 2.009,
-          "end": 2.612
+          "text": "рот,",
+          "start": 1.904,
+          "end": 2.206
         },
         {
-          "text": "За",
-          "start": 2.763,
-          "end": 2.902
+          "text": "и",
+          "start": 2.252,
+          "end": 2.299
         },
         {
-          "text": "режиссёрский",
-          "start": 2.937,
-          "end": 3.495
+          "text": "ни",
+          "start": 2.415,
+          "end": 2.519
         },
         {
-          "text": "комментарий",
-          "start": 3.541,
-          "end": 4.052
+          "text": "один,",
+          "start": 2.577,
+          "end": 2.972
         },
         {
-          "text": "отдельное",
-          "start": 4.133,
-          "end": 4.69
+          "text": "блядь,",
+          "start": 3.03,
+          "end": 3.39
         },
         {
-          "text": "спасибо.",
-          "start": 4.748,
-          "end": 5.759
+          "text": "человек",
+          "start": 3.425,
+          "end": 3.971
+        },
+        {
+          "text": "не",
+          "start": 4.052,
+          "end": 4.133
+        },
+        {
+          "text": "написал",
+          "start": 4.18,
+          "end": 4.656
+        },
+        {
+          "text": "об",
+          "start": 4.725,
+          "end": 4.795
+        },
+        {
+          "text": "этом",
+          "start": 4.876,
+          "end": 5.027
+        },
+        {
+          "text": "в",
+          "start": 5.062,
+          "end": 5.085
+        },
+        {
+          "text": "чат.",
+          "start": 5.166,
+          "end": 5.561
+        },
+        {
+          "text": "Просто",
+          "start": 5.805,
+          "end": 6.177
+        },
+        {
+          "text": "сидели",
+          "start": 6.223,
+          "end": 6.769
+        },
+        {
+          "text": "и",
+          "start": 6.85,
+          "end": 6.896
+        },
+        {
+          "text": "наслаждались.",
+          "start": 6.978,
+          "end": 8.22
         }
       ]
     },
@@ -12034,66 +12219,71 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R13.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "d70acfd4d3868a3e2c39c7295da70b7dc360379c2ddcb4ef2962379b98d880e3",
-      "subtitleText": "A: «Мальчишник в Вегасе». B: «Матрица». C: «Кин-дза-дза!».",
-      "duration": 5.805,
-      "audioAssetId": "audio:ny.d70acfd4d3868a3e2c39c729",
-      "audioTextHash": "d70acfd4d3868a3e2c39c7295da70b7dc360379c2ddcb4ef2962379b98d880e3",
+      "textHash": "0e0ba7c24b35387c71e703b7e4b5fab76347890120a1328d6e0ce8ee98f312b3",
+      "subtitleText": "A: «Мальчишник в Вегасе». B: «Матрица». C: «Пункт назначения».",
+      "duration": 6.6873,
+      "audioAssetId": "audio:ny.0e0ba7c24b35387c71e703b7",
+      "audioTextHash": "0e0ba7c24b35387c71e703b7e4b5fab76347890120a1328d6e0ce8ee98f312b3",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.244
+          "end": 0.348
         },
         {
           "text": "—",
-          "start": 0.418,
+          "start": 0.464,
           "end": 0.604
         },
         {
           "text": "«Мальчишник",
-          "start": 0.72,
-          "end": 1.591
+          "start": 0.731,
+          "end": 1.521
         },
         {
           "text": "в",
-          "start": 1.66,
-          "end": 1.683
+          "start": 1.556,
+          "end": 1.579
         },
         {
           "text": "Вегасе».",
-          "start": 1.73,
-          "end": 2.31
+          "start": 1.602,
+          "end": 2.194
         },
         {
           "text": "B",
-          "start": 2.426,
-          "end": 2.67
+          "start": 2.345,
+          "end": 2.612
         },
         {
           "text": "—",
-          "start": 2.717,
-          "end": 2.763
+          "start": 2.659,
+          "end": 2.705
         },
         {
           "text": "«Матрица».",
-          "start": 2.879,
-          "end": 3.843
+          "start": 2.798,
+          "end": 3.855
         },
         {
           "text": "C",
-          "start": 4.122,
-          "end": 4.447
+          "start": 4.18,
+          "end": 4.505
         },
         {
           "text": "—",
-          "start": 4.528,
-          "end": 4.574
+          "start": 4.598,
+          "end": 4.656
         },
         {
-          "text": "«Кин-дза-дза!».",
-          "start": 4.667,
-          "end": 5.805
+          "text": "«Пункт",
+          "start": 4.899,
+          "end": 5.48
+        },
+        {
+          "text": "назначения».",
+          "start": 5.55,
+          "end": 6.687
         }
       ]
     },
@@ -12265,65 +12455,90 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R13.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "9b295849cb6c655242859171a7e1a0e36457aabc63d794583683f0c21f30445e",
-      "duration": 5.805,
-      "audioAssetId": "audio:ny.9b295849cb6c655242859171",
-      "audioTextHash": "9b295849cb6c655242859171a7e1a0e36457aabc63d794583683f0c21f30445e",
+      "textHash": "41aa080946f8a89c81298573f105b25ceba2fe453be72a95150ce6c580bcc73d",
+      "duration": 9.2415,
+      "audioAssetId": "audio:ny.41aa080946f8a89c81298573",
+      "audioTextHash": "41aa080946f8a89c81298573f105b25ceba2fe453be72a95150ce6c580bcc73d",
       "words": [
         {
-          "text": "Вся",
+          "text": "Правка",
           "start": 0,
-          "end": 0.302
+          "end": 0.43
         },
         {
-          "text": "переписка",
-          "start": 0.395,
-          "end": 0.987
+          "text": "прилетела",
+          "start": 0.464,
+          "end": 0.975
         },
         {
-          "text": "уместилась",
-          "start": 1.068,
-          "end": 1.73
+          "text": "с",
+          "start": 1.01,
+          "end": 1.033
         },
         {
-          "text": "в",
-          "start": 1.788,
-          "end": 1.811
+          "text": "соседнего",
+          "start": 1.08,
+          "end": 1.683
         },
         {
-          "text": "одно",
-          "start": 1.892,
-          "end": 2.125
+          "text": "проекта,",
+          "start": 1.73,
+          "end": 2.438
         },
         {
-          "text": "«ку».",
-          "start": 2.159,
-          "end": 2.647
+          "text": "задела",
+          "start": 2.612,
+          "end": 3.077
         },
         {
-          "text": "И",
-          "start": 3.03,
-          "end": 3.1
+          "text": "шрифт,",
+          "start": 3.146,
+          "end": 3.669
         },
         {
-          "text": "всё",
-          "start": 3.158,
-          "end": 3.332
+          "text": "уронила",
+          "start": 3.843,
+          "end": 4.272
         },
         {
-          "text": "равно",
-          "start": 3.39,
-          "end": 3.808
+          "text": "сборку",
+          "start": 4.307,
+          "end": 4.841
         },
         {
-          "text": "пришлось",
-          "start": 4.087,
-          "end": 4.609
+          "text": "и",
+          "start": 4.923,
+          "end": 4.969
         },
         {
-          "text": "созвониться.",
-          "start": 4.632,
-          "end": 5.805
+          "text": "случайно",
+          "start": 5.039,
+          "end": 5.677
+        },
+        {
+          "text": "починила",
+          "start": 5.712,
+          "end": 6.2
+        },
+        {
+          "text": "старый",
+          "start": 6.246,
+          "end": 6.618
+        },
+        {
+          "text": "баг.",
+          "start": 6.687,
+          "end": 7.14
+        },
+        {
+          "text": "Чистая",
+          "start": 7.384,
+          "end": 8.034
+        },
+        {
+          "text": "классика.",
+          "start": 8.127,
+          "end": 9.242
         }
       ]
     },
@@ -12680,76 +12895,81 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R14.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "f191e6a9d0cfe158656be722d094434d31856b1863539e72aa3565296917c9e5",
-      "subtitleText": "A: «Миссия невыполнима». B: «Назад в будущее». C: «День сурка».",
-      "duration": 7.9412,
-      "audioAssetId": "audio:ny.f191e6a9d0cfe158656be722",
-      "audioTextHash": "f191e6a9d0cfe158656be722d094434d31856b1863539e72aa3565296917c9e5",
+      "textHash": "60ee63f4ea3c07f5d2cbfeee594a4a69259a79ea7cbf42ea72ba94d7d6c5f5a7",
+      "subtitleText": "A: «Миссия невыполнима». B: «Назад в будущее». C: «Пятьдесят оттенков серого».",
+      "duration": 8.8236,
+      "audioAssetId": "audio:ny.60ee63f4ea3c07f5d2cbfeee",
+      "audioTextHash": "60ee63f4ea3c07f5d2cbfeee594a4a69259a79ea7cbf42ea72ba94d7d6c5f5a7",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.255
+          "end": 0.325
         },
         {
           "text": "—",
-          "start": 0.383,
+          "start": 0.406,
           "end": 0.464
         },
         {
           "text": "«Миссия",
           "start": 0.58,
-          "end": 1.474
+          "end": 1.416
         },
         {
           "text": "невыполнима».",
-          "start": 1.544,
-          "end": 2.519
+          "start": 1.486,
+          "end": 2.473
         },
         {
           "text": "B",
-          "start": 2.902,
+          "start": 2.914,
           "end": 3.239
         },
         {
           "text": "—",
-          "start": 3.332,
-          "end": 3.379
+          "start": 3.309,
+          "end": 3.39
         },
         {
           "text": "«Назад",
-          "start": 3.471,
-          "end": 4.168
+          "start": 3.564,
+          "end": 4.296
         },
         {
           "text": "в",
-          "start": 4.214,
-          "end": 4.261
+          "start": 4.331,
+          "end": 4.377
         },
         {
           "text": "будущее».",
-          "start": 4.354,
-          "end": 5.201
+          "start": 4.47,
+          "end": 5.294
         },
         {
           "text": "C",
-          "start": 5.642,
-          "end": 6.037
+          "start": 5.735,
+          "end": 6.13
         },
         {
           "text": "—",
-          "start": 6.13,
-          "end": 6.2
+          "start": 6.246,
+          "end": 6.293
         },
         {
-          "text": "«День",
-          "start": 6.316,
-          "end": 6.978
+          "text": "«Пятьдесят",
+          "start": 6.409,
+          "end": 7.303
         },
         {
-          "text": "сурка».",
-          "start": 7.012,
-          "end": 7.941
+          "text": "оттенков",
+          "start": 7.384,
+          "end": 7.872
+        },
+        {
+          "text": "серого».",
+          "start": 7.941,
+          "end": 8.824
         }
       ]
     },
@@ -12941,60 +13161,95 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R14.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "fe547142b77a68252d9532db5da6b1d79f9d512b798f4a5630f06c79aff4b161",
-      "duration": 7.1517,
-      "audioAssetId": "audio:ny.fe547142b77a68252d9532db",
-      "audioTextHash": "fe547142b77a68252d9532db5da6b1d79f9d512b798f4a5630f06c79aff4b161",
+      "textHash": "01e3450d3c45f1ca71c214165dbfcf5cf902411f2794176ecfd93f4c703a1fd5",
+      "duration": 7.9877,
+      "audioAssetId": "audio:ny.01e3450d3c45f1ca71c21416",
+      "audioTextHash": "01e3450d3c45f1ca71c214165dbfcf5cf902411f2794176ecfd93f4c703a1fd5",
       "words": [
         {
-          "text": "Будильник.",
+          "text": "Сначала",
           "start": 0,
-          "end": 0.929
+          "end": 0.534
         },
         {
-          "text": "Кофе.",
-          "start": 1.08,
-          "end": 1.811
+          "text": "вы",
+          "start": 0.557,
+          "end": 0.627
         },
         {
-          "text": "«Всё",
-          "start": 1.881,
-          "end": 2.415
+          "text": "кричите",
+          "start": 0.673,
+          "end": 1.103
         },
         {
-          "text": "отлично,",
-          "start": 2.461,
-          "end": 3.042
+          "text": "«хватит»,",
+          "start": 1.126,
+          "end": 1.869
         },
         {
-          "text": "только",
-          "start": 3.088,
-          "end": 3.379
+          "text": "а",
+          "start": 2.02,
+          "end": 2.113
         },
         {
-          "text": "верните",
-          "start": 3.413,
-          "end": 3.831
+          "text": "через",
+          "start": 2.171,
+          "end": 2.461
         },
         {
-          "text": "как",
-          "start": 3.878,
-          "end": 4.029
+          "text": "пять",
+          "start": 2.554,
+          "end": 2.786
         },
         {
-          "text": "было».",
-          "start": 4.098,
-          "end": 4.598
+          "text": "минут",
+          "start": 2.833,
+          "end": 3.216
         },
         {
-          "text": "Будильник.",
-          "start": 4.807,
-          "end": 5.712
+          "text": "сами",
+          "start": 3.367,
+          "end": 3.738
         },
         {
-          "text": "Кофе.",
-          "start": 6.153,
-          "end": 7.152
+          "text": "пишете",
+          "start": 3.785,
+          "end": 4.133
+        },
+        {
+          "text": "клиенту:",
+          "start": 4.18,
+          "end": 4.923
+        },
+        {
+          "text": "«А",
+          "start": 5.039,
+          "end": 5.294
+        },
+        {
+          "text": "давайте",
+          "start": 5.375,
+          "end": 5.747
+        },
+        {
+          "text": "ещё",
+          "start": 5.793,
+          "end": 6.084
+        },
+        {
+          "text": "пару",
+          "start": 6.165,
+          "end": 6.444
+        },
+        {
+          "text": "вариантов",
+          "start": 6.502,
+          "end": 7.047
+        },
+        {
+          "text": "сделаем».",
+          "start": 7.082,
+          "end": 7.988
         }
       ]
     },
@@ -13101,76 +13356,71 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R15.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "c7e17e98e19157b06bbf5416e9d3161867941459713b90d09a176f152ff8aba0",
-      "subtitleText": "A: «Пила». B: «Бесконечная история». C: «Властелин колец: Возвращение короля».",
-      "duration": 10.1239,
-      "audioAssetId": "audio:ny.c7e17e98e19157b06bbf5416",
-      "audioTextHash": "c7e17e98e19157b06bbf5416e9d3161867941459713b90d09a176f152ff8aba0",
+      "textHash": "82930d199857b42c9e06141bd960e7086c333d7b0e7f4cf177f3238abb2d6eaa",
+      "subtitleText": "A: «Пила». B: «Бесконечная история». C: «Реквием по мечте».",
+      "duration": 8.5449,
+      "audioAssetId": "audio:ny.82930d199857b42c9e06141b",
+      "audioTextHash": "82930d199857b42c9e06141bd960e7086c333d7b0e7f4cf177f3238abb2d6eaa",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.209
+          "end": 0.267
         },
         {
           "text": "—",
-          "start": 0.418,
-          "end": 0.546
+          "start": 0.383,
+          "end": 0.499
         },
         {
           "text": "«Пила».",
-          "start": 0.662,
-          "end": 1.451
+          "start": 0.778,
+          "end": 1.672
         },
         {
           "text": "B",
-          "start": 1.962,
-          "end": 2.287
+          "start": 2.183,
+          "end": 2.508
         },
         {
           "text": "—",
-          "start": 2.403,
-          "end": 2.473
+          "start": 2.601,
+          "end": 2.647
         },
         {
           "text": "«Бесконечная",
-          "start": 2.624,
-          "end": 3.82
+          "start": 3.088,
+          "end": 4.261
         },
         {
           "text": "история».",
-          "start": 3.901,
-          "end": 4.818
+          "start": 4.342,
+          "end": 5.224
         },
         {
           "text": "C",
-          "start": 5.631,
-          "end": 6.014
+          "start": 5.666,
+          "end": 6.049
         },
         {
           "text": "—",
-          "start": 6.165,
-          "end": 6.235
+          "start": 6.223,
+          "end": 6.281
         },
         {
-          "text": "«Властелин",
-          "start": 6.385,
-          "end": 7.245
+          "text": "«Реквием",
+          "start": 6.606,
+          "end": 7.407
         },
         {
-          "text": "колец:",
-          "start": 7.303,
-          "end": 8.022
+          "text": "по",
+          "start": 7.477,
+          "end": 7.57
         },
         {
-          "text": "Возвращение",
-          "start": 8.139,
-          "end": 9.114
-        },
-        {
-          "text": "короля».",
-          "start": 9.207,
-          "end": 10.124
+          "text": "мечте».",
+          "start": 7.616,
+          "end": 8.545
         }
       ]
     },
@@ -13342,65 +13592,95 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R15.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "51fcf805bc51ad8d6d11e2998306b4038840fd8c2fbe551f2093c911b182d28f",
-      "duration": 6.9195,
-      "audioAssetId": "audio:ny.51fcf805bc51ad8d6d11e299",
-      "audioTextHash": "51fcf805bc51ad8d6d11e2998306b4038840fd8c2fbe551f2093c911b182d28f",
+      "textHash": "d0d01a74b18e79c14217a3a760b4b26f2d0673a5286a97e03c41f002512a70e9",
+      "duration": 7.3839,
+      "audioAssetId": "audio:ny.d0d01a74b18e79c14217a3a7",
+      "audioTextHash": "d0d01a74b18e79c14217a3a760b4b26f2d0673a5286a97e03c41f002512a70e9",
       "words": [
         {
-          "text": "Три",
+          "text": "В",
           "start": 0,
-          "end": 0.279
+          "end": 0.093
         },
         {
-          "text": "недели",
-          "start": 0.348,
-          "end": 0.836
+          "text": "понедельник",
+          "start": 0.174,
+          "end": 0.871
         },
         {
-          "text": "перебирали",
-          "start": 0.882,
-          "end": 1.44
+          "text": "это",
+          "start": 0.929,
+          "end": 1.022
         },
         {
-          "text": "шрифты.",
-          "start": 1.498,
-          "end": 2.183
+          "text": "был",
+          "start": 1.057,
+          "end": 1.184
         },
         {
-          "text": "На",
-          "start": 2.392,
-          "end": 2.519
+          "text": "красивый",
+          "start": 1.231,
+          "end": 1.707
         },
         {
-          "text": "рассвете",
-          "start": 2.566,
-          "end": 3.146
+          "text": "концепт.",
+          "start": 1.776,
+          "end": 2.473
         },
         {
-          "text": "четвёртой",
-          "start": 3.204,
-          "end": 3.796
+          "text": "К",
+          "start": 2.682,
+          "end": 2.728
         },
         {
-          "text": "недели",
-          "start": 3.843,
-          "end": 4.342
+          "text": "пятнице",
+          "start": 2.81,
+          "end": 3.367
         },
         {
-          "text": "торжественно",
-          "start": 4.412,
-          "end": 5.248
+          "text": "осталась",
+          "start": 3.39,
+          "end": 3.82
         },
         {
-          "text": "вернулся",
-          "start": 5.283,
-          "end": 5.909
+          "text": "только",
+          "start": 3.866,
+          "end": 4.133
         },
         {
-          "text": "первый.",
-          "start": 6.002,
-          "end": 6.92
+          "text": "тревожная",
+          "start": 4.168,
+          "end": 4.667
+        },
+        {
+          "text": "музыка",
+          "start": 4.714,
+          "end": 5.213
+        },
+        {
+          "text": "и",
+          "start": 5.329,
+          "end": 5.41
+        },
+        {
+          "text": "пустой",
+          "start": 5.468,
+          "end": 5.898
+        },
+        {
+          "text": "взгляд",
+          "start": 5.944,
+          "end": 6.327
+        },
+        {
+          "text": "в",
+          "start": 6.374,
+          "end": 6.397
+        },
+        {
+          "text": "монитор.",
+          "start": 6.49,
+          "end": 7.384
         }
       ]
     },
@@ -13497,76 +13777,76 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R16.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "5ec74095f570115f1c2b19349df244b3ab7f88bac11fd6820f355e9ce5f99dd5",
-      "subtitleText": "A: Терпеливо. B: Тегаю ещё раз. C: Иду сам делать.",
-      "duration": 5.8979,
-      "audioAssetId": "audio:ny.5ec74095f570115f1c2b1934",
-      "audioTextHash": "5ec74095f570115f1c2b19349df244b3ab7f88bac11fd6820f355e9ce5f99dd5",
+      "textHash": "a1118369a4066c350b3f886ee3cddc79dec49d059db591089437866895f64a41",
+      "subtitleText": "A: Терпеливо. B: Тегаю ещё раз. C: Отправляю почтового голубя.",
+      "duration": 6.7802,
+      "audioAssetId": "audio:ny.a1118369a4066c350b3f886e",
+      "audioTextHash": "a1118369a4066c350b3f886ee3cddc79dec49d059db591089437866895f64a41",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.244
+          "end": 0.337
         },
         {
           "text": "—",
-          "start": 0.395,
-          "end": 0.464
+          "start": 0.453,
+          "end": 0.534
         },
         {
           "text": "Терпеливо.",
-          "start": 0.58,
-          "end": 1.486
+          "start": 0.743,
+          "end": 1.66
         },
         {
           "text": "B",
-          "start": 1.695,
-          "end": 1.985
+          "start": 1.904,
+          "end": 2.078
         },
         {
           "text": "—",
           "start": 2.101,
-          "end": 2.159
+          "end": 2.148
         },
         {
           "text": "Тегаю",
-          "start": 2.31,
-          "end": 2.763
+          "start": 2.171,
+          "end": 2.612
         },
         {
           "text": "ещё",
-          "start": 2.844,
-          "end": 3.146
+          "start": 2.705,
+          "end": 3.088
         },
         {
           "text": "раз.",
-          "start": 3.216,
-          "end": 3.622
+          "start": 3.17,
+          "end": 3.599
         },
         {
           "text": "C",
-          "start": 3.947,
+          "start": 3.924,
           "end": 4.284
         },
         {
           "text": "—",
-          "start": 4.4,
-          "end": 4.447
+          "start": 4.458,
+          "end": 4.574
         },
         {
-          "text": "Иду",
-          "start": 4.563,
-          "end": 4.853
+          "text": "Отправляю",
+          "start": 4.69,
+          "end": 5.248
         },
         {
-          "text": "сам",
-          "start": 4.923,
-          "end": 5.097
+          "text": "почтового",
+          "start": 5.329,
+          "end": 5.863
         },
         {
-          "text": "делать.",
-          "start": 5.155,
-          "end": 5.898
+          "text": "голубя.",
+          "start": 5.921,
+          "end": 6.78
         }
       ]
     },
@@ -13723,90 +14003,100 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R16.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "126553953a08c3fc9eb39e136b07e01b8396cff68ac9566bd85ee2dc47eb5f95",
-      "duration": 8.4985,
-      "audioAssetId": "audio:ny.126553953a08c3fc9eb39e13",
-      "audioTextHash": "126553953a08c3fc9eb39e136b07e01b8396cff68ac9566bd85ee2dc47eb5f95",
+      "textHash": "97342b5ccb08f66fb34f59e86d117fc1fe0dae31a716a2308bd45d9e7b400a71",
+      "duration": 6.3623,
+      "audioAssetId": "audio:ny.97342b5ccb08f66fb34f59e8",
+      "audioTextHash": "97342b5ccb08f66fb34f59e86d117fc1fe0dae31a716a2308bd45d9e7b400a71",
       "words": [
         {
-          "text": "Три",
+          "text": "Птица",
           "start": 0,
-          "end": 0.255
+          "end": 0.499
         },
         {
-          "text": "часа",
-          "start": 0.348,
-          "end": 0.662
+          "text": "долетает",
+          "start": 0.546,
+          "end": 1.022
         },
         {
-          "text": "потели,",
-          "start": 0.708,
-          "end": 1.324
+          "text": "за",
+          "start": 1.08,
+          "end": 1.207
         },
         {
-          "text": "выложили",
-          "start": 1.533,
-          "end": 1.985
+          "text": "два",
+          "start": 1.242,
+          "end": 1.463
         },
         {
-          "text": "готовое.",
-          "start": 2.032,
-          "end": 2.717
+          "text": "дня.",
+          "start": 1.486,
+          "end": 1.974
         },
         {
-          "text": "И",
-          "start": 3.042,
-          "end": 3.123
+          "text": "Это",
+          "start": 2.183,
+          "end": 2.392
         },
         {
-          "text": "тут",
-          "start": 3.204,
-          "end": 3.379
+          "text": "всё",
+          "start": 2.426,
+          "end": 2.566
         },
         {
-          "text": "ответ:",
-          "start": 3.448,
-          "end": 3.762
+          "text": "равно",
+          "start": 2.624,
+          "end": 2.868
         },
         {
-          "text": "«Не",
-          "start": 3.971,
-          "end": 4.354
+          "text": "в",
+          "start": 2.914,
+          "end": 2.949
         },
         {
-          "text": "надо,",
-          "start": 4.423,
-          "end": 4.69
+          "text": "три",
+          "start": 3.03,
+          "end": 3.193
         },
         {
-          "text": "я",
-          "start": 4.737,
-          "end": 4.807
+          "text": "раза",
+          "start": 3.251,
+          "end": 3.518
         },
         {
-          "text": "сделал».",
-          "start": 4.853,
-          "end": 5.526
+          "text": "быстрее,",
+          "start": 3.576,
+          "end": 4.226
         },
         {
-          "text": "Зато,",
-          "start": 5.968,
-          "end": 6.432
+          "text": "чем",
+          "start": 4.272,
+          "end": 4.493
         },
         {
-          "text": "блядь,",
-          "start": 6.467,
-          "end": 6.769
+          "text": "ответ",
+          "start": 4.563,
+          "end": 4.818
         },
         {
-          "text": "проявили",
-          "start": 6.792,
-          "end": 7.256
+          "text": "от",
+          "start": 4.888,
+          "end": 4.934
         },
         {
-          "text": "инициативу.",
-          "start": 7.279,
-          "end": 8.499
+          "text": "клиента",
+          "start": 4.992,
+          "end": 5.433
+        },
+        {
+          "text": "в",
+          "start": 5.468,
+          "end": 5.515
+        },
+        {
+          "text": "треде.",
+          "start": 5.573,
+          "end": 6.362
         }
       ]
     },
@@ -13893,71 +14183,71 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R17.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "d35d21c90f75d920aceda29b86517dbcf16b56d6ee50df70118c7ad450170171",
-      "subtitleText": "A: Леонардо ДиКаприо. B: Киану Ривз. C: Андрей Мягков.",
-      "duration": 6.548,
-      "audioAssetId": "audio:ny.d35d21c90f75d920aceda29b",
-      "audioTextHash": "d35d21c90f75d920aceda29b86517dbcf16b56d6ee50df70118c7ad450170171",
+      "textHash": "f3946f0f9c3fdff03e54f5b5c5bb069105964cd77bc06ada527d0bbd8219d252",
+      "subtitleText": "A: Леонардо ДиКаприо. B: Киану Ривз. C: Александр Невский.",
+      "duration": 6.8267,
+      "audioAssetId": "audio:ny.f3946f0f9c3fdff03e54f5b5",
+      "audioTextHash": "f3946f0f9c3fdff03e54f5b5c5bb069105964cd77bc06ada527d0bbd8219d252",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.232
+          "end": 0.279
         },
         {
           "text": "—",
-          "start": 0.255,
-          "end": 0.406
+          "start": 0.395,
+          "end": 0.453
         },
         {
           "text": "Леонардо",
-          "start": 0.615,
-          "end": 1.265
+          "start": 0.662,
+          "end": 1.231
         },
         {
           "text": "ДиКаприо.",
-          "start": 1.312,
-          "end": 2.101
+          "start": 1.277,
+          "end": 2.078
         },
         {
           "text": "B",
-          "start": 2.485,
-          "end": 2.81
+          "start": 2.519,
+          "end": 2.856
         },
         {
           "text": "—",
-          "start": 2.902,
-          "end": 2.972
+          "start": 2.949,
+          "end": 3.077
         },
         {
           "text": "Киану",
-          "start": 3.123,
-          "end": 3.646
+          "start": 3.193,
+          "end": 3.657
         },
         {
           "text": "Ривз.",
           "start": 3.704,
-          "end": 4.168
+          "end": 4.272
         },
         {
           "text": "C",
-          "start": 4.493,
-          "end": 4.876
+          "start": 4.656,
+          "end": 5.016
         },
         {
           "text": "—",
-          "start": 4.992,
-          "end": 5.074
+          "start": 5.132,
+          "end": 5.248
         },
         {
-          "text": "Андрей",
-          "start": 5.19,
-          "end": 5.619
+          "text": "Александр",
+          "start": 5.364,
+          "end": 5.944
         },
         {
-          "text": "Мягков.",
-          "start": 5.689,
-          "end": 6.548
+          "text": "Невский.",
+          "start": 6.026,
+          "end": 6.827
         }
       ]
     },
@@ -14149,75 +14439,65 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R17.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "e7ca96bf750421f458b2928cf32b3c9041df4850f697820abd5538e09a824366",
-      "duration": 6.5945,
-      "audioAssetId": "audio:ny.e7ca96bf750421f458b2928c",
-      "audioTextHash": "e7ca96bf750421f458b2928cf32b3c9041df4850f697820abd5538e09a824366",
+      "textHash": "bab5593fcf6365bdafed34765f844c4750c8f2313464185515230d5b2173cb96",
+      "duration": 6.7802,
+      "audioAssetId": "audio:ny.bab5593fcf6365bdafed3476",
+      "audioTextHash": "bab5593fcf6365bdafed34765f844c4750c8f2313464185515230d5b2173cb96",
       "words": [
         {
-          "text": "Проснуться",
+          "text": "Бюджет",
           "start": 0,
-          "end": 0.604
+          "end": 0.546
+        },
+        {
+          "text": "освоен,",
+          "start": 0.627,
+          "end": 1.231
+        },
+        {
+          "text": "бицепс",
+          "start": 1.347,
+          "end": 1.834
         },
         {
           "text": "в",
-          "start": 0.65,
-          "end": 0.673
+          "start": 1.869,
+          "end": 1.904
         },
         {
-          "text": "чужом",
-          "start": 0.72,
-          "end": 1.045
+          "text": "кадре,",
+          "start": 1.985,
+          "end": 2.508
         },
         {
-          "text": "проекте",
-          "start": 1.103,
-          "end": 1.695
+          "text": "критики",
+          "start": 2.589,
+          "end": 3.111
         },
         {
-          "text": "и",
-          "start": 1.811,
-          "end": 1.927
+          "text": "в",
+          "start": 3.158,
+          "end": 3.193
         },
         {
-          "text": "возмущённо",
-          "start": 1.997,
-          "end": 2.763
+          "text": "шоке.",
+          "start": 3.262,
+          "end": 3.901
         },
         {
-          "text": "спросить,",
-          "start": 2.798,
-          "end": 3.262
+          "text": "Абсолютли",
+          "start": 4.11,
+          "end": 4.888
         },
         {
-          "text": "кто",
-          "start": 3.286,
-          "end": 3.46
+          "text": "заслуженная",
+          "start": 4.946,
+          "end": 5.608
         },
         {
-          "text": "это",
-          "start": 3.553,
-          "end": 3.657
-        },
-        {
-          "text": "всё",
-          "start": 3.692,
-          "end": 3.843
-        },
-        {
-          "text": "нагородил.",
-          "start": 3.913,
-          "end": 4.621
-        },
-        {
-          "text": "Настоящая",
-          "start": 4.737,
-          "end": 5.619
-        },
-        {
-          "text": "школа.",
-          "start": 5.712,
-          "end": 6.594
+          "text": "статуэтка.",
+          "start": 5.654,
+          "end": 6.78
         }
       ]
     },
@@ -14359,71 +14639,71 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R18.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "601cf6866126438726b571c6872c49997aafecf384585225cf0e7dbe0f8b6e68",
-      "subtitleText": "A: Энтони Хопкинс. B: Гэри Олдман. C: Киану Ривз.",
-      "duration": 5.5728,
-      "audioAssetId": "audio:ny.601cf6866126438726b571c6",
-      "audioTextHash": "601cf6866126438726b571c6872c49997aafecf384585225cf0e7dbe0f8b6e68",
+      "textHash": "bf704ac24c84251b8ba045f132b73cf9bef47e18534cc6a776a1de2596094f6a",
+      "subtitleText": "A: Энтони Хопкинс. B: Гэри Олдман. C: Дэнни ДеВито.",
+      "duration": 6.2694,
+      "audioAssetId": "audio:ny.bf704ac24c84251b8ba045f1",
+      "audioTextHash": "bf704ac24c84251b8ba045f132b73cf9bef47e18534cc6a776a1de2596094f6a",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.267
+          "end": 0.36
         },
         {
           "text": "—",
-          "start": 0.325,
-          "end": 0.418
+          "start": 0.441,
+          "end": 0.569
         },
         {
           "text": "Энтони",
-          "start": 0.534,
-          "end": 0.929
+          "start": 0.743,
+          "end": 1.149
         },
         {
           "text": "Хопкинс.",
-          "start": 0.998,
-          "end": 1.591
+          "start": 1.207,
+          "end": 1.834
         },
         {
           "text": "B",
-          "start": 1.741,
-          "end": 2.043
+          "start": 1.985,
+          "end": 2.287
         },
         {
           "text": "—",
-          "start": 2.101,
-          "end": 2.159
+          "start": 2.38,
+          "end": 2.473
         },
         {
           "text": "Гэри",
-          "start": 2.31,
-          "end": 2.635
+          "start": 2.647,
+          "end": 2.984
         },
         {
           "text": "Олдман.",
-          "start": 2.752,
-          "end": 3.367
+          "start": 3.1,
+          "end": 3.738
         },
         {
           "text": "C",
-          "start": 3.518,
-          "end": 3.913
+          "start": 4.18,
+          "end": 4.551
         },
         {
           "text": "—",
-          "start": 4.029,
-          "end": 4.087
+          "start": 4.667,
+          "end": 4.714
         },
         {
-          "text": "Киану",
-          "start": 4.203,
-          "end": 4.783
+          "text": "Дэнни",
+          "start": 4.923,
+          "end": 5.294
         },
         {
-          "text": "Ривз.",
-          "start": 4.841,
-          "end": 5.573
+          "text": "ДеВито.",
+          "start": 5.364,
+          "end": 6.269
         }
       ]
     },
@@ -14600,75 +14880,90 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R18.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "4e80ee4c2c0f560b2da2390e189f9050ff82ac9073b7236a321d7cbcd4da9aad",
-      "duration": 6.3623,
-      "audioAssetId": "audio:ny.4e80ee4c2c0f560b2da2390e",
-      "audioTextHash": "4e80ee4c2c0f560b2da2390e189f9050ff82ac9073b7236a321d7cbcd4da9aad",
+      "textHash": "57c9f8f2eebbef5e3ead68cb37aa5756735d11ee77fd8bf4e0ded94ea73145d2",
+      "duration": 9.1022,
+      "audioAssetId": "audio:ny.57c9f8f2eebbef5e3ead68cb",
+      "audioTextHash": "57c9f8f2eebbef5e3ead68cb37aa5756735d11ee77fd8bf4e0ded94ea73145d2",
       "words": [
         {
-          "text": "Киану",
+          "text": "Невысокий,",
           "start": 0,
-          "end": 0.441
+          "end": 0.94
         },
         {
-          "text": "согласился",
-          "start": 0.488,
-          "end": 1.103
-        },
-        {
-          "text": "сам",
-          "start": 1.161,
-          "end": 1.405
-        },
-        {
-          "text": "драться,",
-          "start": 1.474,
-          "end": 2.043
-        },
-        {
-          "text": "гореть",
-          "start": 2.136,
-          "end": 2.601
+          "text": "яростный",
+          "start": 1.149,
+          "end": 1.823
         },
         {
           "text": "и",
-          "start": 2.67,
-          "end": 2.717
+          "start": 1.974,
+          "end": 2.067
         },
         {
-          "text": "падать",
-          "start": 2.798,
-          "end": 3.158
+          "text": "постоянно",
+          "start": 2.136,
+          "end": 2.891
         },
         {
-          "text": "с",
-          "start": 3.204,
-          "end": 3.228
+          "text": "орёт",
+          "start": 2.961,
+          "end": 3.32
         },
         {
-          "text": "крыши.",
-          "start": 3.297,
-          "end": 3.994
+          "text": "на",
+          "start": 3.379,
+          "end": 3.448
         },
         {
-          "text": "На",
-          "start": 4.203,
-          "end": 4.389
+          "text": "подчинённых.",
+          "start": 3.506,
+          "end": 4.481
         },
         {
-          "text": "дейлики",
-          "start": 4.458,
-          "end": 4.899
+          "text": "Блядь,",
+          "start": 5.178,
+          "end": 5.735
         },
         {
-          "text": "попросил",
-          "start": 4.946,
-          "end": 5.387
+          "text": "да",
+          "start": 5.77,
+          "end": 5.886
         },
         {
-          "text": "дублёра.",
-          "start": 5.445,
-          "end": 6.362
+          "text": "вы",
+          "start": 5.933,
+          "end": 6.026
+        },
+        {
+          "text": "меня",
+          "start": 6.072,
+          "end": 6.258
+        },
+        {
+          "text": "даже",
+          "start": 6.316,
+          "end": 6.56
+        },
+        {
+          "text": "не",
+          "start": 6.629,
+          "end": 6.722
+        },
+        {
+          "text": "обидели,",
+          "start": 6.769,
+          "end": 7.477
+        },
+        {
+          "text": "это",
+          "start": 7.686,
+          "end": 7.906
+        },
+        {
+          "text": "комплимент.",
+          "start": 7.964,
+          "end": 9.102
         }
       ]
     },
@@ -14805,66 +15100,61 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R19.ВАРИАНТЫ",
       "speakerId": "lord",
-      "textHash": "5d94a959c4c8df6a9c283380eec892027147f0a7790373fde95105ab0a97869b",
-      "subtitleText": "A: «Оппенгеймер». B: «Барби». C: «Однажды в Голливуде».",
-      "duration": 8.4985,
-      "audioAssetId": "audio:ny.5d94a959c4c8df6a9c283380",
-      "audioTextHash": "5d94a959c4c8df6a9c283380eec892027147f0a7790373fde95105ab0a97869b",
+      "textHash": "b5e9eed0681d8c58a5967f39868694fbdd0bd2e0b7cb567e17ba7961906f5044",
+      "subtitleText": "A: «Оппенгеймер». B: «Барби». C: «Смешарики: Начало».",
+      "duration": 7.8483,
+      "audioAssetId": "audio:ny.b5e9eed0681d8c58a5967f39",
+      "audioTextHash": "b5e9eed0681d8c58a5967f39868694fbdd0bd2e0b7cb567e17ba7961906f5044",
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 0.348
+          "end": 0.279
         },
         {
           "text": "—",
-          "start": 0.476,
-          "end": 0.569
+          "start": 0.395,
+          "end": 0.546
         },
         {
           "text": "«Оппенгеймер».",
-          "start": 0.952,
-          "end": 2.136
+          "start": 0.615,
+          "end": 1.765
         },
         {
           "text": "B",
-          "start": 2.833,
-          "end": 3.123
+          "start": 2.368,
+          "end": 2.659
         },
         {
           "text": "—",
-          "start": 3.216,
-          "end": 3.262
+          "start": 2.728,
+          "end": 2.775
         },
         {
           "text": "«Барби».",
-          "start": 3.332,
-          "end": 4.458
+          "start": 2.949,
+          "end": 3.82
         },
         {
           "text": "C",
-          "start": 5.155,
-          "end": 5.538
+          "start": 4.516,
+          "end": 4.876
         },
         {
           "text": "—",
-          "start": 5.689,
-          "end": 5.747
+          "start": 4.957,
+          "end": 5.004
         },
         {
-          "text": "«Однажды",
-          "start": 5.956,
-          "end": 6.931
+          "text": "«Смешарики:",
+          "start": 5.155,
+          "end": 6.467
         },
         {
-          "text": "в",
-          "start": 7.175,
-          "end": 7.233
-        },
-        {
-          "text": "Голливуде».",
-          "start": 7.361,
-          "end": 8.499
+          "text": "Начало».",
+          "start": 6.676,
+          "end": 7.848
         }
       ]
     },
@@ -15096,80 +15386,85 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "R19.ГРУППА.C",
       "speakerId": "lord",
-      "textHash": "8cc43a8286a6d1b172d11b4d7ddb498dcf599cead3515b515df765b8cf9fc509",
-      "duration": 6.548,
-      "audioAssetId": "audio:ny.8cc43a8286a6d1b172d11b4d",
-      "audioTextHash": "8cc43a8286a6d1b172d11b4d7ddb498dcf599cead3515b515df765b8cf9fc509",
+      "textHash": "00409ddd2e1006bccc6eef97615d4ac5d101083c5c246556c2ec9da7db2f8b12",
+      "duration": 8.7307,
+      "audioAssetId": "audio:ny.00409ddd2e1006bccc6eef97",
+      "audioTextHash": "00409ddd2e1006bccc6eef97615d4ac5d101083c5c246556c2ec9da7db2f8b12",
       "words": [
         {
-          "text": "Для",
+          "text": "Всё",
           "start": 0,
-          "end": 0.232
+          "end": 0.209
         },
         {
-          "text": "годового",
-          "start": 0.29,
-          "end": 0.743
+          "text": "кругленькое,",
+          "start": 0.302,
+          "end": 1.207
         },
         {
-          "text": "отчёта",
-          "start": 0.778,
-          "end": 1.37
-        },
-        {
-          "text": "вы",
-          "start": 1.486,
-          "end": 1.672
-        },
-        {
-          "text": "сняли",
-          "start": 1.718,
-          "end": 2.02
-        },
-        {
-          "text": "альтернативный",
-          "start": 2.055,
-          "end": 2.81
-        },
-        {
-          "text": "финал.",
-          "start": 2.868,
-          "end": 3.413
-        },
-        {
-          "text": "Там",
-          "start": 3.657,
-          "end": 3.878
-        },
-        {
-          "text": "в",
-          "start": 3.924,
-          "end": 3.947
-        },
-        {
-          "text": "шесть",
-          "start": 4.017,
-          "end": 4.331
-        },
-        {
-          "text": "вечера",
-          "start": 4.4,
-          "end": 4.876
+          "text": "яркое,",
+          "start": 1.416,
+          "end": 2.159
         },
         {
           "text": "все",
-          "start": 4.946,
-          "end": 5.19
+          "start": 2.287,
+          "end": 2.589
         },
         {
-          "text": "уходят",
-          "start": 5.259,
-          "end": 5.677
+          "text": "куда-то",
+          "start": 2.659,
+          "end": 2.995
         },
         {
-          "text": "домой.",
-          "start": 5.712,
-          "end": 6.548
+          "text": "бегут,",
+          "start": 3.053,
+          "end": 3.646
+        },
+        {
+          "text": "постоянно",
+          "start": 3.727,
+          "end": 4.377
+        },
+        {
+          "text": "что-то",
+          "start": 4.423,
+          "end": 4.69
+        },
+        {
+          "text": "взрывается,",
+          "start": 4.737,
+          "end": 5.782
+        },
+        {
+          "text": "но",
+          "start": 5.991,
+          "end": 6.153
+        },
+        {
+          "text": "к",
+          "start": 6.188,
+          "end": 6.211
+        },
+        {
+          "text": "финалу",
+          "start": 6.269,
+          "end": 6.676
+        },
+        {
+          "text": "серии",
+          "start": 6.745,
+          "end": 7.175
+        },
+        {
+          "text": "как-то",
+          "start": 7.291,
+          "end": 7.674
+        },
+        {
+          "text": "выжили.",
+          "start": 7.744,
+          "end": 8.731
         }
       ]
     },
@@ -42411,40 +42706,50 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "OSCAR.NY-PERSONAL-8.1",
       "speakerId": "lord",
-      "duration": 2.8328,
-      "textHash": "1340c85a093ef94975f0c73dea9d3b646fd858afe12276174387548941c84754",
-      "audioAssetId": "audio:ny.1340c85a093ef94975f0c73d",
-      "audioTextHash": "1340c85a093ef94975f0c73dea9d3b646fd858afe12276174387548941c84754",
+      "duration": 3.901,
+      "textHash": "161c390e47fec36f3b056c37b0900d724af47234fc4c3a0063fddfce844c1c0f",
+      "audioAssetId": "audio:ny.161c390e47fec36f3b056c37",
+      "audioTextHash": "161c390e47fec36f3b056c37b0900d724af47234fc4c3a0063fddfce844c1c0f",
       "words": [
         {
           "text": "Эдик,",
           "start": 0,
-          "end": 0.488
+          "end": 0.522
         },
         {
           "text": "тебе",
-          "start": 0.557,
-          "end": 0.813
+          "start": 0.604,
+          "end": 0.859
         },
         {
           "text": "нужно",
-          "start": 0.848,
-          "end": 1.115
+          "start": 0.882,
+          "end": 1.138
         },
         {
           "text": "просто",
-          "start": 1.161,
-          "end": 1.486
+          "start": 1.184,
+          "end": 1.474
         },
         {
           "text": "нарисовать",
-          "start": 1.533,
-          "end": 2.043
+          "start": 1.521,
+          "end": 2.055
         },
         {
-          "text": "домик.",
-          "start": 2.067,
-          "end": 2.833
+          "text": "одну",
+          "start": 2.113,
+          "end": 2.31
+        },
+        {
+          "text": "простую",
+          "start": 2.357,
+          "end": 2.775
+        },
+        {
+          "text": "картинку.",
+          "start": 2.844,
+          "end": 3.901
         }
       ]
     },
@@ -46199,7 +46504,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R1.ГРУППА.B",
         "R1.ГРУППА.C"
       ],
-      "duration": 55.8208
+      "duration": 58.3286
     },
     {
       "id": "NY-R2-HAND",
@@ -46220,7 +46525,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R2.ГРУППА.B",
         "R2.ГРУППА.C"
       ],
-      "duration": 36.6875
+      "duration": 36.2696
     },
     {
       "id": "NY-R3-HAND",
@@ -46262,7 +46567,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R4.ГРУППА.B",
         "R4.ГРУППА.C"
       ],
-      "duration": 32.9259
+      "duration": 35.572900000000004
     },
     {
       "id": "NY-R4-STORY",
@@ -46292,7 +46597,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R5.ГРУППА.B",
         "R5.ГРУППА.C"
       ],
-      "duration": 25.5884
+      "duration": 24.6595
     },
     {
       "id": "NY-R6-HAND",
@@ -46313,7 +46618,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R6.ГРУППА.B",
         "R6.ГРУППА.C"
       ],
-      "duration": 33.761900000000004
+      "duration": 31.3471
     },
     {
       "id": "NY-R7-HAND",
@@ -46334,7 +46639,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R7.ГРУППА.B",
         "R7.ГРУППА.C"
       ],
-      "duration": 36.9661
+      "duration": 38.5451
     },
     {
       "id": "NY-R8-HAND",
@@ -46355,7 +46660,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R8.ГРУППА.B",
         "R8.ГРУППА.C"
       ],
-      "duration": 34.319100000000006
+      "duration": 32.415
     },
     {
       "id": "NY-R8-STORY",
@@ -46364,7 +46669,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceIds": [
         "R8.ИСТОРИЯ"
       ],
-      "duration": 20.3407
+      "duration": 19.0404
     },
     {
       "id": "NY-R9-HAND",
@@ -46389,7 +46694,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R9.ГРУППА.B",
         "R9.ГРУППА.C"
       ],
-      "duration": 63.3181
+      "duration": 64.29340000000002
     },
     {
       "id": "NY-R10-HAND",
@@ -46456,7 +46761,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R12.ГРУППА.B",
         "R12.ГРУППА.C"
       ],
-      "duration": 37.4306
+      "duration": 41.563900000000004
     },
     {
       "id": "NY-R13-HAND",
@@ -46477,7 +46782,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R13.ГРУППА.B",
         "R13.ГРУППА.C"
       ],
-      "duration": 39.0559
+      "duration": 43.374700000000004
     },
     {
       "id": "NY-R13-STORY",
@@ -46507,7 +46812,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R14.ГРУППА.B",
         "R14.ГРУППА.C"
       ],
-      "duration": 34.6906
+      "duration": 36.409000000000006
     },
     {
       "id": "NY-R15-HAND",
@@ -46528,7 +46833,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R15.ГРУППА.B",
         "R15.ГРУППА.C"
       ],
-      "duration": 37.662800000000004
+      "duration": 36.5482
     },
     {
       "id": "NY-R16-HAND",
@@ -46549,7 +46854,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R16.ГРУППА.B",
         "R16.ГРУППА.C"
       ],
-      "duration": 33.5761
+      "duration": 32.322199999999995
     },
     {
       "id": "NY-R17-HAND",
@@ -46570,7 +46875,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R17.ГРУППА.B",
         "R17.ГРУППА.C"
       ],
-      "duration": 34.0406
+      "duration": 34.505
     },
     {
       "id": "NY-R18-HAND",
@@ -46591,7 +46896,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R18.ГРУППА.B",
         "R18.ГРУППА.C"
       ],
-      "duration": 35.9445
+      "duration": 39.381
     },
     {
       "id": "NY-R19-HAND",
@@ -46612,7 +46917,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R19.ГРУППА.B",
         "R19.ГРУППА.C"
       ],
-      "duration": 43.932100000000005
+      "duration": 45.4646
     },
     {
       "id": "NY-R20-HAND",
@@ -47550,7 +47855,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "OSCAR.NY-PERSONAL-8.3",
         "OSCAR.NY-PERSONAL-8.4"
       ],
-      "duration": 20.2513
+      "duration": 21.319499999999998
     },
     {
       "id": "NY-PERSONAL-9",
@@ -47804,8 +48109,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 26.9816
       },
-      "duration": 6.0372,
-      "assetId": "audio:ny.efbd6cd01b9483137ce6e165"
+      "duration": 7.8948,
+      "assetId": "audio:ny.0426cb88527bda4b3497ed4a"
     },
     {
       "id": "ny.subtitle.R1.ВАРИАНТЫ",
@@ -47834,7 +48139,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R1.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 33.0188
+        "offset": 34.876400000000004
       },
       "duration": 8.0341,
       "assetId": "audio:ny.ce55f3137b4d17c4b3318065"
@@ -47866,7 +48171,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R1.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 41.0529
+        "offset": 42.910500000000006
       },
       "duration": 7.9877,
       "assetId": "audio:ny.c53e7b4c48bd9c5be90f3549"
@@ -47898,10 +48203,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R1.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 49.0406
+        "offset": 50.8982
       },
-      "duration": 6.7802,
-      "assetId": "audio:ny.ceccf3f0b5b8da9c40ac799f"
+      "duration": 7.4304,
+      "assetId": "audio:ny.81f026a1d5a6373313f4557f"
     },
     {
       "id": "ny.subtitle.R1.ГРУППА.C",
@@ -47932,7 +48237,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 56.8208
+      "duration": 59.3286
     },
     {
       "id": "ny.music.NY-R1-GAME",
@@ -48129,8 +48434,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 8.4985
       },
-      "duration": 7.8948,
-      "assetId": "audio:ny.3bce03399a6731fc0707b9e5"
+      "duration": 8.2663,
+      "assetId": "audio:ny.e7eb9c2ea0e6a550a9a7fa4c"
     },
     {
       "id": "ny.subtitle.R2.ВАРИАНТЫ",
@@ -48159,7 +48464,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R2.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 16.3933
+        "offset": 16.7648
       },
       "duration": 7.709,
       "assetId": "audio:ny.db0d7ff6db74257dea2c9e2d"
@@ -48191,7 +48496,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R2.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 24.1023
+        "offset": 24.4738
       },
       "duration": 6.7338,
       "assetId": "audio:ny.3670a8e646fcda0bf8ca21a8"
@@ -48223,10 +48528,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R2.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 30.8361
+        "offset": 31.2076
       },
-      "duration": 5.8514,
-      "assetId": "audio:ny.5faad01d1ed65d4dc241a2da"
+      "duration": 5.062,
+      "assetId": "audio:ny.dc5cfc42f0010fe6315326d3"
     },
     {
       "id": "ny.subtitle.R2.ГРУППА.C",
@@ -48257,7 +48562,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 37.6875
+      "duration": 37.2696
     },
     {
       "id": "ny.music.NY-R2-GAME",
@@ -48780,7 +49085,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "offset": 7.0123999999999995
       },
       "duration": 6.8731,
-      "assetId": "audio:ny.df3af3eddbd522663a3932d0"
+      "assetId": "audio:ny.bca1ab1dac636190a54bc1a9"
     },
     {
       "id": "ny.subtitle.R4.ВАРИАНТЫ",
@@ -48875,8 +49180,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 26.7958
       },
-      "duration": 6.1301,
-      "assetId": "audio:ny.24a16202d22f7053d42bbf3e"
+      "duration": 8.7771,
+      "assetId": "audio:ny.3a264733e1748b8d9499718b"
     },
     {
       "id": "ny.subtitle.R4.ГРУППА.C",
@@ -48975,7 +49280,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 33.9259
+      "duration": 36.572900000000004
     },
     {
       "id": "ny.music.NY-R4-GAME",
@@ -49172,8 +49477,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 3.9474
       },
-      "duration": 5.5728,
-      "assetId": "audio:ny.37b9cc754749fd007ff978c3"
+      "duration": 3.9938,
+      "assetId": "audio:ny.2d0a55a4f6d6955d5e5f141b"
     },
     {
       "id": "ny.subtitle.R5.ВАРИАНТЫ",
@@ -49202,7 +49507,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R5.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 9.520199999999999
+        "offset": 7.9412
       },
       "duration": 4.4582,
       "assetId": "audio:ny.1708132b6567824371104703"
@@ -49234,7 +49539,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R5.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 13.978399999999999
+        "offset": 12.3994
       },
       "duration": 5.805,
       "assetId": "audio:ny.f8d787e8184a278daf8c38fc"
@@ -49266,10 +49571,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R5.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 19.7834
+        "offset": 18.2044
       },
-      "duration": 5.805,
-      "assetId": "audio:ny.082ea70e2a49bf0de788455f"
+      "duration": 6.4551,
+      "assetId": "audio:ny.c9713be7a296dd225e01b5a9"
     },
     {
       "id": "ny.subtitle.R5.ГРУППА.C",
@@ -49300,7 +49605,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 26.5884
+      "duration": 25.6595
     },
     {
       "id": "ny.music.NY-R5-GAME",
@@ -49497,8 +49802,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 8.0342
       },
-      "duration": 5.4335,
-      "assetId": "audio:ny.23409e89fb8d4637ee829776"
+      "duration": 5.6657,
+      "assetId": "audio:ny.ec8d53b73592d35c8be150a3"
     },
     {
       "id": "ny.subtitle.R6.ВАРИАНТЫ",
@@ -49527,7 +49832,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R6.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 13.4677
+        "offset": 13.6999
       },
       "duration": 6.6409,
       "assetId": "audio:ny.199305efec41bc139c409369"
@@ -49559,7 +49864,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R6.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 20.108600000000003
+        "offset": 20.3408
       },
       "duration": 5.1084,
       "assetId": "audio:ny.28a6677d379ae6d51a9c5fad"
@@ -49591,10 +49896,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R6.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 25.217000000000002
+        "offset": 25.4492
       },
-      "duration": 8.5449,
-      "assetId": "audio:ny.4302d2cc557dd01f399bc4fd"
+      "duration": 5.8979,
+      "assetId": "audio:ny.08db7bc7bbc6b968e4de68bf"
     },
     {
       "id": "ny.subtitle.R6.ГРУППА.C",
@@ -49625,7 +49930,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 34.761900000000004
+      "duration": 32.3471
     },
     {
       "id": "ny.music.NY-R6-GAME",
@@ -49822,8 +50127,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 8.0341
       },
-      "duration": 8.5449,
-      "assetId": "audio:ny.2d6f276e541e216e393910af"
+      "duration": 9.3809,
+      "assetId": "audio:ny.3ac281823c7495967abfd045"
     },
     {
       "id": "ny.subtitle.R7.ВАРИАНТЫ",
@@ -49852,7 +50157,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R7.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 16.579
+        "offset": 17.415
       },
       "duration": 6.6873,
       "assetId": "audio:ny.c9942ee43d4fa29d93ba37fa"
@@ -49884,7 +50189,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R7.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 23.2663
+        "offset": 24.1023
       },
       "duration": 6.5945,
       "assetId": "audio:ny.d46cea73ab6b088d675ad447"
@@ -49916,10 +50221,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R7.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 29.8608
+        "offset": 30.6968
       },
-      "duration": 7.1053,
-      "assetId": "audio:ny.9b65266bea58a54c2f7d4b13"
+      "duration": 7.8483,
+      "assetId": "audio:ny.55d7af7942ab9628f78dc08f"
     },
     {
       "id": "ny.subtitle.R7.ГРУППА.C",
@@ -49950,7 +50255,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 37.9661
+      "duration": 39.5451
     },
     {
       "id": "ny.music.NY-R7-GAME",
@@ -50147,8 +50452,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 7.2911
       },
-      "duration": 7.0589,
-      "assetId": "audio:ny.9666b809320649e6661a9e77"
+      "duration": 8.3592,
+      "assetId": "audio:ny.ee75e25f74d49a590ca79002"
     },
     {
       "id": "ny.subtitle.R8.ВАРИАНТЫ",
@@ -50177,7 +50482,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R8.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 14.350000000000001
+        "offset": 15.6503
       },
       "duration": 7.8483,
       "assetId": "audio:ny.d0919d939a534f8b42f2373b"
@@ -50209,7 +50514,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R8.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 22.198300000000003
+        "offset": 23.4986
       },
       "duration": 3.6223,
       "assetId": "audio:ny.59c5952b0d29d61b580f6a3c"
@@ -50241,10 +50546,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R8.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 25.820600000000002
+        "offset": 27.1209
       },
-      "duration": 8.4985,
-      "assetId": "audio:ny.583b3154f4458b88288d188f"
+      "duration": 5.2941,
+      "assetId": "audio:ny.84eddf1c54f44cc62d539bbf"
     },
     {
       "id": "ny.subtitle.R8.ГРУППА.C",
@@ -50275,7 +50580,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 21.3407
+      "duration": 20.0404
     },
     {
       "id": "ny.music.NY-R8-STORY",
@@ -50311,8 +50616,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 20.3407,
-      "assetId": "audio:ny.661767f4493b3fd0ee0dac15"
+      "duration": 19.0404,
+      "assetId": "audio:ny.38a9ac834277bd7cce26bce0"
     },
     {
       "id": "ny.subtitle.R8.ИСТОРИЯ",
@@ -50343,7 +50648,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 35.319100000000006
+      "duration": 33.415
     },
     {
       "id": "ny.music.NY-R8-GAME",
@@ -50540,8 +50845,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 39.633799999999994
       },
-      "duration": 3.9474,
-      "assetId": "audio:ny.6c884dcb19c725b4328889fa"
+      "duration": 4.3654,
+      "assetId": "audio:ny.917c60f45d548a0ac48ce572"
     },
     {
       "id": "ny.subtitle.R9.ВАРИАНТЫ",
@@ -50570,7 +50875,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R9.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 43.5812
+        "offset": 43.9992
       },
       "duration": 7.8019,
       "assetId": "audio:ny.1ab777e92d092a5d906ad67d"
@@ -50602,7 +50907,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R9.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 51.3831
+        "offset": 51.801100000000005
       },
       "duration": 5.9907,
       "assetId": "audio:ny.d8a1ddee13373588ea6d937b"
@@ -50634,10 +50939,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R9.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 57.3738
+        "offset": 57.791800000000016
       },
-      "duration": 5.9443,
-      "assetId": "audio:ny.d17454cfebfcc93c45824c4b"
+      "duration": 6.5016,
+      "assetId": "audio:ny.1e8d34f96b8c1a1648b810ed"
     },
     {
       "id": "ny.subtitle.R9.ГРУППА.C",
@@ -50668,7 +50973,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 20.5934
       },
-      "duration": 43.7247
+      "duration": 44.70000000000002
     },
     {
       "id": "ny.music.NY-R9-GAME",
@@ -51481,8 +51786,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 15.8361
       },
-      "duration": 5.6192,
-      "assetId": "audio:ny.75217b06b8632c79125a8524"
+      "duration": 7.2911,
+      "assetId": "audio:ny.c59814e3d01b0d0599fcbdd7"
     },
     {
       "id": "ny.subtitle.R12.ВАРИАНТЫ",
@@ -51511,7 +51816,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R12.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 21.4553
+        "offset": 23.127200000000002
       },
       "duration": 5.387,
       "assetId": "audio:ny.5a003e9f6e3f1b9dabf471f1"
@@ -51543,7 +51848,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R12.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 26.8423
+        "offset": 28.514200000000002
       },
       "duration": 4.8298,
       "assetId": "audio:ny.bb013454b90d40367ffa18af"
@@ -51575,10 +51880,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R12.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 31.6721
+        "offset": 33.344
       },
-      "duration": 5.7585,
-      "assetId": "audio:ny.1f29cfb2d3e239960070eeba"
+      "duration": 8.2199,
+      "assetId": "audio:ny.c2b3c726cd6a6d1189c1cdbb"
     },
     {
       "id": "ny.subtitle.R12.ГРУППА.C",
@@ -51609,7 +51914,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 38.4306
+      "duration": 42.563900000000004
     },
     {
       "id": "ny.music.NY-R12-GAME",
@@ -51806,8 +52111,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 13.9784
       },
-      "duration": 5.805,
-      "assetId": "audio:ny.d70acfd4d3868a3e2c39c729"
+      "duration": 6.6873,
+      "assetId": "audio:ny.0e0ba7c24b35387c71e703b7"
     },
     {
       "id": "ny.subtitle.R13.ВАРИАНТЫ",
@@ -51836,7 +52141,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R13.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 19.7834
+        "offset": 20.6657
       },
       "duration": 7.0124,
       "assetId": "audio:ny.146b762b7d8715c31f964204"
@@ -51868,7 +52173,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R13.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 26.7958
+        "offset": 27.6781
       },
       "duration": 6.4551,
       "assetId": "audio:ny.e5fc5b381a557d74455ade7d"
@@ -51900,10 +52205,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R13.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 33.2509
+        "offset": 34.1332
       },
-      "duration": 5.805,
-      "assetId": "audio:ny.9b295849cb6c655242859171"
+      "duration": 9.2415,
+      "assetId": "audio:ny.41aa080946f8a89c81298573"
     },
     {
       "id": "ny.subtitle.R13.ГРУППА.C",
@@ -52047,7 +52352,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 40.0559
+      "duration": 44.374700000000004
     },
     {
       "id": "ny.music.NY-R13-GAME",
@@ -52244,8 +52549,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 6.919600000000001
       },
-      "duration": 7.9412,
-      "assetId": "audio:ny.f191e6a9d0cfe158656be722"
+      "duration": 8.8236,
+      "assetId": "audio:ny.60ee63f4ea3c07f5d2cbfeee"
     },
     {
       "id": "ny.subtitle.R14.ВАРИАНТЫ",
@@ -52274,7 +52579,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R14.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 14.860800000000001
+        "offset": 15.743200000000002
       },
       "duration": 7.4768,
       "assetId": "audio:ny.1cd59c2d1dcfbda80206b28f"
@@ -52306,7 +52611,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R14.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 22.337600000000002
+        "offset": 23.220000000000002
       },
       "duration": 5.2013,
       "assetId": "audio:ny.c5ba590700aa47ba43ef8ca0"
@@ -52338,10 +52643,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R14.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 27.5389
+        "offset": 28.421300000000002
       },
-      "duration": 7.1517,
-      "assetId": "audio:ny.fe547142b77a68252d9532db"
+      "duration": 7.9877,
+      "assetId": "audio:ny.01e3450d3c45f1ca71c21416"
     },
     {
       "id": "ny.subtitle.R14.ГРУППА.C",
@@ -52372,7 +52677,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 35.6906
+      "duration": 37.409000000000006
     },
     {
       "id": "ny.music.NY-R14-GAME",
@@ -52569,8 +52874,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 8.545
       },
-      "duration": 10.1239,
-      "assetId": "audio:ny.c7e17e98e19157b06bbf5416"
+      "duration": 8.5449,
+      "assetId": "audio:ny.82930d199857b42c9e06141b"
     },
     {
       "id": "ny.subtitle.R15.ВАРИАНТЫ",
@@ -52599,7 +52904,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R15.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 18.6689
+        "offset": 17.0899
       },
       "duration": 5.8979,
       "assetId": "audio:ny.a3f43a6ca89a2767fdb587f8"
@@ -52631,7 +52936,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R15.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 24.5668
+        "offset": 22.9878
       },
       "duration": 6.1765,
       "assetId": "audio:ny.6d6504c5ae72879a6e734bfd"
@@ -52663,10 +52968,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R15.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 30.7433
+        "offset": 29.1643
       },
-      "duration": 6.9195,
-      "assetId": "audio:ny.51fcf805bc51ad8d6d11e299"
+      "duration": 7.3839,
+      "assetId": "audio:ny.d0d01a74b18e79c14217a3a7"
     },
     {
       "id": "ny.subtitle.R15.ГРУППА.C",
@@ -52697,7 +53002,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 38.662800000000004
+      "duration": 37.5482
     },
     {
       "id": "ny.music.NY-R15-GAME",
@@ -52894,8 +53199,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 6.2694
       },
-      "duration": 5.8979,
-      "assetId": "audio:ny.5ec74095f570115f1c2b1934"
+      "duration": 6.7802,
+      "assetId": "audio:ny.a1118369a4066c350b3f886e"
     },
     {
       "id": "ny.subtitle.R16.ВАРИАНТЫ",
@@ -52924,7 +53229,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R16.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 12.167300000000001
+        "offset": 13.0496
       },
       "duration": 6.0836,
       "assetId": "audio:ny.ff60e3c52254c21c35d819da"
@@ -52956,7 +53261,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R16.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 18.2509
+        "offset": 19.1332
       },
       "duration": 6.8267,
       "assetId": "audio:ny.3784603bde62bb07c95c5d9a"
@@ -52988,10 +53293,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R16.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 25.0776
+        "offset": 25.959899999999998
       },
-      "duration": 8.4985,
-      "assetId": "audio:ny.126553953a08c3fc9eb39e13"
+      "duration": 6.3623,
+      "assetId": "audio:ny.97342b5ccb08f66fb34f59e8"
     },
     {
       "id": "ny.subtitle.R16.ГРУППА.C",
@@ -53022,7 +53327,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 34.5761
+      "duration": 33.322199999999995
     },
     {
       "id": "ny.music.NY-R16-GAME",
@@ -53219,8 +53524,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 6.4088
       },
-      "duration": 6.548,
-      "assetId": "audio:ny.d35d21c90f75d920aceda29b"
+      "duration": 6.8267,
+      "assetId": "audio:ny.f3946f0f9c3fdff03e54f5b5"
     },
     {
       "id": "ny.subtitle.R17.ВАРИАНТЫ",
@@ -53249,7 +53554,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R17.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 12.956800000000001
+        "offset": 13.2355
       },
       "duration": 7.5233,
       "assetId": "audio:ny.c42811d54f5370260470145b"
@@ -53281,7 +53586,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R17.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 20.4801
+        "offset": 20.7588
       },
       "duration": 6.966,
       "assetId": "audio:ny.7b6dd15d5dee8b707630b4b6"
@@ -53313,10 +53618,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R17.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 27.4461
+        "offset": 27.724800000000002
       },
-      "duration": 6.5945,
-      "assetId": "audio:ny.e7ca96bf750421f458b2928c"
+      "duration": 6.7802,
+      "assetId": "audio:ny.bab5593fcf6365bdafed3476"
     },
     {
       "id": "ny.subtitle.R17.ГРУППА.C",
@@ -53347,7 +53652,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 35.0406
+      "duration": 35.505
     },
     {
       "id": "ny.music.NY-R17-GAME",
@@ -53544,8 +53849,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 9.9382
       },
-      "duration": 5.5728,
-      "assetId": "audio:ny.601cf6866126438726b571c6"
+      "duration": 6.2694,
+      "assetId": "audio:ny.bf704ac24c84251b8ba045f1"
     },
     {
       "id": "ny.subtitle.R18.ВАРИАНТЫ",
@@ -53574,7 +53879,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R18.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 15.511
+        "offset": 16.2076
       },
       "duration": 6.4551,
       "assetId": "audio:ny.d96bd21fabd27f393677bf34"
@@ -53606,7 +53911,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R18.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 21.966099999999997
+        "offset": 22.6627
       },
       "duration": 7.6161,
       "assetId": "audio:ny.19524e09d12607f34cb360fe"
@@ -53638,10 +53943,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R18.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 29.582199999999997
+        "offset": 30.2788
       },
-      "duration": 6.3623,
-      "assetId": "audio:ny.4e80ee4c2c0f560b2da2390e"
+      "duration": 9.1022,
+      "assetId": "audio:ny.57c9f8f2eebbef5e3ead68cb"
     },
     {
       "id": "ny.subtitle.R18.ГРУППА.C",
@@ -53672,7 +53977,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 36.9445
+      "duration": 40.381
     },
     {
       "id": "ny.music.NY-R18-GAME",
@@ -53869,8 +54174,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 10.9598
       },
-      "duration": 8.4985,
-      "assetId": "audio:ny.5d94a959c4c8df6a9c283380"
+      "duration": 7.8483,
+      "assetId": "audio:ny.b5e9eed0681d8c58a5967f39"
     },
     {
       "id": "ny.subtitle.R19.ВАРИАНТЫ",
@@ -53899,7 +54204,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R19.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 19.4583
+        "offset": 18.8081
       },
       "duration": 7.8483,
       "assetId": "audio:ny.7e532b2d3050ea81c2c44541"
@@ -53931,7 +54236,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R19.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 27.306600000000003
+        "offset": 26.656399999999998
       },
       "duration": 10.0775,
       "assetId": "audio:ny.092d1056a2c22b1fa57538b6"
@@ -53963,10 +54268,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R19.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 37.384100000000004
+        "offset": 36.7339
       },
-      "duration": 6.548,
-      "assetId": "audio:ny.8cc43a8286a6d1b172d11b4d"
+      "duration": 8.7307,
+      "assetId": "audio:ny.00409ddd2e1006bccc6eef97"
     },
     {
       "id": "ny.subtitle.R19.ГРУППА.C",
@@ -53997,7 +54302,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 44.932100000000005
+      "duration": 46.4646
     },
     {
       "id": "ny.music.NY-R19-GAME",
@@ -73931,7 +74236,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 2.8328
+      "duration": 3.901
     },
     {
       "id": "OSCAR.NY-PERSONAL-8.1.voice",
@@ -73939,12 +74244,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "voice",
       "trackId": "A1",
       "utteranceId": "OSCAR.NY-PERSONAL-8.1",
-      "assetId": "audio:ny.1340c85a093ef94975f0c73d",
+      "assetId": "audio:ny.161c390e47fec36f3b056c37",
       "start": {
         "type": "scene",
         "offset": 0
       },
-      "duration": 2.8328
+      "duration": 3.901
     },
     {
       "id": "OSCAR.NY-PERSONAL-8.1.subtitle",
@@ -73964,7 +74269,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "edge": "end",
         "offset": 0
       },
-      "duration": 2.8328
+      "duration": 3.901
     },
     {
       "id": "OSCAR.NY-PERSONAL-8.2.frame",
@@ -73974,7 +74279,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "image:ny.oscar_lord_closeup",
       "start": {
         "type": "scene",
-        "offset": 2.8328
+        "offset": 3.901
       },
       "duration": 3.901
     },
@@ -73987,7 +74292,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "audio:ny.fe51bfb6c5052ed6a373417e",
       "start": {
         "type": "scene",
-        "offset": 2.8328
+        "offset": 3.901
       },
       "duration": 3.901
     },
@@ -74019,7 +74324,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "image:ny.oscar_lord_eyes",
       "start": {
         "type": "scene",
-        "offset": 6.7338000000000005
+        "offset": 7.802
       },
       "duration": 3.0186
     },
@@ -74032,7 +74337,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "audio:ny.bc4e2a946c39e0ae98738339",
       "start": {
         "type": "scene",
-        "offset": 6.7338000000000005
+        "offset": 7.802
       },
       "duration": 3.0186
     },
@@ -74064,7 +74369,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "image:ny.oscar_eduard",
       "start": {
         "type": "scene",
-        "offset": 9.752400000000002
+        "offset": 10.820599999999999
       },
       "duration": 10.4989
     },
@@ -74096,7 +74401,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "audio:ny.320244b86787ce56a22d3e0d",
       "start": {
         "type": "scene",
-        "offset": 9.752400000000002
+        "offset": 10.820599999999999
       },
       "duration": 7.0589
     },
@@ -74130,7 +74435,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 20.2513,
+      "duration": 21.319499999999998,
       "loop": true,
       "gain": 0.36,
       "fadeIn": 0.5,
@@ -77783,8 +78088,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "Ёлки",
-            "nickname": "Приёмная комиссия"
+            "text": "«Техасская резня бензопилой»",
+            "nickname": "Семейный просмотр"
           }
         ]
       },
@@ -77843,8 +78148,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "Ничего, сплю",
-            "nickname": "Режим экономии"
+            "text": "Шум кулеров на максимуме",
+            "nickname": "Отдел рендера"
           }
         ]
       },
@@ -77961,8 +78266,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "Дарю сертификаты",
-            "nickname": "Продюсеры"
+            "text": "Дарю своё присутствие",
+            "nickname": "Главный приз"
           }
         ]
       },
@@ -78021,8 +78326,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "Безалкогольное",
-            "nickname": "Свидетели"
+            "text": "Рассол с пузырьками",
+            "nickname": "Стратеги"
           }
         ]
       },
@@ -78080,8 +78385,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "Мандарины",
-            "nickname": "Парфюмеры"
+            "text": "Таблетка мезима",
+            "nickname": "Ветераны застолья"
           }
         ]
       },
@@ -78139,8 +78444,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "Убрать ёлку до марта",
-            "nickname": "Отдел демонтажа"
+            "text": "Уснуть до курантов",
+            "nickname": "Режим экономии"
           }
         ]
       },
@@ -78198,8 +78503,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "Ноутбук на пляже",
-            "nickname": "Филиал у моря"
+            "text": "Что такое отпуск?",
+            "nickname": "Мифические существа"
           }
         ]
       },
@@ -78262,8 +78567,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "Slack",
-            "nickname": "Бессменные"
+            "text": "С крика в подушку",
+            "nickname": "Утренняя зарядка"
           }
         ]
       },
@@ -78441,8 +78746,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "Когда выключаю камеру",
-            "nickname": "Радиоведущие"
+            "text": "Когда у ведущего пропал звук",
+            "nickname": "Ценители тишины"
           }
         ]
       },
@@ -78500,8 +78805,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "«Кин-дза-дза!»",
-            "nickname": "Чатлане"
+            "text": "«Пункт назначения»",
+            "nickname": "Прогнозисты"
           }
         ]
       },
@@ -78560,8 +78865,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "«День сурка»",
-            "nickname": "Постоянный состав"
+            "text": "«Пятьдесят оттенков серого»",
+            "nickname": "Любители боли"
           }
         ]
       },
@@ -78619,8 +78924,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "«Властелин колец: Возвращение короля»",
-            "nickname": "Верноподданные"
+            "text": "«Реквием по мечте»",
+            "nickname": "Драматический театр"
           }
         ]
       },
@@ -78678,8 +78983,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "Иду сам делать",
-            "nickname": "Добровольцы"
+            "text": "Отправляю почтового голубя",
+            "nickname": "Старая школа"
           }
         ]
       },
@@ -78737,8 +79042,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "Андрей Мягков",
-            "nickname": "Заслуженные артисты"
+            "text": "Александр Невский",
+            "nickname": "Уот так уот"
           }
         ]
       },
@@ -78796,8 +79101,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "Киану Ривз",
-            "nickname": "Профсоюз дублёров"
+            "text": "Дэнни ДеВито",
+            "nickname": "Кастинг-директора"
           }
         ]
       },
@@ -78855,8 +79160,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
           },
           {
             "id": "C",
-            "text": "«Однажды в Голливуде»",
-            "nickname": "Постановщики"
+            "text": "«Смешарики: Начало»",
+            "nickname": "Хроники команды"
           }
         ]
       },
