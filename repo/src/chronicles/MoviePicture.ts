@@ -18,6 +18,46 @@ export class MoviePicture {
   private attaching=false;
   private stalledSince=0;
   private giveUp=false;
+  onPlaybackBlocked?:()=>void;
+  private retryAt=0;
+  private deferredPlay=false;
+  private wantsVideo=false;
+  beginFrame():void{
+    this.deferredPlay=true;
+    this.wantsVideo=false;
+  }
+  finishFrame(hold:boolean):void{
+    this.deferredPlay=false;
+    if(this.video.hidden)return;
+    if(hold||!this.wantsVideo)this.video.pause();
+    else this.playVideo();
+  }
+  get waitingForMedia():boolean{
+    if(this.element.hidden)return false;
+    const now=performance.now();
+    if(!this.video.hidden){
+      if(this.attaching)return true;
+      if(this.video.error||this.videoPlayBlocked){
+        if(now>=this.retryAt){
+          this.retryAt=now+2000;
+          this.videoPlayBlocked=false;
+          this.videoGeneration++;
+          this.videoPlayPending=false;
+          this.video.src=this.videoSource;
+        }
+        return true;
+      }
+      return this.video.seeking||this.video.readyState<3;
+    }
+    if(!this.source)return false;
+    if(!this.image.complete)return true;
+    if(this.image.naturalWidth)return false;
+    if(now>=this.retryAt){
+      this.retryAt=now+2000;
+      this.image.src=this.source;
+    }
+    return true;
+  }
   // Share an in-flight download with playback. Never start a second range
   // request while the first copy is still arriving.
   preloadVideo(url:string,opening=false):void{
@@ -116,8 +156,13 @@ export class MoviePicture {
     if(this.videoPlayPending||this.videoPlayBlocked||!this.video.paused)return;
     const generation=this.videoGeneration;
     this.videoPlayPending=true;
-    void this.video.play().catch(async()=>{
+    void this.video.play().catch(async(error)=>{
       if(generation!==this.videoGeneration)return;
+      if(this.onPlaybackBlocked){
+        if(error?.name==='NotAllowedError')this.onPlaybackBlocked();
+        else if(error?.name!=='AbortError')this.videoPlayBlocked=true;
+        return;
+      }
       if(!this.video.muted){
         this.videoFallbackMuted=true;this.video.muted=true;
         try{await this.video.play();return;}catch{}
@@ -158,7 +203,7 @@ export class MoviePicture {
       this.image.hidden=!this.waitingForVideo;
       if(playing&&!preview){
         this.video.muted=mutedVideo||this.videoFallbackMuted;
-        this.playVideo();
+        if(this.deferredPlay)this.wantsVideo=true;else this.playVideo();
       }else if(!this.video.paused){
         this.video.pause();
       }else if(!playing){

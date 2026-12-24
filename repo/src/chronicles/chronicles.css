@@ -292,8 +292,8 @@
 .chronicles-loading-cover {
   position: absolute;
   inset: 0;
-  z-index: 18;
-  pointer-events: none;
+  z-index: 10000;
+  pointer-events: auto;
   overflow: hidden;
 }
 .chronicles-loading-cover[hidden] {
@@ -369,4 +369,12 @@
   .chronicles-shell .chronicles-overlay.sleigh-splash .primary:disabled::before {
     animation: none;
   }
+}
+
+.chronicles-shell .chronicles-resume {
+  position:absolute; z-index:10001; left:50%; top:50%; transform:translate(-50%,-50%);
+  padding:.65em 1.8em; min-height:44px; border:1.5px solid #ffda8c; border-radius:14px;
+  background:linear-gradient(175deg,#ffba18,#ff6200); color:white;
+  font:700 clamp(18px,2.4vw,27px)/1.2 Onest,"Segoe UI",sans-serif;
+  box-shadow:0 0 0 150vmax #02061266,0 6px 26px #ff740055;
 }

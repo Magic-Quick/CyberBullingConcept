@@ -7,7 +7,7 @@ interface Sound {
   smoothedVolume?: number;
   selectedTrack?: string;
   musicPaused?: boolean;
-  wantsPlayback?: boolean;
+  wantsPlayback?: boolean; retryAt?: number;
 }
 interface Bed extends Sound {
   identity: string; gain: number; once: boolean; project?: Project; ownedClip?: Clip;
@@ -67,6 +67,7 @@ export class AudioMixer {
   private lastSyncAt = 0;
   private preloaded = new Map<string, HTMLAudioElement>();
   voiceVolume = 1; musicVolume = .5; effectsVolume = .5; muted = false;
+  onPlaybackBlocked: () => void = () => {};
   onAudioError: (id: string, kind?: Clip['kind']) => void = () => {};
   constructor(private readonly url: (id: string) => string | undefined) {}
 
@@ -141,7 +142,34 @@ export class AudioMixer {
   }
   clearAmbience():void{const previous=this.ambience;this.ambience=null;if(previous)this.release(previous.sound);}
 
-  get buffering(): boolean { return [...this.sounds.values()].some(s => s.clip.kind === 'voice' && s.audible && !s.failed && s.audio.readyState < 3); }
+  // Collect the current frame's sources before starting any of them.
+  private batch?: Map<Sound, () => boolean>;
+  private activeFrame: Sound[] = [];
+  private synchronized = false;
+  private unresolved = false;
+  beginFrame(): void {
+    this.synchronized = true;
+    this.unresolved = false;
+    this.batch = new Map();
+  }
+  finishFrame(waitForPicture: boolean): boolean {
+    const batch = this.batch!;
+    this.batch = undefined;
+    const entries = [...batch].filter(([,current]) => current());
+    this.activeFrame = entries.map(([sound]) => sound).filter(s => s.wantsPlayback &&
+      !s.musicPaused && !(this.voteCountdown && s === this.ambience?.sound));
+    const hold = waitForPicture || this.buffering;
+    for (const [sound,current] of entries) {
+      if (hold) sound.audio.pause();
+      else this.transport(sound, !!sound.wantsPlayback, current);
+    }
+    return hold;
+  }
+  get buffering(): boolean {
+    if (this.synchronized) return this.unresolved || this.activeFrame.some(s =>
+      !s.audio.ended && (s.failed || s.audio.seeking || s.audio.readyState < 3));
+    return [...this.sounds.values()].some(s => s.clip.kind === 'voice' && s.audible && !s.failed && s.audio.readyState < 3);
+  }
 
   /** The sample clock drives speech, including an MP3's physical end/padding. */
   voiceTime(utteranceId:string|undefined):number|null{return this.sampleTime([...this.sounds.values()].find(s=>s.clip.kind==='voice'&&s.clip.utteranceId===utteranceId));}
@@ -157,6 +185,7 @@ export class AudioMixer {
   private seek(sound: Sound): void {
     if (sound.selectedTrack) return;
     if (sound.audio.readyState < 1) return;
+    if (this.synchronized && Math.abs(sound.audio.currentTime - sound.target) < .001) return;
     try { sound.audio.currentTime = Math.max(0, sound.target); } catch { /* The sole metadata listener retries the latest target. */ }
   }
   private createSound(clip: Clip, url: string, current: (sound: Sound) => boolean): Sound {
@@ -167,6 +196,10 @@ export class AudioMixer {
     sound.error = () => {
       if (!current(sound) || sound.failed) return;
       sound.failed = true;
+      if (this.synchronized) {
+        sound.retryAt = performance.now() + 1500;
+        return;
+      }
       this.failedKeys.add(`${this.epoch}:${sound.clip.id}`);
       if (sound.clip.kind === 'voice') this.onAudioError(sound.clip.id, 'voice');
     };
@@ -176,12 +209,27 @@ export class AudioMixer {
   }
   private transport(sound: Sound, playing: boolean, current: () => boolean): void {
     sound.wantsPlayback = playing;
+    if (this.batch) {
+      if (sound.failed && performance.now() >= (sound.retryAt ?? 0)) {
+        sound.failed = false;
+        sound.audio.load();
+      }
+      this.batch.set(sound,current);
+      return;
+    }
     if (!playing || sound.musicPaused || (this.voteCountdown && sound === this.ambience?.sound)) { sound.audio.pause(); return; }
     if (sound.failed || sound.pendingPlay || !sound.audio.paused || sound.audio.ended) return;
     sound.pendingPlay = true;
     void sound.audio.play().catch((error: unknown) => {
-      const aborted = error instanceof DOMException && error.name === 'AbortError';
-      if (!aborted && current() && !this.paused) sound.error();
+      if (!current() || this.paused || !sound.wantsPlayback) return;
+      if (error instanceof DOMException) {
+        if (error.name === 'AbortError') return;
+        if (error.name === 'NotAllowedError') {
+          this.onPlaybackBlocked();
+          return;
+        }
+      }
+      sound.error();
     }).finally(() => { sound.pendingPlay = false; });
   }
 
@@ -293,6 +341,7 @@ export class AudioMixer {
       }
       const url = this.url(clip.assetId);
       if (!url) {
+        if (this.synchronized) { this.unresolved = true; continue; }
         if (clip.kind === 'voice' && !this.missingVoice.has(key)) {
           this.missingVoice.add(key);
           queueMicrotask(() => { if (this.epoch === epoch && this.activeKeys.has(key)) this.onAudioError(clip.id, 'voice'); });
@@ -357,7 +406,7 @@ export class AudioMixer {
     let head = true;
     for (const [key, entry] of this.oneShots) {
       const { sound, project } = entry;
-      if (sound.failed || sound.audio.ended) { this.oneShots.delete(key); this.release(sound); continue; }
+      if ((!this.synchronized && sound.failed) || sound.audio.ended) { this.oneShots.delete(key); this.release(sound); continue; }
       const active = head; head = false;
       const allowed = trackAllowed(project, sound.clip);
       sound.audio.volume = this.muted || !allowed ? 0 : clamp((sound.clip.gain ?? 1) * this.effectsVolume * (voiceActive&&!this.blocksSpeech(sound) ? (sound.clip.voiceDuck??.4) : 1));
@@ -411,6 +460,7 @@ export class AudioMixer {
   stop(preserveJingles = false, preserveAmbience = false): void {
     const old = [...this.sounds.values()]; this.sounds.clear(); this.activeKeys.clear();
     old.forEach(sound => this.release(sound)); this.clearBed();
+    this.activeFrame = []; this.unresolved = false;
     this.paused = true; this.playedSfx.clear(); this.missingVoice.clear(); this.failedKeys.clear(); this.epoch = '';
     this.controls = []; this.controlTime = 0; this.voiceActive = false;
     if (!preserveJingles) { const tails = [...this.oneShots.values()]; this.oneShots.clear(); tails.forEach(entry => this.release(entry.sound)); }

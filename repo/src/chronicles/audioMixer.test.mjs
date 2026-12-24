@@ -657,3 +657,56 @@ test('early downloads stay bounded, the oldest ones go first',()=>{
   f.mixer.sync(f.p,[f.clip],0,true,'owner');
   assert.equal(FakeAudio.instances.length,18);
 });
+
+test('blocked autoplay keeps the voice available for a user-initiated retry', async () => {
+  const f = fixture(audioClip({ kind: 'voice', trackId: 'A1' }));
+  const events = [];
+  f.mixer.onAudioError = () => events.push('missing');
+  f.mixer.onPlaybackBlocked = () => events.push('blocked');
+  const sync = playing => f.mixer.sync(f.p, [f.clip], .6, playing, 'restore');
+  sync(false);
+  const voice = f.audio;
+  voice.play = () => Promise.reject(new DOMException('Gesture required', 'NotAllowedError'));
+  sync(true);
+  await flush();
+  assert.deepEqual(events, ['blocked']);
+  sync(false);
+  delete voice.play;
+  sync(true);
+  await flush();
+  assert.equal(f.audio, voice);
+  assert.equal(voice.paused, false);
+  assert.deepEqual(events, ['blocked']);
+});
+
+test('film waits for both voice and picture, retries a lost voice and freezes music during buffering', async () => {
+  const voice = audioClip({ id:'v', kind:'voice', trackId:'A1' });
+  const music = audioClip({ id:'m', kind:'audio', trackId:'A2', assetId:'loop' });
+  const f = fixture(voice);
+  f.p.tracks.push({ id:'A2', kind:'audio' });
+  const errors = [];
+  f.mixer.onAudioError = id => errors.push(id);
+  const frame = (picture = false) => {
+    f.mixer.beginFrame();
+    f.mixer.sync(f.p,[voice,music],0,true,'scene');
+    return f.mixer.finishFrame(picture);
+  };
+  assert.equal(frame(true),true);
+  const [v,m] = FakeAudio.instances;
+  assert.ok(v.paused && m.paused);
+  v.readyState = 1;
+  assert.equal(frame(),true);
+  assert.ok(m.paused);
+  v.readyState = 4;
+  assert.equal(frame(),false);
+  await flush();
+  assert.ok(!m.paused && !v.paused);
+  v.emit('error');
+  assert.equal(frame(),true);
+  assert.ok(v.paused && m.paused);
+  assert.deepEqual(errors,[]);
+  now += 2000;
+  assert.equal(frame(),false);
+  await flush();
+  assert.ok(!m.paused && !v.paused);
+});

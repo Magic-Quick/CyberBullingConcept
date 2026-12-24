@@ -56,7 +56,7 @@ const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
 import { prepareFilm, stopPreparation, publicMedia } from './prepare-film.mjs';
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar192';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar193';
 const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=oscar81';
 // The test page (split_test.html) must not touch the save of the real game.
 const TEST = new URLSearchParams(location.search).get('room') === 'oscar-local' ? '_test' : '';
@@ -735,12 +735,14 @@ function mountChroniclesPlayer() {
   stopPreparation();
   iframe.src = CHRONICLES_EMBED_URL;
 
+  let restorePaused = false;
   // Issue #7: If host reloaded mid-show, restore the saved question or scene instead of resetting to opening.
   if (currentSnapshot?.phase === 'prologue') pendingScore = loadFilm(HOST_FILM_SCORE_KEY, currentSnapshot.sessionId);
   if (pendingQuestion === null && pendingSceneJump === null && currentSnapshot?.phase === 'prologue') {
     const savedPos = loadFilm(HOST_FILM_POS_KEY, currentSnapshot.sessionId);
     const openId = currentSnapshot.groups?.gameId || currentSnapshot.embeddedGame?.gameId;
     const questionId = openId || savedPos?.questionId;
+    restorePaused = Boolean(openId || savedPos?.progress || savedPos?.sceneId || questionId);
     if (openId) {
       pendingQuestion = questionId;
       restoringFilmUntil = Date.now() + 12000;
@@ -811,6 +813,12 @@ function mountChroniclesPlayer() {
           pendingAutoStart = false;
           startBtn.click();
         }
+      }
+      if (restorePaused) {
+        const app = iframe.contentWindow?.__chroniclesApp;
+        if (!app) return;
+        restorePaused = false;
+        app.pauseForResume?.();
       }
       applySavedScore();
       applySavedProgress();
