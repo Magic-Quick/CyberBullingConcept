@@ -2,7 +2,7 @@
 // PixelCanvas.svelte (MIT): pointer capture, paint while dragging, a cell
 // painted once per stroke. Palette and background come from the theme.
 
-import { GRID, blankPixels } from './logic.mjs?v=px16';
+import { GRID, blankPixels } from './logic.mjs?v=px17';
 
 // A saved game may still hold the winners of the 8×8 days.
 const gridOf = px => Math.round(Math.sqrt(px.length));
@@ -26,19 +26,19 @@ export function pixelsToCanvas(px, palette, size = 128) {
   return canvas;
 }
 
-export function createPixelCanvas(host, { palette, background = 0, value = null, onChange = () => {} }) {
+export function createPixelCanvas(host, { palette, background = 0, grid = GRID, value = null, onChange = () => {} }) {
   const canvas = document.createElement('canvas');
-  canvas.width = GRID;
-  canvas.height = GRID;
+  canvas.width = grid;
+  canvas.height = grid;
   canvas.className = 'pixel-editor';
   canvas.style.imageRendering = 'pixelated';
   canvas.style.touchAction = 'none';
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', `${GRID}×${GRID}`);
+  canvas.setAttribute('aria-label', `${grid}×${grid}`);
   host.append(canvas);
   const ctx = canvas.getContext('2d');
 
-  let px = (value || blankPixels(background)).split('');
+  let px = (value && value.length === grid * grid ? value : blankPixels(background, grid)).split('');
   let color = background === 0 ? 1 : 0;
   let mirror = false;
   let bucket = false;
@@ -48,29 +48,29 @@ export function createPixelCanvas(host, { palette, background = 0, value = null,
 
   const paintCell = i => {
     ctx.fillStyle = palette[parseInt(px[i], 16)];
-    ctx.fillRect(i % GRID, Math.floor(i / GRID), 1, 1);
+    ctx.fillRect(i % grid, Math.floor(i / grid), 1, 1);
   };
   const redraw = () => drawPixels(ctx, px.join(''), palette);
   const emit = () => onChange(px.join(''));
 
   function cellAt(event) {
     const r = canvas.getBoundingClientRect();
-    const x = Math.floor(((event.clientX - r.left) / r.width) * GRID);
-    const y = Math.floor(((event.clientY - r.top) / r.height) * GRID);
-    return x >= 0 && x < GRID && y >= 0 && y < GRID ? y * GRID + x : -1;
+    const x = Math.floor(((event.clientX - r.left) / r.width) * grid);
+    const y = Math.floor(((event.clientY - r.top) / r.height) * grid);
+    return x >= 0 && x < grid && y >= 0 && y < grid ? y * grid + x : -1;
   }
 
   // Cells between two pointer samples, so a fast swipe draws a solid line.
   function cellsBetween(from, to) {
     if (from < 0) return [to];
-    let x0 = from % GRID, y0 = Math.floor(from / GRID);
-    const x1 = to % GRID, y1 = Math.floor(to / GRID);
+    let x0 = from % grid, y0 = Math.floor(from / grid);
+    const x1 = to % grid, y1 = Math.floor(to / grid);
     const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0);
     const sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
     let err = dx + dy;
     const out = [];
     for (;;) {
-      out.push(y0 * GRID + x0);
+      out.push(y0 * grid + x0);
       if (x0 === x1 && y0 === y1) return out;
       const e2 = 2 * err;
       if (e2 >= dy) { err += dy; x0 += sx; }
@@ -85,7 +85,7 @@ export function createPixelCanvas(host, { palette, background = 0, value = null,
     const hex = color.toString(16).toUpperCase();
     let changed = false;
     for (const cell of cells) {
-      const targets = mirror ? [cell, Math.floor(cell / GRID) * GRID + (GRID - 1 - (cell % GRID))] : [cell];
+      const targets = mirror ? [cell, Math.floor(cell / grid) * grid + (grid - 1 - (cell % grid))] : [cell];
       for (const t of targets) {
         if (px[t] === hex) continue;
         px[t] = hex;
@@ -105,9 +105,9 @@ export function createPixelCanvas(host, { palette, background = 0, value = null,
       const i = queue.pop();
       if (px[i] !== from) continue;
       px[i] = to;
-      if (i % GRID > 0) queue.push(i - 1);
-      if (i % GRID < GRID - 1) queue.push(i + 1);
-      queue.push(i - GRID, i + GRID);   // outside the canvas px is undefined
+      if (i % grid > 0) queue.push(i - 1);
+      if (i % grid < grid - 1) queue.push(i + 1);
+      queue.push(i - grid, i + grid);   // outside the canvas px is undefined
     }
     redraw();
     emit();
@@ -152,7 +152,7 @@ export function createPixelCanvas(host, { palette, background = 0, value = null,
     },
     clear() {
       history.push(px.join(''));
-      px = blankPixels(background).split('');
+      px = blankPixels(background, grid).split('');
       redraw();
       emit();
     },

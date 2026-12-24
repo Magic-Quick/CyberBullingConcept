@@ -4,7 +4,7 @@
 // Elo K=32 from 1000, each entry shown about equally, no repeated pairs,
 // rounds by player count.
 
-import { shuffle } from './rng.mjs?v=px16';
+import { shuffle } from './rng.mjs?v=px17';
 
 export const ELO_START = 1000;
 
@@ -83,4 +83,28 @@ export function eloUpdate(elo, winnerId, loserId, k = 32) {
   const delta = k * (1 - expected);
   elo[winnerId] = rw + delta;
   elo[loserId] = rl - delta;
+}
+
+// One foreign drawing per player + 3 topic options (1 true + 2 distractors).
+export function guessRound(entries, playerIds, topicRange, state, rnd) {
+  const { shows, seen } = state;
+  const [from, to] = topicRange || [0, 3];
+  const allTopics = [];
+  for (let i = from; i < to; i++) allTopics.push(i);
+  const tasks = {};
+  for (const playerId of shuffle(playerIds, rnd)) {
+    const already = seen[playerId] || (seen[playerId] = {});
+    const foreign = entries.filter(e => e.authorId !== playerId);
+    if (!foreign.length) continue;
+    const fresh = foreign.filter(e => !already[e.id]);
+    const pool = shuffle(fresh.length ? fresh : foreign, rnd)
+      .sort((a, b) => (shows[a.id] || 0) - (shows[b.id] || 0));
+    const entry = pool[0];
+    shows[entry.id] = (shows[entry.id] || 0) + 1;
+    already[entry.id] = true;
+    const answer = entry.meta?.topic ?? from;
+    const distractors = shuffle(allTopics.filter(t => t !== answer), rnd).slice(0, 2);
+    tasks[playerId] = { entryId: entry.id, options: shuffle([answer, ...distractors], rnd) };
+  }
+  return tasks;
 }

@@ -14,7 +14,7 @@
 //   broadcast(msg)     → message to every player
 //   publish(pub)       → put pub into the game snapshot and publish it
 
-import { act, admit, publicView, playerView, sharedView } from './contest-core.mjs?v=px16';
+import { act, admit, publicView, playerView, sharedView } from './contest-core.mjs?v=px17';
 
 export function createHostBridge({
   plugin, contest, players, online = () => null, send, broadcast, publish,
@@ -32,7 +32,7 @@ export function createHostBridge({
 
   function taskKey(view) {
     const t = view.task;
-    return JSON.stringify([contest.phase, t?.round ?? null, (t?.items || t?.pair || []).map(x => x.id)]);
+    return JSON.stringify([contest.phase, view.topic ?? null, t?.round ?? null, t?.entry?.id ?? null, (t?.items || t?.pair || []).map(x => x.id)]);
   }
 
   // Phase, round and the vote opening are published at once; counters

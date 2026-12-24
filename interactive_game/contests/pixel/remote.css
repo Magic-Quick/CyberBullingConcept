@@ -33,6 +33,9 @@
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: repeating-linear-gradient(0deg, #ffffff1c 0 1px, transparent 1px 6.25%), repeating-linear-gradient(90deg, #ffffff1c 0 1px, transparent 1px 6.25%);
 }
+.px-canvas[data-grid="8"]:has(.pixel-editor)::after {
+  background: repeating-linear-gradient(0deg, #ffffff28 0 1px, transparent 1px 12.5%), repeating-linear-gradient(90deg, #ffffff28 0 1px, transparent 1px 12.5%);
+}
 .px-tools { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 .px-tool { display: grid; place-items: center; height: 42px; padding: 0; border: 2px solid #388cff; border-radius: 10px; background: linear-gradient(#082849, #061b38 50%, #092343); color: #fff; cursor: pointer; }
 .px-tool svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -62,6 +65,11 @@
 .px-pair { --side: min(100cqw - 24px, (100cqh - 92px) / 2); flex: 1; min-height: 0; display: grid; place-content: center; gap: 8px; }
 .px-pair .px-pick { width: var(--side); height: var(--side); padding: 4px; }
 .px-pair canvas { width: 100% !important; height: 100% !important; }
+
+.px-guess-pic { flex: none; align-self: center; width: min(148px, 42cqh); height: min(148px, 42cqh); padding: 4px; border: 2px solid #4a9dff; border-radius: 10px; background: #070e23; box-shadow: 0 0 14px #248aff55; }
+.px-guess-pic canvas { display: block; width: 100% !important; height: 100% !important; border-radius: 5px; }
+.px-guess-opts { flex: 1; min-height: 0; display: grid; gap: 6px; align-content: center; }
+.px-guess-btn { min-height: 36px; padding: 6px 10px; font-size: 14px; font-weight: 700; line-height: 1.15; text-align: center; }
 
 /* Up to ten finalists on one screen without scrolling. */
 .px-final { --side: min((100cqw - 34px) / 2, (100cqh - 92px) / 2); flex: 1; min-height: 0; display: flex; flex-wrap: wrap; place-content: center; gap: 8px; }

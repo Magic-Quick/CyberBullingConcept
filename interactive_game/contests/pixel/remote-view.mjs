@@ -3,11 +3,11 @@
 // then updated in place; picks go through delegated handlers. The layout is in
 // pixel/remote.css.
 
-import { h, setText, onPick, countdown, authorLine, remoteFrame } from '../core/dom.mjs?v=px16';
-import { uiText, messageFor } from '../core/messages.ru.mjs?v=px16';
-import { levelOf } from '../core/theme.mjs?v=px16';
-import { createPixelCanvas, pixelsToCanvas } from './canvas.mjs?v=px16';
-import pixel, { paintedCount } from './logic.mjs?v=px16';
+import { h, setText, onPick, countdown, authorLine, remoteFrame } from '../core/dom.mjs?v=px17';
+import { uiText, messageFor } from '../core/messages.ru.mjs?v=px17';
+import { levelOf } from '../core/theme.mjs?v=px17';
+import { createPixelCanvas, pixelsToCanvas } from './canvas.mjs?v=px17';
+import pixel, { paintedCount } from './logic.mjs?v=px17';
 
 const ICONS = {
   undo: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
@@ -70,6 +70,7 @@ export function mountPixelRemote(root, { client, theme, teams = [], playerName =
   }
 
   function drawing(v) {
+    const grid = v.pub.grid || 16;
     const holder = h('div', { class: 'px-canvas' });
     const tool = (name, attrs = {}) => h('button', {
       class: 'px-tool', type: 'button', 'data-tool': name, title: ui(name), 'aria-label': ui(name), ...attrs }, icon(name));
@@ -80,9 +81,11 @@ export function mountPixelRemote(root, { client, theme, teams = [], playerName =
       t.palette.map((color, i) => (i === t.background ? null : h('button', {
         class: 'px-swatch', type: 'button', role: 'radio', 'data-color': String(i), style: { backgroundColor: color }, 'aria-label': color }))));
     holder.classList.add('is-editor');
-    show([head(t.prompts[v.pub.topic ?? 0]?.text ?? ''), holder, tools], { deck: palette });
+    holder.dataset.grid = String(grid);
+    const topicIdx = v.pub.review === 'guess' ? (v.me.topic ?? v.pub.topic ?? 0) : (v.pub.topic ?? 0);
+    show([head(t.prompts[topicIdx]?.text ?? ''), holder, tools], { deck: palette });
 
-    const editor = createPixelCanvas(holder, { palette: t.palette, background: t.background,
+    const editor = createPixelCanvas(holder, { palette: t.palette, background: t.background, grid,
       value: v.me.mine?.[0]?.px, onChange: px => { client.draft(px); update(client.view()); } });
     const setColor = i => {
       editor.setColor(i);
@@ -111,6 +114,18 @@ export function mountPixelRemote(root, { client, theme, teams = [], playerName =
   const message = (text, note = '') => show([h('p', { class: 'screen-title', text }), note && h('p', { class: 'px-note', text: note })],
     { message: true, deck: nameDeck() });
 
+  function guessScreen(task) {
+    const pic = h('div', { class: 'px-guess-pic' }, pixelsToCanvas(task.entry.px, t.palette));
+    const opts = h('div', { class: 'px-guess-opts' }, (task.options || []).map(idx =>
+      h('button', { class: 'px-pick px-guess-btn', type: 'button', 'data-id': String(idx), text: t.prompts[idx]?.text ?? '' })));
+    show([head(ui('guessTitle')), pic, opts], { deck: nameDeck() });
+    refs.picks = [...opts.children];
+    stops.push(onPick(opts, '[data-id]', async btn => {
+      const res = await client.guess(Number(btn.dataset.id));
+      if (res && !res.ok) showError(res.error);
+    }));
+  }
+
   function build(v) {
     clean();
     switch (v.pub?.phase) {
@@ -118,6 +133,12 @@ export function mountPixelRemote(root, { client, theme, teams = [], playerName =
         drawing(v);
         break;
       case 'review': {
+        if (v.pub.review === 'guess') {
+          const task = v.me.task;
+          if (!task?.entry) message(ui('waitOthers'), ui('round', { a: v.pub.round, b: v.pub.rounds }));
+          else guessScreen(task);
+          break;
+        }
         const pair = v.me.task?.pair || [];
         if (pair.length < 2) message(ui('waitOthers'), ui('round', { a: v.pub.round, b: v.pub.rounds }));
         else choice(ui('duelTitle'), pair, null, 'px-pair', id => client.duel(id));
@@ -131,9 +152,10 @@ export function mountPixelRemote(root, { client, theme, teams = [], playerName =
       case 'done': {
         const w = v.shared.winner;
         if (!w) { message(ui('noEntries')); break; }
+        const word = w.topic != null ? t.prompts[w.topic]?.text : null;
         show([h('h2', { class: 'screen-title px-center', text: ui('winner') }),
           h('div', { class: 'px-canvas' }, pixelsToCanvas(w.px, t.palette)),
-          h('div', { class: 'px-winner' }, h('small', { text: levelOf(theme, v.pub.topic).award }),
+          h('div', { class: 'px-winner' }, h('small', { text: [levelOf(theme, v.pub.topic).award, word ? `«${word}»` : null].filter(Boolean).join(' · ') }),
             w.authorName ? authorLine(w.authorName, teams[w.team]) : null)],
         { deck: nameDeck() });
         break;
@@ -145,35 +167,39 @@ export function mountPixelRemote(root, { client, theme, teams = [], playerName =
 
   // Too few cells and the drawing drops out at the buzzer, so say it in time.
   function drawingStatus(v) {
-    const enough = px => paintedCount(px, t.background) >= pixel.defaults.minPixels;
+    const minPx = levelOf(theme, v.pub?.topic).minPixels ?? pixel.defaults.minPixels;
+    const enough = px => paintedCount(px, t.background) >= minPx;
     const px = refs.editor.value();
     const painted = paintedCount(px, t.background);
-    if (painted < pixel.defaults.minPixels) return [ui('needMore', { n: pixel.defaults.minPixels - painted }), true];
+    if (painted < minPx) return [ui('needMore', { n: minPx - painted }), true];
     return [ui(v.me.mine?.some(e => enough(e.px)) ? 'accepted' : 'sending'), false];
   }
 
   function update(v) {
     const phase = v.pub?.phase;
     const picked = phase === 'review' ? v.me.task?.voted : phase === 'finale' ? v.me.finalVote : null;
+    const pickedKey = picked == null ? null : String(picked);
     for (const b of refs.picks || []) {
-      b.classList.toggle('is-picked', b.dataset.id === picked);
-      b.setAttribute('aria-pressed', String(b.dataset.id === picked));
+      b.classList.toggle('is-picked', b.dataset.id === pickedKey);
+      b.setAttribute('aria-pressed', String(b.dataset.id === pickedKey));
     }
     let text = '';
     let warn = false;
     if (phase === 'collect' && refs.editor) [text, warn] = drawingStatus(v);
     else if (v.pending) text = ui('sending');
-    else if (picked) text = ui('voted');
+    else if (picked != null) text = ui(v.pub?.review === 'guess' ? 'answered' : 'voted');
     else if (phase === 'review' && refs.picks) text = ui('round', { a: v.pub.round, b: v.pub.rounds });
     else if (phase === 'finale' && v.pub.open) text = ui('tapPicture');
     setText(status, text);
     status.classList.toggle('is-warn', warn);
-    status.classList.toggle('is-done', Boolean(text) && !warn && (phase === 'collect' || Boolean(picked)));
+    status.classList.toggle('is-done', Boolean(text) && !warn && (phase === 'collect' || picked != null));
   }
 
   const unsubscribe = client.subscribe(v => {
     const k = JSON.stringify([
-      v.pub?.phase, v.pub?.round, v.pub?.topic,
+      v.pub?.phase, v.pub?.round, v.pub?.topic, v.pub?.grid ?? 16, v.pub?.review ?? null,
+      v.me.topic ?? null,
+      v.me.task?.entry?.id ?? null,
       (v.me.task?.pair || []).map(e => e.id),
       (v.shared.finalists || []).map(e => e.id),
       v.shared.winner?.id ?? null,

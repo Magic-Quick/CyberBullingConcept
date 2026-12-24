@@ -151,6 +151,14 @@ export function createRemoteClient({
         { type: 'duel', winnerId });
     },
 
+    guess(topic) {
+      const before = s.me.task?.voted ?? null;
+      return optimistic(
+        () => { s.me = { ...s.me, task: { ...s.me.task, voted: topic } }; },
+        () => { s.me = { ...s.me, task: { ...s.me.task, voted: before } }; },
+        { type: 'guess', topic });
+    },
+
     finalVote(entryId) {
       const before = s.me.finalVote ?? null;
       return optimistic(

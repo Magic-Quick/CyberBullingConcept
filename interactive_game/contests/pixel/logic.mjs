@@ -7,10 +7,10 @@
 export const GRID = 16;
 export const PIXELS = GRID * GRID;
 
-const HEX = new RegExp(`^[0-9A-F]{${PIXELS}}$`);
+const HEX_ANY = /^[0-9A-F]+$/;
 
-export function blankPixels(backgroundIndex = 0) {
-  return backgroundIndex.toString(16).toUpperCase().repeat(PIXELS);
+export function blankPixels(backgroundIndex = 0, grid = GRID) {
+  return backgroundIndex.toString(16).toUpperCase().repeat(grid * grid);
 }
 
 export function paintedCount(px, backgroundIndex = 0) {
@@ -31,6 +31,7 @@ export function encodePixels(indices) {
 export default {
   id: 'pixel',
   defaults: {
+    grid: GRID,               // 8 for warm-up, 16 for harder levels
     collectMs: 60_000,        // drawing time; the levels of the theme may give more
     graceMs: 1500,            // the draft sent at the buzzer still counts
     review: 'duel',
@@ -43,13 +44,15 @@ export default {
     minPixels: 15,
     backgroundIndex: 0,       // set from the theme palette
     topic: null,              // index into the theme's prompts, picked by the host
+    topicRange: null,         // [from, to) for individual-word guess mode
     revealAuthor: 'always',
     allowSelfVote: false,
   },
 
-  validate(payload) {
+  validate(payload, { config } = {}) {
     const px = String(payload?.px ?? '').toUpperCase();
-    if (!HEX.test(px)) return { ok: false, error: 'bad_format' };
+    const grid = config?.grid || GRID;
+    if (px.length !== grid * grid || !HEX_ANY.test(px)) return { ok: false, error: 'bad_format' };
     return { ok: true, value: { px } };
   },
 

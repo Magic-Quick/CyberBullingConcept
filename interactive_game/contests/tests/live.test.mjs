@@ -38,7 +38,7 @@ function join(room, name, token = '') {
   };
 }
 const crowd = (room, n) => Array.from({ length: n }, (_, i) => join(room, `Игрок ${i + 1}`));
-const px = i => (`${(1 + i % 15).toString(16).toUpperCase()}`.repeat(20 + i)).padEnd(256, '0');
+const px = (i, grid = 8) => (`${(1 + i % 15).toString(16).toUpperCase()}`.repeat(grid <= 8 ? 10 + i : 20 + i)).padEnd(grid * grid, '0');
 const plain = ({ updatedAt, serverNow, ...rest }) => rest;
 const start = (room, kind, time = fakeTime(1_000)) => {
   const link = connectContest(room, kind, { clock: time.now, timers: time.timers });
@@ -197,11 +197,11 @@ test('без команд у победителя только имя', () => {
   link.detach();
 });
 
-test('второй уровень: другая тема, больше времени, оба победителя в истории', async () => {
+test('три уровня: 8×8, 16×16 и угадайка (каждый рисует своё, угадывает чужое из 3 вариантов)', async () => {
   const room = openRoom();
   const people = crowd(room, 4);
-  const finish = link => {
-    people.forEach((p, i) => assert.ok(p.contest({ type: 'submit', payload: { px: px(i) } }).ok));
+  const finish = (link, grid) => {
+    people.forEach((p, i) => assert.ok(p.contest({ type: 'submit', payload: { px: px(i, grid) } }).ok));
     link.bridge.hostAction({ type: 'close' });
     while (link.bridge.contest.phase === 'review') link.bridge.hostAction({ type: 'next' });
     link.bridge.hostAction({ type: 'next' });
@@ -209,21 +209,55 @@ test('второй уровень: другая тема, больше врем�
   };
   const { link, time } = start(room, 'pixel');
   assert.ok(link.bridge.contest.config.topic < 8);
-  finish(link);
+  assert.equal(link.bridge.contest.config.grid, 8);
+  assert.equal(link.bridge.contest.config.collectMs, 60_000);
+  finish(link, 8);
   assert.equal(link.hasNextLevel, true);
+
   await time.advance(1000);
   link.nextLevel();
   const second = connectContest(room, null, { clock: time.now, timers: time.timers });
   second.bridge.hostAction({ type: 'open' });
   const { config, phase } = second.bridge.contest;
   assert.equal(phase, 'collect');
-  assert.ok(config.topic >= 8);
+  assert.ok(config.topic >= 8 && config.topic < 16);
+  assert.equal(config.grid, 16);
   assert.equal(config.collectMs, 90_000);
   assert.equal(people[0].task().mine.length, 0, 'старый рисунок ушёл с пульта');
-  finish(second);
-  assert.equal(second.hasNextLevel, false);
-  assert.equal(room.state.history.filter(e => e.type === 'contest').length, 2);
-  second.detach();
+  finish(second, 16);
+  assert.equal(second.hasNextLevel, true);
+
+  await time.advance(1000);
+  second.nextLevel();
+  const third = connectContest(room, null, { clock: time.now, timers: time.timers });
+  third.bridge.hostAction({ type: 'open' });
+  const cfg3 = third.bridge.contest.config;
+  assert.equal(cfg3.grid, 16);
+  assert.equal(cfg3.review, 'guess');
+  assert.equal(cfg3.collectMs, 90_000);
+  for (const p of people) {
+    const myTopic = p.task().topic;
+    assert.ok(myTopic >= 16 && myTopic < 28, 'каждому выдано личное слово из 3-го уровня');
+  }
+  people.forEach((p, i) => assert.ok(p.contest({ type: 'submit', payload: { px: px(i, 16) } }).ok));
+  assert.ok(third.bridge.hostAction({ type: 'close' }).ok);
+  assert.equal(third.bridge.contest.phase, 'review');
+
+  while (third.bridge.contest.phase === 'review') {
+    for (const p of people) {
+      const t = p.task().task;
+      assert.ok(t?.entry && t.options.length === 3, 'чужой рисунок и 3 варианта');
+      const entry = third.bridge.contest.entries.find(e => e.id === t.entry.id);
+      assert.notEqual(entry.authorId, p.id, 'свой рисунок не подкидывают');
+      const pick = p === people[0] ? entry.meta.topic : t.options[0];
+      assert.ok(p.contest({ type: 'guess', topic: pick }).ok);
+    }
+  }
+  assert.equal(third.bridge.contest.phase, 'reveal', 'после угадывания сразу итог без финала');
+  assert.ok(third.bridge.contest.winner.votes >= 3, 'победитель набрал баллы за угадывание/авторство');
+  assert.equal(third.hasNextLevel, false);
+  assert.equal(room.state.history.filter(e => e.type === 'contest').length, 3);
+  third.detach();
 });
 
 test('сброс игры убирает конкурс', () => {
@@ -237,7 +271,7 @@ test('сброс игры убирает конкурс', () => {
 
 test('нейтральная тема полная и без скобок-заглушек', () => {
   assert.deepEqual(validateTheme(theme), []);
-  assert.equal(theme.pixel.prompts.length, 16);
+  assert.equal(theme.pixel.prompts.length, 28);
   JSON.stringify(theme, (key, value) => {
     if (typeof value === 'string') assert.ok(!/[[\]]/.test(value), `${key}: ${value}`);
     return value;

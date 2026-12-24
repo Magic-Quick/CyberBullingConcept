@@ -4,12 +4,12 @@
 // in that picture and stay there during the duels; with `pixel.show` the final
 // and the winner get their own screens (pixel/host-show.mjs).
 
-import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=px16';
-import { uiText } from '../core/messages.ru.mjs?v=px16';
-import { pickLine, levelOf } from '../core/theme.mjs?v=px16';
-import { drawPixels, pixelsToCanvas } from './canvas.mjs?v=px16';
-import { GRID } from './logic.mjs?v=px16';
-import { mountFinale, mountWinner } from './host-show.mjs?v=px16';
+import { h, setText, applyThemeCss, countdown, authorLine } from '../core/dom.mjs?v=px17';
+import { uiText } from '../core/messages.ru.mjs?v=px17';
+import { pickLine, levelOf } from '../core/theme.mjs?v=px17';
+import { drawPixels, pixelsToCanvas } from './canvas.mjs?v=px17';
+import { GRID } from './logic.mjs?v=px17';
+import { mountFinale, mountWinner } from './host-show.mjs?v=px17';
 
 const LINE_FOR = { collect: 'drawing', review: 'duel', finale: 'finale', reveal: 'winner', done: 'winner' };
 
@@ -107,7 +107,7 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
     setText(kicker, v.phase === 'collect' ? [t.drawTitle, level.name].filter(Boolean).join(' · ') : ['reveal', 'done'].includes(v.phase) ? level.award : '');
     switch (v.phase) {
       case 'collect': {
-        setText(title, t.prompts[v.topic ?? 0]?.text ?? '');
+        setText(title, v.review === 'guess' ? ui('guessStage') : t.prompts[v.topic ?? 0]?.text ?? '');
         const count = h('p', { class: 'contest-note' });
         refs = { wall: wallBox(count), count };
         break;
@@ -162,7 +162,8 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
     if (sig === wallSig) return;
     wallSig = sig;
     // As large as the free space allows; leave room for the counter.
-    const cell = GRID + 1;
+    const grid = (list[0] ? Math.round(Math.sqrt(list[0].px.length)) : 0) || v.grid || GRID;
+    const cell = grid + 1;
     const below = [...refs.wall.parentElement.children].slice(1);   // the captions grow with the screen
     const free = main.clientHeight - below.reduce((sum, el) => sum + el.offsetHeight + 6, 2);
     const scaleFor = n => Math.min(main.clientWidth / (n * cell), free / (Math.ceil(list.length / n) * cell));

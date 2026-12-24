@@ -2,18 +2,29 @@
 // room.state.contest = { key, data, pub }: it is saved with the game, and the
 // game snapshot carries `pub` (engine.mjs). Removing it ends the contest.
 
-import { createContest, hostView } from '../core/contest-core.mjs?v=px16';
-import { createHostBridge } from '../core/host-bridge.mjs?v=px16';
-import { themeConfig, levelOf } from '../core/theme.mjs?v=px16';
+import { createContest, hostView } from '../core/contest-core.mjs?v=px17';
+import { createHostBridge } from '../core/host-bridge.mjs?v=px17';
+import { themeConfig, levelOf } from '../core/theme.mjs?v=px17';
 import { forgetContest, recordContest } from '../../shared/history.mjs?v=oscar137';
-import { PLUGINS, theme } from './rules.mjs?v=px16';
+import { PLUGINS, theme } from './rules.mjs?v=px17';
 
 const RESUME_MS = 8000;       // remotes need a moment to come back after a host reload
 
-// A random topic of the level, with the time the level gives.
+// A random topic of the level, with the grid, mode and time the level gives.
 function pixelConfig(n, at) {
-  const { topics: [from, to], collectMs } = theme.pixel.levels?.[n] ?? levelOf(theme, 0);
-  return { ...themeConfig(theme, 'pixel'), topic: from + at % (to - from), ...(collectMs ? { collectMs } : {}) };
+  const level = theme.pixel.levels?.[n] ?? levelOf(theme, 0);
+  const { topics: [from, to], collectMs, grid, minPixels, review, roundMs, rounds } = level;
+  return {
+    ...themeConfig(theme, 'pixel'),
+    topic: from + at % (to - from),
+    ...(collectMs ? { collectMs } : {}),
+    ...(grid ? { grid } : {}),
+    ...(minPixels ? { minPixels } : {}),
+    ...(review ? { review } : {}),
+    ...(review === 'guess' ? { topicRange: [from, to] } : {}),
+    ...(roundMs ? { roundMs } : {}),
+    ...(rounds ? { rounds } : {}),
+  };
 }
 
 export function connectContest(room, kind = null, { clock = Date.now, timers = globalThis, autoPixel = false } = {}) {

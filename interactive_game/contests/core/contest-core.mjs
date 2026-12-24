@@ -9,10 +9,10 @@
 // pixel/logic.mjs). No text shown to people lives here: errors are codes,
 // and words come from core/messages.ru.mjs or the theme pack.
 
-import { rngOn } from './rng.mjs?v=px16';
+import { rngOn } from './rng.mjs?v=px17';
 import {
-  ELO_START, assignRatings, ratingScores, duelRounds, pairRound, eloUpdate,
-} from './scoring.mjs?v=px16';
+  ELO_START, assignRatings, ratingScores, duelRounds, pairRound, eloUpdate, guessRound,
+} from './scoring.mjs?v=px17';
 
 const ok = (extra = {}) => ({ ok: true, changed: true, ...extra });
 const fail = error => ({ ok: false, error });
@@ -26,6 +26,7 @@ export function createContest(plugin, { seed = Date.now(), now = Date.now(), con
     phaseAt: now,
     endsAt: null,
     config: { ...plugin.defaults, ...config },
+    assignments: {},
     entries: [],
     seq: 0,
     review: null,
@@ -48,6 +49,7 @@ export function act(c, plugin, actor, action, ctx = {}) {
     case 'submit': return submit(c, plugin, actor.id, action.payload, ctx, now);
     case 'rate': return rate(c, plugin, actor.id, action.entryId, action.score, ctx, now);
     case 'duel': return duel(c, plugin, actor.id, action.winnerId, ctx, now);
+    case 'guess': return guess(c, plugin, actor.id, action.topic, ctx, now);
     case 'final_vote': return finalVote(c, plugin, actor.id, action.entryId, ctx, now);
     default: return fail('unknown_action');
   }
@@ -75,7 +77,23 @@ function reviewScore(c, e) {
   const r = c.review;
   if (!r) return 0;
   if (r.mode === 'rate') return r.scores?.[e.id]?.score ?? 0;
+  if (r.mode === 'guess') return r.playerScores?.[e.authorId] ?? 0;
   return r.elo[e.id] ?? ELO_START;
+}
+
+function assignTopic(c, playerId) {
+  if (c.config.review !== 'guess' || !c.config.topicRange) return null;
+  c.assignments ||= {};
+  if (c.assignments[playerId] != null) return c.assignments[playerId];
+  const [from, to] = c.config.topicRange;
+  const counts = {};
+  for (let i = from; i < to; i++) counts[i] = 0;
+  for (const t of Object.values(c.assignments)) if (t in counts) counts[t] += 1;
+  const min = Math.min(...Object.values(counts));
+  const pool = Object.keys(counts).map(Number).filter(t => counts[t] === min);
+  const picked = pool[Math.floor(rngOn(c)() * pool.length)];
+  c.assignments[playerId] = picked;
+  return picked;
 }
 
 function rank(c, list) {
@@ -103,9 +121,11 @@ function submit(c, plugin, playerId, payload, ctx, now) {
   }
   if (own.length >= c.config.maxPerPlayer) return fail('limit');
   const name = ctx.players.find(p => p.id === playerId)?.name ?? '';
+  const assigned = assignTopic(c, playerId);
   const entry = {
     id: `e${++c.seq}`, authorId: playerId, authorName: name, source: 'remote',
-    payload: res.value, at: now, reveal, hidden: false, out: false, meta: null,
+    payload: res.value, at: now, reveal, hidden: false, out: false,
+    meta: assigned != null ? { topic: assigned } : null,
   };
   c.entries.push(entry);
   return ok({ entryId: entry.id });
@@ -132,6 +152,25 @@ function duel(c, plugin, playerId, winnerId, ctx, now) {
   r.votes[playerId] = winnerId;
   eloUpdate(r.elo, winnerId, loserId, c.config.eloK ?? 32);
   r.wins[winnerId] = (r.wins[winnerId] || 0) + 1;
+  maybeAdvanceReview(c, plugin, ctx, now);
+  return ok();
+}
+
+function guess(c, plugin, playerId, topic, ctx, now) {
+  const r = c.review;
+  if (c.phase !== 'review' || r?.mode !== 'guess') return fail('not_in_phase');
+  const task = r.tasks[playerId];
+  const pick = Number(topic);
+  if (!task || !task.options.includes(pick)) return fail('not_assigned');
+  if (r.votes[playerId] !== undefined) return fail('already_voted');
+  r.votes[playerId] = pick;
+  const entry = entryOf(c, task.entryId);
+  if (entry && pick === entry.meta?.topic) {
+    r.playerScores[playerId] = (r.playerScores[playerId] || 0) + 1;
+    r.guessed[playerId] = (r.guessed[playerId] || 0) + 1;
+    r.playerScores[entry.authorId] = (r.playerScores[entry.authorId] || 0) + 1;
+    r.byAuthor[entry.id] = (r.byAuthor[entry.id] || 0) + 1;
+  }
   maybeAdvanceReview(c, plugin, ctx, now);
   return ok();
 }
@@ -187,6 +226,22 @@ function startReview(c, plugin, ctx, now) {
     setPhase(c, 'review', now, c.config.reviewMs);
     return ok();
   }
+  if (c.config.review === 'guess') {
+    c.review = {
+      mode: 'guess',
+      round: 1,
+      rounds: c.config.rounds ?? Math.min(3, Math.max(1, list.length - 1)),
+      shows: {},
+      seen: {},
+      playerScores: {},
+      guessed: {},
+      byAuthor: {},
+      tasks: {},
+      votes: {},
+    };
+    setPhase(c, 'review', now, null);
+    return startGuessRound(c, plugin, ctx, now);
+  }
   c.review = {
     mode: 'duel',
     round: 1,
@@ -202,6 +257,35 @@ function startReview(c, plugin, ctx, now) {
   return startDuelRound(c, plugin, ctx, now);
 }
 
+function startGuessRound(c, plugin, ctx, now) {
+  const r = c.review;
+  r.tasks = guessRound(eligible(c), playerIds(ctx), c.config.topicRange, r, rngOn(c));
+  r.votes = {};
+  if (!Object.keys(r.tasks).length) return startGuessReveal(c, now);
+  c.endsAt = now + (c.config.roundMs || 12_000);
+  return ok();
+}
+
+function startGuessReveal(c, now) {
+  const r = c.review || {};
+  const scores = r.playerScores || {};
+  const hits = r.byAuthor || {};
+  const pool = eligible(c);
+  const ranked = [...pool].sort((a, b) =>
+    (scores[b.authorId] || 0) - (scores[a.authorId] || 0) ||
+    (hits[b.id] || 0) - (hits[a.id] || 0) ||
+    entryNum(a) - entryNum(b));
+  c.finalists = ranked.slice(0, 10).map(e => e.id);
+  c.results = ranked.slice(0, 10).map(e => ({ id: e.id, votes: scores[e.authorId] || 0 }));
+  const top = ranked[0];
+  const reveal = top && (c.config.revealAuthor === 'always' ||
+    (c.config.revealAuthor === 'opt_in' && top.reveal));
+  c.winner = top ? { id: top.id, votes: scores[top.authorId] || 0, authorName: reveal ? top.authorName : null } : null;
+  c.finaleOpen = false;
+  setPhase(c, 'reveal', now, null);
+  return ok();
+}
+
 function startDuelRound(c, plugin, ctx, now) {
   const r = c.review;
   r.tasks = pairRound(eligible(c), playerIds(ctx), r, rngOn(c));
@@ -213,10 +297,13 @@ function startDuelRound(c, plugin, ctx, now) {
 
 function reviewDone(c, ctx) {
   const r = c.review;
-  const active = activeIds(ctx).filter(id => r.tasks[id]?.length);
+  const active = activeIds(ctx).filter(id => (r.mode === 'guess' ? Boolean(r.tasks[id]) : Boolean(r.tasks[id]?.length)));
   if (!active.length) return false;
   if (r.mode === 'rate') {
     return active.every(id => r.tasks[id].every(e => r.ratings[id]?.[e] !== undefined));
+  }
+  if (r.mode === 'guess') {
+    return active.every(id => r.votes[id] !== undefined);
   }
   return active.every(id => r.votes[id]);
 }
@@ -227,6 +314,13 @@ function maybeAdvanceReview(c, plugin, ctx, now) {
 
 function advanceReview(c, plugin, ctx, now) {
   const r = c.review;
+  if (r?.mode === 'guess') {
+    if (r.round < r.rounds) {
+      r.round += 1;
+      return startGuessRound(c, plugin, ctx, now);
+    }
+    return startGuessReveal(c, now);
+  }
   if (r?.mode === 'duel' && r.round < r.rounds) {
     r.round += 1;
     return startDuelRound(c, plugin, ctx, now);
@@ -275,8 +369,17 @@ function startReveal(c, now) {
 // A player who joins in the middle of the review gets a task right away
 // instead of waiting for the next stage.
 export function admit(c, playerId) {
+  if (c.phase === 'ready' || c.phase === 'collect') {
+    assignTopic(c, playerId);
+    return;
+  }
   const r = c.review;
-  if (c.phase !== 'review' || !r || r.tasks[playerId]?.length) return;
+  if (c.phase !== 'review' || !r) return;
+  if (r.mode === 'guess') {
+    if (!r.tasks[playerId]) Object.assign(r.tasks, guessRound(eligible(c), [playerId], c.config.topicRange, r, rngOn(c)));
+    return;
+  }
+  if (r.tasks[playerId]?.length) return;
   const list = eligible(c);
   if (r.mode === 'duel') Object.assign(r.tasks, pairRound(list, [playerId], r, rngOn(c)));
   else Object.assign(r.tasks, assignRatings(list, [playerId], c.config.ratePerPlayer, rngOn(c)));
@@ -288,6 +391,7 @@ function hostAct(c, plugin, action, ctx, now) {
   switch (action.type) {
     case 'open':
       if (c.phase !== 'ready') return fail('not_in_phase');
+      for (const id of playerIds(ctx)) assignTopic(c, id);
       setPhase(c, 'collect', now, c.config.collectMs);
       return ok();
     case 'close':
@@ -381,7 +485,7 @@ export function publicView(c) {
   let done;
   if (c.phase === 'review' && r?.mode === 'rate') {
     done = Object.keys(r.tasks).filter(id => r.tasks[id].every(e => r.ratings[id]?.[e] !== undefined)).length;
-  } else if (c.phase === 'review' && r?.mode === 'duel') {
+  } else if (c.phase === 'review' && (r?.mode === 'duel' || r?.mode === 'guess')) {
     done = Object.keys(r.votes).length;
   } else if (c.phase === 'finale') {
     done = Object.keys(c.finalVotes).length;
@@ -392,7 +496,9 @@ export function publicView(c) {
     endsAt: c.endsAt,
     n: c.entries.filter(e => !e.hidden).length,
     ...(c.config.topic != null ? { topic: c.config.topic } : {}),
-    ...(c.phase === 'review' && r?.mode === 'duel' ? { round: r.round, rounds: r.rounds } : {}),
+    ...(c.config.grid && c.config.grid !== 16 ? { grid: c.config.grid } : {}),
+    ...(c.config.review === 'guess' ? { review: 'guess' } : {}),
+    ...(c.phase === 'review' && (r?.mode === 'duel' || r?.mode === 'guess') ? { round: r.round, rounds: r.rounds } : {}),
     ...(done !== undefined ? { done } : {}),
     ...(c.finaleOpen ? { open: true } : {}),
     // The contest runs beside the film and does not take the stage yet.
@@ -406,14 +512,30 @@ export function playerView(c, playerId) {
   const view = {};
   if (c.phase === 'ready' || c.phase === 'collect') {
     view.mine = c.entries.filter(e => e.authorId === playerId && !e.hidden).map(pub);
+    if (c.config.review === 'guess') {
+      const assigned = assignTopic(c, playerId);
+      if (assigned != null) view.topic = assigned;
+    }
   }
   const r = c.review;
   if (c.phase === 'review' && r) {
-    const ids = r.tasks[playerId] || [];
-    if (r.mode === 'rate') {
-      view.task = { items: ids.map(id => pub(entryOf(c, id))), rated: r.ratings[playerId] || {} };
+    if (r.mode === 'guess') {
+      const t = r.tasks[playerId];
+      if (t) {
+        view.task = {
+          round: r.round,
+          entry: pub(entryOf(c, t.entryId)),
+          options: t.options,
+          voted: r.votes[playerId] ?? null,
+        };
+      }
     } else {
-      view.task = { round: r.round, pair: ids.map(id => pub(entryOf(c, id))), voted: r.votes[playerId] || null };
+      const ids = r.tasks[playerId] || [];
+      if (r.mode === 'rate') {
+        view.task = { items: ids.map(id => pub(entryOf(c, id))), rated: r.ratings[playerId] || {} };
+      } else {
+        view.task = { round: r.round, pair: ids.map(id => pub(entryOf(c, id))), voted: r.votes[playerId] || null };
+      }
     }
   }
   if (c.phase === 'finale') view.finalVote = c.finalVotes[playerId] || null;
@@ -429,9 +551,10 @@ export function sharedView(c, players = []) {
   if (c.phase === 'reveal' || c.phase === 'done') {
     const w = c.winner && entryOf(c, c.winner.id);
     const team = c.winner?.authorName ? players.find(p => p.id === w.authorId)?.team : null;
+    const topicOf = e => (e?.meta?.topic != null ? { topic: e.meta.topic } : {});
     return {
-      results: c.results.map(x => ({ ...pub(entryOf(c, x.id)), votes: x.votes })),
-      winner: w ? { ...pub(w), votes: c.winner.votes, authorName: c.winner.authorName, ...(team != null ? { team } : {}) } : null,
+      results: c.results.map(x => { const e = entryOf(c, x.id); return { ...pub(e), ...topicOf(e), votes: x.votes }; }),
+      winner: w ? { ...pub(w), ...topicOf(w), votes: c.winner.votes, authorName: c.winner.authorName, ...(team != null ? { team } : {}) } : null,
     };
   }
   return {};
