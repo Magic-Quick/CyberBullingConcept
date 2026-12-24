@@ -302,6 +302,14 @@ export function spokenCaption(u: Utterance, localTime: number,layout?:CaptionLay
   const phrases=captionPhrases(u,layout);let text='';for(const p of phrases){if(p.start>localTime+1e-7)break;text=p.text;}return text;
 }
 
+export function subtitlePhraseStarts(project: Project, sceneId: string): { id: string; time: number }[] {
+  return project.clips
+    .filter(c => c.sceneId === sceneId && c.kind === 'subtitle' && !c.utteranceId && c.enabled !== false && Boolean(c.text?.trim()))
+    .map(c => ({ id: c.id, time: clipRange(project, c)?.start }))
+    .filter((p): p is { id: string; time: number } => p.time !== undefined)
+    .sort((a, b) => a.time - b.time);
+}
+
 export function validateProject(project: Project): Diagnostic[] {
   const out: Diagnostic[] = [];
   const add = (code: string, message: string, id?: string, severity: 'error'|'warning' = 'error') => out.push({code,message,id,severity});

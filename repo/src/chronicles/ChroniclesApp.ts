@@ -10,7 +10,7 @@ import { DirectorPanel } from './DirectorPanel';
 import { ProjectStorage } from './persistence';
 import { parseProject, serializeProject, sha256 } from './markdown';
 import type { Clip, GameGraphic, MemoryClip, OpeningConfig, Project, RouteNode, Stop, Utterance } from './model';
-import { activeClips, captionPhrases, navigationRanges, clipRange, resolveTime, sceneDuration, spokenCaption, utteranceRanges, validateProject, limitGameSpeech, invalidateTimelineCache } from './timeline';
+import { activeClips, captionPhrases, navigationRanges, clipRange, resolveTime, sceneDuration, spokenCaption, subtitlePhraseStarts, utteranceRanges, validateProject, limitGameSpeech, invalidateTimelineCache } from './timeline';
 import type { CaptionLayout } from './timeline';
 import { assetUrl, frameAssetUrl } from './assets';
 import { AudioMixer } from './audioMixer';
@@ -459,7 +459,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V176':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V178':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -1017,11 +1017,12 @@ export class ChroniclesApp {
     const ranges=utteranceRanges(this.project,this.sceneId),branch=this.stop&&!this.preview;
     const order=branch?this.branchIds.flatMap(id=>ranges.filter(r=>r.id===id)):[...ranges].sort((a,b)=>a.start-b.start);
     const layout=this.getCaptionLayout();
-    return order.flatMap(r=>{
+    const starts=order.flatMap(r=>{
       const u=this.project.utterances.find(u=>u.id===r.id)!;
       const sourceIn=this.project.clips.find(c=>c.kind==='voice'&&c.utteranceId===r.id&&c.enabled!==false)?.sourceIn??0;
       return [...new Set(captionPhrases(u,layout).map(p=>Math.max(r.start,r.start+p.start-sourceIn)))].filter(t=>t<r.end).map(time=>({id:r.id,time}));
     });
+    return starts.length||branch?starts:subtitlePhraseStarts(this.project,this.sceneId);
   }
   private phrase(direction:number):void{
     const back=direction<0,stop=this.preview?undefined:this.stop;
