@@ -22,6 +22,8 @@ export function remoteLayout(w, h, notch = 0) {
     const scale = Math.min((width - 2 * FRAME.side * unit) / 590, (h - (FRAME.top + LOW.bottom) * unit) / 320);
     return { onSide: true, wide: true, scale, width: width / scale, height: h / scale, unit: unit / scale, deck: 0 };
   }
+  // The split test can be several times taller than its player column.
+  h = Math.min(h, w * (EDGE.bottom - EDGE.top) / (EDGE.right - EDGE.left));
   const wide = w > h * 1.15;
   const unit = wide ? h / 1700 : Math.min(w / 1200, h / 1900);
   const width = wide ? Math.min(w, h * 1.65) : w;

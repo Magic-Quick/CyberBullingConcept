@@ -3,7 +3,7 @@ import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
 import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=oscar131';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
 import { WORDS, PICTURES } from './shared/remote-words.mjs?v=wide2';
-import { remoteLayout, loadChassis, drawChassis } from './shared/chassis.mjs?v=wide2';
+import { remoteLayout, loadChassis, drawChassis } from './shared/chassis.mjs?v=fixed1';
 import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny51';
 
 // The test page (split_test.html) must not touch the login of the real game.

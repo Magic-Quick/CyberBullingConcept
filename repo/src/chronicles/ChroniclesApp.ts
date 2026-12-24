@@ -459,7 +459,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V188':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V191':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -663,7 +663,15 @@ export class ChroniclesApp {
     this.wakeHud();this.transitionSound=undefined;
     const target=this.project.sequence[index];
     this.cancel(preserveJingles,target?.kind==='stop');this.preview=false;this.extra=false;this.route=index;this.event=undefined;this.stop=undefined;this.round=undefined;
-    if(!target){this.phase='end';this.playing=false;this.showOverlay('Начать заново',()=>this.start());this.render();return;}
+    if(!target){
+      this.phase='end';
+      this.playing=false;
+      // In the live show the host transport owns replay and seeking.
+      if(this.oscar && window.parent!==window)this.overlay.hidden=true;
+      else this.showOverlay('Начать заново',()=>this.start());
+      this.render();
+      return;
+    }
     if(target.kind==='stop'){const stop=this.project.stops.find(s=>s.id===target.stopId);if(stop)this.startStop(stop,false,preserveJingles);return;}
     this.phase='scene';this.sceneId=target.sceneId;this.time=0;this.manualIndex=0;
     const scene=this.project.scenes.find(s=>s.id===this.sceneId)!;

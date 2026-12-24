@@ -94,3 +94,11 @@ test('телефон боком: рамка есть, но забирает не
     near(tops[0].col.end - tops[0].col.at, tops[0].col.to - tops[0].col.from, 'корона');
   }
 });
+
+test('в узкой колонке репетиции корпус сохраняет пропорции рисунка', () => {
+  for (const [w,h] of [[402,1233],[320,960],[520,1200]]) {
+    const l = remoteLayout(w,h);
+    near(l.width * l.scale, w, 'ширина');
+    near(l.height * l.scale, w * 1434 / 840, 'высота');
+  }
+});
