@@ -148,6 +148,17 @@ const cyberVideo = (name, file, label, poster) => {
   return fullId;
 };
 const lordArenaBeatingVideo = cyberVideo('oscar_lord_arena_beating', 'lord-arena-beating-oscar.mp4', 'Файтинг Ярослава · Видео арены (Veo 3, без искр, со звуком)', 'media/interactive/new_year_2027/graphics/ny_oscar_lord_arena_beating.jpg');
+const r21BoxieVaultVideo = cyberVideo('oscar_r21_boxie_vault', 'oscar-r21-boxie-vault-silent.mp4', 'R21 · Boxie вскрыл сейф и робот-Клод (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_r21_boxie_vault.jpg');
+const p3SheepBottleVideo = cyberVideo('oscar_p3_sheep_bottle', 'oscar-p3-sheep-bottle-silent.mp4', 'Номинация Владимира · Овца-бутылка (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_p3_sheep_bottle.jpg');
+const p6PhysicsExplosionVideo = cyberVideo('oscar_p6_physics_explosion', 'oscar-p6-physics-explosion-silent.mp4', 'Номинация Ивана · Взрыв физики в зале (Veo 3)', 'media/interactive/new_year_2027/graphics/ny_oscar_p6_physics_explosion.jpg');
+const artR11SmileSuffer = cyberArt('oscar_r11_smile_suffer', 'ny_oscar_r11_smile_suffer.jpg', 'R11 · Улыбаюсь и страдаю');
+const artR13MatrixCat = cyberArt('oscar_r13_matrix_cat', 'ny_oscar_r13_matrix_cat.jpg', 'R13 · Двойной чёрный кот (Матрица)');
+const artR14MissionImpossible = cyberArt('oscar_r14_mission_impossible', 'ny_oscar_r14_mission_impossible.jpg', 'R14 · Самоуничтожающееся ТЗ');
+const artR15SawRevisions = cyberArt('oscar_r15_saw_revisions', 'ny_oscar_r15_saw_revisions.jpg', 'R15 · Пила (правки и таймер)');
+const artR19Oppenheimer = cyberArt('oscar_r19_oppenheimer_publish', 'ny_oscar_r19_oppenheimer_publish.jpg', 'R19 · Кнопка «Опубликовать» и вспышка');
+const artR23BoxieToxie = cyberArt('oscar_r23_boxie_toxie', 'ny_oscar_r23_boxie_toxie.jpg', 'R23 · Boxie и злой брат Toxie');
+const artR28Gosuslugi = cyberArt('oscar_r28_gosuslugi', 'ny_oscar_r28_gosuslugi.jpg', 'R28 · Кибер-орёл Госуслуг и Клод');
+const artR31ClaudeFlirt = cyberArt('oscar_r31_claude_flirt', 'ny_oscar_r31_claude_flirt.jpg', 'R31 · Две сессии Клода в женском роде');
 const lordPainting = cyberArt('oscar_lord_painting', 'ny_oscar_lord_painting.jpg', 'ИИ-Лорд · Пишет горящий домик за мольбертом');
 const lordCanvas = cyberArt('oscar_lord_canvas', 'ny_oscar_lord_canvas.jpg', 'ИИ-Лорд · У большого холста для рисунков зала');
 
@@ -332,7 +343,7 @@ const interludes = new Map([
     [gorinTable,'Премия за лучший иностранный язык — Алексей Горин!','chuckle_short'],
   ]],
   [3,[
-    [lordMedium,'Володь, когда заказчик попросил скрестить овцу с бутылкой, ты единственный в этой студии не задал вопроса «Зачем?».'],
+    [p3SheepBottleVideo,'Володь, когда заказчик попросил скрестить овцу с бутылкой, ты единственный в этой студии не задал вопроса «Зачем?».'],
     [lordCloseup,'А зря.'],
     [vladimirTable,'За лучшую экранизацию фразы «Да хуй с ним, давайте попробуем» — Владимир Хаецкий!','chuckle_full'],
   ]],
@@ -349,7 +360,7 @@ const interludes = new Map([
     [lordEyes,'Хуёво хлопаете. Давайте второй вариант.','smirk'],
   ]],
   [6,[
-    [lordMedium,'Вань, а как ты сделал вот этот охуенный эффект, когда всё разлетается в разные стороны?'],
+    [p6PhysicsExplosionVideo,'Вань, а как ты сделал вот этот охуенный эффект, когда всё разлетается в разные стороны?'],
     [lordEyes,'В смысле «уже починил»?!'],
     [ivanTable,'Премия за лучшие спецэффекты — Иван Коваленко!','short'],
     [lordCloseup,'Верни, блядь.'],
@@ -525,6 +536,35 @@ p.stops.forEach((s,i)=>{
     if (n === 8) storyFrame.assetId = 'image:' + lordPainting;
   }
 });
+// Reaction visual cutaways (strictly bound to reaction utterances — zero spoilers during questions).
+const reactionVisuals = [
+  [11, ['ГРУППА.B'], 'image:' + artR11SmileSuffer],
+  [13, ['ГРУППА.B'], 'image:' + artR13MatrixCat],
+  [14, ['ГРУППА.A'], 'image:' + artR14MissionImpossible],
+  [15, ['ГРУППА.A'], 'image:' + artR15SawRevisions],
+  [19, ['ГРУППА.A'], 'image:' + artR19Oppenheimer],
+  [21, ['ВЕРНО', 'ОШИБКА.'], r21BoxieVaultVideo],
+  [23, ['ВЕРНО', 'ОШИБКА.'], 'image:' + artR23BoxieToxie],
+  [28, ['ВЕРНО', 'ЛИМИТ', 'РАСКРЫТИЕ_ОТВЕТА'], 'image:' + artR28Gosuslugi],
+  [31, ['ВЕРНО', 'ЛИМИТ', 'РАСКРЫТИЕ_ОТВЕТА'], 'image:' + artR31ClaudeFlirt],
+];
+for (const [roundNum, suffixes, assetId] of reactionVisuals) {
+  const stop = p.stops[roundNum - 1];
+  const gScene = stop && scenes.get(stop.gameSceneId);
+  if (!gScene) continue;
+  for (const uid of gScene.utteranceIds) {
+    if (!suffixes.some(sfx => uid.includes('.' + sfx))) continue;
+    p.clips.push({
+      id: 'oscar.reaction.frame.' + uid,
+      sceneId: gScene.id,
+      kind: 'frame',
+      trackId: 'V1',
+      assetId,
+      start: { type: 'utterance', utteranceId: uid, edge: 'start', offset: 0 },
+      end: { type: 'utterance', utteranceId: uid, edge: 'end', offset: 0 },
+    });
+  }
+}
 // Replace any remaining legacy dark New Year Lord frames with the unified Oscar Lord host shots.
 const legacyLordMap = new Map([
   ['image:ny.throne', 'image:' + lordMedium],
