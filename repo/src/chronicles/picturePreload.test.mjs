@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadSources} from './filmSources.testutil.mjs';
-const {PicturePreloader,upcomingFrames,sceneOrder}=await loadSources('picturePreload');
+const {PicturePreloader,upcomingFrames,upcomingSounds,sceneOrder}=await loadSources('picturePreload');
 const tick=()=>new Promise(done=>setTimeout(done,0));
 /** A fake network: every download waits until the test finishes it. */
 function network(){
@@ -70,4 +70,12 @@ test('upcoming frames follow the viewer through scenes, games and rooms',()=>{
   assert.deepEqual(next('INTRO',0,2,'i1'),['i2','g']);
   assert.deepEqual(next('ROOM',0,5),[]);
   assert.deepEqual(next('NEVER',-1,2),['n','g'],'a scene outside the route uses the project order');
+});
+test('upcoming sounds are the next lines and effects, across the scene border',()=>{
+  const sound=(id,sceneId,start,kind='voice',extra={})=>({...clip(id,sceneId,start,id,extra),kind});
+  const film={...project,clips:[sound('i2','INTRO',5),sound('i1','INTRO',0),sound('music','INTRO',6,'audio'),clip('frame','INTRO',6),
+    sound('off','INTRO',7,'voice',{enabled:false}),sound('clap','INTRO',8,'sfx'),sound('h','HAND',0),sound('g','GAME',0)]};
+  const ahead=(scene,after,limit)=>upcomingSounds(film,scene,after,c=>c.assetId,c=>c.start,limit).map(c=>c.id);
+  assert.deepEqual(ahead('INTRO',0,8),['i2','clap','h','g']);
+  assert.deepEqual(ahead('INTRO',8,1),['h'],'the first line of the next scene is ahead too');
 });

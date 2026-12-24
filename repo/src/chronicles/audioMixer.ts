@@ -15,6 +15,7 @@ interface Bed extends Sound {
 }
 interface AudioControl { clip: Clip; start: number; }
 const AUDIO_KINDS = new Set(['voice', 'audio', 'sfx']);
+const PRELOAD_LIMIT = 16;
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 function trackAllowed(project: Project | undefined, clip: Clip | undefined): boolean {
   if (!clip) return true;
@@ -159,7 +160,8 @@ export class AudioMixer {
     try { sound.audio.currentTime = Math.max(0, sound.target); } catch { /* The sole metadata listener retries the latest target. */ }
   }
   private createSound(clip: Clip, url: string, current: (sound: Sound) => boolean): Sound {
-    const audio = new Audio(url); audio.preload = 'auto';
+    const audio = this.preloaded.get(url) ?? new Audio(url); audio.preload = 'auto';
+    this.preloaded.delete(url);
     const sound: Sound = { audio, clip, url, failed: false, target: clip.sourceIn || 0, pendingPlay: false, audible: false, metadata: () => {}, error: () => {},timelineStart:0,timelineEnd:Infinity };
     sound.metadata = () => { if (current(sound)) this.seek(sound); };
     sound.error = () => {
@@ -212,21 +214,17 @@ export class AudioMixer {
     }
     sound.audio.volume = clamp(sound.smoothedVolume);
   }
-  private preloadUpcoming(project: Project, clips: Clip[], time: number): void {
-    if (typeof document === 'undefined' || typeof Audio === 'undefined') return;
-    for (const clip of clips) {
-      if (!AUDIO_KINDS.has(clip.kind) || !clip.assetId || !trackAllowed(project, clip)) continue;
-      const range = clipRange(project, clip);
-      if (!range || range.start < time || range.start > time + 12) continue;
-      const url = this.url(clip.assetId);
-      if (!url || this.preloaded.has(url)) continue;
-      const pre = new Audio(url);
-      pre.preload = 'auto';
-      this.preloaded.set(url, pre);
-      if (this.preloaded.size > 16) {
-        const firstKey = this.preloaded.keys().next().value;
-        if (firstKey) this.preloaded.delete(firstKey);
-      }
+  /** Downloads sounds before their moment. createSound() takes the loaded element itself. */
+  preload(urls: string[]): void {
+    for (const url of urls) {
+      if (this.preloaded.has(url)) continue;
+      const audio = new Audio(url); audio.preload = 'auto';
+      this.preloaded.set(url, audio);
+      audio.addEventListener('error', () => { if (this.preloaded.get(url) === audio) this.preloaded.delete(url); });
+    }
+    for (const [url, audio] of this.preloaded) {
+      if (this.preloaded.size <= PRELOAD_LIMIT) break;
+      this.preloaded.delete(url); audio.removeAttribute('src'); audio.load();
     }
   }
   sync(project: Project, clips: Clip[], time: number, playing: boolean, epoch: string, seek = false): void {
@@ -238,7 +236,6 @@ export class AudioMixer {
       const old = [...this.sounds.values()]; this.sounds.clear(); old.forEach(s => this.release(s));
       this.playedSfx.clear(); this.missingVoice.clear(); this.failedKeys.clear(); this.epoch = epoch;
     }
-    this.preloadUpcoming(project, clips, time);
     const keep = new Set<string>();
     // The handoff can still list the loop already owned by holdAmbience.
     // Compare the authored asset even when the host has switched its playback source.

@@ -627,3 +627,33 @@ test('every authored DREAD and PEACE cue starts audibly at its speech anchor',as
     const audio=FakeAudio.instances.find(a=>a.src==='/'+cue.assetId);assert.ok(audio,`${cue.id}: no source`);assert.ok(audio.volume>.02,`${cue.id}: inaudible ${audio.volume}`);assert.equal(audio.paused,false);mixer.stop();
   }
 });
+
+test('a line planned ahead plays from the file that is already loaded',async()=>{
+  const f=fixture(audioClip({kind:'voice',trackId:'A1'}));
+  f.mixer.preload(['/audio.mp3']);f.mixer.preload(['/audio.mp3']);
+  assert.equal(FakeAudio.instances.length,1,'one download per file');
+  const loaded=f.audio;assert.equal(loaded.plays,0);
+  f.mixer.sync(f.p,[f.clip],0,true,'owner');await flush();
+  assert.equal(FakeAudio.instances.length,1,'the line does not ask for the file again');
+  assert.equal(loaded.paused,false);
+});
+test('a line nobody planned is requested once, not twice',t=>{
+  globalThis.document={};t.after(()=>{delete globalThis.document;});
+  const f=fixture(audioClip({kind:'voice',trackId:'A1'}));
+  f.mixer.sync(f.p,[f.clip],0,true,'owner');
+  assert.equal(FakeAudio.instances.length,1);
+});
+test('a failed early download gives the line a fresh request',()=>{
+  const f=fixture(audioClip({kind:'voice',trackId:'A1'})),errors=[];f.mixer.onAudioError=id=>errors.push(id);
+  f.mixer.preload(['/audio.mp3']);const broken=f.audio;broken.emit('error');
+  f.mixer.sync(f.p,[f.clip],0,true,'owner');
+  assert.notEqual(f.audio,broken);assert.deepEqual(errors,[]);
+});
+test('early downloads stay bounded, the oldest ones go first',()=>{
+  const f=fixture(audioClip({kind:'voice',trackId:'A1'}));
+  f.mixer.preload(['/audio.mp3']);const first=f.audio;
+  f.mixer.preload(Array.from({length:16},(_,i)=>'/'+i));
+  assert.equal(first.src,'','the dropped download is stopped');
+  f.mixer.sync(f.p,[f.clip],0,true,'owner');
+  assert.equal(FakeAudio.instances.length,18);
+});

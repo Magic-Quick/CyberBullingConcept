@@ -28,7 +28,7 @@ import { MoviePicture } from './MoviePicture';
 import { depthProfile } from './parallaxAssets';
 import type { DepthMotion } from './depthGeometry';
 import type { UpcomingPicture } from './DepthParallax';
-import { sceneOrder, upcomingFrames } from './picturePreload';
+import { sceneOrder, upcomingFrames, upcomingSounds } from './picturePreload';
 import { ViewerHud } from './ViewerHud';
 import { createCharacterBadge, updateCharacterBadge } from './CharacterBadge';
 import { createLocationBadge, updateLocationBadge } from './LocationBadge';
@@ -86,7 +86,7 @@ export class ChroniclesApp {
   private concertLyrics?: ConcertLyrics;
   private frame=node<HTMLImageElement>('img','chronicles-frame');
   private picture=new MoviePicture(this.frame);
-  private depthPrefetchKey='';
+  private depthPrefetchKey='';private soundPreloadKey='';
   private captions=node('div','chronicles-captions');
   private status=node('div','chronicles-status');
   private previewControls=node('div','chronicles-preview-controls');
@@ -455,7 +455,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V161':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V162':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -1248,8 +1248,15 @@ export class ChroniclesApp {
       this.audio.setGameBed(bed?.assetId??this.stop.game.thinkingAssetId,bed?.gain??.2,bed?bed.loop===false:this.stop.game.kind==='free',bed,this.project);
     }
     this.audio.sync(this.project,audible,this.time,this.playing&&this.missing.hidden,String(this.epoch),seek);
+    this.preloadSounds(scene.id,audible.find(c=>c.kind==='voice')?.id);
     if(!wasJingleBlocking&&this.audio.speechBlocked&&this.captions.textContent!==captionBeforeMix){this.captions.textContent=captionBeforeMix;this.captionMeasureKey='';this.fitCaptionBox();}
     if(this.panel.isVisible)this.panel.sync(this.sceneId,this.time);
+  }
+  /** Asked on every frame, answered once per line: the plan changes only when another line starts. */
+  private preloadSounds(sceneId:string,voiceId:string|undefined):void{
+    const key=sceneId+'|'+voiceId;if(key===this.soundPreloadKey)return;this.soundPreloadKey=key;
+    const urlOf=(c:Clip)=>assetUrl(this.project,c.assetId!);
+    this.audio.preload(upcomingSounds(this.project,sceneId,this.time,urlOf,c=>clipRange(this.project,c)?.start).map(c=>urlOf(c)!));
   }
   private prefetchPictures(frame:Clip,scene:Project['scenes'][number],currentUrl:string|undefined):void{
     const key=frame.id+'|'+currentUrl;if(key===this.depthPrefetchKey)return;this.depthPrefetchKey=key;

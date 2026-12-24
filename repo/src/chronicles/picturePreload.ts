@@ -10,22 +10,27 @@ export function sceneOrder(project:Project):string[]{
   }
   return [...new Set(order)];
 }
-/** The next frames on the timeline, nearest first, one per file. Nothing here decides when a frame is shown. */
-export function upcomingFrames(project:Project,sceneId:string,after:number,urlOf:(clip:Clip)=>string|undefined,startOf:(clip:Clip)=>number|undefined,limit=5,skip?:string):Clip[]{
+/** The next clips on the timeline, nearest first, one per file. Nothing here decides when a clip is played. */
+function upcoming(kinds:Clip['kind'][],project:Project,sceneId:string,after:number,urlOf:(clip:Clip)=>string|undefined,startOf:(clip:Clip)=>number|undefined,limit:number,skip?:string):Clip[]{
   let order=sceneOrder(project),index=order.indexOf(sceneId);
   if(index<0){order=project.scenes.map(s=>s.id);index=order.indexOf(sceneId);}
   if(index<0)return [];
   const seen=new Set(skip?[skip]:[]),result:Clip[]=[];
   for(const id of order.slice(index)){
-    const frames=project.clips.filter(c=>c.kind==='frame'&&c.enabled!==false&&c.assetId&&c.sceneId===id)
+    const clips=project.clips.filter(c=>kinds.includes(c.kind)&&c.enabled!==false&&c.assetId&&c.sceneId===id)
       .map(clip=>({clip,start:startOf(clip)??0})).filter(f=>id!==sceneId||f.start>after).sort((a,b)=>a.start-b.start);
-    for(const {clip} of frames){
+    for(const {clip} of clips){
       const url=urlOf(clip);if(!url||seen.has(url))continue;
       seen.add(url);result.push(clip);if(result.length>=limit)return result;
     }
   }
   return result;
 }
+export const upcomingFrames=(project:Project,sceneId:string,after:number,urlOf:(clip:Clip)=>string|undefined,startOf:(clip:Clip)=>number|undefined,limit=5,skip?:string):Clip[]=>
+  upcoming(['frame'],project,sceneId,after,urlOf,startOf,limit,skip);
+/** Lines and effects only: the film waits for a line, but not for its long music loops. */
+export const upcomingSounds=(project:Project,sceneId:string,after:number,urlOf:(clip:Clip)=>string|undefined,startOf:(clip:Clip)=>number|undefined,limit=8):Clip[]=>
+  upcoming(['voice','sfx'],project,sceneId,after,urlOf,startOf,limit);
 
 interface Entry{image:HTMLImageElement;promise:Promise<HTMLImageElement>;done:boolean;dropped:boolean;}
 const RETRIES=3;
