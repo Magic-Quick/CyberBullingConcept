@@ -35728,6 +35728,684 @@
       "voice_id": "GquPFn9xormgmHaJ2KdN",
       "model_id": "eleven_multilingual_v2",
       "tts_text": "Не знаю, как ты это провернул, но в следующем году ходи на все оценки ты."
+    },
+    "c1bf286602c2f0624f78fa51203fe5ff03496241d85faf142b7eadb9d28f63aa": {
+      "id": "R27.СЛОВО.НЕВЕРНО.1",
+      "text": "Мимо. С таким названием клиент точно попросит вернуть как было.",
+      "text_sha256": "c1bf286602c2f0624f78fa51203fe5ff03496241d85faf142b7eadb9d28f63aa",
+      "file": "media/interactive/new_year_2027/voice/c1bf286602c2f0624f78fa51.mp3",
+      "duration": 4.644,
+      "words": [
+        {
+          "text": "Мимо.",
+          "start": 0.0,
+          "end": 0.534
+        },
+        {
+          "text": "С",
+          "start": 0.708,
+          "end": 0.789
+        },
+        {
+          "text": "таким",
+          "start": 0.882,
+          "end": 1.184
+        },
+        {
+          "text": "названием",
+          "start": 1.242,
+          "end": 1.765
+        },
+        {
+          "text": "клиент",
+          "start": 1.846,
+          "end": 2.252
+        },
+        {
+          "text": "точно",
+          "start": 2.345,
+          "end": 2.74
+        },
+        {
+          "text": "попросит",
+          "start": 2.775,
+          "end": 3.216
+        },
+        {
+          "text": "вернуть",
+          "start": 3.262,
+          "end": 3.611
+        },
+        {
+          "text": "как",
+          "start": 3.669,
+          "end": 3.831
+        },
+        {
+          "text": "было.",
+          "start": 3.901,
+          "end": 4.644
+        }
+      ],
+      "audio_sha256": "6b1a973f013bef4fcc1e52ffe074c463b1d8c6520d29e207ec5f241eade1ce77",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Мимо. С таким названием клиент точно попросит вернуть как было."
+    },
+    "cf65de1b7ba88413c7342549594b85e9adeae18dc2fa8755be809bde1f1291bc": {
+      "id": "R27.БУКВА.ВЕРНО.2",
+      "text": "Есть такая буква. Открываю, пока вы не передумали.",
+      "text_sha256": "cf65de1b7ba88413c7342549594b85e9adeae18dc2fa8755be809bde1f1291bc",
+      "file": "media/interactive/new_year_2027/voice/cf65de1b7ba88413c7342549.mp3",
+      "duration": 4.0867,
+      "words": [
+        {
+          "text": "Есть",
+          "start": 0.0,
+          "end": 0.302
+        },
+        {
+          "text": "такая",
+          "start": 0.337,
+          "end": 0.685
+        },
+        {
+          "text": "буква.",
+          "start": 0.755,
+          "end": 1.347
+        },
+        {
+          "text": "Открываю,",
+          "start": 1.672,
+          "end": 2.334
+        },
+        {
+          "text": "пока",
+          "start": 2.368,
+          "end": 2.612
+        },
+        {
+          "text": "вы",
+          "start": 2.682,
+          "end": 2.775
+        },
+        {
+          "text": "не",
+          "start": 2.844,
+          "end": 2.937
+        },
+        {
+          "text": "передумали.",
+          "start": 2.984,
+          "end": 4.087
+        }
+      ],
+      "audio_sha256": "8064aa6d48051e2054117567ad543bd37d5beb6e888c0a7abbfa138f78f92df8",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Есть такая буква. Открываю, пока вы не передумали."
+    },
+    "9c4a1ee5debddef73c231b9296fb84213468a7c248e37d29ee167a252662b163": {
+      "id": "R27.ВВОД.ПУСТО",
+      "text": "Введите букву или слово. Пустое поле в зачёт не идёт.",
+      "text_sha256": "9c4a1ee5debddef73c231b9296fb84213468a7c248e37d29ee167a252662b163",
+      "file": "media/interactive/new_year_2027/voice/9c4a1ee5debddef73c231b92.mp3",
+      "duration": 4.4118,
+      "words": [
+        {
+          "text": "Введите",
+          "start": 0.0,
+          "end": 0.546
+        },
+        {
+          "text": "букву",
+          "start": 0.604,
+          "end": 1.033
+        },
+        {
+          "text": "или",
+          "start": 1.103,
+          "end": 1.324
+        },
+        {
+          "text": "слово.",
+          "start": 1.382,
+          "end": 2.02
+        },
+        {
+          "text": "Пустое",
+          "start": 2.403,
+          "end": 2.879
+        },
+        {
+          "text": "поле",
+          "start": 2.926,
+          "end": 3.158
+        },
+        {
+          "text": "в",
+          "start": 3.193,
+          "end": 3.216
+        },
+        {
+          "text": "зачёт",
+          "start": 3.274,
+          "end": 3.599
+        },
+        {
+          "text": "не",
+          "start": 3.669,
+          "end": 3.738
+        },
+        {
+          "text": "идёт.",
+          "start": 3.773,
+          "end": 4.412
+        }
+      ],
+      "audio_sha256": "bffc4f887200a73f1bfce503329ad4de4c18488df6f520837860f9a566e1dba7",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Введите букву или слово. Пустое поле в зачёт не идёт."
+    },
+    "7d18828094da55ad18a3d17220c8c1faf7ed7ed8866bea91cfaad3b6e789d143": {
+      "id": "R27.БУКВА.НЕВЕРНО.1",
+      "text": "Нет такой буквы. Вот так и клиент: просит поменять оттенок, а присылает совсем другой алфавит.",
+      "text_sha256": "7d18828094da55ad18a3d17220c8c1faf7ed7ed8866bea91cfaad3b6e789d143",
+      "file": "media/interactive/new_year_2027/voice/7d18828094da55ad18a3d172.mp3",
+      "duration": 6.2229,
+      "words": [
+        {
+          "text": "Нет",
+          "start": 0.0,
+          "end": 0.279
+        },
+        {
+          "text": "такой",
+          "start": 0.302,
+          "end": 0.58
+        },
+        {
+          "text": "буквы.",
+          "start": 0.639,
+          "end": 1.126
+        },
+        {
+          "text": "Вот",
+          "start": 1.254,
+          "end": 1.498
+        },
+        {
+          "text": "так",
+          "start": 1.533,
+          "end": 1.695
+        },
+        {
+          "text": "и",
+          "start": 1.765,
+          "end": 1.788
+        },
+        {
+          "text": "клиент:",
+          "start": 1.823,
+          "end": 2.357
+        },
+        {
+          "text": "просит",
+          "start": 2.426,
+          "end": 2.775
+        },
+        {
+          "text": "поменять",
+          "start": 2.81,
+          "end": 3.193
+        },
+        {
+          "text": "оттенок,",
+          "start": 3.251,
+          "end": 3.75
+        },
+        {
+          "text": "а",
+          "start": 3.785,
+          "end": 3.843
+        },
+        {
+          "text": "присылает",
+          "start": 3.889,
+          "end": 4.377
+        },
+        {
+          "text": "совсем",
+          "start": 4.423,
+          "end": 4.783
+        },
+        {
+          "text": "другой",
+          "start": 4.841,
+          "end": 5.201
+        },
+        {
+          "text": "алфавит.",
+          "start": 5.271,
+          "end": 6.223
+        }
+      ],
+      "audio_sha256": "272ec979de00e8e7d8276b25c3b21f0a169b8c26b543ba687e0a5ae66b6b6124",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Нет такой буквы. Вот так и клиент: просит поменять оттенок, а присылает совсем другой алфавит."
+    },
+    "5a5625d12fa994c93f33db9986a8171352034b503a96ead6383ef453064cc78e": {
+      "id": "R28.СЛОВО.НЕВЕРНО.1",
+      "text": "Нет. Праздничный беспорядок называется иначе.",
+      "text_sha256": "5a5625d12fa994c93f33db9986a8171352034b503a96ead6383ef453064cc78e",
+      "file": "media/interactive/new_year_2027/voice/5a5625d12fa994c93f33db99.mp3",
+      "duration": 4.1796,
+      "words": [
+        {
+          "text": "Нет.",
+          "start": 0.0,
+          "end": 0.557
+        },
+        {
+          "text": "Праздничный",
+          "start": 0.882,
+          "end": 1.602
+        },
+        {
+          "text": "беспорядок",
+          "start": 1.649,
+          "end": 2.241
+        },
+        {
+          "text": "называется",
+          "start": 2.299,
+          "end": 2.995
+        },
+        {
+          "text": "иначе.",
+          "start": 3.111,
+          "end": 4.18
+        }
+      ],
+      "audio_sha256": "cf55749f2bc4e64ed671bc27ac66eefe52330b504aadc95026d56077410f3d0c",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Нет. Праздничный беспорядок называется иначе."
+    },
+    "d44ca6471e6dbede0339be45b2210a7ae5cab0b977c6285068fd6b82b441d29e": {
+      "id": "R28.БУКВА.НЕВЕРНО.1",
+      "text": "Нет такой буквы. Хлопушка уже сработала, а вы всё ещё мимо.",
+      "text_sha256": "d44ca6471e6dbede0339be45b2210a7ae5cab0b977c6285068fd6b82b441d29e",
+      "file": "media/interactive/new_year_2027/voice/d44ca6471e6dbede0339be45.mp3",
+      "duration": 4.3654,
+      "words": [
+        {
+          "text": "Нет",
+          "start": 0.0,
+          "end": 0.29
+        },
+        {
+          "text": "такой",
+          "start": 0.313,
+          "end": 0.557
+        },
+        {
+          "text": "буквы.",
+          "start": 0.615,
+          "end": 1.103
+        },
+        {
+          "text": "Хлопушка",
+          "start": 1.277,
+          "end": 1.776
+        },
+        {
+          "text": "уже",
+          "start": 1.823,
+          "end": 1.962
+        },
+        {
+          "text": "сработала,",
+          "start": 1.997,
+          "end": 2.612
+        },
+        {
+          "text": "а",
+          "start": 2.647,
+          "end": 2.705
+        },
+        {
+          "text": "вы",
+          "start": 2.752,
+          "end": 2.868
+        },
+        {
+          "text": "всё",
+          "start": 2.914,
+          "end": 3.123
+        },
+        {
+          "text": "ещё",
+          "start": 3.204,
+          "end": 3.471
+        },
+        {
+          "text": "мимо.",
+          "start": 3.587,
+          "end": 4.365
+        }
+      ],
+      "audio_sha256": "250065b756e8157eaf18ae5fde981c071c49077e1a1a516422507377c2b98c1a",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Нет такой буквы. Хлопушка уже сработала, а вы всё ещё мимо."
+    },
+    "f3513ef22cda825efca8ff45b76968d9293138a20014bdca6f49e6e716b8a35e": {
+      "id": "R27.ВВОД.ДЛИНА",
+      "text": "В слове ровно восемь букв. Лишнее обрежьте, недостающее допишите.",
+      "text_sha256": "f3513ef22cda825efca8ff45b76968d9293138a20014bdca6f49e6e716b8a35e",
+      "file": "media/interactive/new_year_2027/voice/f3513ef22cda825efca8ff45.mp3",
+      "duration": 6.4551,
+      "words": [
+        {
+          "text": "В",
+          "start": 0.0,
+          "end": 0.058
+        },
+        {
+          "text": "слове",
+          "start": 0.116,
+          "end": 0.522
+        },
+        {
+          "text": "ровно",
+          "start": 0.569,
+          "end": 1.057
+        },
+        {
+          "text": "восемь",
+          "start": 1.173,
+          "end": 1.753
+        },
+        {
+          "text": "букв.",
+          "start": 1.788,
+          "end": 2.368
+        },
+        {
+          "text": "Лишнее",
+          "start": 2.752,
+          "end": 3.274
+        },
+        {
+          "text": "обрежьте,",
+          "start": 3.355,
+          "end": 4.203
+        },
+        {
+          "text": "недостающее",
+          "start": 4.412,
+          "end": 5.352
+        },
+        {
+          "text": "допишите.",
+          "start": 5.433,
+          "end": 6.455
+        }
+      ],
+      "audio_sha256": "61ce8b3afb054d51d38aad069905646bb7b9a1a3c3ac9b606394c5bf1a7a3685",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "В слове ровно восемь букв. Лишнее обрежьте, недостающее допишите."
+    },
+    "0ed25901deb6a80a1f931ac74bea8265d2460273a4740d0268dd763e32b120ad": {
+      "id": "R29.БУКВА.НЕВЕРНО.1",
+      "text": "Нет такой буквы. Проверка не пройдена — красная ошибка на входе.",
+      "text_sha256": "0ed25901deb6a80a1f931ac74bea8265d2460273a4740d0268dd763e32b120ad",
+      "file": "media/interactive/new_year_2027/voice/0ed25901deb6a80a1f931ac7.mp3",
+      "duration": 5.2941,
+      "words": [
+        {
+          "text": "Нет",
+          "start": 0.0,
+          "end": 0.313
+        },
+        {
+          "text": "такой",
+          "start": 0.348,
+          "end": 0.662
+        },
+        {
+          "text": "буквы.",
+          "start": 0.731,
+          "end": 1.312
+        },
+        {
+          "text": "Проверка",
+          "start": 1.521,
+          "end": 2.055
+        },
+        {
+          "text": "не",
+          "start": 2.101,
+          "end": 2.171
+        },
+        {
+          "text": "пройдена",
+          "start": 2.218,
+          "end": 2.717
+        },
+        {
+          "text": "—",
+          "start": 2.81,
+          "end": 2.914
+        },
+        {
+          "text": "красная",
+          "start": 3.03,
+          "end": 3.611
+        },
+        {
+          "text": "ошибка",
+          "start": 3.68,
+          "end": 4.214
+        },
+        {
+          "text": "на",
+          "start": 4.249,
+          "end": 4.342
+        },
+        {
+          "text": "входе.",
+          "start": 4.377,
+          "end": 5.294
+        }
+      ],
+      "audio_sha256": "1fcf58070965ed913519b6152540bd2977ef03b37d8ac7ad4440b889cb0fe974",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Нет такой буквы. Проверка не пройдена — красная ошибка на входе."
+    },
+    "aef13cffc5cdb2cb88e5ea957e10cbaf1788ae1bb0fbe4ed51904cf0b5818b16": {
+      "id": "R29.СЛОВО.НЕВЕРНО.1",
+      "text": "Мимо. С таким ответом сборка дальше теста не уйдёт.",
+      "text_sha256": "aef13cffc5cdb2cb88e5ea957e10cbaf1788ae1bb0fbe4ed51904cf0b5818b16",
+      "file": "media/interactive/new_year_2027/voice/aef13cffc5cdb2cb88e5ea95.mp3",
+      "duration": 4.4118,
+      "words": [
+        {
+          "text": "Мимо.",
+          "start": 0.0,
+          "end": 0.65
+        },
+        {
+          "text": "С",
+          "start": 1.161,
+          "end": 1.231
+        },
+        {
+          "text": "таким",
+          "start": 1.312,
+          "end": 1.602
+        },
+        {
+          "text": "ответом",
+          "start": 1.683,
+          "end": 2.055
+        },
+        {
+          "text": "сборка",
+          "start": 2.113,
+          "end": 2.554
+        },
+        {
+          "text": "дальше",
+          "start": 2.635,
+          "end": 2.984
+        },
+        {
+          "text": "теста",
+          "start": 3.053,
+          "end": 3.402
+        },
+        {
+          "text": "не",
+          "start": 3.471,
+          "end": 3.564
+        },
+        {
+          "text": "уйдёт.",
+          "start": 3.587,
+          "end": 4.412
+        }
+      ],
+      "audio_sha256": "954596f6ddbeae2acb6015f858fd5b43d0a7d0e251afee1819249f9a666b24c8",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Мимо. С таким ответом сборка дальше теста не уйдёт."
+    },
+    "23a4f6c39f53040d9be2cde0651e786eb441431d3748e749cad0420563d7ad7f": {
+      "id": "R30.СЛОВО.НЕВЕРНО.1",
+      "text": "Нет. Не та дорога — и не то украшение.",
+      "text_sha256": "23a4f6c39f53040d9be2cde0651e786eb441431d3748e749cad0420563d7ad7f",
+      "file": "media/interactive/new_year_2027/voice/23a4f6c39f53040d9be2cde0.mp3",
+      "duration": 3.8081,
+      "words": [
+        {
+          "text": "Нет.",
+          "start": 0.0,
+          "end": 0.546
+        },
+        {
+          "text": "Не",
+          "start": 0.871,
+          "end": 1.057
+        },
+        {
+          "text": "та",
+          "start": 1.115,
+          "end": 1.219
+        },
+        {
+          "text": "дорога",
+          "start": 1.289,
+          "end": 1.811
+        },
+        {
+          "text": "—",
+          "start": 1.834,
+          "end": 1.881
+        },
+        {
+          "text": "и",
+          "start": 1.974,
+          "end": 2.067
+        },
+        {
+          "text": "не",
+          "start": 2.148,
+          "end": 2.252
+        },
+        {
+          "text": "то",
+          "start": 2.31,
+          "end": 2.392
+        },
+        {
+          "text": "украшение.",
+          "start": 2.508,
+          "end": 3.808
+        }
+      ],
+      "audio_sha256": "504a824c73d52d9aa38a0627c407dfba4dcb9d05a597be8868e03646653f0350",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Нет. Не та дорога — и не то украшение."
+    },
+    "07b42386b5ed0895c1bc324bbe17f4a76364c96468ccc5fc2160ab48dfc5da81": {
+      "id": "R30.БУКВА.НЕВЕРНО.1",
+      "text": "Нет такой буквы. Похоже, вас укачало ещё до первого поворота.",
+      "text_sha256": "07b42386b5ed0895c1bc324bbe17f4a76364c96468ccc5fc2160ab48dfc5da81",
+      "file": "media/interactive/new_year_2027/voice/07b42386b5ed0895c1bc324b.mp3",
+      "duration": 4.4582,
+      "words": [
+        {
+          "text": "Нет",
+          "start": 0.0,
+          "end": 0.279
+        },
+        {
+          "text": "такой",
+          "start": 0.325,
+          "end": 0.604
+        },
+        {
+          "text": "буквы.",
+          "start": 0.662,
+          "end": 1.219
+        },
+        {
+          "text": "Похоже,",
+          "start": 1.428,
+          "end": 1.881
+        },
+        {
+          "text": "вас",
+          "start": 1.904,
+          "end": 2.043
+        },
+        {
+          "text": "укачало",
+          "start": 2.125,
+          "end": 2.543
+        },
+        {
+          "text": "ещё",
+          "start": 2.577,
+          "end": 2.775
+        },
+        {
+          "text": "до",
+          "start": 2.891,
+          "end": 3.007
+        },
+        {
+          "text": "первого",
+          "start": 3.053,
+          "end": 3.483
+        },
+        {
+          "text": "поворота.",
+          "start": 3.529,
+          "end": 4.458
+        }
+      ],
+      "audio_sha256": "d3f32f3ed187a730c2d4eb04af8490e553dc2e43b2bfe444cbaf7a593209d354",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Нет такой буквы. Похоже, вас укачало ещё до первого поворота."
     }
   }
 }

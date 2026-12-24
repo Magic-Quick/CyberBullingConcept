@@ -237,13 +237,10 @@ test('every typed answer of an Oscar word round gets a voice, or a line on the s
     const round=new film.GameRound(game),good=game.answer[0],bad=[...'ЪЫЭЮ'].find(c=>!game.answer.includes(c));
     const say=raw=>{round.draft.clear();round.draft.update(raw);const result=round.submit(raw);
       return film.reactionCandidates(game,result).length?'voice':film.answerNotice(round,result,raw);};
-    assert.equal(say(''),'Введите букву или слово целиком.');
-    assert.equal(say('A'),'Нужны русские буквы.');
     assert.match(say(game.answer.slice(0,2)),/^В слове \d+ букв/);
-    assert.equal(say(bad.toLowerCase()),`Буквы «${bad}» нет. Осталось ошибок: 3.`);
-    assert.equal(say(bad),`Буква «${bad}» уже была.`);
-    assert.equal(say(good),`Есть буква «${good}»!`);
-    assert.equal(say('Щ'.repeat(game.answer.length)),'Это не то слово. Осталось ошибок: 2.');
+    // The Lord answers the other attempts aloud since the error reactions were recorded.
+    for(const raw of ['','A',bad.toLowerCase(),bad,good,'Щ'.repeat(game.answer.length)])
+      assert.equal(say(raw),'voice',`${game.id}: «${raw}»`);
     assert.equal(say(game.answer),'voice');
   }
 });

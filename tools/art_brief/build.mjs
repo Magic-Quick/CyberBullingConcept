@@ -69,6 +69,13 @@ export function buildSections(p) {
     if (sceneId === 'NY-CONCERT' || sceneId.startsWith('NY-INSERT-')) for (const picture of pictures) push(picture.from);
     if (!said.length && pictures.length && /Пиксель-арт/.test(stop?.hostCue ?? ''))
       push(pictures[0].from, undefined, assets.get(pictures[0].clip.assetId)?.path.includes('/storyboards/') ? 'drawing' : undefined);
+    // A tie-break can split the same screen or background into separate appearances.
+    const counts=new Map();
+    for(const shot of result){
+      const count=(counts.get(shot.id)??0)+1;
+      counts.set(shot.id,count);
+      if(count>1) shot.id+='.'+count;
+    }
     return result;
   }
 
