@@ -94,8 +94,9 @@ export class ChroniclesApp {
   private overlay=node('div','chronicles-overlay');
   private overlayActions=node('div','chronicles-overlay-actions');
   private overlayButton=node<HTMLButtonElement>('button','primary chronicles-action','Начать просмотр');
-  private memoriesButton=node<HTMLButtonElement>('button','memories-action','Посмотреть воспоминания');
+  private memoriesPins=node('div','chronicles-memories-pins');
   private memoriesModal?:HTMLElement;
+  private memoriesTimer?:number;
   private onMemoriesKey=(e:KeyboardEvent)=>{if(e.key==='Escape')this.closeMemories();};
   private gameView=node('section','chronicles-game');
   private gameQuestion=node('h2');
@@ -482,9 +483,9 @@ export class ChroniclesApp {
     this.stage.addEventListener('pointerdown',e=>{if(this.panel.isVisible||!this.overlay.hidden||this.memoriesModal||e.button!==0||(e.target instanceof Element&&e.target.closest('button,input,select,a,.chronicles-preview-controls,.chronicles-game,.chronicles-textual,.chronicles-missing,.chronicles-memories-modal')))return;const now=performance.now(),previous=this.lastClick;if(now-previous.time<300&&Math.hypot(e.clientX-previous.x,e.clientY-previous.y)<50){this.lastClick.time=0;this.toggleFullscreen();}else{this.lastClick={time:now,x:e.clientX,y:e.clientY};this.togglePlayPause();}});
     this.stage.addEventListener('pointerdown',e=>this.dragPreview(e));
     this.previewControls.append(this.previewPlay,button('↤ К началу',()=>{this.time=0;this.render(true)}));this.stage.append(this.previewControls);
-    this.memoriesButton.hidden=true;
-    this.overlayActions.append(this.overlayButton,this.memoriesButton);
-    this.overlay.append(this.overlayActions);this.stage.append(this.overlay,this.centerRipple,this.sideRipple);
+    this.memoriesPins.hidden=true;
+    this.overlayActions.append(this.overlayButton);
+    this.overlay.append(this.memoriesPins,this.overlayActions);this.stage.append(this.overlay,this.centerRipple,this.sideRipple);
     this.gameQuestion.id='chronicles-game-question';this.gameView.setAttribute('aria-labelledby',this.gameQuestion.id);
     this.context.alt='Контекст из исходного сообщения; разгадка скрыта';this.context.hidden=true;
     this.answer.setAttribute('aria-label','Буква, слово или окончательный ответ');this.answer.autocomplete='off';this.answer.spellcheck=false;
@@ -569,37 +570,70 @@ export class ChroniclesApp {
     this.overlayButton.removeAttribute('title');
     this.overlayButton.textContent=label;this.overlayButton.onclick=action;
     this.overlayButton.disabled=false;
-    this.memoriesButton.hidden=true;this.memoriesButton.onclick=null;
+    this.memoriesPins.hidden=true;this.memoriesPins.replaceChildren();
     this.overlay.hidden=false;
   }
-  private openMemories(memories:MemoryClip[]):void{
+  private openMemories(memories:MemoryClip[],initialIndex=0):void{
     this.closeMemories();
     this.audio.stop(false,false);
     const modal=node('div','chronicles-memories-modal');
     modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Воспоминания');
     const bar=node('div','chronicles-memories-bar');
     const tabs=node('div','chronicles-memories-tabs');
+    const controls=node('div','chronicles-memories-controls');
     const frame=node<HTMLIFrameElement>('iframe','chronicles-memories-frame');
     frame.allow='autoplay; fullscreen';
+    type MemBridge={prev():void;next():void;toggle():void;seek(s:number):void;state():{slide:number;total:number;playing:boolean;currentTime:number;duration:number;canSeek:boolean}};
+    const bridge=():MemBridge|undefined=>(frame.contentWindow as (Window&{__memoryBridge?:MemBridge})|null)?.__memoryBridge;
+    const prevBtn=button('⏮',()=>bridge()?.prev(),'chronicles-memories-ctl');prevBtn.title='Предыдущий слайд';
+    const playBtn=button('⏯',()=>bridge()?.toggle(),'chronicles-memories-ctl');playBtn.title='Пауза / Старт (Пробел)';
+    const nextBtn=button('⏭',()=>bridge()?.next(),'chronicles-memories-ctl');nextBtn.title='Следующий слайд (пропустить дисклеймер)';
+    const slideBadge=node('span','chronicles-memories-slide','1/1');
+    const seekInput=node<HTMLInputElement>('input','chronicles-memories-seek');
+    seekInput.type='range';seekInput.min='0';seekInput.max='100';seekInput.step='0.1';seekInput.value='0';seekInput.disabled=true;
+    let dragging=false;
+    seekInput.addEventListener('pointerdown',()=>{dragging=true;});
+    seekInput.addEventListener('pointerup',()=>{dragging=false;});
+    seekInput.addEventListener('change',()=>{dragging=false;bridge()?.seek(Number(seekInput.value));});
+    seekInput.addEventListener('input',()=>{bridge()?.seek(Number(seekInput.value));});
+    const timeBadge=node('span','chronicles-memories-time','0:00 / 0:00');
+    controls.append(prevBtn,playBtn,nextBtn,slideBadge,seekInput,timeBadge);
     const tabButtons:HTMLButtonElement[]=[];
     const select=(index:number)=>{
       const item=memories[index];if(!item)return;
       tabButtons.forEach((b,i)=>b.classList.toggle('active',i===index));
+      seekInput.value='0';seekInput.disabled=true;timeBadge.textContent='0:00 / 0:00';
       frame.src=new URL('../../'+item.src,location.href).href;
     };
     memories.forEach((item,i)=>{
       const b=button(item.label,()=>select(i),'chronicles-memories-tab');
       tabButtons.push(b);tabs.append(b);
     });
-    const close=button('✕ Вернуться в игру',()=>this.closeMemories(),'chronicles-memories-close');
-    bar.append(tabs,close);
+    const close=button('✕ Вернуться к Толе',()=>this.closeMemories(),'chronicles-memories-close');
+    bar.append(tabs,controls,close);
     modal.append(bar,frame);
     this.stage.append(modal);
     this.memoriesModal=modal;
     window.addEventListener('keydown',this.onMemoriesKey);
-    select(0);
+    const sync=()=>{
+      const st=bridge()?.state();
+      if(!st)return;
+      slideBadge.textContent=`${st.slide}/${st.total}`;
+      playBtn.textContent=st.playing?'⏸':'▶';
+      seekInput.disabled=!st.canSeek;
+      if(st.canSeek){
+        seekInput.max=String(st.duration);
+        if(!dragging)seekInput.value=String(st.currentTime);
+        timeBadge.textContent=`${clock(st.currentTime)} / ${clock(st.duration)}`;
+      }else{
+        timeBadge.textContent='—';
+      }
+    };
+    this.memoriesTimer=window.setInterval(sync,200);
+    select(initialIndex);
   }
   private closeMemories():void{
+    if(this.memoriesTimer!==undefined){window.clearInterval(this.memoriesTimer);this.memoriesTimer=undefined;}
     if(!this.memoriesModal)return;
     window.removeEventListener('keydown',this.onMemoriesKey);
     const iframe=this.memoriesModal.querySelector('iframe');
@@ -664,9 +698,17 @@ export class ChroniclesApp {
     if(stop.hostCue)this.overlayButton.title=stop.hostCue;
     if(stop.memories?.length){
       const memories=stop.memories;
-      this.memoriesButton.textContent='Посмотреть воспоминания';
-      this.memoriesButton.onclick=()=>this.openMemories(memories);
-      this.memoriesButton.hidden=false;
+      this.memoriesPins.replaceChildren();
+      memories.forEach((item,i)=>{
+        const card=node<HTMLButtonElement>('button',`chronicles-memory-card ${i===0?'memory-left':'memory-right'}`);
+        const eyebrow=node('span','memory-eyebrow',`Воспоминание ${i+1}`);
+        const title=node('strong','memory-title',item.label);
+        const hint=node('span','memory-hint','▶ Смотреть');
+        card.append(eyebrow,title,hint);
+        card.onclick=()=>this.openMemories(memories,i);
+        this.memoriesPins.append(card);
+      });
+      this.memoriesPins.hidden=false;
     }
     if(stop.holdHandoffFrame)this.holdSpeakerFrame(stop.handoffSceneId,stop.hostCue?.split(' · Продолжить')[0]??'');
   }
@@ -1073,7 +1115,7 @@ export class ChroniclesApp {
   private playingOrder():Stop[]{const played=questionStops(this.project);return [...played,...this.project.stops.filter(s=>!played.includes(s))];}
   private buildMarkers():void{
     this.markers.clear();this.stopBar.replaceChildren();
-    for(const stop of this.playingOrder()){const group=node('div','chronicles-stop'),n=stop.id.replace('STOP-','');const host=button('□ Слово Толе '+n,()=>this.startStop(stop,false)),game=button('◇ Интерактив '+n,()=>this.startStop(stop,true),'game-marker');host.title='Передача слова и живой блок';game.title=stop.topic??'Запустить игровое вступление';game.dataset.gameId=stop.id;game.toggleAttribute('data-groups',Boolean(stop.game.groups));group.append(host,game);this.stopBar.append(group);this.markers.set(stop.id,{host,game});}
+    for(const stop of this.playingOrder()){const group=node('div','chronicles-stop'),n=stop.id.replace('STOP-','');const host=button((stop.memories?.length?'★ ':'□ ')+'Слово Толе '+n,()=>this.startStop(stop,false)),game=button('◇ Интерактив '+n,()=>this.startStop(stop,true),'game-marker');host.title=stop.memories?.length?'Передача слова, живой блок и воспоминания (пропускаются, если не открывать)':'Передача слова и живой блок';game.title=stop.topic??'Запустить игровое вступление';game.dataset.gameId=stop.id;game.toggleAttribute('data-groups',Boolean(stop.game.groups));group.append(host,game);this.stopBar.append(group);this.markers.set(stop.id,{host,game});}
     this.refreshTimeline();
   }
   private refreshTimeline():void{
@@ -1089,7 +1131,7 @@ export class ChroniclesApp {
   }
   private render(seek=false):void{
     const waitingForContinue=this.phase==='host'||this.phase==='game_done';
-    const audiblePlayback=this.playing&&this.missing.hidden;
+    const audiblePlayback=this.playing&&this.missing.hidden&&!this.memoriesModal;
     // Live speech: the introduction hands its loop to the pause, so the music plays until the presenter stops it.
     if(this.project.id==='chronicles-new-year-2027'&&!this.preview&&(this.phase==='handoff'||this.phase==='host'||this.phase==='scene'&&this.sceneId==='NY-TOLYA'))this.audio.holdAmbience(this.project,this.sceneId);
     this.audio.syncOneShots(audiblePlayback);
