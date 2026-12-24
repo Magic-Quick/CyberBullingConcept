@@ -118,6 +118,7 @@ const artRamTree = cyberArt('cyber_ram_tree', 'ny_cyber_ram_tree.jpg', 'Ёлка
 const lordWide = cyberArt('oscar_lord_wide', 'ny_oscar_lord_wide.jpg', 'ИИ-Лорд · Общий план зала');
 const lordMedium = cyberArt('oscar_lord_medium', 'ny_oscar_lord_medium.jpg', 'ИИ-Лорд · Средний план на троне');
 const lordCards = cyberArt('oscar_lord_cards', 'ny_oscar_lord_cards.jpg', 'ИИ-Лорд · С папкой ведущего');
+const lordEnvelope = cyberArt('oscar_lord_envelope', 'ny_oscar_lord_envelope.jpg', 'ИИ-Лорд · Вскрывает конверт с итогами');
 const lordCloseup = cyberArt('oscar_lord_closeup', 'ny_oscar_lord_closeup.jpg', 'ИИ-Лорд · Крупный портрет');
 const lordEyes = cyberArt('oscar_lord_eyes', 'ny_oscar_lord_eyes.jpg', 'ИИ-Лорд · Макро лица и глаз');
 
@@ -267,7 +268,7 @@ const results = readings.map(([count,comment],scoreFor)=>{
   scene(id,'Итоги вечера',[
     [lordFingers,'Итак, общий результат Playbox. '+count],
     [lordEyes,comment],
-    [lordCards,'Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?'],
+    [lordEnvelope,'Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?'],
   ]);
   return {kind:'scene',sceneId:id,scoreFor};
 });
@@ -289,7 +290,7 @@ for (const [verdictFor,score] of [['ZERO',0],['LOW',1],['NEAR',AWARD-1],['EXACT'
   scene(id,'Итоги вечера',[
     [lordFingers,'Итак, общий результат Playbox.'],
     [lordEyes,comments.find(([from])=>from===score)[1]],
-    [lordCards,'Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?'],
+    [lordEnvelope,'Конверт, пожалуйста. Кто оставил на нём комментарий «можно ещё вариант»?'],
   ]);
   results.push({kind:'scene',sceneId:id,verdictFor});
 }
