@@ -79,14 +79,20 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   assert.match(p.stops[9].hostCue,/Итоги года/);
   assert.match(p.stops[8].hostCue,/Пиксель-арт/);
   assert.match(p.stops[20].hostCue,/вспомним/);
-  const rounds=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19];
+  const rounds=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,34];
   const personal=p.sequence.filter(n=>n.sceneId?.startsWith('NY-PERSONAL-'));
   assert.deepEqual(personal.map(n=>n.sceneId),rounds.map(n=>'NY-PERSONAL-'+n));
   for (const [i,node] of personal.entries()){
     const at=p.sequence.indexOf(node);
     assert.equal(p.sequence.slice(0,at).filter(n=>n.stopId).at(-1).stopId,'NY-R'+rounds[i]);
-    assert.equal(p.clips.filter(c=>c.sceneId===node.sceneId&&c.assetId?.startsWith('audio:oscar.applause.')).length,[5,8,19].includes(rounds[i])?2:1); // Даниил просит второй вариант аплодисментов; после 8 и 19 по две премии
+    assert.equal(p.clips.filter(c=>c.sceneId===node.sceneId&&c.assetId?.startsWith('audio:oscar.applause.')).length,rounds[i]===5?2:1); // Даниил просит второй вариант аплодисментов; две премии подряд не вручаем
   }
+  // Премия автору конкурса рисования звучит после «Продолжить», перед вопросом № 9.
+  const nine=p.stops[8].game;
+  assert.deepEqual(nine.introIds.slice(0,2),['OSCAR.NY-PERSONAL-8.5','OSCAR.NY-PERSONAL-8.6']);
+  const [award,first]=film.utteranceRanges(p,p.stops[8].gameSceneId).slice(1,3);
+  assert.equal(first.id,nine.introIds[2]);
+  assert.ok(first.start-award.end>4);
   const shots=p.clips.filter(c=>c.kind==='frame'&&c.start.utteranceId==='OSCAR.NY-INTRO.1');
   assert.deepEqual(shots.map(c=>c.assetId),['video:ny.oscar_tunnel','image:ny.cyber_ram_tree','image:ny.cyber_ny_vault','video:ny.oscar_lord_entry']);
   let end=0;
@@ -103,7 +109,7 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   for(let score=0;score<=16;score++){
     const ending=score>=10?'NY-END-GOOD':score===9?'NY-END-NEUTRAL':'NY-END-BAD';
     const timeline=film.viewerTimeline(p,score);
-    assert.deepEqual(timeline.chapters.map(c=>c.stopId??c.id).filter(id=>!id.startsWith('NY-INSERT-')).slice(-25),['NY-PORTRAIT',...film.scoredStops(p).map(s=>s.id),'NY-SCORE-'+score,ending,'NY-TOAST','NY-TOLYA','NY-WISH','NY-CONCERT','NY-CREDITS','NY-POST']);
+    assert.deepEqual(timeline.chapters.map(c=>c.stopId??c.id).filter(id=>!/^NY-(INSERT|PERSONAL)-/.test(id)).slice(-25),['NY-PORTRAIT',...film.scoredStops(p).map(s=>s.id),'NY-SCORE-'+score,ending,'NY-TOAST','NY-TOLYA','NY-WISH','NY-CONCERT','NY-CREDITS','NY-POST']);
     assert.deepEqual(p.sequence.filter((n,i)=>n.scoreFor!==undefined&&timeline.routeDurations[i]>0).map(n=>n.scoreFor),[score]);
     assert.equal(film.projectEnding(p,score,16),ending);
     assert.deepEqual(film.viewerTimeline(p,score).chapters.filter(c=>film.isEnding(c.id)).map(c=>c.id),[ending]);
@@ -245,15 +251,15 @@ test('every typed answer of an Oscar word round gets a voice, or a line on the s
   }
 });
 
-test('pictures that give an answer away appear only when the Lord names that answer',async()=>{
+test('videos that give an answer away play only after the Lord names that answer',async()=>{
   const p=film.parseProject(await read('repo/src/chronicles/oscar-project.md')).project;
-  for(const [asset,stopId,word] of [['oscar_r28_gosuslugi','NY-R31',/^госуслуги/i],['oscar_r31_claude_flirt','NY-R36',/^женском/i]]){
-    const stop=p.stops.find(s=>s.id===stopId),shots=p.clips.filter(c=>c.assetId==='video:ny.'+asset);
+  for(const [asset,stopId] of [['oscar_r28_gosuslugi','NY-R31'],['oscar_r31_claude_flirt','NY-R36']]){
+    const {game,gameSceneId}=p.stops.find(s=>s.id===stopId),shots=p.clips.filter(c=>c.assetId==='video:ny.'+asset);
     assert.equal(shots.length,2);
     for(const shot of shots){
-      assert.equal(shot.sceneId,stop.gameSceneId);
-      assert.ok([...stop.game.reactions.correct,...stop.game.reactions.reveal].includes(shot.start.utteranceId));
-      assert.match(p.utterances.find(u=>u.id===shot.start.utteranceId).words[shot.start.wordIndex].text,word);
+      assert.equal(shot.sceneId,gameSceneId);
+      assert.ok([...game.reactions.correct,...game.reactions.reveal].includes(shot.start.utteranceId));
+      assert.equal(shot.start.edge,'end');
     }
   }
 });

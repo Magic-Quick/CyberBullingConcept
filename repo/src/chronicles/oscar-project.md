@@ -1704,14 +1704,6 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
 За лучшую подготовку к работе, которую уже можно было закончить, — Эдуард Левин!
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-8.5]
-А теперь найдём виновного в этих условиях. Жень, ты придумал конкурс или случайно переслал нам реальный бриф от клиента?
-[КОНЕЦ РЕПЛИКИ]
-
-[ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-8.6]
-За лучшую постановку с самым маленьким бюджетом — Евгений Рубин!
-[КОНЕЦ РЕПЛИКИ]
-
 [ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-9.1]
 Ева, убери Ноушен. Там ответы.
 [КОНЕЦ РЕПЛИКИ]
@@ -1864,18 +1856,6 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
 С фильмом года закончили. Остались те, у кого кино не заканчивается.
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-19.2]
-Александр Панков однажды описал целый жанр: «Когда дают плейбл и говорят, что он на один промт».
-[КОНЕЦ РЕПЛИКИ]
-
-[ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-19.3]
-Саш, а сейчас какой по счёту?
-[КОНЕЦ РЕПЛИКИ]
-
-[ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-19.4]
-За лучшее продолжение фильма, который должен был закончиться в первой серии, — Александр Панков!
-[КОНЕЦ РЕПЛИКИ]
-
 [ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-19.5]
 А Виталий Хачанов за четыре рабочих дня раз десять прислал в чат одно и то же слово. «Обновил».
 [КОНЕЦ РЕПЛИКИ]
@@ -1886,6 +1866,18 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
 
 [ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-19.7]
 И ни один человек в чате так и не решился спросить, что именно.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-19.2]
+Александр Панков однажды описал целый жанр: «Когда дают плейбл и говорят, что он на один промт».
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-19.3]
+Саш, а сейчас какой по счёту?
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-19.4]
+За лучшее продолжение фильма, который должен был закончиться в первой серии, — Александр Панков!
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА OSCAR.NY-R1-HAND.1]
@@ -1926,6 +1918,14 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
 
 [ГОЛОС ЛОРДА OSCAR.NY-R21-HAND.3]
 Мы к этому шли, блядь?
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-8.5]
+А теперь найдём виновного в этих условиях. Жень, ты придумал конкурс или случайно переслал нам реальный бриф от клиента?
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-8.6]
+За лучшую постановку с самым маленьким бюджетом — Евгений Рубин!
 [КОНЕЦ РЕПЛИКИ]
 
 ```chronicles-config
@@ -3285,64 +3285,64 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
     {
       "id": "video:ny.oscar_r21_boxie_vault",
       "kind": "video",
-      "path": "media/interactive/new_year_2027/video/oscar-r21-boxie-vault-silent.mp4",
-      "label": "R21 · Boxie вскрыл сейф и робот-Клод (Veo 3)",
+      "path": "media/interactive/new_year_2027/video/oscar-r21-boxie-vault.mp4",
+      "label": "R21 · Boxie вскрыл сейф и робот-Клод (Veo 3, со звуком)",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_r21_boxie_vault.jpg"
     },
     {
       "id": "video:ny.oscar_p3_sheep_bottle",
       "kind": "video",
-      "path": "media/interactive/new_year_2027/video/oscar-p3-sheep-bottle-silent.mp4",
-      "label": "Номинация Владимира · Овца-бутылка (Veo 3)",
+      "path": "media/interactive/new_year_2027/video/oscar-p3-sheep-bottle.mp4",
+      "label": "Номинация Владимира · Овца-бутылка (Veo 3, со звуком)",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_p3_sheep_bottle.jpg"
     },
     {
       "id": "video:ny.oscar_p6_physics_explosion",
       "kind": "video",
-      "path": "media/interactive/new_year_2027/video/oscar-p6-physics-explosion-silent.mp4",
-      "label": "Номинация Ивана · Взрыв физики в зале (Veo 3)",
+      "path": "media/interactive/new_year_2027/video/oscar-p6-physics-explosion.mp4",
+      "label": "Номинация Ивана · Взрыв физики в зале (Veo 3, со звуком)",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_p6_physics_explosion.jpg"
     },
     {
       "id": "video:ny.oscar_r13_matrix_cat",
       "kind": "video",
-      "path": "media/interactive/new_year_2027/video/oscar-r13-matrix-cat-silent.mp4",
-      "label": "R13 · Двойной чёрный кот (Матрица, Veo 3)",
+      "path": "media/interactive/new_year_2027/video/oscar-r13-matrix-cat.mp4",
+      "label": "R13 · Двойной чёрный кот (Матрица, Veo 3, со звуком)",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_r13_matrix_cat.jpg"
     },
     {
       "id": "video:ny.oscar_r14_mission_impossible",
       "kind": "video",
-      "path": "media/interactive/new_year_2027/video/oscar-r14-mission-impossible-silent.mp4",
-      "label": "R14 · Самоуничтожающееся ТЗ (Veo 3)",
+      "path": "media/interactive/new_year_2027/video/oscar-r14-mission-impossible.mp4",
+      "label": "R14 · Самоуничтожающееся ТЗ (Veo 3, со звуком)",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_r14_mission_impossible.jpg"
     },
     {
       "id": "video:ny.oscar_r19_oppenheimer_publish",
       "kind": "video",
-      "path": "media/interactive/new_year_2027/video/oscar-r19-oppenheimer-silent.mp4",
-      "label": "R19 · Кнопка «Опубликовать» и вспышка (Veo 3)",
+      "path": "media/interactive/new_year_2027/video/oscar-r19-oppenheimer.mp4",
+      "label": "R19 · Кнопка «Опубликовать» и вспышка (Veo 3, со звуком)",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_r19_oppenheimer_publish.jpg"
     },
     {
       "id": "video:ny.oscar_r23_boxie_toxie",
       "kind": "video",
-      "path": "media/interactive/new_year_2027/video/oscar-r23-boxie-toxie-silent.mp4",
-      "label": "R23 · Boxie и злой брат Toxie (Veo 3)",
+      "path": "media/interactive/new_year_2027/video/oscar-r23-boxie-toxie.mp4",
+      "label": "R23 · Boxie и злой брат Toxie (Veo 3, со звуком)",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_r23_boxie_toxie.jpg"
     },
     {
       "id": "video:ny.oscar_r28_gosuslugi",
       "kind": "video",
-      "path": "media/interactive/new_year_2027/video/oscar-r28-gosuslugi-silent.mp4",
-      "label": "R31 · Кибер-орёл Госуслуг и Клод (Veo 3)",
+      "path": "media/interactive/new_year_2027/video/oscar-r28-gosuslugi.mp4",
+      "label": "R31 · Кибер-орёл Госуслуг и Клод (Veo 3, со звуком)",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_r28_gosuslugi.jpg"
     },
     {
       "id": "video:ny.oscar_r31_claude_flirt",
       "kind": "video",
-      "path": "media/interactive/new_year_2027/video/oscar-r31-claude-flirt-silent.mp4",
-      "label": "R36 · Две сессии Клода в женском роде (Veo 3)",
+      "path": "media/interactive/new_year_2027/video/oscar-r31-claude-flirt.mp4",
+      "label": "R36 · Две сессии Клода в женском роде (Veo 3, со звуком)",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_r31_claude_flirt.jpg"
     },
     {
@@ -4070,20 +4070,6 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "sha256": "8a38b10a9d8292215a0c406cc86ceb04a6aebd3b51965f62c55e4c476231a84d"
     },
     {
-      "id": "audio:ny.cb160658d88ca5f58d55db57",
-      "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/cb160658d88ca5f58d55db57.mp3",
-      "duration": 7.5233,
-      "sha256": "c5fd00e6f7a814f7ffbb0d8affb4eaa2e890cad0140cb78811f2ad536d90d233"
-    },
-    {
-      "id": "audio:ny.0b7f4ddf013b8f81f5cb0a28",
-      "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/0b7f4ddf013b8f81f5cb0a28.mp3",
-      "duration": 5.4335,
-      "sha256": "b041d1533fd4db22e94aebb063821094464e5fc2b2abbdcfc3d9e952fc92b1d5"
-    },
-    {
       "id": "audio:ny.c368dde7496fab8cd0bbf9d1",
       "kind": "audio",
       "path": "media/interactive/new_year_2027/voice/c368dde7496fab8cd0bbf9d1.mp3",
@@ -4350,27 +4336,6 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "sha256": "9206286d180b1ae1a4d473634dadab0fd077889ace6631c2ee44654f6eaaec1b"
     },
     {
-      "id": "audio:ny.2cdf779920b625fa261cfa24",
-      "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/2cdf779920b625fa261cfa24.mp3",
-      "duration": 7.1982,
-      "sha256": "3e0297e557ca76754e3209fdf22b77f6eb8f2cc350120b91ff59eb4e7dc2a520"
-    },
-    {
-      "id": "audio:ny.3262e349ba3be1043f0a7a0a",
-      "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/3262e349ba3be1043f0a7a0a.mp3",
-      "duration": 2.3684,
-      "sha256": "8b13103ce3fe36d922aa4dbe490c72457d374528eb59fc3daf515c766bcdcb3e"
-    },
-    {
-      "id": "audio:ny.22ceb94aa93b710f8d260b18",
-      "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/22ceb94aa93b710f8d260b18.mp3",
-      "duration": 6.6409,
-      "sha256": "d4b38eebd7cbc4af6330897f7784fcfab1c9f919dd5abd237be38a46096143e3"
-    },
-    {
       "id": "audio:ny.ad2502ca04d5fc23cbc9d50d",
       "kind": "audio",
       "path": "media/interactive/new_year_2027/voice/ad2502ca04d5fc23cbc9d50d.mp3",
@@ -4390,6 +4355,27 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "path": "media/interactive/new_year_2027/voice/5d986d9f901cf8de185676fa.mp3",
       "duration": 4.0867,
       "sha256": "73212bb16ec8322e6bf50c30bba768a18cebf8e7b1139bea5b59f8c6768d426e"
+    },
+    {
+      "id": "audio:ny.2cdf779920b625fa261cfa24",
+      "kind": "audio",
+      "path": "media/interactive/new_year_2027/voice/2cdf779920b625fa261cfa24.mp3",
+      "duration": 7.1982,
+      "sha256": "3e0297e557ca76754e3209fdf22b77f6eb8f2cc350120b91ff59eb4e7dc2a520"
+    },
+    {
+      "id": "audio:ny.3262e349ba3be1043f0a7a0a",
+      "kind": "audio",
+      "path": "media/interactive/new_year_2027/voice/3262e349ba3be1043f0a7a0a.mp3",
+      "duration": 2.3684,
+      "sha256": "8b13103ce3fe36d922aa4dbe490c72457d374528eb59fc3daf515c766bcdcb3e"
+    },
+    {
+      "id": "audio:ny.22ceb94aa93b710f8d260b18",
+      "kind": "audio",
+      "path": "media/interactive/new_year_2027/voice/22ceb94aa93b710f8d260b18.mp3",
+      "duration": 6.6409,
+      "sha256": "d4b38eebd7cbc4af6330897f7784fcfab1c9f919dd5abd237be38a46096143e3"
     },
     {
       "id": "audio:ny.85814f4803113f496220612a",
@@ -4460,6 +4446,20 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "path": "media/interactive/new_year_2027/voice/005924bf1f2c70669a307c41.mp3",
       "duration": 1.6718,
       "sha256": "7c9cf4cafc7567ce4a8251da5c8ef693e11791f94cb6fb75561e280765f7ad63"
+    },
+    {
+      "id": "audio:ny.cb160658d88ca5f58d55db57",
+      "kind": "audio",
+      "path": "media/interactive/new_year_2027/voice/cb160658d88ca5f58d55db57.mp3",
+      "duration": 7.5233,
+      "sha256": "c5fd00e6f7a814f7ffbb0d8affb4eaa2e890cad0140cb78811f2ad536d90d233"
+    },
+    {
+      "id": "audio:ny.0b7f4ddf013b8f81f5cb0a28",
+      "kind": "audio",
+      "path": "media/interactive/new_year_2027/voice/0b7f4ddf013b8f81f5cb0a28.mp3",
+      "duration": 5.4335,
+      "sha256": "b041d1533fd4db22e94aebb063821094464e5fc2b2abbdcfc3d9e952fc92b1d5"
     },
     {
       "id": "audio:ny.intro-legionnaire",
@@ -40626,171 +40626,6 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       ]
     },
     {
-      "id": "OSCAR.NY-PERSONAL-8.5",
-      "speakerId": "lord",
-      "duration": 7.5233,
-      "textHash": "cb160658d88ca5f58d55db570ef1aa9633417d6dc8d5e9e2b5eaec58beaa66ee",
-      "audioAssetId": "audio:ny.cb160658d88ca5f58d55db57",
-      "audioTextHash": "cb160658d88ca5f58d55db570ef1aa9633417d6dc8d5e9e2b5eaec58beaa66ee",
-      "words": [
-        {
-          "text": "А",
-          "start": 0,
-          "end": 0.104
-        },
-        {
-          "text": "теперь",
-          "start": 0.174,
-          "end": 0.476
-        },
-        {
-          "text": "найдём",
-          "start": 0.511,
-          "end": 0.848
-        },
-        {
-          "text": "виновного",
-          "start": 0.894,
-          "end": 1.474
-        },
-        {
-          "text": "в",
-          "start": 1.521,
-          "end": 1.556
-        },
-        {
-          "text": "этих",
-          "start": 1.637,
-          "end": 1.823
-        },
-        {
-          "text": "условиях.",
-          "start": 1.892,
-          "end": 2.531
-        },
-        {
-          "text": "Жень,",
-          "start": 2.705,
-          "end": 3.077
-        },
-        {
-          "text": "ты",
-          "start": 3.1,
-          "end": 3.193
-        },
-        {
-          "text": "придумал",
-          "start": 3.239,
-          "end": 3.611
-        },
-        {
-          "text": "конкурс",
-          "start": 3.68,
-          "end": 4.133
-        },
-        {
-          "text": "или",
-          "start": 4.226,
-          "end": 4.365
-        },
-        {
-          "text": "случайно",
-          "start": 4.4,
-          "end": 4.876
-        },
-        {
-          "text": "переслал",
-          "start": 4.911,
-          "end": 5.294
-        },
-        {
-          "text": "нам",
-          "start": 5.352,
-          "end": 5.48
-        },
-        {
-          "text": "реальный",
-          "start": 5.55,
-          "end": 5.921
-        },
-        {
-          "text": "бриф",
-          "start": 5.968,
-          "end": 6.2
-        },
-        {
-          "text": "от",
-          "start": 6.258,
-          "end": 6.316
-        },
-        {
-          "text": "клиента?",
-          "start": 6.362,
-          "end": 7.523
-        }
-      ]
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-8.6",
-      "speakerId": "lord",
-      "duration": 5.4335,
-      "textHash": "0b7f4ddf013b8f81f5cb0a28e05d4789217c1108c9bfb555a88c0f642ade9fa0",
-      "audioAssetId": "audio:ny.0b7f4ddf013b8f81f5cb0a28",
-      "audioTextHash": "0b7f4ddf013b8f81f5cb0a28e05d4789217c1108c9bfb555a88c0f642ade9fa0",
-      "words": [
-        {
-          "text": "За",
-          "start": 0,
-          "end": 0.232
-        },
-        {
-          "text": "лучшую",
-          "start": 0.29,
-          "end": 0.685
-        },
-        {
-          "text": "постановку",
-          "start": 0.755,
-          "end": 1.533
-        },
-        {
-          "text": "с",
-          "start": 1.625,
-          "end": 1.741
-        },
-        {
-          "text": "самым",
-          "start": 1.811,
-          "end": 2.171
-        },
-        {
-          "text": "маленьким",
-          "start": 2.218,
-          "end": 2.728
-        },
-        {
-          "text": "бюджетом",
-          "start": 2.775,
-          "end": 3.332
-        },
-        {
-          "text": "—",
-          "start": 3.483,
-          "end": 3.599
-        },
-        {
-          "text": "Евгений",
-          "start": 3.715,
-          "end": 4.389
-        },
-        {
-          "text": "Рубин!",
-          "start": 4.54,
-          "end": 5.433
-        }
-      ]
-    },
-    {
       "id": "OSCAR.NY-PERSONAL-9.1",
       "speakerId": "lord",
       "duration": 3.2972,
@@ -43026,216 +42861,6 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       ]
     },
     {
-      "id": "OSCAR.NY-PERSONAL-19.2",
-      "speakerId": "lord",
-      "duration": 7.1982,
-      "textHash": "2cdf779920b625fa261cfa24d6404e50a07929a5c759e7348f1e5aa7f30710a4",
-      "audioAssetId": "audio:ny.2cdf779920b625fa261cfa24",
-      "audioTextHash": "2cdf779920b625fa261cfa24d6404e50a07929a5c759e7348f1e5aa7f30710a4",
-      "words": [
-        {
-          "text": "Александр",
-          "start": 0,
-          "end": 0.557
-        },
-        {
-          "text": "Панков",
-          "start": 0.639,
-          "end": 1.068
-        },
-        {
-          "text": "однажды",
-          "start": 1.161,
-          "end": 1.591
-        },
-        {
-          "text": "описал",
-          "start": 1.614,
-          "end": 1.95
-        },
-        {
-          "text": "целый",
-          "start": 2.043,
-          "end": 2.31
-        },
-        {
-          "text": "жанр:",
-          "start": 2.368,
-          "end": 2.763
-        },
-        {
-          "text": "«Когда",
-          "start": 2.879,
-          "end": 3.448
-        },
-        {
-          "text": "дают",
-          "start": 3.495,
-          "end": 3.75
-        },
-        {
-          "text": "плейбл",
-          "start": 3.796,
-          "end": 4.284
-        },
-        {
-          "text": "и",
-          "start": 4.528,
-          "end": 4.621
-        },
-        {
-          "text": "говорят,",
-          "start": 4.69,
-          "end": 5.05
-        },
-        {
-          "text": "что",
-          "start": 5.097,
-          "end": 5.248
-        },
-        {
-          "text": "он",
-          "start": 5.329,
-          "end": 5.468
-        },
-        {
-          "text": "на",
-          "start": 5.503,
-          "end": 5.608
-        },
-        {
-          "text": "один",
-          "start": 5.677,
-          "end": 5.956
-        },
-        {
-          "text": "промт».",
-          "start": 6.026,
-          "end": 7.198
-        }
-      ]
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-19.3",
-      "speakerId": "lord",
-      "duration": 2.3684,
-      "textHash": "3262e349ba3be1043f0a7a0af27fa30b49172ed82c55f57120c00eeb436c9358",
-      "audioAssetId": "audio:ny.3262e349ba3be1043f0a7a0a",
-      "audioTextHash": "3262e349ba3be1043f0a7a0af27fa30b49172ed82c55f57120c00eeb436c9358",
-      "words": [
-        {
-          "text": "Саш,",
-          "start": 0,
-          "end": 0.453
-        },
-        {
-          "text": "а",
-          "start": 0.476,
-          "end": 0.592
-        },
-        {
-          "text": "сейчас",
-          "start": 0.627,
-          "end": 1.01
-        },
-        {
-          "text": "какой",
-          "start": 1.091,
-          "end": 1.37
-        },
-        {
-          "text": "по",
-          "start": 1.428,
-          "end": 1.533
-        },
-        {
-          "text": "счёту?",
-          "start": 1.556,
-          "end": 2.368
-        }
-      ]
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-19.4",
-      "speakerId": "lord",
-      "duration": 6.6409,
-      "textHash": "22ceb94aa93b710f8d260b1888369d63f8234a8fee61ff5584dd4207e1a2d3dc",
-      "audioAssetId": "audio:ny.22ceb94aa93b710f8d260b18",
-      "audioTextHash": "22ceb94aa93b710f8d260b1888369d63f8234a8fee61ff5584dd4207e1a2d3dc",
-      "words": [
-        {
-          "text": "За",
-          "start": 0,
-          "end": 0.232
-        },
-        {
-          "text": "лучшее",
-          "start": 0.29,
-          "end": 0.673
-        },
-        {
-          "text": "продолжение",
-          "start": 0.72,
-          "end": 1.416
-        },
-        {
-          "text": "фильма,",
-          "start": 1.486,
-          "end": 2.009
-        },
-        {
-          "text": "который",
-          "start": 2.067,
-          "end": 2.415
-        },
-        {
-          "text": "должен",
-          "start": 2.473,
-          "end": 2.786
-        },
-        {
-          "text": "был",
-          "start": 2.833,
-          "end": 2.937
-        },
-        {
-          "text": "закончиться",
-          "start": 2.995,
-          "end": 3.599
-        },
-        {
-          "text": "в",
-          "start": 3.634,
-          "end": 3.657
-        },
-        {
-          "text": "первой",
-          "start": 3.715,
-          "end": 4.017
-        },
-        {
-          "text": "серии,",
-          "start": 4.075,
-          "end": 4.609
-        },
-        {
-          "text": "—",
-          "start": 4.725,
-          "end": 4.899
-        },
-        {
-          "text": "Александр",
-          "start": 5.016,
-          "end": 5.677
-        },
-        {
-          "text": "Панков!",
-          "start": 5.759,
-          "end": 6.641
-        }
-      ]
-    },
-    {
       "id": "OSCAR.NY-PERSONAL-19.5",
       "speakerId": "lord",
       "duration": 8.4521,
@@ -43472,6 +43097,216 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
           "text": "именно.",
           "start": 3.17,
           "end": 4.087
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.2",
+      "speakerId": "lord",
+      "duration": 7.1982,
+      "textHash": "2cdf779920b625fa261cfa24d6404e50a07929a5c759e7348f1e5aa7f30710a4",
+      "audioAssetId": "audio:ny.2cdf779920b625fa261cfa24",
+      "audioTextHash": "2cdf779920b625fa261cfa24d6404e50a07929a5c759e7348f1e5aa7f30710a4",
+      "words": [
+        {
+          "text": "Александр",
+          "start": 0,
+          "end": 0.557
+        },
+        {
+          "text": "Панков",
+          "start": 0.639,
+          "end": 1.068
+        },
+        {
+          "text": "однажды",
+          "start": 1.161,
+          "end": 1.591
+        },
+        {
+          "text": "описал",
+          "start": 1.614,
+          "end": 1.95
+        },
+        {
+          "text": "целый",
+          "start": 2.043,
+          "end": 2.31
+        },
+        {
+          "text": "жанр:",
+          "start": 2.368,
+          "end": 2.763
+        },
+        {
+          "text": "«Когда",
+          "start": 2.879,
+          "end": 3.448
+        },
+        {
+          "text": "дают",
+          "start": 3.495,
+          "end": 3.75
+        },
+        {
+          "text": "плейбл",
+          "start": 3.796,
+          "end": 4.284
+        },
+        {
+          "text": "и",
+          "start": 4.528,
+          "end": 4.621
+        },
+        {
+          "text": "говорят,",
+          "start": 4.69,
+          "end": 5.05
+        },
+        {
+          "text": "что",
+          "start": 5.097,
+          "end": 5.248
+        },
+        {
+          "text": "он",
+          "start": 5.329,
+          "end": 5.468
+        },
+        {
+          "text": "на",
+          "start": 5.503,
+          "end": 5.608
+        },
+        {
+          "text": "один",
+          "start": 5.677,
+          "end": 5.956
+        },
+        {
+          "text": "промт».",
+          "start": 6.026,
+          "end": 7.198
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.3",
+      "speakerId": "lord",
+      "duration": 2.3684,
+      "textHash": "3262e349ba3be1043f0a7a0af27fa30b49172ed82c55f57120c00eeb436c9358",
+      "audioAssetId": "audio:ny.3262e349ba3be1043f0a7a0a",
+      "audioTextHash": "3262e349ba3be1043f0a7a0af27fa30b49172ed82c55f57120c00eeb436c9358",
+      "words": [
+        {
+          "text": "Саш,",
+          "start": 0,
+          "end": 0.453
+        },
+        {
+          "text": "а",
+          "start": 0.476,
+          "end": 0.592
+        },
+        {
+          "text": "сейчас",
+          "start": 0.627,
+          "end": 1.01
+        },
+        {
+          "text": "какой",
+          "start": 1.091,
+          "end": 1.37
+        },
+        {
+          "text": "по",
+          "start": 1.428,
+          "end": 1.533
+        },
+        {
+          "text": "счёту?",
+          "start": 1.556,
+          "end": 2.368
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.4",
+      "speakerId": "lord",
+      "duration": 6.6409,
+      "textHash": "22ceb94aa93b710f8d260b1888369d63f8234a8fee61ff5584dd4207e1a2d3dc",
+      "audioAssetId": "audio:ny.22ceb94aa93b710f8d260b18",
+      "audioTextHash": "22ceb94aa93b710f8d260b1888369d63f8234a8fee61ff5584dd4207e1a2d3dc",
+      "words": [
+        {
+          "text": "За",
+          "start": 0,
+          "end": 0.232
+        },
+        {
+          "text": "лучшее",
+          "start": 0.29,
+          "end": 0.673
+        },
+        {
+          "text": "продолжение",
+          "start": 0.72,
+          "end": 1.416
+        },
+        {
+          "text": "фильма,",
+          "start": 1.486,
+          "end": 2.009
+        },
+        {
+          "text": "который",
+          "start": 2.067,
+          "end": 2.415
+        },
+        {
+          "text": "должен",
+          "start": 2.473,
+          "end": 2.786
+        },
+        {
+          "text": "был",
+          "start": 2.833,
+          "end": 2.937
+        },
+        {
+          "text": "закончиться",
+          "start": 2.995,
+          "end": 3.599
+        },
+        {
+          "text": "в",
+          "start": 3.634,
+          "end": 3.657
+        },
+        {
+          "text": "первой",
+          "start": 3.715,
+          "end": 4.017
+        },
+        {
+          "text": "серии,",
+          "start": 4.075,
+          "end": 4.609
+        },
+        {
+          "text": "—",
+          "start": 4.725,
+          "end": 4.899
+        },
+        {
+          "text": "Александр",
+          "start": 5.016,
+          "end": 5.677
+        },
+        {
+          "text": "Панков!",
+          "start": 5.759,
+          "end": 6.641
         }
       ]
     },
@@ -44069,6 +43904,171 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
           "end": 1.672
         }
       ]
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-8.5",
+      "speakerId": "lord",
+      "duration": 7.5233,
+      "textHash": "cb160658d88ca5f58d55db570ef1aa9633417d6dc8d5e9e2b5eaec58beaa66ee",
+      "audioAssetId": "audio:ny.cb160658d88ca5f58d55db57",
+      "audioTextHash": "cb160658d88ca5f58d55db570ef1aa9633417d6dc8d5e9e2b5eaec58beaa66ee",
+      "words": [
+        {
+          "text": "А",
+          "start": 0,
+          "end": 0.104
+        },
+        {
+          "text": "теперь",
+          "start": 0.174,
+          "end": 0.476
+        },
+        {
+          "text": "найдём",
+          "start": 0.511,
+          "end": 0.848
+        },
+        {
+          "text": "виновного",
+          "start": 0.894,
+          "end": 1.474
+        },
+        {
+          "text": "в",
+          "start": 1.521,
+          "end": 1.556
+        },
+        {
+          "text": "этих",
+          "start": 1.637,
+          "end": 1.823
+        },
+        {
+          "text": "условиях.",
+          "start": 1.892,
+          "end": 2.531
+        },
+        {
+          "text": "Жень,",
+          "start": 2.705,
+          "end": 3.077
+        },
+        {
+          "text": "ты",
+          "start": 3.1,
+          "end": 3.193
+        },
+        {
+          "text": "придумал",
+          "start": 3.239,
+          "end": 3.611
+        },
+        {
+          "text": "конкурс",
+          "start": 3.68,
+          "end": 4.133
+        },
+        {
+          "text": "или",
+          "start": 4.226,
+          "end": 4.365
+        },
+        {
+          "text": "случайно",
+          "start": 4.4,
+          "end": 4.876
+        },
+        {
+          "text": "переслал",
+          "start": 4.911,
+          "end": 5.294
+        },
+        {
+          "text": "нам",
+          "start": 5.352,
+          "end": 5.48
+        },
+        {
+          "text": "реальный",
+          "start": 5.55,
+          "end": 5.921
+        },
+        {
+          "text": "бриф",
+          "start": 5.968,
+          "end": 6.2
+        },
+        {
+          "text": "от",
+          "start": 6.258,
+          "end": 6.316
+        },
+        {
+          "text": "клиента?",
+          "start": 6.362,
+          "end": 7.523
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-8.6",
+      "speakerId": "lord",
+      "duration": 5.4335,
+      "textHash": "0b7f4ddf013b8f81f5cb0a28e05d4789217c1108c9bfb555a88c0f642ade9fa0",
+      "audioAssetId": "audio:ny.0b7f4ddf013b8f81f5cb0a28",
+      "audioTextHash": "0b7f4ddf013b8f81f5cb0a28e05d4789217c1108c9bfb555a88c0f642ade9fa0",
+      "words": [
+        {
+          "text": "За",
+          "start": 0,
+          "end": 0.232
+        },
+        {
+          "text": "лучшую",
+          "start": 0.29,
+          "end": 0.685
+        },
+        {
+          "text": "постановку",
+          "start": 0.755,
+          "end": 1.533
+        },
+        {
+          "text": "с",
+          "start": 1.625,
+          "end": 1.741
+        },
+        {
+          "text": "самым",
+          "start": 1.811,
+          "end": 2.171
+        },
+        {
+          "text": "маленьким",
+          "start": 2.218,
+          "end": 2.728
+        },
+        {
+          "text": "бюджетом",
+          "start": 2.775,
+          "end": 3.332
+        },
+        {
+          "text": "—",
+          "start": 3.483,
+          "end": 3.599
+        },
+        {
+          "text": "Евгений",
+          "start": 3.715,
+          "end": 4.389
+        },
+        {
+          "text": "Рубин!",
+          "start": 4.54,
+          "end": 5.433
+        }
+      ]
     }
   ],
   "scenes": [
@@ -44362,6 +44362,8 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "title": "Рубрика 9",
       "kind": "game",
       "utteranceIds": [
+        "OSCAR.NY-PERSONAL-8.5",
+        "OSCAR.NY-PERSONAL-8.6",
         "R9.ВХОД",
         "R9.ВОПРОС",
         "R9.ВАРИАНТЫ",
@@ -44369,7 +44371,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
         "R9.ГРУППА.B",
         "R9.ГРУППА.C"
       ],
-      "duration": 42.7247
+      "duration": 59.8815
     },
     {
       "id": "NY-R10-HAND",
@@ -45374,7 +45376,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
         "OSCAR.NY-PERSONAL-3.2",
         "OSCAR.NY-PERSONAL-3.3"
       ],
-      "duration": 21.4364
+      "duration": 31.436400000000003
     },
     {
       "id": "NY-PERSONAL-4",
@@ -45410,7 +45412,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
         "OSCAR.NY-PERSONAL-6.3",
         "OSCAR.NY-PERSONAL-6.4"
       ],
-      "duration": 16.744300000000003
+      "duration": 26.744300000000003
     },
     {
       "id": "NY-PERSONAL-7",
@@ -45431,11 +45433,9 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
         "OSCAR.NY-PERSONAL-8.1",
         "OSCAR.NY-PERSONAL-8.2",
         "OSCAR.NY-PERSONAL-8.3",
-        "OSCAR.NY-PERSONAL-8.4",
-        "OSCAR.NY-PERSONAL-8.5",
-        "OSCAR.NY-PERSONAL-8.6"
+        "OSCAR.NY-PERSONAL-8.4"
       ],
-      "duration": 37.408100000000005
+      "duration": 20.2513
     },
     {
       "id": "NY-PERSONAL-9",
@@ -45560,14 +45560,22 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "title": "Церемония",
       "utteranceIds": [
         "OSCAR.NY-PERSONAL-19.1",
-        "OSCAR.NY-PERSONAL-19.2",
-        "OSCAR.NY-PERSONAL-19.3",
-        "OSCAR.NY-PERSONAL-19.4",
         "OSCAR.NY-PERSONAL-19.5",
         "OSCAR.NY-PERSONAL-19.6",
         "OSCAR.NY-PERSONAL-19.7"
       ],
-      "duration": 45.8522
+      "duration": 26.4447
+    },
+    {
+      "id": "NY-PERSONAL-34",
+      "kind": "room",
+      "title": "Церемония",
+      "utteranceIds": [
+        "OSCAR.NY-PERSONAL-19.2",
+        "OSCAR.NY-PERSONAL-19.3",
+        "OSCAR.NY-PERSONAL-19.4"
+      ],
+      "duration": 19.4075
     },
     {
       "id": "NY-INSERT-21",
@@ -48350,7 +48358,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "utteranceId": "R9.ВХОД",
       "start": {
         "type": "scene",
-        "offset": 0
+        "offset": 17.1568
       },
       "duration": 15.6038,
       "assetId": "audio:ny.af2d34d5f3533f6afdc648f1"
@@ -48382,7 +48390,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "utteranceId": "R9.ВОПРОС",
       "start": {
         "type": "scene",
-        "offset": 15.6038
+        "offset": 32.7606
       },
       "duration": 3.4366,
       "assetId": "audio:ny.fe527a1d80654eba5bf7dcb5"
@@ -48414,7 +48422,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "utteranceId": "R9.ВАРИАНТЫ",
       "start": {
         "type": "scene",
-        "offset": 19.040399999999998
+        "offset": 36.197199999999995
       },
       "duration": 3.9474,
       "assetId": "audio:ny.6c884dcb19c725b4328889fa"
@@ -48446,7 +48454,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "utteranceId": "R9.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 22.9878
+        "offset": 40.144600000000004
       },
       "duration": 7.8019,
       "assetId": "audio:ny.1ab777e92d092a5d906ad67d"
@@ -48478,7 +48486,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "utteranceId": "R9.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 30.7897
+        "offset": 47.9465
       },
       "duration": 5.9907,
       "assetId": "audio:ny.d8a1ddee13373588ea6d937b"
@@ -48510,7 +48518,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "utteranceId": "R9.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 36.7804
+        "offset": 53.937200000000004
       },
       "duration": 5.9443,
       "assetId": "audio:ny.d17454cfebfcc93c45824c4b"
@@ -48542,7 +48550,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "image:ny.oscar_lord_wide",
       "start": {
         "type": "scene",
-        "offset": 0
+        "offset": 17.1568
       },
       "duration": 43.7247
     },
@@ -48554,7 +48562,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
-        "offset": 0
+        "offset": 17.1568
       },
       "end": {
         "type": "utterance",
@@ -48603,7 +48611,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "event": "WAIT_NY-R9",
       "start": {
         "type": "scene",
-        "offset": 0
+        "offset": 17.1568
       },
       "loop": true,
       "gain": 0.65,
@@ -68656,7 +68664,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "sceneId": "NY-PERSONAL-3",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "video:ny.oscar_p3_sheep_bottle",
+      "assetId": "image:ny.oscar_lord_medium",
       "start": {
         "type": "scene",
         "offset": 0
@@ -68697,6 +68705,18 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "duration": 8.9165
     },
     {
+      "id": "oscar.videobreak.OSCAR.NY-PERSONAL-3.1",
+      "sceneId": "NY-PERSONAL-3",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "video:ny.oscar_p3_sheep_bottle",
+      "start": {
+        "type": "scene",
+        "offset": 8.9165
+      },
+      "duration": 10
+    },
+    {
       "id": "OSCAR.NY-PERSONAL-3.2.frame",
       "sceneId": "NY-PERSONAL-3",
       "kind": "frame",
@@ -68704,7 +68724,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "image:ny.oscar_lord_closeup",
       "start": {
         "type": "scene",
-        "offset": 8.9165
+        "offset": 18.9165
       },
       "duration": 1.2539
     },
@@ -68717,7 +68737,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "audio:ny.89331113c3f39e2e08ee7785",
       "start": {
         "type": "scene",
-        "offset": 8.9165
+        "offset": 18.9165
       },
       "duration": 1.2539
     },
@@ -68749,7 +68769,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "image:ny.oscar_vladimir",
       "start": {
         "type": "scene",
-        "offset": 10.170399999999999
+        "offset": 20.1704
       },
       "duration": 11.266000000000002
     },
@@ -68781,7 +68801,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "audio:ny.bf27aac86f53ab0ed4c819d4",
       "start": {
         "type": "scene",
-        "offset": 10.170399999999999
+        "offset": 20.1704
       },
       "duration": 6.966
     },
@@ -68815,7 +68835,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
         "type": "scene",
         "offset": 0
       },
-      "duration": 21.4364,
+      "duration": 31.436400000000003,
       "loop": true,
       "gain": 0.28,
       "fadeIn": 0.5,
@@ -69284,7 +69304,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "sceneId": "NY-PERSONAL-6",
       "kind": "frame",
       "trackId": "V1",
-      "assetId": "video:ny.oscar_p6_physics_explosion",
+      "assetId": "image:ny.oscar_lord_medium",
       "start": {
         "type": "scene",
         "offset": 0
@@ -69325,6 +69345,18 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "duration": 6.1301
     },
     {
+      "id": "oscar.videobreak.OSCAR.NY-PERSONAL-6.1",
+      "sceneId": "NY-PERSONAL-6",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "video:ny.oscar_p6_physics_explosion",
+      "start": {
+        "type": "scene",
+        "offset": 6.1301
+      },
+      "duration": 10
+    },
+    {
       "id": "OSCAR.NY-PERSONAL-6.2.frame",
       "sceneId": "NY-PERSONAL-6",
       "kind": "frame",
@@ -69332,7 +69364,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "image:ny.oscar_lord_eyes",
       "start": {
         "type": "scene",
-        "offset": 6.1301
+        "offset": 16.1301
       },
       "duration": 2.6471
     },
@@ -69345,7 +69377,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "audio:ny.b0b83606985fe374258aa266",
       "start": {
         "type": "scene",
-        "offset": 6.1301
+        "offset": 16.1301
       },
       "duration": 2.6471
     },
@@ -69377,7 +69409,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "image:ny.oscar_ivan",
       "start": {
         "type": "scene",
-        "offset": 8.7772
+        "offset": 18.7772
       },
       "duration": 6.6203
     },
@@ -69409,7 +69441,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "audio:ny.d565cb8f083e0f329b3653fe",
       "start": {
         "type": "scene",
-        "offset": 8.7772
+        "offset": 18.7772
       },
       "duration": 4.0403
     },
@@ -69441,7 +69473,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "image:ny.oscar_lord_closeup",
       "start": {
         "type": "scene",
-        "offset": 15.3975
+        "offset": 25.3975
       },
       "duration": 1.3468
     },
@@ -69454,7 +69486,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "audio:ny.46c96f7f6985bc2aab4cb9e0",
       "start": {
         "type": "scene",
-        "offset": 15.3975
+        "offset": 25.3975
       },
       "duration": 1.3468
     },
@@ -69488,7 +69520,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
         "type": "scene",
         "offset": 0
       },
-      "duration": 16.744300000000003,
+      "duration": 26.744300000000003,
       "loop": true,
       "gain": 0.28,
       "fadeIn": 0.5,
@@ -69870,115 +69902,6 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "duration": 7.0589
     },
     {
-      "id": "OSCAR.NY-PERSONAL-8.5.frame",
-      "sceneId": "NY-PERSONAL-8",
-      "kind": "frame",
-      "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_cards",
-      "start": {
-        "type": "scene",
-        "offset": 20.2513
-      },
-      "duration": 7.5233
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-8.5.voice",
-      "sceneId": "NY-PERSONAL-8",
-      "kind": "voice",
-      "trackId": "A1",
-      "utteranceId": "OSCAR.NY-PERSONAL-8.5",
-      "assetId": "audio:ny.cb160658d88ca5f58d55db57",
-      "start": {
-        "type": "scene",
-        "offset": 20.2513
-      },
-      "duration": 7.5233
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-8.5.subtitle",
-      "sceneId": "NY-PERSONAL-8",
-      "kind": "subtitle",
-      "trackId": "T1",
-      "utteranceId": "OSCAR.NY-PERSONAL-8.5",
-      "start": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-PERSONAL-8.5",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-PERSONAL-8.5",
-        "edge": "end",
-        "offset": 0
-      },
-      "duration": 7.5233
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-8.6.frame",
-      "sceneId": "NY-PERSONAL-8",
-      "kind": "frame",
-      "trackId": "V1",
-      "assetId": "image:ny.oscar_rubin",
-      "start": {
-        "type": "scene",
-        "offset": 27.7746
-      },
-      "duration": 9.633500000000002
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-8.6.sfx",
-      "sceneId": "NY-PERSONAL-8",
-      "kind": "sfx",
-      "trackId": "A6",
-      "label": "Аплодисменты · Огонёк",
-      "assetId": "audio:oscar.applause.warm",
-      "start": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-PERSONAL-8.6",
-        "edge": "end",
-        "offset": 0
-      },
-      "duration": 4.05,
-      "sourceIn": 0,
-      "sourceOut": 4.05,
-      "gain": 0.55,
-      "fadeOut": 0.12
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-8.6.voice",
-      "sceneId": "NY-PERSONAL-8",
-      "kind": "voice",
-      "trackId": "A1",
-      "utteranceId": "OSCAR.NY-PERSONAL-8.6",
-      "assetId": "audio:ny.0b7f4ddf013b8f81f5cb0a28",
-      "start": {
-        "type": "scene",
-        "offset": 27.7746
-      },
-      "duration": 5.4335
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-8.6.subtitle",
-      "sceneId": "NY-PERSONAL-8",
-      "kind": "subtitle",
-      "trackId": "T1",
-      "utteranceId": "OSCAR.NY-PERSONAL-8.6",
-      "start": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-PERSONAL-8.6",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-PERSONAL-8.6",
-        "edge": "end",
-        "offset": 0
-      },
-      "duration": 5.4335
-    },
-    {
       "id": "oscar.music.NY-PERSONAL-8",
       "sceneId": "NY-PERSONAL-8",
       "kind": "audio",
@@ -69988,7 +69911,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
         "type": "scene",
         "offset": 0
       },
-      "duration": 37.408100000000005,
+      "duration": 20.2513,
       "loop": true,
       "gain": 0.28,
       "fadeIn": 0.5,
@@ -72088,7 +72011,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "duration": 4.5511
     },
     {
-      "id": "OSCAR.NY-PERSONAL-19.2.frame",
+      "id": "OSCAR.NY-PERSONAL-19.5.frame",
       "sceneId": "NY-PERSONAL-19",
       "kind": "frame",
       "trackId": "V1",
@@ -72096,160 +72019,6 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "start": {
         "type": "scene",
         "offset": 4.5511
-      },
-      "duration": 7.1982
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-19.2.voice",
-      "sceneId": "NY-PERSONAL-19",
-      "kind": "voice",
-      "trackId": "A1",
-      "utteranceId": "OSCAR.NY-PERSONAL-19.2",
-      "assetId": "audio:ny.2cdf779920b625fa261cfa24",
-      "start": {
-        "type": "scene",
-        "offset": 4.5511
-      },
-      "duration": 7.1982
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-19.2.subtitle",
-      "sceneId": "NY-PERSONAL-19",
-      "kind": "subtitle",
-      "trackId": "T1",
-      "utteranceId": "OSCAR.NY-PERSONAL-19.2",
-      "start": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-PERSONAL-19.2",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-PERSONAL-19.2",
-        "edge": "end",
-        "offset": 0
-      },
-      "duration": 7.1982
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-19.3.frame",
-      "sceneId": "NY-PERSONAL-19",
-      "kind": "frame",
-      "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_eyes",
-      "start": {
-        "type": "scene",
-        "offset": 11.7493
-      },
-      "duration": 2.3684
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-19.3.voice",
-      "sceneId": "NY-PERSONAL-19",
-      "kind": "voice",
-      "trackId": "A1",
-      "utteranceId": "OSCAR.NY-PERSONAL-19.3",
-      "assetId": "audio:ny.3262e349ba3be1043f0a7a0a",
-      "start": {
-        "type": "scene",
-        "offset": 11.7493
-      },
-      "duration": 2.3684
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-19.3.subtitle",
-      "sceneId": "NY-PERSONAL-19",
-      "kind": "subtitle",
-      "trackId": "T1",
-      "utteranceId": "OSCAR.NY-PERSONAL-19.3",
-      "start": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-PERSONAL-19.3",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-PERSONAL-19.3",
-        "edge": "end",
-        "offset": 0
-      },
-      "duration": 2.3684
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-19.4.frame",
-      "sceneId": "NY-PERSONAL-19",
-      "kind": "frame",
-      "trackId": "V1",
-      "assetId": "image:ny.oscar_pankov",
-      "start": {
-        "type": "scene",
-        "offset": 14.1177
-      },
-      "duration": 9.8409
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-19.4.sfx",
-      "sceneId": "NY-PERSONAL-19",
-      "kind": "sfx",
-      "trackId": "A6",
-      "label": "Смех и аплодисменты · Огонёк",
-      "assetId": "audio:oscar.applause.chuckle_short",
-      "start": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-PERSONAL-19.4",
-        "edge": "end",
-        "offset": 0
-      },
-      "duration": 3.05,
-      "sourceIn": 0,
-      "sourceOut": 3.05,
-      "gain": 0.46,
-      "fadeOut": 0.12
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-19.4.voice",
-      "sceneId": "NY-PERSONAL-19",
-      "kind": "voice",
-      "trackId": "A1",
-      "utteranceId": "OSCAR.NY-PERSONAL-19.4",
-      "assetId": "audio:ny.22ceb94aa93b710f8d260b18",
-      "start": {
-        "type": "scene",
-        "offset": 14.1177
-      },
-      "duration": 6.6409
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-19.4.subtitle",
-      "sceneId": "NY-PERSONAL-19",
-      "kind": "subtitle",
-      "trackId": "T1",
-      "utteranceId": "OSCAR.NY-PERSONAL-19.4",
-      "start": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-PERSONAL-19.4",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
-        "type": "utterance",
-        "utteranceId": "OSCAR.NY-PERSONAL-19.4",
-        "edge": "end",
-        "offset": 0
-      },
-      "duration": 6.6409
-    },
-    {
-      "id": "OSCAR.NY-PERSONAL-19.5.frame",
-      "sceneId": "NY-PERSONAL-19",
-      "kind": "frame",
-      "trackId": "V1",
-      "assetId": "image:ny.oscar_lord_medium",
-      "start": {
-        "type": "scene",
-        "offset": 23.958599999999997
       },
       "duration": 8.4521
     },
@@ -72262,7 +72031,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "audio:ny.ad2502ca04d5fc23cbc9d50d",
       "start": {
         "type": "scene",
-        "offset": 23.958599999999997
+        "offset": 4.5511
       },
       "duration": 8.4521
     },
@@ -72294,7 +72063,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "image:ny.oscar_khachanov",
       "start": {
         "type": "scene",
-        "offset": 32.4107
+        "offset": 13.0032
       },
       "duration": 9.354800000000001
     },
@@ -72326,7 +72095,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "audio:ny.e1be0415b1a20e7251e27f17",
       "start": {
         "type": "scene",
-        "offset": 32.4107
+        "offset": 13.0032
       },
       "duration": 5.1548
     },
@@ -72358,7 +72127,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "image:ny.oscar_lord_closeup",
       "start": {
         "type": "scene",
-        "offset": 41.7655
+        "offset": 22.358
       },
       "duration": 4.0867
     },
@@ -72371,7 +72140,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "assetId": "audio:ny.5d986d9f901cf8de185676fa",
       "start": {
         "type": "scene",
-        "offset": 41.7655
+        "offset": 22.358
       },
       "duration": 4.0867
     },
@@ -72405,13 +72174,186 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
         "type": "scene",
         "offset": 0
       },
-      "duration": 45.8522,
+      "duration": 26.4447,
       "loop": true,
       "gain": 0.28,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 116.56,
+      "voiceDuck": 0.35
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.2.frame",
+      "sceneId": "NY-PERSONAL-34",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_cards",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 7.1982
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.2.voice",
+      "sceneId": "NY-PERSONAL-34",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-PERSONAL-19.2",
+      "assetId": "audio:ny.2cdf779920b625fa261cfa24",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 7.1982
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.2.subtitle",
+      "sceneId": "NY-PERSONAL-34",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-PERSONAL-19.2",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-19.2",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-19.2",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 7.1982
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.3.frame",
+      "sceneId": "NY-PERSONAL-34",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_eyes",
+      "start": {
+        "type": "scene",
+        "offset": 7.1982
+      },
+      "duration": 2.3684
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.3.voice",
+      "sceneId": "NY-PERSONAL-34",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-PERSONAL-19.3",
+      "assetId": "audio:ny.3262e349ba3be1043f0a7a0a",
+      "start": {
+        "type": "scene",
+        "offset": 7.1982
+      },
+      "duration": 2.3684
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.3.subtitle",
+      "sceneId": "NY-PERSONAL-34",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-PERSONAL-19.3",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-19.3",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-19.3",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 2.3684
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.4.frame",
+      "sceneId": "NY-PERSONAL-34",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_pankov",
+      "start": {
+        "type": "scene",
+        "offset": 9.5666
+      },
+      "duration": 9.8409
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.4.sfx",
+      "sceneId": "NY-PERSONAL-34",
+      "kind": "sfx",
+      "trackId": "A6",
+      "label": "Смех и аплодисменты · Огонёк",
+      "assetId": "audio:oscar.applause.chuckle_short",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-19.4",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 3.05,
+      "sourceIn": 0,
+      "sourceOut": 3.05,
+      "gain": 0.46,
+      "fadeOut": 0.12
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.4.voice",
+      "sceneId": "NY-PERSONAL-34",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-PERSONAL-19.4",
+      "assetId": "audio:ny.22ceb94aa93b710f8d260b18",
+      "start": {
+        "type": "scene",
+        "offset": 9.5666
+      },
+      "duration": 6.6409
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-19.4.subtitle",
+      "sceneId": "NY-PERSONAL-34",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-PERSONAL-19.4",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-19.4",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-19.4",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 6.6409
+    },
+    {
+      "id": "oscar.music.NY-PERSONAL-34",
+      "sceneId": "NY-PERSONAL-34",
+      "kind": "audio",
+      "trackId": "A2",
+      "assetId": "audio:ny.jingle-melodic-2",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 19.4075,
+      "loop": true,
+      "gain": 0.28,
+      "fadeIn": 0.5,
+      "fadeOut": 1,
+      "sourceIn": 0,
+      "sourceOut": 125.23,
       "voiceDuck": 0.35
     },
     {
@@ -72637,7 +72579,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "sceneId": "NY-R1-HAND",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -72648,7 +72590,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 120.74,
       "voiceDuck": 0.35
     },
     {
@@ -72832,7 +72774,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "sceneId": "NY-R10-HAND",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -72843,7 +72785,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 156.87,
       "voiceDuck": 0.35
     },
     {
@@ -73046,7 +72988,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "sceneId": "NY-R21-HAND",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -73057,7 +72999,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 116.56,
       "voiceDuck": 0.35
     },
     {
@@ -73121,6 +73063,115 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       }
     },
     {
+      "id": "OSCAR.NY-PERSONAL-8.5.frame",
+      "sceneId": "NY-R9-GAME",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_cards",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 7.5233
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-8.5.voice",
+      "sceneId": "NY-R9-GAME",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-PERSONAL-8.5",
+      "assetId": "audio:ny.cb160658d88ca5f58d55db57",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 7.5233
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-8.5.subtitle",
+      "sceneId": "NY-R9-GAME",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-PERSONAL-8.5",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-8.5",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-8.5",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 7.5233
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-8.6.frame",
+      "sceneId": "NY-R9-GAME",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_rubin",
+      "start": {
+        "type": "scene",
+        "offset": 7.5233
+      },
+      "duration": 9.633500000000002
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-8.6.sfx",
+      "sceneId": "NY-R9-GAME",
+      "kind": "sfx",
+      "trackId": "A6",
+      "label": "Аплодисменты · Огонёк",
+      "assetId": "audio:oscar.applause.warm",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-8.6",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 4.05,
+      "sourceIn": 0,
+      "sourceOut": 4.05,
+      "gain": 0.55,
+      "fadeOut": 0.12
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-8.6.voice",
+      "sceneId": "NY-R9-GAME",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-PERSONAL-8.6",
+      "assetId": "audio:ny.0b7f4ddf013b8f81f5cb0a28",
+      "start": {
+        "type": "scene",
+        "offset": 7.5233
+      },
+      "duration": 5.4335
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-8.6.subtitle",
+      "sceneId": "NY-R9-GAME",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-PERSONAL-8.6",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-8.6",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-8.6",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 5.4335
+    },
+    {
       "id": "oscar.reaction.frame.R11.ГРУППА.B",
       "sceneId": "NY-R11-GAME",
       "kind": "frame",
@@ -73140,42 +73191,34 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       }
     },
     {
-      "id": "oscar.reaction.frame.R13.ГРУППА.B",
+      "id": "oscar.videobreak.R13.ГРУППА.B",
       "sceneId": "NY-R13-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r13_matrix_cat",
+      "event": "R13.ГРУППА.B",
       "start": {
-        "type": "utterance",
-        "utteranceId": "R13.ГРУППА.B",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R13.ГРУППА.B",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R14.ГРУППА.A",
+      "id": "oscar.videobreak.R14.ГРУППА.A",
       "sceneId": "NY-R14-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r14_mission_impossible",
+      "event": "R14.ГРУППА.A",
       "start": {
-        "type": "utterance",
-        "utteranceId": "R14.ГРУППА.A",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R14.ГРУППА.A",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
       "id": "oscar.reaction.frame.R15.ГРУППА.A",
@@ -73197,255 +73240,199 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       }
     },
     {
-      "id": "oscar.reaction.frame.R19.ГРУППА.A",
+      "id": "oscar.videobreak.R19.ГРУППА.A",
       "sceneId": "NY-R19-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r19_oppenheimer_publish",
+      "event": "R19.ГРУППА.A",
       "start": {
-        "type": "utterance",
-        "utteranceId": "R19.ГРУППА.A",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R19.ГРУППА.A",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R21.ВЕРНО",
+      "id": "oscar.videobreak.R21.ВЕРНО",
       "sceneId": "NY-R21-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r21_boxie_vault",
+      "event": "R21.ВЕРНО",
       "start": {
-        "type": "utterance",
-        "utteranceId": "R21.ВЕРНО",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R21.ВЕРНО",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R21.ОШИБКА.A",
+      "id": "oscar.videobreak.R21.ОШИБКА.A",
       "sceneId": "NY-R21-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r21_boxie_vault",
+      "event": "R21.ОШИБКА.A",
       "start": {
-        "type": "utterance",
-        "utteranceId": "R21.ОШИБКА.A",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R21.ОШИБКА.A",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R21.ОШИБКА.C",
+      "id": "oscar.videobreak.R21.ОШИБКА.C",
       "sceneId": "NY-R21-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r21_boxie_vault",
+      "event": "R21.ОШИБКА.C",
       "start": {
-        "type": "utterance",
-        "utteranceId": "R21.ОШИБКА.C",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R21.ОШИБКА.C",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R21.ОШИБКА.D",
+      "id": "oscar.videobreak.R21.ОШИБКА.D",
       "sceneId": "NY-R21-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r21_boxie_vault",
+      "event": "R21.ОШИБКА.D",
       "start": {
-        "type": "utterance",
-        "utteranceId": "R21.ОШИБКА.D",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R21.ОШИБКА.D",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R23.ВЕРНО",
+      "id": "oscar.videobreak.R23.ВЕРНО",
       "sceneId": "NY-R23-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r23_boxie_toxie",
+      "event": "R23.ВЕРНО",
       "start": {
-        "type": "utterance",
-        "utteranceId": "R23.ВЕРНО",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R23.ВЕРНО",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R23.ОШИБКА.A",
+      "id": "oscar.videobreak.R23.ОШИБКА.A",
       "sceneId": "NY-R23-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r23_boxie_toxie",
+      "event": "R23.ОШИБКА.A",
       "start": {
-        "type": "utterance",
-        "utteranceId": "R23.ОШИБКА.A",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R23.ОШИБКА.A",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R23.ОШИБКА.C",
+      "id": "oscar.videobreak.R23.ОШИБКА.C",
       "sceneId": "NY-R23-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r23_boxie_toxie",
+      "event": "R23.ОШИБКА.C",
       "start": {
-        "type": "utterance",
-        "utteranceId": "R23.ОШИБКА.C",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R23.ОШИБКА.C",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R23.ОШИБКА.D",
+      "id": "oscar.videobreak.R23.ОШИБКА.D",
       "sceneId": "NY-R23-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r23_boxie_toxie",
+      "event": "R23.ОШИБКА.D",
       "start": {
-        "type": "utterance",
-        "utteranceId": "R23.ОШИБКА.D",
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R23.ОШИБКА.D",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R31.ВЕРНО",
+      "id": "oscar.videobreak.R31.ВЕРНО",
       "sceneId": "NY-R31-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r28_gosuslugi",
+      "event": "R31.ВЕРНО",
       "start": {
-        "type": "word",
-        "utteranceId": "R31.ВЕРНО",
-        "wordIndex": 4,
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R31.ВЕРНО",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R31.РАСКРЫТИЕ_ОТВЕТА",
+      "id": "oscar.videobreak.R31.РАСКРЫТИЕ_ОТВЕТА",
       "sceneId": "NY-R31-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r28_gosuslugi",
+      "event": "R31.РАСКРЫТИЕ_ОТВЕТА",
       "start": {
-        "type": "word",
-        "utteranceId": "R31.РАСКРЫТИЕ_ОТВЕТА",
-        "wordIndex": 3,
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R31.РАСКРЫТИЕ_ОТВЕТА",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R36.ВЕРНО",
+      "id": "oscar.videobreak.R36.ВЕРНО",
       "sceneId": "NY-R36-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r31_claude_flirt",
+      "event": "R36.ВЕРНО",
       "start": {
-        "type": "word",
-        "utteranceId": "R36.ВЕРНО",
-        "wordIndex": 2,
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R36.ВЕРНО",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
-      "id": "oscar.reaction.frame.R36.РАСКРЫТИЕ_ОТВЕТА",
+      "id": "oscar.videobreak.R36.РАСКРЫТИЕ_ОТВЕТА",
       "sceneId": "NY-R36-GAME",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "video:ny.oscar_r31_claude_flirt",
+      "event": "R36.РАСКРЫТИЕ_ОТВЕТА",
       "start": {
-        "type": "word",
-        "utteranceId": "R36.РАСКРЫТИЕ_ОТВЕТА",
-        "wordIndex": 3,
-        "edge": "start",
-        "offset": 0
-      },
-      "end": {
         "type": "utterance",
         "utteranceId": "R36.РАСКРЫТИЕ_ОТВЕТА",
         "edge": "end",
         "offset": 0
-      }
+      },
+      "duration": 10
     },
     {
       "id": "NY-POST.still.0",
@@ -74022,6 +74009,8 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
         "groups": true,
         "revealAll": true,
         "introIds": [
+          "OSCAR.NY-PERSONAL-8.5",
+          "OSCAR.NY-PERSONAL-8.6",
           "R9.ВХОД",
           "R9.ВОПРОС",
           "R9.ВАРИАНТЫ"
@@ -75956,6 +75945,10 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
     {
       "kind": "stop",
       "stopId": "NY-R34"
+    },
+    {
+      "kind": "scene",
+      "sceneId": "NY-PERSONAL-34"
     },
     {
       "kind": "stop",

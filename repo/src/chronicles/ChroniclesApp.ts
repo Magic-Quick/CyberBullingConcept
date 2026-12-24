@@ -450,7 +450,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V153':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V154':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -820,7 +820,8 @@ export class ChroniclesApp {
     if(this.phase==='reaction')this.audio.resetSfx();
     const r=utteranceRanges(this.project,this.sceneId).find(r=>r.id===id)!;
     const sequential=['scene','handoff','game_intro'].includes(this.phase)&&previousScene===scene.id&&previousTime<=r.start;
-    this.time=prelude?0:sequential?previousTime:r.start;this.segmentEnd=r.end;
+    const videoBreak=this.project.clips.find(c=>c.sceneId===this.sceneId&&c.kind==='frame'&&c.id.startsWith('oscar.videobreak.')&&c.start.type==='utterance'&&c.start.utteranceId===id);
+    this.time=prelude?0:sequential?previousTime:r.start;this.segmentEnd=videoBreak?Math.max(r.end,clipRange(this.project,videoBreak)?.end??r.end):r.end;
     const u=this.project.utterances.find(u=>u.id===id)!;
     if(this.needsReader(u)){this.showMissing(id,()=>this.endSegment());this.render();return;}
     this.missing.hidden=true;this.render();
@@ -1097,8 +1098,6 @@ export class ChroniclesApp {
       const allowed=this.project.clips.filter(c=>c.sceneId===this.stop!.gameSceneId&&c.kind==='frame'&&c.enabled!==false&&(!c.event||this.stop!.game.introIds.includes(c.event))&&(resolveTime(this.project,c.sceneId,c.start)??Infinity)<=(this.phase==='game_intro'?Math.min(this.time,introEnd):introEnd));
       frame=allowed[allowed.length-1];
     }
-    // A picture of the answer itself is the Lord's comment after the quiz: the question panel steps aside for it.
-    this.gameView.toggleAttribute('data-over',Boolean(this.phase==='reaction'&&frame?.id.startsWith('oscar.reaction.frame.')&&frame.start.type==='word'));
     const frameStart=frame?resolveTime(this.project,frame.sceneId,frame.start):null;
     if(frame){const asset=this.project.assets.find(a=>a.id===frame.assetId);const isVideo=asset?.kind==='video';const url=frame.assetId?(isVideo?assetUrl(this.project,frame.assetId):frameAssetUrl(this.project,frame.assetId)):undefined;this.picture.setSource(isVideo?undefined:url,scene,this.time,seek,this.preview,isVideo?undefined:depthProfile(asset),frame.transition,isVideo?url:undefined,this.playing,Math.max(0,this.time-(frameStart??this.time)),Boolean(isVideo&&asset?.path?.endsWith('-silent.mp4')));this.prefetchPictures(frame,scene,isVideo?undefined:url);if(this.draggingPreviewId!==frame.id)this.transform(this.frame,frame);this.frame.dataset.clipId=frame.id;}
     else{this.picture.setSource(undefined,scene,this.time,seek,this.preview);delete this.frame.dataset.clipId;}
@@ -1136,9 +1135,12 @@ export class ChroniclesApp {
     const layout=this.getCaptionLayout();
     const caption=!isKaraoke&&!this.hold&&this.cc&&!hideCC&&this.missing.hidden?(wasJingleBlocking?captionBeforeMix:u&&voice?spokenCaption(u,this.time-voice.start+sourceIn,isVerse?undefined:layout):this.clipCaption(sub,layout)):'';if(this.captions.textContent!==caption)this.captions.textContent=caption;
     if(!isVerse)this.fitCaptionBox();this.layoutPictures(clips);
+    const inVideoBreak=Boolean(frame?.id.startsWith('oscar.videobreak.'));
+    this.gameView.style.opacity=inVideoBreak?'0':'';this.gameView.style.pointerEvents=inVideoBreak?'none':'';
     this.captions.style.zIndex='15';this.gameView.style.zIndex='12';this.overlay.style.zIndex='20';this.missing.style.zIndex='25';
-    const audible=clips.filter(c=>!(this.project.id==='chronicles-new-year-2027'&&scene.kind==='game'&&c.kind==='audio'&&c.trackId==='A2'&&(this.phase==='game_wait'||this.phase==='reaction'&&!this.round?.finished))).filter(c=>!(c.kind==='voice'&&(this.hold||this.project.utterances.some(u=>u.id===c.utteranceId&&u.textHash&&u.audioTextHash&&u.textHash!==u.audioTextHash)))).map(c=>{if(c.id===`transition.${scene.id}`&&scene.transition?.randomSound){this.transitionSound??=this.getRandomFinTransitionSound();return {...c,assetId:this.project.assets.find(a=>a.key===this.transitionSound)?.id??c.assetId};}return c;});
-    if(!lordMusic&&this.stop&&this.round&&!this.round.finished&&['game_wait','reaction'].includes(this.phase)){
+    const audible=clips.filter(c=>!(inVideoBreak&&c.kind==='audio'&&(c.trackId==='A2'||c.trackId==='A5'))).filter(c=>!(this.project.id==='chronicles-new-year-2027'&&scene.kind==='game'&&c.kind==='audio'&&c.trackId==='A2'&&(this.phase==='game_wait'||this.phase==='reaction'&&!this.round?.finished))).filter(c=>!(c.kind==='voice'&&(this.hold||this.project.utterances.some(u=>u.id===c.utteranceId&&u.textHash&&u.audioTextHash&&u.textHash!==u.audioTextHash)))).map(c=>{if(c.id===`transition.${scene.id}`&&scene.transition?.randomSound){this.transitionSound??=this.getRandomFinTransitionSound();return {...c,assetId:this.project.assets.find(a=>a.key===this.transitionSound)?.id??c.assetId};}return c;});
+    if(inVideoBreak)this.audio.setGameBed(undefined,0,false,undefined,this.project);
+    else if(!lordMusic&&this.stop&&this.round&&!this.round.finished&&['game_wait','reaction'].includes(this.phase)){
       const bed=this.project.clips.find(c=>c.sceneId===this.stop!.gameSceneId&&c.trackId==='A5'&&c.assetId&&c.enabled!==false&&c.event==='WAIT_'+this.stop!.game.id);
       this.audio.setGameBed(bed?.assetId??this.stop.game.thinkingAssetId,bed?.gain??.2,bed?bed.loop===false:this.stop.game.kind==='free',bed,this.project);
     }
