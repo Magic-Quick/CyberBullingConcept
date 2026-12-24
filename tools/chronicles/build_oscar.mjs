@@ -971,11 +971,13 @@ prepareSilentLines(p);
     p.sequence.splice(index+1,0,{kind:'scene',sceneId:id});
     frames.forEach((asset,i)=>still(id,asset,i*3,3));
   }
-  // Show the AI-generated fish cake first (2.5s clean reveal), then overlay the real photo from Slack #fun on top.
+  // Show the AI-generated fish cake first (2.5s clean reveal), then overlay the real photo from Slack #fun (4s),
+  // then play the Veo video of the fondant fish-cake swimming in a river and eating a falling chunk of mango (10s).
   {
     const cakeScene = scenes.get('NY-INSERT-25');
     const cakeStill = frame('NY-INSERT-25.still.0');
-    cakeScene.duration = cakeStill.duration = 6.5;
+    cakeStill.duration = 6.5;
+    cakeScene.duration = 16.5;
     p.clips.push({
       id: 'NY-INSERT-25.real',
       sceneId: 'NY-INSERT-25',
@@ -986,6 +988,20 @@ prepareSilentLines(p);
       duration: 4,
       layout: 'screenshot',
       transform: { x: 0.5, y: 0.5, width: 0.55 },
+    });
+    p.clips.push({
+      id: 'NY-INSERT-25.video',
+      sceneId: 'NY-INSERT-25',
+      kind: 'frame',
+      trackId: 'V1',
+      assetId: cyberVideo(
+        'oscar_r25_fish_cake_river',
+        'oscar-r25-fish-cake-river.mp4',
+        'R25 · Торт-рыба в реке ест манго (Veo, со звуком)',
+        'media/interactive/new_year_2027/graphics/ny_oscar_cake_river.jpg'
+      ),
+      start: { type: 'scene', offset: 6.5 },
+      duration: 10,
     });
   }
 }
