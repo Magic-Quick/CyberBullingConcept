@@ -79,6 +79,13 @@ def build_package(output: Path, compress: bool = True) -> dict:
     if not applause.is_file():
         raise FileNotFoundError(applause)
     selected.add(applause)
+    # The players' remote draws the «Миллионер» plates with the film's pictures (remote-shell-ny27.css).
+    plates = ROOT / 'media' / 'interactive' / 'millionaire' / 'graphics'
+    for name in ('question_blank', 'answer_blank', 'answer_selected', 'answer_correct', 'answer_wrong'):
+        plate = plates / f'{name}.svg'
+        if not plate.is_file():
+            raise FileNotFoundError(plate)
+        selected.add(plate)
     # Standalone HTML memory clips opened during live host breaks.
     clips_dir = ROOT / 'media' / 'interactive' / 'new_year_2027' / 'clips'
     if clips_dir.is_dir():

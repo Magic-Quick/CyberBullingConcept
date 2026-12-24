@@ -70,3 +70,12 @@ test('подстановка в слова и поле ввода не мель�
   const css = readFileSync(new URL('../shared/remote.css', import.meta.url), 'utf8');
   assert.ok(Number(/\.field \{[^}]*font: 400 (\d+)px/.exec(css)[1]) >= 16, 'иначе iPhone увеличит страницу');
 });
+
+test('картинки пульта, взятые у фильма, попадают на сайт', () => {
+  const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+  const taken = ['remote-shell-ny27.css', 'boxy/remote.css', 'remote.css', 'remote-theme.css']
+    .flatMap(file => [...read(`../shared/${file}`).matchAll(/url\('(?:\.\.\/)+media\/interactive\/millionaire\/graphics\/([^']+)\.svg'\)/g)].map(m => m[1]));
+  assert.ok(taken.length > 0);
+  const packager = read('../../tools/package_site.py');
+  for (const name of new Set(taken)) assert.ok(packager.includes(`'${name}'`), `${name}.svg нет в tools/package_site.py: на сайте будет 404`);
+});
