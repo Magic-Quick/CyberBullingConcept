@@ -956,6 +956,23 @@ prepareSilentLines(p);
     p.sequence.splice(index+1,0,{kind:'scene',sceneId:id});
     frames.forEach((asset,i)=>still(id,asset,i*3,3));
   }
+  // Show the AI-generated fish cake first (2.5s clean reveal), then overlay the real photo from Slack #fun on top.
+  {
+    const cakeScene = scenes.get('NY-INSERT-25');
+    const cakeStill = frame('NY-INSERT-25.still.0');
+    cakeScene.duration = cakeStill.duration = 6.5;
+    p.clips.push({
+      id: 'NY-INSERT-25.real',
+      sceneId: 'NY-INSERT-25',
+      kind: 'image',
+      trackId: 'V2',
+      assetId: art('cake_real', 'Настоящий торт-рыба Эдика (Slack #fun)'),
+      start: { type: 'scene', offset: 2.5 },
+      duration: 4,
+      layout: 'screenshot',
+      transform: { x: 0.5, y: 0.5, width: 0.55 },
+    });
+  }
 }
 // The Lord himself shows the disclaimer: a film with its own music in place of the old typed screen.
 {

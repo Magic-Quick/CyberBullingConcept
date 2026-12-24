@@ -56,8 +56,8 @@ test('questions, groups and answers ask for no art', { skip: !fs.existsSync(sour
     if (shot.screen) assert.equal(shot.source, '');
   }
   const inserts = shots.filter(s => s.id.startsWith('NY-INSERT-'));
-  assert.deepEqual(inserts.map(s=>s.id), ['21.still.0','25.still.0','27.still.0','27.still.3','29.still.0','31.still.0'].map(x=>'NY-INSERT-'+x));
-  assert.ok(inserts.every(s=>!s.lines.length && s.status==='ready'));
+  assert.deepEqual(inserts.map(s=>s.id), ['21.still.0','25.still.0','25.real','27.still.0','27.still.3','29.still.0','31.still.0'].map(x=>'NY-INSERT-'+x));
+  assert.ok(inserts.every(s=>!s.lines.length && ['ready','overlay'].includes(s.status)));
   const concertShots = shots.filter(s => s.id.startsWith('oscar.concert.cut.'));
   assert.ok(concertShots.length >= 6 && concertShots.every(s => s.status === 'ready'));
   const silent = shots.filter(s => !s.lines.length && !inserts.includes(s) && !concertShots.includes(s) && !s.film);
