@@ -1105,7 +1105,7 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
   const buttons = document.createElement('div');
   buttons.className = 'dock-group';
   buttons.id = 'groupPlaybackControls';
-  document.getElementById('hostAdminBar').prepend(buttons);
+  document.getElementById('liveControls').prepend(buttons);
   const button = (text, title, onclick) => Object.assign(buttons.appendChild(document.createElement('button')),
     { type:'button', textContent:text, title, onclick, className:'btn btn-sm' });
   if (late) {
@@ -1277,7 +1277,14 @@ async function boot() {
     transport.hostAction('reset_session', { keepPlayers: false });
   });
 
-  // Toggleable bottom admin panel
+  // Wide window: the game buttons stand in the right column. A narrow one has no column, they join the bottom panel.
+  const liveControls = document.getElementById('liveControls');
+  const wideWindow = matchMedia('(min-width: 1100px)');
+  const placeLiveControls = () => document.getElementById(wideWindow.matches ? 'hostSidebar' : 'hostAdminBar').prepend(liveControls);
+  wideWindow.addEventListener('change', placeLiveControls);
+  placeLiveControls();
+
+  // Toggleable admin panel
   const adminToggle = document.getElementById('adminPanelToggle');
   const adminBar = document.getElementById('hostAdminBar');
   if (adminToggle && adminBar) {

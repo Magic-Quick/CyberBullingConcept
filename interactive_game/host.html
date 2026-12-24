@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Новогодний Оскар Playbox · Экран ведущего</title>
   <link rel="stylesheet" href="shared/styles.css?v=oscar131">
-  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar157">
+  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar160">
 </head>
 <body>
   <div class="host-shell">
@@ -23,7 +23,7 @@
       <div class="host-meta">
         <button class="btn btn-sm" id="copyPlayLinkBtn" title="Скопировать ссылку для входа участников" disabled type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span class="btn-label">Ссылка для участников</span></button>
         <button class="btn btn-sm" id="muteBtn" type="button" hidden>Звук: ВКЛ</button>
-        <label class="btn btn-sm admin-toggle-label" title="Показать или скрыть нижнюю панель администратора">
+        <label class="btn btn-sm admin-toggle-label" title="Показать или скрыть панель администратора. Без неё экран крупнее">
           <input type="checkbox" id="adminPanelToggle" checked>
           <span>Админ</span>
         </label>
@@ -108,10 +108,14 @@
 
     <!-- Admin Panel (toggled by checkbox) -->
     <aside class="host-admin-bar" id="hostAdminBar" aria-label="Панель администратора">
-      <div class="dock-group">
-        <span class="mono admin-bar-title">АДМИН</span>
+      <!-- What the host presses during the game. In a wide window host.mjs keeps it in the right column, above the versions. -->
+      <div class="dock-group" id="liveControls">
         <button class="btn btn-sm btn-primary" id="adminSolveBtn" title="Засчитать верный ответ и продолжить фильм" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="btn-label">Дать правильный ответ</span></button>
         <button class="btn btn-sm" id="endVoteBtn" title="Закрыть голосование сразу и подсчитать уже отданные голоса" type="button" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6"/></svg><span class="btn-label">Завершить голосование</span></button>
+        <div class="dock-group" id="contestControls"></div>
+      </div>
+      <div class="dock-group">
+        <span class="mono admin-bar-title">АДМИН</span>
         <button class="btn btn-sm" id="teamTotalsBtn" title="Показать залу счёт команд. Доступно между вопросами" type="button" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span class="btn-label">Итоги команд</span></button>
         <button class="btn btn-sm" id="historyBtn" title="Группы и победители конкурсов за эту игру" type="button" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="btn-label">История</span></button>
         <button class="btn btn-sm" id="contestBtn" title="Запустить конкурс вручную. Доступно между вопросами" type="button" aria-expanded="false" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span class="btn-label">Конкурсы</span></button>
@@ -119,7 +123,6 @@
           <button class="btn btn-sm" data-contest="pixel" title="Участники рисуют на пультах, потом выбирают лучший рисунок" type="button">Пиксель-арт</button>
           <button class="btn btn-sm" hidden data-contest="standup" title="Участники присылают шутки, потом выбирают лучшую" type="button">Стендап</button>
         </span>
-        <div class="dock-group" id="contestControls"></div>
       </div>
       <div class="dock-group">
         <div id="adminMusic" role="group" aria-label="Музыка фильма">
@@ -140,7 +143,7 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=oscar157"></script>
+  <script type="module" src="host.mjs?v=oscar159"></script>
   <script type="module" src="shared/playbox-player.mjs?v=oscar154"></script>
 </body>
 </html>

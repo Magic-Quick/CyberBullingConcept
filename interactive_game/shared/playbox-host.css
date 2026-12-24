@@ -739,43 +739,58 @@ body {
   z-index: 40;
 }
 
-/* The bar dissolves into the top of the scene art instead of ending in a hard line */
-.host-topbar::after {
-  content: '';
-  position: absolute;
-  inset: 100% 0 auto;
-  height: clamp(28px, min(7vw, 13dvh), 110px);
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    #08070d 0%,
-    rgba(8, 7, 13, 0.95) 12%,
-    rgba(8, 7, 13, 0.82) 27%,
-    rgba(8, 7, 13, 0.6) 44%,
-    rgba(8, 7, 13, 0.35) 61%,
-    rgba(8, 7, 13, 0.14) 79%,
-    rgba(8, 7, 13, 0.04) 91%,
-    rgba(8, 7, 13, 0) 100%
-  );
-}
-
-/* Single unified 16:9 coordinate system matching v04 (2688x1512) 1:1 */
+/* The film is as large as the window allows. Its frame and walls grow with it (--s: one pixel of the frame art),
+   the console keeps the size of its buttons (--u) and only its timeline gets longer. */
 .pb-cinema:not(:fullscreen),
 .pb-cinema.has-bar:not(:fullscreen) {
+  --fw: min(100vw - var(--admin-width, 0px) - min(170px, 14vw), (100dvh - 135px - var(--admin-height, 0px)) / 0.6344);
+  --fh: calc(var(--fw) * 0.5625);
+  --s: calc(var(--fw) / 2183);
+  --u: min(1px, var(--fw) / 700);
   position: relative;
-  width: min(100%, 1540px, calc((100dvh - 140px) * 1.7778));
-  aspect-ratio: 16 / 9;
-  margin: 0 auto;
+  isolation: isolate;
+  width: 100%;
+  height: calc(var(--fh) + var(--s) * 157 + var(--u) * 76);
+  margin: 0;
   display: block;
+  overflow: clip;
 }
 
-/* Live 16:9 stage sits strictly inside the chroma-keyed monitor aperture */
+/* Cavern walls behind the frame */
+.pb-cinema:not(:fullscreen)::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: calc(var(--s) * -127);
+  width: calc(var(--fw) * 1.62);
+  aspect-ratio: 16 / 9;
+  translate: -50% 0;
+  background: url('theme-newyear/dungeon-v04-bg.webp?v=ny68') center / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(transparent 6%, #000 20%);
+  mask-image: linear-gradient(transparent 6%, #000 20%);
+  pointer-events: none;
+}
+
+/* The walls dissolve into the black of the game column and the bottom panel */
+.pb-cinema:not(:fullscreen)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to left, #08070d 0%, rgba(8, 7, 13, 0.82) 25%, rgba(8, 7, 13, 0.35) 60%, rgba(8, 7, 13, 0) 100%) right / var(--wall-fade, 0px) 100% no-repeat,
+    linear-gradient(to top, #08070d 0%, rgba(8, 7, 13, 0.82) 25%, rgba(8, 7, 13, 0.35) 60%, rgba(8, 7, 13, 0) 100%) bottom / 100% 110px no-repeat;
+  pointer-events: none;
+}
+
+/* Live 16:9 stage sits strictly inside the frame */
 .pb-cinema:not(:fullscreen) .ny-stage-wrap {
   position: absolute;
-  left: 24.777%;
-  top: 15.741%;
-  width: 50.446%;
-  height: 50.331%;
+  left: calc(50% - var(--fw) / 2);
+  top: calc(var(--s) * 85);
+  width: var(--fw);
+  height: var(--fh);
   z-index: 2;
 }
 
@@ -791,14 +806,17 @@ body {
   box-shadow: none;
 }
 
-/* Unified scene overlay: cavern + aerial perspective + frame + pine tips + mounted natural-glow console */
+/* Metal frame with pine tips. Aperture 2183x1227 at 125,103 of 2432x1405 */
 .pb-cinema:not(:fullscreen) .ny-frame-overlay {
   position: absolute;
-  inset: 0;
+  left: calc(50% - var(--fw) / 2 - var(--s) * 125);
+  top: calc(var(--s) * -18);
+  width: calc(var(--s) * 2432);
+  height: calc(var(--s) * 1405);
   pointer-events: none;
   user-select: none;
   z-index: 28;
-  background: url('theme-newyear/dungeon-v04-scene.webp?v=ny68') center / 100% 100% no-repeat;
+  background: url('theme-newyear/dungeon-v05-frame.webp?v=ny1') center / 100% 100% no-repeat;
 }
 
 /* ==================== PSD BUTTONS OVERLAY ON MOUNTED CONSOLE (#bar) ==================== */
@@ -806,9 +824,9 @@ body {
 .pb-cinema:not(:fullscreen) #bar[hidden] {
   display: block !important;
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: auto;
+  width: calc(var(--fw) + var(--s) * 164);
+  height: calc(var(--u) * 70.5);
   margin: 0;
   padding: 0;
   background: transparent;
@@ -818,6 +836,8 @@ body {
   pointer-events: none;
   opacity: 1 !important;
   transform: none !important;
+  left: calc(50% - var(--fw) / 2 - var(--s) * 82);
+  top: calc(var(--fh) + var(--s) * 157);
 }
 
 .pb-cinema:not(:fullscreen) #bar[hidden] > * {
@@ -862,21 +882,21 @@ body {
   filter: brightness(0.94);
 }
 
-/* Exact pixel-measured dark-groove coordinates for every button (2688x1512 percentages) */
+/* Exact dark-groove coordinates for every button: from the left end of the console, from the right one for the last four */
 .pb-cinema:not(:fullscreen) #bar #prev {
-  left: 22.768%;
-  top: 76.984%;
-  width: 2.753%;
-  height: 4.101%;
+  left: calc(var(--u) * 20.4);
+  top: calc(var(--u) * 18.3);
+  width: calc(var(--u) * 39.6);
+  height: calc(var(--u) * 33.2);
   z-index: 2;
   background-image: url('theme-newyear/buttons/btn_prev.webp?v=ny68');
 }
 
 .pb-cinema:not(:fullscreen) #bar #play {
-  left: 25.409%;
-  top: 75.132%;
-  width: 4.315%;
-  height: 7.540%;
+  left: calc(var(--u) * 58.4);
+  top: calc(var(--u) * 3.3);
+  width: calc(var(--u) * 62.1);
+  height: calc(var(--u) * 61.1);
   z-index: 4;
   border-radius: 50%;
   background-image: url('theme-newyear/buttons/btn_play.webp?v=ny68');
@@ -886,14 +906,16 @@ body {
   background-image: url('theme-newyear/buttons/btn_pause.webp?v=ny68');
 }
 
-/* Fetched beforehand: otherwise the button is empty for a moment when the film starts. */
+/* The console itself: both ends with the button grooves stay as drawn, the plain metal between them stretches.
+   The pause button is fetched here beforehand: otherwise it is empty for a moment when the film starts. */
 .pb-cinema:not(:fullscreen) #bar::after {
   content: '';
   position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0.01;
+  inset: 0;
+  z-index: 0;
   background: url('theme-newyear/buttons/btn_pause.webp?v=ny68') center / 1px 1px no-repeat;
+  border: 0 solid transparent;
+  border-image: url('theme-newyear/dungeon-v05-console.webp?v=ny1') 0 400 0 370 fill / 0 calc(var(--u) * 300) 0 calc(var(--u) * 277.5) stretch;
 }
 
 /* The console lights up softly together with the film. */
@@ -902,36 +924,42 @@ body {
 }
 
 .pb-cinema:not(:fullscreen) #bar #next {
-  left: 29.613%;
-  top: 76.984%;
-  width: 2.790%;
-  height: 4.101%;
+  left: calc(var(--u) * 118.9);
+  top: calc(var(--u) * 18.3);
+  width: calc(var(--u) * 40.2);
+  height: calc(var(--u) * 33.2);
   z-index: 2;
   background-image: url('theme-newyear/buttons/btn_next.webp?v=ny68');
 }
 
 .pb-cinema:not(:fullscreen) #bar #sound {
-  left: 66.481%;
-  top: 76.984%;
-  width: 2.307%;
-  height: 4.101%;
+  left: auto;
+  top: calc(var(--u) * 18.3);
+  width: calc(var(--u) * 33.2);
+  height: calc(var(--u) * 33.2);
   background-image: url('theme-newyear/buttons/btn_sound.webp?v=ny68');
+  right: calc(var(--u) * 142);
+  z-index: 2;
 }
 
 .pb-cinema:not(:fullscreen) #bar #mix {
-  left: 69.308%;
-  top: 76.984%;
-  width: 2.307%;
-  height: 4.101%;
+  left: auto;
+  top: calc(var(--u) * 18.3);
+  width: calc(var(--u) * 33.2);
+  height: calc(var(--u) * 33.2);
   background-image: url('theme-newyear/buttons/btn_mix.webp?v=ny68');
+  right: calc(var(--u) * 101.3);
+  z-index: 2;
 }
 
 .pb-cinema:not(:fullscreen) #bar #cc {
-  left: 72.098%;
-  top: 76.984%;
-  width: 2.307%;
-  height: 4.101%;
+  left: auto;
+  top: calc(var(--u) * 18.3);
+  width: calc(var(--u) * 33.2);
+  height: calc(var(--u) * 33.2);
   background-image: url('theme-newyear/buttons/btn_cc.webp?v=ny68');
+  right: calc(var(--u) * 61.1);
+  z-index: 2;
 }
 
 .pb-cinema:not(:fullscreen) #bar #cc.off,
@@ -941,30 +969,31 @@ body {
 }
 
 .pb-cinema:not(:fullscreen) #bar #full {
-  left: 74.888%;
-  top: 76.984%;
-  width: 2.307%;
-  height: 4.101%;
+  left: auto;
+  top: calc(var(--u) * 18.3);
+  width: calc(var(--u) * 33.2);
+  height: calc(var(--u) * 33.2);
   background-image: url('theme-newyear/buttons/btn_full.webp?v=ny68');
+  right: calc(var(--u) * 20.9);
+  z-index: 2;
 }
 
-/* Recessed dark glass depth shadow inside timeline window (2688x1512 slot coords) */
+/* Recessed dark glass depth shadow inside timeline window */
 .pb-cinema:not(:fullscreen) #bar::before {
   content: '';
   position: absolute;
-  left: 33.110%;
-  top: 75.992%;
-  width: 32.589%;
-  height: 5.820%;
+  left: calc(var(--u) * 169);
+  top: calc(var(--u) * 9.5);
+  width: auto;
+  height: calc(var(--u) * 47);
   border-radius: 6px;
   box-shadow:
     inset 0 3px 8px rgba(0, 0, 0, 0.72),
     inset 0 -1px 0 rgba(255, 255, 255, 0.05);
   pointer-events: none;
   z-index: 1;
+  right: calc(var(--u) * 186);
 }
-
-.pb-cinema:not(:fullscreen) #bar { container-type: inline-size; }
 
 /* How long the audience has been voting: the film clock stands meanwhile. */
 #bar #voteClock { color: #ffd98a; white-space: nowrap; }
@@ -972,7 +1001,7 @@ body {
 .pb-cinema:not(:fullscreen) #bar #voteClock {
   position: absolute;
   left: 50%;
-  top: 84.6%;
+  top: calc(var(--u) * -14);
   bottom: auto;
   z-index: 8;
   transform: translateX(-50%);
@@ -980,7 +1009,7 @@ body {
   border: 1px solid rgba(255, 190, 92, 0.5);
   border-radius: 999px;
   background: rgba(9, 11, 18, 0.88);
-  font: 600 max(1cqw, 10px)/1 Inter, 'Segoe UI', sans-serif;
+  font: 600 max(var(--u) * 15, 10px)/1 Inter, 'Segoe UI', sans-serif;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
   pointer-events: none;
 }
@@ -989,15 +1018,15 @@ body {
 .pb-cinema:not(:fullscreen) #bar #elapsed,
 .pb-cinema:not(:fullscreen) #bar #duration {
   position: absolute;
-  top: 76.190%;
-  height: 5.423%;
+  top: calc(var(--u) * 11.5);
+  height: calc(var(--u) * 44);
   z-index: 3;
   display: flex;
   align-items: center;
   font-family: Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
-  font-size: 1.08cqw;
+  font-size: calc(var(--u) * 15.5);
   letter-spacing: 0.03em;
   color: #ead7aa;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
@@ -1006,27 +1035,29 @@ body {
 }
 
 .pb-cinema:not(:fullscreen) #bar #elapsed {
-  left: 33.9%;
-  width: 3.9%;
+  left: calc(var(--u) * 181);
+  width: calc(var(--u) * 56);
   justify-content: flex-start;
 }
 
 .pb-cinema:not(:fullscreen) #bar #duration {
-  left: 61.1%;
-  width: 3.9%;
+  left: auto;
+  width: calc(var(--u) * 56);
   justify-content: flex-end;
+  right: calc(var(--u) * 196);
 }
 
 .pb-cinema:not(:fullscreen) #bar #rail {
   position: absolute;
-  left: 38.2%;
-  top: 76.190%;
-  width: 22.5%;
-  height: 5.423%;
+  left: calc(var(--u) * 246);
+  top: calc(var(--u) * 11.5);
+  width: auto;
+  height: calc(var(--u) * 44);
   z-index: 3;
   pointer-events: auto;
   display: flex;
   align-items: center;
+  right: calc(var(--u) * 262);
 }
 
 /* Outer dual-color glass capsule matching sketch v04 */
@@ -1252,8 +1283,8 @@ body {
 }
 
 .pb-cinema:not(:fullscreen) #bar #levels {
-  bottom: 24.5%;
-  right: 24.5%;
+  bottom: calc(100% + 8px);
+  right: 20px;
   pointer-events: auto;
   background: rgba(4, 9, 18, 0.97);
   border: 1px solid rgba(56, 174, 255, 0.42);
@@ -1267,17 +1298,11 @@ body {
   position: relative;
   z-index: 35;
   width: min(100%, 860px);
-  margin: -50px auto 0;
+  margin: 8px auto 0;
   padding: 16px 18px !important;
-  border-radius: 8px !important;
-  background:
-    repeating-linear-gradient(0deg, rgba(64, 182, 255, 0.04) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, rgba(4, 10, 20, 0.95), rgba(2, 6, 13, 0.97)) !important;
-  border: 1px solid rgba(56, 174, 255, 0.38) !important;
-  box-shadow:
-    inset 0 0 28px rgba(24, 128, 255, 0.14),
-    0 0 18px rgba(20, 110, 255, 0.12),
-    0 14px 36px rgba(0, 0, 0, 0.72) !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
   font-family: 'Share Tech Mono', Consolas, 'Courier New', monospace;
 }
 
@@ -1302,7 +1327,7 @@ body {
   font-size: 12px;
 }
 
-.host-sidebar .btn {
+.host-sidebar .btn:not(.btn-primary) {
   border-radius: 4px !important;
   background: rgba(14, 34, 62, 0.65) !important;
   border: 1px solid rgba(64, 178, 255, 0.35) !important;
@@ -1310,7 +1335,7 @@ body {
   font-family: 'Share Tech Mono', Consolas, monospace;
 }
 
-.host-sidebar .btn:hover:not(:disabled) {
+.host-sidebar .btn:not(.btn-primary):hover:not(:disabled) {
   background: rgba(24, 62, 112, 0.8) !important;
   border-color: #66c8ff !important;
   color: #ffffff !important;
@@ -1345,8 +1370,6 @@ body {
 
 #expertPanel {
   margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px dashed rgba(64, 178, 255, 0.28);
 }
 
 #expertList > * {
@@ -1358,11 +1381,10 @@ body {
 }
 
 .host-admin-bar {
-  background:
-    repeating-linear-gradient(0deg, rgba(64, 182, 255, 0.035) 0 1px, transparent 1px 3px),
-    #03060d !important;
-  border-top: 1px solid rgba(56, 174, 255, 0.38) !important;
-  box-shadow: 0 -4px 20px rgba(20, 110, 255, 0.14);
+  /* Dissolves into the scene like the top bar, without a line */
+  background: #08070d !important;
+  border: 0 !important;
+  box-shadow: 0 -10px 20px 6px #08070d;
   font-family: 'Share Tech Mono', Consolas, monospace;
 }
 
@@ -1391,7 +1413,7 @@ body {
   font-family: 'Share Tech Mono', Consolas, monospace;
 }
 
-.host-admin-bar .btn:not(.btn-primary):disabled { opacity: .42; cursor: not-allowed; }
+:is(.host-admin-bar, #liveControls) .btn:not(.btn-primary):disabled { opacity: .42; cursor: not-allowed; }
 .host-admin-bar .btn:not(.btn-primary):hover:not(:disabled) {
   background: rgba(20, 52, 94, 0.85) !important;
   border-color: #66c8ff !important;
@@ -1412,12 +1434,6 @@ body {
   border-radius: 4px !important;
   background: rgba(8, 24, 46, 0.8) !important;
   border-color: rgba(64, 178, 255, 0.36) !important;
-}
-
-@media (max-width: 900px) {
-  .host-sidebar {
-    margin-top: 8px;
-  }
 }
 
 .pb-cinema:fullscreen #bar {
@@ -1625,3 +1641,61 @@ body {
 .host-dialog .history-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
 .host-dialog .history-groups em { display: block; opacity: .75; }
 .host-dialog .history-winner { display: flex; gap: 16px; align-items: center; }
+
+/* ==================== GAME COLUMN ON THE RIGHT, TECHNICAL PANEL AT THE BOTTOM ==================== */
+/* Right: the buttons of the current game, the versions from the remotes and the players. They scroll on their own, the film stays in place.
+   Bottom: music, score, history. With «Админ» off both go away and the film takes the whole window. */
+#liveControls:not(:has(.btn:not([hidden]))),
+#liveControls .dock-group:empty { display: none; }
+
+@media (min-width: 1100px) {
+  .host-workspace { max-width: none; padding-inline: 0; }
+  .host-shell:has(#hostAdminBar[hidden]) #liveControls { display: none; }
+
+  .host-shell:has(#hostAdminBar:not([hidden])) {
+    --admin-width: clamp(300px, 18vw, 350px);
+    --admin-height: 57px;
+    --wall-fade: 130px;
+    height: max(100dvh, 480px);
+    min-height: 0;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) var(--admin-width);
+  }
+  .host-shell:has(#hostAdminBar:not([hidden])) :is(.host-topbar, .host-admin-bar) { grid-column: 1 / -1; }
+  .host-shell:has(#hostAdminBar:not([hidden])) .host-workspace { display: contents; }
+  .host-shell:has(#hostAdminBar:not([hidden])) .pb-cinema:not(:fullscreen) { grid-area: 2 / 1; height: auto; }
+
+  .host-shell:has(#hostAdminBar:not([hidden])) .host-sidebar {
+    grid-area: 2 / 2;
+    align-content: start;
+    width: auto;
+    max-height: none;
+    margin: 0;
+    padding: 12px 14px !important;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(94, 198, 255, 0.35) transparent;
+  }
+  .host-shell:has(#hostAdminBar:not([hidden])) #expertPanel { display: block; }
+
+  /* The game buttons stay in sight while the lists scroll. */
+  .host-sidebar #liveControls {
+    order: -2;
+    display: flex;
+    gap: 8px;
+    position: sticky;
+    top: -12px;
+    z-index: 2;
+    margin: -12px -14px 0;
+    padding: 12px 14px 16px;
+    background: linear-gradient(#08070d calc(100% - 14px), transparent);
+  }
+  #liveControls .btn:not([hidden]) { flex: 1 1 auto; justify-content: center; }
+  #liveControls > .btn { flex-basis: 100%; }
+  #liveControls .btn-primary { border-radius: 6px; }
+  #liveControls .dock-group { width: 100%; }
+}
+
+/* A narrower window has no column: the film leaves room for the whole panel at the bottom. */
+@media (max-width: 1099px) {
+  .host-shell:has(#hostAdminBar:not([hidden])) { --admin-height: 100px; }
+}
