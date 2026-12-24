@@ -28,6 +28,17 @@ jobs:
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Restore compressed media
+        uses: actions/cache@v4
+        with:
+          path: scratch/site-media-cache
+          key: site-media-${{ github.sha }}
+          restore-keys: site-media-
+
+      - name: Install media encoders
+        continue-on-error: true
+        run: python -m pip install --quiet --break-system-packages pillow imageio-ffmpeg
+
       - name: Package only referenced public files
         run: python tools/package_site.py
 

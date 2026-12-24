@@ -1,4 +1,4 @@
-"""Package the public presentation and its exact existing media, without re-encoding.
+"""Package the public presentation; heavy media is compressed in the package copy only.
 
 The archive/editor/source library stays local. Both public film versions keep all
 their emitted URLs, including URLs stored in bundled asset dictionaries.
@@ -9,6 +9,8 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+
+from optimize_package import optimize
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRIES = (
@@ -33,7 +35,7 @@ UE_DIST_NAMES = (
     'dist-ue-claude-profession',
 )
 
-def build_package(output: Path) -> dict:
+def build_package(output: Path, compress: bool = True) -> dict:
     output = output.resolve()
     if output != ROOT / '_site':
         raise ValueError('The release output must be the project-local _site directory')
@@ -143,14 +145,18 @@ def build_package(output: Path) -> dict:
         digest = hashlib.sha256(data).hexdigest()
         if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
             raise RuntimeError('Package changed bytes: ' + str(relative))
-        files.append({'path': relative.as_posix(), 'bytes': len(data), 'sha256': digest})
-    report = {'entries': ENTRIES, 'files': files, 'fileCount': len(files), 'bytes': sum(row['bytes'] for row in files), 'mediaReencoded': False}
+    totals = optimize(output, ROOT / 'scratch' / 'site-media-cache') if compress else {}
+    for target in sorted(path for path in output.rglob('*') if path.is_file()):
+        data = target.read_bytes()
+        files.append({'path': target.relative_to(output).as_posix(), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+    report = {'entries': ENTRIES, 'files': files, 'fileCount': len(files), 'bytes': sum(row['bytes'] for row in files), 'mediaReencoded': bool(totals), **totals}
     (output / 'release-manifest.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return report
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / '_site')
+    parser.add_argument('--no-compress', action='store_true', help='ship original media bytes')
     args = parser.parse_args()
-    report = build_package(args.output)
+    report = build_package(args.output, not args.no_compress)
     print(json.dumps({key: value for key, value in report.items() if key != 'files'}, ensure_ascii=False, indent=2))

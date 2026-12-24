@@ -30,7 +30,7 @@ export default defineConfig({
   cacheDir: '../scratch/new-year-vite-cache',
   plugins: [...shared.plugins!.map(plugin =>
     plugin && 'name' in plugin && plugin.name === 'chronicles-release-media'
-      ? releaseMedia(project) : plugin), questionList],
+      ? releaseMedia(project, { usedOnly: true }) : plugin), questionList],
   define: { ...shared.define, 'import.meta.env.VITE_CHRONICLES_ONLY': 'true' },
   resolve: { alias: [{ find: './default-project.md?raw', replacement: project + '?raw' },
     { find: './MovieApp', replacement: fileURLToPath(new URL('./src/noOriginalFilm.ts', import.meta.url)) }] },
