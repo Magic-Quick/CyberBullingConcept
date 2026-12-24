@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Новогодний Оскар Playbox · Экран ведущего</title>
   <link rel="stylesheet" href="shared/styles.css?v=oscar131">
-  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar162">
+  <link rel="stylesheet" href="shared/playbox-host.css?v=oscar163">
+  <link rel="modulepreload" href="shared/room.mjs?v=oscar139">
+  <link rel="modulepreload" href="shared/relay.mjs?v=save1">
 </head>
 <body>
   <div class="host-shell">
@@ -35,14 +37,14 @@
       <!-- 16:9 Broadcast Stage + Playbox Player Bar -->
       <div class="pb-cinema" id="cinema">
       <div class="ny-stage-wrap">
-        <section class="stage-frame" id="stageFrame">
+        <section class="stage-frame is-lobby-sleigh" id="stageFrame">
           <div class="stage-vignette"></div>
           <div id="chroniclesEmbed" class="chronicles-embed hidden"></div>
           <div id="contestStage" class="hidden"></div>
 
           <div class="stage-layer" id="stageLayer">
             <!-- Stage Center Dynamic Content -->
-            <div class="stage-center" id="stageCenter"></div>
+            <div class="stage-center" id="stageCenter"><img class="stage-poster" src="shared/theme-newyear/intro-sleigh-poster.jpg?v=ny83" alt=""></div>
           </div>
         </section>
       </div>

@@ -1554,6 +1554,15 @@ body {
   from { opacity: 0; }
 }
 
+/* In the page itself, so a slow connection shows the lord and not a black frame. host.mjs replaces it. */
+.stage-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .intro-splash-video {
   width: 100%;
   height: 100%;
