@@ -16,10 +16,11 @@ import {
   shuffleTeams,
   moveToTeam,
   saveTeamResult,
+  forgetQuestion,
   showGroup,
   endGroups,
   buildPublicSnapshot,
-} from './engine.mjs?v=oscar136';
+} from './engine.mjs?v=oscar139';
 
 const LOCAL_STORAGE_KEY = 'plbx_live_game_local_state_v1';
 const BC_CHANNEL_NAME = 'plbx_live_game_channel_v1';
@@ -60,7 +61,7 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io' || params.has('room')){
-      const {BrowserRoom} = await import('./room.mjs?v=oscar136');
+      const {BrowserRoom} = await import('./room.mjs?v=oscar139');
       // Explicit invitation URLs still work for ongoing games.
       this.roomName = params.get('room')?.match(/^[a-zA-Z0-9-]{1,48}$/)?.[0];
       if (this.roomName === 'main') this.roomName = undefined;
@@ -304,7 +305,7 @@ export class LiveGameTransport {
       res = setSpeaker(st, payload.on);
       if (res.unchanged) return res;
     }
-    else if (action === 'evaluate_embedded') res = evaluateEmbeddedGame(st,this.room?.online());
+    else if (action === 'evaluate_embedded') res = evaluateEmbeddedGame(st,this.room?.online(),payload.force === true);
     else if (action === 'host_decide_embedded') res = hostDecideEmbeddedGame(st, payload.optionId);
     else if (action === 'pick_fair_player') res = pickFairPlayer(st);
     else if (action === 'kick_player') res = kickPlayer(st, payload.playerId);
@@ -312,6 +313,7 @@ export class LiveGameTransport {
     else if (action === 'shuffle_teams') res = shuffleTeams(st, this.room?.online());
     else if (action === 'move_to_team') res = moveToTeam(st, payload.playerId, payload.team);
     else if (action === 'save_team_result') res = saveTeamResult(st, payload);
+    else if (action === 'forget_question') res = forgetQuestion(st, payload);
     else if (action === 'show_group') res = showGroup(st, payload);
     else if (action === 'end_groups') res = endGroups(st);
     else if (action === 'reset_session') {

@@ -1,5 +1,5 @@
-import { GAME_CONFIG } from './game_data.mjs?v=oscar136';
-import { recordGroups, recordNickname } from './history.mjs?v=save1';
+import { GAME_CONFIG } from './game_data.mjs?v=oscar131';
+import { forgetGroups, recordGroups, recordNickname } from './history.mjs?v=oscar137';
 import { TEAMS, DEFAULT_TEAM_COUNT, NO_TEAMS, dealTeams, smallestTeam } from './teams.mjs?v=ny51';
 
 export function normalizeName(name) {
@@ -181,6 +181,15 @@ export function moveToTeam(state, playerId, team) {
 
 export function saveTeamResult(state, { question, score }) {
   (state.teamResults ??= {})[question] = score;
+  state.updatedAt = Date.now();
+  return { ok: true };
+}
+
+/** «Вперёд» past a vote and «Назад» to it: nothing of the earlier answer is left. */
+export function forgetQuestion(state, { gameId, question }) {
+  delete state.teamResults?.[question];
+  forgetGroups(state, gameId);
+  if (state.groups?.gameId === gameId) state.groups = null;
   state.updatedAt = Date.now();
   return { ok: true };
 }
@@ -394,7 +403,8 @@ export function resolveEmbeddedWhenReady(state, onlinePlayerIds = null) {
   return evaluateEmbeddedGame(state, onlinePlayerIds);
 }
 
-export function evaluateEmbeddedGame(state, onlinePlayerIds = null) {
+/** force: the host ends the vote early, so the votes given so far decide. */
+export function evaluateEmbeddedGame(state, onlinePlayerIds = null, force = false) {
   if (state.phase !== 'prologue' || !state.embeddedGame || state.embeddedGame.kind !== 'choices') {
     return { ok: false, error: 'Встроенное голосование не активно.' };
   }
@@ -402,9 +412,10 @@ export function evaluateEmbeddedGame(state, onlinePlayerIds = null) {
     return { ok: false, error: 'Голосование уже завершено.' };
   }
   if (state.embeddedGame.groups) return closeGroups(state, onlinePlayerIds);
+  if (force && !Object.keys(state.votes).length) return { ok: false, error: 'Пока никто не проголосовал.' };
   state.countdown = { active: false, endsAt: null, seconds: GAME_CONFIG.countdownSeconds };
   const voters = ['host', ...state.players.filter(p => !onlinePlayerIds || onlinePlayerIds.has(p.id)).map(p => p.id)];
-  if (voters.some(id => !state.votes[id])) {
+  if (!force && voters.some(id => !state.votes[id])) {
     state.updatedAt = Date.now();
     return { ok: true, waiting: true };
   }

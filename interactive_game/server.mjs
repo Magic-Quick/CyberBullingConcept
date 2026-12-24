@@ -21,6 +21,7 @@ import {
   shuffleTeams,
   moveToTeam,
   saveTeamResult,
+  forgetQuestion,
   showGroup,
   endGroups,
   buildPublicSnapshot,
@@ -457,7 +458,7 @@ const server = http.createServer(async (req, res) => {
           result = setSpeaker(state, body.on);
         } else if (action === 'evaluate_embedded') {
           clearCountdownTimer();
-          result = evaluateEmbeddedGame(state, getOnlineSet());
+          result = evaluateEmbeddedGame(state, getOnlineSet(), body.force === true);
         } else if (action === 'host_decide_embedded') {
           clearCountdownTimer();
           result = hostDecideEmbeddedGame(state, body.optionId);
@@ -473,6 +474,8 @@ const server = http.createServer(async (req, res) => {
           result = moveToTeam(state, body.playerId, body.team);
         } else if (action === 'save_team_result') {
           result = saveTeamResult(state, body);
+        } else if (action === 'forget_question') {
+          result = forgetQuestion(state, body);
         } else if (action === 'show_group') {
           result = showGroup(state, body);
         } else if (action === 'end_groups') {

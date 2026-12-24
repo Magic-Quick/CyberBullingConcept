@@ -104,6 +104,27 @@ export function depthMotion({time,duration,seed,pace}:DepthMotion,framing:DepthF
   const zoom=framing.zoom??(1.012+.035*((hash&8)?1-p:p));
   return {x,y,zoom,panX:x*.007,panY:y*.007};
 }
+export interface StillMotion {zoom:number;panX:number;panY:number;}
+export const STILL_MOTION_SECONDS=28;
+/**
+ * Slow camera for pictures without a depth map: a slightly enlarged frame glides sideways,
+ * up and down, or breathes in scale. It never stops at an end, so a long vote keeps moving.
+ * Pan is in fractions of the visible frame and always stays inside the enlargement.
+ */
+export function stillMotion(time:number,seed:string):StillMotion{
+  let hash=2166136261;for(const letter of seed)hash=Math.imul(hash^letter.charCodeAt(0),16777619)>>>0;
+  const angle=Math.max(0,time)*2*Math.PI/STILL_MOTION_SECONDS;
+  // Shots start in the middle of the move, at its full speed.
+  const main=((hash&16)?-1:1)*Math.sin(angle),side=((hash&32)?-1:1)*Math.sin(angle*.6);
+  const [x,y,scale]=[[.022,.004,.006],[.004,.02,.006],[.005,.004,.03],[.014,.008,.016]][(hash>>>8)%4];
+  const zoom=1.065+scale*(scale===.03?main:side);
+  const limit=(1-1/zoom)/2,keep=(n:number)=>Math.max(-limit,Math.min(limit,n));
+  return {zoom,panX:keep(x*(scale===.03?side:main)),panY:keep(y*(scale===.03?side:main))};
+}
+/** The same move for an ordinary element that already covers its box. */
+export function stillTransform({zoom,panX,panY}:StillMotion):string{
+  return `translate(${(-panX*zoom*100).toFixed(4)}%,${(-panY*zoom*100).toFixed(4)}%) scale(${zoom.toFixed(5)})`;
+}
 export interface ShipFlightPose { x:number; y:number; zoom:number; panX:number; panY:number; }
 /** Multi-plane flight: stars/space drift past while the Ark holds steady. */
 export function shipFlightMotion({time,duration}:Pick<DepthMotion,'time'|'duration'>):{bg:ShipFlightPose;fg:ShipFlightPose}{

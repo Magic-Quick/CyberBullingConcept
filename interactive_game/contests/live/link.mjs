@@ -5,7 +5,7 @@
 import { createContest, hostView } from '../core/contest-core.mjs?v=ny51';
 import { createHostBridge } from '../core/host-bridge.mjs?v=ny51';
 import { themeConfig } from '../core/theme.mjs?v=ny51';
-import { forgetContest, recordContest } from '../../shared/history.mjs?v=replay1';
+import { forgetContest, recordContest } from '../../shared/history.mjs?v=oscar137';
 import { PLUGINS, theme } from './rules.mjs?v=ny51';
 
 const RESUME_MS = 8000;       // remotes need a moment to come back after a host reload

@@ -5,6 +5,11 @@ export function plainView(imageAspect:number,viewAspect:number,position:number[]
   const cover:[number,number]=contain?(wide?[viewAspect/imageAspect,1]:[1,imageAspect/viewAspect]):(wide?[1,imageAspect/viewAspect]:[viewAspect/imageAspect,1]);
   return {cover,span:[...cover],center:cover.map((size,i)=>size/2+(1-size)*(position[i]??.5))};
 }
+/** Enlarges and shifts a plain view; the move never reaches past what the plain view shows. */
+export function movedView(view:FlatView,move:{zoom:number;panX:number;panY:number}):FlatView{
+  return {cover:view.cover,span:view.cover.map(size=>size/move.zoom),
+    center:view.center.map((value,i)=>value+(i?move.panY:move.panX)*view.cover[i])};
+}
 /** Pixel placement of the whole picture so that `span` around `center` fills a width × height box. */
 export function flatTransform(view:FlatView,width:number,height:number):{width:number;height:number;x:number;y:number;scale:number}{
   const scale=view.cover[0]/view.span[0];

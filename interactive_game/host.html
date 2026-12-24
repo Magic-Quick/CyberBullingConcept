@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Новогодний Оскар Playbox · Экран ведущего</title>
-  <link rel="stylesheet" href="shared/styles.css?v=oscar136">
+  <link rel="stylesheet" href="shared/styles.css?v=oscar131">
   <link rel="stylesheet" href="shared/playbox-host.css?v=oscar140">
 </head>
 <body>
@@ -49,8 +49,8 @@
       <div class="ny-frame-overlay" aria-hidden="true"></div>
       <div id="bar" hidden>
         <button id="play" type="button" title="Воспроизвести" aria-label="Воспроизвести"></button>
-        <button id="prev" type="button" title="Предыдущая реплика"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 4v16L8 12zM7 4H4v16h3z"/></svg></button>
-        <button id="next" type="button" title="Следующая реплика"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 4v16l13-8zM17 4h3v16h-3z"/></svg></button>
+        <button id="prev" type="button" title="Предыдущая фраза"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 4v16L8 12zM7 4H4v16h3z"/></svg></button>
+        <button id="next" type="button" title="Следующая фраза"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 4v16l13-8zM17 4h3v16h-3z"/></svg></button>
         <time id="elapsed">00:00</time>
         <span id="voteClock" title="Сколько идёт голосование. В общее время не входит" hidden></span>
         <div id="rail"><div id="markers"></div><input type="range" min="0" max="10000" value="0" aria-label="Перемотка" id="seek"></div>
@@ -111,6 +111,7 @@
       <div class="dock-group">
         <span class="mono admin-bar-title">АДМИН</span>
         <button class="btn btn-sm btn-primary" id="adminSolveBtn" title="Засчитать верный ответ и продолжить фильм" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="btn-label">Дать правильный ответ</span></button>
+        <button class="btn btn-sm" id="endVoteBtn" title="Закрыть голосование сразу и подсчитать уже отданные голоса" type="button" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6"/></svg><span class="btn-label">Завершить голосование</span></button>
         <button class="btn btn-sm" id="teamTotalsBtn" title="Показать залу счёт команд. Доступно между вопросами" type="button" disabled><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span class="btn-label">Итоги команд</span></button>
         <button class="btn btn-sm" id="historyBtn" title="Группы и победители конкурсов за эту игру" type="button" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg><span class="btn-label">История</span></button>
         <button class="btn btn-sm" id="contestBtn" title="Запустить конкурс вручную. Доступно между вопросами" type="button" aria-expanded="false" hidden><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg><span class="btn-label">Конкурсы</span></button>
@@ -139,7 +140,7 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=oscar149"></script>
-  <script type="module" src="shared/playbox-player.mjs?v=oscar149"></script>
+  <script type="module" src="host.mjs?v=oscar150"></script>
+  <script type="module" src="shared/playbox-player.mjs?v=oscar150"></script>
 </body>
 </html>

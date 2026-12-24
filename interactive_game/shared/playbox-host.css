@@ -1376,6 +1376,7 @@ body {
   font-family: 'Share Tech Mono', Consolas, monospace;
 }
 
+.host-admin-bar .btn:not(.btn-primary):disabled { opacity: .42; cursor: not-allowed; }
 .host-admin-bar .btn:not(.btn-primary):hover:not(:disabled) {
   background: rgba(20, 52, 94, 0.85) !important;
   border-color: #66c8ff !important;

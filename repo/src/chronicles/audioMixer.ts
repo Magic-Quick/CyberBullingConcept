@@ -87,13 +87,14 @@ export class AudioMixer {
     if (!sound) return null;
     return { id: sound.selectedTrack ?? sound.clip.assetId, paused: !!sound.musicPaused,
       playing: !sound.audio.paused && !sound.audio.ended && sound.audio.readyState >= 3,
-      silent: this.muted || sound.audio.volume === 0, failed: sound.failed };
+      silent: this.muted || sound.audio.volume === 0, failed: sound.failed,
+      locked: Boolean(sound.clip.locked) };
   }
 
   // Keep the original cue as owner so transitions, ducking and fades still follow the film.
   controlMusic(trackId?: string): void {
     const sound = this.currentMusic();
-    if (!sound) return;
+    if (!sound || sound.clip.locked) return;
     if (trackId) {
       const url = this.url(trackId);
       if (!url) return;

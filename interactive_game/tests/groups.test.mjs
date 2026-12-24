@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   createInitialState, registerPlayer, setTeamCount, startPrologue, syncEmbeddedGame, submitVote, startCountdown, resetSession,
-  resolveEmbeddedWhenReady, evaluateEmbeddedGame, groupsReady, showGroup, endGroups, buildPublicSnapshot,
+  resolveEmbeddedWhenReady, evaluateEmbeddedGame, groupsReady, showGroup, endGroups, buildPublicSnapshot, saveTeamResult, forgetQuestion,
 } from '../shared/engine.mjs';
 
 const payload = (change = {}) => ({ active: true, key: 'k1', gameId: 'NY-R1', kind: 'choices', attemptSig: 'open:A,B,C', question: 'Давно вы здесь?', groups: true,
@@ -114,4 +114,41 @@ test('обычный вопрос не меняется: никаких след
   vote(state, 'host', 'A');
   assert.equal(resolveEmbeddedWhenReady(state, online).chosenOptionId, 'A');
   assert.equal('groups' in snap(), false);
+});
+
+test('«Вперёд» и «Назад» у вопроса: группы, очки и запись в истории сняты, другие вопросы целы', () => {
+  const { state, online, ids } = party(2);
+  vote(state, ids[0], 'A');
+  evaluateEmbeddedGame(state, online);
+  saveTeamResult(state, { question: 'первый', score: [{ correct: 1, total: 2, points: 50 }] });
+  saveTeamResult(state, { question: 'второй', score: [{ correct: 2, total: 2, points: 100 }] });
+  assert.ok(forgetQuestion(state, { gameId: 'NY-R2', question: 'второй' }).ok);
+  assert.equal(state.groups.gameId, 'NY-R1');
+  assert.equal(state.history.length, 1);
+  assert.deepEqual(Object.keys(state.teamResults), ['первый']);
+  assert.ok(forgetQuestion(state, { gameId: 'NY-R1', question: 'первый' }).ok);
+  assert.deepEqual([state.groups, state.history, state.teamResults], [null, [], {}]);
+  // The same question opens anew and takes votes again.
+  syncEmbeddedGame(state, payload({ key: 'k2' }));
+  vote(state, ids[0], 'B');
+  assert.deepEqual(state.votes, { [ids[0]]: 'B' });
+});
+
+test('ведущий завершает голосование досрочно: решают уже отданные голоса', () => {
+  const game = { active: true, key: 'q', gameId: 'NY-R21', kind: 'choices', show: 'millionaire', question: '?', attemptSig: 'open:A,B',
+    options: ['A', 'B'].map(id => ({ id, label: id })) };
+  const { state, online, ids } = party(4);
+  syncEmbeddedGame(state, game);
+  assert.equal(evaluateEmbeddedGame(state, online, true).ok, false, 'без голосов решать нечего');
+  assert.equal(state.embeddedGame.tieBreak, null);
+  submitVote(state, ids[0], 'B');
+  assert.equal(evaluateEmbeddedGame(state, online).waiting, true, 'без команды ведущего ждём остальных');
+  assert.ok(startCountdown(state, 5).ok);
+  assert.equal(evaluateEmbeddedGame(state, online, true).chosenOptionId, 'B');
+  assert.equal(state.countdown.active, false);
+  assert.equal(submitVote(state, ids[1], 'A').code, 'CLOSED');
+
+  syncEmbeddedGame(state, { ...game, key: 'q2' });
+  submitVote(state, ids[0], 'A'); submitVote(state, ids[1], 'B');
+  assert.equal(evaluateEmbeddedGame(state, online, true).tieBreak, true, 'поровну — слово ведущего');
 });

@@ -162,6 +162,9 @@ export class MoviePicture {
     this.image.src=url;this.depth.setSource(url,profile);this.update(time);
   }
   renderDepth(disabled=false,seek=false,motion?:DepthMotion):void{this.depth.render(disabled,seek,motion);}
+  /** Slow camera for pictures without a depth map; undefined keeps them still. */
+  set stillPlaying(value:boolean|undefined){this.depth.stillPlaying=value;}
+  get stillCss():string{return this.depth.stillCss;}
   prefetch(sources:UpcomingPicture[]):void{this.depth.prefetch(sources);}
   prepare(item:UpcomingPicture):Promise<void>{return this.depth.prepare(item);}
   observeIdle(ms:number):void{this.depth.observeIdle(ms);}

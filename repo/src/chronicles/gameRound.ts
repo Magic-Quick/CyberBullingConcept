@@ -75,3 +75,21 @@ export function reactionCandidates(game: Game, result: AnswerResult): string[] {
   for(const suffix of SUFFIXES[result.event]){const prefix=`${game.id}.${suffix}`, found=all.filter(id=>id===prefix||id.startsWith(prefix+'.'));if(found.length)return found;}
   return [];
 }
+
+const lettersCount=(n:number):string=>`${n} ${n%10===1&&n%100!==11?'буква':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'буквы':'букв'}`;
+/** What the screen says about a typed answer that has no spoken reaction: otherwise the letter just disappears. */
+export function answerNotice(round:GameRound,result:AnswerResult,raw:string):string {
+  const word=round.letters?.answer,value=raw.normalize('NFC').trim().toLocaleUpperCase('ru');
+  if(!word)return result.event==='empty'||result.event==='invalid'?'Введите ответ.':'';
+  const left=` Осталось ошибок: ${(round.game.maxWrong??3)-round.wrong}.`;
+  switch(result.event){
+    case 'empty':return 'Введите букву или слово целиком.';
+    case 'invalid':case 'invalid_word':return 'Нужны русские буквы.';
+    case 'incomplete':case 'too_long':return `В слове ${lettersCount(word.length)}. Введите одну букву или слово целиком.`;
+    case 'repeat':return `Буква «${value}» уже была.`;
+    case 'letter_correct':case 'letter_misplaced':return `Есть буква «${value}»!`;
+    case 'letter_wrong':return `Буквы «${value}» нет.`+left;
+    case 'word_wrong':return 'Это не то слово.'+left;
+    default:return '';
+  }
+}

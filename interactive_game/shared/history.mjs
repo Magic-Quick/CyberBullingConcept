@@ -17,6 +17,11 @@ export function recordGroups(state) {
   });
 }
 
+/** The question is asked anew or left without an answer: its old groups no longer count. */
+export function forgetGroups(state, gameId) {
+  state.history = (state.history || []).filter((e) => e.id !== 'groups:' + gameId);
+}
+
 export function recordNickname(state, id, nickname) {
   const group = state.history?.find((e) => e.id === 'groups:' + state.groups?.gameId)?.groups.find((g) => g.id === id);
   if (group) group.nickname = nickname;

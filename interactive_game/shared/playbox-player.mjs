@@ -367,8 +367,15 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     }
     wake();
   };
-  $('prev').onclick = () => { if (begin()) movie.previousPhrase?.(); wake(); };
-  $('next').onclick = () => { if (begin()) movie.nextPhrase?.(); wake(); };
+  // A drawing or stand-up contest covers the film: the same buttons lead through its stages.
+  // «Вперёд» goes to the next stage, «Назад» starts the contest again (its button asks to confirm).
+  function stepContest(actions) {
+    if ($('contestStage').classList.contains('hidden')) return false;
+    actions.map(a => $('contestControls').querySelector(`[data-action="${a}"]`)).find(b => b && !b.hidden && !b.disabled)?.click();
+    return true;
+  }
+  $('prev').onclick = () => { if (!stepContest(['replay', 'finish'])) movie?.previousPhrase(); wake(); };
+  $('next').onclick = () => { if (!stepContest(['open', 'next', 'open_vote', 'finish'])) movie?.nextPhrase(); wake(); };
   $('cc').onclick = () => { movie?.toggleSubtitles?.(); wake(); };
   $('full').onclick = () => {
     if (document.fullscreenElement) document.exitFullscreen();
@@ -387,26 +394,26 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     const label = asset?.label || asset?.path.split('/').pop() || 'Нет трека';
     const title = label.replace(/^Jingle Bells \((.+)\)$/, '$1');
     const state = !status ? 'Музыка' : status.failed ? 'Ошибка звука' : status.paused ? 'Пауза музыки'
-      : status.silent ? 'Без звука' : !status.playing ? 'Ожидание' : label.startsWith('Jingle Bells') ? '♪ Jingle Bells' : '♪ Играет';
+      : status.silent ? 'Без звука' : !status.playing ? 'Ожидание' : status.locked ? '♪ Открытие (зафикс.)' : label.startsWith('Jingle Bells') ? '♪ Jingle Bells' : '♪ Играет';
     if ($('musicName').textContent !== title) {
       $('musicName').textContent = title;
       $('musicName').title = label;
     }
     if ($('musicState').textContent !== state) $('musicState').textContent = state;
     const toggle = $('musicToggle');
-    const action = status?.paused ? 'Продолжить музыку' : 'Пауза музыки';
+    const action = status?.locked ? 'Начальная музыка зафиксирована' : status?.paused ? 'Продолжить музыку' : 'Пауза музыки';
     if (toggle.title !== action) {
       toggle.title = action;
       toggle.setAttribute('aria-label', action);
       toggle.textContent = status?.paused ? '▶' : 'Ⅱ';
     }
-    toggle.disabled = !status || status.failed;
-    $('musicPrev').disabled = $('musicNext').disabled = !status || tracks.length < 2;
+    toggle.disabled = !status || status.failed || Boolean(status.locked);
+    $('musicPrev').disabled = $('musicNext').disabled = !status || Boolean(status.locked) || tracks.length < 2;
   }
 
   function changeMusic(step) {
     const current = movie?.audio?.musicStatus;
-    if (!current) return;
+    if (!current || current.locked) return;
     const index = tracks.findIndex(a => a.id === current.id);
     const start = index < 0 && step < 0 ? 0 : index;
     movie.audio.controlMusic(step ? tracks[(start + step + tracks.length) % tracks.length].id : undefined);
@@ -494,6 +501,8 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     $('duration').textContent = clock(total);
     const voting = movie.votingSeconds;
     $('voteClock').hidden = voting === undefined;
+    $('prev').title = voting === undefined ? 'Предыдущая фраза' : 'Предыдущая фраза. Голосование начнётся заново';
+    $('next').title = voting === undefined ? 'Следующая фраза' : 'Закончить голосование без ответа';
     if (voting !== undefined) $('voteClock').textContent = 'Голосование ' + Math.floor(voting / 60) + ':' + String(Math.floor(voting % 60)).padStart(2, '0');
 
     const playing = Boolean(movie.isPlaying);

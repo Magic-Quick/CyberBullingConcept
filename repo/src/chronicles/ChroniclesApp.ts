@@ -14,7 +14,7 @@ import { activeClips, captionPhrases, navigationRanges, clipRange, resolveTime, 
 import type { CaptionLayout } from './timeline';
 import { assetUrl, frameAssetUrl } from './assets';
 import { AudioMixer } from './audioMixer';
-import { GameRound, groupLines, reactionCandidates, type AnswerResult } from './gameRound';
+import { GameRound, answerNotice, groupLines, reactionCandidates, type AnswerEvent, type AnswerResult } from './gameRound';
 import { gamePresentation } from './gamePresentation';
 import { ChroniclesTransport } from './ChroniclesTransport';
 import { MovieOpening } from './MovieOpening';
@@ -26,6 +26,7 @@ import { getAudioUrl } from '../assetsManager';
 import { SFX } from '../SoundEffects';
 import { MoviePicture } from './MoviePicture';
 import { depthProfile } from './parallaxAssets';
+import type { DepthMotion } from './depthGeometry';
 import type { UpcomingPicture } from './DepthParallax';
 import { sceneOrder, upcomingFrames } from './picturePreload';
 import { ViewerHud } from './ViewerHud';
@@ -59,6 +60,10 @@ interface GroupTalk {
 }
 /** The longest the start button waits for the first picture. */
 const FIRST_PICTURE_MS=10000;
+const LETTER_SOUNDS:Partial<Record<AnswerEvent,string>>={
+  letter_correct:'/01_letter_correct_pole_letter_correct.mp3',letter_misplaced:'/01_letter_correct_pole_letter_correct.mp3',
+  letter_wrong:'/07_letter_wrong_pole_letter_wrong.mp3',word_wrong:'/22_word_wrong_nevernoe-slovo.mp3',
+};
 
 /** V15 player and director use one project, one clock and one renderer. */
 export class ChroniclesApp {
@@ -92,6 +97,8 @@ export class ChroniclesApp {
   private gameQuestion=node('h2');
   private tieNotice=node('p','chronicles-tie-notice');
   private playerNotice=node('p','chronicles-tie-notice');
+  /** The verdict on a letter or a word that has no spoken reaction. */
+  private answerNotice=node('p','chronicles-answer-notice');
   /** «Лорд делит на группы» with the game page: how many have voted and the button that ends the vote. */
   private voteBar=node('div','chronicles-vote-bar');
   private voteText=node('span');
@@ -227,7 +234,7 @@ export class ChroniclesApp {
     if(!this.stop||this.preview||this.stop.game.groups)return;
     const waited=this.phase==='game_wait';
     if(this.phase==='handoff')this.startStop(this.stop,true);
-    if(this.phase==='game_intro')this.nextPhrase();
+    if(this.phase==='game_intro')this.skipIntroduction();
     if(this.phase!=='game_wait'||!this.round||!this.stop)return;
     const ans=String(this.stop.game.answer??'');
     if(!ans)return;
@@ -237,6 +244,10 @@ export class ChroniclesApp {
     if(waited)this.tellHost('ny-solved',{round:this.round,result});
     this.reactToAnswer(result);
   };
+  private skipIntroduction():void{
+    this.audio.stop(false,true);this.epoch++;this.manualDone=undefined;this.queue=[];this.queueDone=undefined;
+    this.missing.hidden=true;this.last=performance.now();this.waitForAnswer();
+  }
   private tellHost(name:string,detail:unknown):void{
     if(window.parent!==window&&window.parent===window.frameElement?.ownerDocument.defaultView)
       window.parent.dispatchEvent(new CustomEvent(name,{detail}));
@@ -439,7 +450,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V149':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V150':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -475,8 +486,9 @@ export class ChroniclesApp {
     this.answerForm.addEventListener('submit',e=>{e.preventDefault();void this.submit()});
     this.answer.addEventListener('input',()=>{if(this.round?.draft){if(this.answer.value.normalize('NFC').trim().length===this.round.letters?.answer.length)this.round.draft.startAt(0);this.round.draft.update(this.answer.value);this.renderBoard();if(this.answer.classList.contains('tile-input')){const end=this.answer.value.length;try{this.answer.setSelectionRange(end,end);}catch{}}}});
     this.answer.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!this.answer.value&&this.round?.draft){this.round.draft.clear();this.renderBoard();}});
+    this.answerNotice.setAttribute('role','status');
     this.playerNotice.hidden=true;this.voteBar.hidden=true;this.voteBar.append(this.voteText,this.voteButton);
-    this.gameView.append(this.gameQuestion,this.gameMedia,this.tieNotice,this.playerNotice,this.choices,this.voteBar,this.board,this.answerForm);this.gameView.hidden=true;this.stage.append(this.gameView);
+    this.gameView.append(this.gameQuestion,this.gameMedia,this.tieNotice,this.playerNotice,this.choices,this.voteBar,this.answerNotice,this.board,this.answerForm);this.gameView.hidden=true;this.stage.append(this.gameView);
     this.missing.hidden=true;this.missing.append(this.missingText,this.missingNext);this.stage.append(this.missing);
     const bar=node('footer','chronicles-bar'),controls=node('div','chronicles-controls');
     this.playButton.setAttribute('aria-label','Воспроизведение / пауза');this.ccButton.setAttribute('aria-label','Субтитры');
@@ -637,7 +649,7 @@ export class ChroniclesApp {
     this.render();
   }
   private beginGame(preserveJingles=false,skipIntro=false):void{
-    if(!this.stop)return;this.playing=true;this.last=performance.now();this.clearSleighVideo();this.overlay.hidden=true;this.audio.stop(preserveJingles,true);this.phase='game_intro';this.sceneId=this.stop.gameSceneId;this.round=new GameRound(this.stop.game);this.gameResult=undefined;this.stopState.set(this.stop.id,'В игре');this.answer.value='';
+    if(!this.stop)return;this.playing=true;this.last=performance.now();this.clearSleighVideo();this.overlay.hidden=true;this.audio.stop(preserveJingles,true);this.phase='game_intro';this.sceneId=this.stop.gameSceneId;this.round=new GameRound(this.stop.game);this.answerNotice.textContent='';this.gameResult=undefined;this.stopState.set(this.stop.id,'В игре');this.answer.value='';
     this.commented=this.voted=0;if(this.comments.delete(this.stop.id))this.refreshTimeline();
     this.gameView.dataset.runId=globalThis.crypto?.randomUUID?.()??`${Date.now()}-${Math.random()}`;
     this.gameView.dataset.gameId=this.stop.id;this.gameView.toggleAttribute('data-groups',Boolean(this.stop.game.groups));this.voteBar.hidden=true;
@@ -664,7 +676,7 @@ export class ChroniclesApp {
     this.context.hidden=true;
     this.choices.replaceChildren();
     for(const option of this.stop.game.options??[]){const b=button('',()=>{this.answer.value=option.id;void this.submit()});b.append(node('span','chronicles-option-letter',option.id+(this.stop.game.groups?'':':')),node('span','chronicles-option-text',option.text));b.dataset.option=option.id;b.disabled=this.round.attempted.has(option.id);if(b.disabled)b.classList.add('is-wrong');this.choices.append(b);}
-    this.choices.hidden=this.stop.game.kind!=='choice';this.board.hidden=this.stop.game.kind!=='word';this.answerForm.hidden=this.stop.game.kind==='choice';
+    this.choices.hidden=this.stop.game.kind!=='choice';this.board.hidden=this.stop.game.kind!=='word';this.answerNotice.hidden=this.stop.game.kind==='choice';this.answerForm.hidden=this.stop.game.kind==='choice';
     this.answer.classList.toggle('tile-input',this.stop.game.kind==='word');this.answer.placeholder=this.stop.game.kind==='free'?'Ваш ответ':'Буква или слово';
     this.answerButton.disabled=false;this.answer.disabled=false;this.answer.value='';if(this.round.draft&&this.round.letters){this.round.draft.clear();const next=this.round.letters.cells.findIndex(letter=>!letter);this.round.draft.startAt(next<0?0:next);}this.renderBoard();
     this.updateGameReveal();
@@ -705,7 +717,9 @@ export class ChroniclesApp {
     if(selected&&document.activeElement!==this.answer)this.answer.focus({preventScroll:true});
   }
   private async submit():Promise<void>{
-    if(this.phase!=='game_wait'||!this.round||!this.stop||!this.playing)return;
+    if(this.phase!=='game_wait'||!this.round||!this.stop)return;
+    // An answer typed on pause is still an answer: the film goes on with it.
+    if(!this.playing){if(this.stop.game.kind==='choice')return;this.play();}
     if(this.tieLeaders.length&&!this.tieLeaders.includes(this.answer.value))return;
     this.tieLeaders=[];
     const raw=this.round.draft?this.round.draft.submission(this.round.letters!.cells).value:this.answer.value;
@@ -713,9 +727,20 @@ export class ChroniclesApp {
     if(this.project?.id==='chronicles-new-year-2027' && window.parent!==window && ['correct','wrong','exhausted','letter_correct','letter_misplaced','word_wrong','letter_wrong'].includes(result.event)){
       const detail={round:this.round,raw,result,muted:()=>this.audio.muted,show:undefined as undefined|(()=>Promise<void>)};
       this.tellHost('ny-verdict',detail);
-      this.reactToAnswer(result,detail.show);
-    }else this.reactToAnswer(result);
+      this.showAnswerNotice(result,raw);this.reactToAnswer(result,detail.show);
+    }else{this.showAnswerNotice(result,raw);this.reactToAnswer(result);}
   }
+  private showAnswerNotice(result:AnswerResult,raw:string):void{
+    if(!this.stop||!this.round||this.stop.game.kind==='choice')return;
+    const spoken=result.final||reactionCandidates(this.stop.game,result).length>0;
+    this.answerNotice.textContent=spoken?'':answerNotice(this.round,result,raw);
+    this.answerNotice.dataset.event=result.event;
+    if(spoken||!this.answerNotice.textContent)return;
+    this.answerNotice.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});
+    const file=LETTER_SOUNDS[result.event],asset=file&&this.project.assets.find(a=>a.kind==='audio'&&a.path?.endsWith(file));
+    if(asset)this.audio.playOneShot(this.project,{id:'answer-sound',sceneId:this.sceneId,trackId:'A6',kind:'sfx',assetId:asset.id,start:{type:'scene',edge:'start',offset:0},gain:.55},`answer:${this.epoch}:${++this.answerSounds}`);
+  }
+  private answerSounds=0;
   private reactToAnswer(result:AnswerResult,verdict?:()=>Promise<void>):void{
     if(!this.stop)return;const game=this.stop.game;this.gameResult=result;
     if(this.project.id==='chronicles-new-year-2027'&&result.final&&!game.groups){
@@ -837,28 +862,101 @@ export class ChroniclesApp {
     if(scene.utteranceIds.length&&time<ranges[ranges.length-1].end){let index=ranges.findIndex(r=>r.end>time);if(index<0)index=ranges.findIndex(r=>r.start>=time);if(index<0)index=ranges.length-1;const r=ranges[index];this.segmentId=r.id;this.segmentEnd=r.end;this.event=r.id;this.queue=scene.utteranceIds.slice(index+1);this.queueDone=()=>this.finishRecordedScene(route);const u=this.project.utterances.find(u=>u.id===r.id)!;if(this.needsReader(u))this.showMissing(u.id,()=>this.endSegment());}
     this.render(true);
   }
+  /** «Вперёд»: the next subtitle, through the whole film. No state of the film leaves the button without an action. */
   nextPhrase():void{
-    // Interactive questions must only be resolved by a submitted answer.
-    if(this.stop&&this.round&&!this.preview){
-      if(this.phase==='game_wait'||this.phase==='reaction')return;
-      if(this.phase==='game_intro'){
-        this.audio.stop(false,true);this.epoch++;this.manualDone=undefined;this.queue=[];this.queueDone=undefined;
-        this.missing.hidden=true;this.last=performance.now();this.waitForAnswer();return;
-      }
-    }
-    this.phrase(1);
+    if(this.phase==='end')return;
+    if(this.phase==='idle'){this.overlayButton.click();return;}
+    if(this.phase==='host'){this.overlayButton.click();this.toFirstPhrase();return;}
+    // The cards of the game page follow the answer; each press turns one.
+    if(this.phase==='game_done'){this.tellHost('ny-next-card',{});return;}
+    const playing=this.playing;
+    if(this.phase==='game_wait'&&!this.preview)this.skipQuestion();
+    else{if(!this.hold)this.phrase(1);this.passHolds();}
+    if(!playing)this.pause();
   }
-  previousPhrase():void{this.phrase(-1);}
-  private phrase(direction:number):void{
-    if(['host','game_wait','game_done','idle','end'].includes(this.phase))return;
-    const ranges=utteranceRanges(this.project,this.sceneId).filter(r=>!this.stop||this.preview||this.branchIds.includes(r.id));
+  /** «Назад»: the previous subtitle. A question on the way is asked anew, without its old votes and point. */
+  previousPhrase():void{
+    if(this.phase==='idle')return;
+    const playing=this.playing;
+    this.phrase(-1);
+    if(!playing)this.pause();
+  }
+  /** The pauses between the lines about the groups have no subtitle to read. */
+  private passHolds():void{while(this.hold){const {done}=this.hold;this.hold=undefined;done();}}
+  /** The vote is closed without an answer: no point and no verdict. The right answer stays secret, so the question can still be asked anew. */
+  private skipQuestion():void{
+    if(!this.stop||!this.round)return;
+    this.round.finished=true;this.tieLeaders=[];
+    this.audio.setVoteCountdown(false);this.audio.clearBed();
+    this.forgetAnswer(this.stop);this.planComments(0);
+    this.advanceScene(this.route);this.toFirstPhrase();
+  }
+  /** The question loses its point here, and its votes, groups and team points on the game page. */
+  private forgetAnswer(stop:Stop):void{
+    this.solved.delete(stop.id);this.refreshTimeline();
+    this.tellHost('ny-forget-question',{gameId:stop.id,question:stop.game.question});
+  }
+  /** The subtitles of the current scene or answer branch, in playing order. */
+  private phraseStarts():{id:string;time:number}[]{
+    const ranges=utteranceRanges(this.project,this.sceneId),branch=this.stop&&!this.preview;
+    const order=branch?this.branchIds.flatMap(id=>ranges.filter(r=>r.id===id)):[...ranges].sort((a,b)=>a.start-b.start);
     const layout=this.getCaptionLayout();
-    const starts=ranges.flatMap(r=>{const u=this.project.utterances.find(u=>u.id===r.id)!;const sourceIn=this.project.clips.find(c=>c.kind==='voice'&&c.utteranceId===r.id&&c.enabled!==false)?.sourceIn??0;return captionPhrases(u,layout).map(p=>Math.max(r.start,r.start+p.start-sourceIn)).filter(t=>t<r.end);}).sort((a,b)=>a-b);
-    const candidates=starts.filter(t=>direction>0?t>this.time+.3:t<this.time-.5);
-    const target=direction>0?candidates[0]:candidates[candidates.length-1];
-    if(target!==undefined){this.seekAudio(target);return;}
-    if(this.stop&&!this.preview){if(direction>0&&this.segmentEnd!==undefined){this.time=this.segmentEnd;this.endSegment();this.render(true);}else if(direction<0)this.seekAudio(ranges[0]?.start??0);return;}
-    if(direction<0&&this.time>1.5)this.seekAudio(0);else if(direction>0)this.nextAct();else this.previousAct();
+    return order.flatMap(r=>{
+      const u=this.project.utterances.find(u=>u.id===r.id)!;
+      const sourceIn=this.project.clips.find(c=>c.kind==='voice'&&c.utteranceId===r.id&&c.enabled!==false)?.sourceIn??0;
+      return [...new Set(captionPhrases(u,layout).map(p=>Math.max(r.start,r.start+p.start-sourceIn)))].filter(t=>t<r.end).map(time=>({id:r.id,time}));
+    });
+  }
+  private phrase(direction:number):void{
+    const back=direction<0,stop=this.preview?undefined:this.stop;
+    if(back){
+      if(this.phase==='end'){this.previousRoute();return;}
+      if(this.phase==='host'){this.toLastPhrase();return;}
+      if(stop&&this.phase==='game_wait'){this.forgetAnswer(stop);this.startStop(stop,true);this.toLastPhrase();return;}
+      if(stop&&(this.phase==='game_done'||this.hold)){this.askAgain(stop);return;}
+    }
+    const starts=this.phraseStarts();
+    let at=-1;
+    starts.forEach((p,i)=>{if(p.time<=this.time+.05&&(this.phase!=='reaction'||p.id===this.segmentId))at=i;});
+    const target=starts[at+direction];
+    if(target){this.seekAudio(target.time);return;}
+    if(this.preview){this.changeAct(direction);return;}
+    if(back){
+      if(!stop){this.previousRoute();return;}
+      if(this.phase==='reaction'){this.askAgain(stop);return;}
+      if(this.phase==='game_intro'&&this.project.scenes.find(s=>s.id===stop.handoffSceneId)?.utteranceIds.length){this.startStop(stop,false);this.toLastPhrase();return;}
+      this.previousRoute();return;
+    }
+    if(this.phase==='scene')this.advanceScene(this.route);
+    else if(this.segmentEnd!==undefined){this.time=this.segmentEnd;this.endSegment();}
+    this.toFirstPhrase();
+  }
+  /** The vote of this question opens at once, with a new ballot. */
+  private askAgain(stop:Stop):void{this.forgetAnswer(stop);this.startStop(stop,true,false,true);}
+  private previousRoute():void{
+    let route=this.route-1;
+    while(route>=0&&this.routeDurations[route]===0)route--;
+    const node=this.project.sequence[route];
+    if(!node){this.seekAudio(0);return;}
+    if(node.kind==='scene'){this.seekRecorded(route,0);this.toLastPhrase();return;}
+    const stop=this.project.stops.find(s=>s.id===node.stopId);
+    if(stop)this.askAgain(stop);
+  }
+  /** Past the jingle and the silence before the first words, and past an introduction without words. */
+  private toFirstPhrase():void{
+    if(this.phase==='handoff'&&this.segmentId===undefined)this.waitForHost();
+    if(!['scene','handoff','game_intro','reaction'].includes(this.phase)||this.hold)return;
+    const first=this.phase==='reaction'?undefined:this.phraseStarts()[0];
+    if(first&&first.time>=this.time)this.seekAudio(first.time);else this.render(true);
+  }
+  private toLastPhrase():void{
+    if(this.phase==='host'){
+      // The live pause stands after a scene of the lord; a pause without one gives way to the scene before it.
+      if(!this.project.scenes.find(s=>s.id===this.sceneId)?.utteranceIds.length){this.previousRoute();return;}
+      if(this.stop)this.startStop(this.stop,false);else this.seekRecorded(this.route,0);
+    }
+    const last=this.phraseStarts().slice(-1)[0];
+    if(last)this.seekAudio(last.time);
   }
   /** Seeking rebuilds only the active path; unchosen game reactions are never auditioned. */
   seekAudio(targetSeconds:number):void{
@@ -875,8 +973,6 @@ export class ChroniclesApp {
     }else{this.time=at;this.audio.stop();}
     this.last=performance.now();this.audio.resetSfx();this.render(true);
   }
-  nextAct(_crossfadeSec=0):void{this.changeAct(1);}
-  previousAct():void{this.changeAct(-1);}
   private changeAct(direction:number):void{const playing=this.playing;let next=this.route+direction;
     while(this.project.id==='chronicles-new-year-2027' && this.routeDurations[next]===0)next+=direction;
     this.enterRoute(Math.max(0,Math.min(this.project.sequence.length,next)));if(this.phase!=='end')this.playing=playing;this.last=performance.now();this.render(true);}
@@ -966,7 +1062,7 @@ export class ChroniclesApp {
     if(scene?.kind!=='song'||this.phase==='idle'){this.karaoke?.hide();this.concertLyrics?.hide();}
     this.timeLabel.textContent=`${waiting??clock(this.globalTime())} / ${this.totalDuration()?clock(this.totalDuration()):'—'}`;this.progress.value=String(this.totalDuration()?10000*this.globalTime()/this.totalDuration():0);
     for(const [id,m]of this.markers){const state=this.stopState.get(id);for(const b of [m.host,m.game]){const game=b===m.game,hostPhase=['handoff','host'].includes(this.phase),current=this.stop?.id===id&&(game?!hostPhase:hostPhase),done=state==='Пройдено'||!game&&state==='В игре';b.classList.toggle('current',current);const base=game?'◇ Интерактив ':'□ Слово Толе ';b.textContent=base+id.replace('STOP-','')+(done?' ✓':state==='Пропущено'?' ↷':'');const description=current?(game?'В игре':state??'Передача'):done?'Пройдено':state==='Пропущено'?'Пропущено':'Впереди';b.setAttribute('aria-label',base+id.replace('STOP-','')+'. '+description);}}
-    if(this.phase==='host'||this.phase==='game_done'){this.overlayButton.disabled=false;this.captions.textContent='';return;}
+    if(this.phase==='host'||this.phase==='game_done'){this.overlayButton.disabled=false;this.captions.textContent='';this.movePicture(seek);return;}
     if(!scene)return;
     let clips=activeClips(this.project,this.sceneId,this.time,this.event);
     // Each poll and Lord round uses one continuous New Year loop through intro, voting and commentary.
@@ -1005,7 +1101,7 @@ export class ChroniclesApp {
     if(frame){const asset=this.project.assets.find(a=>a.id===frame.assetId);const isVideo=asset?.kind==='video';const url=frame.assetId?(isVideo?assetUrl(this.project,frame.assetId):frameAssetUrl(this.project,frame.assetId)):undefined;this.picture.setSource(isVideo?undefined:url,scene,this.time,seek,this.preview,isVideo?undefined:depthProfile(asset),frame.transition,isVideo?url:undefined,this.playing,Math.max(0,this.time-(frameStart??this.time)),Boolean(isVideo&&asset?.path?.endsWith('-silent.mp4')));this.prefetchPictures(frame,scene,isVideo?undefined:url);if(this.draggingPreviewId!==frame.id)this.transform(this.frame,frame);this.frame.dataset.clipId=frame.id;}
     else{this.picture.setSource(undefined,scene,this.time,seek,this.preview);delete this.frame.dataset.clipId;}
     const motionRange=frame?clipRange(this.project,frame):undefined;
-    this.picture.renderDepth(this.panel.isVisible,seek,frame&&motionRange?{time:Math.max(0,this.time-motionRange.start),duration:motionRange.end-motionRange.start,seed:frame.id,portraitAnchorX:scene.kind==='song'?.4:undefined,pace:scene.kind==='song'||this.project.id.includes('trailer')?'song':'narration'}:undefined);
+    this.movePicture(seek,frame&&motionRange?{time:Math.max(0,this.time-motionRange.start),duration:motionRange.end-motionRange.start,seed:frame.id,portraitAnchorX:scene.kind==='song'?.4:undefined,pace:scene.kind==='song'||this.project.id.includes('trailer')?'song':'narration'}:undefined);
     const cleanPicture=frameStart!==null&&frame?.sceneId===this.sceneId&&this.time-frameStart<(frame?.cleanExposure??0);
     const characterVisible=clips.some(c=>c.kind==='nameplate');
     const keep=new Set<string>();
@@ -1137,6 +1233,16 @@ export class ChroniclesApp {
     const move=(event:PointerEvent)=>{nx=Math.max(0,Math.min(1,(base.x??.5)+(event.clientX-x)/bounds.width));ny=Math.max(0,Math.min(1,(base.y??.5)+(event.clientY-y)/bounds.height));target.style.left=nx*100+'%';target.style.top=ny*100+'%';};
     const up=()=>{this.draggingPreviewId='';window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);this.panel.updateClip(id,{layout:'manual',transform:{...base,x:nx,y:ny}},'Положение объекта на экране');};
     window.addEventListener('pointermove',move);window.addEventListener('pointerup',up,{once:true});
+  }
+  /** Moves the film frame. The Oscar's pictures have no depth maps and glide slowly, even while the film waits for people. */
+  private movePicture(seek:boolean,motion?:DepthMotion):void{
+    const oscar=this.project.id==='chronicles-new-year-2027';
+    if(!oscar&&!motion&&(this.phase==='host'||this.phase==='game_done'))return;
+    if(oscar)this.picture.stillPlaying=this.playing;
+    this.picture.renderDepth(this.panel.isVisible,seek,motion);
+    // The presenter's frame covers the film with its own copy of the picture: move both together.
+    const copy=this.overlay.querySelector<HTMLElement>('.host-picture');
+    if(copy)copy.style.transform=this.picture.stillCss;
   }
   private tick=(now:number):void=>{
     if(this.disposed)return;const dt=Math.max(0,(now-this.last)/1000);this.last=now;

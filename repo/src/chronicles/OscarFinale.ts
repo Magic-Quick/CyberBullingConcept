@@ -1,5 +1,6 @@
 import posterUrl from './oscar-poster.webp?url';
 import { SFX } from '../SoundEffects';
+import { stillMotion, stillTransform } from './depthGeometry';
 
 interface ResultRow { topic:string; choice:string; share:string; votes:string }
 interface Report { count:number; rows:ResultRow[]; comment:string }
@@ -8,6 +9,8 @@ interface Report { count:number; rows:ResultRow[]; comment:string }
 export class OscarFinale {
   private layer = document.createElement('section');
   private last = '';
+  private poster?:HTMLImageElement;
+  private reduced = matchMedia('(prefers-reduced-motion: reduce)');
   private signalled = false;
 
   constructor(stage:HTMLElement) {
@@ -42,8 +45,8 @@ export class OscarFinale {
       :scene==='NY-CREDITS' ? 'poster'
       :scene==='NY-POST' ? (time>=12?'black':'') : '';
     const key=phase+(report||'');
-    if(this.last===key)return;
-    this.last=key;
+    if(this.last===key){this.movePoster(time);return;}
+    this.last=key;this.poster=undefined;
     this.layer.replaceChildren();
     this.layer.hidden=!phase;
     if(!phase)return;
@@ -71,5 +74,10 @@ export class OscarFinale {
     image.alt='С Новым 2027 годом!';
     image.style.cssText='display:block;width:100%;height:100%;object-fit:cover';
     this.layer.append(image);
+    this.poster=image;this.movePoster(time);
+  }
+
+  private movePoster(time:number) {
+    if(this.poster)this.poster.style.transform=this.reduced.matches?'':stillTransform(stillMotion(time,'oscar-poster'));
   }
 }

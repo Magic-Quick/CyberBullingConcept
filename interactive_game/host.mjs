@@ -1,8 +1,8 @@
 import { recordPoll, portrait, awardText, hasAward } from './shared/oscar-polls.mjs?v=oscar81';
-import { LiveGameTransport } from './shared/transport.mjs?v=oscar136';
+import { LiveGameTransport } from './shared/transport.mjs?v=oscar139';
 import { TEAMS, NO_TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny51';
-import { showHistory } from './shared/history.mjs?v=replay1';
-import { groupsReady } from './shared/engine.mjs?v=oscar136';
+import { showHistory } from './shared/history.mjs?v=oscar137';
+import { groupsReady } from './shared/engine.mjs?v=oscar139';
 import { drawGroups } from './shared/groups_card.mjs?v=oscar116';
 
 import { createPixelCue, pixelCue } from './shared/oscar-pixel.mjs';
@@ -51,7 +51,7 @@ const stageFrame = document.getElementById('stageFrame');
 const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar149';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar150';
 const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=oscar81';
 // The test page (split_test.html) must not touch the save of the real game.
 const TEST = new URLSearchParams(location.search).get('room') === 'oscar-local' ? '_test' : '';
@@ -279,7 +279,7 @@ async function loadContest(kind, autoPixel = false) {
   if (contest || contestLoading) return;
   contestLoading = true;
   try {
-    const { openContest } = await import('./contests/live/host.mjs?v=px4');
+    const { openContest } = await import('./contests/live/host.mjs?v=px5');
     contest = await openContest({
       room: transport.room, kind, teams: TEAMS, autoPixel,
       isFree: () => canStageContest() && (!autoPixel || Boolean(pixelCue(currentFilm()))),
@@ -321,7 +321,18 @@ function updateContestButton(snap) {
   contestBtn.setAttribute('aria-expanded', String(!contestMenu.hidden));
 }
 
+// Ends an open vote at once: the votes given so far decide. The button on the film gives ten more seconds.
+function canEndVote(snap) {
+  const game = snap?.embeddedGame;
+  return snap?.phase === 'prologue' && game?.kind === 'choices' && !game.resolvedOptionId && !game.tieBreak && !contestOnStage(snap) &&
+    Boolean(game.groups || snap.voteSummary?.totalVotes);
+}
+function endVoteNow() {
+  if (canEndVote(currentSnapshot)) transport.hostAction('evaluate_embedded', { force: true });
+}
+
 function updateAdminBar(snap) {
+  document.getElementById('endVoteBtn').disabled = !canEndVote(snap);
   document.getElementById('teamTotalsBtn').disabled = !canShowTotals(snap);
   updateContestButton(snap);
   const solveBtn = document.getElementById('adminSolveBtn');
@@ -518,7 +529,8 @@ function updateIframeVoteBadges(snap) {
     const resolveKey = `${snap.embeddedGame.key}:${snap.embeddedGame.attemptSig || ''}:${resolvedId}`;
     if (resolvedId && lastClickedEmbeddedKey !== resolveKey) {
       const targetBtn = btns.find((btn, idx) => readButtonOption(btn, idx).id === resolvedId);
-      if (targetBtn && !targetBtn.disabled) {
+      // On pause the film does not take a choice: it waits for «Воспроизвести».
+      if (targetBtn && !targetBtn.disabled && currentFilm()?.isPlaying) {
         lastClickedEmbeddedKey = resolveKey;
         targetBtn.click();
       }
@@ -746,6 +758,13 @@ function mountChroniclesPlayer() {
           const film = currentFilm();
           if (shouldStartPixel(film, contest || contestLoading || currentSnapshot.contest,
             pixelCue(film) && canStageContest())) loadContest('pixel', true);
+          // The film was taken away from the drawing: a contest it opened itself leaves too, unless somebody has drawn.
+          const drawing = transport.room.state.contest;
+          if (contest && drawing?.autoPixel && !drawing.data.entries.length && film && film.phase !== 'idle' && !pixelCue(film) &&
+              !pendingProgress && pendingQuestion === null && pendingSceneJump === null && Date.now() >= restoringFilmUntil) {
+            delete transport.room.state.contest;
+            transport.room.publish();
+          }
           // Keep the commentary audible until the drawing stage takes over.
           if (contest && !resumeFilm && contestOnStage(currentSnapshot)) syncContest(currentSnapshot);
         }
@@ -1011,6 +1030,7 @@ function renderQuestionJumps() {
 // speaks about the groups in turn. The state outlives a reload of this page, so
 // the talk goes on from the group it stopped at.
 let groupsCard = null;
+let finishGroups = null;
 function syncGroups(doc) {
   if (groupsCard || !doc || pendingQuestion !== null || pendingSceneJump !== null) return; // the film may still be loading
   if (!doc.defaultView.__chroniclesApp) return; // the card takes the lord's picture and the pause from it
@@ -1105,6 +1125,7 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
     },
   };
   groupsCard = card;
+  finishGroups = finish;
   card.oncancel = (e) => { e.preventDefault(); finish(); };
   doc.body.append(card);
   card.showModal();
@@ -1115,6 +1136,25 @@ async function presentGroups(doc, view, { gameId, options, members, late, curren
   if (!talk.next) { clearInterval(watchdog); drawing.close(); subtitles.disconnect(); card.remove(); groupsCard = null; } // the film was not ready, the next tick tries again
 }
 window.addEventListener('ny-close-vote', () => transport.hostAction('start_countdown'));
+
+// «Вперёд» on a card: the same as the card's own button.
+window.addEventListener('ny-next-card', () => {
+  if (groupsCard) finishGroups();
+  else chroniclesEmbed.querySelector('iframe')?.contentDocument?.querySelector('dialog.lord-verdict[open] button')?.click();
+});
+// The question was left without an answer or is asked anew: its cards, votes and points go.
+let answerRun = 0;
+window.addEventListener('ny-forget-question', ({ detail: { gameId, question } }) => {
+  answerRun += 1;
+  pendingHostChoice = null;
+  const doc = chroniclesEmbed.querySelector('iframe')?.contentDocument;
+  for (const card of doc?.querySelectorAll('dialog.lord-verdict') ?? []) card.remove();
+  transport.hostAction('forget_question', { gameId, question: key(question) });
+  if (polls[gameId]) {
+    delete polls[gameId];
+    syncPortrait(doc);
+  }
+});
 
 async function boot() {
   try {
@@ -1214,6 +1254,7 @@ async function boot() {
     if (kind && canStageContest()) { contestMenu.hidden = true; loadContest(kind); }
   });
   document.getElementById('adminSolveBtn')?.addEventListener('click', adminGiveCorrectAnswer);
+  document.getElementById('endVoteBtn').addEventListener('click', endVoteNow);
   scoreMinus.addEventListener('click', () => adjustScore(-1));
   scorePlus.addEventListener('click', () => adjustScore(1));
 
@@ -1221,16 +1262,17 @@ async function boot() {
 
 boot();
 
-import {lines,recordDecision} from './shared/verdict.mjs?v=ny51';
+import {key,lines,recordDecision} from './shared/verdict.mjs?v=ny51';
 window.addEventListener('ny-verdict',({detail})=>{
   const result=recordDecision(detail,currentSnapshot);
   const teams=recordTeams(detail,currentSnapshot);
   if(teams)transport.hostAction('save_team_result',teams);
   if(result)detail.show=async()=>{
+    const run=answerRun;
     await presentVerdict(result,detail.muted);
-    if(!teams)return;
+    if(!teams||run!==answerRun)return;
     await presentScore(teams.score);
-    if(detail.round.game.id===filmQuestions().at(-1))await presentTotals();
+    if(run===answerRun&&detail.round.game.id===filmQuestions().at(-1))await presentTotals();
   };
 });
 // «Дать правильный ответ»: the film has answered itself, without the lord's verdict.

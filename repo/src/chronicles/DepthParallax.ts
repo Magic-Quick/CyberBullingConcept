@@ -1,7 +1,7 @@
 import type { DepthProfile } from './parallaxAssets';
-import { depthControlBlend, depthViewport, depthFramingZoom, depthEase, depthMotion, depthPointer, shipFlightMotion, type DepthMotion } from './depthGeometry';
+import { depthControlBlend, depthViewport, depthFramingZoom, depthEase, depthMotion, depthPointer, shipFlightMotion, stillMotion, stillTransform, type DepthMotion } from './depthGeometry';
 import { DepthPolicy } from './depthPolicy';
-import { FlatPicture, plainView } from './FlatPicture';
+import { FlatPicture, movedView, plainView } from './FlatPicture';
 import { PicturePreloader } from './picturePreload';
 
 const vertex=`#version 300 es
@@ -84,6 +84,11 @@ export class DepthParallax {
   private viewW=0;private viewH=0;
   private lastFit='';private lastPos='';
   private lastDrawParams?:{w:number;h:number;width:number;height:number;contain:boolean;position:[number,number];isShipFlight:boolean;framing?:DepthProfile;composition?:DepthProfile['portrait'];autoPanRangeX:number};
+  /** Camera for pictures without a depth map: undefined leaves them still, false holds the camera on pause. */
+  stillPlaying?:boolean;
+  private stillTime=0;private stillSeed='';
+  /** CSS copy of the current still-picture camera, for the same frame shown by another element. */
+  stillCss='';
   private reduced=matchMedia('(prefers-reduced-motion: reduce)');
   constructor(private image:HTMLImageElement,private pictures=new PicturePreloader(),private policy=new DepthPolicy()){
     this.canvas.className='chronicles-frame chronicles-depth-frame';this.canvas.hidden=true;
@@ -149,6 +154,7 @@ export class DepthParallax {
     this.bindHost();
     const source=url??'';
     if(source===this.source&&profile?.depthUrl===this.profile?.depthUrl&&profile?.foreground?.colorUrl===this.profile?.foreground?.colorUrl){if(profile?.strength!==this.profile?.strength)this.dirty=true;this.profile=profile;return;}
+    if(source!==this.source){this.stillTime=0;this.stillSeed='';}
     const generation=++this.generation;this.source=source;this.profile=profile;this.dirty=true;this.drewLast=false;
     this.x=0;this.y=0;this.fgX=0;this.fgY=0;this.last=performance.now();
     if(!source){this.loading=false;this.pair=undefined;this.fgPair=undefined;this.shown='';delete this.image.dataset.shown;this.flat.clear();this.hide();return;}
@@ -293,7 +299,15 @@ export class DepthParallax {
     if(this.loading){this.policy.rest();return;}
     const flat=this.flat.source===this.source&&(!this.pair||!this.policy.enabled);
     if(flat&&(!this.profile||this.reduced.matches)){
-      this.showFlat(plainView(this.flat.aspect,viewAspect,position,contain),w,h,false);return;
+      const plain=plainView(this.flat.aspect,viewAspect,position,contain);
+      if(this.stillPlaying===undefined||this.reduced.matches){this.stillCss='';this.showFlat(plain,w,h,false);return;}
+      // The move belongs to the picture on screen, not to the montage clip: neighbouring clips
+      // with the same picture continue it, and it goes on while film time waits for answers.
+      this.stillSeed||=this.source+(motion?.seed??'');
+      if(this.stillPlaying)this.stillTime+=Math.max(0,Math.min(dt,.5));
+      const move=stillMotion(this.stillTime,this.stillSeed);
+      this.stillCss=stillTransform(move);
+      this.showFlat(movedView(plain,move),w,h,false);return;
     }
     if(!this.profile||!flat&&(!this.pair||!this.gl)){this.policy.rest();return;}
     const manual=now-this.lastPointer<1300;

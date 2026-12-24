@@ -5,7 +5,7 @@ import { mountHostControls } from '../core/host-controls.mjs?v=replay1';
 import { mountPixelHost } from '../pixel/host-view.mjs?v=px4';
 import { mountStandupHost, createStageState } from '../standup/host-view.mjs?v=ny51';
 import { createVoice } from '../standup/voice.mjs?v=ny51';
-import { connectContest } from './link.mjs?v=replay1';
+import { connectContest } from './link.mjs?v=oscar137';
 import { loadStyles } from './styles.mjs?v=px4';
 import { theme } from './rules.mjs?v=px4';
 

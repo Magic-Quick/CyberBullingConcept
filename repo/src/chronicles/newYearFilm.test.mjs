@@ -226,3 +226,22 @@ test('the sleigh button is the same in the lobby and in the film, and a press ca
   // The host's own look for film buttons must leave the splash alone.
   assert.doesNotMatch(player,/\.chronicles-overlay button/);
 });
+
+test('every typed answer of an Oscar word round gets a voice, or a line on the screen',async()=>{
+  const p=film.parseProject(await read('repo/src/chronicles/oscar-project.md')).project;
+  const words=p.stops.filter(s=>s.game.kind==='word');
+  assert.equal(words.length,5);
+  for(const {game} of words){
+    const round=new film.GameRound(game),good=game.answer[0],bad=[...'ЪЫЭЮ'].find(c=>!game.answer.includes(c));
+    const say=raw=>{round.draft.clear();round.draft.update(raw);const result=round.submit(raw);
+      return film.reactionCandidates(game,result).length?'voice':film.answerNotice(round,result,raw);};
+    assert.equal(say(''),'Введите букву или слово целиком.');
+    assert.equal(say('A'),'Нужны русские буквы.');
+    assert.match(say(game.answer.slice(0,2)),/^В слове \d+ букв/);
+    assert.equal(say(bad.toLowerCase()),`Буквы «${bad}» нет. Осталось ошибок: 3.`);
+    assert.equal(say(bad),`Буква «${bad}» уже была.`);
+    assert.equal(say(good),`Есть буква «${good}»!`);
+    assert.equal(say('Щ'.repeat(game.answer.length)),'Это не то слово. Осталось ошибок: 2.');
+    assert.equal(say(game.answer),'voice');
+  }
+});

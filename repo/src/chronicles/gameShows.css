@@ -40,6 +40,12 @@
 .chronicles-game[data-show="pole_chudes"][data-result="correct"] .chronicles-wordboard{border-color:#d7c285;box-shadow:0 0 22px #e6c66c55,0 5px 20px #000c}
 .chronicles-game[data-show="pole_chudes"][data-result="exhausted"] .chronicles-wordboard{border-color:#a64d54}
 
+/* The verdict on a typed answer; its line is always reserved, so the board does not jump. */
+.chronicles-answer-notice{flex:none;margin:0;min-height:1.4em;font:600 calc(var(--scene-font,21px)*1.5)/1.4 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:center;color:#ffd76a;text-shadow:0 1px 3px #000,0 0 10px #000}
+.chronicles-answer-notice:not(:empty){padding:0 .9em;border-radius:.4em;background:#060a18e0}
+.chronicles-answer-notice[data-event="letter_correct"],.chronicles-answer-notice[data-event="letter_misplaced"]{color:#8df0a4}
+.chronicles-answer-notice[data-event="letter_wrong"],.chronicles-answer-notice[data-event="word_wrong"]{color:#ff9a8a}
+
 /* CHGK uses the library's green/gold panel and ring; the ring is not a timer. */
 .chronicles-game[data-show="chgk"] .chronicles-game-brand{color:#e0c993}
 .chronicles-game[data-show="chgk"] .chronicles-game-mark{width:42px;height:42px;background:var(--show-ring) center/contain no-repeat;font:24px Georgia,serif;color:#ddc38a}

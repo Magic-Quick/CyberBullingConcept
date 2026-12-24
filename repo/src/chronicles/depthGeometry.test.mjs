@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import ts from 'typescript';
 const code=ts.transpileModule(await readFile(new URL('./depthGeometry.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext}}).outputText;
-const {depthCover,depthViewport,depthFramingZoom,depthPointer,depthEase,depthMotion,shipFlightMotion,depthControlBlend,DEPTH_ORBIT_SECONDS}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const {depthCover,depthViewport,depthFramingZoom,depthPointer,depthEase,depthMotion,shipFlightMotion,depthControlBlend,stillMotion,DEPTH_ORBIT_SECONDS}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 
 test('art-directed framing keeps full ray footprints inside the image at camera limits',()=>{
   for(const image of [1,1.5,16/9])for(const view of [9/16,1,16/9,2535/1165,2.4])
@@ -230,4 +230,25 @@ test('short depth shots move at constant velocity without slowing down at the en
   const lastStep=depthMotion({time:10,duration:10,seed:'steady'}).x-depthMotion({time:9,duration:10,seed:'steady'}).x;
   assert.ok(Math.abs(firstStep-lastStep)<1e-12);
   assert.ok(Math.abs(lastStep)>.05);
+});
+
+test('pictures without a depth map keep moving slowly and never show an edge',()=>{
+  const kinds=new Set();
+  for(let n=0;n<64;n++){
+    const seed='picture-'+n;let sideways=0,upright=0,scaled=0,previous;
+    for(let time=0;time<=120;time+=.25){
+      const p=stillMotion(time,seed),limit=(1-1/p.zoom)/2;
+      assert.ok(p.zoom>1&&p.zoom<1.1);
+      assert.ok(Math.abs(p.panX)<=limit+1e-12&&Math.abs(p.panY)<=limit+1e-12,'the frame edge stays outside the screen');
+      if(previous){
+        const step=Math.abs(p.panX-previous.panX)+Math.abs(p.panY-previous.panY)+Math.abs(p.zoom-previous.zoom);
+        assert.ok(step<.004,'no jumps');
+      }
+      if(time<=5){sideways=Math.max(sideways,Math.abs(p.panX));upright=Math.max(upright,Math.abs(p.panY));scaled=Math.max(scaled,Math.abs(p.zoom-1.065));}
+      previous=p;
+    }
+    assert.ok(Math.max(sideways,upright,scaled)>.01,'a five-second shot visibly moves');
+    kinds.add(scaled>.02?'scale':upright>sideways?'vertical':upright>.005?'diagonal':'horizontal');
+  }
+  assert.equal(kinds.size,4);
 });
