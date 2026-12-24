@@ -863,7 +863,7 @@ prepareSilentLines(p);
     frames.forEach((asset,i)=>still(id,asset,i*3,3));
   }
 }
-// The disclaimer of «+100500» with its own music goes before the Lord.
+// The Lord's disclaimer in the manner of «+100500», with the music of that show, opens the film.
 {
   const id='NY-DISCLAIMER', duration=16.6;
   const scene={id,kind:'epilogue',title:'Дисклеймер',utteranceIds:[],duration};
@@ -871,7 +871,7 @@ prepareSilentLines(p);
   scenes.set(id,scene);
   p.sequence.unshift({kind:'scene',sceneId:id});
   p.clips.push({id:id+'.video',sceneId:id,kind:'frame',trackId:'V1',start:{type:'scene',offset:0},duration,
-    assetId:cyberVideo('oscar_disclaimer','oscar-disclaimer.mp4','Дисклеймер из «+100500» (ТВ-версия, со звуком)','media/interactive/new_year_2027/graphics/ny_oscar_disclaimer.jpg')});
+    assetId:cyberVideo('oscar_disclaimer','oscar-disclaimer.mp4','Дисклеймер ИИ-Лорда в духе «+100500» (со звуком)','media/interactive/new_year_2027/graphics/ny_oscar_disclaimer.jpg')});
 }
 const skeleton = '# '+p.title+'\n\n```chronicles-config\n{}\n```\n';
 writeFileSync(new URL(base+'oscar-project.md',root),writeMarkdown(skeleton,skeleton,p));

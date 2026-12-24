@@ -9,12 +9,12 @@
      "id": "NY-DISCLAIMER.video",
      "status": "video",
      "source": "ny_oscar_disclaimer.jpg",
-     "video": "../repo/dist-new-year/assets/oscar-disclaimer-C4YWRVZ4.mp4",
-     "label": "Дисклеймер из «+100500» (ТВ-версия, со звуком)",
+     "video": "../repo/dist-new-year/assets/oscar-disclaimer-4SDCfYiq.mp4",
+     "label": "Дисклеймер ИИ-Лорда в духе «+100500» (со звуком)",
      "lines": [],
      "film": 1,
      "image": {
-      "file": "art-brief/ny_oscar_disclaimer-3eaff155.webp",
+      "file": "art-brief/ny_oscar_disclaimer-12f7cd75.webp",
       "width": 1280,
       "height": 720
      }

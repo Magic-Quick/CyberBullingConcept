@@ -6289,7 +6289,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "id": "video:ny.oscar_disclaimer",
       "kind": "video",
       "path": "media/interactive/new_year_2027/video/oscar-disclaimer.mp4",
-      "label": "Дисклеймер из «+100500» (ТВ-версия, со звуком)",
+      "label": "Дисклеймер ИИ-Лорда в духе «+100500» (со звуком)",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_disclaimer.jpg"
     }
   ],
