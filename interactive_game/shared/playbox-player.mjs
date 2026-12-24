@@ -456,6 +456,15 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
 
     if (movie !== app) {
       movie = app;
+      // The embedded film may offer replay after the credits. Keep it on the host bar.
+      if (app.oscar && app.overlay) {
+        const hideReplay = () => {
+          if (app.phase === 'end' && !app.overlay.hidden) app.overlay.hidden = true;
+        };
+        const observer = new MutationObserver(hideReplay);
+        observer.observe(app.overlay, { attributeFilter: ['hidden'] });
+        hideReplay();
+      }
       // Film getters already include the master gain after the first connection.
       if (!initialized) {
         for (const [, key] of channels) {
