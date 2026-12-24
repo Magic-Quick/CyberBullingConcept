@@ -46,8 +46,9 @@ test('questions, groups and answers ask for no art', { skip: !fs.existsSync(sour
   const inserts = shots.filter(s => s.id.startsWith('NY-INSERT-'));
   assert.deepEqual(inserts.map(s=>s.id), ['21.still.0','25.still.0','27.still.0','27.still.3','29.still.0','31.still.0'].map(x=>'NY-INSERT-'+x));
   assert.ok(inserts.every(s=>!s.lines.length && s.status==='ready'));
-  const silent = shots.filter(s => !s.lines.length && !inserts.includes(s) && s.id !== 'oscar.concert.picture');
-  assert.equal(shots.find(s => s.id === 'oscar.concert.picture')?.status, 'ready');
+  const concertShots = shots.filter(s => s.id.startsWith('oscar.concert.cut.'));
+  assert.ok(concertShots.length >= 6 && concertShots.every(s => s.status === 'ready'));
+  const silent = shots.filter(s => !s.lines.length && !inserts.includes(s) && !concertShots.includes(s));
   assert.equal(silent.length, 1);
   assert.notEqual(silent[0].status, 'sketch');
   assert.equal(shots.filter(s => s.screen === 'question').length, project.stops.length);

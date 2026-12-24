@@ -6652,14 +6652,560 @@
    "title": "Концерт ИИ-Лорда",
    "shots": [
     {
-     "id": "oscar.concert.picture",
+     "id": "oscar.concert.cut.01",
      "status": "ready",
      "source": "ny_oscar_concert.jpg",
-     "label": "ИИ-Лорд · Концерт на сцене",
+     "label": "ИИ-Лорд · Концерт на сцене (общий план)",
      "lines": [],
      "n": 249,
      "image": {
-      "file": "art-brief/ny_oscar_concert-af0e54a2.webp",
+      "file": "art-brief/ny_oscar_concert-295e93b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.02",
+     "status": "ready",
+     "source": "ny_oscar_concert_dolly.jpg",
+     "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
+     "lines": [],
+     "n": 250,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.03",
+     "status": "ready",
+     "source": "ny_oscar_concert_hero.jpg",
+     "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
+     "lines": [],
+     "n": 251,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.04",
+     "status": "ready",
+     "source": "ny_oscar_concert_profile.jpg",
+     "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
+     "lines": [],
+     "n": 252,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.05",
+     "status": "ready",
+     "source": "ny_oscar_concert_ots.jpg",
+     "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
+     "lines": [],
+     "n": 253,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.06",
+     "status": "ready",
+     "source": "ny_oscar_concert_hero.jpg",
+     "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
+     "lines": [],
+     "n": 254,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.07",
+     "status": "ready",
+     "source": "ny_oscar_concert_profile.jpg",
+     "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
+     "lines": [],
+     "n": 255,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.08",
+     "status": "ready",
+     "source": "ny_oscar_concert_ots.jpg",
+     "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
+     "lines": [],
+     "n": 256,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.09",
+     "status": "ready",
+     "source": "ny_oscar_concert_hero.jpg",
+     "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
+     "lines": [],
+     "n": 257,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.10",
+     "status": "ready",
+     "source": "ny_oscar_concert_crane.jpg",
+     "label": "ИИ-Лорд · Концерт (пролёт крана сверху)",
+     "lines": [],
+     "n": 258,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_crane-ad6c8cd5.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.11",
+     "status": "ready",
+     "source": "ny_oscar_concert_dolly.jpg",
+     "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
+     "lines": [],
+     "n": 259,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.12",
+     "status": "ready",
+     "source": "ny_oscar_concert.jpg",
+     "label": "ИИ-Лорд · Концерт на сцене (общий план)",
+     "lines": [],
+     "n": 260,
+     "image": {
+      "file": "art-brief/ny_oscar_concert-295e93b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.13",
+     "status": "ready",
+     "source": "ny_oscar_concert_profile.jpg",
+     "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
+     "lines": [],
+     "n": 261,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.14",
+     "status": "ready",
+     "source": "ny_oscar_concert_hero.jpg",
+     "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
+     "lines": [],
+     "n": 262,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.15",
+     "status": "ready",
+     "source": "ny_oscar_concert_dolly.jpg",
+     "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
+     "lines": [],
+     "n": 263,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.16",
+     "status": "ready",
+     "source": "ny_oscar_concert_ots.jpg",
+     "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
+     "lines": [],
+     "n": 264,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.17",
+     "status": "ready",
+     "source": "ny_oscar_concert_hero.jpg",
+     "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
+     "lines": [],
+     "n": 265,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.18",
+     "status": "ready",
+     "source": "ny_oscar_concert_profile.jpg",
+     "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
+     "lines": [],
+     "n": 266,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.19",
+     "status": "ready",
+     "source": "ny_oscar_concert.jpg",
+     "label": "ИИ-Лорд · Концерт на сцене (общий план)",
+     "lines": [],
+     "n": 267,
+     "image": {
+      "file": "art-brief/ny_oscar_concert-295e93b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.20",
+     "status": "ready",
+     "source": "ny_oscar_concert_ots.jpg",
+     "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
+     "lines": [],
+     "n": 268,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.21",
+     "status": "ready",
+     "source": "ny_oscar_concert_crane.jpg",
+     "label": "ИИ-Лорд · Концерт (пролёт крана сверху)",
+     "lines": [],
+     "n": 269,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_crane-ad6c8cd5.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.22",
+     "status": "ready",
+     "source": "ny_oscar_concert_hero.jpg",
+     "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
+     "lines": [],
+     "n": 270,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.23",
+     "status": "ready",
+     "source": "ny_oscar_concert_dolly.jpg",
+     "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
+     "lines": [],
+     "n": 271,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.24",
+     "status": "ready",
+     "source": "ny_oscar_concert_profile.jpg",
+     "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
+     "lines": [],
+     "n": 272,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.25",
+     "status": "ready",
+     "source": "ny_oscar_concert_hero.jpg",
+     "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
+     "lines": [],
+     "n": 273,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.26",
+     "status": "ready",
+     "source": "ny_oscar_concert_ots.jpg",
+     "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
+     "lines": [],
+     "n": 274,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.27",
+     "status": "ready",
+     "source": "ny_oscar_concert_crane.jpg",
+     "label": "ИИ-Лорд · Концерт (пролёт крана сверху)",
+     "lines": [],
+     "n": 275,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_crane-ad6c8cd5.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.28",
+     "status": "ready",
+     "source": "ny_oscar_concert.jpg",
+     "label": "ИИ-Лорд · Концерт на сцене (общий план)",
+     "lines": [],
+     "n": 276,
+     "image": {
+      "file": "art-brief/ny_oscar_concert-295e93b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.29",
+     "status": "ready",
+     "source": "ny_oscar_concert_dolly.jpg",
+     "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
+     "lines": [],
+     "n": 277,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.30",
+     "status": "ready",
+     "source": "ny_oscar_concert_hero.jpg",
+     "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
+     "lines": [],
+     "n": 278,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.31",
+     "status": "ready",
+     "source": "ny_oscar_concert_profile.jpg",
+     "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
+     "lines": [],
+     "n": 279,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.32",
+     "status": "ready",
+     "source": "ny_oscar_concert_ots.jpg",
+     "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
+     "lines": [],
+     "n": 280,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.33",
+     "status": "ready",
+     "source": "ny_oscar_concert_dolly.jpg",
+     "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
+     "lines": [],
+     "n": 281,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.34",
+     "status": "ready",
+     "source": "ny_oscar_concert_hero.jpg",
+     "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
+     "lines": [],
+     "n": 282,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.35",
+     "status": "ready",
+     "source": "ny_oscar_concert_profile.jpg",
+     "label": "ИИ-Лорд · Концерт (профиль в луче прожектора)",
+     "lines": [],
+     "n": 283,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_profile-ca710e03.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.36",
+     "status": "ready",
+     "source": "ny_oscar_concert_crane.jpg",
+     "label": "ИИ-Лорд · Концерт (пролёт крана сверху)",
+     "lines": [],
+     "n": 284,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_crane-ad6c8cd5.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.37",
+     "status": "ready",
+     "source": "ny_oscar_concert_ots.jpg",
+     "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
+     "lines": [],
+     "n": 285,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.38",
+     "status": "ready",
+     "source": "ny_oscar_concert_hero.jpg",
+     "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
+     "lines": [],
+     "n": 286,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.39",
+     "status": "ready",
+     "source": "ny_oscar_concert_dolly.jpg",
+     "label": "ИИ-Лорд · Концерт (пролёт сквозь столы)",
+     "lines": [],
+     "n": 287,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_dolly-f1a517a1.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.40",
+     "status": "ready",
+     "source": "ny_oscar_concert_crane.jpg",
+     "label": "ИИ-Лорд · Концерт (пролёт крана сверху)",
+     "lines": [],
+     "n": 288,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_crane-ad6c8cd5.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.41",
+     "status": "ready",
+     "source": "ny_oscar_concert_hero.jpg",
+     "label": "ИИ-Лорд · Концерт (крупно у микрофона)",
+     "lines": [],
+     "n": 289,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_hero-529dbd20.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.42",
+     "status": "ready",
+     "source": "ny_oscar_concert_ots.jpg",
+     "label": "ИИ-Лорд · Концерт (из-за плеча в зал)",
+     "lines": [],
+     "n": 290,
+     "image": {
+      "file": "art-brief/ny_oscar_concert_ots-55538eaf.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "oscar.concert.cut.43",
+     "status": "ready",
+     "source": "ny_oscar_concert.jpg",
+     "label": "ИИ-Лорд · Концерт на сцене (общий план)",
+     "lines": [],
+     "n": 291,
+     "image": {
+      "file": "art-brief/ny_oscar_concert-295e93b2.webp",
       "width": 1280,
       "height": 720
      }
@@ -6685,7 +7231,7 @@
        "text": "А кто, блядь, первого января поставил дейлик?"
       }
      ],
-     "n": 250,
+     "n": 292,
      "image": {
       "file": "art-brief/ny_oscar_morning-b851b660.webp",
       "width": 1280,

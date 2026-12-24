@@ -310,7 +310,7 @@ addHostContinueApplause('NY-TOLYA');
 appendScene('NY-WISH','После тоста',[
   [lordCloseup,'Толь, только одна просьба. Когда будешь загадывать желание под бой курантов, помни, пожалуйста, что исполнять его потом нам.','smirk'],
 ]);
-// The Lord sings after Tolya's toast. One picture and the whole song, without its spoken intro.
+// The Lord sings after Tolya's toast. Multi-camera concert cuts synced to the song stanzas (no spoken intro).
 const concertSong={id:'audio:ny.concert',kind:'audio',path:'media/interactive/new_year_2027/music/est-minutka-concert.mp3',duration:285.4,label:'ИИ-Лорд · «Есть минутка?»'};
 concertSong.sha256=createHash('sha256').update(readFileSync(new URL(concertSong.path,root))).digest('hex');
 p.assets.push(concertSong);
@@ -318,7 +318,73 @@ const concert=appendScene('NY-CONCERT','Концерт ИИ-Лорда',[]);
 concert.kind='song';
 concert.duration=concertSong.duration;
 p.clips.push(...lyricClips(concert.id));
-p.clips.push({id:'oscar.concert.picture',sceneId:concert.id,kind:'frame',trackId:'V1',assetId:'image:'+cyberArt('oscar_concert','ny_oscar_concert.jpg','ИИ-Лорд · Концерт на сцене'),start:{type:'scene',offset:0},duration:concert.duration});
+const concertWide    = 'image:'+cyberArt('oscar_concert',         'ny_oscar_concert.jpg',         'ИИ-Лорд · Концерт на сцене (общий план)');
+const concertOts     = 'image:'+cyberArt('oscar_concert_ots',     'ny_oscar_concert_ots.jpg',     'ИИ-Лорд · Концерт (из-за плеча в зал)');
+const concertHero    = 'image:'+cyberArt('oscar_concert_hero',    'ny_oscar_concert_hero.jpg',    'ИИ-Лорд · Концерт (крупно у микрофона)');
+const concertCrane   = 'image:'+cyberArt('oscar_concert_crane',   'ny_oscar_concert_crane.jpg',   'ИИ-Лорд · Концерт (пролёт крана сверху)');
+const concertProfile = 'image:'+cyberArt('oscar_concert_profile', 'ny_oscar_concert_profile.jpg', 'ИИ-Лорд · Концерт (профиль в луче прожектора)');
+const concertDolly   = 'image:'+cyberArt('oscar_concert_dolly',   'ny_oscar_concert_dolly.jpg',   'ИИ-Лорд · Концерт (пролёт сквозь столы)');
+// Track timestamps (seconds of original track minus SONG_CUT=24), synced to LYRICS stanzas & musical beats.
+const concertCuts = [
+  [0,     concertWide,    'Интро · Общий план зала'],
+  [3.6,   concertDolly,   'Куплет 1 · Наезд сквозь столы'],
+  [9.7,   concertHero,    'Куплет 1 · Крупно у микрофона'],
+  [16.5,  concertProfile, 'Куплет 1 · Профиль в прожекторе'],
+  [22.9,  concertOts,     'Куплет 1 · Из-за плеча в зал'],
+  [30.1,  concertHero,    'Подъём 1 · «Я спрашивал: как?!»'],
+  [35.1,  concertProfile, 'Стоп 1 · Горин и Макс'],
+  [44.6,  concertOts,     'Припев 1 · «Народ, есть минутка?»'],
+  [48.1,  concertHero,    'Припев 1 · Крупный план Лорда'],
+  [54.5,  concertCrane,   'Припев 1 · Пролёт крана над залом'],
+  [61.1,  concertDolly,   'Припев 1 · Зал и ёлка из ОЗУ'],
+  [67.4,  concertWide,    'Проигрыш 1 · Общий план сцены'],
+  [71.0,  concertProfile, 'Куплет 2 · Заказчик и правка'],
+  [77.2,  concertHero,    'Куплет 2 · Семнадцатый круг Данте'],
+  [83.9,  concertDolly,   'Куплет 2 · «Верните как было»'],
+  [90.3,  concertOts,     'Куплет 2 · Побайтная сверка'],
+  [97.9,  concertHero,    'Подъём 2 · «Я думал: ну всё»'],
+  [104.6, concertProfile, 'Стоп 2 · Поздний вечер Артёма'],
+  [112.5, concertWide,    'Стоп 2 · «Меня не посчитали»'],
+  [117.3, concertOts,     'Припев 2 · «Народ, есть минутка?»'],
+  [120.7, concertCrane,   'Припев 2 · Высокий кран'],
+  [127.2, concertHero,    'Припев 2 · Крупно у микрофона'],
+  [133.9, concertDolly,   'Припев 2 · Пролёт над столами'],
+  [141.0, concertProfile, 'Бридж · «Как Деду Морозу»'],
+  [150.8, concertHero,    'Бридж · «А мне — никто»'],
+  [157.5, concertOts,     'Бридж · Вторая половина'],
+  [164.1, concertCrane,   'Бридж · «Кто смог — тот помог»'],
+  [171.0, concertWide,    'Соло-проигрыш · Общий план'],
+  [178.5, concertDolly,   'Соло-проигрыш · Наезд к сцене'],
+  [185.8, concertHero,    'Куплет 3 · «Желаю вам тишины»'],
+  [192.1, concertProfile, 'Куплет 3 · «Кривой, без ТЗ»'],
+  [198.9, concertOts,     'Куплет 3 · «На скотче, на мате»'],
+  [206.0, concertDolly,   'Куплет 3 · «В ту же горящую яму»'],
+  [214.2, concertHero,    'Подъём 3 · «Я понял, блядь, как!»'],
+  [220.1, concertProfile, 'Стоп 3 · «Двадцать три пятьдесят девять»'],
+  [226.6, concertCrane,   'Финальный припев · Высокий кран'],
+  [234.3, concertOts,     'Финальный припев · Из-за плеча в зал'],
+  [240.5, concertHero,    'Финальный припев · «Есть! Есть две!»'],
+  [247.3, concertDolly,   'Финальный припев · Зал ликует'],
+  [255.0, concertCrane,   'Куранты · Эпический облет зала'],
+  [266.3, concertHero,    'После курантов · «С Новым годом»'],
+  [272.6, concertOts,     'После курантов · «Я вас, блядь, вижу»'],
+  [277.8, concertWide,    'Финал концерта · Общий план'],
+];
+concertCuts.forEach(([startSec, assetId, label], i) => {
+  const endSec = concertCuts[i + 1]?.[0] ?? concert.duration;
+  p.clips.push({
+    id: `oscar.concert.cut.${String(i + 1).padStart(2, '0')}`,
+    sceneId: concert.id,
+    kind: 'frame',
+    trackId: 'V1',
+    assetId,
+    label,
+    start: { type: 'scene', offset: startSec },
+    end: { type: 'scene', offset: endSec },
+    duration: Math.round((endSec - startSec) * 100) / 100,
+    cleanExposure: 0,
+  });
+});
 p.clips.push({id:'oscar.concert.song',sceneId:concert.id,kind:'audio',trackId:'A2',label:'ИИ-Лорд · «Есть минутка?»',assetId:concertSong.id,start:{type:'scene',offset:0},duration:concert.duration,sourceIn:0,sourceOut:concertSong.duration,gain:.85});
 const credits=appendScene('NY-CREDITS','Титры',[]);
 credits.duration=20;
