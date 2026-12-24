@@ -1,6 +1,6 @@
 import {connectRelay, claimTabId} from './relay.mjs?v=save1';
 const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
-import {createInitialState, registerPlayer, kickPlayer, KICKED, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=kick1';
+import {createInitialState, registerPlayer, kickPlayer, KICKED, TAKEN_OVER, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=seat1';
 
 const PING_INTERVAL_MS = 3000;
 const SEAT_WAIT_MS = 15000;
@@ -216,8 +216,9 @@ export class BrowserRoom {
         const current = this.state.players.find(p=>p.id===link.playerId);
         const online = this.connected();
         if (current) online.delete(current.id);
-        result = registerPlayer(this.state,current?.name ?? msg.name,current?.token ?? msg.token,[],online);
+        result = registerPlayer(this.state,current?.name ?? msg.name,current?.token ?? msg.token,[],online,msg.takeover === true);
         if (result.ok) {
+          if (msg.takeover === true) this.vacate(result.player.id,link);
           link.playerId = result.player.id;
           result = {ok:true,player:result.player,token:result.token,
             vote:{key:voteKey(this.state),answer:this.state.votes[link.playerId] ?? null}};
@@ -310,6 +311,14 @@ export class BrowserRoom {
     return result;
   }
 
+  // «Войти здесь»: the seat moves to `link`, its other remotes return to the login screen.
+  vacate(playerId, link) {
+    for (const old of this.links) if (old !== link && old.playerId === playerId) {
+      if (old.open) old.send({type:'kicked', result:TAKEN_OVER});
+      old.playerId = null;
+    }
+  }
+
   sendTo(playerId, msg) {
     for (const link of this.links) if (link.open && link.playerId === playerId) link.send(msg);
   }
@@ -360,8 +369,8 @@ export class BrowserRoom {
     return snapshot;
   }
 
-  async register(name,token) {
-    const result = await this.request({type:'register',name,token,tab:this.tab});
+  async register(name,token,takeover = false) {
+    const result = await this.request({type:'register',name,token,tab:this.tab,takeover});
     if (result.ok) this.identity = {name,token:result.token};
     return result;
   }

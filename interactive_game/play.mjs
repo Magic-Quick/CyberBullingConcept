@@ -1,8 +1,8 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=kick1';
+import { LiveGameTransport } from './shared/transport.mjs?v=seat1';
 import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
 import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=oscar131';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';
-import { WORDS, PICTURES } from './shared/remote-words.mjs?v=wide2';
+import { WORDS, PICTURES } from './shared/remote-words.mjs?v=seat1';
 import { remoteLayout, loadChassis, drawChassis } from './shared/chassis.mjs?v=portrait2';
 import { fill, keySlots, answerKey, createPulse, showPress, watchKeyboard, fitText } from './shared/console.mjs?v=ny51';
 
@@ -35,6 +35,8 @@ const registerError = document.getElementById('registerError');
 
 const startGameBtn = document.getElementById('startGameBtn');
 document.getElementById('loginHint').textContent = WORDS.loginHint;
+const takeoverBtn = document.getElementById('takeoverBtn');
+takeoverBtn.textContent = WORDS.loginHere;
 startGameBtn.textContent = 'Загрузка…';
 startGameBtn.classList.add('is-loading');
 document.getElementById('loginLogo').hidden = !PICTURES.login;
@@ -95,7 +97,7 @@ transport.onLink = state => {
   linkNotice.hidden = state === 'online';
   linkNotice.textContent = WORDS.link[state] || '';
   const online = state === 'online';
-  startGameBtn.disabled = !online;
+  startGameBtn.disabled = takeoverBtn.disabled = !online;
   startGameBtn.classList.toggle('is-loading', !online);
   startGameBtn.textContent = online ? WORDS.loginButton : 'Загрузка…';
   ballot.link(online);
@@ -165,16 +167,27 @@ function setRegisteredPlayer(player, token) {
   playView.classList.remove('hidden');
 }
 
+// «Войти здесь» stands in place of the usual button while the name is taken.
+function offerTakeover(on) {
+  takeoverBtn.hidden = !on;
+  startGameBtn.hidden = on;
+}
+
 function clearRegisteredPlayer() {
+  leaveSeat();
+  myToken = '';
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(PLAYER_KEY);
+}
+
+// The saved login stays: another tab of this browser may be playing with it.
+function leaveSeat() {
   myPlayer = null;
   wakeLock.off();
-  myToken = '';
   currentScreenKey = '';
   activeVoteContext = null;
   ballot.reset();
   syncCountdown(null);
-  localStorage.removeItem(TOKEN_KEY);
-  localStorage.removeItem(PLAYER_KEY);
   transport.setPresencePlayerId('');
   renderTeam();
   registerView.classList.remove('hidden');
@@ -535,6 +548,9 @@ function finishLogin(res) {
       // Not one tap away from the same name again.
       clearRegisteredPlayer();
       slackNameInput.value = '';
+    } else if (res.code === 'TAKEN_OVER') {
+      if (myPlayer) slackNameInput.value = myPlayer.name;
+      leaveSeat();
     } else if (myPlayer) {
       myPlayer = null;
       transport.setPresencePlayerId('');
@@ -542,11 +558,13 @@ function finishLogin(res) {
       registerView.classList.remove('hidden');
       playView.classList.add('hidden');
     }
+    offerTakeover(res.code === 'NAME_IN_USE');
     showRegisterError(res.error || 'Ошибка регистрации.');
     if (lastSnap) renderPlayerScreen(lastSnap);
     return;
   }
   showRegisterError('');
+  offerTakeover(false);
   setRegisteredPlayer(res.player, res.token);
   ballot.connected(res.vote);
   contest?.reconnected();
@@ -554,12 +572,12 @@ function finishLogin(res) {
 }
 transport.onResume = finishLogin;
 
-async function signIn(name, automatic = false) {
+async function signIn(name, { automatic = false, takeover = false } = {}) {
   if (signingIn || myPlayer) return;
   signingIn = true;
   showRegisterError('');
   try {
-    let result = await transport.register(name, myToken);
+    let result = await transport.register(name, myToken, takeover);
     if (automatic && result.code === 'NAME_IN_USE') {
       // A reload can briefly overlap the old connection.
       await new Promise(resolve => setTimeout(resolve, 450));
@@ -579,6 +597,16 @@ registerForm.addEventListener('submit', ev => {
   wakeLock.on(); // while this press still counts as a tap
   signIn(slackNameInput.value.trim());
 });
+takeoverBtn.addEventListener('click', event => {
+  if (event.detail > 1) return; // the second half of a double click on «Войти в игру»
+  wakeLock.on();
+  signIn(slackNameInput.value.trim(), { takeover: true });
+});
+slackNameInput.addEventListener('input', () => { // another name, another seat
+  if (takeoverBtn.hidden) return;
+  offerTakeover(false);
+  showRegisterError('');
+});
 
 async function boot() {
   const mode = await transport.init();
@@ -593,7 +621,7 @@ async function boot() {
     try {
       const saved = JSON.parse(savedInfoRaw);
       slackNameInput.value = saved.name;
-      await signIn(saved.name, true);
+      await signIn(saved.name, { automatic: true });
     } catch {
       clearRegisteredPlayer();
     }

@@ -79,12 +79,14 @@ export function computeVoteSummary(state) {
 
 export function nameInUse(name) {
   return { ok: false, code: 'NAME_IN_USE',
-    error: `«${name}» уже в игре. Закройте пульт в другой вкладке или браузере и повторите вход здесь.` };
+    error: `«${name}» уже в игре. Это вы? Нажмите «Войти здесь».` };
 }
 
 export const KICKED = { ok: false, code: 'KICKED', error: 'Ведущий отключил этот пульт. Войдите под своим именем.' };
+// The same person has taken the seat from another tab or device.
+export const TAKEN_OVER = { ok: false, code: 'TAKEN_OVER', error: 'Вы вошли на другой вкладке или устройстве.' };
 
-export function registerPlayer(state, rawName, existingToken, whitelistNames = [], online = null) {
+export function registerPlayer(state, rawName, existingToken, whitelistNames = [], online = null, takeover = false) {
   const name = normalizeName(rawName);
   if (!name || name.length < 2) {
     return { ok: false, error: 'Введите имя из Slack (минимум 2 символа).' };
@@ -101,7 +103,7 @@ export function registerPlayer(state, rawName, existingToken, whitelistNames = [
   const seat = state.players.find(p => normalizeName(p.name).toLowerCase() === key);
   // A session saved before teams existed.
   if (seat) seat.team ??= smallestTeam(state.players, state.teamCount ??= DEFAULT_TEAM_COUNT, online);
-  if (seat && online?.has(seat.id)) return nameInUse(seat.name);
+  if (seat && !takeover && online?.has(seat.id)) return nameInUse(seat.name);
   if (existingToken && seat?.token === existingToken) {
     return { ok: true, player: sanitizePlayer(seat), token: seat.token, reconnected: true };
   }
@@ -118,7 +120,7 @@ export function registerPlayer(state, rawName, existingToken, whitelistNames = [
   }
 
   if (seat && online) {
-    // The previous controller has disconnected. Keep its number, vote and score.
+    // The previous controller has disconnected or is being replaced. Keep its number, vote and score.
     seat.token = 'tok_' + globalThis.crypto.randomUUID();
     state.updatedAt = Date.now();
     return { ok: true, player: sanitizePlayer(seat), token: seat.token, reconnected: true };

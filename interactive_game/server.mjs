@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   createInitialState,
   registerPlayer,
+  TAKEN_OVER,
   kickPlayer,
   startPrologue,
   submitVote,
@@ -420,8 +421,16 @@ const server = http.createServer(async (req, res) => {
         const current = state.players.find(p => p.id === controller.playerId);
         const online = getOnlineSet();
         if (current) online.delete(current.id);
-        const result = registerPlayer(state, current?.name ?? body.name, current?.token ?? body.token, whitelistConfig.names, online);
+        const result = registerPlayer(state, current?.name ?? body.name, current?.token ?? body.token, whitelistConfig.names, online, body.takeover === true);
         if (!result.ok) return sendJson(res, result.code === 'NAME_IN_USE' ? 409 : 400, result);
+        if (body.takeover === true) {
+          const seat = onlineConnections.get(result.player.id);
+          for (const old of [...(seat ?? [])]) if (old !== controller) {
+            old.write(`event: seat\ndata: ${JSON.stringify(TAKEN_OVER)}\n\n`);
+            old.playerId = null;
+            seat.delete(old);
+          }
+        }
         if (!current) {
           controller.playerId = result.player.id;
           markPlayerConnected(result.player.id, controller);

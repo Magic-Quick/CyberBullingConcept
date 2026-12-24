@@ -1,9 +1,9 @@
 import { hostMix } from './shared/host-mix.mjs';
 import { recordPoll, portrait, awardText, hasAward } from './shared/oscar-polls.mjs?v=oscar81';
-import { LiveGameTransport } from './shared/transport.mjs?v=kick1';
+import { LiveGameTransport } from './shared/transport.mjs?v=seat1';
 import { TEAMS, NO_TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny51';
 import { showHistory } from './shared/history.mjs?v=oscar137';
-import { groupsReady } from './shared/engine.mjs?v=kick1';
+import { groupsReady } from './shared/engine.mjs?v=seat1';
 import { drawGroups } from './shared/groups_card.mjs?v=oscar116';
 
 import { createPixelCue, pixelCue } from './shared/oscar-pixel.mjs';

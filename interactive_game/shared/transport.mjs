@@ -1,6 +1,6 @@
 import {
   createInitialState,
-  registerPlayer, normalizeName, nameInUse,
+  registerPlayer, normalizeName, nameInUse, TAKEN_OVER,
   kickPlayer,
   startPrologue,
   submitVote,
@@ -20,7 +20,7 @@ import {
   showGroup,
   endGroups,
   buildPublicSnapshot,
-} from './engine.mjs?v=kick1';
+} from './engine.mjs?v=seat1';
 
 const LOCAL_STORAGE_KEY = 'plbx_live_game_local_state_v1';
 const BC_CHANNEL_NAME = 'plbx_live_game_channel_v1';
@@ -61,7 +61,7 @@ export class LiveGameTransport {
     const candidateBase = customApi ? customApi.replace(/\/+$/, '') : '';
 
     if(location.hostname==='magic-quick.github.io' || params.has('room')){
-      const {BrowserRoom} = await import('./room.mjs?v=kick1');
+      const {BrowserRoom} = await import('./room.mjs?v=seat1');
       // Explicit invitation URLs still work for ongoing games.
       this.roomName = params.get('room')?.match(/^[a-zA-Z0-9-]{1,48}$/)?.[0];
       if (this.roomName === 'main') this.roomName = undefined;
@@ -135,6 +135,7 @@ export class LiveGameTransport {
         if (ev.data === this.connectionId) this.onResume?.({ok:false,error:'Связь прервана. Повторите вход.'});
       }
     });
+    stream.addEventListener('seat', ev => this.onResume?.(JSON.parse(ev.data)));
     this.eventSource.onmessage = (ev) => {
       try {
         const snap = JSON.parse(ev.data);
@@ -236,15 +237,16 @@ export class LiveGameTransport {
     return data;
   }
 
-  async register(name, token) {
-    if(this.room) return this.room.register(name,token);
+  // takeover: the player has pressed «Войти здесь», the seat's previous remote is signed out.
+  async register(name, token, takeover = false) {
+    if(this.room) return this.room.register(name,token,takeover);
     if (this.mode === 'live') {
       // EventSource may still be opening during automatic sign-in.
       for (let i=0; !this.connectionId && i<100; i++) await new Promise(resolve=>setTimeout(resolve,50));
       if (!this.connectionId) return {ok:false,error:'Нет связи с игровым сервером. Обновите страницу.'};
       const result = await this.fetchJson('/api/register', {
         method: 'POST',
-        body: JSON.stringify({ name, token, connectionId:this.connectionId }),
+        body: JSON.stringify({ name, token, takeover, connectionId:this.connectionId }),
       });
       if (result.ok) this.identity = { name: result.player.name, token: result.token };
       return result;
@@ -258,12 +260,17 @@ export class LiveGameTransport {
     if (!navigator.locks) return join(null);
     const key = 'plbx-seat:' + normalizeName(name).toLowerCase();
     return new Promise((resolve,reject) => {
-      navigator.locks.request(key, {ifAvailable:true}, lock => {
+      let seated = false;
+      navigator.locks.request(key, takeover ? {steal:true} : {ifAvailable:true}, lock => {
         if (!lock) return resolve(nameInUse(name));
         const result = join(new Set());
         resolve(result);
-        if (result.ok) return new Promise(release => { this.releaseSeat = release; });
-      }).catch(reject);
+        seated = result.ok;
+        if (seated) return new Promise(release => { this.releaseSeat = release; });
+      }).catch(error => {
+        if (!seated) return reject(error);
+        this.onResume?.(TAKEN_OVER); // another tab has stolen the lock
+      });
     });
   }
 
