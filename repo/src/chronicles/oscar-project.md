@@ -6523,6 +6523,13 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "label": "Настоящий торт-рыба Эдика (Slack #fun)"
     },
     {
+      "id": "video:ny.oscar_r25_fish_cake_river",
+      "kind": "video",
+      "path": "media/interactive/new_year_2027/video/oscar-r25-fish-cake-river.mp4",
+      "label": "R25 · Торт-рыба в реке ест манго (Veo, со звуком)",
+      "poster": "media/interactive/new_year_2027/graphics/ny_oscar_cake_river.jpg"
+    },
+    {
       "id": "video:ny.oscar_disclaimer",
       "kind": "video",
       "path": "media/interactive/new_year_2027/video/oscar-disclaimer.mp4",
@@ -48202,7 +48209,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "epilogue",
       "title": "После раунда 25",
       "utteranceIds": [],
-      "duration": 6.5
+      "duration": 16.5
     },
     {
       "id": "NY-INSERT-27",
@@ -78879,6 +78886,18 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "y": 0.5,
         "width": 0.55
       }
+    },
+    {
+      "id": "NY-INSERT-25.video",
+      "sceneId": "NY-INSERT-25",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "video:ny.oscar_r25_fish_cake_river",
+      "start": {
+        "type": "scene",
+        "offset": 6.5
+      },
+      "duration": 10
     },
     {
       "id": "NY-OPENING.video",

@@ -1520,24 +1520,85 @@ body {
 .intro-splash.is-loading .intro-splash-continue {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.2s ease;
 }
 
-/* Only a slow line gets to see it. */
-.intro-splash.is-loading::after {
-  content: 'Загрузка…';
+.intro-splash .sleigh-loading-badge {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.intro-splash.is-loading .sleigh-loading-badge {
+  opacity: 1;
+}
+
+/* Neon loading indicator positioned in place of the Start button over the sleigh splash. */
+.sleigh-loading-badge {
   position: absolute;
-  top: 17.5%;
+  top: 16%;
   left: 68.5%;
   translate: -50% 0;
-  font: 600 clamp(15px, 1.2vw, 19px)/1.2 Onest, Body, 'Segoe UI', Arial, sans-serif;
-  color: #ffe2b0;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
-  animation: splash-loading 0.6s ease 1.8s both;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62em;
+  padding: clamp(9px, 1.17vw, 14px) clamp(22px, 2.4vw, 34px);
+  border-radius: 12px;
+  border: 1.5px solid rgba(94, 234, 255, 0.78);
+  background: linear-gradient(135deg, rgba(16, 12, 38, 0.86), rgba(10, 22, 46, 0.88));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #e9fbff;
+  font-family: Onest, Body, 'Segoe UI', Arial, sans-serif;
+  font-size: clamp(16px, 1.38vw, 21px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 12px rgba(75, 232, 255, 0.75), 0 1px 2px rgba(0, 0, 0, 0.55);
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(75, 232, 255, 0.42),
+    0 0 42px rgba(156, 64, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: neon-loading-pulse 1.9s ease-in-out infinite;
 }
 
-@keyframes splash-loading {
-  from { opacity: 0; }
+.sleigh-loading-spinner {
+  width: 0.95em;
+  height: 0.95em;
+  border-radius: 50%;
+  border: 2.5px solid rgba(94, 234, 255, 0.24);
+  border-top-color: #5eeaff;
+  border-right-color: #c26dff;
+  box-shadow: 0 0 10px rgba(94, 234, 255, 0.75);
+  animation: neon-loading-spin 0.85s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes neon-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes neon-loading-pulse {
+  0%, 100% {
+    border-color: rgba(94, 234, 255, 0.72);
+    box-shadow:
+      0 8px 26px rgba(0, 0, 0, 0.55),
+      0 0 18px rgba(75, 232, 255, 0.36),
+      0 0 36px rgba(156, 64, 255, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  50% {
+    border-color: rgba(255, 198, 92, 0.9);
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.58),
+      0 0 26px rgba(75, 232, 255, 0.58),
+      0 0 48px rgba(255, 116, 212, 0.38),
+      inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  }
 }
 
 /* In the page itself, so a slow connection shows the lord and not a black frame. host.mjs replaces it. */
@@ -1606,11 +1667,16 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-splash-video {
+  .intro-splash-video,
+  .stage-boot-video {
     visibility: hidden;
   }
   .intro-splash {
     background: #091321 url('theme-newyear/intro-sleigh-poster.jpg?v=ny83') center / cover no-repeat;
+  }
+  .sleigh-loading-badge,
+  .sleigh-loading-spinner {
+    animation: none;
   }
 }
 

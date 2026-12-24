@@ -56,6 +56,12 @@ export class MoviePicture {
     if(now-this.stalledSince>65000)this.giveUp=true;
     return !this.giveUp;
   }
+  /** True when nothing decoded is currently visible on stage (otherwise a black frame would show). */
+  get isBlank():boolean{
+    const hasVideo=!this.video.hidden&&this.video.style.visibility!=='hidden'&&!this.waitingForVideo&&this.video.readyState>=2;
+    const hasImage=!this.image.hidden&&Boolean(this.image.getAttribute('src'))&&this.image.complete&&this.image.naturalWidth>0;
+    return !hasVideo&&!hasImage&&!this.still;
+  }
   private pendingVideoOffset:number|null=null;
   private videoGeneration=0;
   private videoPlayPending=false;

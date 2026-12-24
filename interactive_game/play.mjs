@@ -33,8 +33,10 @@ const registerForm = document.getElementById('registerForm');
 const slackNameInput = document.getElementById('slackNameInput');
 const registerError = document.getElementById('registerError');
 
+const startGameBtn = document.getElementById('startGameBtn');
 document.getElementById('loginHint').textContent = WORDS.loginHint;
-document.getElementById('startGameBtn').textContent = WORDS.loginButton;
+startGameBtn.textContent = 'Загрузка…';
+startGameBtn.classList.add('is-loading');
 document.getElementById('loginLogo').hidden = !PICTURES.login;
 if (PICTURES.login) document.getElementById('loginLogo').src = PICTURES.login;
 slackNameInput.placeholder = WORDS.loginField;
@@ -92,8 +94,11 @@ transport.onLink = state => {
   connBadge.dataset.link = state;
   linkNotice.hidden = state === 'online';
   linkNotice.textContent = WORDS.link[state] || '';
-  document.getElementById('startGameBtn').disabled = state !== 'online';
-  ballot.link(state === 'online');
+  const online = state === 'online';
+  startGameBtn.disabled = !online;
+  startGameBtn.classList.toggle('is-loading', !online);
+  startGameBtn.textContent = online ? WORDS.loginButton : 'Загрузка…';
+  ballot.link(online);
 };
 
 // One way to answer: a key, its line on the screen or the laptop keyboard.

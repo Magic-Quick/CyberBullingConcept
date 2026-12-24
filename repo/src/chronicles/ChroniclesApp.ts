@@ -93,6 +93,8 @@ export class ChroniclesApp {
   private previewControls=node('div','chronicles-preview-controls');
   private previewPlay=button('▶ Воспроизвести',()=>this.toggle());
   private overlay=node('div','chronicles-overlay');
+  private loadingCover=node('div','chronicles-loading-cover');
+  private loadingBadge=node('div','chronicles-loading-badge');
   private overlayActions=node('div','chronicles-overlay-actions');
   private overlayButton=node<HTMLButtonElement>('button','primary chronicles-action','Начать просмотр');
   private memoriesPins=node('div','chronicles-memories-pins');
@@ -459,7 +461,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V191':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V192':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -489,7 +491,12 @@ export class ChroniclesApp {
     this.previewControls.append(this.previewPlay,button('↤ К началу',()=>{this.time=0;this.render(true)}));this.stage.append(this.previewControls);
     this.memoriesPins.hidden=true;
     this.overlayActions.append(this.overlayButton);
-    this.overlay.append(this.memoriesPins,this.overlayActions);this.stage.append(this.overlay,this.centerRipple,this.sideRipple);
+    this.overlay.append(this.memoriesPins,this.overlayActions);
+    this.loadingCover.hidden=true;
+    this.loadingBadge.setAttribute('role','status');this.loadingBadge.setAttribute('aria-live','polite');
+    this.loadingBadge.innerHTML='<span class="chronicles-loading-spinner" aria-hidden="true"></span><span>Загрузка…</span>';
+    this.loadingCover.append(this.loadingBadge);
+    this.stage.append(this.overlay,this.loadingCover,this.centerRipple,this.sideRipple);
     this.gameQuestion.id='chronicles-game-question';this.gameView.setAttribute('aria-labelledby',this.gameQuestion.id);
     this.context.alt='Контекст из исходного сообщения; разгадка скрыта';this.context.hidden=true;
     this.answer.setAttribute('aria-label','Буква, слово или окончательный ответ');this.answer.autocomplete='off';this.answer.spellcheck=false;
@@ -508,6 +515,7 @@ export class ChroniclesApp {
     for(const [label,key]of [['Голос','voiceVolume'],['Музыка','musicVolume'],['SFX','effectsVolume']] as const){const l=node<HTMLLabelElement>('label','chronicles-volume',label),range=node<HTMLInputElement>('input');range.type='range';range.min='0';range.max='1';range.step='.01';range.value=String(this.audio[key]);range.setAttribute('aria-label',label);range.addEventListener('input',()=>{this.audio[key]=Number(range.value);this.render()});l.append(range);controls.append(l);}
     controls.append(button('⛶',()=>{if(document.fullscreenElement)void document.exitFullscreen();else void this.shell.requestFullscreen()}));
     bar.append(controls,this.stopBar);this.shell.append(toolbar,this.stage,bar);document.body.append(this.shell);
+    document.getElementById('oscar-boot-splash')?.remove();
     if(typeof ResizeObserver!=='undefined'){
       this.stageObserver=new ResizeObserver(entries=>{
         for(const entry of entries){this.stageWidth=entry.contentRect.width;this.stageHeight=entry.contentRect.height;}
@@ -1154,6 +1162,27 @@ export class ChroniclesApp {
     this.transportStopPositions=this.project.sequence.flatMap((route,i)=>route.kind==='stop'?[{id:route.stopId,label:route.stopId.replace('STOP-',''),time:timeline.routeStarts[i]}]:[]);
     this.transportStickers=navigationRanges(this.project).flatMap(cue=>{const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===cue.sceneId);return route<0||!this.routeDurations[route]?[]:[{id:cue.id,sceneId:cue.sceneId,sceneTime:cue.time,title:cue.title,sticker:cue.sticker,start:(this.routeRecordedStarts[route]??0)+cue.time,duration:Math.max(0,cue.end-cue.time)}];});
   }
+  private syncLoadingCover(show:boolean):void{
+    const visible=show&&this.oscar&&this.phase!=='idle'&&this.overlay.hidden;
+    this.loadingCover.hidden=!visible;
+    const blank=visible&&this.picture.isBlank;
+    this.loadingCover.classList.toggle('is-blank',blank);
+    let video=this.loadingCover.querySelector<HTMLVideoElement>('.intro-sleigh-video');
+    if(blank){
+      if(!video){
+        const art=(name:string)=>new URL('../../interactive_game/shared/theme-newyear/'+name,location.href).href;
+        video=document.createElement('video');
+        video.className='intro-sleigh-video';
+        video.src=art('intro-sleigh-loop.mp4?v=ny176');
+        video.poster=art('intro-sleigh-poster.jpg?v=ny83');
+        video.autoplay=true;video.loop=true;video.muted=true;video.playsInline=true;video.preload='auto';
+        this.loadingCover.prepend(video);
+      }
+      if(video.paused)void video.play().catch(()=>{});
+    }else if(video&&!video.paused){
+      video.pause();
+    }
+  }
   private render(seek=false):void{
     if(this.project.id==='chronicles-new-year-2027'&&!this.preview&&!this.extra&&document.documentElement.dataset.teamTotal!==String(this.questionTotal)){this.refreshTimeline();this.followScore();}
     const waitingForContinue=this.phase==='host'||this.phase==='game_done';
@@ -1171,6 +1200,7 @@ export class ChroniclesApp {
     this.previewPlay.textContent=this.playing?'Ⅱ Пауза':'▶ Воспроизвести';
     if(this.videoWaiting&&!this.status.textContent)this.message('Загрузка видео…');
     else if(!this.videoWaiting&&this.status.textContent==='Загрузка видео…')this.message('');
+    this.syncLoadingCover(this.videoWaiting);
     const waiting=this.videoWaiting?'Загрузка видео…':this.phase==='host'?'Ожидание':this.votingSeconds!==undefined?'Голосование '+clock(this.votingSeconds):undefined;
     if(this.transport){const markers=this.transportStopPositions.map(p=>({...p,state:this.stopState.get(p.id)??'Впереди'}));const hud=this.hud.state(this.phase,this.playing,this.panel.isVisible,this.hudHovered,performance.now());this.transport.element.hidden=hud.hidden;this.shell.style.paddingBottom='0px';this.transport.setRevealed(hud.revealed);this.transport.update({playing:this.playing,time:this.globalTime(),total:this.totalDuration(),cc:this.cc,muted:this.audio.muted,voiceVolume:this.audio.voiceVolume,musicVolume:this.audio.musicVolume,sfxVolume:this.audio.effectsVolume,currentSceneId:this.sceneId,currentStopId:this.stop?.id,chapters:this.transportChapters,stickers:this.transportStickers,markers,statusLabel:waiting});}
     this.layoutStage();

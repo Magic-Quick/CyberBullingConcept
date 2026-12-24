@@ -10,8 +10,13 @@ test('до загрузки скриптов на экране уже стоит
   assert.match(stage[1], /\bis-lobby-sleigh\b/);
   const poster = /poster="([^"]+)"/.exec(host)[1];
   assert.ok(stage[2].includes(`src="${poster}"`), 'та же картинка, что у видео: подмена незаметна');
+  assert.ok(stage[2].includes('sleigh-loading-badge'), 'до готовности кнопки на экране должна быть неоновая плашка «Загрузка…»');
   assert.ok(!stage[2].includes('<button'), 'кнопка появляется, только когда её можно нажать');
   assert.ok(!stage[2].includes('intro-splash"'), 'coverStage() ищет в .intro-splash кнопку: без неё обновление посреди игры упадёт');
+});
+
+test('при перезагрузке посреди игры вместо чёрного экрана поднимается заставка с санями и загрузкой', () => {
+  assert.ok(host.includes('sleighSplashMarkup({ loading: true })'), 'coverStage() должен показывать сани с загрузкой вместо чёрного экрана');
 });
 
 test('предзагрузка просит ровно те файлы, которые потом импортируются', () => {

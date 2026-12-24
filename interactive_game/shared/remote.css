@@ -198,6 +198,34 @@
   .has-keyboard .thumb, .has-keyboard label, .has-keyboard #registerView .screen { display: none; }
 }
 
+#startGameBtn.is-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  background: linear-gradient(135deg, rgba(16, 12, 38, 0.92), rgba(10, 24, 52, 0.94)) !important;
+  border: 1.5px solid rgba(94, 234, 255, 0.78) !important;
+  color: #e9fbff !important;
+  text-shadow: 0 0 12px rgba(75, 232, 255, 0.75);
+  box-shadow: 0 0 20px rgba(75, 232, 255, 0.36), 0 0 36px rgba(156, 64, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  opacity: 1 !important;
+}
+#startGameBtn.is-loading::before {
+  content: '';
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  border: 2.5px solid rgba(94, 234, 255, 0.25);
+  border-top-color: #5eeaff;
+  border-right-color: #c26dff;
+  box-shadow: 0 0 10px rgba(94, 234, 255, 0.75);
+  animation: remote-neon-spin 0.85s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes remote-neon-spin {
+  to { transform: rotate(360deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

@@ -56,7 +56,7 @@ const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
 import { prepareFilm, stopPreparation, publicMedia } from './prepare-film.mjs';
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar191';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar192';
 const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=oscar81';
 // The test page (split_test.html) must not touch the save of the real game.
 const TEST = new URLSearchParams(location.search).get('room') === 'oscar-local' ? '_test' : '';
@@ -649,17 +649,45 @@ let filmCovered = false;
 let filmSeenAt = 0;
 let coverTimer = null;
 
+function sleighSplashMarkup({ loading = false } = {}) {
+  return `
+        <div class="intro-splash lobby-sleigh-splash${loading ? ' is-loading' : ''}">
+          <video
+            class="intro-splash-video"
+            id="lobbySleighVideo"
+            src="shared/theme-newyear/intro-sleigh-loop.mp4?v=ny176"
+            poster="shared/theme-newyear/intro-sleigh-poster.jpg?v=ny83"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+          ></video>
+          <div class="sleigh-loading-badge" role="status" aria-live="polite"><span class="sleigh-loading-spinner" aria-hidden="true"></span><span>Загрузка…</span></div>
+          ${loading ? '' : '<button type="button" class="btn btn-sm" id="prepareFilm" style="position:absolute;z-index:3;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:auto" aria-live="polite">Загрузить фильм заранее</button>\n          <button class="btn btn-primary intro-splash-continue" id="lobbyStartShowBtn" type="button" title="Начать церемонию для всех участников">Начать</button>'}
+        </div>
+      `;
+}
+
 function coverStage() {
-  const splash = stageCenter.querySelector('.intro-splash');
-  if (!splash) clearCover(); // reloaded in the middle of the show: a black screen is enough
+  clearTimeout(coverTimer);
+  coverTimer = null;
+  let splash = stageCenter.querySelector('.intro-splash');
+  if (!splash) {
+    // Reloaded mid-show or jumped before lobby mounted: keep Lord on sleigh + neon loading instead of a black screen.
+    stageCenter.innerHTML = sleighSplashMarkup({ loading: true });
+    stageLayer.classList.remove('hidden');
+    splash = stageCenter.querySelector('.intro-splash');
+  }
   filmCovered = true;
   filmSeenAt = 0;
   chroniclesEmbed.classList.remove('is-ready');
   if (!splash) return;
+  splash.classList.remove('is-hiding');
   splash.classList.add('is-loading');
   splash.querySelectorAll('button').forEach(button => { button.disabled = true; });
   splash.querySelector('#prepareFilm')?.remove();
-  stageFrame.classList.add('is-starting');
+  stageFrame.classList.add('is-starting', 'is-lobby-sleigh');
 }
 
 /** Removes the splash, so that lobby controls can never overlap the film. */
@@ -668,6 +696,7 @@ function clearCover() {
   coverTimer = null;
   filmCovered = false;
   stageFrame.classList.remove('is-starting');
+  if (currentSnapshot?.phase !== 'lobby') stageFrame.classList.remove('is-lobby-sleigh');
   stageCenter.innerHTML = '';
   stageLayer.classList.add('hidden');
 }
@@ -1047,23 +1076,7 @@ function renderStage(snap) {
   if (snap.phase === 'lobby') {
     // Mount once so player joins/updates never flicker or restart the looping video.
     if (!document.getElementById('lobbyStartShowBtn')) {
-      stageCenter.innerHTML = `
-        <div class="intro-splash lobby-sleigh-splash">
-          <video
-            class="intro-splash-video"
-            id="lobbySleighVideo"
-            src="shared/theme-newyear/intro-sleigh-loop.mp4?v=ny176"
-            poster="shared/theme-newyear/intro-sleigh-poster.jpg?v=ny83"
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="auto"
-          ></video>
-          <button type="button" class="btn btn-sm" id="prepareFilm" style="position:absolute;z-index:3;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:auto" aria-live="polite">Загрузить фильм заранее</button>
-          <button class="btn btn-primary intro-splash-continue" id="lobbyStartShowBtn" type="button" title="Начать церемонию для всех участников">Начать</button>
-        </div>
-      `;
+      stageCenter.innerHTML = sleighSplashMarkup({ loading: false });
       prepareFilm(document.getElementById('prepareFilm'), CHRONICLES_EMBED_URL);
       document.getElementById('lobbyStartShowBtn')?.addEventListener('click', () => {
         pendingAutoStart = true;

@@ -371,9 +371,9 @@ function sync(){
  }else a.removeAttribute('aria-current')
  }
  document.querySelector('h1').textContent=ORDER.find(x=>x.id===current).label.slice(3)
- poster.style.backgroundImage=current==='blue-light'?`url(${imgSrc(UNIVERSE_GALLERIES[current].find(item=>item.file.startsWith('establishing_playbox_tv_ident')))})`:'url(playbox/logo.svg)'
- poster.style.backgroundSize=current==='blue-light'?'cover':'36%'
- started=false;poster.hidden=false;movie=null
+ poster.style.backgroundImage=current==='blue-light'?`url(${imgSrc(UNIVERSE_GALLERIES[current].find(item=>item.file.startsWith('establishing_playbox_tv_ident')))})`:'url(../interactive_game/shared/theme-newyear/intro-sleigh-poster.jpg?v=ny83)'
+ poster.style.backgroundSize='cover'
+ started=false;poster.hidden=false;poster.classList.add('is-loading');movie=null
  }
  const d=frame.contentDocument
  if(!d?.querySelector('#playerSection')) return
@@ -382,7 +382,7 @@ function sync(){
  style(d,'.ue-topbar,.ue-dock,.crt-scanlines{display:none!important} #playerSection,.ue-workspace,#stageFrame,#chroniclesEmbed,#chroniclesEmbed iframe{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}')
  }
  const w=d.querySelector('#chroniclesEmbed iframe')?.contentWindow
- if(!w?.__chroniclesApp)return
+ if(!w?.__chroniclesApp){poster.classList.add('is-loading');return}
  if(movie!==w.__chroniclesApp){
  movie=w.__chroniclesApp
  for(const [,key] of channels) setLevel(key,Math.round(movie[key]*100))
@@ -398,6 +398,7 @@ function sync(){
  $('elapsed').textContent=clock(total*seek.value/10000)
  $('duration').textContent=clock(total)
  const playing=started&&movie.isPlaying
+ poster.classList.toggle('is-loading',!started&&(!movie||Boolean(movie.overlayButton?.disabled)))
  $('play').classList.toggle('pause',playing)
  $('play').setAttribute('aria-label',playing?'Пауза':'Воспроизвести')
  $('sound').classList.toggle('off',movie.audio.muted)

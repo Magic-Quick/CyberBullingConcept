@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Новогодний Оскар Playbox · Экран ведущего</title>
   <link rel="stylesheet" href="shared/styles.css?v=oscar131">
-  <link rel="stylesheet" href="shared/playbox-host.css?v=kick1">
+  <link rel="stylesheet" href="shared/playbox-host.css?v=load1">
   <link rel="modulepreload" href="shared/room.mjs?v=kick1">
   <link rel="modulepreload" href="shared/relay.mjs?v=save1">
 </head>
@@ -44,7 +44,7 @@
 
           <div class="stage-layer" id="stageLayer">
             <!-- Stage Center Dynamic Content -->
-            <div class="stage-center" id="stageCenter"><img class="stage-poster" src="shared/theme-newyear/intro-sleigh-poster.jpg?v=ny83" alt=""></div>
+            <div class="stage-center" id="stageCenter"><img class="stage-poster" src="shared/theme-newyear/intro-sleigh-poster.jpg?v=ny83" alt=""><video class="stage-poster stage-boot-video" src="shared/theme-newyear/intro-sleigh-loop.mp4?v=ny176" poster="shared/theme-newyear/intro-sleigh-poster.jpg?v=ny83" autoplay loop muted playsinline preload="auto"></video><div class="sleigh-loading-badge" role="status" aria-live="polite"><span class="sleigh-loading-spinner" aria-hidden="true"></span><span>Загрузка…</span></div></div>
           </div>
         </section>
       </div>
@@ -149,7 +149,7 @@
     </aside>
   </div>
 
-  <script type="module" src="host.mjs?v=ny191"></script>
+  <script type="module" src="host.mjs?v=load1"></script>
   <script type="module" src="shared/playbox-player.mjs?v=oscar156"></script>
 </body>
 </html>
