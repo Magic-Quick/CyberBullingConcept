@@ -20,6 +20,16 @@ export default {
     const json = (status, data) => Response.json(data, { status, headers });
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     const variants = url.pathname === '/api/art-variants';
+    if (url.pathname === '/api/art-status' && request.method === 'POST') {
+      try {
+        const { id, done } = await request.json();
+        if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/.test(id) || typeof done !== 'boolean') throw Error();
+        if (!await room.setDone(id, done)) return json(404, { ok: false, error: 'Предложение не найдено.' });
+        return json(200, { ok: true, id, done });
+      } catch {
+        return json(400, { ok: false, error: 'Не удалось изменить статус.' });
+      }
+    }
     if (!variants && url.pathname !== '/api/art-comments') return json(404, { ok: false, error: 'Not found' });
     if (request.method === 'GET') return json(200, variants ? { ok: true, variants: await room.variants() } : { ok: true, comments: await room.list() });
     if (request.method !== 'POST') return json(405, { ok: false, error: 'Method not allowed' });
@@ -49,6 +59,12 @@ export class ArtComments extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS chunks (id TEXT NOT NULL, part INTEGER NOT NULL, data BLOB NOT NULL, PRIMARY KEY (id, part))');
   }
   list() { return this.sql.exec('SELECT body FROM comments ORDER BY n').toArray().map(row => JSON.parse(row.body)); }
+  setDone(id, done) {
+    const value = JSON.stringify(done);
+    const changed = this.sql.exec("UPDATE comments SET body = json_set(body, '$.done', json(?)) WHERE json_extract(body, '$.id') = ?", value, id);
+    if (changed.rowsWritten) return true;
+    return this.sql.exec("UPDATE variants SET body = json_set(body, '$.done', json(?)) WHERE id = ?", value, id).rowsWritten > 0;
+  }
   add(comment) {
     if (this.sql.exec('SELECT COUNT(*) AS n FROM comments').one().n >= MAX_COMMENTS) return false;
     this.sql.exec('INSERT INTO comments (body) VALUES (?)', JSON.stringify(comment));

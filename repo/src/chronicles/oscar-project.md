@@ -1744,6 +1744,10 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
 Нет, Вика. Статуэтка уже отлита.
 [КОНЕЦ РЕПЛИКИ]
 
+[ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-11.5]
+Вика, с днём рождения! Пусть всё, что ты загадаешь, сбудется с первого раза. А если что — переделаем.
+[КОНЕЦ РЕПЛИКИ]
+
 [ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-12.1]
 Лекс однажды спросил в Слаке: «Что там люди делали до агентов? Куда запросы писать, чтобы кто-то делал мою работу?»
 [КОНЕЦ РЕПЛИКИ]
@@ -41331,6 +41335,104 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       ]
     },
     {
+      "id": "OSCAR.NY-PERSONAL-11.5",
+      "speakerId": "lord",
+      "duration": 8.769,
+      "textHash": "826db4dc1ce6f0ff058e56458133a37157de8781aaed6700453f31d674282571",
+      "words": [
+        {
+          "text": "Вика,",
+          "start": 0,
+          "end": 0.5158235294117648
+        },
+        {
+          "text": "с",
+          "start": 0.5158235294117648,
+          "end": 0.687764705882353
+        },
+        {
+          "text": "днём",
+          "start": 0.687764705882353,
+          "end": 1.1176176470588235
+        },
+        {
+          "text": "рождения!",
+          "start": 1.1176176470588235,
+          "end": 1.9773235294117648
+        },
+        {
+          "text": "Пусть",
+          "start": 1.9773235294117648,
+          "end": 2.4931470588235296
+        },
+        {
+          "text": "всё,",
+          "start": 2.4931470588235296,
+          "end": 2.923
+        },
+        {
+          "text": "что",
+          "start": 2.923,
+          "end": 3.266882352941176
+        },
+        {
+          "text": "ты",
+          "start": 3.266882352941176,
+          "end": 3.5247941176470587
+        },
+        {
+          "text": "загадаешь,",
+          "start": 3.5247941176470587,
+          "end": 4.470470588235294
+        },
+        {
+          "text": "сбудется",
+          "start": 4.470470588235294,
+          "end": 5.244205882352941
+        },
+        {
+          "text": "с",
+          "start": 5.244205882352941,
+          "end": 5.41614705882353
+        },
+        {
+          "text": "первого",
+          "start": 5.41614705882353,
+          "end": 6.103911764705883
+        },
+        {
+          "text": "раза.",
+          "start": 6.103911764705883,
+          "end": 6.619735294117647
+        },
+        {
+          "text": "А",
+          "start": 6.619735294117647,
+          "end": 6.791676470588235
+        },
+        {
+          "text": "если",
+          "start": 6.791676470588235,
+          "end": 7.221529411764706
+        },
+        {
+          "text": "что",
+          "start": 7.221529411764706,
+          "end": 7.565411764705883
+        },
+        {
+          "text": "—",
+          "start": 7.565411764705883,
+          "end": 7.7373529411764705
+        },
+        {
+          "text": "переделаем.",
+          "start": 7.7373529411764705,
+          "end": 8.769
+        }
+      ]
+    },
+    {
       "id": "OSCAR.NY-PERSONAL-12.1",
       "speakerId": "lord",
       "duration": 8.2663,
@@ -45497,9 +45599,10 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
         "OSCAR.NY-PERSONAL-11.1",
         "OSCAR.NY-PERSONAL-11.2",
         "OSCAR.NY-PERSONAL-11.3",
-        "OSCAR.NY-PERSONAL-11.4"
+        "OSCAR.NY-PERSONAL-11.4",
+        "OSCAR.NY-PERSONAL-11.5"
       ],
-      "duration": 22.1329
+      "duration": 30.901899999999998
     },
     {
       "id": "NY-PERSONAL-12",
@@ -71258,6 +71361,50 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
       "duration": 2.6935
     },
     {
+      "id": "OSCAR.NY-PERSONAL-11.5.frame",
+      "sceneId": "NY-PERSONAL-11",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_medium",
+      "start": {
+        "type": "scene",
+        "offset": 22.1329
+      },
+      "duration": 8.769
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-11.5.voice",
+      "sceneId": "NY-PERSONAL-11",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-PERSONAL-11.5",
+      "start": {
+        "type": "scene",
+        "offset": 22.1329
+      },
+      "duration": 8.769
+    },
+    {
+      "id": "OSCAR.NY-PERSONAL-11.5.subtitle",
+      "sceneId": "NY-PERSONAL-11",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-PERSONAL-11.5",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-11.5",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-PERSONAL-11.5",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 8.769
+    },
+    {
       "id": "oscar.music.NY-PERSONAL-11",
       "sceneId": "NY-PERSONAL-11",
       "kind": "audio",
@@ -71267,7 +71414,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
         "type": "scene",
         "offset": 0
       },
-      "duration": 22.1329,
+      "duration": 30.901899999999998,
       "loop": true,
       "gain": 0.28,
       "fadeIn": 0.5,

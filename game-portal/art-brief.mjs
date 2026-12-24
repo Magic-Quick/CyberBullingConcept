@@ -99,7 +99,7 @@ function picture(shot) {
     if (v) {
       const save = el('a', 'save', 'Скачать оригинал');
       save.href = url(v) + '?download';
-      about.append(el('span', 'badge offer', 'Вариант ' + at + ' · ' + v.author), save);
+      about.append(el('span', 'badge offer', 'Вариант ' + at + ' · ' + v.author), save, reviewButton(v));
     } else {
       if (shot.status === 'sketch') about.append(el('span', 'badge', 'Набросок, нужен арт'));
       if (film && !shot.film) about.append(el('span', 'badge film', 'Видео'));
@@ -200,12 +200,41 @@ function offer(shot, setVariants) {
   return box;
 }
 
+const saving = new Set();
+function reviewButton(item) {
+  const button = el('button', 'review', item.done ? '✓ Отработано' : 'Не отработано');
+  button.type = 'button';
+  button.title = item.done ? 'Вернуть в работу' : 'Отметить как отработанное';
+  button.setAttribute('aria-pressed', String(!!item.done));
+  button.disabled = saving.has(item.id);
+  button.onclick = async () => {
+    if (saving.has(item.id)) return;
+    saving.add(item.id);
+    button.disabled = true;
+    try {
+      const { done } = await request({
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: item.id, done: !item.done }),
+      }, CLOUD + '/api/art-status');
+      const current = [...comments, ...variants].find(x => x.id === item.id);
+      if (current) current.done = done;
+      notice('');
+    } catch (error) {
+      notice('Статус не сохранён. ' + error.message);
+    } finally {
+      saving.delete(item.id);
+      showComments();
+    }
+  };
+  return button;
+}
+
 function commentCard(comment, moved) {
   const card = el('article', 'comment');
   const head = el('header');
   const time = el('time', '', new Date(comment.at).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }));
   time.dateTime = comment.at;
-  head.append(el('strong', '', comment.author), time);
+  head.append(el('strong', '', comment.author), time, reviewButton(comment));
   card.append(head);
   if (moved && comment.quote) card.append(el('p', 'about', 'К реплике: «' + comment.quote + '»'));
   card.append(el('p', '', comment.text));
@@ -278,16 +307,22 @@ async function request(options, address = API) {
   return data;
 }
 
+const statusMatches = item => filter === 'pending' ? !item.done : filter === 'done' ? item.done : true;
 function showComments() {
   const orphans = [];
   for (const { list } of shots.values()) list.replaceChildren();
   for (const comment of comments) {
+    if (!statusMatches(comment)) continue;
     const target = shots.get(comment.shot);
     if (target) target.list.append(commentCard(comment, comment.quote !== quoteOf(target.shot)));
     else orphans.push(commentCard(comment, true));
   }
-  for (const [id, { setVariants }] of shots) setVariants(variants.filter(v => v.shot === id));
-  for (const v of variants.filter(v => !shots.has(v.shot))) {
+  const visible = variants.filter(statusMatches);
+  for (const [id, { setVariants }] of shots) {
+    const mine = visible.filter(v => v.shot === id);
+    setVariants(mine, ['done', 'pending'].includes(filter) ? mine[0]?.id : undefined);
+  }
+  for (const v of visible.filter(v => !shots.has(v.shot))) {
     const card = commentCard({ ...v, text: '' }, true);
     const save = el('a', 'save', 'Скачать предложенный арт');
     save.href = url(v) + '?download';
@@ -301,11 +336,14 @@ function showComments() {
 
 function applyFilter() {
   const all = [...shots.values()];
+  const items = [...comments, ...variants];
   const match = {
     all: () => true,
     sketch: s => s.shot.status === 'sketch',
     video: s => Boolean(s.shot.video),
-    commented: s => s.list.childElementCount > 0,
+    commented: s => comments.some(c => c.shot === s.shot.id),
+    pending: s => items.some(c => c.shot === s.shot.id && !c.done),
+    done: s => items.some(c => c.shot === s.shot.id && c.done),
   };
   for (const button of document.querySelectorAll('[data-filter]')) {
     button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
@@ -314,7 +352,7 @@ function applyFilter() {
   // Never hide a comment that is being written.
   for (const s of all) s.row.hidden = !match[filter](s) && [...s.row.querySelectorAll('form')].every(f => f.hidden);
   for (const scene of strip.querySelectorAll('.scene')) scene.hidden = !scene.querySelector('.shot:not([hidden])');
-  $('#none').hidden = all.some(s => !s.row.hidden);
+  $('#none').hidden = all.some(s => !s.row.hidden) || !$('#orphans').hidden;
 }
 
 function notice(text) {
@@ -368,7 +406,7 @@ async function start() {
   const none = el('p', 'empty', 'Здесь пока пусто.');
   none.id = 'none';
   strip.append(none);
-  for (const button of document.querySelectorAll('[data-filter]')) button.addEventListener('click', () => { filter = button.dataset.filter; applyFilter(); });
+  for (const button of document.querySelectorAll('[data-filter]')) button.addEventListener('click', () => { filter = button.dataset.filter; showComments(); });
   showComments();
   if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   if (!online) return notice('Комментарии на опубликованном сайте ещё не подключены. Сценарий и кадры можно смотреть.');

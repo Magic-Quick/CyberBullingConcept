@@ -35,7 +35,10 @@ video.frame { width: 100%; object-fit: contain; }
 .speech small { display: block; color: var(--gold); font-size: 14px; }
 .speech .silent { color: var(--muted); }
 .comment { background: #1e1b2a; border-radius: 14px; padding: 12px 16px; margin: 0 0 10px; }
-.comment header { display: flex; gap: 10px; align-items: baseline; font-size: 14px; }
+.comment header { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; font-size: 14px; }
+button.review { padding: 6px 12px; font-size: 13px; color: #ffda92; background: #362715; border: 1px solid #886437; }
+button.review[aria-pressed=true] { color: #7ff2af; background: #0c3327; border-color: #307c55; }
+button.review:disabled { opacity: .6; }
 .comment time { color: var(--muted); font-size: 13px; }
 .comment p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 16px; line-height: 1.5; }
 .comment .about { color: var(--muted); font-size: 14px; }

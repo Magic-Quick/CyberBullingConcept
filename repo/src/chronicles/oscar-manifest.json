@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "projectId": "chronicles-new-year-2027",
-  "projectSHA256": "7e0b420e627654f66295a5fe23fb21922f7f0414c35edc54d45a11be6c0b3898",
+  "projectSHA256": "922aa349844a278498c79d4f1879f7d2f016ec7b9b53ee51910956258f7226fd",
   "compilerVersion": "chronicles-1",
-  "status": "production_ready",
-  "utteranceCount": 482,
-  "clipCount": 1735,
+  "status": "silent_lines",
+  "utteranceCount": 483,
+  "clipCount": 1738,
   "stopCount": 36,
   "errors": [],
-  "pendingCount": 0
+  "pendingCount": 1
 }
