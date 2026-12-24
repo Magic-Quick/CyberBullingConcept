@@ -15,6 +15,9 @@ let isMuted = false;
 // Audio channels
 const sfxAudio = new Audio();
 sfxAudio.volume = 0.85;
+const contestMusic = new Audio(new URL('./contests/themes/neutral/music.mp3', import.meta.url).href);
+contestMusic.loop = true;
+contestMusic.volume = 0.34;
 
 const SOUNDS = {
   countdown: '../assets/34_phone_countdown_khsm_phone_countdown-n0Pkcc7X.mp3',
@@ -270,6 +273,7 @@ const contestOnStage = (snap) => Boolean(snap?.contest && !snap.contest.bg && !p
 let contest = null;
 let contestLoading = false;
 let resumeFilm = null;
+let stagedSceneId = null;
 
 function canStageContest() {
   if (currentSnapshot?.phase === 'lobby') return true;
@@ -304,11 +308,24 @@ function syncContest(snap) {
   if (snap.contest && !contest) loadContest(null); // the host page was reloaded
   if (!snap.contest && contest) { contest.destroy(); contest = null; }
   const staged = contestOnStage(snap);
+  if (staged) contestMusic.volume = snap.contest?.phase === 'reveal' ? 0.18 : 0.34;
   if (staged === Boolean(resumeFilm)) return;
   contestStage.classList.toggle('hidden', !staged);
-  stageLayer.inert = chroniclesEmbed.inert = staged;
-  if (staged) resumeFilm = pauseFilm();
-  else { resumeFilm(); resumeFilm = null; focusFilm(); }
+  stageLayer.inert = staged;
+  if (staged) {
+    resumeFilm = pauseFilm();
+    stagedSceneId = currentFilm()?.sceneId ?? null;
+    contestMusic.muted = isMuted;
+    contestMusic.volume = snap.contest?.phase === 'reveal' ? 0.18 : 0.34;
+    if (contestMusic.paused) contestMusic.play().catch(() => {});
+  } else {
+    contestMusic.pause();
+    contestMusic.currentTime = 0;
+    resumeFilm();
+    resumeFilm = null;
+    stagedSceneId = null;
+    focusFilm();
+  }
 }
 
 // The film's keyboard shortcuts work only while its frame has the focus.
@@ -813,6 +830,15 @@ function mountChroniclesPlayer() {
             delete transport.room.state.contest;
             transport.room.publish();
           }
+          // Host pressed Play, Skip (Next) or scrubbed the timeline on the player below:
+          // close the drawing contest just like skipping any other contest in the film.
+          if (contest && resumeFilm && film && !pendingProgress && Date.now() >= restoringFilmUntil &&
+              (film.isPlaying || (stagedSceneId && film.sceneId && film.sceneId !== stagedSceneId))) {
+            resumeFilm = () => {};
+            stagedSceneId = null;
+            delete transport.room.state.contest;
+            transport.room.publish();
+          }
           // Keep the commentary audible until the drawing stage takes over.
           if (contest && !resumeFilm && contestOnStage(currentSnapshot)) syncContest(currentSnapshot);
         }
@@ -874,6 +900,7 @@ function renderKickMenu(players) {
 function setMute(muted) {
   isMuted = muted;
   sfxAudio.muted = muted;
+  contestMusic.muted = muted;
   syncIframeMute(muted);
   document.getElementById('muteBtn').textContent = muted ? 'Звук: ВЫКЛ' : 'Звук: ВКЛ';
 }
