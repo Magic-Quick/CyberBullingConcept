@@ -863,6 +863,16 @@ prepareSilentLines(p);
     frames.forEach((asset,i)=>still(id,asset,i*3,3));
   }
 }
+// The disclaimer of «+100500» with its own music goes before the Lord.
+{
+  const id='NY-DISCLAIMER', duration=16.6;
+  const scene={id,kind:'epilogue',title:'Дисклеймер',utteranceIds:[],duration};
+  p.scenes.unshift(scene);
+  scenes.set(id,scene);
+  p.sequence.unshift({kind:'scene',sceneId:id});
+  p.clips.push({id:id+'.video',sceneId:id,kind:'frame',trackId:'V1',start:{type:'scene',offset:0},duration,
+    assetId:cyberVideo('oscar_disclaimer','oscar-disclaimer.mp4','Дисклеймер из «+100500» (ТВ-версия, со звуком)','media/interactive/new_year_2027/graphics/ny_oscar_disclaimer.jpg')});
+}
 const skeleton = '# '+p.title+'\n\n```chronicles-config\n{}\n```\n';
 writeFileSync(new URL(base+'oscar-project.md',root),writeMarkdown(skeleton,skeleton,p));
 writeFileSync(new URL('docs/guardians_edition/OSCAR_2027_SCRIPT.md',root),oscarScript(p));

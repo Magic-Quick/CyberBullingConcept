@@ -2,6 +2,26 @@
  "title": "Новогодний Оскар Playbox",
  "sections": [
   {
+   "id": "NY-DISCLAIMER",
+   "title": "Дисклеймер",
+   "shots": [
+    {
+     "id": "NY-DISCLAIMER.video",
+     "status": "video",
+     "source": "ny_oscar_disclaimer.jpg",
+     "video": "../repo/dist-new-year/assets/oscar-disclaimer-C4YWRVZ4.mp4",
+     "label": "Дисклеймер из «+100500» (ТВ-версия, со звуком)",
+     "lines": [],
+     "film": 1,
+     "image": {
+      "file": "art-brief/ny_oscar_disclaimer-3eaff155.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
    "id": "NY-INTRO",
    "title": "Вступление",
    "shots": [
@@ -760,7 +780,7 @@
      "label": "Номинация Владимира · Овца-бутылка (Veo 3, со звуком)",
      "after": [],
      "lines": [],
-     "film": 1,
+     "film": 2,
      "image": {
       "file": "art-brief/ny_oscar_p3_sheep_bottle-9959a091.webp",
       "width": 1280,
@@ -1264,7 +1284,7 @@
      "label": "Номинация Ивана · Взрыв физики в зале (Veo 3, со звуком)",
      "after": [],
      "lines": [],
-     "film": 2,
+     "film": 3,
      "image": {
       "file": "art-brief/ny_oscar_p6_physics_explosion-0912c83a.webp",
       "width": 1280,
@@ -2507,7 +2527,7 @@
       "Группа B · «Матрица»"
      ],
      "lines": [],
-     "film": 3,
+     "film": 4,
      "image": {
       "file": "art-brief/ny_oscar_r13_matrix_cat-9a15927f.webp",
       "width": 1280,
@@ -2750,7 +2770,7 @@
       "Группа A · «Миссия невыполнима»"
      ],
      "lines": [],
-     "film": 4,
+     "film": 5,
      "image": {
       "file": "art-brief/ny_oscar_r14_mission_impossible-9dd598a2.webp",
       "width": 1280,
@@ -3564,7 +3584,7 @@
       "Группа A · «Оппенгеймер»"
      ],
      "lines": [],
-     "film": 5,
+     "film": 6,
      "image": {
       "file": "art-brief/ny_oscar_r19_oppenheimer_publish-bd06bf7d.webp",
       "width": 1280,
@@ -4080,7 +4100,7 @@
       "Если ошиблись · D"
      ],
      "lines": [],
-     "film": 6,
+     "film": 7,
      "image": {
       "file": "art-brief/ny_oscar_r21_boxie_vault-7709ff5b.webp",
       "width": 1280,
@@ -4370,7 +4390,7 @@
       "Если ошиблись · D"
      ],
      "lines": [],
-     "film": 7,
+     "film": 8,
      "image": {
       "file": "art-brief/ny_oscar_r23_boxie_toxie-aa150711.webp",
       "width": 1280,
@@ -5555,7 +5575,7 @@
       "Если открыли ответ"
      ],
      "lines": [],
-     "film": 8,
+     "film": 9,
      "image": {
       "file": "art-brief/ny_oscar_r28_gosuslugi-30561ac8.webp",
       "width": 1280,
@@ -6083,7 +6103,7 @@
       "Если открыли ответ"
      ],
      "lines": [],
-     "film": 9,
+     "film": 10,
      "image": {
       "file": "art-brief/ny_oscar_r31_claude_flirt-149577dc.webp",
       "width": 1280,

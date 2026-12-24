@@ -83,6 +83,10 @@ export function buildSections(p) {
           after: film.after.map(x => note(x, game)).filter(Boolean), lines: [] });
     }
     if (sceneId === 'NY-CONCERT' || sceneId.startsWith('NY-INSERT-')) for (const picture of pictures) push(picture.from);
+    if (sceneId === 'NY-DISCLAIMER') for (const { clip } of pictures) {
+      const { poster, path: video, label } = assets.get(clip.assetId);
+      result.push({ id: clip.id, status: 'video', source: poster, video, label, lines: [] });
+    }
     if (!said.length && pictures.length && /Пиксель-арт/.test(stop?.hostCue ?? ''))
       push(pictures[0].from, undefined, assets.get(pictures[0].clip.assetId)?.path.includes('/storyboards/') ? 'drawing' : undefined);
     // A tie-break can split the same screen or background into separate appearances.

@@ -6284,6 +6284,13 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "path": "media/interactive/new_year_2027/video/oscar-letters-silent.mp4",
       "label": "Входящие письма",
       "poster": "media/interactive/new_year_2027/graphics/ny_oscar_letters.jpg"
+    },
+    {
+      "id": "video:ny.oscar_disclaimer",
+      "kind": "video",
+      "path": "media/interactive/new_year_2027/video/oscar-disclaimer.mp4",
+      "label": "Дисклеймер из «+100500» (ТВ-версия, со звуком)",
+      "poster": "media/interactive/new_year_2027/graphics/ny_oscar_disclaimer.jpg"
     }
   ],
   "utterances": [
@@ -46104,6 +46111,13 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
   ],
   "scenes": [
     {
+      "id": "NY-DISCLAIMER",
+      "kind": "epilogue",
+      "title": "Дисклеймер",
+      "utteranceIds": [],
+      "duration": 16.6
+    },
+    {
       "id": "NY-OPENING",
       "title": "Заставка",
       "kind": "intro",
@@ -77731,6 +77745,18 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "offset": 0
       },
       "duration": 3
+    },
+    {
+      "id": "NY-DISCLAIMER.video",
+      "sceneId": "NY-DISCLAIMER",
+      "kind": "frame",
+      "trackId": "V1",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 16.6,
+      "assetId": "video:ny.oscar_disclaimer"
     }
   ],
   "stops": [
@@ -79890,6 +79916,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     }
   ],
   "sequence": [
+    {
+      "kind": "scene",
+      "sceneId": "NY-DISCLAIMER"
+    },
     {
       "kind": "scene",
       "sceneId": "NY-OPENING"

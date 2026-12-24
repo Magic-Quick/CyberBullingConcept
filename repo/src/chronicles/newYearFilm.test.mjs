@@ -37,6 +37,9 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   for (const [round, cue] of [[4,/за стол/],[8,/визуальные эффекты/],[20,/портрет/],[36,/оглашайте результат/]]) {
     assert.match(p.utterances.find(u=>u.id==='R'+round+'.ИСТОРИЯ').text,cue);
   }
+  // Дисклеймер «+100500» идёт до Лорда и целиком, со своим звуком.
+  assert.deepEqual(p.sequence.slice(0,3).map(n=>n.sceneId),['NY-DISCLAIMER','NY-OPENING','NY-INTRO']);
+  assert.equal(p.assets.find(a=>a.id===p.clips.find(c=>c.sceneId==='NY-DISCLAIMER').assetId).path,'media/interactive/new_year_2027/video/oscar-disclaimer.mp4');
   const links=film.viewerTimeline(p).chapters.filter(c=>c.stopId);
   assert.equal(new Set(links.map(c=>c.topic)).size,36);
   assert.ok(links.every(c=>c.gameStart > c.start && c.gameStart < c.start+c.duration));
