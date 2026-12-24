@@ -4182,6 +4182,14 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "bff1e424c372d86017e7408260c76c1027999e6f83fcf96efe09697faab98feb"
     },
     {
+      "id": "audio:ny.concert.applause",
+      "kind": "audio",
+      "path": "media/interactive/new_year_2027/sfx/concert_applause_outro.mp3",
+      "duration": 16,
+      "label": "Концерт · Бурные аплодисменты зала",
+      "sha256": "b302b41a74bacc3e14dd4b9787aa130cdb2310370dc1333bf25bb35c0bf3fdfd"
+    },
+    {
       "id": "image:ny.oscar_concert",
       "kind": "image",
       "path": "media/interactive/new_year_2027/graphics/ny_oscar_concert.jpg",
@@ -48008,7 +48016,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "song",
       "title": "Концерт ИИ-Лорда",
       "utteranceIds": [],
-      "duration": 285.4
+      "duration": 292.8
     },
     {
       "id": "NY-CREDITS",
@@ -72929,9 +72937,9 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       },
       "end": {
         "type": "scene",
-        "offset": 285.4
+        "offset": 292.8
       },
-      "duration": 7.6,
+      "duration": 15,
       "cleanExposure": 0
     },
     {
@@ -72949,6 +72957,23 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sourceIn": 0,
       "sourceOut": 285.4,
       "gain": 0.85
+    },
+    {
+      "id": "oscar.concert.applause",
+      "sceneId": "NY-CONCERT",
+      "kind": "sfx",
+      "trackId": "A6",
+      "label": "Концерт · Бурные аплодисменты зала",
+      "assetId": "audio:ny.concert.applause",
+      "start": {
+        "type": "scene",
+        "offset": 276.8
+      },
+      "duration": 16,
+      "sourceIn": 0,
+      "sourceOut": 16,
+      "gain": 0.78,
+      "fadeOut": 1.5
     },
     {
       "id": "oscar.music.credits",

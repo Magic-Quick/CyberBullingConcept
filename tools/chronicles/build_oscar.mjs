@@ -393,9 +393,12 @@ appendScene('NY-WISH','После тоста',[
 const concertSong={id:'audio:ny.concert',kind:'audio',path:'media/interactive/new_year_2027/music/est-minutka-concert.mp3',duration:285.4,label:'ИИ-Лорд · «Есть минутка?»'};
 concertSong.sha256=createHash('sha256').update(readFileSync(new URL(concertSong.path,root))).digest('hex');
 p.assets.push(concertSong);
+const concertApplause={id:'audio:ny.concert.applause',kind:'audio',path:'media/interactive/new_year_2027/sfx/concert_applause_outro.mp3',duration:16.0,label:'Концерт · Бурные аплодисменты зала'};
+concertApplause.sha256=createHash('sha256').update(readFileSync(new URL(concertApplause.path,root))).digest('hex');
+p.assets.push(concertApplause);
 const concert=appendScene('NY-CONCERT','Концерт ИИ-Лорда',[]);
 concert.kind='song';
-concert.duration=concertSong.duration;
+concert.duration=292.8;
 p.clips.push(...lyricClips(concert.id));
 const concertWide    = 'image:'+cyberArt('oscar_concert',         'ny_oscar_concert.jpg',         'ИИ-Лорд · Концерт на сцене (общий план)');
 const concertOts     = 'image:'+cyberArt('oscar_concert_ots',     'ny_oscar_concert_ots.jpg',     'ИИ-Лорд · Концерт (из-за плеча в зал)');
@@ -464,7 +467,8 @@ concertCuts.forEach(([startSec, assetId, label], i) => {
     cleanExposure: 0,
   });
 });
-p.clips.push({id:'oscar.concert.song',sceneId:concert.id,kind:'audio',trackId:'A2',label:'ИИ-Лорд · «Есть минутка?»',assetId:concertSong.id,start:{type:'scene',offset:0},duration:concert.duration,sourceIn:0,sourceOut:concertSong.duration,gain:.85});
+p.clips.push({id:'oscar.concert.song',sceneId:concert.id,kind:'audio',trackId:'A2',label:'ИИ-Лорд · «Есть минутка?»',assetId:concertSong.id,start:{type:'scene',offset:0},duration:concertSong.duration,sourceIn:0,sourceOut:concertSong.duration,gain:.85});
+p.clips.push({id:'oscar.concert.applause',sceneId:concert.id,kind:'sfx',trackId:'A6',label:'Концерт · Бурные аплодисменты зала',assetId:concertApplause.id,start:{type:'scene',offset:276.8},duration:concertApplause.duration,sourceIn:0,sourceOut:concertApplause.duration,gain:.78,fadeOut:1.5});
 const credits=appendScene('NY-CREDITS','Титры',[]);
 credits.duration=20;
 p.clips.push({id:'oscar.music.credits',sceneId:credits.id,kind:'audio',trackId:'A2',assetId:'audio:ny.jingle-melodic-2',start:{type:'scene',offset:0},duration:20});
