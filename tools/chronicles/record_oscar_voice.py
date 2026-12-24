@@ -32,6 +32,7 @@ CACHE = FOLDER.parent / 'oscar-voice.json'
 
 # (phrase on the screen, the same number of words for the voice; "_" inside a word is a space)
 SAY = [
+    ('60 секунд', 'шестьдесят секунд'),
     ('B — Slack в', 'Би — Слак в'), ('C — Slack.', 'Си — Слак.'), ('со Slack,', 'со Слака,'),
     ('лежит в Slack,', 'лежит в Слаке,'), ('в Slack,', 'в Слак,'), ('в Notion', 'в Ноушене'),
     ('с Playboy:', 'с Плейбоем:'), ('с Playboy', 'с Плейбоем'), ('Playbox.com.', 'Плейбокс_точка_ком.'), ('Playbox.com,', 'Плейбокс_точка_ком,'),
