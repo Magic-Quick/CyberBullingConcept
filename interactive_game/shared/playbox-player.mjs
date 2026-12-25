@@ -105,7 +105,8 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
       transform: `translate(-50%, -50%) scale(${scale})`,
     });
     // The film's own buttons shrink with it; give them back the size of the lobby's «Начать» (.intro-splash-continue).
-    const buttonFont = Math.min(22, Math.max(17, innerWidth * 0.0143)) / scale;
+    const ui = Math.min(3, Math.max(1, Math.min(innerWidth / 1600, innerHeight / 850))); // --ui in playbox-host.css
+    const buttonFont = Math.min(22 * ui, Math.max(17, innerWidth * 0.0143)) / scale;
     frame.contentDocument?.documentElement?.style.setProperty('--overlay-button-font', `${buttonFont}px`);
   };
   new ResizeObserver(fitMonitor).observe(chroniclesEmbed);
