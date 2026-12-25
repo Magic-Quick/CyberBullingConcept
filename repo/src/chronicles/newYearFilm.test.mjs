@@ -106,6 +106,8 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   // Клик по дорожке внутри любой вставки ведёт в это место, а не к метке главы.
   for(const id of [deck.id,'NY-MEM-1','NY-MEM-2']){const c=line.chapters.find(c=>c.id===id);assert.equal(c.insertStart,c.start+film.sceneDuration(p,id));}
   assert.equal(deck.htmlClip.live,true);
+  // Окно ведущего закрыли другим окном: Толя говорит дальше, его часы не останавливаются.
+  assert.ok(app.includes('if(document.hidden){if(this.slidesOpen)return;'));
   // Пока открыта вставка, часы фильма стоят: иначе следующий кадр закрывает её и уходит дальше.
   assert.match(await read('repo/src/chronicles/ChroniclesApp.ts'),/else if\(this\.playing&&!this\.memoriesModal&&/);
   // Слово Толе передаётся два раза: на презентации и на тосте в конце.

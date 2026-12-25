@@ -487,7 +487,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V212':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V213':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -1634,7 +1634,8 @@ export class ChroniclesApp {
       case 'answer':this.answer.value=command.option;void this.submit();break;
     }
   };
-  private visibility=():void=>{if(document.hidden){this.hiddenPaused=this.playing;this.pause();}else if(this.hiddenPaused){this.hiddenPaused=false;this.play();}};
+  /** A covered window stops the film, but not a live speaker: he talks on, so his clock and music go on too. */
+  private visibility=():void=>{if(document.hidden){if(this.slidesOpen)return;this.hiddenPaused=this.playing;this.pause();}else if(this.hiddenPaused){this.hiddenPaused=false;this.play();}};
   private beforeUnload=(e:BeforeUnloadEvent):void=>{if(this.dirty){e.preventDefault();e.returnValue='';}};
   private wakeHud=():void=>{this.hud.wake(performance.now());};
   destroy():void{this.disposed=true;cancelAnimationFrame(this.animation);this.stageObserver?.disconnect();this.feedbackAnimations.forEach(a=>a.cancel());this.transitionPreview?.pause();this.picture.destroy();this.audio.stop();this.panel.destroy();this.opening?.destroy();this.karaoke?.destroy();this.transport?.destroy();this.shell.remove();document.removeEventListener('keydown',this.keydown);document.removeEventListener('chronicles-tie-state',this.onTieState);document.removeEventListener('chronicles-player-state',this.onPlayerState);document.removeEventListener('chronicles-adjust-score',this.onAdjustScore);document.removeEventListener('chronicles-restore-score',this.onRestoreScore);document.removeEventListener('chronicles-read-progress',this.onReadProgress);document.removeEventListener('chronicles-restore-progress',this.onRestoreProgress);document.removeEventListener('chronicles-jump-scene',this.onJumpScene);document.removeEventListener('chronicles-solve-game',this.onSolveGame);document.removeEventListener('chronicles-groups',this.onGroups);document.removeEventListener('chronicles-vote-state',this.onVoteState);document.removeEventListener('visibilitychange',this.visibility);window.removeEventListener('beforeunload',this.beforeUnload);window.removeEventListener('resize',this.resizeTransport);window.removeEventListener('pointermove',this.wakeHud);window.removeEventListener('pointerdown',this.wakeHud);}
