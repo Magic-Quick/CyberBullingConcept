@@ -1,6 +1,6 @@
 import { hostMix } from './shared/host-mix.mjs';
 import { recordPoll, portrait, awardText, hasAward } from './shared/oscar-polls.mjs?v=oscar81';
-import { LiveGameTransport } from './shared/transport.mjs?v=seat1';
+import { LiveGameTransport } from './shared/transport.mjs?v=take1';
 import { TEAMS, NO_TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny51';
 import { showHistory } from './shared/history.mjs?v=oscar137';
 import { groupsReady } from './shared/engine.mjs?v=seat1';
@@ -31,6 +31,18 @@ let lastCountdownActive = false;
 
 // DOM refs
 const modeBadgeText = document.getElementById('modeBadgeText');
+const takeRoomBtn = document.getElementById('takeRoomBtn');
+let resumeDialog = null;
+transport.onOccupied = (on) => {
+  takeRoomBtn.hidden = !on;
+  // The saved game is being played in the other tab: nothing to choose here, and «Начать заново»
+  // would wipe it. The page reloads and asks again once the room is its own.
+  if (on && transport.room.rival) resumeDialog?.remove();
+};
+takeRoomBtn.addEventListener('click', () => {
+  if (confirm('Вести игру отсюда? Прежняя вкладка ведущего отключится.\n\nЕсли она в этом же браузере, игру можно будет продолжить. Если на другом устройстве, её прогресс сюда не перейдёт.'))
+    transport.room.relay.takeOver();
+});
 const playersBadge = document.getElementById('playersBadge');
 const scoreBadge = document.getElementById('scoreBadge');
 const scoreMinus = document.getElementById('scoreMinus');
@@ -206,7 +218,7 @@ function offerResume(snap) {
   awaitingResume = true;
   const saved = loadFilm(HOST_FILM_SCORE_KEY, snap.sessionId);
   const score = saved ? Math.max(0, saved.solved.length + saved.extra) : 0;
-  const dialog = document.createElement('dialog');
+  const dialog = resumeDialog = document.createElement('dialog');
   dialog.className = 'host-dialog is-short';
   dialog.addEventListener('cancel', (event) => event.preventDefault());
   const add = (tag, textContent, props = {}) => dialog.appendChild(Object.assign(document.createElement(tag), { textContent, ...props }));

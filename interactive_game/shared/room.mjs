@@ -1,4 +1,4 @@
-import {connectRelay, claimTabId} from './relay.mjs?v=save1';
+import {connectRelay, claimTabId} from './relay.mjs?v=take1';
 const relayUrl = 'wss://playbox-live-2027.yber-ulling-oncept.workers.dev';
 import {createInitialState, registerPlayer, kickPlayer, KICKED, TAKEN_OVER, buildPublicSnapshot, submitVote, resolveEmbeddedWhenReady, voteKey} from './engine.mjs?v=seat1';
 
@@ -46,6 +46,9 @@ export class BrowserRoom {
       this.transport.onLink?.(link);
     }
   }
+
+  // Another host holds the room: the page offers «Вести отсюда».
+  occupied(on) { if (this.host) this.transport.onOccupied?.(on); }
 
   start() {
     this.tab = claimTabId();

@@ -1,4 +1,4 @@
-import { LiveGameTransport } from './shared/transport.mjs?v=seat1';
+import { LiveGameTransport } from './shared/transport.mjs?v=take1';
 import { TEAMS, teamOf } from './shared/teams.mjs?v=ny51';
 import { createBallot, ballotText, questionOf } from './shared/ballot.mjs?v=oscar131';
 import { createWakeLock } from './shared/wake_lock.mjs?v=ny51';

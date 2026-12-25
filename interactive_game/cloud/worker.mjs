@@ -22,13 +22,16 @@ export class GameRoom extends DurableObject {
     const tab=host && url.searchParams.get('tab')?.slice(0,64) || null;
     // Pages before 24.12.2026 do not say this. One of them, forgotten in some browser, held the room for two days.
     const current=host && url.searchParams.get('v')==='2';
+    // «Вести отсюда»: the host has confirmed taking the room from whoever holds it.
+    const take=host && url.searchParams.get('take')==='1';
     const [client,socket]=Object.values(new WebSocketPair());
     const response=new Response(null,{status:101,webSocket:client});
     const present=host && this.host();
     const holder=present && present.deserializeAttachment();
-    if(present && (tab && holder.tab===tab || current && !holder.current)){
+    if(present && (take || tab && holder.tab===tab || current && !holder.current)){
       // The same tab over a new network: its old connection is dead, but may
-      // take minutes to look so. Or a forgotten old page: 4003 stops it for good.
+      // take minutes to look so. Or a forgotten old page, or a tab the host has left
+      // on another device: 4003 stops it for good.
       // Remotes sign in again, as after any host break.
       present.serializeAttachment({...holder,replaced:true});
       present.close(4003,'Replaced');

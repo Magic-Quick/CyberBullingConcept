@@ -93,6 +93,8 @@ body {
   flex-shrink: 0;
 }
 
+#takeRoomBtn[hidden] { display: none; }
+
 .host-brand-logo {
   height: 24px !important;
   width: auto !important;

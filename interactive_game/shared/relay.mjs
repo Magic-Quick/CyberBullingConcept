@@ -68,13 +68,14 @@ export function connectRelay(room,base){
   let retry=null;
   let replaced=false;
   let wasLive=false;
+  let taking=false;                  // «Вести отсюда» is pressed, the room is not ours yet
 
   function open(){
     clearTimeout(retry);
     retry=null;
     probe=null;
     startedAt=heardAt=Date.now();
-    const current=socket=new WebSocket(url);
+    const current=socket=new WebSocket(taking?url+'&take=1':url);
     current.onmessage=event=>{
       if(current!==socket)return;
       heardAt=room.heardAt=Date.now();
@@ -103,6 +104,8 @@ export function connectRelay(room,base){
           ? (data=>{ if(current.readyState===1)current.send(JSON.stringify({type:'data',to:'*',data})); })
           : null;
         wasLive=true;
+        taking=false;
+        room.occupied(false);
         if(room.rival){ room.rival=false; room.transport.onTakeover?.(); }
         room.returned();
         room.status('LIVE · Игра открыта для участников','online');
@@ -130,13 +133,16 @@ export function connectRelay(room,base){
     if(code===4003){
       // Another tab with this tab's id. Coming back would throw it out in turn.
       replaced=room.rival=true;
-      room.status('Игра открыта в другой вкладке. Чтобы вести отсюда, закройте её и обновите эту страницу.','waiting');
+      taking=false;
+      room.occupied(true);
+      room.status('Игра открыта в другой вкладке или на другом устройстве.','waiting');
       return;
     }
     if(code===4001 && !wasLive)room.rival=true;
+    if(code===4001){ taking=false; room.occupied(true); }
     room.status(code!==4001?'Восстанавливаем связь…'
       :wasLive?'Восстанавливаем связь… Сервер ещё держит прежнее соединение, не закрывайте страницу.'
-      :'Ведущий уже подключён. Закройте прежнюю вкладку ведущего.','restoring');
+      :'Ведущий уже подключён в другой вкладке или на другом устройстве.','restoring');
     retry=setTimeout(open,pause(code,early));
   }
 
@@ -181,6 +187,18 @@ export function connectRelay(room,base){
     }else if(now-heardAt>(room.host||links.size?QUIET_MS:IDLE_QUIET_MS))check();
   }
 
+  // Only by the host's own hand: tabs must never take the room from each other in turn.
+  function takeOver(){
+    taking=true;
+    replaced=false;
+    room.occupied(false);
+    room.status('Забираем комнату…','restoring');
+    const waiting=socket;
+    socket=null;
+    waiting?.close();
+    open();
+  }
+
   // The screen is on again, the tab is in front, or the device has a network.
   function wake(){
     if(room.stopped || replaced)return;
@@ -199,5 +217,5 @@ export function connectRelay(room,base){
     socket?.close();
   });
   open();
-  return { check, get socket(){return socket;}, get asking(){return !!probe;} };
+  return { check, takeOver, get socket(){return socket;}, get asking(){return !!probe;} };
 }

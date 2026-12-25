@@ -189,3 +189,71 @@ test('забытая вкладка не может забрать комнат�
   assert.equal(forgotten.code, 4001);
   assert.ok(live(host) && a.tab.link === 'online');
 });
+
+// «Вести отсюда»: the host has left a tab on another device and takes the room back.
+test('«Вести отсюда» забирает комнату у открытой вкладки, та отключается и не возвращается', async () => {
+  const { net, host, players: [a] } = await openGame(1);
+  const other = await openTab(net, { host: true });
+  const offers = [];
+  for (const tab of [host, other]) tab.room.transport.onOccupied = on => { tab.offered = on; offers.push(on); };
+  let reloads = 0;
+  other.room.transport.onTakeover = () => { reloads += 1; };
+  await net.until('вторая ждёт', () => other.offered);
+  assert.ok(live(host) && !host.offered);
+
+  other.room.relay.takeOver();
+  const took = await net.until('вторая в эфире', () => live(other));
+  assert.ok(took < 1_000, `${took} мс`);
+  await net.advance(200);
+  assert.equal(reloads, 1, 'страница перечитает сохранённую игру');
+  assert.equal(other.offered, false);
+  assert.ok(!live(host) && host.offered, 'прежняя может забрать комнату обратно только кнопкой');
+  assert.equal(host.room.rival, true, 'прежняя больше не пишет в сохранение');
+  await net.until('пульт перешёл', () => a.tab.link === 'online' && other.room.links.size === 1);
+
+  const before = net.clients.length;
+  await net.advance(60_000);
+  host.fire('visibilitychange');
+  await net.advance(10_000);
+  assert.equal(net.clients.length, before, 'никто не переподключался');
+  assert.ok(live(other) && !live(host));
+
+  host.room.relay.takeOver();
+  await net.until('комната снова у первой', () => live(host) && !live(other));
+});
+
+test('забрав комнату, вкладка после обрыва не вытесняет никого сама', async () => {
+  const { net, host } = await openGame(0);
+  const other = await openTab(net, { host: true });
+  await net.advance(200);
+  other.room.relay.takeOver();
+  await net.until('вторая в эфире', () => live(other));
+  net.open('/host')[0].kill();
+  await net.until('вернулась', () => live(other));
+  assert.equal(net.clients.filter(c => c.path.includes('take=1')).length, 1);
+  assert.ok(!live(host));
+});
+
+test('«Вести отсюда» без сети: комната забирается, когда сеть появилась', async () => {
+  const { net, host } = await openGame(0);
+  const other = await openTab(net, { host: true });
+  await net.advance(200);
+  net.refuse = true;
+  other.room.relay.takeOver();
+  await net.advance(5_000);
+  assert.ok(live(host) && !live(other));
+  net.refuse = false;
+  await net.until('вторая в эфире', () => live(other), 10_000);
+});
+
+test('«Вести отсюда» на прежнем сервере: игра у первого не прерывается, кнопка остаётся', async () => {
+  const { net, host } = await openGame(0, { ignoreTab: true });
+  const other = await openTab(net, { host: true });
+  await net.advance(200);
+  other.room.transport.onOccupied = on => { other.offered = on; };
+  other.room.relay.takeOver();
+  await net.advance(500);
+  assert.equal(other.offered, true);
+  assert.match(other.badge.textContent, /уже подключён/);
+  assert.ok(live(host));
+});
