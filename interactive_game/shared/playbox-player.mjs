@@ -56,15 +56,16 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
   // Each programme diamond opens either a live handoff or the first question of a block.
   const programme = {
     'NY-OPENING': [{title:'Открытие'}],
-    'NY-R1': [{title:'Презентация Толи',tolya:true}, {title:'Новогоднее настроение',game:true}],
+    'NY-TOLYA-INTRO': [{title:'Презентация Толи',tolya:true}],
+    'NY-R1': [{title:'Новогоднее настроение',game:true}],
     'NY-R5': [{title:'Праздничный стол',game:true}],
     'NY-R9': [{title:'Рисование',drawing:true}, {title:'Будни Playbox',game:true}],
-    'NY-R10': [{title:'Ролики Толи',tolya:true}],
+    'NY-MEM-1': [{title:'Архив прожарок'}],
     'NY-R13': [{title:'Большое кино',game:true}],
     'NY-R17': [{title:'Киноакадемия',game:true}],
     'NY-R20': [{title:'Итоги года',game:true}],
     'NY-PORTRAIT': [{title:'Общий портрет'}],
-    'NY-R21': [{title:'Воспоминания Толи',tolya:true}, {title:'Финальная игра',game:true}],
+    'NY-R21': [{title:'Финальная игра',game:true}],
     'NY-TOAST': [{title:'Слово Лорда'}],
     'NY-TOLYA': [{title:'Тост Толи',tolya:true}],
     'NY-CONCERT': [{title:'Концерт'}],
@@ -213,7 +214,7 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
   // Where the event really happens, which is also where a click on its diamond leads.
   const eventTime = (event, chapter) =>
     event.game ? chapter.voteStart ?? chapter.gameStart ?? chapter.start
-      : chapter.id === 'NY-TOLYA' ? chapter.start + chapter.duration
+      : chapter.id === 'NY-TOLYA' || chapter.id === 'NY-TOLYA-INTRO' ? chapter.start + chapter.duration
       : event.tolya || event.drawing ? chapter.gameStart ?? chapter.start
       : chapter.start;
 

@@ -225,6 +225,26 @@ p.clips.splice(firstFrame,1,...openingShots.map(([image],i)=>({
   id:greeting+'.frame'+(i?'.'+i:''),sceneId:'NY-INTRO',kind:'frame',trackId:'V1',
   assetId:'image:'+image,start:cuts[i],end:cuts[i+1]??{type:'utterance',utteranceId:greeting,edge:'end',offset:0},
 })));
+// Tolya's own deck: whole, after the opening jokes and before the Lord explains the evening.
+// It opens by itself when the Lord gives him the floor; «Дальше» returns to the film.
+{
+  const add = (id,extra,title,lines)=>{
+    const entry = {id,kind:'epilogue',...extra};
+    scenes.set(id,entry);
+    p.scenes.push(entry);
+    scene(id,title,lines);
+    p.sequence.splice(p.sequence.findIndex(n=>n.sceneId==='NY-LORD'),0,{kind:'scene',sceneId:id});
+  };
+  add('NY-TOLYA-INTRO',{htmlClip:{src:'media/interactive/new_year_2027/clips/New_Year_2027.html'}},'Толя · Про 26-й и 27-й',[
+    [lordMedium,'Толя — единственный человек в этом зале, который досматривает мобильную рекламу до конца.'],
+    [lordEyes,'А потом ещё выясняет, какого хуя заказали не у нас.'],
+    [tolyaHost,'Толь, расскажи залу пару моментов про двадцать шестой и двадцать седьмой. Только без обещаний на январь, я записываю.','short'],
+  ]);
+  addHostContinueApplause('NY-TOLYA-INTRO');
+  add('NY-TOLYA-THANKS',{},'После презентации',[
+    [lordCards,'Спасибо, Толя. Я же просил без обещаний на январь. Записал: сто пятьдесят плейблов.','smirk'],
+  ]);
+}
 const FOUNDERS = 'За создание вселенной, из которой не выйдешь: Егор, Паша, Толя!';
 scene('NY-LORD','Номинации',[
   [lordWide,speech.find(line=>line.includes('Новогодний Оскар Playbox'))],
@@ -355,7 +375,7 @@ appendScene('NY-TOAST','Слово Лорда',[
   [poster2027,'Но всё равно не такие, как я.'],
 ]);
 appendScene('NY-TOLYA','Слово Толе · Новый год',[
-  [tolyaHost,'С прошлым разобрались. Осталось выяснить, что Толя уже успел пообещать клиентам на следующий год. Толь, тебе слово.','short'],
+  [tolyaHost,'Толь, план на двадцать седьмой мы слышали, цифры я записал. Теперь скажи что-нибудь без графиков. Тебе слово.','short'],
 ]);
 function addHostContinueApplause(sceneId, take = 'short') {
   p.clips.push({
@@ -475,7 +495,7 @@ for(const clip of p.clips.filter(c=>c.sceneId===post.id&&c.kind==='voice')){
 }
 post.duration=15;
 // Live breaks belong to the following poll. The last sixteen stops are scored.
-const breaks = new Map([[1,'Толя · Про 26-й и 27-й'],[10,'Толя · Итоги года'],[9,'После рисования'],[21,'Толя · А давайте вспомним']]);
+const breaks = new Map([[9,'После рисования']]);
 const shows = { millionaire:'Миллионер', pole_chudes:'Слово по буквам', chgk:'ЧГК' };
 const gameScreenshots = new Map([
   [21, 'r1blur'],
@@ -642,23 +662,6 @@ const roundCyberFrames = new Map([
   [4, artSantaFax],
   [6, artNyVault],
 ]);
-const handStoryboards = new Map([[1,'sb_hand_tolya_intro'],[10,'sb_hand_tolya_ads'],[21,'sb_hand_tolya_recall']]);
-
-const handLines = new Map([
-  [1,[
-    [tolyaHost,'Толь, раз уж ты встал, расскажи залу пару моментов про двадцать шестой и двадцать седьмой. Только без обещаний на январь, я записываю.','short'],
-  ]],
-  [10,[
-    [lordMedium,'Толя — единственный человек в этом зале, который досматривает мобильную рекламу до конца.'],
-    [lordEyes,'А потом ещё выясняет, какого хуя заказали не у нас.'],
-    [tolyaHost,'Толь, расскажи, как мы в этом году поработали.','short'],
-  ]],
-  [21,[
-    [lordMedium,'Толь, помнишь, ты мечтал, что однажды искусственный интеллект возьмёт на себя всю рутинную работу?'],
-    [lordCloseup,'Ну вот. Я веду корпоратив, а сорок человек вручную закрашивали пиксели.'],
-    [tolyaHost,'Мы к этому шли, блядь?','smirk'],
-  ]],
-]);
 const breath = 1.5; // seconds between the last joke and the next question
 p.stops.forEach((s,i)=>{
   const n = i+1;
@@ -689,15 +692,7 @@ p.stops.forEach((s,i)=>{
       transform: { x: 0.5, y: 0.44, width: 0.68 },
     });
   }
-  if (handLines.has(n)) {
-    s.holdHandoffFrame = true;
-    const id=s.handoffSceneId;
-    p.clips=p.clips.filter(c=>c.sceneId!==id);
-    scene(id,breaks.get(n),handLines.get(n));
-    addHostContinueApplause(id);
-  }
   const handFrame = p.clips.find(c=>c.id==='ny.frame.'+s.id+'.hand');
-  if (handFrame && handStoryboards.has(n)) handFrame.assetId = 'image:' + sb(handStoryboards.get(n), lordWide);
   if (handFrame && n === 9) { handFrame.assetId = 'image:' + lordCanvas; s.holdHandoffFrame = true; }
   if (s.autoStart) {
     if (scenes.get(s.handoffSceneId).utteranceIds.length || !handFrame) throw Error('Передача слова не пуста: '+s.id);

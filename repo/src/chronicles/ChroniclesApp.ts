@@ -469,7 +469,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V196':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V197':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -607,7 +607,7 @@ export class ChroniclesApp {
     const controls=node('div','chronicles-memories-controls');
     const frame=node<HTMLIFrameElement>('iframe','chronicles-memories-frame');
     frame.allow='autoplay; fullscreen';
-    type MemBridge={prev():void;next():void;toggle():void;autoStart?():void;seek(s:number):void;state():{slide:number;total:number;playing:boolean;finished?:boolean;currentTime:number;duration:number;canSeek:boolean}};
+    type MemBridge={prev():void;next():void;toggle():void;autoStart?():void;seek(s:number):void;state():{slide:number;total:number;playing:boolean;finished?:boolean;/** A deck turned by a live speaker: nothing to play or seek. */manual?:boolean;currentTime:number;duration:number;canSeek:boolean}};
     const bridge=():MemBridge|undefined=>(frame.contentWindow as (Window&{__memoryBridge?:MemBridge})|null)?.__memoryBridge;
     const prevBtn=button('⏮',()=>bridge()?.prev(),'chronicles-memories-ctl');prevBtn.title='Предыдущий слайд';
     const playBtn=button('⏯',()=>bridge()?.toggle(),'chronicles-memories-ctl');playBtn.title='Пауза / Старт (Пробел)';
@@ -648,6 +648,7 @@ export class ChroniclesApp {
       const st=bridge()?.state();
       if(!st)return;
       slideBadge.textContent=`${st.slide}/${st.total}`;
+      playBtn.hidden=seekInput.hidden=timeBadge.hidden=Boolean(st.manual);
       playBtn.textContent=st.playing?'⏸':'▶';
       seekInput.disabled=!st.canSeek;
       if(st.canSeek){
@@ -692,7 +693,7 @@ export class ChroniclesApp {
   }
   // Programme diamonds enter the live step. Normal playback keeps its recorded introduction.
   openProgrammeEvent(id:string, target:'speaker'|'drawing'|'question'):void{
-    if(id==='NY-TOLYA'){
+    if(id==='NY-TOLYA'||this.project.scenes.find(s=>s.id===id)?.htmlClip){
       const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
       if(route<0)return;
       this.cancel();this.preview=false;this.extra=false;this.stop=undefined;this.round=undefined;
@@ -764,15 +765,17 @@ export class ChroniclesApp {
     this.feedbackAnimations.forEach(a=>a.cancel());this.feedbackAnimations=[];this.centerRipple.textContent='';this.sideRipple.textContent='';this.audio.stop(true,true);this.phase=phase;this.segmentId=undefined;this.segmentEnd=undefined;this.gameView.hidden=true;this.captions.textContent='';this.layers.forEach(layer=>layer.remove());this.layers.clear();this.message('');
     this.showOverlay(this.project.id==='chronicles-new-year-2027'?'▶ Продолжить':'Продолжить',()=>{
       if(this.phase===phase){
-        if(phase==='host'){
-          const cues=this.project.clips.filter(c=>c.sceneId===this.sceneId&&c.kind==='sfx'&&c.enabled!==false&&c.event==='HOST_CONTINUE');
-          for(const cue of cues)this.audio.playOneShot(this.project,cue,`host:${this.epoch}:${cue.id}`);
-        }
+        if(phase==='host')this.playHostContinue();
         this.playing=true;this.last=performance.now();next();
       }
     });
     if(this.project.id==='chronicles-new-year-2027')this.showSleighVideo();
     this.render();
+  }
+  /** Applause after a live speech, on the way back to the film. */
+  private playHostContinue():void{
+    const cues=this.project.clips.filter(c=>c.sceneId===this.sceneId&&c.kind==='sfx'&&c.enabled!==false&&c.event==='HOST_CONTINUE');
+    for(const cue of cues)this.audio.playOneShot(this.project,cue,`host:${this.epoch}:${cue.id}`);
   }
   private beginGame(preserveJingles=false,skipIntro=false):void{
     if(!this.stop)return;this.playing=true;this.last=performance.now();this.clearSleighVideo();this.overlay.hidden=true;this.audio.stop(preserveJingles,true);this.phase='game_intro';this.sceneId=this.stop.gameSceneId;this.round=new GameRound(this.stop.game);this.answerNotice.textContent='';this.gameResult=undefined;this.stopState.set(this.stop.id,'В игре');this.answer.value='';
@@ -910,7 +913,7 @@ export class ChroniclesApp {
   private advanceScene(route:number):void{
     const currentScene=this.phase==='scene'?this.project.scenes.find(s=>s.id===this.sceneId):undefined;
     if(currentScene?.htmlClip && !this.memoriesModal){
-      this.openMemories([{label:currentScene.title,src:currentScene.htmlClip.src,startSlide:currentScene.htmlClip.startSlide}],0,()=>this.enterRoute(route+1,true));
+      this.openMemories([{label:currentScene.title,src:currentScene.htmlClip.src,startSlide:currentScene.htmlClip.startSlide}],0,()=>{this.playHostContinue();this.enterRoute(route+1,true);});
       return;
     }
     if(this.phase==='scene' && this.sceneId==='NY-TOLYA'){
@@ -1467,7 +1470,7 @@ export class ChroniclesApp {
     if(this.playing&&(this.phase==='game_done'||this.phase==='reaction'&&this.hold))this.passComments(dt);
     if(this.hold){
       if(this.playing&&(this.hold.left-=dt)<=0){const {done}=this.hold;this.hold=undefined;done();}
-    }else if(this.playing&&this.missing.hidden&&!this.audio.buffering&&!['host','game_wait','game_done','idle','end'].includes(this.phase)){
+    }else if(this.playing&&!this.memoriesModal&&this.missing.hidden&&!this.audio.buffering&&!['host','game_wait','game_done','idle','end'].includes(this.phase)){
       const scene=this.project.scenes.find(s=>s.id===this.sceneId);
       const speechTime=this.segmentId?this.audio.voiceTime(this.segmentId):null;
       const musicTime=scene?.clockTrackId&&speechTime===null?activeClips(this.project,this.sceneId,this.time,this.event)

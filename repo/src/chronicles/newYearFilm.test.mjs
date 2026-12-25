@@ -68,21 +68,22 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   assert.equal(responses.size,60);
   assert.deepEqual(film.scoredStops(p).map(s=>s.id),Array.from({length:16},(_,i)=>'NY-R'+(21+i)));
   assert.deepEqual(p.stops.filter(s=>s.game.kind==='word').map(s=>s.game.maxWrong),[4,4,4,4,4]);
-  assert.deepEqual(p.stops.filter(s=>s.holdHandoffFrame).map(s=>s.id),['NY-R1','NY-R9','NY-R10','NY-R21']);
+  assert.deepEqual(p.stops.filter(s=>s.holdHandoffFrame).map(s=>s.id),['NY-R9']);
   // «Продолжить» waits only for living people; the other questions start by themselves after a breath.
   for(const s of p.stops){
     assert.equal(Boolean(s.autoStart),!s.holdHandoffFrame);
     if(s.autoStart) assert.equal(film.sceneDuration(p,s.handoffSceneId),1.5);
   }
-  for(const [n,pattern] of [[1,/Толь, раз уж ты встал, расскажи залу/],[10,/как мы в этом году поработали/],[21,/Мы к этому шли/]]){
-    const scene=p.scenes.find(s=>s.id===p.stops[n-1].handoffSceneId);
-    const frame=p.clips.filter(c=>c.sceneId===scene.id&&c.kind==='frame').at(-1);
-    assert.equal(frame.assetId,'image:ny.oscar_tolya');
-    assert.match(p.utterances.find(u=>u.id===scene.utteranceIds.at(-1)).text,pattern);
-  }
-  assert.match(p.stops[9].hostCue,/Итоги года/);
+  // Презентация Толи идёт целиком: после шуток вступления и до правил вечера.
+  assert.deepEqual(p.sequence.slice(1,5).map(n=>n.sceneId),['NY-INTRO','NY-TOLYA-INTRO','NY-TOLYA-THANKS','NY-LORD']);
+  const deck=p.scenes.find(s=>s.id==='NY-TOLYA-INTRO');
+  assert.match(await read(deck.htmlClip.src),/__memoryBridge/);
+  assert.equal(p.clips.filter(c=>c.sceneId===deck.id&&c.kind==='frame').at(-1).assetId,'image:ny.oscar_tolya');
+  assert.equal(p.clips.filter(c=>c.sceneId===deck.id&&c.event==='HOST_CONTINUE').length,1);
+  // Пока открыта вставка, часы фильма стоят: иначе следующий кадр закрывает её и уходит дальше.
+  assert.match(await read('repo/src/chronicles/ChroniclesApp.ts'),/else if\(this\.playing&&!this\.memoriesModal&&/);
+  for(const n of [1,10,21]) assert.doesNotMatch(p.utterances.find(u=>u.id==='R'+n+'.ВХОД').text,/Спасибо, Толя/);
   assert.match(p.stops[8].hostCue,/Пиксель-арт/);
-  assert.match(p.stops[20].hostCue,/вспомним/);
   const rounds=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,34];
   const personal=p.sequence.filter(n=>n.sceneId?.startsWith('NY-PERSONAL-'));
   assert.deepEqual(personal.map(n=>n.sceneId),rounds.map(n=>'NY-PERSONAL-'+n));

@@ -18,18 +18,16 @@ export function oscarScript(project) {
   line('*Сценарий для ведущего. Ведущий читает ремарки про себя. Реплики Лорда звучат его голосом и идут субтитрами. В опросах звучат только ветки непустых групп. Из вариантов финала игра выбирает один.*');
   line('## Открытие церемонии');
   line(scene('NY-INTRO'));
+  line(scene('NY-TOLYA-INTRO'));
+  line('> **Слово Толе.** Презентация про 2026 и 2027 год откроется сама. Листать стрелками или кликом. После выступления нажать «Дальше».');
+  line(scene('NY-TOLYA-THANKS'));
   line(scene('NY-LORD'));
-  const talks = {1:'Приветствие и главные достижения года',10:'Итоги года',21:'Команда, проекты и технологии'};
   project.stops.forEach(({ game, topic, roomSceneId }, i) => {
     const n = i+1;
     if (n===21) {
       line('## Коллективный портрет Playbox');
       line('> При повторном голосовании учитывается последний результат. На экране до семи тем, лидеры и доли среди проголосовавших. При равенстве показаны все лидеры. Фраза о начале дня и жанре рабочего фильма зависит от ответов зала.');
       line(scene('NY-PORTRAIT'));
-    }
-    if (talks[n]) {
-      line(scene(project.stops[i].handoffSceneId));
-      line('> **Слово Толе.** '+talks[n]+'. После выступления нажать «Продолжить» для перехода к № '+n+'.');
     }
     // An award that opens the question is read before its heading.
     const award = game.introIds.filter(id=>id.startsWith('OSCAR.'));
@@ -81,7 +79,7 @@ export function oscarScript(project) {
   line('## Общий эпилог');
   line(scene('NY-TOAST'));
   line(scene('NY-TOLYA'));
-  line('> **Слово Толе.** Планы на 2027 год, благодарности и тост. После тоста нажать «Продолжить».');
+  line('> **Слово Толе.** Благодарности и тост. После тоста нажать «Продолжить».');
   line(scene('NY-WISH'));
   line('## Концерт ИИ-Лорда');
   line('> Лорд на сцене поёт «Есть минутка?» · 4 мин 45 с. Песня начинается сама. Текст: docs/lyrics_and_roasts/NEW_YEAR_2027_SONG_V2.md.');
