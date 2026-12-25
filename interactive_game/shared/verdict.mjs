@@ -24,8 +24,7 @@ export function recordDecision({round,raw,result},snap,now=Date.now()){
   const others=proposals.filter(p=>p.active&&key(p.text)===key(raw)&&p.id!==author?.id).map(p=>p.name);
   const won=result.event==='correct';
   const good=won||['letter_correct','letter_misplaced'].includes(result.event);
-  const row=raw.toUpperCase()+' · '+(author?.name||'Ведущий')+(others.length?'   /   Поддержали — '+others.join(', '):'');
-  history[good?'good':'bad'].push(row);
+  history[good?'good':'bad'].push({answer:raw.toUpperCase(),name:author?.name||'Ведущий',others});
   if(!result.final)return;
   const valid=correctKeys(game);
   const ignored=[...history.first.values()].find(p=>valid.includes(key(p.text)));
@@ -33,8 +32,8 @@ export function recordDecision({round,raw,result},snap,now=Date.now()){
     proposals.filter(p=>p.active&&valid.includes(key(p.text))).length>proposals.filter(p=>p.active&&key(raw)===key(p.text)).length;
   const special=!won&&ignored;
   const id=special&&override?9:index*3+(won?0:special?2:1);
-  const rows=won?history.good:history.bad;
-  if(special)rows.unshift('Верная версия · '+ignored.name+' · за '+Math.max(0,Math.round((now-ignored.at)/1000))+' с до решения');
-  if(override&&!won)rows.push('Решающий выбор · Ведущий');
-  return {id,rows,title:won?'Заслуги личного состава':special?'Особое мнение':'Установлены виновники поражения'};
+  const entries=won?history.good:history.bad;
+  if(special)entries.unshift({answer:'Верная версия',name:ignored.name+' · за '+Math.max(0,Math.round((now-ignored.at)/1000))+' с до решения',others:[]});
+  if(override&&!won)entries.push({answer:'Решающий выбор',name:'Ведущий',others:[]});
+  return {id,entries,title:won?'Заслуги личного состава':special?'Особое мнение':'Установлены виновники поражения'};
 }

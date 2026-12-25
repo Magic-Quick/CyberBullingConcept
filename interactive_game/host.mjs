@@ -4,7 +4,7 @@ import { LiveGameTransport } from './shared/transport.mjs?v=take1';
 import { TEAMS, NO_TEAMS, recordTeams, teamTotals, winners } from './shared/teams.mjs?v=ny51';
 import { showHistory } from './shared/history.mjs?v=oscar137';
 import { groupsReady } from './shared/engine.mjs?v=seat1';
-import { drawGroups } from './shared/groups_card.mjs?v=oscar116';
+import { drawGroups } from './shared/groups_card.mjs?v=board1';
 
 import { createPixelCue, pixelCue } from './shared/oscar-pixel.mjs';
 import { tolyaOnStage } from './shared/oscar-speaker.mjs';
@@ -1433,7 +1433,8 @@ async function boot() {
 
 boot();
 
-import {key,lines,recordDecision} from './shared/verdict.mjs?v=ny51';
+import {key,lines,recordDecision} from './shared/verdict.mjs?v=board1';
+import { drawNames } from './shared/names_card.mjs?v=board1';
 window.addEventListener('ny-verdict',({detail})=>{
   const result=recordDecision(detail,currentSnapshot);
   const teams=recordTeams(detail,currentSnapshot);
@@ -1454,6 +1455,7 @@ window.addEventListener('ny-solved',({detail})=>{
 const HEADING_CSS='margin:0;color:#ff9058;text-transform:uppercase;letter-spacing:.13em;font:bold .96em monospace;text-shadow:0 0 18px #ff5e1aaa';
 const ACTION_CSS='border:1.5px solid rgba(255,218,140,.72);border-radius:40px;background:linear-gradient(175deg,#ffba18,#ff6200);color:#ffffff;cursor:pointer;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;font-weight:600;font-size:.66em;padding:.55em 1.5em;box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 6px 24px rgba(255,116,0,.45);text-shadow:0 1px 2px rgba(0,0,0,.28)';
 const VERDICT_BOARD_URL=new URL('./shared/theme-newyear/verdict-board.webp',import.meta.url).href;
+new Image().src=VERDICT_BOARD_URL; // the board must be there when it starts to come closer
 function createCard(doc){
     const card=doc.createElement('dialog');
     card.className='lord-verdict';
@@ -1461,33 +1463,53 @@ function createCard(doc){
     const bg=doc.createElement('img');
     bg.src=VERDICT_BOARD_URL;
     bg.alt='';
-    bg.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none';
+    bg.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform-origin:50% 51%';
     const stage=doc.createElement('div');
     stage.style.cssText='position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:100%;padding:14% 15.5%;gap:2.2vh';
     card.append(bg,stage);
     function add(tag,text,css){
       const el=doc.createElement(tag);el.textContent=text;el.style.cssText=css;stage.append(el);return el;
     }
-    return {card,stage,add};
+    /** The board comes closer until its frame is off the screen. Returns the milliseconds it takes. */
+    function zoom(delay=0){
+      const close='scale(1.6)', duration=900;
+      if(doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)').matches){bg.style.transform=close;return 0;}
+      bg.animate([{transform:'none'},{transform:close}],{delay,duration,easing:'cubic-bezier(.6,0,.2,1)',fill:'both'});
+      return delay+duration;
+    }
+    return {card,stage,add,zoom};
 }
 // Without a duration the card waits for the host.
 function presentTeamCard(title,fill,duration){
   return new Promise(resolve=>{
     const doc=chroniclesEmbed.querySelector('iframe')?.contentDocument;
     if(!doc)return resolve();
-    const {card,add}=createCard(doc);
-    add('h2',title,HEADING_CSS);
-    fill(add);
+    const {card,stage,add}=createCard(doc);
+    stage.style.padding='10% 16%';
+    const heading=add('h2',title,HEADING_CSS);
+    const body=add('div','','flex:none;display:flex;flex-direction:column;align-items:center;gap:.3em;width:100%;line-height:1.25;text-wrap:balance');
+    fill((...args)=>{const el=add(...args);body.append(el);return el;});
     const action=add('button','Продолжить',ACTION_CSS);
+    // Twice as large as the other cards, or as large as the board lets it be.
+    const fit=()=>{
+      const css=doc.defaultView.getComputedStyle(stage);
+      const room=stage.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)-2*parseFloat(css.rowGap)-heading.offsetHeight-action.offsetHeight;
+      for(let size=2;size>=.6;size-=.1){
+        body.style.fontSize=size+'em';
+        if(body.offsetHeight<=room&&[...body.children].every(el=>el.scrollWidth<=el.clientWidth+1))break;
+      }
+    };
+    const watch=new doc.defaultView.ResizeObserver(fit);
     const timer=duration&&setTimeout(done,duration);
-    function done(){clearTimeout(timer);card.remove();resolve();}
+    function done(){clearTimeout(timer);watch.disconnect();card.remove();resolve();}
     action.onclick=done;
     card.oncancel=e=>{e.preventDefault();done()};
     doc.body.append(card);card.showModal();
+    watch.observe(stage);
   });
 }
 function addTeamTable(add,columns,rows){
-  const table=add('div','','display:grid;grid-template-columns:repeat('+columns.length+',auto);align-items:baseline;gap:.5em 1.6em;max-width:92%');
+  const table=add('div','','display:grid;grid-template-columns:repeat('+columns.length+',auto);align-items:baseline;gap:.2em 1.2em;max-width:92%');
   const cell=(text,css)=>{
     const el=table.ownerDocument.createElement('span');el.textContent=text;el.style.cssText=css;table.append(el);
   };
@@ -1531,31 +1553,36 @@ function presentTotals(){
       .map(team=>({team,cells:[teamShare({correct:teamSum(team,'correct'),total:teamSum(team,'total')}),String(totals[team])]})));
   });
 }
-function presentVerdict({id,rows,title},muted){
+function presentVerdict({id,entries,title},muted){
   return new Promise(resolve=>{
     const doc=chroniclesEmbed.querySelector('iframe')?.contentDocument;
     if(!doc)return resolve();
-    const {card,add}=createCard(doc);
+    const {card,stage,add,zoom}=createCard(doc);
     const heading=add('h2','ИИ-ЛОРД',HEADING_CSS);
     const text=add('div',lines[id],'max-width:96%;max-height:44vh;overflow:auto;white-space:pre-line;overflow-wrap:anywhere;text-wrap:balance;color:#58ffe8;text-shadow:0 0 12px #00f5d477;padding:.3em');
     text.setAttribute('aria-live','polite');
     const action=add('button','К именам',ACTION_CSS);
     const audio=new Audio(new URL('../game-portal/assets/verdict/'+id+'.mp3',location.href).href);
-    let timer,finished=false,revealed=false;
+    let timer,names,finished=false,revealed=false;
     const voice = hostMix.bind(audio, 'voice', 1, muted);
     const sync=setInterval(()=>{voice.refresh();if(!card.isConnected)done()},150);
     function done(){
       if(finished)return;
       finished=true;clearTimeout(timer);clearInterval(sync);
-      audio.pause();voice.dispose();card.remove();resolve();
+      audio.pause();voice.dispose();names?.close();card.remove();resolve();
     }
     function reveal(){
       if(finished||revealed)return;
       revealed=true;clearTimeout(timer);audio.pause();
+      const wait=zoom();
+      if(wait)stage.animate([{opacity:0},{opacity:1}],{delay:wait-150,duration:350,fill:'both'});
       heading.textContent=title;
-      text.textContent=rows.join('\n');text.scrollTop=0;
+      text.remove();
+      stage.style.padding='5vh 5vw 4vh';
+      names=drawNames({stage,before:action},entries);
       action.textContent='Продолжить';action.onclick=done;
-      timer=setTimeout(done,Math.max(6500,rows.join('').length*80));
+      const letters=entries.flatMap(e=>[e.answer,e.name,...e.others]).join('').length;
+      timer=setTimeout(done,wait+Math.max(6500,letters*80,names.pass));
     }
     function play(){
       if(finished||revealed)return;

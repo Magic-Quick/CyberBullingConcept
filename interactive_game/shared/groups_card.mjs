@@ -3,29 +3,18 @@ const styles = `
 .pb-groups {
   box-sizing:border-box; display:grid; height:100%; min-height:0;
   grid-template-rows:auto auto 1fr; grid-template-columns:repeat(3,minmax(0,1fr));
-  column-gap:1.55vw; padding:3.3vh 2.5vw;
-  font:400 min(2.12vw,3.8vh)/1.2 Inter,"Segoe UI",Arial,sans-serif;
+  padding:6vh 2.2vw 3vh;
+  font:400 min(2.35vw,4.2vh)/1.2 Inter,"Segoe UI",Arial,sans-serif;
   text-align:left; color:#f6f7ff;
 }
 .pb-groups * {box-sizing:border-box}
-.pb-groups section {
-  position:relative; isolation:isolate; display:grid; grid-template-rows:subgrid;
-  grid-row:1/4; min-width:0; min-height:0; padding:4.7vh 1.8vw 2.8vh;
-  border-radius:2.1vw;
-  background:linear-gradient(120deg,#43faff,#476aff 42%,#f554ff 80%,#60dbff);
-  background-size:125% 125%; animation:pb-rim 8s ease-in-out infinite alternate;
-}
-.pb-groups section::before {
-  content:""; position:absolute; inset:max(1px,.16vw); border-radius:1.95vw;
-  background:linear-gradient(125deg,#042039 0%,#080d20 26%,#09091a 68%,#21102e);
-  z-index:-1;
-}
-@keyframes pb-rim {to {background-position:100% 100%}}
+.pb-groups section {display:grid; grid-template-rows:subgrid; grid-row:1/4; min-width:0; min-height:0; padding:0 1.8vw}
+.pb-groups section + section {border-left:1px solid #829ddb55}
 .pb-groups header {display:flex; gap:.5em; justify-content:space-between; align-items:start;
-  font-size:1.16em; font-weight:700; overflow-wrap:anywhere; min-width:0}
+  font-size:1.12em; font-weight:700; overflow-wrap:break-word; min-width:0}
 .pb-groups header b {flex:none; margin-right:.45em; font-size:.91em; font-weight:600; color:#e7e6ff}
-.pb-groups strong {display:block; min-height:2em; font-size:.94em; padding:.32em 0;
-  color:#c9aeff; font-weight:600; overflow-wrap:anywhere}
+.pb-groups strong {display:block; min-height:1.9em; font-size:1.18em; line-height:1.2; padding:.3em 0;
+  color:#50faff; font-weight:700; overflow-wrap:break-word}
 .pb-groups .pb-window {position:relative; overflow:hidden; min-height:0; border-top:1px solid #829ddb66; padding-top:.35em}
 .pb-groups .pb-scroll {height:100%; overflow:hidden; padding-right:.36em}
 .pb-groups .pb-list {margin:0; padding:0; list-style:none}
@@ -47,7 +36,7 @@ const styles = `
   font-size:1.05em; font-weight:650; line-height:1.25; text-wrap:pretty; overflow-wrap:anywhere;
   background:#040912e6; border:1px solid #38aeff77; border-radius:.6em}
 .pb-talk .pb-joke:empty {display:none}
-.pb-talk .pb-credits {position:absolute; inset:6vh 8% 5vh 52%; display:flex; flex-direction:column; min-width:0}
+.pb-talk .pb-credits {position:absolute; inset:7vh 4% 5vh 53%; display:flex; flex-direction:column; min-width:0}
 .pb-talk .pb-choice {display:flex; gap:.6em; justify-content:space-between; align-items:baseline;
   font-size:1.2em; font-weight:700; overflow-wrap:anywhere}
 .pb-talk .pb-choice b {flex:none; color:#e7e6ff}
@@ -65,9 +54,6 @@ const styles = `
   .pb-talk .pb-joke {left:4%; width:92%; bottom:auto; top:32%}
   .pb-talk .pb-credits {inset:50% 4% 3%}
 }
-@media (prefers-reduced-motion:reduce) {
-  .pb-groups section {animation:none}
-}
 `;
 
 /** Seconds of names before the nickname and the joke: both are read, not heard. */
@@ -75,7 +61,7 @@ const LEAD=2.5;
 /** Seconds the last names stand still before the next group. */
 const TAIL=1.2;
 
-export function drawGroups({card,stage,add}, {groups,lordUrl}) {
+export function drawGroups({card,stage,add,zoom}, {groups,lordUrl}) {
   const doc = card.ownerDocument;
   const win = doc.defaultView;
   const reduced = win.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,7 +74,10 @@ export function drawGroups({card,stage,add}, {groups,lordUrl}) {
   };
   put(card,'style',styles);
   card.setAttribute('aria-label','Результаты опроса');
-  stage.style.gap='0';
+  stage.style.gap=stage.style.padding='0';
+  // The board comes closer once; the first group waits until its frame has left the screen.
+  let intro=zoom(400);
+  if(intro) stage.animate([{opacity:0},{opacity:1}],{delay:intro-150,duration:350,fill:'both'});
   const talk=put(stage,'div','','pb-talk');
   talk.hidden=true;
   if(lordUrl) {
@@ -154,7 +143,7 @@ export function drawGroups({card,stage,add}, {groups,lordUrl}) {
     }
   }
   let current=null, roll=null, paused=false, said='';
-  // The names come from below. A short list stops in the middle, a long one on its last names.
+  // A short list stands in the middle. A long one comes from below and stops on its last names.
   // A resize keeps the time already passed, so the film's schedule holds.
   function fitRoll() {
     if(!roll) return;
@@ -164,12 +153,12 @@ export function drawGroups({card,stage,add}, {groups,lordUrl}) {
     roll.size=height+':'+full;
     const end=full<=height ? (height-full)/2 : height-full;
     roll.seconds??=full<=height ? 2 : Math.min(18,Math.max(5,(full+height*.2)/(height*.2)));
-    const at=roll.motion?.currentTime ?? 0;
+    const at=roll.motion?.currentTime ?? -roll.wait;
     roll.motion?.cancel();
-    const start=reduced ? Math.max(0,end) : height*.85;
+    const start=full<=height ? end : reduced ? 0 : height*.85;
     roll.motion=list.animate([{transform:'translateY('+start+'px)'},{transform:'translateY('+end+'px)'}],{
       duration:roll.seconds*1000, fill:'both',
-      easing:reduced ? 'steps('+Math.max(1,Math.ceil(full/height))+',end)' : full<=height ? 'ease-out' : 'linear'});
+      easing:reduced ? 'steps('+Math.max(1,Math.ceil(full/height))+',end)' : 'linear'});
     roll.motion.currentTime=at;
     if(paused) roll.motion.pause();
   }
@@ -195,11 +184,13 @@ export function drawGroups({card,stage,add}, {groups,lordUrl}) {
       const frame=put(credits,'div','','pb-roll');
       const list=put(frame,'ul','',g.names.length>14?'pb-many':'');
       for(const name of g.names) put(list,'li',name);
-      roll={window:frame,list,nick};
+      const wait=intro;
+      intro=0;
+      roll={window:frame,list,nick,wait};
       watch.observe(frame);
       watch.observe(list);
       fitRoll();
-      return LEAD;
+      return LEAD+wait/1000;
     },
     name(id,text) {
       const column=columns.get(id);
