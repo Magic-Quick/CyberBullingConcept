@@ -253,8 +253,6 @@ scene('NY-LORD','Номинации',[
   [lordCrossed,'И начнём мы с человека, который за время моего вступления уже успел отличиться.'],
   [voronTable,'За выдающийся вклад в исследование внеземных форм жизни — Ворон!','short'],
   [lordEyes,'Ворон, отпусти его нахуй, иди за наградой.','chuckle_short'],
-  [lordMedium,'Эту премию я хочу вручить человеку, благодаря которому мы все здесь познакомились.'],
-  [tolyaTable,'За создание киновселенной, из которой хуй выйдешь, — Анатолий Щербаков!','chuckle_full'],
 ]);
 
 // Keep all score readings in the source. Playback and seeking select exactly one.
@@ -635,6 +633,12 @@ const interludes = new Map([
     [khachanovTable,'За лучший сериал с самым коротким описанием серий — Виталий Хачанов!','warm','OSCAR.NY-PERSONAL-19.6'],
     [lordFacepalm,'И ни один человек в чате так и не решился спросить, что именно.',undefined,'OSCAR.NY-PERSONAL-19.7'],
   ]],
+  // The last personal award: the founder first, then the portrait of everyone he brought together.
+  [20,[
+    [lordMedium,'Эту премию я хочу вручить человеку, благодаря которому мы все здесь познакомились.'],
+    [lordCloseup,'Хотя некоторые из вас, судя по перепискам в Слаке, предпочли бы этого избежать.'],
+    [tolyaTable,'За создание киновселенной, из которой хуй выйдешь, — Анатолий Щербаков!','chuckle_full'],
+  ]],
   // Right after «Ёлки последние», which were not the last ones either.
   [34,[
     [lordCards,'Александр Панков однажды описал целый жанр: «Когда дают плейбл и говорят, что он на один промт».',undefined,'OSCAR.NY-PERSONAL-19.2'],
@@ -648,7 +652,8 @@ for (const [round,lines] of interludes) {
   scenes.set(id,entry);
   p.scenes.push(entry);
   scene(id,'Церемония',lines);
-  const index = p.sequence.findIndex(n=>n.stopId===p.stops[round].id);
+  // The story after № 20 announces the portrait, so the award goes before it.
+  const index = p.sequence.findIndex(n=>round===20 ? n.sceneId==='NY-R20-STORY' : n.stopId===p.stops[round].id);
   if(index<0) throw Error('Нет следующего раунда после '+round);
   p.sequence.splice(index,0,{kind:'scene',sceneId:id});
 }
@@ -909,7 +914,6 @@ prepareSilentLines(p);
   // Award statues: Lord holds each custom Oscar statue while announcing the nomination, then cuts to the winner.
   for (const [uid, awardId, winnerCue] of [
     ['OSCAR.NY-LORD.6', award01Alien, /^Ворон/i],
-    ['OSCAR.NY-LORD.9', award02Moebius, /^Анатолий/i],
     ['OSCAR.NY-PERSONAL-1.3', award03Tape, /^Ник/i],
     ['OSCAR.NY-PERSONAL-2.2', award04Tongue, /^Алексей/i],
     ['OSCAR.NY-PERSONAL-3.3', award05Sheep, /^Владимир/i],
@@ -929,6 +933,7 @@ prepareSilentLines(p);
     ['OSCAR.NY-PERSONAL-17.3', award20Oscar, /^Максим/i],
     ['OSCAR.NY-PERSONAL-18.2', award21Karate, /^Ярослав/i],
     ['OSCAR.NY-PERSONAL-19.6', award22Popcorn, /^Виталий/i],
+    ['OSCAR.NY-PERSONAL-20.3', award02Moebius, /^Анатолий/i],
     ['OSCAR.NY-PERSONAL-19.4', award23Vhs, /^Александр/i],
   ]) {
     cut(uid + '.frame', uid, [[null, 'image:' + awardId], [winnerCue]]);

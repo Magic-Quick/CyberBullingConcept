@@ -63,10 +63,9 @@ export function oscarScript(project) {
     }
     const prize = {10:'Лучшая производственная драма',17:'Лучший актёр',18:'Роль ИИ-Лорда',19:'Фильм года Playbox'}[n];
     if (prize) line('> После прожарки зал видит результат номинации «'+prize+'». При ничьей премия общая. После объявления результата — аплодисменты. Без голосов нет награды и аплодисментов.');
-    if (roomSceneId) line(scene(roomSceneId));
-
-    const personal = 'NY-PERSONAL-'+n;
-    if (project.sequence.some(node=>node.sceneId===personal)) line(scene(personal));
+    // As in the film: the award of № 20 comes before the words that lead to the portrait.
+    const place = id=>project.sequence.findIndex(node=>node.sceneId===id);
+    for (const id of [roomSceneId,'NY-PERSONAL-'+n].filter(id=>id && (id===roomSceneId || place(id)>=0)).sort((a,b)=>place(a)-place(b))) line(scene(id));
     if (n===8) {
       line('### Отдельная премия «Лучшие визуальные эффекты»');
       line('> Открыть «Конкурсы» → «Пиксель-арт». Выбрать тему и запустить таймер. Дождаться окончания минуты, чтобы пульты успели отправить последние штрихи. Общий счёт не меняется.');

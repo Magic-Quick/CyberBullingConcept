@@ -111,7 +111,7 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   // Слово Толе передаётся два раза: на презентации и на тосте в конце.
   for(const n of [1,10,21]) assert.doesNotMatch(p.utterances.find(u=>u.id==='R'+n+'.ВХОД').text,/Спасибо, Толя/);
   assert.match(p.stops[8].hostCue,/Пиксель-арт/);
-  const rounds=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,34];
+  const rounds=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,34];
   const personal=p.sequence.filter(n=>n.sceneId?.startsWith('NY-PERSONAL-'));
   assert.deepEqual(personal.map(n=>n.sceneId),rounds.map(n=>'NY-PERSONAL-'+n));
   for (const [i,node] of personal.entries()){
@@ -119,6 +119,9 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
     assert.equal(p.sequence.slice(0,at).filter(n=>n.stopId).at(-1).stopId,'NY-R'+rounds[i]);
     assert.equal(p.clips.filter(c=>c.sceneId===node.sceneId&&c.assetId?.startsWith('audio:oscar.applause.')).length,rounds[i]===5?2:1); // Даниил просит второй вариант аплодисментов; две премии подряд не вручаем
   }
+  // Премия Толи — до слов «Все двадцать опросов позади», которые ведут к портрету.
+  const tolya=p.sequence.findIndex(n=>n.sceneId==='NY-PERSONAL-20');
+  assert.deepEqual(p.sequence.slice(tolya-1,tolya+3).map(n=>n.stopId??n.sceneId),['NY-R20','NY-PERSONAL-20','NY-R20-STORY','NY-PORTRAIT']);
   // Шутка о пикселях и премия автору конкурса звучат после «Продолжить», перед вопросом № 9.
   const nine=p.stops[8].game;
   assert.match(p.utterances.find(u=>u.id===nine.introIds[2]).text,/Мы к этому шли/);
