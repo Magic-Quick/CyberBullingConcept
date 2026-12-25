@@ -235,7 +235,7 @@ p.clips.splice(firstFrame,1,...openingShots.map(([image],i)=>({
     scene(id,title,lines);
     p.sequence.splice(p.sequence.findIndex(n=>n.sceneId==='NY-LORD'),0,{kind:'scene',sceneId:id});
   };
-  add('NY-TOLYA-INTRO',{htmlClip:{src:'media/interactive/new_year_2027/clips/New_Year_2027.html'}},'Толя · Про 26-й и 27-й',[
+  add('NY-TOLYA-INTRO',{htmlClip:{src:'media/interactive/new_year_2027/clips/New_Year_2027.html',slides:{count:18,seconds:20}}},'Толя · Про 26-й и 27-й',[
     [lordMedium,'Толя — единственный человек в этом зале, который досматривает мобильную рекламу до конца.'],
     [lordEyes,'А потом ещё выясняет, какого хуя заказали не у нас.'],
     [tolyaHost,'Толь, расскажи залу пару моментов про двадцать шестой и двадцать седьмой. Только без обещаний на январь, я записываю.','short'],

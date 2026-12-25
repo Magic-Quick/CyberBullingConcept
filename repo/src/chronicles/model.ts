@@ -17,7 +17,9 @@ export interface Scene {
   /** In speech-free gaps, follow this music track's sample clock for beat cuts. */
   clockTrackId?: string;
   /** Optional standalone HTML clip launched automatically after the scene's spoken intro. */
-  htmlClip?: { src: string; startSlide?: number };
+  htmlClip?: { src: string; startSlide?: number;
+    /** Slides of a live speaker: they play inside the film, each takes its share of the timeline. */
+    slides?: { count: number; seconds: number } };
 }
 export type TrackKind = 'frame' | 'image' | 'nameplate' | 'screen' | 'subtitle' | 'voice' | 'audio' | 'sfx' | 'interactive';
 export interface Track { id: string; label: string; kind: TrackKind; order: number; channel?: string; muted?: boolean; locked?: boolean; hidden?: boolean; }

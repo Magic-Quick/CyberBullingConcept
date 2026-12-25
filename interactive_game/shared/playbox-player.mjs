@@ -214,7 +214,7 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
   // Where the event really happens, which is also where a click on its diamond leads.
   const eventTime = (event, chapter) =>
     event.game ? chapter.voteStart ?? chapter.gameStart ?? chapter.start
-      : chapter.id === 'NY-TOLYA' || chapter.id === 'NY-TOLYA-INTRO' ? chapter.start + chapter.duration
+      : chapter.id === 'NY-TOLYA' || chapter.id === 'NY-TOLYA-INTRO' ? chapter.liveStart ?? chapter.start + chapter.duration
       : event.tolya || event.drawing ? chapter.gameStart ?? chapter.start
       : chapter.start;
 
@@ -523,8 +523,8 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     $('duration').textContent = clock(total);
     const voting = movie.votingSeconds;
     $('voteClock').hidden = voting === undefined;
-    $('prev').title = voting === undefined ? 'Предыдущая фраза' : 'Предыдущая фраза. Голосование начнётся заново';
-    $('next').title = voting === undefined ? 'Следующая фраза' : 'Закончить голосование без ответа';
+    $('prev').title = movie.slidesOpen ? 'Предыдущий слайд' : voting === undefined ? 'Предыдущая фраза' : 'Предыдущая фраза. Голосование начнётся заново';
+    $('next').title = movie.slidesOpen ? 'Следующий слайд' : voting === undefined ? 'Следующая фраза' : 'Закончить голосование без ответа';
     if (voting !== undefined) $('voteClock').textContent = 'Голосование ' + Math.floor(voting / 60) + ':' + String(Math.floor(voting % 60)).padStart(2, '0');
 
     const playing = Boolean(movie.isPlaying);

@@ -19,7 +19,7 @@ export function oscarScript(project) {
   line('## Открытие церемонии');
   line(scene('NY-INTRO'));
   line(scene('NY-TOLYA-INTRO'));
-  line('> **Слово Толе.** Презентация про 2026 и 2027 год откроется сама. Листать стрелками или кликом. После выступления нажать «Дальше».');
+  line('> **Слово Толе.** Презентация про 2026 и 2027 год откроется сама. Листать стрелками или кликом. После последнего слайда нажать «вперёд» ещё раз, фильм продолжится сам.');
   line(scene('NY-TOLYA-THANKS'));
   line(scene('NY-LORD'));
   project.stops.forEach(({ game, topic, roomSceneId }, i) => {

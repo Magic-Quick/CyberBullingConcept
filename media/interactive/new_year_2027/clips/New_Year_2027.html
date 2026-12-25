@@ -780,14 +780,21 @@ function freeze(on){
 /* Любое перелистывание снимает паузу. */
 addEventListener('keydown',function(e){if(/^(Arrow|Page|Home|End|Enter|Backspace| )/.test(e.key))freeze(false)},true);
 addEventListener('click',function(){freeze(false)},true);
+/* Нажатие «вперёд» на последнем слайде возвращает в фильм. Первые полторы секунды не в счёт: это лишний клик. */
+var over=false,lastSince=0;
+function step(){return document.querySelectorAll('#dots i.f').length}
+setInterval(function(){if(slide()<window.__deck.n)lastSince=0;else if(!lastSince)lastSince=Date.now()},100);
+function leave(){if(slide()<window.__deck.n||step()<window.__deck.steps(window.__deck.n-1)||!lastSince||Date.now()-lastSince<1500)return false;over=true;return true}
+addEventListener('keydown',function(e){if(/^(ArrowRight|ArrowDown|PageDown|Enter| )$/.test(e.key)&&!document.getElementById('ov').classList.contains('open')&&document.getElementById('jump').style.display!=='block')leave()},true);
+document.getElementById('stage').addEventListener('click',function(e){if(e.clientX>=innerWidth*.25&&!e.target.closest('#cnt,a,button'))leave()},true);
 function back(){dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'}))}
 window.__memoryBridge={
   prev:function(){window.focus();back()},
-  next:function(){window.focus();freeze(false);window.__deck.next()},
+  next:function(){window.focus();freeze(false);if(!leave())window.__deck.next()},
   toggle:function(){window.focus();freeze(!frozen)},
   autoStart:function(){window.focus()},
   seek:function(n){n=Math.round(n);freeze(false);if(n!==slide())window.__deck.go(n-1)},
-  state:function(){return{slide:slide(),total:window.__deck.n,playing:!frozen,finished:false,currentTime:slide(),duration:window.__deck.n,canSeek:true,manual:true}}
+  state:function(){return{slide:slide(),total:window.__deck.n,playing:!frozen,finished:over,atStart:slide()===1&&step()===0,currentTime:slide(),duration:window.__deck.n,canSeek:true,manual:true}}
 };
 })();
 </script>

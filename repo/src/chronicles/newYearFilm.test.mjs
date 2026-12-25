@@ -83,7 +83,13 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   // Кнопки фильма управляют открытой презентацией: пауза, листание, ползунок по слайдам.
   const app=await read('repo/src/chronicles/ChroniclesApp.ts');
   assert.match(app,/insert\.toggle\(\)/);
-  for(const step of ['next','prev']) assert.match(app,new RegExp('if\\(this\\.memoriesModal\\)\\{this\\.memoriesBridge\\?\\.\\(\\)\\?\\.'+step));
+  assert.ok(app.includes('this.memoriesBridge?.()?.next()')&&app.includes('insert?.prev()'));
+  // Слайды занимают свой отрезок основной шкалы, а метка стоит на первом из них.
+  const line=film.viewerTimeline(p),deckAt=p.sequence.findIndex(n=>n.sceneId===deck.id),part=line.chapters.find(c=>c.id===deck.id);
+  const {count,seconds}=deck.htmlClip.slides;
+  assert.equal((await read(deck.htmlClip.src)).match(/<section [^>]*class="s"/g).length,count);
+  assert.equal(line.routeDurations[deckAt],film.sceneDuration(p,deck.id)+count*seconds);
+  assert.equal(part.liveStart,part.start+film.sceneDuration(p,deck.id));
   assert.match(await read(deck.htmlClip.src),/canSeek:true,manual:true/);
   // Пока открыта вставка, часы фильма стоят: иначе следующий кадр закрывает её и уходит дальше.
   assert.match(await read('repo/src/chronicles/ChroniclesApp.ts'),/else if\(this\.playing&&!this\.memoriesModal&&/);

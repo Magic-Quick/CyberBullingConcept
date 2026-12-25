@@ -5,6 +5,7 @@ import { sceneDuration, utteranceRanges } from './timeline';
 export interface ViewerChapter {
   id: string; title: string; start: number; duration: number;
   sceneId?: string; sceneTime?: number; sceneIds?: string[]; stopId?: string;
+  /** Where a live speaker takes over with slides. */ liveStart?: number;
   gameStart?: number; /** The question has been read, the answers are open. */ voteStart?: number; topic?: string; color?: number; interactiveDuration?: number;
   sticker?: 'logo' | 'speech' | 'punishment' | 'reward' | 'song';
 }
@@ -131,7 +132,9 @@ export function viewerTimeline(project: Project, score = 0, previewEnding?: stri
       continue;
     }
     const scene = project.scenes.find(s => s.id === route.sceneId);
-    const duration = scene ? sceneDuration(project, scene.id) : 0;
+    const spoken = scene ? sceneDuration(project, scene.id) : 0;
+    const slides = scene?.htmlClip?.slides;
+    const duration = spoken + (slides ? slides.count * slides.seconds : 0);
     routeDurations.push(duration);
     if (scene) {
       if (group && (scene.id === group.id || scene.kind === 'shared')) {
@@ -140,7 +143,7 @@ export function viewerTimeline(project: Project, score = 0, previewEnding?: stri
         if (scene.id === group.id) group = undefined;
       } else {
         group = undefined;
-        chapters.push({ id: scene.id, title: scene.title, start: cursor, duration,
+        chapters.push({ id: scene.id, title: scene.title, start: cursor, duration, ...(slides ? { liveStart: cursor + spoken } : {}),
           color: ROOM_COLORS[scene.id] ?? NEUTRAL_COLOR, ...(scene.kind === 'song' ? { sticker: 'song' as const } : {}) });
       }
     }

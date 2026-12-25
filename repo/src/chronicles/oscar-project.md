@@ -47422,7 +47422,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "id": "NY-TOLYA-INTRO",
       "kind": "epilogue",
       "htmlClip": {
-        "src": "media/interactive/new_year_2027/clips/New_Year_2027.html"
+        "src": "media/interactive/new_year_2027/clips/New_Year_2027.html",
+        "slides": {
+          "count": 18,
+          "seconds": 20
+        }
       },
       "title": "Толя · Про 26-й и 27-й",
       "utteranceIds": [

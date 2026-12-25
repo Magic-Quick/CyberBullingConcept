@@ -122,6 +122,10 @@
   display: flex;
   flex-direction: column;
 }
+/* Slides of a live speaker lie in the frame like any picture of the film. */
+.chronicles-memories-modal.slides {
+  background: #05030a;
+}
 .chronicles-memories-bar {
   flex-shrink: 0;
   display: flex;
