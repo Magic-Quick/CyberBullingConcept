@@ -144,9 +144,9 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   // После ролика с орлом в №31 второго видео подряд нет.
   assert.ok(!p.sequence.some(n=>n.sceneId==='NY-INSERT-31'));
   assert.ok(p.utterances.every(u=>(!u.audioAssetId || (hasVoice(p,u) && u.audioTextHash===u.textHash)) && u.text.trim() && u.words.length && u.duration>0));
-  // Первый ролик архива идёт после премии за вопрос о прожарке, до блока «Большое кино».
+  // Первый ролик архива идёт сразу за вопросом о прожарке, до премии Лекса и блока «Большое кино».
   const order=p.sequence.map(n=>n.stopId??n.sceneId),archive=order.indexOf('NY-MEM-1');
-  assert.deepEqual(order.slice(archive-1,archive+3),['NY-PERSONAL-12','NY-MEM-1','NY-MEM-1-OUT','NY-R13']);
+  assert.deepEqual(order.slice(archive-1,archive+4),['NY-R12','NY-MEM-1','NY-MEM-1-OUT','NY-PERSONAL-12','NY-R13']);
   for(let score=0;score<=16;score++){
     const ending=score>=10?'NY-END-GOOD':score===9?'NY-END-NEUTRAL':'NY-END-BAD';
     const timeline=film.viewerTimeline(p,score);

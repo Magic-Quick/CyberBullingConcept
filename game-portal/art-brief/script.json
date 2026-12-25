@@ -2591,102 +2591,6 @@
    ]
   },
   {
-   "id": "NY-PERSONAL-12",
-   "title": "Персональная премия Киноакадемии Playbox",
-   "shots": [
-    {
-     "id": "OSCAR.NY-PERSONAL-12.1.frame",
-     "status": "ready",
-     "source": "ny_oscar_lord_wide_crossed.jpg",
-     "label": "ИИ-Лорд · На троне, нога на ногу",
-     "lines": [
-      {
-       "note": "",
-       "text": "Лекс однажды спросил в Слаке: «Что там люди делали до агентов? Куда запросы писать, чтобы кто-то делал мою работу?»"
-      }
-     ],
-     "n": 93,
-     "image": {
-      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
-      "width": 1280,
-      "height": 720
-     }
-    },
-    {
-     "id": "OSCAR.NY-PERSONAL-12.2.frame",
-     "status": "ready",
-     "source": "ny_oscar_lord_eyes.jpg",
-     "label": "ИИ-Лорд · Макро лица и глаз",
-     "lines": [
-      {
-       "note": "",
-       "text": "Лекс, раньше мы писали это друг другу."
-      }
-     ],
-     "n": 94,
-     "image": {
-      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
-      "width": 1280,
-      "height": 720
-     }
-    },
-    {
-     "id": "OSCAR.NY-PERSONAL-12.3.frame",
-     "status": "ready",
-     "source": "ny_oscar_award_15_delorean.jpg",
-     "label": "Статуэтка · DeLorean (Лекс Блэквуд)",
-     "lines": [
-      {
-       "note": "",
-       "text": "Премия за лучшую адаптацию к будущему —"
-      }
-     ],
-     "n": 95,
-     "image": {
-      "file": "art-brief/ny_oscar_award_15_delorean-a5f780bc.webp",
-      "width": 1280,
-      "height": 720
-     }
-    },
-    {
-     "id": "OSCAR.NY-PERSONAL-12.3.frame.cut1",
-     "status": "ready",
-     "source": "ny_oscar_lex.jpg",
-     "label": "Лекс Блэквуд · За столиком в зале",
-     "lines": [
-      {
-       "note": "",
-       "text": "Лекс Блэквуд!"
-      }
-     ],
-     "n": 96,
-     "image": {
-      "file": "art-brief/ny_oscar_lex-3c00d6f2.webp",
-      "width": 1280,
-      "height": 720
-     }
-    },
-    {
-     "id": "OSCAR.NY-PERSONAL-12.4.frame",
-     "status": "ready",
-     "source": "ny_oscar_lord_closeup.jpg",
-     "label": "ИИ-Лорд · Крупный портрет",
-     "lines": [
-      {
-       "note": "",
-       "text": "Будущее наступило три месяца назад. Человек уже не помнит, как работал."
-      }
-     ],
-     "n": 97,
-     "image": {
-      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
-      "width": 1280,
-      "height": 720
-     }
-    }
-   ]
-  },
-  {
    "id": "NY-MEM-1",
    "title": "Архив прожарок · Часть 1",
    "shots": [
@@ -2701,7 +2605,7 @@
        "text": "Раз уж речь зашла о пятничных прожарках — я поднял архив."
       }
      ],
-     "n": 98,
+     "n": 93,
      "image": {
       "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
       "width": 1280,
@@ -2719,7 +2623,7 @@
        "text": "Напомню, с какого вообще клиента началась одна очень важная традиция студии. Внимание на экран."
       }
      ],
-     "n": 99,
+     "n": 94,
      "image": {
       "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
@@ -2743,9 +2647,105 @@
        "text": "Вот так, блядь, и рождаются традиции. Едем дальше."
       }
      ],
-     "n": 100,
+     "n": 95,
      "image": {
       "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    }
+   ]
+  },
+  {
+   "id": "NY-PERSONAL-12",
+   "title": "Персональная премия Киноакадемии Playbox",
+   "shots": [
+    {
+     "id": "OSCAR.NY-PERSONAL-12.1.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_wide_crossed.jpg",
+     "label": "ИИ-Лорд · На троне, нога на ногу",
+     "lines": [
+      {
+       "note": "",
+       "text": "Лекс однажды спросил в Слаке: «Что там люди делали до агентов? Куда запросы писать, чтобы кто-то делал мою работу?»"
+      }
+     ],
+     "n": 96,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_wide_crossed-67b28479.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-12.2.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_eyes.jpg",
+     "label": "ИИ-Лорд · Макро лица и глаз",
+     "lines": [
+      {
+       "note": "",
+       "text": "Лекс, раньше мы писали это друг другу."
+      }
+     ],
+     "n": 97,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_eyes-cf4233b2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-12.3.frame",
+     "status": "ready",
+     "source": "ny_oscar_award_15_delorean.jpg",
+     "label": "Статуэтка · DeLorean (Лекс Блэквуд)",
+     "lines": [
+      {
+       "note": "",
+       "text": "Премия за лучшую адаптацию к будущему —"
+      }
+     ],
+     "n": 98,
+     "image": {
+      "file": "art-brief/ny_oscar_award_15_delorean-a5f780bc.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-12.3.frame.cut1",
+     "status": "ready",
+     "source": "ny_oscar_lex.jpg",
+     "label": "Лекс Блэквуд · За столиком в зале",
+     "lines": [
+      {
+       "note": "",
+       "text": "Лекс Блэквуд!"
+      }
+     ],
+     "n": 99,
+     "image": {
+      "file": "art-brief/ny_oscar_lex-3c00d6f2.webp",
+      "width": 1280,
+      "height": 720
+     }
+    },
+    {
+     "id": "OSCAR.NY-PERSONAL-12.4.frame",
+     "status": "ready",
+     "source": "ny_oscar_lord_closeup.jpg",
+     "label": "ИИ-Лорд · Крупный портрет",
+     "lines": [
+      {
+       "note": "",
+       "text": "Будущее наступило три месяца назад. Человек уже не помнит, как работал."
+      }
+     ],
+     "n": 100,
+     "image": {
+      "file": "art-brief/ny_oscar_lord_closeup-2a3ca601.webp",
       "width": 1280,
       "height": 720
      }
@@ -5943,7 +5943,7 @@
      "lines": [
       {
        "note": "",
-       "text": "Помните заказчика, с которого началась наша традиция? Я записал ему официальный ответ студии. На кассету. Ставлю."
+       "text": "Помните заказчика, с которого началась наша традиция? Официальный ответ студии ему давно записан. Ставлю."
       }
      ],
      "n": 185,
@@ -5967,7 +5967,7 @@
      "lines": [
       {
        "note": "",
-       "text": "Ну всё. Без обид. Знатоки, за стол."
+       "text": "Пазл он пусть собирает дальше. А вы, знатоки, за стол."
       }
      ],
      "n": 186,
@@ -5991,7 +5991,7 @@
      "lines": [
       {
        "note": "",
-       "text": "Последний конкурс. Тринадцатого ноября Клод упал полностью, и в канале Фан началась паника. Лекс требовал объяснить, как люди жили до агентов и куда теперь писать, чтобы кто-то делал его работу — а заодно признался, что при каждом сбое судорожно проверяет почту на бан. И тогда Павел поставил точный диагноз. Присылайте версии. Одинаковые соберём вместе, окончательный ответ назовёт ведущий."
+       "text": "Последний конкурс. Тринадцатое ноября, тот самый день, когда Клод упал и Лекс остался без рук. Заодно он признался: при каждом сбое первым делом проверяет почту — вдруг забанили. Павел его понял: у него самого ПТСР от каждого письма Антропик. Присылайте версии. Одинаковые соберём вместе, окончательный ответ назовёт ведущий."
       }
      ],
      "n": 187,

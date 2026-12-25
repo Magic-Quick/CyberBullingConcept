@@ -31,12 +31,6 @@ export function oscarScript(project) {
       line(scene('NY-PORTRAIT'));
     }
     // The clips of the archive stand where one format runs longest.
-    if (n===13) {
-      line('## Архив прожарок');
-      line(scene('NY-MEM-1'));
-      line('> **Ролик 1 · «Эпизод 0. Первое дилдо».** '+length('NY-MEM-1')+'. Запускается сам, части сменяются сами. Клик и пробел ставят паузу, «вперёд» ведёт к следующей части.');
-      line(scene('NY-MEM-1-OUT'));
-    }
     if (n===31) {
       line('## Музыкальная пауза');
       line(scene('NY-MEM-2'));
@@ -65,6 +59,12 @@ export function oscarScript(project) {
     if (prize) line('> После прожарки зал видит результат номинации «'+prize+'». При ничьей премия общая. После объявления результата — аплодисменты. Без голосов нет награды и аплодисментов.');
     // As in the film: the award of № 20 comes before the words that lead to the portrait.
     const place = id=>project.sequence.findIndex(node=>node.sceneId===id);
+    if (n===12) {
+      line('### Архив прожарок');
+      line(scene('NY-MEM-1'));
+      line('> **Ролик 1 · «Эпизод 0. Первое дилдо».** '+length('NY-MEM-1')+'. Запускается сам, части сменяются сами. Клик и пробел ставят паузу, «вперёд» ведёт к следующей части.');
+      line(scene('NY-MEM-1-OUT'));
+    }
     for (const id of [roomSceneId,'NY-PERSONAL-'+n].filter(id=>id && (id===roomSceneId || place(id)>=0)).sort((a,b)=>place(a)-place(b))) line(scene(id));
     if (n===8) {
       line('### Отдельная премия «Лучшие визуальные эффекты»');

@@ -319,14 +319,14 @@ scene(mem1Id,'Архив прожарок · Часть 1',[
 ]);
 scene(mem2Id,'Архив прожарок · Часть 2',[
   [lordFingers,'По правилам «Что? Где? Когда?» знатокам положена музыкальная пауза.'],
-  [lordCards,'Помните заказчика, с которого началась наша традиция? Я записал ему официальный ответ студии. На кассету. Ставлю.'],
+  [lordCards,'Помните заказчика, с которого началась наша традиция? Официальный ответ студии ему давно записан. Ставлю.'],
 ]);
 scene(mem1OutId,'Возвращение к церемонии',[
   [lordEyes,'Вот так, блядь, и рождаются традиции. Едем дальше.'],
 ]);
-// «Без обид» answers the customer's message in the first clip.
+// The second clip ends with «собирает себя по кусочкам, как пазл. Без обид».
 scene(mem2OutId,'Возвращение к игре',[
-  [lordEyes,'Ну всё. Без обид. Знатоки, за стол.'],
+  [lordEyes,'Пазл он пусть собирает дальше. А вы, знатоки, за стол.'],
 ]);
 p.sequence.splice(finalBlock,0,{kind:'scene',sceneId:portraitId});
 function appendScene(id,title,lines) {
@@ -1021,7 +1021,7 @@ prepareSilentLines(p);
 }
 // The clips of the archive break the two longest runs of one format: the polls after the drawing and the sixteen questions
 // of the final. The first follows the question about the roasts, the second is the musical pause before «Что? Где? Когда?».
-for (const [after,...ids] of [['NY-PERSONAL-12',mem1Id,mem1OutId],['NY-R30',mem2Id,mem2OutId]]) {
+for (const [after,...ids] of [['NY-R12',mem1Id,mem1OutId],['NY-R30',mem2Id,mem2OutId]]) {
   const index=p.sequence.findIndex(n=>(n.stopId??n.sceneId)===after);
   if(index<0) throw Error('Нет места для архива: '+after);
   p.sequence.splice(index+1,0,...ids.map(sceneId=>({kind:'scene',sceneId})));
