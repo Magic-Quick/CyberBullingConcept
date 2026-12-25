@@ -68,7 +68,7 @@ const stageLayer = document.getElementById('stageLayer');
 const chroniclesEmbed = document.getElementById('chroniclesEmbed');
 const stageCenter = document.getElementById('stageCenter');
 import { prepareFilm, stopPreparation, publicMedia } from './prepare-film.mjs';
-const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar203';
+const CHRONICLES_EMBED_URL = '../repo/dist-new-year/index.html?v=oscar204';
 const FILM_QUESTIONS_URL = '../repo/dist-new-year/questions.json?v=oscar81';
 // The test page (split_test.html) must not touch the save of the real game.
 const TEST = new URLSearchParams(location.search).get('room') === 'oscar-local' ? '_test' : '';
@@ -384,6 +384,9 @@ function syncContest(snap) {
   if (!transport.room) return;
   if (snap.contest && !contest) loadContest(null); // the host page was reloaded
   if (!snap.contest && contest) { contest.destroy(); contest = null; }
+  // The film leaves out its joke about the drawings when the contest has ended without any.
+  if (snap.contest?.id === 'pixel') currentFilm()?.stage?.ownerDocument.documentElement.toggleAttribute('data-no-drawings',
+    ['reveal', 'done'].includes(snap.contest.phase) && !snap.contest.n);
   const staged = contestOnStage(snap);
   if (staged) contestTrack.setGain(snap.contest.phase === 'reveal' ? 0.18 : 0.34);
   if (staged === Boolean(resumeFilm)) return;
@@ -846,7 +849,10 @@ function mountChroniclesPlayer() {
       if (currentSnapshot.contest) syncContest(currentSnapshot);
       else void loadContest('pixel', true);
     });
-    doc?.addEventListener('oscar-restart', () => syncPortrait(doc, true));
+    doc?.addEventListener('oscar-restart', () => {
+      doc.documentElement.removeAttribute('data-no-drawings');
+      syncPortrait(doc, true);
+    });
     doc?.addEventListener('chronicles-score', () => {
       if (!pendingScore) saveFilm(HOST_FILM_SCORE_KEY, JSON.parse(doc.documentElement.dataset.scoreState));
       renderScore(currentSnapshot);

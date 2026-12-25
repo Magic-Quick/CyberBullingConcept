@@ -120,6 +120,7 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   // Шутка о пикселях и премия автору конкурса звучат после «Продолжить», перед вопросом № 9.
   const nine=p.stops[8].game;
   assert.match(p.utterances.find(u=>u.id===nine.introIds[2]).text,/Мы к этому шли/);
+  assert.deepEqual(nine.drawnIntroIds,nine.introIds.slice(0,3)); // без рисунков шутка пропускается
   assert.deepEqual(nine.introIds.slice(3,7),['OSCAR.NY-PERSONAL-8.5','OSCAR.NY-PERSONAL-8.7','OSCAR.NY-PERSONAL-8.8','OSCAR.NY-PERSONAL-8.6']);
   const [award,first]=film.utteranceRanges(p,p.stops[8].gameSceneId).slice(6,8);
   assert.equal(first.id,nine.introIds[7]);
@@ -141,7 +142,7 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   for(let score=0;score<=16;score++){
     const ending=score>=10?'NY-END-GOOD':score===9?'NY-END-NEUTRAL':'NY-END-BAD';
     const timeline=film.viewerTimeline(p,score);
-    assert.deepEqual(timeline.chapters.map(c=>c.stopId??c.id).filter(id=>!/^NY-(INSERT|PERSONAL)-/.test(id)).slice(-27),['NY-PORTRAIT','NY-MEM-1','NY-MEM-2',...film.scoredStops(p).map(s=>s.id),'NY-SCORE-'+score,ending,'NY-TOAST','NY-TOLYA','NY-WISH','NY-CONCERT','NY-CREDITS','NY-POST']);
+    assert.deepEqual(timeline.chapters.map(c=>c.stopId??c.id).filter(id=>!/^NY-(INSERT|PERSONAL)-/.test(id)).slice(-28),['NY-PORTRAIT','NY-MEM-1','NY-MEM-2','NY-MEM-OUT',...film.scoredStops(p).map(s=>s.id),'NY-SCORE-'+score,ending,'NY-TOAST','NY-TOLYA','NY-WISH','NY-CONCERT','NY-CREDITS','NY-POST']);
     assert.deepEqual(p.sequence.filter((n,i)=>n.scoreFor!==undefined&&timeline.routeDurations[i]>0).map(n=>n.scoreFor),[score]);
     assert.equal(film.projectEnding(p,score,16),ending);
     assert.deepEqual(film.viewerTimeline(p,score).chapters.filter(c=>film.isEnding(c.id)).map(c=>c.id),[ending]);

@@ -319,11 +319,13 @@ p.sequence.splice(beforeAward,0,...results);
 const firstScored = p.stops.find(s=>!s.game.groups);
 const finalBlock = p.sequence.findIndex(n=>n.kind==='stop' && n.stopId===firstScored?.id);
 if(finalBlock<0) throw Error('Нет финального игрового блока');
-const mem1Id='NY-MEM-1', mem2Id='NY-MEM-2';
+const mem1Id='NY-MEM-1', mem2Id='NY-MEM-2', memOutId='NY-MEM-OUT';
 const mem1Scene={id:mem1Id,kind:'epilogue',htmlClip:{src:'media/interactive/new_year_2027/clips/Episode0_Dildo_Origin_2026-11-20.html',startSlide:2,parts:[34.1,77,97.8]}};
 const mem2Scene={id:mem2Id,kind:'epilogue',htmlClip:{src:'media/interactive/new_year_2027/clips/Mikhail_Diss_Clip_2026-11-27_2.html',startSlide:2,parts:[26.3,107.7,29.2]}};
 scenes.set(mem1Id,mem1Scene); p.scenes.push(mem1Scene);
 scenes.set(mem2Id,mem2Scene); p.scenes.push(mem2Scene);
+const memOutScene={id:memOutId,kind:'epilogue'};
+scenes.set(memOutId,memOutScene); p.scenes.push(memOutScene);
 scene(mem1Id,'Архив прожарок · Часть 1',[
   [lordCrossed,'Раз уж вспомнили уходящий год — я поднял архив пятничных прожарок.'],
   [lordCloseup,'Напомню, с какого вообще клиента началась одна очень важная традиция студии. Внимание на экран.'],
@@ -332,7 +334,11 @@ scene(mem2Id,'Архив прожарок · Часть 2',[
   [lordFingers,'На этом история с тем самым заказчиком не закончилась.'],
   [lordCards,'На следующей неделе я нашёл старую кассету и записал ему официальный ответ студии. Ставлю.'],
 ]);
-p.sequence.splice(finalBlock,0,{kind:'scene',sceneId:portraitId},{kind:'scene',sceneId:mem1Id},{kind:'scene',sceneId:mem2Id});
+// The way back from the archive: «без обид» answers the customer's message in the first clip.
+scene(memOutId,'Возвращение к наградам',[
+  [lordEyes,'Ну всё. Без обид. Вернёмся к наградам.'],
+]);
+p.sequence.splice(finalBlock,0,{kind:'scene',sceneId:portraitId},{kind:'scene',sceneId:mem1Id},{kind:'scene',sceneId:mem2Id},{kind:'scene',sceneId:memOutId});
 function appendScene(id,title,lines) {
   const entry = {id,kind:'epilogue',title,utteranceIds:[],duration:0};
   scenes.set(id,entry);
@@ -586,7 +592,7 @@ const interludes = new Map([
   [11,[
     [lordMedium,'Вика, у людей праздник. Давай хотя бы сегодня обойдёмся одним кругом правок.'],
     [lordFacepalm,'В смысле «давай сначала посмотрим»?'],
-    [vikaTable,'За лучшие визуальные эффекты после семнадцатого круга правок — Виктория Фесенко!','chuckle_full'],
+    [vikaTable,'За лучший дубль после семнадцатого круга правок — Виктория Фесенко!','chuckle_full'],
     [lordEyes,'Нет, Вика. Статуэтка уже отлита.'],
     [lordToast,'Вика, с днём рождения! Пусть всё, что ты загадаешь, сбудется с первого раза. А если что — переделаем.'],
   ]],
@@ -729,6 +735,8 @@ p.stops.forEach((s,i)=>{
   game.duration += award.duration;
   game.utteranceIds.unshift(...award.utteranceIds);
   stop.game.introIds.unshift(...award.utteranceIds);
+  // The joke says that people have drawn: it is left out when the contest ends without a single work.
+  stop.game.drawnIntroIds = award.utteranceIds.slice(0,3);
 }
 // Reaction visual cutaways (strictly bound to reaction utterances — zero spoilers during questions).
 const reactionVisuals = [

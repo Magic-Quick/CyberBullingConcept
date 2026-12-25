@@ -45068,6 +45068,117 @@
       "voice_id": "GquPFn9xormgmHaJ2KdN",
       "model_id": "eleven_multilingual_v2",
       "tts_text": "В начале вечера Толя показал, как мы выросли за год. В восемь раз. А теперь давайте выясним, какой ценой нам всё это далось. Какую из наших производственных драм выдвигаем на премию?"
+    },
+    "7db4d6e41df0903afdb69f1542a2c86bb5640cc6c55df0f13d6950188fe40da4": {
+      "id": "OSCAR.NY-MEM-OUT.1",
+      "text": "Ну всё. Без обид. Вернёмся к наградам.",
+      "text_sha256": "7db4d6e41df0903afdb69f1542a2c86bb5640cc6c55df0f13d6950188fe40da4",
+      "file": "media/interactive/new_year_2027/voice/7db4d6e41df0903afdb69f15.mp3",
+      "duration": 2.9257,
+      "words": [
+        {
+          "text": "Ну",
+          "start": 0.0,
+          "end": 0.174
+        },
+        {
+          "text": "всё.",
+          "start": 0.209,
+          "end": 0.639
+        },
+        {
+          "text": "Без",
+          "start": 0.789,
+          "end": 0.987
+        },
+        {
+          "text": "обид.",
+          "start": 1.057,
+          "end": 1.428
+        },
+        {
+          "text": "Вернёмся",
+          "start": 1.579,
+          "end": 2.009
+        },
+        {
+          "text": "к",
+          "start": 2.043,
+          "end": 2.078
+        },
+        {
+          "text": "наградам.",
+          "start": 2.125,
+          "end": 2.926
+        }
+      ],
+      "audio_sha256": "8a8cc3a5154a7ccc5206033033d6dd7c6e2265a5c919933f10869b99072a321b",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Ну всё. Без обид. Вернёмся к наградам."
+    },
+    "51bdaa6b52f9de5ccec29fb2e50a90e0b13a953576d0e28d97d1bbe1a91d90fa": {
+      "id": "OSCAR.NY-PERSONAL-11.3",
+      "text": "За лучший дубль после семнадцатого круга правок — Виктория Фесенко!",
+      "text_sha256": "51bdaa6b52f9de5ccec29fb2e50a90e0b13a953576d0e28d97d1bbe1a91d90fa",
+      "file": "media/interactive/new_year_2027/voice/51bdaa6b52f9de5ccec29fb2.mp3",
+      "duration": 6.7802,
+      "words": [
+        {
+          "text": "За",
+          "start": 0.0,
+          "end": 0.232
+        },
+        {
+          "text": "лучший",
+          "start": 0.302,
+          "end": 0.72
+        },
+        {
+          "text": "дубль",
+          "start": 0.789,
+          "end": 1.138
+        },
+        {
+          "text": "после",
+          "start": 1.173,
+          "end": 1.509
+        },
+        {
+          "text": "семнадцатого",
+          "start": 1.556,
+          "end": 2.322
+        },
+        {
+          "text": "круга",
+          "start": 2.368,
+          "end": 2.67
+        },
+        {
+          "text": "правок",
+          "start": 2.717,
+          "end": 3.146
+        },
+        {
+          "text": "—",
+          "start": 3.32,
+          "end": 3.529
+        },
+        {
+          "text": "Виктория",
+          "start": 3.646,
+          "end": 4.4
+        },
+        {
+          "text": "Фесенко!",
+          "start": 4.528,
+          "end": 6.78
+        }
+      ],
+      "audio_sha256": "9ff8baed70d03a5f30683b2eca28ff7ea205a6d9fee35b19584471566bd5a544",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "За лучший дубль после семнадцатого круга правок — Виктория Фесенко!"
     }
   }
 }

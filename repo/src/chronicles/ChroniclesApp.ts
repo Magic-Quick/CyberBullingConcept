@@ -481,7 +481,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V203':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V204':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -841,7 +841,11 @@ export class ChroniclesApp {
       this.waitForAnswer();return;
     }
     this.prepareGameView();
-    this.playQueue(this.stop.game.introIds,()=>this.waitForAnswer(),true);
+    const silent=document.documentElement.hasAttribute('data-no-drawings')?this.stop.game.drawnIntroIds??[]:[];
+    const intro=this.stop.game.introIds.filter(id=>!silent.includes(id));
+    // Without the joke its time is skipped too.
+    if(silent.length)this.time=utteranceRanges(this.project,this.sceneId).find(r=>r.id===intro[0])?.start??0;
+    this.playQueue(intro,()=>this.waitForAnswer(),!silent.length);
   }
   private waitForAnswer():void{
     if(!this.stop||!this.round)return;

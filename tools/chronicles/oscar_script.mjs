@@ -9,6 +9,7 @@ export function oscarScript(project) {
     .map(c=>[c.start.utteranceId,c.duration]));
   const spoken = key => words.get(key)+(applause.has(key) ? '\n\n> Аплодисменты · «Огонёк» · '+String(applause.get(key)).replace('.',',')+' с.' : '');
   const scene = id => project.scenes.find(s => s.id === id).utteranceIds.map(spoken).join('\n\n');
+  const length = id => { const s=Math.round(project.scenes.find(s=>s.id===id).htmlClip.parts.reduce((a,b)=>a+b,0)); return Math.floor(s/60)+' мин '+s%60+' с'; };
   const sections = new Map([
     [1, 'Новогоднее настроение'], [5, 'Праздничный стол'],
     [9, 'Будни Playbox'], [13, 'Большое кино Playbox'], [17, 'Киноакадемия'], [20, 'Итоги года'],
@@ -19,7 +20,7 @@ export function oscarScript(project) {
   line('## Открытие церемонии');
   line(scene('NY-INTRO'));
   line(scene('NY-TOLYA-INTRO'));
-  line('> **Слово Толе.** Презентация про 2026 и 2027 год откроется сама. Листать стрелками или кликом. После последнего слайда нажать «вперёд» ещё раз, фильм продолжится сам.');
+  line('> **Слово Толе.** Презентация про 2026 и 2027 год откроется сама. Листать стрелками, кликером или кнопками «вперёд» и «назад». Клик по экрану и пробел ставят паузу. После последнего слайда нажать «вперёд» ещё раз, фильм продолжится сам.');
   line(scene('NY-TOLYA-THANKS'));
   line(scene('NY-LORD'));
   project.stops.forEach(({ game, topic, roomSceneId }, i) => {
@@ -28,6 +29,12 @@ export function oscarScript(project) {
       line('## Коллективный портрет Playbox');
       line('> При повторном голосовании учитывается последний результат. На экране до семи тем, лидеры и доли среди проголосовавших. При равенстве показаны все лидеры. Фраза о начале дня и жанре рабочего фильма зависит от ответов зала.');
       line(scene('NY-PORTRAIT'));
+      line('## Архив прожарок');
+      line(scene('NY-MEM-1'));
+      line('> **Ролик 1 · «Эпизод 0. Первое дилдо».** '+length('NY-MEM-1')+'. Запускается сам, части сменяются сами. Клик и пробел ставят паузу, «вперёд» ведёт к следующей части.');
+      line(scene('NY-MEM-2'));
+      line('> **Ролик 2 · Кассета Лорда, дисс Михаилу.** '+length('NY-MEM-2')+'. Запускается сам, после него фильм продолжается сам.');
+      line(scene('NY-MEM-OUT'));
     }
     // An award that opens the question is read before its heading.
     const award = game.introIds.filter(id=>id.startsWith('OSCAR.'));
@@ -58,7 +65,7 @@ export function oscarScript(project) {
       line('> Открыть «Конкурсы» → «Пиксель-арт». Выбрать тему и запустить таймер. Дождаться окончания минуты, чтобы пульты успели отправить последние штрихи. Общий счёт не меняется.');
       for (const [key,label] of Object.entries({intro:'Подготовка',drawing:'Минута на рисунок',duel:'Дуэли',finale:'Выбор победителя',winner:'Вручение',anonymous:'Без имени',empty:'Без работ'}))
         line('**'+label+'** — '+theme.pixel.lines[key][0].text.replace('{author}','[имя победителя]'));
-      line('> При показе победителя — аплодисменты. Нажать «Продолжить фильм» — дальше шутка про пиксели, премия Евгения Рубина и № 9. Если что-то пошло не так — «Переиграть».');
+      line('> При показе победителя — аплодисменты. Нажать «Продолжить фильм» — дальше шутка про пиксели (если никто не сдал рисунок, она пропускается), премия Евгения Рубина и № 9. Если что-то пошло не так — «Переиграть».');
     }
 
   });
