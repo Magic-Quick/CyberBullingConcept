@@ -130,7 +130,7 @@ const lordCall = cyberArt('oscar_lord_med_call', 'ny_oscar_lord_med_call.jpg', '
 const lordFacepalm = cyberArt('oscar_lord_med_facepalm', 'ny_oscar_lord_med_facepalm.jpg', 'ИИ-Лорд · Фейспалм на троне');
 
 const award01Alien = cyberArt('oscar_award_01_alien', 'ny_oscar_award_01_alien.jpg', 'Статуэтка · Инопланетянин (Ворон)');
-const award02Moebius = cyberArt('oscar_award_02_moebius', 'ny_oscar_award_02_moebius.jpg', 'Статуэтка · Лента Мёбиуса (Фаундеры)');
+const award02Moebius = cyberArt('oscar_award_02_moebius', 'ny_oscar_award_02_moebius.jpg', 'Статуэтка · Лента Мёбиуса (Анатолий Щербаков)');
 const award03Tape = cyberArt('oscar_award_03_tape', 'ny_oscar_award_03_tape.jpg', 'Статуэтка · Рулетка (Ник Егоров)');
 const award04Tongue = cyberArt('oscar_award_04_tongue', 'ny_oscar_award_04_tongue.jpg', 'Статуэтка · Язык (Алексей Горин)');
 const award05Sheep = cyberArt('oscar_award_05_sheep', 'ny_oscar_award_05_sheep.jpg', 'Статуэтка · Овца (Владимир Хаецкий)');
@@ -245,29 +245,17 @@ p.clips.splice(firstFrame,1,...openingShots.map(([image],i)=>({
     [lordCards,'Спасибо, Толя. Я же просил без обещаний на январь. Записал: сто пятьдесят плейблов.','smirk'],
   ]);
 }
-const FOUNDERS = 'За создание вселенной, из которой не выйдешь: Егор, Паша, Толя!';
 scene('NY-LORD','Номинации',[
   [lordWide,speech.find(line=>line.includes('Новогодний Оскар Playbox'))],
   [lordCards,'Я изучил ваши переписки, отчёты, созвоны и историю переносов дедлайнов. У меня остался один вопрос.'],
   [lordEyes,'Как вы, блядь, при всём этом умудряетесь выпускать игры? Сегодня выясним.','smirk'],
   [lordMedium,'Сегодня вручим персональные премии Киноакадемии Playbox за заслуги перед студией, выберем фильм года, порисуем на пультах и выясним, кому из актёров можно доверить мою роль.'],
-  [lordCrossed,'И начнём мы с тех, без кого вы бы сейчас сидели в нормальных компаниях.'],
-  [award02Moebius,FOUNDERS,'warm'],
-  [lordEyes,'Премия одна на всех. Вы фаундеры, доли делить умеете.','smirk'],
+  [lordCrossed,'И начнём мы с человека, который за время моего вступления уже успел отличиться.'],
   [voronTable,'За выдающийся вклад в исследование внеземных форм жизни — Ворон!','short'],
   [lordEyes,'Ворон, отпусти его нахуй, иди за наградой.','chuckle_short'],
+  [lordMedium,'Эту премию я хочу вручить человеку, благодаря которому мы все здесь познакомились.'],
+  [tolyaTable,'За создание киновселенной, из которой хуй выйдешь, — Анатолий Щербаков!','chuckle_full'],
 ]);
-// One award for three: each of them is on the screen from the word that names him.
-{
-  const i = p.clips.findIndex(c=>c.sceneId==='NY-LORD' && c.kind==='frame' && p.utterances.find(u=>c.id===u.id+'.frame')?.text===FOUNDERS);
-  const frame = p.clips[i], utteranceId = frame.id.replace(/\.frame$/,'');
-  const end = {type:'scene',offset:frame.start.offset+frame.duration};
-  const at = name=>({type:'word',utteranceId,wordIndex:FOUNDERS.split(' ').findIndex(w=>w.startsWith(name)),edge:'start',offset:0});
-  const { duration, ...shot } = frame;
-  p.clips.splice(i,1,{...shot,end:at('Егор')},
-    ...[['Егор',egorTable,at('Паша')],['Паша',pavelTable,at('Толя')],['Толя',tolyaTable,end]]
-      .map(([name,image,till],n)=>({...shot,id:frame.id+'.'+(n+1),assetId:'image:'+image,start:at(name),end:till})));
-}
 
 // Keep all score readings in the source. Playback and seeking select exactly one.
 const comments = [
@@ -920,7 +908,8 @@ prepareSilentLines(p);
   cut('ny.frame.NY-R13-STORY','R13.ИСТОРИЯ',[[null],[/^открыл/i,art('playbo','Выбор имени')],[/^Так$/]]);
   // Award statues: Lord holds each custom Oscar statue while announcing the nomination, then cuts to the winner.
   for (const [uid, awardId, winnerCue] of [
-    ['OSCAR.NY-LORD.8', award01Alien, /^Ворон/i],
+    ['OSCAR.NY-LORD.6', award01Alien, /^Ворон/i],
+    ['OSCAR.NY-LORD.9', award02Moebius, /^Анатолий/i],
     ['OSCAR.NY-PERSONAL-1.3', award03Tape, /^Ник/i],
     ['OSCAR.NY-PERSONAL-2.2', award04Tongue, /^Алексей/i],
     ['OSCAR.NY-PERSONAL-3.3', award05Sheep, /^Владимир/i],
