@@ -268,7 +268,7 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     function addEvent(event, chapter) {
       const mark = document.createElement('button');
       mark.type = 'button';
-      mark.className = 'question event' + (event.tolya ? ' tolya' : event.archive ? ' archive' : '');
+      mark.className = 'question event' + (event.tolya ? ' tolya' : event.archive ? ' archive' : event.drawing ? ' drawing' : '');
       const time = eventTime(event, chapter);
       const stamp = clock(time + 1e-6);
       mark.setAttribute('aria-label', event.title + ' · ' + stamp);

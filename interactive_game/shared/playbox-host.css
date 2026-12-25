@@ -1687,11 +1687,12 @@ body {
   }
 }
 
-/* A letter marks the live appearances by Tolya («Т») and the clips of the roast archive («В», memories). */
+/* A letter marks the live appearances by Tolya («Т»), the clips of the roast archive («В», memories), and the drawing contest («Р»). */
 /* The letter is a part of the diamond's own picture, so it cannot drift away from it at any scale. */
 #cinema #bar #markers.oscar button.tolya { --letter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='%23141221' d='M4 4h6v1.8H7.9v4.7H6.1V5.8H4z'/%3E%3C/svg%3E"); }
 #cinema #bar #markers.oscar button.archive { --letter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='%23141221' fill-rule='evenodd' d='M4.6 3.7h3c1.6 0 2.4.7 2.4 1.8 0 .7-.4 1.2-1 1.4.8.2 1.3.8 1.3 1.6 0 1.3-1 2-2.6 2H4.6zM6.2 5v1.3h1.1c1.2 0 1.2-1.3 0-1.3zM6.2 7.6v1.5h1.3c1.3 0 1.3-1.5 0-1.5z'/%3E%3C/svg%3E"); }
-#cinema #bar #markers.oscar button:is(.tolya, .archive)::before {
+#cinema #bar #markers.oscar button.drawing { --letter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath fill='%23141221' fill-rule='evenodd' d='M4.7 3.6h3c1.7 0 2.7.9 2.7 2.3S9.4 8.2 7.7 8.2H6.4v2.3H4.7zM6.4 5v1.8h1.2c1.4 0 1.4-1.8 0-1.8z'/%3E%3C/svg%3E"); }
+#cinema #bar #markers.oscar button:is(.tolya, .archive, .drawing)::before {
   content: '';
   position: absolute;
   left: 50%;
@@ -1706,9 +1707,9 @@ body {
     linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, transparent 48%),
     var(--mc, #ffc266);
 }
-#cinema #bar #markers.oscar button:is(.tolya, .archive):is(:hover, :focus-visible)::before { transform: translateX(-50%) scale(1.22); }
-#cinema #bar #markers.oscar button:is(.tolya, .archive) { z-index: 8; }
-#cinema:fullscreen #bar #markers.oscar button:is(.tolya, .archive)::before { top: calc(50% - 7px); }
+#cinema #bar #markers.oscar button:is(.tolya, .archive, .drawing):is(:hover, :focus-visible)::before { transform: translateX(-50%) scale(1.22); }
+#cinema #bar #markers.oscar button:is(.tolya, .archive, .drawing) { z-index: 8; }
+#cinema:fullscreen #bar #markers.oscar button:is(.tolya, .archive, .drawing)::before { top: calc(50% - 7px); }
 
 /* A saved game was found; the history of groups and contests. */
 .host-dialog { box-sizing: border-box; margin: auto; width: min(720px, 94vw); max-height: calc(88vh / var(--ui)); overflow: auto; padding: 26px; zoom: var(--ui); color: #fff; background: #10111f; border: 1px solid #ffffff2e; border-radius: 16px; }
