@@ -71,6 +71,8 @@ const LETTER_SOUNDS:Partial<Record<AnswerEvent,string>>={
 };
 
 /** V15 player and director use one project, one clock and one renderer. */
+/** Seconds added to a slide each time its speaker needs longer. */
+const SLIDE_EXTENSION=10;
 export class ChroniclesApp {
   /** Questions answered right, and points added or taken by the host apart from them. */
   private solved=new Set<string>();
@@ -343,6 +345,8 @@ export class ChroniclesApp {
   private transportStopPositions:{id:string;label:string;time:number}[]=[];
   private routeRecordedStarts:number[]=[];
   private routeDurations:number[]=[];
+  /** The shares of the slides before a speaker has stretched them. */
+  private readonly plannedParts=new Map<string,number[]>();
   private recordedDuration=0;
   private opening?:MovieOpening;
   private karaoke?:MovieKaraoke;
@@ -481,7 +485,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V204':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V205':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -631,12 +635,16 @@ export class ChroniclesApp {
     this.memoriesBridge?.()?.go?.(insert.first+part,insert.live?undefined:time);
     Object.assign(insert,{part,time,at:performance.now()});this.render();
   }
-  /** A recording tells its own time. The time of a slide passes up to its share, then waits for the speaker. */
+  /** A recording tells its own time. The clock never stops while a speaker talks: a slide that needs longer gets a longer place on the timeline. */
   private followInsert(slide:number,time?:number):void{
     const insert=this.insert;if(!insert)return;
     const now=performance.now(),part=Math.max(0,Math.min(insert.parts.length-1,slide-insert.first));
     if(insert.part!==part){insert.part=part;insert.time=0;}
     else if(time===undefined&&this.playing)insert.time+=(now-insert.at)/1000;
+    if(insert.live&&insert.time>insert.parts[part]-.1){
+      if(!this.plannedParts.has(insert.sceneId))this.plannedParts.set(insert.sceneId,[...insert.parts]);
+      insert.parts[part]=insert.time+SLIDE_EXTENSION;this.refreshTimeline();
+    }
     insert.time=Math.min(insert.parts[part]-.05,time??insert.time);
     insert.at=now;
   }
@@ -729,7 +737,9 @@ export class ChroniclesApp {
     for(const dialog of document.querySelectorAll<HTMLElement>('dialog.lord-verdict[open]'))
       dialog.style.display=hidden?'none':'';
   }
-  private start():void{this.resumeButton.hidden=true;this.previewEnding=undefined;this.comments.clear();if(this.phase!=='idle'){document.dispatchEvent(new Event('oscar-restart'));this.solved.clear();this.played.clear();this.extraScore=0;this.lastAnswered=undefined;}this.refreshTimeline();this.stopState.clear();this.preview=false;this.playing=true;this.last=performance.now();this.route=0;this.enterRoute(0);}
+  private start():void{this.resumeButton.hidden=true;this.previewEnding=undefined;this.comments.clear();if(this.phase!=='idle'){document.dispatchEvent(new Event('oscar-restart'));this.solved.clear();this.played.clear();this.extraScore=0;this.lastAnswered=undefined;}
+    for(const [id,parts] of this.plannedParts)this.project.scenes.find(s=>s.id===id)?.htmlClip?.parts.splice(0,parts.length,...parts);
+    this.plannedParts.clear();this.refreshTimeline();this.stopState.clear();this.preview=false;this.playing=true;this.last=performance.now();this.route=0;this.enterRoute(0);}
   private enterRoute(index:number,preserveJingles=false):void{
     this.wakeHud();this.transitionSound=undefined;
     const target=this.project.sequence[index];

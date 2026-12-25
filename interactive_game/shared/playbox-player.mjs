@@ -396,6 +396,24 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     if (begin()) movie?.seekGlobal?.(timePosition(seek.value / 10000));
     drag = false;
   };
+  // A mark lies over the handle of the timeline. A press on it is a jump, a drag moves the handle.
+  let pressed = null, dragged = false;
+  const markers = $('markers');
+  markers.addEventListener('pointerdown', e => { dragged = false; pressed = e.button === 0 ? e.clientX : null; });
+  document.addEventListener('pointermove', e => {
+    if (pressed === null) return;
+    if (!dragged) {
+      if (Math.abs(e.clientX - pressed) < 4) return;
+      dragged = true;
+      markers.setPointerCapture(e.pointerId);
+    }
+    const box = seek.getBoundingClientRect();
+    seek.value = Math.round(10000 * Math.max(0, Math.min(1, (e.clientX - box.left) / box.width)));
+    seek.oninput();
+  });
+  document.addEventListener('pointerup', () => { if (pressed !== null && dragged) seek.onchange(); pressed = null; });
+  document.addEventListener('pointercancel', () => { if (pressed !== null && dragged) drag = false; pressed = null; dragged = false; });
+  markers.addEventListener('click', e => { if (dragged) { e.stopPropagation(); dragged = false; } }, true);
 
   let tracks = [];
   function showMusic(app) {
@@ -508,8 +526,8 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     }
 
     const total = movie.totalDuration?.() || 0;
-    marks();
     if (!drag) {
+      marks();
       seek.value = total ? Math.round(10000 * railPosition((movie.globalTime?.() || 0) / total)) : 0;
     }
     const pos = seek.value / 100;
