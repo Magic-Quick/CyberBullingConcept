@@ -29,6 +29,10 @@ export function oscarScript(project) {
       line('> При повторном голосовании учитывается последний результат. На экране до семи тем, лидеры и доли среди проголосовавших. При равенстве показаны все лидеры. Фраза о начале дня и жанре рабочего фильма зависит от ответов зала.');
       line(scene('NY-PORTRAIT'));
     }
+    if (n===21) {
+      line(scene(project.stops[i].handoffSceneId));
+      line('> **Слово Толе.** Что вспомнить за год. После выступления нажать «Продолжить» для перехода к № 21.');
+    }
     // An award that opens the question is read before its heading.
     const award = game.introIds.filter(id=>id.startsWith('OSCAR.'));
     award.forEach(id=>line(spoken(id)));

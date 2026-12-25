@@ -68,7 +68,7 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   assert.equal(responses.size,60);
   assert.deepEqual(film.scoredStops(p).map(s=>s.id),Array.from({length:16},(_,i)=>'NY-R'+(21+i)));
   assert.deepEqual(p.stops.filter(s=>s.game.kind==='word').map(s=>s.game.maxWrong),[4,4,4,4,4]);
-  assert.deepEqual(p.stops.filter(s=>s.holdHandoffFrame).map(s=>s.id),['NY-R9']);
+  assert.deepEqual(p.stops.filter(s=>s.holdHandoffFrame).map(s=>s.id),['NY-R9','NY-R21']);
   // «Продолжить» waits only for living people; the other questions start by themselves after a breath.
   for(const s of p.stops){
     assert.equal(Boolean(s.autoStart),!s.holdHandoffFrame);
@@ -82,7 +82,13 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   assert.equal(p.clips.filter(c=>c.sceneId===deck.id&&c.event==='HOST_CONTINUE').length,1);
   // Пока открыта вставка, часы фильма стоят: иначе следующий кадр закрывает её и уходит дальше.
   assert.match(await read('repo/src/chronicles/ChroniclesApp.ts'),/else if\(this\.playing&&!this\.memoriesModal&&/);
-  for(const n of [1,10,21]) assert.doesNotMatch(p.utterances.find(u=>u.id==='R'+n+'.ВХОД').text,/Спасибо, Толя/);
+  // Перед финальной игрой Лорд ещё раз даёт слово Толе.
+  const recall=p.scenes.find(s=>s.id===p.stops[20].handoffSceneId);
+  assert.equal(p.clips.filter(c=>c.sceneId===recall.id&&c.kind==='frame').at(-1).assetId,'image:ny.oscar_tolya');
+  assert.match(p.utterances.find(u=>u.id===recall.utteranceIds.at(-1)).text,/Мы к этому шли/);
+  assert.match(p.stops[20].hostCue,/вспомним/);
+  assert.match(p.utterances.find(u=>u.id==='R21.ВХОД').text,/^Спасибо, Толя/);
+  for(const n of [1,10]) assert.doesNotMatch(p.utterances.find(u=>u.id==='R'+n+'.ВХОД').text,/Спасибо, Толя/);
   assert.match(p.stops[8].hostCue,/Пиксель-арт/);
   const rounds=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,34];
   const personal=p.sequence.filter(n=>n.sceneId?.startsWith('NY-PERSONAL-'));
