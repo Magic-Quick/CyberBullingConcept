@@ -398,6 +398,19 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
   };
   // A mark lies over the handle of the timeline. A press on it is a jump, a drag moves the handle.
   let pressed = null, dragged = false;
+  const railValue = e => {
+    const box = seek.getBoundingClientRect();
+    return Math.round(10000 * Math.max(0, Math.min(1, (e.clientX - box.left) / box.width)));
+  };
+  // The marks of the chapters cover most of a short insert: there a click on the line itself goes
+  // to its place. The diamonds above the line still jump to their events.
+  const placeInInsert = e => {
+    if (!e.detail || (document.fullscreenElement && !e.target.closest('.chapter, .poll'))) return null;
+    const box = seek.getBoundingClientRect();
+    if (Math.abs(e.clientY - box.top - box.height / 2) > 6) return null;
+    const value = railValue(e), time = timePosition(value / 10000) * (movie?.totalDuration?.() || 0);
+    return movie?.transportChapters?.some(c => c.insertStart !== undefined && time >= c.insertStart && time < c.start + c.duration) ? value : null;
+  };
   const markers = $('markers');
   markers.addEventListener('pointerdown', e => { dragged = false; pressed = e.button === 0 ? e.clientX : null; });
   document.addEventListener('pointermove', e => {
@@ -407,13 +420,18 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
       dragged = true;
       markers.setPointerCapture(e.pointerId);
     }
-    const box = seek.getBoundingClientRect();
-    seek.value = Math.round(10000 * Math.max(0, Math.min(1, (e.clientX - box.left) / box.width)));
+    seek.value = railValue(e);
     seek.oninput();
   });
   document.addEventListener('pointerup', () => { if (pressed !== null && dragged) seek.onchange(); pressed = null; });
   document.addEventListener('pointercancel', () => { if (pressed !== null && dragged) drag = false; pressed = null; dragged = false; });
-  markers.addEventListener('click', e => { if (dragged) { e.stopPropagation(); dragged = false; } }, true);
+  markers.addEventListener('click', e => {
+    const place = dragged ? null : placeInInsert(e);
+    if (!dragged && place === null) return;
+    e.stopPropagation();
+    dragged = false;
+    if (place !== null) { seek.value = place; seek.onchange(); }
+  }, true);
 
   let tracks = [];
   function showMusic(app) {

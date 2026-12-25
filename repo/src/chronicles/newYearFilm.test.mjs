@@ -103,6 +103,8 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   assert.equal((await read(deck.htmlClip.src)).match(/<section [^>]*class="s"/g).length,count);
   assert.equal(line.routeDurations[deckAt],film.sceneDuration(p,deck.id)+count*seconds);
   assert.equal(part.liveStart,part.start+film.sceneDuration(p,deck.id));
+  // Клик по дорожке внутри любой вставки ведёт в это место, а не к метке главы.
+  for(const id of [deck.id,'NY-MEM-1','NY-MEM-2']){const c=line.chapters.find(c=>c.id===id);assert.equal(c.insertStart,c.start+film.sceneDuration(p,id));}
   assert.equal(deck.htmlClip.live,true);
   // Пока открыта вставка, часы фильма стоят: иначе следующий кадр закрывает её и уходит дальше.
   assert.match(await read('repo/src/chronicles/ChroniclesApp.ts'),/else if\(this\.playing&&!this\.memoriesModal&&/);
