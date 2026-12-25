@@ -129,7 +129,7 @@ const lordAccepted = cyberArt('oscar_lord_med_accepted', 'ny_oscar_lord_med_acce
 const lordCall = cyberArt('oscar_lord_med_call', 'ny_oscar_lord_med_call.jpg', 'ИИ-Лорд · Праздничный призыв');
 const lordFacepalm = cyberArt('oscar_lord_med_facepalm', 'ny_oscar_lord_med_facepalm.jpg', 'ИИ-Лорд · Фейспалм на троне');
 
-const award01Alien = cyberArt('oscar_award_01_alien', 'ny_oscar_award_01_alien.jpg', 'Статуэтка · Инопланетянин (Ворон и Эдик)');
+const award01Alien = cyberArt('oscar_award_01_alien', 'ny_oscar_award_01_alien.jpg', 'Статуэтка · Инопланетянин (Ворон)');
 const award02Moebius = cyberArt('oscar_award_02_moebius', 'ny_oscar_award_02_moebius.jpg', 'Статуэтка · Лента Мёбиуса (Фаундеры)');
 const award03Tape = cyberArt('oscar_award_03_tape', 'ny_oscar_award_03_tape.jpg', 'Статуэтка · Рулетка (Ник Егоров)');
 const award04Tongue = cyberArt('oscar_award_04_tongue', 'ny_oscar_award_04_tongue.jpg', 'Статуэтка · Язык (Алексей Горин)');
@@ -254,6 +254,8 @@ scene('NY-LORD','Номинации',[
   [lordCrossed,'И начнём мы с тех, без кого вы бы сейчас сидели в нормальных компаниях.'],
   [award02Moebius,FOUNDERS,'warm'],
   [lordEyes,'Премия одна на всех. Вы фаундеры, доли делить умеете.','smirk'],
+  [voronTable,'За выдающийся вклад в исследование внеземных форм жизни — Ворон!','short'],
+  [lordEyes,'Ворон, отпусти его нахуй, иди за наградой.','chuckle_short'],
 ]);
 // One award for three: each of them is on the screen from the word that names him.
 {
@@ -917,8 +919,8 @@ prepareSilentLines(p);
   hall.start=entrance.end={type:'word',utteranceId:second,wordIndex:hallWord,edge:'start',offset:0};
   cut('ny.frame.NY-R13-STORY','R13.ИСТОРИЯ',[[null],[/^открыл/i,art('playbo','Выбор имени')],[/^Так$/]]);
   // Award statues: Lord holds each custom Oscar statue while announcing the nomination, then cuts to the winner.
-  cut('OSCAR.NY-INTRO.3.frame','OSCAR.NY-INTRO.3',[[null],[/^Главное/i,'image:'+award01Alien]]);
   for (const [uid, awardId, winnerCue] of [
+    ['OSCAR.NY-LORD.8', award01Alien, /^Ворон/i],
     ['OSCAR.NY-PERSONAL-1.3', award03Tape, /^Ник/i],
     ['OSCAR.NY-PERSONAL-2.2', award04Tongue, /^Алексей/i],
     ['OSCAR.NY-PERSONAL-3.3', award05Sheep, /^Владимир/i],
