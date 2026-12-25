@@ -60,7 +60,8 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     'NY-R1': [{title:'Новогоднее настроение',game:true}],
     'NY-R5': [{title:'Праздничный стол',game:true}],
     'NY-R9': [{title:'Рисование',drawing:true}, {title:'Будни Playbox',game:true}],
-    'NY-MEM-1': [{title:'Архив прожарок'}],
+    'NY-MEM-1': [{title:'Архив прожарок',archive:true}],
+    'NY-MEM-2': [{title:'Архив прожарок · Часть 2',archive:true}],
     'NY-R13': [{title:'Большое кино',game:true}],
     'NY-R17': [{title:'Киноакадемия',game:true}],
     'NY-R20': [{title:'Итоги года',game:true}],
@@ -267,7 +268,7 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     function addEvent(event, chapter) {
       const mark = document.createElement('button');
       mark.type = 'button';
-      mark.className = 'question event' + (event.tolya ? ' tolya' : '');
+      mark.className = 'question event' + (event.tolya ? ' tolya' : event.archive ? ' archive' : '');
       const time = eventTime(event, chapter);
       const stamp = clock(time + 1e-6);
       mark.setAttribute('aria-label', event.title + ' · ' + stamp);

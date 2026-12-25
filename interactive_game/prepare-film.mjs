@@ -41,6 +41,10 @@ export function prepareFilm(button, path) {
       if (base.origin !== location.origin) throw Error('Unexpected base');
       const files = new Set([...html.matchAll(/assets\/[\w.-]+\.(?:mp4|webm|mp3|wav|ogg|webp|png|jpe?g|svg|ttf|woff2?)/g)]
         .map(match => new URL(match[0], base).href));
+      // The presentation and the clips of the archive are pages with everything inside.
+      const pages = new Set([...html.matchAll(/media\/interactive\/new_year_2027\/clips\/[\w.-]+\.html/g)]
+        .map(match => new URL('../../' + match[0], film).href));
+      for (const page of pages) files.add(page);
       if (!files.size) throw Error('Empty film');
       total = files.size;
       const queue = [...files].filter(url => !media.has(url));
@@ -51,7 +55,7 @@ export function prepareFilm(button, path) {
           try {
             const blob = await (await download(url, signal)).blob();
             if (signal.aborted) return;
-            if (!blob.size || blob.type.startsWith('text/html')) throw Error('Invalid media');
+            if (!blob.size || (blob.type.startsWith('text/html') && !pages.has(url))) throw Error('Invalid media');
             const local = URL.createObjectURL(blob);
             media.set(url, local);
             original.set(local, url);

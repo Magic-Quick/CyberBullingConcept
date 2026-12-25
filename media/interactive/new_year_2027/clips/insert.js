@@ -5,7 +5,7 @@ var Media=HTMLMediaElement.prototype,now=performance.now.bind(performance);
 var frame=requestAnimationFrame.bind(window),dropFrame=cancelAnimationFrame.bind(window),timer=setTimeout.bind(window),dropTimer=clearTimeout.bind(window);
 
 /* Внутри фильма у вставки нет своих кнопок и подсказок: всё это уже есть у фильма. */
-if(new URLSearchParams(location.search).has('film')){
+if(new URLSearchParams(location.search).has('film')||document.currentScript.hasAttribute('data-film')){
   var css=document.createElement('style');
   css.textContent='#cnt,#sedit,.nav,.hint{display:none!important}.no-captions .subs{visibility:hidden}';
   document.documentElement.appendChild(css);
