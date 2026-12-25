@@ -319,26 +319,28 @@ p.sequence.splice(beforeAward,0,...results);
 const firstScored = p.stops.find(s=>!s.game.groups);
 const finalBlock = p.sequence.findIndex(n=>n.kind==='stop' && n.stopId===firstScored?.id);
 if(finalBlock<0) throw Error('Нет финального игрового блока');
-const mem1Id='NY-MEM-1', mem2Id='NY-MEM-2', memOutId='NY-MEM-OUT';
+const mem1Id='NY-MEM-1', mem2Id='NY-MEM-2', mem1OutId='NY-MEM-1-OUT', mem2OutId='NY-MEM-2-OUT';
 const mem1Scene={id:mem1Id,kind:'epilogue',htmlClip:{src:'media/interactive/new_year_2027/clips/Episode0_Dildo_Origin_2026-11-20.html',startSlide:2,parts:[34.1,77,97.8]}};
 const mem2Scene={id:mem2Id,kind:'epilogue',htmlClip:{src:'media/interactive/new_year_2027/clips/Mikhail_Diss_Clip_2026-11-27_2.html',startSlide:2,parts:[26.3,107.7,29.2]}};
 scenes.set(mem1Id,mem1Scene); p.scenes.push(mem1Scene);
 scenes.set(mem2Id,mem2Scene); p.scenes.push(mem2Scene);
-const memOutScene={id:memOutId,kind:'epilogue'};
-scenes.set(memOutId,memOutScene); p.scenes.push(memOutScene);
+for(const id of [mem1OutId,mem2OutId]){const out={id,kind:'epilogue'};scenes.set(id,out);p.scenes.push(out);}
 scene(mem1Id,'Архив прожарок · Часть 1',[
-  [lordCrossed,'Раз уж вспомнили уходящий год — я поднял архив пятничных прожарок.'],
+  [lordCrossed,'Раз уж речь зашла о пятничных прожарках — я поднял архив.'],
   [lordCloseup,'Напомню, с какого вообще клиента началась одна очень важная традиция студии. Внимание на экран.'],
 ]);
 scene(mem2Id,'Архив прожарок · Часть 2',[
-  [lordFingers,'На этом история с тем самым заказчиком не закончилась.'],
-  [lordCards,'На следующей неделе я нашёл старую кассету и записал ему официальный ответ студии. Ставлю.'],
+  [lordFingers,'По правилам «Что? Где? Когда?» знатокам положена музыкальная пауза.'],
+  [lordCards,'Помните заказчика, с которого началась наша традиция? Я записал ему официальный ответ студии. На кассету. Ставлю.'],
 ]);
-// The way back from the archive: «без обид» answers the customer's message in the first clip.
-scene(memOutId,'Возвращение к наградам',[
-  [lordEyes,'Ну всё. Без обид. Вернёмся к наградам.'],
+scene(mem1OutId,'Возвращение к церемонии',[
+  [lordEyes,'Вот так, блядь, и рождаются традиции. Едем дальше.'],
 ]);
-p.sequence.splice(finalBlock,0,{kind:'scene',sceneId:portraitId},{kind:'scene',sceneId:mem1Id},{kind:'scene',sceneId:mem2Id},{kind:'scene',sceneId:memOutId});
+// «Без обид» answers the customer's message in the first clip.
+scene(mem2OutId,'Возвращение к игре',[
+  [lordEyes,'Ну всё. Без обид. Знатоки, за стол.'],
+]);
+p.sequence.splice(finalBlock,0,{kind:'scene',sceneId:portraitId});
 function appendScene(id,title,lines) {
   const entry = {id,kind:'epilogue',title,utteranceIds:[],duration:0};
   scenes.set(id,entry);
@@ -1020,6 +1022,13 @@ prepareSilentLines(p);
   p.clips=p.clips.filter(c=>c.sceneId!==id);
   p.clips.push({id:id+'.video',sceneId:id,kind:'frame',trackId:'V1',start:{type:'scene',offset:0},duration,
     assetId:cyberVideo('oscar_disclaimer','oscar-disclaimer.mp4','Дисклеймер ИИ-Лорда (со звуком)','media/interactive/new_year_2027/graphics/ny_oscar_disclaimer.jpg')});
+}
+// The clips of the archive break the two longest runs of one format: the polls after the drawing and the sixteen questions
+// of the final. The first follows the question about the roasts, the second is the musical pause before «Что? Где? Когда?».
+for (const [after,...ids] of [['NY-PERSONAL-12',mem1Id,mem1OutId],['NY-R30',mem2Id,mem2OutId]]) {
+  const index=p.sequence.findIndex(n=>(n.stopId??n.sceneId)===after);
+  if(index<0) throw Error('Нет места для архива: '+after);
+  p.sequence.splice(index+1,0,...ids.map(sceneId=>({kind:'scene',sceneId})));
 }
 const skeleton = '# '+p.title+'\n\n```chronicles-config\n{}\n```\n';
 writeFileSync(new URL(base+'oscar-project.md',root),writeMarkdown(skeleton,skeleton,p));

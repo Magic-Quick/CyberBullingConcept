@@ -29,12 +29,19 @@ export function oscarScript(project) {
       line('## Коллективный портрет Playbox');
       line('> При повторном голосовании учитывается последний результат. На экране до семи тем, лидеры и доли среди проголосовавших. При равенстве показаны все лидеры. Фраза о начале дня и жанре рабочего фильма зависит от ответов зала.');
       line(scene('NY-PORTRAIT'));
+    }
+    // The clips of the archive stand where one format runs longest.
+    if (n===13) {
       line('## Архив прожарок');
       line(scene('NY-MEM-1'));
       line('> **Ролик 1 · «Эпизод 0. Первое дилдо».** '+length('NY-MEM-1')+'. Запускается сам, части сменяются сами. Клик и пробел ставят паузу, «вперёд» ведёт к следующей части.');
+      line(scene('NY-MEM-1-OUT'));
+    }
+    if (n===31) {
+      line('## Музыкальная пауза');
       line(scene('NY-MEM-2'));
       line('> **Ролик 2 · Кассета Лорда, дисс Михаилу.** '+length('NY-MEM-2')+'. Запускается сам, после него фильм продолжается сам.');
-      line(scene('NY-MEM-OUT'));
+      line(scene('NY-MEM-2-OUT'));
     }
     // An award that opens the question is read before its heading.
     const award = game.introIds.filter(id=>id.startsWith('OSCAR.'));

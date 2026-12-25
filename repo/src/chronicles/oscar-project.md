@@ -1577,7 +1577,7 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА OSCAR.NY-MEM-1.1]
-Раз уж вспомнили уходящий год — я поднял архив пятничных прожарок.
+Раз уж речь зашла о пятничных прожарках — я поднял архив.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА OSCAR.NY-MEM-1.2]
@@ -1585,15 +1585,19 @@ A — Лосось и сливочный сыр. B — Шоколад, манг�
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА OSCAR.NY-MEM-2.1]
-На этом история с тем самым заказчиком не закончилась.
+По правилам «Что? Где? Когда?» знатокам положена музыкальная пауза.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА OSCAR.NY-MEM-2.2]
-На следующей неделе я нашёл старую кассету и записал ему официальный ответ студии. Ставлю.
+Помните заказчика, с которого началась наша традиция? Я записал ему официальный ответ студии. На кассету. Ставлю.
 [КОНЕЦ РЕПЛИКИ]
 
-[ГОЛОС ЛОРДА OSCAR.NY-MEM-OUT.1]
-Ну всё. Без обид. Вернёмся к наградам.
+[ГОЛОС ЛОРДА OSCAR.NY-MEM-1-OUT.1]
+Вот так, блядь, и рождаются традиции. Едем дальше.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-MEM-2-OUT.1]
+Ну всё. Без обид. Знатоки, за стол.
 [КОНЕЦ РЕПЛИКИ]
 
 [ГОЛОС ЛОРДА OSCAR.NY-END-GOOD.1]
@@ -3962,11 +3966,11 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "a21a4fdd3d8f41388916ca54766b44fc6c5141329146ed0d20b282f0d7a40b94"
     },
     {
-      "id": "audio:ny.07740058176f457c8d3718ee",
+      "id": "audio:ny.f6ae56a87c2b2661be26733a",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/07740058176f457c8d3718ee.mp3",
-      "duration": 8.7771,
-      "sha256": "e029cbf581e8172e61bc94016664d06fccc06ac4ad28b90e9e76b5cb64aeedcd"
+      "path": "media/interactive/new_year_2027/voice/f6ae56a87c2b2661be26733a.mp3",
+      "duration": 4.8298,
+      "sha256": "057f644eb74cbbff586319dc44cbf2adecb121efdada69ee94e2ca8ec261ca4c"
     },
     {
       "id": "audio:ny.1ba76a03f3a4bb462019e80a",
@@ -3976,25 +3980,32 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sha256": "a8c64835c18a8ac18ff7b9dd720fa2b7e84f162925d9f525edbe0649d034d904"
     },
     {
-      "id": "audio:ny.79afbee54dd211c615d80141",
+      "id": "audio:ny.1b674b3a8d27d8c216162891",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/79afbee54dd211c615d80141.mp3",
-      "duration": 3.7152,
-      "sha256": "3a7bca368911f2d645a7fbe8a90845c4d95bb887b7c42a29f4a6614107a10c76"
+      "path": "media/interactive/new_year_2027/voice/1b674b3a8d27d8c216162891.mp3",
+      "duration": 6.2229,
+      "sha256": "473cc9c2b791977664f46a84ee7e79a130d7a66e8237a790cffe8ff151129289"
     },
     {
-      "id": "audio:ny.7166a699faad007465cc7f00",
+      "id": "audio:ny.1b1076efd093c69fe272ff79",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/7166a699faad007465cc7f00.mp3",
-      "duration": 6.7338,
-      "sha256": "bbdc7fd5bcdd83aa98ddd40f923768d36a35c354ed4f7c0aff4adf744e62d3c7"
+      "path": "media/interactive/new_year_2027/voice/1b1076efd093c69fe272ff79.mp3",
+      "duration": 8.3127,
+      "sha256": "35bad89b65de6f7b32539cf27c5923eeb8be9d1b35172b1fdcce9c76371169f0"
     },
     {
-      "id": "audio:ny.7db4d6e41df0903afdb69f15",
+      "id": "audio:ny.29fe3946b2b8840d908a5dbf",
       "kind": "audio",
-      "path": "media/interactive/new_year_2027/voice/7db4d6e41df0903afdb69f15.mp3",
-      "duration": 2.9257,
-      "sha256": "8a8cc3a5154a7ccc5206033033d6dd7c6e2265a5c919933f10869b99072a321b"
+      "path": "media/interactive/new_year_2027/voice/29fe3946b2b8840d908a5dbf.mp3",
+      "duration": 3.9938,
+      "sha256": "6157e9104b1493a140988d77ff7ab7bb42ffa093bb0704774f95e13e31dd24e4"
+    },
+    {
+      "id": "audio:ny.538f150c922c4a87b52e52b5",
+      "kind": "audio",
+      "path": "media/interactive/new_year_2027/voice/538f150c922c4a87b52e52b5.mp3",
+      "duration": 3.3901,
+      "sha256": "d3a61a21378243f56940f7b9984e8954f5dd258d53d3ef40deebeb18db792eea"
     },
     {
       "id": "audio:ny.a2600b10d2b936647f43dafb",
@@ -39219,10 +39230,10 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "OSCAR.NY-MEM-1.1",
       "speakerId": "lord",
-      "duration": 8.7771,
-      "textHash": "07740058176f457c8d3718ee60ddf47d140353a74408cda687e3e949f5ec79be",
-      "audioAssetId": "audio:ny.07740058176f457c8d3718ee",
-      "audioTextHash": "07740058176f457c8d3718ee60ddf47d140353a74408cda687e3e949f5ec79be",
+      "duration": 4.8298,
+      "textHash": "f6ae56a87c2b2661be26733af468b0920b0be84bc64946aff9615bda9442910d",
+      "audioAssetId": "audio:ny.f6ae56a87c2b2661be26733a",
+      "audioTextHash": "f6ae56a87c2b2661be26733af468b0920b0be84bc64946aff9615bda9442910d",
       "words": [
         {
           "text": "Раз",
@@ -39232,52 +39243,52 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         {
           "text": "уж",
           "start": 0.337,
-          "end": 0.418
+          "end": 0.441
         },
         {
-          "text": "вспомнили",
-          "start": 0.453,
-          "end": 1.057
+          "text": "речь",
+          "start": 0.534,
+          "end": 0.72
         },
         {
-          "text": "уходящий",
-          "start": 1.138,
-          "end": 1.8
+          "text": "зашла",
+          "start": 0.766,
+          "end": 1.138
         },
         {
-          "text": "год",
-          "start": 1.869,
-          "end": 2.078
-        },
-        {
-          "text": "—",
-          "start": 2.125,
-          "end": 6.223
-        },
-        {
-          "text": "я",
-          "start": 6.304,
-          "end": 6.397
-        },
-        {
-          "text": "поднял",
-          "start": 6.467,
-          "end": 6.838
-        },
-        {
-          "text": "архив",
-          "start": 6.92,
-          "end": 7.279
+          "text": "о",
+          "start": 1.207,
+          "end": 1.3
         },
         {
           "text": "пятничных",
-          "start": 7.349,
-          "end": 7.918
+          "start": 1.335,
+          "end": 2.02
         },
         {
-          "text": "прожарок.",
-          "start": 7.976,
-          "end": 8.777
+          "text": "прожарках",
+          "start": 2.078,
+          "end": 2.694
+        },
+        {
+          "text": "—",
+          "start": 2.775,
+          "end": 2.949
+        },
+        {
+          "text": "я",
+          "start": 3.228,
+          "end": 3.344
+        },
+        {
+          "text": "поднял",
+          "start": 3.413,
+          "end": 3.82
+        },
+        {
+          "text": "архив.",
+          "start": 3.936,
+          "end": 4.83
         }
       ]
     },
@@ -39364,180 +39375,240 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "id": "OSCAR.NY-MEM-2.1",
       "speakerId": "lord",
-      "duration": 3.7152,
-      "textHash": "79afbee54dd211c615d801417ebb0220d0780ee50bb324374bbc2e86dad300b3",
-      "audioAssetId": "audio:ny.79afbee54dd211c615d80141",
-      "audioTextHash": "79afbee54dd211c615d801417ebb0220d0780ee50bb324374bbc2e86dad300b3",
+      "duration": 6.2229,
+      "textHash": "1b674b3a8d27d8c216162891f7f383d8648d4f9e783260885a5733a0c17234d4",
+      "audioAssetId": "audio:ny.1b674b3a8d27d8c216162891",
+      "audioTextHash": "1b674b3a8d27d8c216162891f7f383d8648d4f9e783260885a5733a0c17234d4",
       "words": [
         {
-          "text": "На",
+          "text": "По",
           "start": 0,
-          "end": 0.232
+          "end": 0.186
         },
         {
-          "text": "этом",
-          "start": 0.348,
-          "end": 0.546
+          "text": "правилам",
+          "start": 0.221,
+          "end": 0.72
         },
         {
-          "text": "история",
-          "start": 0.604,
-          "end": 0.975
+          "text": "«Что?",
+          "start": 0.836,
+          "end": 1.649
         },
         {
-          "text": "с",
-          "start": 1.022,
-          "end": 1.045
+          "text": "Где?",
+          "start": 1.823,
+          "end": 2.392
         },
         {
-          "text": "тем",
-          "start": 1.103,
-          "end": 1.254
+          "text": "Когда?»",
+          "start": 2.566,
+          "end": 3.286
         },
         {
-          "text": "самым",
-          "start": 1.312,
-          "end": 1.591
+          "text": "знатокам",
+          "start": 3.529,
+          "end": 4.017
         },
         {
-          "text": "заказчиком",
-          "start": 1.649,
-          "end": 2.368
+          "text": "положена",
+          "start": 4.098,
+          "end": 4.551
         },
         {
-          "text": "не",
-          "start": 2.496,
-          "end": 2.67
+          "text": "музыкальная",
+          "start": 4.598,
+          "end": 5.271
         },
         {
-          "text": "закончилась.",
-          "start": 2.728,
-          "end": 3.715
+          "text": "пауза.",
+          "start": 5.352,
+          "end": 6.223
         }
       ]
     },
     {
       "id": "OSCAR.NY-MEM-2.2",
       "speakerId": "lord",
-      "duration": 6.7338,
-      "textHash": "7166a699faad007465cc7f003da22e2d7dc8e5509a377f6f699c1794475546ec",
-      "audioAssetId": "audio:ny.7166a699faad007465cc7f00",
-      "audioTextHash": "7166a699faad007465cc7f003da22e2d7dc8e5509a377f6f699c1794475546ec",
+      "duration": 8.3127,
+      "textHash": "1b1076efd093c69fe272ff79fda8dcd2e2e0bb3d3fd65f1be470ec51043ca96c",
+      "audioAssetId": "audio:ny.1b1076efd093c69fe272ff79",
+      "audioTextHash": "1b1076efd093c69fe272ff79fda8dcd2e2e0bb3d3fd65f1be470ec51043ca96c",
       "words": [
         {
-          "text": "На",
+          "text": "Помните",
           "start": 0,
-          "end": 0.186
+          "end": 0.488
         },
         {
-          "text": "следующей",
-          "start": 0.232,
-          "end": 0.697
+          "text": "заказчика,",
+          "start": 0.546,
+          "end": 1.207
         },
         {
-          "text": "неделе",
-          "start": 0.743,
-          "end": 1.115
+          "text": "с",
+          "start": 1.231,
+          "end": 1.254
         },
         {
-          "text": "я",
-          "start": 1.173,
-          "end": 1.219
+          "text": "которого",
+          "start": 1.312,
+          "end": 1.672
         },
         {
-          "text": "нашёл",
-          "start": 1.277,
-          "end": 1.579
+          "text": "началась",
+          "start": 1.707,
+          "end": 2.101
         },
         {
-          "text": "старую",
-          "start": 1.637,
-          "end": 2.009
+          "text": "наша",
+          "start": 2.159,
+          "end": 2.38
         },
         {
-          "text": "кассету",
-          "start": 2.078,
-          "end": 2.566
+          "text": "традиция?",
+          "start": 2.426,
+          "end": 3.274
         },
         {
-          "text": "и",
-          "start": 2.612,
-          "end": 2.635
+          "text": "Я",
+          "start": 3.553,
+          "end": 3.646
         },
         {
           "text": "записал",
-          "start": 2.705,
-          "end": 3.193
+          "start": 3.762,
+          "end": 4.156
         },
         {
           "text": "ему",
-          "start": 3.262,
-          "end": 3.448
+          "start": 4.214,
+          "end": 4.412
         },
         {
           "text": "официальный",
-          "start": 3.541,
-          "end": 4.354
+          "start": 4.493,
+          "end": 5.259
         },
         {
           "text": "ответ",
-          "start": 4.435,
-          "end": 4.818
+          "start": 5.329,
+          "end": 5.666
         },
         {
           "text": "студии.",
-          "start": 4.876,
-          "end": 5.55
+          "start": 5.724,
+          "end": 6.362
+        },
+        {
+          "text": "На",
+          "start": 6.478,
+          "end": 6.606
+        },
+        {
+          "text": "кассету.",
+          "start": 6.653,
+          "end": 7.291
         },
         {
           "text": "Ставлю.",
-          "start": 5.759,
-          "end": 6.734
+          "start": 7.442,
+          "end": 8.313
         }
       ]
     },
     {
-      "id": "OSCAR.NY-MEM-OUT.1",
+      "id": "OSCAR.NY-MEM-1-OUT.1",
       "speakerId": "lord",
-      "duration": 2.9257,
-      "textHash": "7db4d6e41df0903afdb69f1542a2c86bb5640cc6c55df0f13d6950188fe40da4",
-      "audioAssetId": "audio:ny.7db4d6e41df0903afdb69f15",
-      "audioTextHash": "7db4d6e41df0903afdb69f1542a2c86bb5640cc6c55df0f13d6950188fe40da4",
+      "duration": 3.9938,
+      "textHash": "29fe3946b2b8840d908a5dbf7a935f0078010e6efeb1845867a3991b6b7d14d1",
+      "audioAssetId": "audio:ny.29fe3946b2b8840d908a5dbf",
+      "audioTextHash": "29fe3946b2b8840d908a5dbf7a935f0078010e6efeb1845867a3991b6b7d14d1",
+      "words": [
+        {
+          "text": "Вот",
+          "start": 0,
+          "end": 0.255
+        },
+        {
+          "text": "так,",
+          "start": 0.313,
+          "end": 0.522
+        },
+        {
+          "text": "блядь,",
+          "start": 0.546,
+          "end": 0.882
+        },
+        {
+          "text": "и",
+          "start": 0.917,
+          "end": 0.952
+        },
+        {
+          "text": "рождаются",
+          "start": 1.01,
+          "end": 1.567
+        },
+        {
+          "text": "традиции.",
+          "start": 1.625,
+          "end": 2.45
+        },
+        {
+          "text": "Едем",
+          "start": 2.659,
+          "end": 3.03
+        },
+        {
+          "text": "дальше.",
+          "start": 3.111,
+          "end": 3.994
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-MEM-2-OUT.1",
+      "speakerId": "lord",
+      "duration": 3.3901,
+      "textHash": "538f150c922c4a87b52e52b55a9ab95f2ed95534e548e73cb3436d69de33689c",
+      "audioAssetId": "audio:ny.538f150c922c4a87b52e52b5",
+      "audioTextHash": "538f150c922c4a87b52e52b55a9ab95f2ed95534e548e73cb3436d69de33689c",
       "words": [
         {
           "text": "Ну",
           "start": 0,
-          "end": 0.174
+          "end": 0.186
         },
         {
           "text": "всё.",
-          "start": 0.209,
-          "end": 0.639
+          "start": 0.232,
+          "end": 0.685
         },
         {
           "text": "Без",
-          "start": 0.789,
-          "end": 0.987
+          "start": 1.01,
+          "end": 1.242
         },
         {
           "text": "обид.",
-          "start": 1.057,
-          "end": 1.428
+          "start": 1.324,
+          "end": 1.73
         },
         {
-          "text": "Вернёмся",
-          "start": 1.579,
-          "end": 2.009
+          "text": "Знатоки,",
+          "start": 1.858,
+          "end": 2.415
         },
         {
-          "text": "к",
-          "start": 2.043,
-          "end": 2.078
+          "text": "за",
+          "start": 2.45,
+          "end": 2.577
         },
         {
-          "text": "наградам.",
-          "start": 2.125,
-          "end": 2.926
+          "text": "стол.",
+          "start": 2.635,
+          "end": 3.39
         }
       ]
     },
@@ -48010,7 +48081,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "OSCAR.NY-MEM-1.1",
         "OSCAR.NY-MEM-1.2"
       ],
-      "duration": 16.8576
+      "duration": 12.9103
     },
     {
       "id": "NY-MEM-2",
@@ -48029,16 +48100,25 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "OSCAR.NY-MEM-2.1",
         "OSCAR.NY-MEM-2.2"
       ],
-      "duration": 10.449
+      "duration": 14.535599999999999
     },
     {
-      "id": "NY-MEM-OUT",
+      "id": "NY-MEM-1-OUT",
       "kind": "epilogue",
-      "title": "Возвращение к наградам",
+      "title": "Возвращение к церемонии",
       "utteranceIds": [
-        "OSCAR.NY-MEM-OUT.1"
+        "OSCAR.NY-MEM-1-OUT.1"
       ],
-      "duration": 2.9257
+      "duration": 3.9938
+    },
+    {
+      "id": "NY-MEM-2-OUT",
+      "kind": "epilogue",
+      "title": "Возвращение к игре",
+      "utteranceIds": [
+        "OSCAR.NY-MEM-2-OUT.1"
+      ],
+      "duration": 3.3901
     },
     {
       "id": "NY-TOAST",
@@ -70007,7 +70087,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 8.7771
+      "duration": 4.8298
     },
     {
       "id": "OSCAR.NY-MEM-1.1.voice",
@@ -70015,12 +70095,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "voice",
       "trackId": "A1",
       "utteranceId": "OSCAR.NY-MEM-1.1",
-      "assetId": "audio:ny.07740058176f457c8d3718ee",
+      "assetId": "audio:ny.f6ae56a87c2b2661be26733a",
       "start": {
         "type": "scene",
         "offset": 0
       },
-      "duration": 8.7771
+      "duration": 4.8298
     },
     {
       "id": "OSCAR.NY-MEM-1.1.subtitle",
@@ -70040,7 +70120,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "edge": "end",
         "offset": 0
       },
-      "duration": 8.7771
+      "duration": 4.8298
     },
     {
       "id": "OSCAR.NY-MEM-1.2.frame",
@@ -70050,7 +70130,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "image:ny.oscar_lord_closeup",
       "start": {
         "type": "scene",
-        "offset": 8.7771
+        "offset": 4.8298
       },
       "duration": 8.0805
     },
@@ -70063,7 +70143,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "audio:ny.1ba76a03f3a4bb462019e80a",
       "start": {
         "type": "scene",
-        "offset": 8.7771
+        "offset": 4.8298
       },
       "duration": 8.0805
     },
@@ -70097,7 +70177,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 16.8576,
+      "duration": 12.9103,
       "loop": true,
       "gain": 0.36,
       "fadeIn": 0.5,
@@ -70116,7 +70196,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 3.7152
+      "duration": 6.2229
     },
     {
       "id": "OSCAR.NY-MEM-2.1.voice",
@@ -70124,12 +70204,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "voice",
       "trackId": "A1",
       "utteranceId": "OSCAR.NY-MEM-2.1",
-      "assetId": "audio:ny.79afbee54dd211c615d80141",
+      "assetId": "audio:ny.1b674b3a8d27d8c216162891",
       "start": {
         "type": "scene",
         "offset": 0
       },
-      "duration": 3.7152
+      "duration": 6.2229
     },
     {
       "id": "OSCAR.NY-MEM-2.1.subtitle",
@@ -70149,7 +70229,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "edge": "end",
         "offset": 0
       },
-      "duration": 3.7152
+      "duration": 6.2229
     },
     {
       "id": "OSCAR.NY-MEM-2.2.frame",
@@ -70159,9 +70239,9 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "image:ny.oscar_lord_cards",
       "start": {
         "type": "scene",
-        "offset": 3.7152
+        "offset": 6.2229
       },
-      "duration": 6.7338
+      "duration": 8.3127
     },
     {
       "id": "OSCAR.NY-MEM-2.2.voice",
@@ -70169,12 +70249,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "voice",
       "trackId": "A1",
       "utteranceId": "OSCAR.NY-MEM-2.2",
-      "assetId": "audio:ny.7166a699faad007465cc7f00",
+      "assetId": "audio:ny.1b1076efd093c69fe272ff79",
       "start": {
         "type": "scene",
-        "offset": 3.7152
+        "offset": 6.2229
       },
-      "duration": 6.7338
+      "duration": 8.3127
     },
     {
       "id": "OSCAR.NY-MEM-2.2.subtitle",
@@ -70194,7 +70274,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "edge": "end",
         "offset": 0
       },
-      "duration": 6.7338
+      "duration": 8.3127
     },
     {
       "id": "oscar.music.NY-MEM-2",
@@ -70206,7 +70286,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 10.449,
+      "duration": 14.535599999999999,
       "loop": true,
       "gain": 0.36,
       "fadeIn": 0.5,
@@ -70216,8 +70296,8 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "voiceDuck": 0.45
     },
     {
-      "id": "OSCAR.NY-MEM-OUT.1.frame",
-      "sceneId": "NY-MEM-OUT",
+      "id": "OSCAR.NY-MEM-1-OUT.1.frame",
+      "sceneId": "NY-MEM-1-OUT",
       "kind": "frame",
       "trackId": "V1",
       "assetId": "image:ny.oscar_lord_eyes",
@@ -70225,44 +70305,44 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 2.9257
+      "duration": 3.9938
     },
     {
-      "id": "OSCAR.NY-MEM-OUT.1.voice",
-      "sceneId": "NY-MEM-OUT",
+      "id": "OSCAR.NY-MEM-1-OUT.1.voice",
+      "sceneId": "NY-MEM-1-OUT",
       "kind": "voice",
       "trackId": "A1",
-      "utteranceId": "OSCAR.NY-MEM-OUT.1",
-      "assetId": "audio:ny.7db4d6e41df0903afdb69f15",
+      "utteranceId": "OSCAR.NY-MEM-1-OUT.1",
+      "assetId": "audio:ny.29fe3946b2b8840d908a5dbf",
       "start": {
         "type": "scene",
         "offset": 0
       },
-      "duration": 2.9257
+      "duration": 3.9938
     },
     {
-      "id": "OSCAR.NY-MEM-OUT.1.subtitle",
-      "sceneId": "NY-MEM-OUT",
+      "id": "OSCAR.NY-MEM-1-OUT.1.subtitle",
+      "sceneId": "NY-MEM-1-OUT",
       "kind": "subtitle",
       "trackId": "T1",
-      "utteranceId": "OSCAR.NY-MEM-OUT.1",
+      "utteranceId": "OSCAR.NY-MEM-1-OUT.1",
       "start": {
         "type": "utterance",
-        "utteranceId": "OSCAR.NY-MEM-OUT.1",
+        "utteranceId": "OSCAR.NY-MEM-1-OUT.1",
         "edge": "start",
         "offset": 0
       },
       "end": {
         "type": "utterance",
-        "utteranceId": "OSCAR.NY-MEM-OUT.1",
+        "utteranceId": "OSCAR.NY-MEM-1-OUT.1",
         "edge": "end",
         "offset": 0
       },
-      "duration": 2.9257
+      "duration": 3.9938
     },
     {
-      "id": "oscar.music.NY-MEM-OUT",
-      "sceneId": "NY-MEM-OUT",
+      "id": "oscar.music.NY-MEM-1-OUT",
+      "sceneId": "NY-MEM-1-OUT",
       "kind": "audio",
       "trackId": "A2",
       "assetId": "audio:ny.jingle-melodic-3",
@@ -70270,13 +70350,77 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "type": "scene",
         "offset": 0
       },
-      "duration": 2.9257,
+      "duration": 3.9938,
       "loop": true,
       "gain": 0.36,
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
       "sourceOut": 120.74,
+      "voiceDuck": 0.45
+    },
+    {
+      "id": "OSCAR.NY-MEM-2-OUT.1.frame",
+      "sceneId": "NY-MEM-2-OUT",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_eyes",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 3.3901
+    },
+    {
+      "id": "OSCAR.NY-MEM-2-OUT.1.voice",
+      "sceneId": "NY-MEM-2-OUT",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-MEM-2-OUT.1",
+      "assetId": "audio:ny.538f150c922c4a87b52e52b5",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 3.3901
+    },
+    {
+      "id": "OSCAR.NY-MEM-2-OUT.1.subtitle",
+      "sceneId": "NY-MEM-2-OUT",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-MEM-2-OUT.1",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-MEM-2-OUT.1",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-MEM-2-OUT.1",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 3.3901
+    },
+    {
+      "id": "oscar.music.NY-MEM-2-OUT",
+      "sceneId": "NY-MEM-2-OUT",
+      "kind": "audio",
+      "trackId": "A2",
+      "assetId": "audio:ny.jingle-melodic-5",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 3.3901,
+      "loop": true,
+      "gain": 0.36,
+      "fadeIn": 0.5,
+      "fadeOut": 1,
+      "sourceIn": 0,
+      "sourceOut": 156.87,
       "voiceDuck": 0.45
     },
     {
@@ -70457,7 +70601,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-END-GOOD",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -70468,7 +70612,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 116.56,
       "voiceDuck": 0.45
     },
     {
@@ -70744,7 +70888,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-END-NEUTRAL",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -70755,7 +70899,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 125.23,
       "voiceDuck": 0.45
     },
     {
@@ -70917,7 +71061,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-END-BAD",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -70928,7 +71072,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 120.74,
       "voiceDuck": 0.45
     },
     {
@@ -71578,7 +71722,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-TOLYA",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -71589,7 +71733,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 156.87,
       "voiceDuck": 0.45
     },
     {
@@ -71683,7 +71827,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-WISH",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -71694,7 +71838,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 116.56,
       "voiceDuck": 0.45
     },
     {
@@ -73792,7 +73936,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-1",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -73803,7 +73947,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 125.23,
       "voiceDuck": 0.45
     },
     {
@@ -74034,7 +74178,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-2",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74045,7 +74189,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 120.74,
       "voiceDuck": 0.45
     },
     {
@@ -74243,7 +74387,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-3",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74254,7 +74398,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 156.87,
       "voiceDuck": 0.45
     },
     {
@@ -74485,7 +74629,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-4",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74496,7 +74640,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 116.56,
       "voiceDuck": 0.45
     },
     {
@@ -74746,7 +74890,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-5",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -74757,7 +74901,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 125.23,
       "voiceDuck": 0.45
     },
     {
@@ -75000,7 +75144,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-6",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -75011,7 +75155,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 120.74,
       "voiceDuck": 0.45
     },
     {
@@ -75197,7 +75341,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-7",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -75208,7 +75352,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 156.87,
       "voiceDuck": 0.45
     },
     {
@@ -75439,7 +75583,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-8",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -75450,7 +75594,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 116.56,
       "voiceDuck": 0.45
     },
     {
@@ -75636,7 +75780,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-9",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -75647,7 +75791,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 125.23,
       "voiceDuck": 0.45
     },
     {
@@ -75833,7 +75977,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-10",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -75844,7 +75988,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 120.74,
       "voiceDuck": 0.45
     },
     {
@@ -76120,7 +76264,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-11",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -76131,7 +76275,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 156.87,
       "voiceDuck": 0.45
     },
     {
@@ -76362,7 +76506,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-12",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -76373,7 +76517,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 116.56,
       "voiceDuck": 0.45
     },
     {
@@ -76604,7 +76748,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-13",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -76615,7 +76759,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 125.23,
       "voiceDuck": 0.45
     },
     {
@@ -76846,7 +76990,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-14",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -76857,7 +77001,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 120.74,
       "voiceDuck": 0.45
     },
     {
@@ -77043,7 +77187,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-15",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -77054,7 +77198,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 156.87,
       "voiceDuck": 0.45
     },
     {
@@ -77285,7 +77429,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-16",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -77296,7 +77440,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 116.56,
       "voiceDuck": 0.45
     },
     {
@@ -77527,7 +77671,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-17",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-6",
+      "assetId": "audio:ny.jingle-melodic-2",
       "start": {
         "type": "scene",
         "offset": 0
@@ -77538,7 +77682,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 116.56,
+      "sourceOut": 125.23,
       "voiceDuck": 0.45
     },
     {
@@ -77769,7 +77913,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-18",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-2",
+      "assetId": "audio:ny.jingle-melodic-3",
       "start": {
         "type": "scene",
         "offset": 0
@@ -77780,7 +77924,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 125.23,
+      "sourceOut": 120.74,
       "voiceDuck": 0.45
     },
     {
@@ -78011,7 +78155,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-19",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-3",
+      "assetId": "audio:ny.jingle-melodic-5",
       "start": {
         "type": "scene",
         "offset": 0
@@ -78022,7 +78166,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 120.74,
+      "sourceOut": 156.87,
       "voiceDuck": 0.45
     },
     {
@@ -78208,7 +78352,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-34",
       "kind": "audio",
       "trackId": "A2",
-      "assetId": "audio:ny.jingle-melodic-5",
+      "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
         "offset": 0
@@ -78219,7 +78363,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "fadeIn": 0.5,
       "fadeOut": 1,
       "sourceIn": 0,
-      "sourceOut": 156.87,
+      "sourceOut": 116.56,
       "voiceDuck": 0.45
     },
     {
@@ -81429,6 +81573,14 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PERSONAL-12"
     },
     {
+      "kind": "scene",
+      "sceneId": "NY-MEM-1"
+    },
+    {
+      "kind": "scene",
+      "sceneId": "NY-MEM-1-OUT"
+    },
+    {
       "kind": "stop",
       "stopId": "NY-R13"
     },
@@ -81501,18 +81653,6 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "sceneId": "NY-PORTRAIT"
     },
     {
-      "kind": "scene",
-      "sceneId": "NY-MEM-1"
-    },
-    {
-      "kind": "scene",
-      "sceneId": "NY-MEM-2"
-    },
-    {
-      "kind": "scene",
-      "sceneId": "NY-MEM-OUT"
-    },
-    {
       "kind": "stop",
       "stopId": "NY-R21"
     },
@@ -81575,6 +81715,14 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
     {
       "kind": "stop",
       "stopId": "NY-R30"
+    },
+    {
+      "kind": "scene",
+      "sceneId": "NY-MEM-2"
+    },
+    {
+      "kind": "scene",
+      "sceneId": "NY-MEM-2-OUT"
     },
     {
       "kind": "stop",

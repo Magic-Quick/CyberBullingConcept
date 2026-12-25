@@ -255,13 +255,15 @@ function layoutCaptions(u:Utterance,layout:CaptionLayout):{start:number;text:str
   });
   const out:{start:number;text:string}[]=[];let lines:string[]=[],line='',start=0;
   const flush=()=>{if(line)lines.push(line);if(lines.length)out.push({start,text:lines.join('\n')});lines=[];line='';};
-  for(const word of words){
+  for(const [i,word] of words.entries()){
     const candidate=line+(line?(word.joiner??' '):'')+word.text;
     if(line&&layout.measureText(candidate)>layout.maxWidth){
       lines.push(line);line='';if(lines.length===2)flush();
     }
     if(!line&&!lines.length)start=word.start;
     line+=(line?(word.joiner??' '):'')+word.text;
+    // «Что? Где? Когда?» is one name, not three phrases.
+    if(/\?$/.test(word.text)&&/\?[»”"')\]]*$/u.test(words[i+1]?.text??''))continue;
     if(/[.!?…][»”"')\]]*$/u.test(word.text))flush();
   }
   flush();return out;

@@ -141,10 +141,13 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   // После ролика с орлом в №31 второго видео подряд нет.
   assert.ok(!p.sequence.some(n=>n.sceneId==='NY-INSERT-31'));
   assert.ok(p.utterances.every(u=>(!u.audioAssetId || (hasVoice(p,u) && u.audioTextHash===u.textHash)) && u.text.trim() && u.words.length && u.duration>0));
+  // Первый ролик архива идёт после премии за вопрос о прожарке, до блока «Большое кино».
+  const order=p.sequence.map(n=>n.stopId??n.sceneId),archive=order.indexOf('NY-MEM-1');
+  assert.deepEqual(order.slice(archive-1,archive+3),['NY-PERSONAL-12','NY-MEM-1','NY-MEM-1-OUT','NY-R13']);
   for(let score=0;score<=16;score++){
     const ending=score>=10?'NY-END-GOOD':score===9?'NY-END-NEUTRAL':'NY-END-BAD';
     const timeline=film.viewerTimeline(p,score);
-    assert.deepEqual(timeline.chapters.map(c=>c.stopId??c.id).filter(id=>!/^NY-(INSERT|PERSONAL)-/.test(id)).slice(-28),['NY-PORTRAIT','NY-MEM-1','NY-MEM-2','NY-MEM-OUT',...film.scoredStops(p).map(s=>s.id),'NY-SCORE-'+score,ending,'NY-TOAST','NY-TOLYA','NY-WISH','NY-CONCERT','NY-CREDITS','NY-POST']);
+    assert.deepEqual(timeline.chapters.map(c=>c.stopId??c.id).filter(id=>!/^NY-(INSERT|PERSONAL)-/.test(id)).slice(-27),['NY-PORTRAIT',...film.scoredStops(p).flatMap(s=>s.id==='NY-R30'?[s.id,'NY-MEM-2','NY-MEM-2-OUT']:[s.id]),'NY-SCORE-'+score,ending,'NY-TOAST','NY-TOLYA','NY-WISH','NY-CONCERT','NY-CREDITS','NY-POST']);
     assert.deepEqual(p.sequence.filter((n,i)=>n.scoreFor!==undefined&&timeline.routeDurations[i]>0).map(n=>n.scoreFor),[score]);
     assert.equal(film.projectEnding(p,score,16),ending);
     assert.deepEqual(film.viewerTimeline(p,score).chapters.filter(c=>film.isEnding(c.id)).map(c=>c.id),[ending]);

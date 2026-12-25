@@ -45179,6 +45179,326 @@
       "voice_id": "GquPFn9xormgmHaJ2KdN",
       "model_id": "eleven_multilingual_v2",
       "tts_text": "За лучший дубль после семнадцатого круга правок — Виктория Фесенко!"
+    },
+    "29fe3946b2b8840d908a5dbf7a935f0078010e6efeb1845867a3991b6b7d14d1": {
+      "id": "OSCAR.NY-MEM-1-OUT.1",
+      "text": "Вот так, блядь, и рождаются традиции. Едем дальше.",
+      "text_sha256": "29fe3946b2b8840d908a5dbf7a935f0078010e6efeb1845867a3991b6b7d14d1",
+      "file": "media/interactive/new_year_2027/voice/29fe3946b2b8840d908a5dbf.mp3",
+      "duration": 3.9938,
+      "words": [
+        {
+          "text": "Вот",
+          "start": 0.0,
+          "end": 0.255
+        },
+        {
+          "text": "так,",
+          "start": 0.313,
+          "end": 0.522
+        },
+        {
+          "text": "блядь,",
+          "start": 0.546,
+          "end": 0.882
+        },
+        {
+          "text": "и",
+          "start": 0.917,
+          "end": 0.952
+        },
+        {
+          "text": "рождаются",
+          "start": 1.01,
+          "end": 1.567
+        },
+        {
+          "text": "традиции.",
+          "start": 1.625,
+          "end": 2.45
+        },
+        {
+          "text": "Едем",
+          "start": 2.659,
+          "end": 3.03
+        },
+        {
+          "text": "дальше.",
+          "start": 3.111,
+          "end": 3.994
+        }
+      ],
+      "audio_sha256": "6157e9104b1493a140988d77ff7ab7bb42ffa093bb0704774f95e13e31dd24e4",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Вот так, блядь, и рождаются традиции. Едем дальше."
+    },
+    "f6ae56a87c2b2661be26733af468b0920b0be84bc64946aff9615bda9442910d": {
+      "id": "OSCAR.NY-MEM-1.1",
+      "text": "Раз уж речь зашла о пятничных прожарках — я поднял архив.",
+      "text_sha256": "f6ae56a87c2b2661be26733af468b0920b0be84bc64946aff9615bda9442910d",
+      "file": "media/interactive/new_year_2027/voice/f6ae56a87c2b2661be26733a.mp3",
+      "duration": 4.8298,
+      "words": [
+        {
+          "text": "Раз",
+          "start": 0.0,
+          "end": 0.255
+        },
+        {
+          "text": "уж",
+          "start": 0.337,
+          "end": 0.441
+        },
+        {
+          "text": "речь",
+          "start": 0.534,
+          "end": 0.72
+        },
+        {
+          "text": "зашла",
+          "start": 0.766,
+          "end": 1.138
+        },
+        {
+          "text": "о",
+          "start": 1.207,
+          "end": 1.3
+        },
+        {
+          "text": "пятничных",
+          "start": 1.335,
+          "end": 2.02
+        },
+        {
+          "text": "прожарках",
+          "start": 2.078,
+          "end": 2.694
+        },
+        {
+          "text": "—",
+          "start": 2.775,
+          "end": 2.949
+        },
+        {
+          "text": "я",
+          "start": 3.228,
+          "end": 3.344
+        },
+        {
+          "text": "поднял",
+          "start": 3.413,
+          "end": 3.82
+        },
+        {
+          "text": "архив.",
+          "start": 3.936,
+          "end": 4.83
+        }
+      ],
+      "audio_sha256": "057f644eb74cbbff586319dc44cbf2adecb121efdada69ee94e2ca8ec261ca4c",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Раз уж речь зашла о пятничных прожарках — я поднял архив."
+    },
+    "1b674b3a8d27d8c216162891f7f383d8648d4f9e783260885a5733a0c17234d4": {
+      "id": "OSCAR.NY-MEM-2.1",
+      "text": "По правилам «Что? Где? Когда?» знатокам положена музыкальная пауза.",
+      "text_sha256": "1b674b3a8d27d8c216162891f7f383d8648d4f9e783260885a5733a0c17234d4",
+      "file": "media/interactive/new_year_2027/voice/1b674b3a8d27d8c216162891.mp3",
+      "duration": 6.2229,
+      "words": [
+        {
+          "text": "По",
+          "start": 0.0,
+          "end": 0.186
+        },
+        {
+          "text": "правилам",
+          "start": 0.221,
+          "end": 0.72
+        },
+        {
+          "text": "«Что?",
+          "start": 0.836,
+          "end": 1.649
+        },
+        {
+          "text": "Где?",
+          "start": 1.823,
+          "end": 2.392
+        },
+        {
+          "text": "Когда?»",
+          "start": 2.566,
+          "end": 3.286
+        },
+        {
+          "text": "знатокам",
+          "start": 3.529,
+          "end": 4.017
+        },
+        {
+          "text": "положена",
+          "start": 4.098,
+          "end": 4.551
+        },
+        {
+          "text": "музыкальная",
+          "start": 4.598,
+          "end": 5.271
+        },
+        {
+          "text": "пауза.",
+          "start": 5.352,
+          "end": 6.223
+        }
+      ],
+      "audio_sha256": "473cc9c2b791977664f46a84ee7e79a130d7a66e8237a790cffe8ff151129289",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "По правилам «Что? Где? Когда?» знатокам положена музыкальная пауза."
+    },
+    "1b1076efd093c69fe272ff79fda8dcd2e2e0bb3d3fd65f1be470ec51043ca96c": {
+      "id": "OSCAR.NY-MEM-2.2",
+      "text": "Помните заказчика, с которого началась наша традиция? Я записал ему официальный ответ студии. На кассету. Ставлю.",
+      "text_sha256": "1b1076efd093c69fe272ff79fda8dcd2e2e0bb3d3fd65f1be470ec51043ca96c",
+      "file": "media/interactive/new_year_2027/voice/1b1076efd093c69fe272ff79.mp3",
+      "duration": 8.3127,
+      "words": [
+        {
+          "text": "Помните",
+          "start": 0.0,
+          "end": 0.488
+        },
+        {
+          "text": "заказчика,",
+          "start": 0.546,
+          "end": 1.207
+        },
+        {
+          "text": "с",
+          "start": 1.231,
+          "end": 1.254
+        },
+        {
+          "text": "которого",
+          "start": 1.312,
+          "end": 1.672
+        },
+        {
+          "text": "началась",
+          "start": 1.707,
+          "end": 2.101
+        },
+        {
+          "text": "наша",
+          "start": 2.159,
+          "end": 2.38
+        },
+        {
+          "text": "традиция?",
+          "start": 2.426,
+          "end": 3.274
+        },
+        {
+          "text": "Я",
+          "start": 3.553,
+          "end": 3.646
+        },
+        {
+          "text": "записал",
+          "start": 3.762,
+          "end": 4.156
+        },
+        {
+          "text": "ему",
+          "start": 4.214,
+          "end": 4.412
+        },
+        {
+          "text": "официальный",
+          "start": 4.493,
+          "end": 5.259
+        },
+        {
+          "text": "ответ",
+          "start": 5.329,
+          "end": 5.666
+        },
+        {
+          "text": "студии.",
+          "start": 5.724,
+          "end": 6.362
+        },
+        {
+          "text": "На",
+          "start": 6.478,
+          "end": 6.606
+        },
+        {
+          "text": "кассету.",
+          "start": 6.653,
+          "end": 7.291
+        },
+        {
+          "text": "Ставлю.",
+          "start": 7.442,
+          "end": 8.313
+        }
+      ],
+      "audio_sha256": "35bad89b65de6f7b32539cf27c5923eeb8be9d1b35172b1fdcce9c76371169f0",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Помните заказчика, с которого началась наша традиция? Я записал ему официальный ответ студии. На кассету. Ставлю."
+    },
+    "538f150c922c4a87b52e52b55a9ab95f2ed95534e548e73cb3436d69de33689c": {
+      "id": "OSCAR.NY-MEM-2-OUT.1",
+      "text": "Ну всё. Без обид. Знатоки, за стол.",
+      "text_sha256": "538f150c922c4a87b52e52b55a9ab95f2ed95534e548e73cb3436d69de33689c",
+      "file": "media/interactive/new_year_2027/voice/538f150c922c4a87b52e52b5.mp3",
+      "duration": 3.3901,
+      "words": [
+        {
+          "text": "Ну",
+          "start": 0.0,
+          "end": 0.186
+        },
+        {
+          "text": "всё.",
+          "start": 0.232,
+          "end": 0.685
+        },
+        {
+          "text": "Без",
+          "start": 1.01,
+          "end": 1.242
+        },
+        {
+          "text": "обид.",
+          "start": 1.324,
+          "end": 1.73
+        },
+        {
+          "text": "Знатоки,",
+          "start": 1.858,
+          "end": 2.415
+        },
+        {
+          "text": "за",
+          "start": 2.45,
+          "end": 2.577
+        },
+        {
+          "text": "стол.",
+          "start": 2.635,
+          "end": 3.39
+        }
+      ],
+      "audio_sha256": "d3a61a21378243f56940f7b9984e8954f5dd258d53d3ef40deebeb18db792eea",
+      "voice_id": "GquPFn9xormgmHaJ2KdN",
+      "model_id": "eleven_multilingual_v2",
+      "tts_text": "Ну всё. Без обид. Знатоки, за стол."
     }
   }
 }
