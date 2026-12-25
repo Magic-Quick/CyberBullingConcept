@@ -129,7 +129,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px 14px;
-  padding: 9px 14px;
+  /* The garland of the frame hangs over both corners. */
+  padding: 9px 8%;
   background: #0b101a;
   border-bottom: 1px solid #2b364a;
 }

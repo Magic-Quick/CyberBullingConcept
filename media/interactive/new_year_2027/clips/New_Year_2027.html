@@ -765,14 +765,29 @@ window.__deck={go:go,next:next,n:slides.length,steps:function(i){return steps(sl
 (function(){
 var cnt=document.getElementById('cnt');
 function slide(){return parseInt(cnt.textContent,10)||1}
+/* Пауза: замирают счётчики, салют, анимации и звук. Часы слайда стоят, поэтому дальше всё идёт с того же места. */
+var frozen=false,shift=0,since=0,held=[],stopped=[],raf=window.requestAnimationFrame.bind(window),real=performance.now.bind(performance);
+performance.now=function(){return (frozen?since:real())-shift};
+window.requestAnimationFrame=function(f){if(frozen){held.push(f);return 0}return raf(function(){if(frozen)held.push(f);else f(performance.now())})};
+var Sound=window.AudioContext||window.webkitAudioContext,sounds=[];
+if(Sound)window.AudioContext=function(){var c=new Sound();sounds.push(c);return c};
+function freeze(on){
+  if(on===frozen)return;
+  if(on){since=real();frozen=true;stopped=document.getAnimations().filter(function(a){return a.playState==='running'});stopped.forEach(function(a){a.pause()});sounds.forEach(function(c){c.suspend()});return}
+  shift+=real()-since;frozen=false;stopped.forEach(function(a){try{a.play()}catch(e){}});stopped=[];sounds.forEach(function(c){c.resume()});
+  var again=held;held=[];again.forEach(function(f){window.requestAnimationFrame(f)});
+}
+/* Любое перелистывание снимает паузу. */
+addEventListener('keydown',function(e){if(/^(Arrow|Page|Home|End|Enter|Backspace| )/.test(e.key))freeze(false)},true);
+addEventListener('click',function(){freeze(false)},true);
 function back(){dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'}))}
 window.__memoryBridge={
   prev:function(){window.focus();back()},
-  next:function(){window.focus();window.__deck.next()},
-  toggle:function(){window.focus();window.__deck.next()},
+  next:function(){window.focus();freeze(false);window.__deck.next()},
+  toggle:function(){window.focus();freeze(!frozen)},
   autoStart:function(){window.focus()},
-  seek:function(){},
-  state:function(){return{slide:slide(),total:window.__deck.n,playing:false,finished:false,currentTime:0,duration:0,canSeek:false,manual:true}}
+  seek:function(n){n=Math.round(n);freeze(false);if(n!==slide())window.__deck.go(n-1)},
+  state:function(){return{slide:slide(),total:window.__deck.n,playing:!frozen,finished:false,currentTime:slide(),duration:window.__deck.n,canSeek:true,manual:true}}
 };
 })();
 </script>

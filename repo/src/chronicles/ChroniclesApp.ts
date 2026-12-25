@@ -35,6 +35,8 @@ import { createLocationBadge, updateLocationBadge } from './LocationBadge';
 import { fitPicture } from './presentation';
 import { stopTimelineDuration, stopTimelineTime, viewerTimeline, plannedComments, groupTalkSeconds, spokenSeconds, HOST_CARDS, projectEnding, questionStops, countedQuestions, isRouteSkipped, isEnding } from './viewerTimeline';
 import { prepareSilentLines } from './voiceLayout.mjs';
+/** The remote of an insert page: a roast clip or a deck. `manual` marks slides turned by a live speaker. */
+type MemBridge={prev():void;next():void;toggle():void;autoStart?():void;seek(s:number):void;state():{slide:number;total:number;playing:boolean;finished?:boolean;manual?:boolean;currentTime:number;duration:number;canSeek:boolean}};
 
 interface SavedPlace{id:string;after:boolean;time:number;game:boolean;ending?:string}
 type Phase='idle'|'scene'|'handoff'|'host'|'game_intro'|'game_wait'|'reaction'|'game_done'|'end';
@@ -99,6 +101,8 @@ export class ChroniclesApp {
   private overlayButton=node<HTMLButtonElement>('button','primary chronicles-action','Начать просмотр');
   private memoriesPins=node('div','chronicles-memories-pins');
   private memoriesModal?:HTMLElement;
+  /** The open insert: the buttons and keys of the film steer it while it covers the film. */
+  private memoriesBridge?:()=>MemBridge|undefined;
   private memoriesTimer?:number;
   private onMemoriesKey=(e:KeyboardEvent)=>{if(e.key==='Escape')this.closeMemories();};
   private gameView=node('section','chronicles-game');
@@ -469,7 +473,7 @@ export class ChroniclesApp {
         const route=this.project.sequence.findIndex(n=>n.kind==='scene'&&n.sceneId===id);
         if(route>=0){this.seekRecorded(route,sceneTime??0);this.play();}else if(id==='SONG')this.playExtra();
       },
-      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V198':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
+      versionLabel:this.project.id==='chronicles-new-year-2027'?'WS-V199':this.project.id.match(/-(v\d+)$/i)?.[1]?.toUpperCase(),
     });
     this.shell.append(this.transport.element);this.transport.element.addEventListener('pointerenter',()=>{this.hudHovered=true;this.wakeHud();});this.transport.element.addEventListener('pointerleave',()=>{this.hudHovered=false;this.wakeHud();});window.addEventListener('resize',this.resizeTransport);this.resizeTransport();this.render(true);
   }
@@ -607,7 +611,6 @@ export class ChroniclesApp {
     const controls=node('div','chronicles-memories-controls');
     const frame=node<HTMLIFrameElement>('iframe','chronicles-memories-frame');
     frame.allow='autoplay; fullscreen';
-    type MemBridge={prev():void;next():void;toggle():void;autoStart?():void;seek(s:number):void;state():{slide:number;total:number;playing:boolean;finished?:boolean;/** A deck turned by a live speaker: nothing to play or seek. */manual?:boolean;currentTime:number;duration:number;canSeek:boolean}};
     const bridge=():MemBridge|undefined=>(frame.contentWindow as (Window&{__memoryBridge?:MemBridge})|null)?.__memoryBridge;
     const prevBtn=button('⏮',()=>bridge()?.prev(),'chronicles-memories-ctl');prevBtn.title='Предыдущий слайд';
     const playBtn=button('⏯',()=>bridge()?.toggle(),'chronicles-memories-ctl');playBtn.title='Пауза / Старт (Пробел)';
@@ -616,7 +619,7 @@ export class ChroniclesApp {
     const seekInput=node<HTMLInputElement>('input','chronicles-memories-seek');
     seekInput.type='range';seekInput.min='0';seekInput.max='100';seekInput.step='0.1';seekInput.value='0';seekInput.disabled=true;
     let dragging=false,completed=false;
-    const finish=()=>{if(completed)return;completed=true;this.closeMemories();onComplete?.();};
+    const finish=()=>{if(completed)return;completed=true;this.closeMemories();if(onComplete&&!this.playing)this.play();onComplete?.();};
     seekInput.addEventListener('pointerdown',()=>{dragging=true;});
     seekInput.addEventListener('pointerup',()=>{dragging=false;});
     seekInput.addEventListener('change',()=>{dragging=false;bridge()?.seek(Number(seekInput.value));});
@@ -641,14 +644,16 @@ export class ChroniclesApp {
     bar.append(tabs,controls,close);
     modal.append(bar,frame);
     this.stage.append(modal);
-    this.memoriesModal=modal;
+    this.memoriesModal=modal;this.memoriesBridge=bridge;
     this.onMemoriesKey=(e:KeyboardEvent)=>{if(e.key==='Escape')finish();};
     window.addEventListener('keydown',this.onMemoriesKey);
     const sync=()=>{
       const st=bridge()?.state();
       if(!st)return;
       slideBadge.textContent=`${st.slide}/${st.total}`;
-      playBtn.hidden=seekInput.hidden=timeBadge.hidden=Boolean(st.manual);
+      // Slides of a live speaker: the slider moves by slides, and the pause of the film stops their motion.
+      timeBadge.hidden=Boolean(st.manual);
+      if(st.manual){seekInput.min=seekInput.step='1';seekInput.title='Перейти к слайду';if(onComplete&&this.playing!==st.playing)this.playing=st.playing;}
       playBtn.textContent=st.playing?'⏸':'▶';
       seekInput.disabled=!st.canSeek;
       if(st.canSeek){
@@ -670,7 +675,7 @@ export class ChroniclesApp {
     const iframe=this.memoriesModal.querySelector('iframe');
     if(iframe)iframe.src='about:blank';
     this.memoriesModal.remove();
-    this.memoriesModal=undefined;
+    this.memoriesModal=undefined;this.memoriesBridge=undefined;
   }
   private message(text:string):void{this.status.textContent=text;}
   private cancel(preserveJingles=false,preserveAmbience=false):void{this.closeMemories();this.setVerdictHidden(false);if(this.stop&&this.stopState.has(this.stop.id)&&this.stopState.get(this.stop.id)!=='Пройдено')this.stopState.set(this.stop.id,'Пропущено');this.epoch++;this.hold=undefined;this.audio.stop(preserveJingles,preserveAmbience);this.queue=[];this.queueDone=undefined;this.segmentId=undefined;this.segmentEnd=undefined;this.manualDone=undefined;this.missing.hidden=true;this.manual=false;this.gameView.hidden=true;this.clearSleighVideo();this.overlay.hidden=true;this.captions.textContent='';this.layers.forEach(n=>n.remove());this.layers.clear();}
@@ -968,7 +973,11 @@ export class ChroniclesApp {
   private showMissing(id:string|undefined,done:()=>void):void{const u=this.project.utterances.find(u=>u.id===id);this.missingText.textContent='Запись этой реплики пока недоступна. Проверка текста:\n\n'+(u?.text??'');this.manualDone=done;this.missing.hidden=false;}
   private manualScene():void{const scene=this.project.scenes.find(s=>s.id===this.sceneId)!;const id=scene.utteranceIds[this.manualIndex];if(!id){this.advanceScene(this.route);return;}this.segmentId=id;this.time=utteranceRanges(this.project,this.sceneId).find(r=>r.id===id)?.start??0;this.showMissing(id,()=>{this.manualIndex++;this.manualScene()});}
   private advanceManual():void{if(this.playing||this.panel.isVisible){const fn=this.manualDone;this.manualDone=undefined;fn?.();this.render(true)}}
-  private toggle():void{if(this.playing)this.pause();else this.play();}
+  private toggle():void{
+    const insert=this.memoriesBridge?.();
+    if(insert){insert.toggle();this.playing=insert.state().playing;this.render();return;}
+    if(this.playing)this.pause();else this.play();
+  }
   private seekScene(sceneId:string,time:number,event?:string):void{this.cancel();this.sceneId=sceneId;this.time=Math.max(0,Math.min(sceneDuration(this.project,sceneId),time));this.event=event;this.phase='scene';this.preview=true;this.playing=false;this.stop=undefined;this.render(true);}
   private leaveDirector():void{
     this.message('');
@@ -1002,6 +1011,7 @@ export class ChroniclesApp {
   }
   /** «Вперёд»: the next subtitle, through the whole film. No state of the film leaves the button without an action. */
   nextPhrase():void{
+    if(this.memoriesModal){this.memoriesBridge?.()?.next();return;}
     if(this.phase==='end')return;
     if(this.phase==='idle'){this.overlayButton.click();return;}
     if(this.phase==='host'){this.overlayButton.click();this.toFirstPhrase();return;}
@@ -1014,6 +1024,7 @@ export class ChroniclesApp {
   }
   /** «Назад»: the previous subtitle. A question on the way is asked anew, without its old votes and point. */
   previousPhrase():void{
+    if(this.memoriesModal){this.memoriesBridge?.()?.prev();return;}
     if(this.phase==='idle')return;
     const playing=this.playing;
     this.phrase(-1);
@@ -1496,6 +1507,10 @@ export class ChroniclesApp {
     const target=e.target as HTMLElement;if(e.defaultPrevented||target.closest('input,textarea,select,[contenteditable=true],dialog'))return;
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){if(this.panel.isVisible)return;e.preventDefault();void this.save().catch(err=>this.message(String(err)));return;}
     const command=viewerShortcut(e,this.panel.isVisible,this.phase==='game_wait'&&this.stop?.game.kind==='choice'&&!this.panel.isVisible);if(!command)return;e.preventDefault();
+    if(this.memoriesModal&&!['toggle','mute','fullscreen'].includes(command.kind)){
+      if(command.kind==='seek'){if(command.seconds>0)this.nextPhrase();else this.previousPhrase();}
+      return;
+    }
     switch(command.kind){
       case 'toggle':if(!e.repeat)this.togglePlayPause();break;
       case 'seek':this.seekAudio(this.time+command.seconds);this.showSideRipple(`${command.seconds>0?'⏩ +':'⏪ '}${Math.abs(command.seconds)}с`,command.seconds>0);break;

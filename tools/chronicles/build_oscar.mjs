@@ -495,7 +495,7 @@ for(const clip of p.clips.filter(c=>c.sceneId===post.id&&c.kind==='voice')){
 }
 post.duration=15;
 // Live breaks belong to the following poll. The last sixteen stops are scored.
-const breaks = new Map([[9,'После рисования'],[21,'Толя · А давайте вспомним']]);
+const breaks = new Map([[9,'После рисования']]);
 const shows = { millionaire:'Миллионер', pole_chudes:'Слово по буквам', chgk:'ЧГК' };
 const gameScreenshots = new Map([
   [21, 'r1blur'],
@@ -662,14 +662,6 @@ const roundCyberFrames = new Map([
   [4, artSantaFax],
   [6, artNyVault],
 ]);
-// The Lord gives Tolya the floor once more, before the final game.
-const handLines = new Map([
-  [21,[
-    [lordMedium,'Толь, помнишь, ты мечтал, что однажды искусственный интеллект возьмёт на себя всю рутинную работу?'],
-    [lordCloseup,'Ну вот. Я веду корпоратив, а сорок человек вручную закрашивали пиксели.'],
-    [tolyaHost,'Мы к этому шли, блядь?','smirk'],
-  ]],
-]);
 const breath = 1.5; // seconds between the last joke and the next question
 p.stops.forEach((s,i)=>{
   const n = i+1;
@@ -699,13 +691,6 @@ p.stops.forEach((s,i)=>{
       layout: 'screenshot',
       transform: { x: 0.5, y: 0.44, width: 0.68 },
     });
-  }
-  if (handLines.has(n)) {
-    s.holdHandoffFrame = true;
-    const id=s.handoffSceneId;
-    p.clips=p.clips.filter(c=>c.sceneId!==id);
-    scene(id,breaks.get(n),handLines.get(n));
-    addHostContinueApplause(id);
   }
   const handFrame = p.clips.find(c=>c.id==='ny.frame.'+s.id+'.hand');
   if (handFrame && n === 9) { handFrame.assetId = 'image:' + lordCanvas; s.holdHandoffFrame = true; }

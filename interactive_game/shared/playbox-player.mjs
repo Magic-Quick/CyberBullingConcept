@@ -65,7 +65,7 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     'NY-R17': [{title:'Киноакадемия',game:true}],
     'NY-R20': [{title:'Итоги года',game:true}],
     'NY-PORTRAIT': [{title:'Общий портрет'}],
-    'NY-R21': [{title:'Воспоминания Толи',tolya:true}, {title:'Финальная игра',game:true}],
+    'NY-R21': [{title:'Финальная игра',game:true}],
     'NY-TOAST': [{title:'Слово Лорда'}],
     'NY-TOLYA': [{title:'Тост Толи',tolya:true}],
     'NY-CONCERT': [{title:'Концерт'}],
