@@ -235,7 +235,7 @@ p.clips.splice(firstFrame,1,...openingShots.map(([image],i)=>({
     scene(id,title,lines);
     p.sequence.splice(p.sequence.findIndex(n=>n.sceneId==='NY-LORD'),0,{kind:'scene',sceneId:id});
   };
-  add('NY-TOLYA-INTRO',{htmlClip:{src:'media/interactive/new_year_2027/clips/New_Year_2027.html',slides:{count:18,seconds:20}}},'Толя · Про 26-й и 27-й',[
+  add('NY-TOLYA-INTRO',{htmlClip:{src:'media/interactive/new_year_2027/clips/New_Year_2027.html',parts:Array(18).fill(20),live:true}},'Толя · Про 26-й и 27-й',[
     [lordMedium,'Толя — единственный человек в этом зале, который досматривает мобильную рекламу до конца.'],
     [lordEyes,'А потом ещё выясняет, какого хуя заказали не у нас.'],
     [tolyaHost,'Толь, расскажи залу пару моментов про двадцать шестой и двадцать седьмой. Только без обещаний на январь, я записываю.','short'],
@@ -320,8 +320,8 @@ const firstScored = p.stops.find(s=>!s.game.groups);
 const finalBlock = p.sequence.findIndex(n=>n.kind==='stop' && n.stopId===firstScored?.id);
 if(finalBlock<0) throw Error('Нет финального игрового блока');
 const mem1Id='NY-MEM-1', mem2Id='NY-MEM-2';
-const mem1Scene={id:mem1Id,kind:'epilogue',htmlClip:{src:'media/interactive/new_year_2027/clips/Episode0_Dildo_Origin_2026-11-20.html',startSlide:2}};
-const mem2Scene={id:mem2Id,kind:'epilogue',htmlClip:{src:'media/interactive/new_year_2027/clips/Mikhail_Diss_Clip_2026-11-27_2.html',startSlide:2}};
+const mem1Scene={id:mem1Id,kind:'epilogue',htmlClip:{src:'media/interactive/new_year_2027/clips/Episode0_Dildo_Origin_2026-11-20.html',startSlide:2,parts:[34.1,77,97.8]}};
+const mem2Scene={id:mem2Id,kind:'epilogue',htmlClip:{src:'media/interactive/new_year_2027/clips/Mikhail_Diss_Clip_2026-11-27_2.html',startSlide:2,parts:[26.3,107.7,29.2]}};
 scenes.set(mem1Id,mem1Scene); p.scenes.push(mem1Scene);
 scenes.set(mem2Id,mem2Scene); p.scenes.push(mem2Scene);
 scene(mem1Id,'Архив прожарок · Часть 1',[
@@ -706,11 +706,14 @@ p.stops.forEach((s,i)=>{
     if (n === 8) storyFrame.assetId = 'image:' + lordPainting;
   }
 });
-// The award for the drawing contest's author closes the contest: it opens the next question, right after «Продолжить».
+// The Lord sums up the contest with a joke, no pause for Tolya. The award for the contest's author closes it: it opens the next question, right after «Продолжить».
 {
   const stop = p.stops[8], game = scenes.get(stop.gameSceneId), id = 'NY-AFTER-DRAWING';
   scenes.set(id,{id});
   scene(id,'Церемония',[
+    [lordMedium,'Толь, помнишь, ты мечтал, что однажды искусственный интеллект возьмёт на себя всю рутинную работу?'],
+    [lordCloseup,'Ну вот. Я веду корпоратив, а сорок человек вручную закрашивали пиксели.'],
+    [tolyaHost,'Мы к этому шли, блядь?','smirk'],
     [lordCards,'А теперь найдём виновного в этих условиях. Жень, ты придумал конкурс или случайно переслал нам реальный бриф от клиента?',undefined,'OSCAR.NY-PERSONAL-8.5'],
     [award11Coin,'За лучший адаптированный сценарий с самым маленьким бюджетом.',undefined,'OSCAR.NY-PERSONAL-8.7'],
     [lordEyes,'Но не таким маленьким, как у Лорда.',undefined,'OSCAR.NY-PERSONAL-8.8'],

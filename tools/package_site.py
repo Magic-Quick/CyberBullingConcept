@@ -92,7 +92,7 @@ def build_package(output: Path, compress: bool = True) -> dict:
     # Standalone HTML memory clips opened during live host breaks.
     clips_dir = ROOT / 'media' / 'interactive' / 'new_year_2027' / 'clips'
     if clips_dir.is_dir():
-        for clip in sorted(clips_dir.glob('*.html')):
+        for clip in sorted([*clips_dir.glob('*.html'), *clips_dir.glob('*.js')]):
             selected.add(clip)
     queue = [ROOT / name for name in ENTRIES]
     inspected = set()

@@ -18,8 +18,10 @@ export interface Scene {
   clockTrackId?: string;
   /** Optional standalone HTML clip launched automatically after the scene's spoken intro. */
   htmlClip?: { src: string; startSlide?: number;
-    /** Slides of a live speaker: they play inside the film, each takes its share of the timeline. */
-    slides?: { count: number; seconds: number } };
+    /** It plays inside the film: seconds of its parts on the timeline, from the start slide on. */
+    parts: number[];
+    /** Slides of a live speaker: a part waits for the speaker instead of ending by itself. */
+    live?: boolean };
 }
 export type TrackKind = 'frame' | 'image' | 'nameplate' | 'screen' | 'subtitle' | 'voice' | 'audio' | 'sfx' | 'interactive';
 export interface Track { id: string; label: string; kind: TrackKind; order: number; channel?: string; muted?: boolean; locked?: boolean; hidden?: boolean; }

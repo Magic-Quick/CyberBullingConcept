@@ -122,9 +122,12 @@
   display: flex;
   flex-direction: column;
 }
-/* Slides of a live speaker lie in the frame like any picture of the film. */
-.chronicles-memories-modal.slides {
+/* An insert lies in the frame like any picture of the film: clicks and mouse moves belong to the film. */
+.chronicles-memories-modal.insert {
   background: #05030a;
+}
+.chronicles-memories-modal.insert iframe {
+  pointer-events: none;
 }
 .chronicles-memories-bar {
   flex-shrink: 0;

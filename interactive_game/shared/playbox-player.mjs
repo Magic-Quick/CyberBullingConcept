@@ -523,8 +523,8 @@ if (cinema && bar && seek && levels && chroniclesEmbed) {
     $('duration').textContent = clock(total);
     const voting = movie.votingSeconds;
     $('voteClock').hidden = voting === undefined;
-    $('prev').title = movie.slidesOpen ? 'Предыдущий слайд' : voting === undefined ? 'Предыдущая фраза' : 'Предыдущая фраза. Голосование начнётся заново';
-    $('next').title = movie.slidesOpen ? 'Следующий слайд' : voting === undefined ? 'Следующая фраза' : 'Закончить голосование без ответа';
+    $('prev').title = movie.slidesOpen ? 'Предыдущий слайд' : movie.insertOpen ? 'Предыдущая часть' : voting === undefined ? 'Предыдущая фраза' : 'Предыдущая фраза. Голосование начнётся заново';
+    $('next').title = movie.slidesOpen ? 'Следующий слайд' : movie.insertOpen ? 'Следующая часть' : voting === undefined ? 'Следующая фраза' : 'Закончить голосование без ответа';
     if (voting !== undefined) $('voteClock').textContent = 'Голосование ' + Math.floor(voting / 60) + ':' + String(Math.floor(voting % 60)).padStart(2, '0');
 
     const playing = Boolean(movie.isPlaying);

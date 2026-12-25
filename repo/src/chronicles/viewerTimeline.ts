@@ -133,8 +133,8 @@ export function viewerTimeline(project: Project, score = 0, previewEnding?: stri
     }
     const scene = project.scenes.find(s => s.id === route.sceneId);
     const spoken = scene ? sceneDuration(project, scene.id) : 0;
-    const slides = scene?.htmlClip?.slides;
-    const duration = spoken + (slides ? slides.count * slides.seconds : 0);
+    const insert = scene?.htmlClip;
+    const duration = spoken + (insert ? insert.parts.reduce((sum, part) => sum + part, 0) : 0);
     routeDurations.push(duration);
     if (scene) {
       if (group && (scene.id === group.id || scene.kind === 'shared')) {
@@ -143,7 +143,7 @@ export function viewerTimeline(project: Project, score = 0, previewEnding?: stri
         if (scene.id === group.id) group = undefined;
       } else {
         group = undefined;
-        chapters.push({ id: scene.id, title: scene.title, start: cursor, duration, ...(slides ? { liveStart: cursor + spoken } : {}),
+        chapters.push({ id: scene.id, title: scene.title, start: cursor, duration, ...(insert?.live ? { liveStart: cursor + spoken } : {}),
           color: ROOM_COLORS[scene.id] ?? NEUTRAL_COLOR, ...(scene.kind === 'song' ? { sticker: 'song' as const } : {}) });
       }
     }

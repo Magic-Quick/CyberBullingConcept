@@ -82,15 +82,28 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
   assert.equal(p.clips.filter(c=>c.sceneId===deck.id&&c.event==='HOST_CONTINUE').length,1);
   // Кнопки фильма управляют открытой презентацией: пауза, листание, ползунок по слайдам.
   const app=await read('repo/src/chronicles/ChroniclesApp.ts');
-  assert.match(app,/insert\.toggle\(\)/);
-  assert.ok(app.includes('this.memoriesBridge?.()?.next()')&&app.includes('insert?.prev()'));
+  assert.ok(app.includes('this.memoriesBridge?.()?.next()')&&app.includes('bridge?.prev()'));
+  // Клик, пауза и громкость у всех вставок общие с фильмом.
+  const inserts=p.scenes.filter(s=>s.htmlClip);
+  assert.equal(inserts.length,3);
+  for(const s of inserts){
+    const page=await read(s.htmlClip.src);
+    assert.ok(page.indexOf('src="insert.js"')<page.indexOf('<style'),s.id);
+    assert.match(page,/__memoryBridge/);
+    assert.ok(s.htmlClip.parts.every(n=>n>0));
+  }
+  assert.ok(app.includes('insert?.freeze(!this.playing)')&&app.includes('insert?.mix(on*this.audio.voiceVolume'));
+  assert.match(await read('repo/src/chronicles/chronicles.css'),/\.insert iframe \{\s*pointer-events: none/);
+  // Под слайдами тихо играет музыка сцены, как на остальных паузах для живой речи.
+  assert.ok(p.clips.some(c=>c.sceneId===deck.id&&c.kind==='audio'&&c.loop&&c.trackId==='A2'));
+  assert.ok(app.includes('if(live)this.audio.holdAmbience(this.project,this.sceneId);'));
   // Слайды занимают свой отрезок основной шкалы, а метка стоит на первом из них.
   const line=film.viewerTimeline(p),deckAt=p.sequence.findIndex(n=>n.sceneId===deck.id),part=line.chapters.find(c=>c.id===deck.id);
-  const {count,seconds}=deck.htmlClip.slides;
+  const {parts}=deck.htmlClip,count=parts.length,seconds=parts[0];
   assert.equal((await read(deck.htmlClip.src)).match(/<section [^>]*class="s"/g).length,count);
   assert.equal(line.routeDurations[deckAt],film.sceneDuration(p,deck.id)+count*seconds);
   assert.equal(part.liveStart,part.start+film.sceneDuration(p,deck.id));
-  assert.match(await read(deck.htmlClip.src),/canSeek:true,manual:true/);
+  assert.equal(deck.htmlClip.live,true);
   // Пока открыта вставка, часы фильма стоят: иначе следующий кадр закрывает её и уходит дальше.
   assert.match(await read('repo/src/chronicles/ChroniclesApp.ts'),/else if\(this\.playing&&!this\.memoriesModal&&/);
   // Слово Толе передаётся два раза: на презентации и на тосте в конце.
@@ -104,11 +117,12 @@ test('Oscar rehearsal: live breaks, caption timing and three endings',async()=>{
     assert.equal(p.sequence.slice(0,at).filter(n=>n.stopId).at(-1).stopId,'NY-R'+rounds[i]);
     assert.equal(p.clips.filter(c=>c.sceneId===node.sceneId&&c.assetId?.startsWith('audio:oscar.applause.')).length,rounds[i]===5?2:1); // Даниил просит второй вариант аплодисментов; две премии подряд не вручаем
   }
-  // Премия автору конкурса рисования звучит после «Продолжить», перед вопросом № 9.
+  // Шутка о пикселях и премия автору конкурса звучат после «Продолжить», перед вопросом № 9.
   const nine=p.stops[8].game;
-  assert.deepEqual(nine.introIds.slice(0,4),['OSCAR.NY-PERSONAL-8.5','OSCAR.NY-PERSONAL-8.7','OSCAR.NY-PERSONAL-8.8','OSCAR.NY-PERSONAL-8.6']);
-  const [award,first]=film.utteranceRanges(p,p.stops[8].gameSceneId).slice(3,5);
-  assert.equal(first.id,nine.introIds[4]);
+  assert.match(p.utterances.find(u=>u.id===nine.introIds[2]).text,/Мы к этому шли/);
+  assert.deepEqual(nine.introIds.slice(3,7),['OSCAR.NY-PERSONAL-8.5','OSCAR.NY-PERSONAL-8.7','OSCAR.NY-PERSONAL-8.8','OSCAR.NY-PERSONAL-8.6']);
+  const [award,first]=film.utteranceRanges(p,p.stops[8].gameSceneId).slice(6,8);
+  assert.equal(first.id,nine.introIds[7]);
   assert.ok(first.start-award.end>4);
   const shots=p.clips.filter(c=>c.kind==='frame'&&c.start.utteranceId==='OSCAR.NY-INTRO.1');
   assert.deepEqual(shots.map(c=>c.assetId),['video:ny.oscar_tunnel','image:ny.cyber_ram_tree','image:ny.cyber_ny_vault','video:ny.oscar_lord_entry']);

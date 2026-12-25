@@ -2000,6 +2000,18 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
 За лучшее продолжение фильма, который должен был закончиться в первой серии, — Александр Панков!
 [КОНЕЦ РЕПЛИКИ]
 
+[ГОЛОС ЛОРДА OSCAR.NY-AFTER-DRAWING.1]
+Толь, помнишь, ты мечтал, что однажды искусственный интеллект возьмёт на себя всю рутинную работу?
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-AFTER-DRAWING.2]
+Ну вот. Я веду корпоратив, а сорок человек вручную закрашивали пиксели.
+[КОНЕЦ РЕПЛИКИ]
+
+[ГОЛОС ЛОРДА OSCAR.NY-AFTER-DRAWING.3]
+Мы к этому шли, блядь?
+[КОНЕЦ РЕПЛИКИ]
+
 [ГОЛОС ЛОРДА OSCAR.NY-PERSONAL-8.5]
 А теперь найдём виновного в этих условиях. Жень, ты придумал конкурс или случайно переслал нам реальный бриф от клиента?
 [КОНЕЦ РЕПЛИКИ]
@@ -4816,6 +4828,27 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "path": "media/interactive/new_year_2027/voice/22ceb94aa93b710f8d260b18.mp3",
       "duration": 6.6409,
       "sha256": "d4b38eebd7cbc4af6330897f7784fcfab1c9f919dd5abd237be38a46096143e3"
+    },
+    {
+      "id": "audio:ny.720d51bdde5eaf958548e53f",
+      "kind": "audio",
+      "path": "media/interactive/new_year_2027/voice/720d51bdde5eaf958548e53f.mp3",
+      "duration": 6.5945,
+      "sha256": "2bfaafe5d242bed0bf4d6fa90f287468695f593700f075c7af2d0504f77a04e4"
+    },
+    {
+      "id": "audio:ny.73e1e84a71c667277b8bb2aa",
+      "kind": "audio",
+      "path": "media/interactive/new_year_2027/voice/73e1e84a71c667277b8bb2aa.mp3",
+      "duration": 5.2013,
+      "sha256": "d82de387e7e67adec880695f6b8b266203d0713a09d0d3b280962ca3c54539f0"
+    },
+    {
+      "id": "audio:ny.005924bf1f2c70669a307c41",
+      "kind": "audio",
+      "path": "media/interactive/new_year_2027/voice/005924bf1f2c70669a307c41.mp3",
+      "duration": 1.6718,
+      "sha256": "7c9cf4cafc7567ce4a8251da5c8ef693e11791f94cb6fb75561e280765f7ad63"
     },
     {
       "id": "audio:ny.cb160658d88ca5f58d55db57",
@@ -46208,6 +46241,186 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       ]
     },
     {
+      "id": "OSCAR.NY-AFTER-DRAWING.1",
+      "speakerId": "lord",
+      "duration": 6.5945,
+      "textHash": "720d51bdde5eaf958548e53fed654d2ab1061c70ed78031c6cf68313b20512b9",
+      "audioAssetId": "audio:ny.720d51bdde5eaf958548e53f",
+      "audioTextHash": "720d51bdde5eaf958548e53fed654d2ab1061c70ed78031c6cf68313b20512b9",
+      "words": [
+        {
+          "text": "Толь,",
+          "start": 0,
+          "end": 0.313
+        },
+        {
+          "text": "помнишь,",
+          "start": 0.337,
+          "end": 0.778
+        },
+        {
+          "text": "ты",
+          "start": 0.801,
+          "end": 0.882
+        },
+        {
+          "text": "мечтал,",
+          "start": 0.929,
+          "end": 1.358
+        },
+        {
+          "text": "что",
+          "start": 1.382,
+          "end": 1.509
+        },
+        {
+          "text": "однажды",
+          "start": 1.567,
+          "end": 2.009
+        },
+        {
+          "text": "искусственный",
+          "start": 2.078,
+          "end": 2.879
+        },
+        {
+          "text": "интеллект",
+          "start": 2.949,
+          "end": 3.506
+        },
+        {
+          "text": "возьмёт",
+          "start": 3.576,
+          "end": 3.947
+        },
+        {
+          "text": "на",
+          "start": 3.994,
+          "end": 4.052
+        },
+        {
+          "text": "себя",
+          "start": 4.098,
+          "end": 4.307
+        },
+        {
+          "text": "всю",
+          "start": 4.331,
+          "end": 4.551
+        },
+        {
+          "text": "рутинную",
+          "start": 4.609,
+          "end": 5.201
+        },
+        {
+          "text": "работу?",
+          "start": 5.317,
+          "end": 6.594
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-AFTER-DRAWING.2",
+      "speakerId": "lord",
+      "duration": 5.2013,
+      "textHash": "73e1e84a71c667277b8bb2aa42bc7fda436273c98959ee1e7949bdc748a34f5a",
+      "audioAssetId": "audio:ny.73e1e84a71c667277b8bb2aa",
+      "audioTextHash": "73e1e84a71c667277b8bb2aa42bc7fda436273c98959ee1e7949bdc748a34f5a",
+      "words": [
+        {
+          "text": "Ну",
+          "start": 0,
+          "end": 0.221
+        },
+        {
+          "text": "вот.",
+          "start": 0.313,
+          "end": 0.72
+        },
+        {
+          "text": "Я",
+          "start": 0.894,
+          "end": 1.01
+        },
+        {
+          "text": "веду",
+          "start": 1.091,
+          "end": 1.289
+        },
+        {
+          "text": "корпоратив,",
+          "start": 1.347,
+          "end": 2.009
+        },
+        {
+          "text": "а",
+          "start": 2.043,
+          "end": 2.136
+        },
+        {
+          "text": "сорок",
+          "start": 2.194,
+          "end": 2.519
+        },
+        {
+          "text": "человек",
+          "start": 2.589,
+          "end": 3.019
+        },
+        {
+          "text": "вручную",
+          "start": 3.077,
+          "end": 3.471
+        },
+        {
+          "text": "закрашивали",
+          "start": 3.553,
+          "end": 4.214
+        },
+        {
+          "text": "пиксели.",
+          "start": 4.272,
+          "end": 5.201
+        }
+      ]
+    },
+    {
+      "id": "OSCAR.NY-AFTER-DRAWING.3",
+      "speakerId": "lord",
+      "duration": 1.6718,
+      "textHash": "005924bf1f2c70669a307c41eb89d32123c0e213b17691fb1da51849cc71c727",
+      "audioAssetId": "audio:ny.005924bf1f2c70669a307c41",
+      "audioTextHash": "005924bf1f2c70669a307c41eb89d32123c0e213b17691fb1da51849cc71c727",
+      "words": [
+        {
+          "text": "Мы",
+          "start": 0,
+          "end": 0.151
+        },
+        {
+          "text": "к",
+          "start": 0.209,
+          "end": 0.232
+        },
+        {
+          "text": "этому",
+          "start": 0.325,
+          "end": 0.557
+        },
+        {
+          "text": "шли,",
+          "start": 0.615,
+          "end": 0.882
+        },
+        {
+          "text": "блядь?",
+          "start": 0.917,
+          "end": 1.672
+        }
+      ]
+    },
+    {
       "id": "OSCAR.NY-PERSONAL-8.5",
       "speakerId": "lord",
       "duration": 7.5233,
@@ -46700,6 +46913,9 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "title": "Рубрика 9",
       "kind": "game",
       "utteranceIds": [
+        "OSCAR.NY-AFTER-DRAWING.1",
+        "OSCAR.NY-AFTER-DRAWING.2",
+        "OSCAR.NY-AFTER-DRAWING.3",
         "OSCAR.NY-PERSONAL-8.5",
         "OSCAR.NY-PERSONAL-8.7",
         "OSCAR.NY-PERSONAL-8.8",
@@ -46711,7 +46927,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "R9.ГРУППА.B",
         "R9.ГРУППА.C"
       ],
-      "duration": 64.29340000000002
+      "duration": 81.20100000000002
     },
     {
       "id": "NY-R10-HAND",
@@ -47423,10 +47639,27 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "epilogue",
       "htmlClip": {
         "src": "media/interactive/new_year_2027/clips/New_Year_2027.html",
-        "slides": {
-          "count": 18,
-          "seconds": 20
-        }
+        "parts": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "live": true
       },
       "title": "Толя · Про 26-й и 27-й",
       "utteranceIds": [
@@ -47714,7 +47947,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "epilogue",
       "htmlClip": {
         "src": "media/interactive/new_year_2027/clips/Episode0_Dildo_Origin_2026-11-20.html",
-        "startSlide": 2
+        "startSlide": 2,
+        "parts": [
+          34.1,
+          77,
+          97.8
+        ]
       },
       "title": "Архив прожарок · Часть 1",
       "utteranceIds": [
@@ -47728,7 +47966,12 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "kind": "epilogue",
       "htmlClip": {
         "src": "media/interactive/new_year_2027/clips/Mikhail_Diss_Clip_2026-11-27_2.html",
-        "startSlide": 2
+        "startSlide": 2,
+        "parts": [
+          26.3,
+          107.7,
+          29.2
+        ]
       },
       "title": "Архив прожарок · Часть 2",
       "utteranceIds": [
@@ -50842,7 +51085,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R9.ВХОД",
       "start": {
         "type": "scene",
-        "offset": 20.5934
+        "offset": 37.501
       },
       "duration": 15.6038,
       "assetId": "audio:ny.af2d34d5f3533f6afdc648f1"
@@ -50874,7 +51117,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R9.ВОПРОС",
       "start": {
         "type": "scene",
-        "offset": 36.197199999999995
+        "offset": 53.1048
       },
       "duration": 3.4366,
       "assetId": "audio:ny.fe527a1d80654eba5bf7dcb5"
@@ -50906,7 +51149,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R9.ВАРИАНТЫ",
       "start": {
         "type": "scene",
-        "offset": 39.633799999999994
+        "offset": 56.5414
       },
       "duration": 4.3654,
       "assetId": "audio:ny.917c60f45d548a0ac48ce572"
@@ -50938,7 +51181,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R9.ГРУППА.A",
       "start": {
         "type": "scene",
-        "offset": 43.9992
+        "offset": 60.906800000000004
       },
       "duration": 7.8019,
       "assetId": "audio:ny.1ab777e92d092a5d906ad67d"
@@ -50970,7 +51213,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R9.ГРУППА.B",
       "start": {
         "type": "scene",
-        "offset": 51.801100000000005
+        "offset": 68.70870000000001
       },
       "duration": 5.9907,
       "assetId": "audio:ny.d8a1ddee13373588ea6d937b"
@@ -51002,7 +51245,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "utteranceId": "R9.ГРУППА.C",
       "start": {
         "type": "scene",
-        "offset": 57.791800000000016
+        "offset": 74.69940000000003
       },
       "duration": 6.5016,
       "assetId": "audio:ny.1e8d34f96b8c1a1648b810ed"
@@ -51034,9 +51277,9 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "image:ny.oscar_lord_wide_crossed",
       "start": {
         "type": "scene",
-        "offset": 20.5934
+        "offset": 37.501
       },
-      "duration": 44.70000000000002
+      "duration": 44.700000000000024
     },
     {
       "id": "ny.music.NY-R9-GAME",
@@ -51046,7 +51289,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "audio:ny.jingle-melodic-6",
       "start": {
         "type": "scene",
-        "offset": 20.5934
+        "offset": 37.501
       },
       "end": {
         "type": "utterance",
@@ -51095,7 +51338,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "event": "WAIT_NY-R9",
       "start": {
         "type": "scene",
-        "offset": 20.5934
+        "offset": 37.501
       },
       "loop": true,
       "gain": 0.65,
@@ -78027,6 +78270,160 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       }
     },
     {
+      "id": "OSCAR.NY-AFTER-DRAWING.1.frame",
+      "sceneId": "NY-R9-GAME",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_medium",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 6.5945
+    },
+    {
+      "id": "OSCAR.NY-AFTER-DRAWING.1.voice",
+      "sceneId": "NY-R9-GAME",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-AFTER-DRAWING.1",
+      "assetId": "audio:ny.720d51bdde5eaf958548e53f",
+      "start": {
+        "type": "scene",
+        "offset": 0
+      },
+      "duration": 6.5945
+    },
+    {
+      "id": "OSCAR.NY-AFTER-DRAWING.1.subtitle",
+      "sceneId": "NY-R9-GAME",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-AFTER-DRAWING.1",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-AFTER-DRAWING.1",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-AFTER-DRAWING.1",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 6.5945
+    },
+    {
+      "id": "OSCAR.NY-AFTER-DRAWING.2.frame",
+      "sceneId": "NY-R9-GAME",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_lord_closeup",
+      "start": {
+        "type": "scene",
+        "offset": 6.5945
+      },
+      "duration": 5.2013
+    },
+    {
+      "id": "OSCAR.NY-AFTER-DRAWING.2.voice",
+      "sceneId": "NY-R9-GAME",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-AFTER-DRAWING.2",
+      "assetId": "audio:ny.73e1e84a71c667277b8bb2aa",
+      "start": {
+        "type": "scene",
+        "offset": 6.5945
+      },
+      "duration": 5.2013
+    },
+    {
+      "id": "OSCAR.NY-AFTER-DRAWING.2.subtitle",
+      "sceneId": "NY-R9-GAME",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-AFTER-DRAWING.2",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-AFTER-DRAWING.2",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-AFTER-DRAWING.2",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 5.2013
+    },
+    {
+      "id": "OSCAR.NY-AFTER-DRAWING.3.frame",
+      "sceneId": "NY-R9-GAME",
+      "kind": "frame",
+      "trackId": "V1",
+      "assetId": "image:ny.oscar_tolya",
+      "start": {
+        "type": "scene",
+        "offset": 11.7958
+      },
+      "duration": 5.111799999999999
+    },
+    {
+      "id": "OSCAR.NY-AFTER-DRAWING.3.sfx",
+      "sceneId": "NY-R9-GAME",
+      "kind": "sfx",
+      "trackId": "A6",
+      "label": "Смех и аплодисменты · Огонёк",
+      "assetId": "audio:oscar.applause.smirk",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-AFTER-DRAWING.3",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 3.29,
+      "sourceIn": 0,
+      "sourceOut": 3.29,
+      "gain": 0.46,
+      "fadeOut": 0.12
+    },
+    {
+      "id": "OSCAR.NY-AFTER-DRAWING.3.voice",
+      "sceneId": "NY-R9-GAME",
+      "kind": "voice",
+      "trackId": "A1",
+      "utteranceId": "OSCAR.NY-AFTER-DRAWING.3",
+      "assetId": "audio:ny.005924bf1f2c70669a307c41",
+      "start": {
+        "type": "scene",
+        "offset": 11.7958
+      },
+      "duration": 1.6718
+    },
+    {
+      "id": "OSCAR.NY-AFTER-DRAWING.3.subtitle",
+      "sceneId": "NY-R9-GAME",
+      "kind": "subtitle",
+      "trackId": "T1",
+      "utteranceId": "OSCAR.NY-AFTER-DRAWING.3",
+      "start": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-AFTER-DRAWING.3",
+        "edge": "start",
+        "offset": 0
+      },
+      "end": {
+        "type": "utterance",
+        "utteranceId": "OSCAR.NY-AFTER-DRAWING.3",
+        "edge": "end",
+        "offset": 0
+      },
+      "duration": 1.6718
+    },
+    {
       "id": "OSCAR.NY-PERSONAL-8.5.frame",
       "sceneId": "NY-R9-GAME",
       "kind": "frame",
@@ -78034,9 +78431,9 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "image:ny.oscar_lord_cards",
       "start": {
         "type": "scene",
-        "offset": 0
+        "offset": 16.9076
       },
-      "duration": 7.5233
+      "duration": 7.523299999999999
     },
     {
       "id": "OSCAR.NY-PERSONAL-8.5.voice",
@@ -78047,7 +78444,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "audio:ny.cb160658d88ca5f58d55db57",
       "start": {
         "type": "scene",
-        "offset": 0
+        "offset": 16.9076
       },
       "duration": 7.5233
     },
@@ -78079,9 +78476,9 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "image:ny.oscar_award_11_coin",
       "start": {
         "type": "scene",
-        "offset": 7.5233
+        "offset": 24.430899999999998
       },
-      "duration": 4.597599999999999
+      "duration": 4.5976
     },
     {
       "id": "OSCAR.NY-PERSONAL-8.7.voice",
@@ -78092,7 +78489,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "audio:ny.91f5b63692fb5272043e23b8",
       "start": {
         "type": "scene",
-        "offset": 7.5233
+        "offset": 24.430899999999998
       },
       "duration": 4.5976
     },
@@ -78124,9 +78521,9 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "image:ny.oscar_lord_eyes",
       "start": {
         "type": "scene",
-        "offset": 12.120899999999999
+        "offset": 29.028499999999998
       },
-      "duration": 2.6471
+      "duration": 2.6470999999999982
     },
     {
       "id": "OSCAR.NY-PERSONAL-8.8.voice",
@@ -78137,7 +78534,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "audio:ny.2810bcc1a5c4583fe3d937e2",
       "start": {
         "type": "scene",
-        "offset": 12.120899999999999
+        "offset": 29.028499999999998
       },
       "duration": 2.6471
     },
@@ -78169,9 +78566,9 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "image:ny.oscar_rubin",
       "start": {
         "type": "scene",
-        "offset": 14.767999999999999
+        "offset": 31.675599999999996
       },
-      "duration": 5.8254
+      "duration": 5.825400000000002
     },
     {
       "id": "OSCAR.NY-PERSONAL-8.6.sfx",
@@ -78201,7 +78598,7 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
       "assetId": "audio:ny.e31e1c88aa1feee00bb48a84",
       "start": {
         "type": "scene",
-        "offset": 14.767999999999999
+        "offset": 31.675599999999996
       },
       "duration": 1.6254
     },
@@ -79104,6 +79501,9 @@ Ghbdtn, говоришь ты. А я сижу и думаю, это угроза
         "groups": true,
         "revealAll": true,
         "introIds": [
+          "OSCAR.NY-AFTER-DRAWING.1",
+          "OSCAR.NY-AFTER-DRAWING.2",
+          "OSCAR.NY-AFTER-DRAWING.3",
           "OSCAR.NY-PERSONAL-8.5",
           "OSCAR.NY-PERSONAL-8.7",
           "OSCAR.NY-PERSONAL-8.8",

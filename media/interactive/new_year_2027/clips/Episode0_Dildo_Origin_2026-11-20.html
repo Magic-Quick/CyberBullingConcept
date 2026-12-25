@@ -1,4 +1,5 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
+<script src="insert.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Вставка «Эпизод 0» №21 · Кибербуллинг Пятница №21 · 2026-11-20</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
@@ -365,6 +366,8 @@ function buildMM(b,i){
     voice.play(); s.classList.add('playing'); s.classList.remove('done'); raf=requestAnimationFrame(frame); };
   s.pause=()=>{ if(voice){voice.pause();} if(bm) bm.pause(); s.classList.remove('playing'); cancelAnimationFrame(raf); musicTarget=0; };
   s.toggle=()=>voice&&!voice.paused?s.pause():s.play();
+  s.at=()=>voice?voice.currentTime:0;
+  s.seek=t=>{ if(!voice)return; voice.currentTime=t; s.play(); if(voice.paused) frame(); };
   if(voice) voice.addEventListener('ended',()=>{ s.classList.remove('playing'); s.classList.add('done'); musicTarget=0; if(bm) bm.pause(); });
   // (29.10) клик по минимультику: не запущен → старт; идёт → НЕ пауза (пауза только пробелом; в №17 случайный клик
   // глушил голос посреди Свиданки); закончился → следующий слайд (раньше клик перезапускал реплику — двор №17 звучал дважды)
@@ -475,14 +478,23 @@ function buildCrawl(b){
   const s=document.createElement('div'); s.className='slide crawl'; s.style.setProperty('--dur',(b.dur||70)+'s');
   s.innerHTML=`<div class="stars"></div><div class="pre">${b.pre||''}</div><div class="view"><div class="plane"><div class="txt"><h3>${b.episode||''}</h3><h1>${b.title||''}</h1>${(b.paras||[]).map(p=>'<p>'+p+'</p>').join('')}</div></div></div>`;
   const au=b.music?new Audio(b.music):null; if(au) au.volume=0.85;
-  const txt=s.querySelector('.txt'), plane=s.querySelector('.plane'); let anim=null, tmr=0;
+  const txt=s.querySelector('.txt'), plane=s.querySelector('.plane'); let anim=null, tmr=0, c0=0;
+  const wait=5, run=t=>{ txt.style.visibility='visible'; const PH=plane.clientHeight, TH=txt.scrollHeight;
+    anim=txt.animate([{transform:`translate3d(0,${PH*1.02}px,0)`},{transform:`translate3d(0,${-TH-PH*0.15}px,0)`}],{duration:(b.dur||60)*1000,easing:'linear',fill:'forwards'}); anim.currentTime=t*1000;
+    /* Без этого текст ждёт отрисовки и отстаёт от музыки. */
+    if(anim.playState==='running') anim.startTime=document.timeline.currentTime-t*1000; };
+  const pre=s.querySelector('.pre');
+  s.len=wait+(b.dur||60);
+  s.at=()=>anim?wait+anim.currentTime/1000:(performance.now()-c0)/1000;
+  s.seek=t=>{ clearTimeout(tmr); if(anim){anim.cancel();anim=null;} c0=performance.now()-t*1000; pre.style.visibility=t<wait?'':'hidden'; txt.style.visibility='hidden';
+    if(au){ if(t<(au.duration||0)){ au.currentTime=t; au.play().catch(()=>{}); } else au.pause(); }
+    if(t>=wait) run(t-wait); else tmr=setTimeout(()=>run(0),(wait-t)*1000); };
   // (20.11) плавный скролл: transform на GPU (Web Animations), старт строго ниже экрана, текст скрыт до старта
   s.onEnter=()=>{ stopAll(); musicTarget=0; s.classList.remove('run'); void s.offsetWidth; s.classList.add('run'); if(au){au.currentTime=0; au.play().catch(()=>{});}
-    if(anim) anim.cancel(); clearTimeout(tmr); txt.style.visibility='hidden';
-    const PH=plane.clientHeight, TH=txt.scrollHeight;
+    if(anim){anim.cancel();anim=null;} clearTimeout(tmr); c0=performance.now(); pre.style.visibility=''; txt.style.visibility='hidden';
+    const PH=plane.clientHeight;
     txt.style.transform=`translate3d(0,${PH*1.02}px,0)`;
-    tmr=setTimeout(()=>{ txt.style.visibility='visible';
-      anim=txt.animate([{transform:`translate3d(0,${PH*1.02}px,0)`},{transform:`translate3d(0,${-TH-PH*0.15}px,0)`}],{duration:(b.dur||60)*1000,easing:'linear',fill:'forwards'}); },5000); };
+    tmr=setTimeout(()=>run(0),wait*1000); };
   s.onLeave=()=>{ s.classList.remove('run'); clearTimeout(tmr); if(anim){anim.cancel();anim=null;} if(au) au.pause(); };
   return s;
 }
@@ -537,7 +549,13 @@ function activeAudio(){
   if(last&&last.duration>0)return last;
   return list.find(a=>!a.loop&&a.duration>0)||list.find(a=>a.duration>0)||null;
 }
+window.__insert.isVoice=a=>Object.values(AUDIO).includes(a);
 window.__memoryBridge={
+  go(n,t){
+    userGesture=true;
+    if(n-1!==idx)go(n-1);
+    if(t!==undefined&&slides[idx].seek)slides[idx].seek(t);
+  },
   prev(){userGesture=true;go(idx-1);},
   next(){userGesture=true;go(idx+1);},
   autoStart(){
@@ -566,7 +584,8 @@ window.__memoryBridge={
     const cur=a&&isFinite(a.currentTime)?a.currentTime:0;
     const playing=Boolean((a&&!a.paused)||(s&&s.classList.contains('playing')));
     const finished=Boolean(idx===slides.length-1&&s&&s.classList.contains('done'));
-    return {slide:idx+1,total:slides.length,playing,finished,currentTime:cur,duration:dur,canSeek:dur>0};
+    const done=Boolean(s&&(s.classList.contains('done')||s.len&&s.at()>=s.len));
+    return {slide:idx+1,total:slides.length,playing,finished,done,time:s&&s.at?s.at():0,currentTime:cur,duration:dur,canSeek:dur>0};
   }
 };
 })();

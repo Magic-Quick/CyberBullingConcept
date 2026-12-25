@@ -130,7 +130,10 @@ export class AudioMixer {
     const url=owner?.assetId?this.url(owner.assetId):undefined;if(!owner||!url)return;
     this.clearAmbience();const sound=this.createSound({...owner},url,candidate=>this.ambience?.sound===candidate);this.ambience={sound,project};
   }
+  /** A live speaker talks over the music: it stays as quiet as under the Lord. */
+  liveSpeech=false;
   syncAmbience(playing:boolean,voiceActive=this.voiceActive):void{
+    voiceActive||=this.liveSpeech;
     const entry=this.ambience;if(!entry)return;const {sound,project}=entry;
     sound.audio.loop=true;
     // Loop only the authored excerpt, not the whole recording around it.
