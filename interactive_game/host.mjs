@@ -362,7 +362,7 @@ async function loadContest(kind, autoPixel = false) {
   if (contest || contestLoading) return;
   contestLoading = true;
   try {
-    const { openContest } = await import('./contests/live/host.mjs?v=px22');
+    const { openContest } = await import('./contests/live/host.mjs?v=px23');
     contest = await openContest({
       room: transport.room, kind, teams: TEAMS, autoPixel,
       isFree: () => canStageContest() && (!autoPixel || Boolean(pixelCue(currentFilm()))),
@@ -392,7 +392,11 @@ function syncContest(snap) {
   if (staged === Boolean(resumeFilm)) return;
   contestStage.classList.toggle('hidden', !staged);
   stageLayer.inert = staged;
+  // Space, K or PageDown in the film, or Space on a focused button of its bar, would start the
+  // film and close the contest with every drawing. A click on Play still closes it.
+  chroniclesEmbed.inert = staged;
   if (staged) {
+    document.activeElement?.blur();
     resumeFilm = pauseFilm();
     stagedSceneId = currentFilm()?.sceneId ?? null;
     if (contestMusic.paused) contestMusic.play().catch(() => {});

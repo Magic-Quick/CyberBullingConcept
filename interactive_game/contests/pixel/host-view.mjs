@@ -106,6 +106,18 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
     return result;
   }
 
+  // The topic must be readable whole on the shared screen: the words of the bar shrink until it fits.
+  let headFit = 1;
+  function fitHead(reset = false) {
+    if (!board) return;
+    if (reset) headFit = 1;
+    head.style.setProperty('--fit', headFit);
+    while (headFit > .6 && title.scrollWidth > title.clientWidth + 1) {
+      headFit = Math.round((headFit - .05) * 100) / 100;
+      head.style.setProperty('--fit', headFit);
+    }
+  }
+
   function wallBox(...below) {
     const wall = h('canvas', { class: 'stage-wall' });
     main.replaceChildren(h('div', { class: 'stage-wall-box' }, wall, ...below));
@@ -195,6 +207,7 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
         setText(title, board ? '' : t.rubricTitle);
         main.replaceChildren();
     }
+    fitHead(true);
   }
 
   // The wall: every drawing on one canvas, redrawn only when a drawing changes.
@@ -226,6 +239,7 @@ export function mountPixelHost(root, { getView, theme, onPixelAward, teams = [],
 
   function update(v) {
     if (show) return show.update(v);
+    fitHead();   // the counter grows, and the stage may have been hidden when the bar was built
     if (v.phase === 'collect' && refs.wall) {
       setText(refs.count, t.countText ? t.countText.replace('{n}', v.n).replace('{total}', Math.max(v.n, playerCount())) : ui('count', { n: v.n }));
       drawWall(v);   // after the captions: it takes the room they leave

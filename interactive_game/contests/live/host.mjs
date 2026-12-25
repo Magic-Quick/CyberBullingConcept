@@ -2,11 +2,11 @@
 // only and gives it two empty elements: the stage and a strip on the panel.
 
 import { mountHostControls } from '../core/host-controls.mjs?v=px19';
-import { mountPixelHost } from '../pixel/host-view.mjs?v=px22';
+import { mountPixelHost } from '../pixel/host-view.mjs?v=px23';
 import { mountStandupHost, createStageState } from '../standup/host-view.mjs?v=px19';
 import { createVoice } from '../standup/voice.mjs?v=px22';
 import { connectContest } from './link.mjs?v=px19';
-import { loadStyles } from './styles.mjs?v=px19';
+import { loadStyles } from './styles.mjs?v=px23';
 import { levelOf } from '../core/theme.mjs?v=px19';
 import { theme } from './rules.mjs?v=px19';
 

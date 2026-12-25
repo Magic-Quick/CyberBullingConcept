@@ -67,15 +67,15 @@
 .has-board .board-head .contest-kicker {
   flex: none; margin: 0; padding: calc(var(--u) * 8) calc(var(--u) * 18); border-radius: calc(var(--u) * 14);
   border: calc(var(--u) * 2.5) solid #43faff88; background: #0c223f;
-  font-size: calc(var(--u) * 30); font-weight: 800; letter-spacing: .04em; color: #8af2ff; white-space: nowrap;
+  font-size: calc(var(--u) * 30 * var(--fit, 1)); font-weight: 800; letter-spacing: .04em; color: #8af2ff; white-space: nowrap;
 }
 .has-board .board-head .contest-title {
   flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-size: calc(var(--u) * 36); font-weight: 750; line-height: 1.1; color: #fff;
+  font-size: calc(var(--u) * 36 * var(--fit, 1)); font-weight: 750; line-height: 1.1; color: #fff;
 }
 .has-board .board-head .board-meta {
   flex: none; margin-left: auto; text-align: right;
-  font-size: calc(var(--u) * 26); font-weight: 650; color: #c7daff; white-space: nowrap;
+  font-size: calc(var(--u) * 26 * var(--fit, 1)); font-weight: 650; color: #c7daff; white-space: nowrap;
 }
 .has-board .board-head .board-meta:empty { display: none; }
 .has-board .board-head .contest-timer {
