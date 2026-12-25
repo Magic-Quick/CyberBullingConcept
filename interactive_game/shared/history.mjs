@@ -43,7 +43,7 @@ export function forgetContest(state, key) {
 
 export async function showHistory(entries) {
   const [{ h }, { pixelsToCanvas }, { theme }] = await Promise.all([
-    import('../contests/core/dom.mjs?v=px19'), import('../contests/pixel/canvas.mjs?v=px19'), import('../contests/live/rules.mjs?v=px19'),
+    import('../contests/core/dom.mjs?v=px19'), import('../contests/pixel/canvas.mjs?v=px19'), import('../contests/live/rules.mjs?v=px24'),
   ]);
   const time = (at) => new Date(at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
   const card = (e) => h('section', {},

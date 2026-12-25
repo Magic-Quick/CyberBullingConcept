@@ -331,7 +331,7 @@ function syncContest(snap) {
   if (contest) return contest.update(snap, contestInbox);
   if (contestLoading) return;
   contestLoading = true;
-  import('./contests/live/remote.mjs?v=wide2')
+  import('./contests/live/remote.mjs?v=px24')
     .then(({ joinContest }) => joinContest({
       root: document.getElementById('contestView'),
       teams: TEAMS,

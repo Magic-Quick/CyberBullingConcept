@@ -5,10 +5,10 @@ import { mountHostControls } from '../core/host-controls.mjs?v=px19';
 import { mountPixelHost } from '../pixel/host-view.mjs?v=px23';
 import { mountStandupHost, createStageState } from '../standup/host-view.mjs?v=px19';
 import { createVoice } from '../standup/voice.mjs?v=px22';
-import { connectContest } from './link.mjs?v=px19';
+import { connectContest } from './link.mjs?v=px24';
 import { loadStyles } from './styles.mjs?v=px23';
 import { levelOf } from '../core/theme.mjs?v=px19';
-import { theme } from './rules.mjs?v=px19';
+import { theme } from './rules.mjs?v=px24';
 
 // kind: 'pixel' | 'standup', or null to pick up a contest saved before a reload.
 // isFree: () => false while a film question or its cards are on.

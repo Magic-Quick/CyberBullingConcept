@@ -6,7 +6,7 @@ import { h } from '../core/dom.mjs?v=px19';
 import { mountPixelRemote } from '../pixel/remote-view.mjs?v=px19';
 import { mountStandupRemote } from '../standup/remote-view.mjs?v=px19';
 import { loadStyles } from './styles.mjs?v=px19';
-import { theme } from './rules.mjs?v=px19';
+import { theme } from './rules.mjs?v=px24';
 
 // After contest.css, whose rules it narrows. Without it the contest still works.
 const loadPixelStyles = () => new Promise(resolve => {
